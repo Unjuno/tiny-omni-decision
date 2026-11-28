@@ -93,7 +93,16 @@ and holdout files have not been materialized separately. Also, an earlier
 train-source survey summarized overall label counts before the holdout was
 defined. Therefore the holdout is **not eligible as a blind sealed audit**;
 the final audit must come from untouched records that have not been inspected.
-No model has loaded this split, and no model metric has been computed.
+The official publisher validation annotations and images have not been opened
+and are the only identified candidate for a project-sealed final audit. Before
+reserving them, verify source and asset identity plus normalized-question
+overlap using integrity metadata only; do not read their answer labels or use
+them for model selection. Because those validation annotations are public,
+such an audit would be sealed only from this project's iteration, not globally
+blind. The publisher test annotations are excluded from this project; the
+official challenge page prohibits use of test annotations even though it later
+released them publicly. No model has loaded this split, and no model metric has
+been computed.
 
 ## Reproduction and checks
 
