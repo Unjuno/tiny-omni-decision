@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
+
+pytest.importorskip("torch", reason="optional frozen-feature model dependency")
+
 import torch
 
 from scripts.fit_egoviz_fusion_auxiliary_cv import (
