@@ -6,8 +6,9 @@ VizWiz is a promising candidate for an image-plus-question **answerability**
 Decision task: each publisher training row has ten crowd answers and a binary
 answerability label. This is a human-annotated target rather than a generated
 teacher label. It is not yet admitted for model fitting. The 11.3 GB image
-archive was not downloaded, and image privacy, image-byte duplicates, visual
-label observability, and a frozen-feature baseline remain unverified.
+archive is downloading to a separate local artifact directory; image privacy,
+image-byte duplicates, visual label observability, and a frozen-feature
+baseline remain unverified.
 
 The source page describes the dataset as photos and questions submitted by
 blind users, declares CC BY 4.0, and states that questions do not ask about the
@@ -39,38 +40,41 @@ question string occurs in 2,965 rows. Every row contains ten answer records.
 Two answer strings are blank; these upstream records are preserved rather than
 silently discarded. Their text was not printed.
 
-A fixed seed-17, normalized-question-grouped assignment first selects the
-source holdout using only group sizes and hashes, with the largest question
-group reserved for train. It does not access holdout label fields. The
-remaining groups are assigned to train and validation by a deterministic
-group-level stratification on answerability label, balancing both row counts
-and class prevalence. The resulting preview is:
+A fixed seed-17 assignment first selects the source holdout using group sizes
+and hashes, with the largest source group reserved for train. It does not
+access holdout label fields. The remaining groups are assigned to train and
+validation by deterministic group-level stratification on answerability label,
+balancing row counts and class prevalence. Current source groups join equal
+normalized questions; after image-byte hashes are available, equal image
+identities will also be joined before final split materialization. The current
+preview is question-grouped only:
 
 | Split | Rows | Question groups | Answerable | Unanswerable | Largest question group |
 |---|---:|---:|---:|---:|---:|
-| Train | 14,337 | 7,950 | 10,536 | 3,801 | 2,965 |
-| Validation | 3,073 | 305 | 2,258 | 815 | 411 |
-| Source holdout | 3,113 | 1,757 | Not summarized | Not summarized | 286 |
+| Train | 14,366 | 8,276 | 10,499 | 3,867 | 2,965 |
+| Validation | 3,079 | 290 | 2,250 | 829 | 411 |
+| Source holdout | 3,078 | 1,446 | Not summarized | Not summarized | 286 |
 
 Exact normalized-question overlap is zero, and image-reference overlap is
-zero. Train and validation positive rates are 73.47% and 73.48%. The large
+zero. Exact image-byte identity has not yet been checked. Train and validation
+positive rates are 73.08% and 73.08%. The large
 train-only repeated-question group is a known consequence of preventing
-question-string leakage; validation therefore contains 305 independent
-normalized-question groups rather than 3,073 independent question templates.
+question-string leakage; validation therefore contains 290 independent
+normalized-question groups rather than 3,079 independent question templates.
 
 On train and validation rows, the publisher's binary `answerable` label agrees
 with a strict majority of the ten crowd responses (counting the exact
-normalized response `unanswerable`) on 13,611/13,653 non-tie train rows and
-2,921/2,923 non-tie validation rows. The remaining rows are 42/2 strict
-majority conflicts and 684/150 exact 5-to-5 ties. This is a descriptive
+normalized response `unanswerable`) on 13,628/13,674 non-tie train rows and
+2,918/2,919 non-tie validation rows. The remaining rows are 46/1 strict
+majority conflicts and 692/160 exact 5-to-5 ties. This is a descriptive
 cross-check of the same source annotations, not independent adjudication.
 
-Using only the train positive rate (0.73488) as a constant score gives the
+Using only the train positive rate (0.73082) as a constant score gives the
 following non-visual validation baseline:
 
 | Baseline | Accuracy | Average Precision | NLL | Brier | ECE-15 |
 |---|---:|---:|---:|---:|---:|
-| Constant train prevalence; predicts answerable for every row | 0.7348 | 0.7348 | 0.5784 | 0.1949 | 0.0001 |
+| Constant train prevalence; predicts answerable for every row | 0.7308 | 0.7308 | 0.5825 | 0.1968 | 0.0001 |
 
 The official task reports Average Precision for answerability. Since
 train/validation were explicitly stratified to nearly equal prevalence, this
@@ -79,9 +83,11 @@ example-level calibration. A candidate must beat this baseline on AP/NLL and
 show improvement over question-only and shuffled-image controls before image
 use is considered useful.
 
-The current receipt records split image-ID hashes and omits source-holdout
-answer labels. Its SHA-256 is
-`5c398e3c9c9295072647e1bed29b7d0991be3c9df66a94a8fec3bfd6dfb6c1c6`.
+The current receipt records split image-ID hashes, explicitly marks media
+identity as unchecked, and omits source-holdout answer labels. Its SHA-256 is
+`4a23c7eb33aec7ca9fed44c6c57433eb2adb271cb8745c0d0b8bbb587187129a`.
+The local copy is
+`D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-source-groups-v2.json`.
 This is a **split preview**, not a sealed dataset artifact: train, validation,
 and holdout files have not been materialized separately. Also, an earlier
 train-source survey summarized overall label counts before the holdout was
@@ -96,11 +102,11 @@ Implementation: `scripts/audit_vizwiz_train_annotations.py`.
 ```powershell
 python -m scripts.audit_vizwiz_train_annotations `
   --train-json 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train.json' `
-  --output 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-reproduction.json'
+  --output 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-source-groups-v2.json'
 ```
 
 The output path is exclusive and must not already exist. Focused verification:
-13 annotation tests, 3 downloader tests, and 4 archive-auditor tests passed;
+15 annotation tests, 3 downloader tests, and 4 archive-auditor tests passed;
 Ruff passed. The first full-source audit attempt rejected two blank crowd responses. Inspection found exactly
 two such records and no malformed answer keys or confidence labels; the
 validator was corrected to preserve blank upstream answers. A regression test
@@ -114,8 +120,10 @@ The official training-image URL was rechecked with HTTP HEAD and three exact
 8 MiB byte-range samples. The pinned response was 11,298,421,598 bytes,
 ETag `"2a1703b5e-59afdc1e58080"`, last modified 2019-12-31. All samples
 matched their requested ranges and ETag. Aggregate throughput was 0.535
-MiB/s, giving a rough 5.6-hour transfer estimate. This is an estimate only;
-the full archive has not yet been downloaded.
+MiB/s. At the latest live check on 2026-11-29 05:17 JST, the pinned image
+archive partial was 800,063,488 bytes and its downloader PID was active. The
+parallel IntPhys shard-3 transfer was also active at 22,523,772,609 bytes.
+These transfers are not complete or verified datasets.
 
 The new downloader uses `If-Match`, validates each byte range and total
 length, resumes without truncating valid partial bytes, and computes SHA-256
