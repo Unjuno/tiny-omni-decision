@@ -65,6 +65,20 @@ normalized response `unanswerable`) on 13,611/13,653 non-tie train rows and
 majority conflicts and 684/150 exact 5-to-5 ties. This is a descriptive
 cross-check of the same source annotations, not independent adjudication.
 
+Using only the train positive rate (0.73488) as a constant score gives the
+following non-visual validation baseline:
+
+| Baseline | Accuracy | Average Precision | NLL | Brier | ECE-15 |
+|---|---:|---:|---:|---:|---:|
+| Constant train prevalence; predicts answerable for every row | 0.7348 | 0.7348 | 0.5784 | 0.1949 | 0.0001 |
+
+The official task reports Average Precision for answerability. Since
+train/validation were explicitly stratified to nearly equal prevalence, this
+constant predictor's ECE is near zero by construction and is not evidence of
+example-level calibration. A candidate must beat this baseline on AP/NLL and
+show improvement over question-only and shuffled-image controls before image
+use is considered useful.
+
 The current receipt records split image-ID hashes and omits source-holdout
 answer labels. Its SHA-256 is
 `5c398e3c9c9295072647e1bed29b7d0991be3c9df66a94a8fec3bfd6dfb6c1c6`.
