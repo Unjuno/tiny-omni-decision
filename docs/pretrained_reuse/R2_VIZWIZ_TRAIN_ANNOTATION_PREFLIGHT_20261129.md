@@ -169,6 +169,13 @@ check deterministic grouped assignment, disjoint splits, and use of every
 publisher-train record exactly once. No raw question, answer, or image content
 is included in the receipt or this report.
 
+The data-only sensitivity receipt was generated from source commit
+`6df38ae8b2e29116017b721a28acdfb341c89593` at
+`D:\\CodexArtifacts\\pretrained-reuse-r2-local\\vizwiz-train-split-sensitivity-20261129-attempt-02\\split-sensitivity.json`.
+Its SHA-256 is
+`C70B8135CC69A022402B1365BDA402A616015AA95ABE08655C7992DACDE18C24`.
+It confirms the table above; no final split was selected and no fit was run.
+
 ## Image archive acquisition preflight
 
 The official training-image URL was rechecked with HTTP HEAD and three exact
@@ -183,6 +190,13 @@ rate. The parallel IntPhys shard-3 transfer, PID 166084, was active at
 27,467,038,081 bytes. Orbitune PID 168044 was using the RTX 3080; no GPU work
 was launched or interrupted. These transfers are not complete or verified
 datasets.
+
+A later read-only check at 2026-11-29 06:17 JST found VizWiz PID 166376 still
+active and its partial at 3,406,823,424 bytes (30.15%) with a 06:17:51 JST
+file timestamp. This corresponds to roughly 0.68 MiB/s since the 04:58 start
+and about 3.2 hours remaining if that average continues. IntPhys PID 166084
+and Orbitune PID 168044 also remained active. No processes or GPU jobs were
+started, stopped, or modified during this check.
 
 The new downloader uses `If-Match`, validates each byte range and total
 length, resumes without truncating valid partial bytes, and computes SHA-256
