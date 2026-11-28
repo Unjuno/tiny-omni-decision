@@ -39,6 +39,12 @@ downloaded. The same follow-up records this data-quality assessment.
 The same read-only check verified both local Physion++ train-only blinded
 review forms are still entirely blank (75/75 each); the answer keys remain
 unopened, so visual observability has not passed human review.
+The pinned TallyQA/VG development probe likewise used a clean image-grouped
+split but reached 55.93% image+question vs 56.30% question-only Accuracy;
+zeroed/shuffled images reduced the joint scorer to about 50.5%, showing image
+use without an accuracy gain over the separate language control. Its
+development validation is exposed; do not retune it. Details are in the data
+follow-up and `R2_TALLYQA_VG_AMT_SOURCE_SCREEN_20261110.md`.
 
 **2026-11-28 R2 X-Capture Path A result:** On 400 train / 100 validation
 object groups (two capture points each), a 180,225-parameter frozen-feature

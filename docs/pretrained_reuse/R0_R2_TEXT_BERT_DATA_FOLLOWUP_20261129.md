@@ -76,6 +76,18 @@ that unrelated PRs are merged.
 
 ## Cross-task interpretation
 
+An existing natural-image Path A probe also helps separate data availability
+from useful multimodal supervision. The pinned TallyQA adaptation used 3,494
+unique Visual Genome images with image-grouped, normalized-question-disjoint
+train/validation splits and 801 validation questions. On that exposed
+validation, image+question reached 55.93% Accuracy, while a separately trained
+question-only control reached 56.30%; zeroing or shuffling the joint model's
+image features reduced Accuracy to 50.56%/50.19%. Thus the joint scorer uses
+visual features, but the task/data did not establish an accuracy gain over the
+language shortcut. The fit overfit strongly and neither the publisher test nor
+sealed audit was opened. This is useful negative evidence for data/task design,
+not a fresh comparison to rerun.
+
 - Japanese BERT-base was stronger than Ruri on selected MASSIVE intent and
   Japanese typed-decision validation tasks. Its results are task-specific;
   the typed-decision labels are synthetic teacher probabilities, and its
@@ -92,6 +104,10 @@ that unrelated PRs are merged.
 - The measured four-modality BERT integration reduced macro Accuracy and
   worsened macro NLL while substantially harming Image. Isolated text gains
   therefore do not establish better Omni fusion.
+- TallyQA has distinct source-grouped images and verified rights for its narrow
+  subset, yet did not beat its independently trained question-only control in
+  Accuracy. A valid multimodal data source still needs a task where the second
+  stream adds dependable predictive value.
 - The GSM8K leak is a direct example of why benchmark construction and target
   position audits must precede training. Do not treat its 49.13% model result
   as evidence about BERT performance.
