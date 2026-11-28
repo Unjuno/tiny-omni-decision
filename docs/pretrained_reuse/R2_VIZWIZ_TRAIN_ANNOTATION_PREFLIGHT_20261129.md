@@ -66,6 +66,31 @@ training rows / 9,051 question groups. Model-selection uncertainty must still
 be grouped by question and, after image hashing, by connected media identity.
 This split is for development, not a sealed audit.
 
+Question groups are highly unequal in size, so row-weighted metrics still
+overweight a few question templates. A data-only sensitivity check used the
+same pinned rows, seed, and greedy row/class stratification, changing only the
+validation row target:
+
+| Validation row target | Train rows | Validation rows | Validation question groups | Row-weighted group concentration `N_eff` |
+|---:|---:|---:|---:|---:|
+| 15% | 17,339 | 3,184 | 142 | 16.7 |
+| 20% | 16,419 | 4,104 | 483 | 26.6 |
+| 25% | 15,392 | 5,131 | 961 | 40.3 |
+| 30% | 14,366 | 6,157 | 1,570 | 57.2 |
+
+Here `N_eff = (sum_g n_g)^2 / sum_g(n_g^2)`, where `n_g` is the number of
+rows in one normalized-question group. This is a weight-concentration
+diagnostic, not a formal count of independent observations or a confidence
+interval. On the current 75/25 preview, the largest group has 411 validation
+rows and the diagnostic is 40.3; the largest train group has 2,965 rows and
+train `N_eff` is 26.8. The 70/30 row-target candidate keeps 14,366 train rows
+and raises validation `N_eff` to 57.2. Keep 75/25 provisional until exact image
+hashes are incorporated; then finalize the split once using data-only group
+coverage, class balance, and train-volume evidence before any fit. Report both
+row-weighted and question-group-weighted metrics, bootstrap by connected
+question/media component, and compare row-uniform with group-aware training
+sampling without deleting any valid records.
+
 On train and validation rows, the publisher's binary `answerable` label agrees
 with a strict majority of the ten crowd responses (counting the exact
 normalized response `unanswerable`) on 14,596/14,642 non-tie train rows and
@@ -121,9 +146,19 @@ python -m scripts.audit_vizwiz_train_annotations `
   --output 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-75-25-question-only-v3.json'
 ```
 
-The output path is exclusive and must not already exist. Focused verification:
-13 annotation tests, 4 split-materializer tests, 3 downloader tests, and 4
-archive-auditor tests passed; Ruff passed. Materializer tests assert that
+Reproduce the train-only row-target/group-concentration comparison with:
+
+```powershell
+python -m scripts.audit_vizwiz_split_sensitivity `
+  --train-json 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train.json' `
+  --output 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-split-sensitivity-20261129-attempt-01\split-sensitivity.json'
+```
+
+Both output paths are exclusive and must not already exist. Focused verification:
+13 annotation tests, 2 split-sensitivity tests, 4 split-materializer tests, 3
+downloader tests, and 4 archive-auditor tests passed; Ruff passed. The
+split-sensitivity receipt is a data-only design diagnostic and does not choose
+a model checkpoint or use publisher validation/test labels. Materializer tests assert that
 same-image hashes join different questions, all source-train rows are written
 exactly once, and output cannot be written inside the repository. The
 first full-source audit attempt rejected two blank crowd responses. Inspection

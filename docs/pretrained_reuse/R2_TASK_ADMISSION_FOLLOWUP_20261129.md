@@ -30,6 +30,16 @@ single-input, missing-input and shuffled-input controls.
 | [AVQA](R2_AVQA_SOURCE_SCREEN_20261128.md) | The official annotation terms reviewed permit personal/classroom use, not the intended product-directed use without prior written permission; underlying VGG-Sound/YouTube media rights are unresolved. | Official metadata describes 57,335 audio/video questions and a Both tag, but source-video grouping and split overlap are unverified. No payload was accessed. | `REVIEW_NOT_ADMITTED`; do not fetch annotations or reconstruct videos until rights are documented. |
 | [KilometerAudio](R2_KILOMETER_AUDIO_SOURCE_SCREEN_20261128.md) | The official page does not establish package annotation rights, reuse rights for underlying videos, or access conditions for the intended use. | Its task design explicitly requires audio and video, but there is no training split; the linked question package was not inspected, validation overlaps earlier challenge questions, and the 218 test-video groups are a reserve audit cohort only. | `RESERVE_ONLY`; do not open package/test or select a candidate with it. Reconsider after rights and package contents are verified and a candidate is frozen. |
 
+The VizWiz 75/25 preview remains provisional pending exact image hashes. Its
+961 validation question groups have a row-weighted group-concentration
+diagnostic of only 40.3 because the largest group has 411 rows. A data-only
+70/30 comparison yields 1,570 groups, diagnostic 57.2, and retains 14,366
+training rows. After media identities are joined, finalize the split once using
+data-only coverage/class-balance/train-volume criteria; report both row- and
+group-weighted metrics, use connected-component bootstrap, and compare
+row-uniform and group-aware sampling. The diagnostic is not a formal sample
+size or proof of independence.
+
 ## What this changes
 
 An additional train-only contrast audit of the corrected 16-choice TallyQA

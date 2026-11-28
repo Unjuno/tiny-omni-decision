@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -109,8 +110,21 @@ def _assign_source_groups(
     rows: list[dict[str, Any]],
     seed: str = DEFAULT_SEED,
     image_identity_sha256: dict[str, str] | None = None,
+    split_fractions: dict[str, float] | None = None,
 ) -> tuple[dict[str, str], dict[str, int], dict[str, str]]:
     """Keep connected question/media groups intact in a stratified 75/25 split."""
+    fractions = SPLIT_FRACTIONS if split_fractions is None else split_fractions
+    if (
+        set(fractions) != {"train", "validation"}
+        or any(
+            not isinstance(value, (int, float))
+            or not math.isfinite(value)
+            or value <= 0
+            for value in fractions.values()
+        )
+        or abs(sum(fractions.values()) - 1.0) > 1e-9
+    ):
+        raise ValueError("split fractions must be positive train/validation values summing to one")
     groups = _source_groups(rows, image_identity_sha256)
     if not groups:
         raise ValueError("training annotations contain no source groups")
@@ -123,7 +137,7 @@ def _assign_source_groups(
         ),
     )
     target_rows = {
-        split: len(rows) * fraction for split, fraction in SPLIT_FRACTIONS.items()
+        split: len(rows) * fraction for split, fraction in fractions.items()
     }
     group_positive = {
         group_id: sum(row["answerable"] == 1 for row in groups[group_id])
@@ -133,11 +147,11 @@ def _assign_source_groups(
     negative_total = len(rows) - positive_total
     target_positive = {
         split: positive_total * fraction
-        for split, fraction in SPLIT_FRACTIONS.items()
+        for split, fraction in fractions.items()
     }
     target_negative = {
         split: negative_total * fraction
-        for split, fraction in SPLIT_FRACTIONS.items()
+        for split, fraction in fractions.items()
     }
     row_counts: Counter[str] = Counter()
     positive_counts: Counter[str] = Counter()
@@ -184,8 +198,8 @@ def _assign_source_groups(
         row_counts[selected] += size
         positive_counts[selected] += positives
 
-    counts = {split: row_counts[split] for split in SPLIT_FRACTIONS}
-    if set(group_assignments.values()) != set(SPLIT_FRACTIONS):
+    counts = {split: row_counts[split] for split in fractions}
+    if set(group_assignments.values()) != set(fractions):
         raise ValueError("group assignment did not populate train and validation")
     image_to_split = {
         row["image"]: group_assignments[group_id]

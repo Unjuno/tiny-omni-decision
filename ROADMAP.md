@@ -2,9 +2,12 @@
 the 85/15 row split had only 142 validation question groups. A revised 75/25
 question-group preview has 15,392 train rows / 9,051 groups and 5,131 internal
 validation rows / 961 groups, with zero normalized-question overlap. Exact
-image-byte grouping is pending, so this is not the final split. The pinned
-11.3 GB train-image archive is still downloading. Visual label observability
-and matched image/question controls remain open. No model was trained;
+image-byte grouping is pending, so this is not the final split. A question-
+group size concentration diagnostic gives a row-weighted effective group count
+of 40.3; a 70/30 data-only alternative gives 57.2 and retains 14,366 train
+rows. Select the final split once after exact image-byte grouping and before
+fitting. The pinned 11.3 GB train-image archive is still downloading. Visual
+label observability and matched image/question controls remain open. No model was trained;
 publisher validation/test annotations remain unopened. Internal validation is
 not blind because train-label aggregates were inspected. See
 [preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md).
