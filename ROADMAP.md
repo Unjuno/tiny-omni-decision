@@ -32,6 +32,9 @@ recordings from one recorder, 31/365 `unknown` four-way labels, prior published
 five-fold use, and no demonstrated audio-video complementarity; it remains a
 screened development lead, not an admitted quality run. Its media was not
 downloaded. The same follow-up records this data-quality assessment.
+The same read-only check verified both local Physion++ train-only blinded
+review forms are still entirely blank (75/75 each); the answer keys remain
+unopened, so visual observability has not passed human review.
 
 **2026-11-28 R2 X-Capture Path A result:** On 400 train / 100 validation
 object groups (two capture points each), a 180,225-parameter frozen-feature

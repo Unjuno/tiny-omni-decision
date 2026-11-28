@@ -55,6 +55,19 @@ unknown. These facts do not disqualify it as an explicitly scoped diagnostic,
 but they make it unsuitable for a clean cross-person or both-input quality
 claim. Keep this as a screened lead, not an admitted training run.
 
+## Physion++ observation-review status check
+
+To verify the outstanding data-observability gate without unblinding labels,
+the local train-only blinded review forms were checked read-only. The
+attempt-01 `responses.csv` has 75 rows and all 75 are blank
+(SHA-256 `882432f4397fcae5b2176e7b31a096e354d7342ac6ae5c5b643e55e1e9d8b4981`).
+The attempt-03 `annotation-template.csv` likewise has 75 rows and all 75 are
+blank (SHA-256 `d0b4bc70021ddd84c31fad121ccc5d0db9efd3b05b4be18dd6af1cb409c80c59`).
+The separate answer-key files were not opened. Thus no reviewer judgments are
+currently available to resolve the Physion++ visual-observability question;
+its model-quality work remains gated on a completed blinded review. These
+train-only forms are not an evaluation set.
+
 The matching PR search found draft PR #123 and #130; no PR was returned for
 the Banking77 audit, GSM8K, or CommonsenseQA branches. These findings update
 the research decision only; they do not supersede the source branches or imply
