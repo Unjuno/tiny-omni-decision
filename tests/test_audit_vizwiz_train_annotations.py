@@ -7,7 +7,7 @@ import pytest
 
 from scripts.audit_vizwiz_train_annotations import (
     _answerability_vote_summary,
-    _assign_question_groups,
+    _assign_source_groups,
     audit_train_annotations,
     load_train_json,
     normalize_text,
@@ -60,11 +60,15 @@ def test_answerability_summary_uses_crowd_votes_without_returning_text() -> None
 
 def test_question_group_split_is_deterministic_and_disjoint() -> None:
     rows = _fixture_rows()
-    assignments, counts = _assign_question_groups(rows)
-    repeated = assignments[normalize_text("same repeated question")]
+    assignments, counts, components = _assign_source_groups(rows)
+    repeated = {
+        assignments[row["image"]]
+        for row in rows
+        if normalize_text(row["question"]) == normalize_text("same repeated question")
+    }
 
-    assert _assign_question_groups(rows) == (assignments, counts)
-    assert repeated == "train"
+    assert _assign_source_groups(rows) == (assignments, counts, components)
+    assert repeated == {"train"}
     assert set(assignments.values()) == {"train", "validation", "source_holdout"}
     assert sum(counts.values()) == len(rows)
 
@@ -75,24 +79,18 @@ def test_audit_group_assignment_does_not_depend_on_labels() -> None:
     for row in changed:
         row["answerable"] = 0
         row["answer_type"] = "unanswerable"
-    original, _ = _assign_question_groups(rows)
-    relabeled, _ = _assign_question_groups(changed)
-    original_audit = {
-        question for question, split in original.items() if split == "source_holdout"
-    }
-    relabeled_audit = {
-        question for question, split in relabeled.items() if split == "source_holdout"
-    }
+    original, _, _ = _assign_source_groups(rows)
+    relabeled, _, _ = _assign_source_groups(changed)
+    original_audit = {image for image, split in original.items() if split == "source_holdout"}
+    relabeled_audit = {image for image, split in relabeled.items() if split == "source_holdout"}
     assert original_audit
     assert original_audit == relabeled_audit
 
 
 def test_audit_label_fields_are_never_accessed() -> None:
     rows = _fixture_rows()
-    assignments, _ = _assign_question_groups(rows)
-    audit_questions = {
-        question for question, split in assignments.items() if split == "source_holdout"
-    }
+    assignments, _, _ = _assign_source_groups(rows)
+    audit_images = {image for image, split in assignments.items() if split == "source_holdout"}
 
     class AuditProtectedRow(dict):
         def __getitem__(self, key):
@@ -101,9 +99,7 @@ def test_audit_label_fields_are_never_accessed() -> None:
             return super().__getitem__(key)
 
     protected = [
-        AuditProtectedRow(row)
-        if normalize_text(row["question"]) in audit_questions
-        else row
+        AuditProtectedRow(row) if row["image"] in audit_images else row
         for row in rows
     ]
     receipt = audit_train_annotations(protected, "e" * 64)
@@ -119,11 +115,38 @@ def test_audit_reports_zero_question_and_image_overlap_without_sealed_labels() -
     assert receipt["split_integrity"] == {
         "normalized_question_overlap": 0,
         "image_reference_overlap": 0,
+        "media_identity_checked": False,
+        "media_identity_overlap": None,
         "source_holdout_labels_in_current_receipt": False,
         "eligible_as_blind_sealed_audit": False,
     }
     assert "answerable_counts" not in receipt["splits"]["source_holdout"]
     assert sum(split["rows"] for split in receipt["splits"].values()) == len(rows)
+
+
+def test_duplicate_media_identity_connects_different_question_groups() -> None:
+    rows = _fixture_rows()
+    image_hashes = {
+        row["image"]: f"{index:064x}" for index, row in enumerate(rows, start=1)
+    }
+    image_hashes[rows[1]["image"]] = image_hashes[rows[0]["image"]]
+
+    assignments, _, components = _assign_source_groups(
+        rows, image_identity_sha256=image_hashes
+    )
+    assert assignments[rows[0]["image"]] == assignments[rows[1]["image"]]
+    assert components[rows[0]["image"]] == components[rows[1]["image"]]
+
+    receipt = audit_train_annotations(rows, "f" * 64, image_identity_sha256=image_hashes)
+    assert receipt["split_integrity"]["media_identity_checked"] is True
+    assert receipt["split_integrity"]["media_identity_overlap"] == 0
+
+
+def test_image_identity_manifest_must_cover_every_train_image() -> None:
+    rows = _fixture_rows()
+    hashes = {row["image"]: "a" * 64 for row in rows[:-1]}
+    with pytest.raises(ValueError, match="cover exactly"):
+        audit_train_annotations(rows, "a" * 64, image_identity_sha256=hashes)
 
 
 @pytest.mark.parametrize(
