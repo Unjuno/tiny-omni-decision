@@ -11,8 +11,9 @@ rights-cleared, source-grouped Decision task with an untouched evaluation set.
 
 For the multimodal product, prefer compact BERT-family candidates as a text
 path, not BERT-base as a resident tower: the existing four-tower proposal is
-178.69M parameters with Ruri, while substituting the 111.2M BERT-base makes it
-253.19M before the readout. BERT-base is still useful as a teacher/reference.
+178.69M parameters with Ruri, while substituting the 110.715M BERT-base makes
+it 253.19M before the readout. BERT-base is still useful as a
+teacher/reference.
 
 ## Current repository and branch evidence
 
