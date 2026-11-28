@@ -120,10 +120,12 @@ The official training-image URL was rechecked with HTTP HEAD and three exact
 8 MiB byte-range samples. The pinned response was 11,298,421,598 bytes,
 ETag `"2a1703b5e-59afdc1e58080"`, last modified 2019-12-31. All samples
 matched their requested ranges and ETag. Aggregate throughput was 0.535
-MiB/s. At the latest live check on 2026-11-29 05:17 JST, the pinned image
-archive partial was 800,063,488 bytes and its downloader PID was active. The
-parallel IntPhys shard-3 transfer was also active at 22,523,772,609 bytes.
-These transfers are not complete or verified datasets.
+MiB/s. At the latest live check on 2026-11-29 05:21 JST, the pinned image
+archive partial was 1,002,438,656/11,298,421,598 bytes (8.87%) and its
+downloader PID was active. The measured recent transfer rate was 0.667 MiB/s,
+with an approximate 4.09 hours remaining. The parallel IntPhys shard-3
+transfer was also active at 23,162,355,393 bytes. These transfers are not
+complete or verified datasets.
 
 The new downloader uses `If-Match`, validates each byte range and total
 length, resumes without truncating valid partial bytes, and computes SHA-256
