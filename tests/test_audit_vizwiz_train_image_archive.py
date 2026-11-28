@@ -59,8 +59,11 @@ def test_missing_or_unlisted_members_fail_closed(tmp_path):
         audit_train_image_archive(archive, {"one.jpg", "two.jpg"}, digest)
 
     archive2 = tmp_path / "train-extra.zip"
-    digest2 = _zip(archive2, [("one.jpg", _jpeg("red")), ("val.jpg", _jpeg("blue"))])
-    with pytest.raises(ImageArchiveIntegrityError, match="unlisted"):
+    digest2 = _zip(
+        archive2,
+        [("one.jpg", _jpeg("red")), ("VizWiz_train_00023954.jpg", b"not an image")],
+    )
+    with pytest.raises(ImageArchiveIntegrityError, match="unlisted.*VizWiz_train_00023954.jpg"):
         audit_train_image_archive(archive2, {"one.jpg"}, digest2)
 
 

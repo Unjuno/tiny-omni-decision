@@ -57,6 +57,7 @@ def audit_train_image_archive(
 
     identities: dict[str, ImageIdentity] = {}
     raw_paths: set[str] = set()
+    unlisted_members: set[str] = set()
     try:
         archive = zipfile.ZipFile(archive_path)
     except (OSError, zipfile.BadZipFile) as error:
@@ -77,13 +78,16 @@ def audit_train_image_archive(
             ):
                 raise ImageArchiveIntegrityError("archive contains an unsafe member path")
             filename = posixpath.basename(path)
+            if path in raw_paths:
+                raise ImageArchiveIntegrityError("archive contains duplicate member names")
+            raw_paths.add(path)
             if filename not in expected_filenames:
-                raise ImageArchiveIntegrityError("archive has an unlisted or non-train member")
-            if path in raw_paths or filename in identities:
+                unlisted_members.add(path)
+                continue
+            if filename in identities:
                 raise ImageArchiveIntegrityError("archive contains duplicate member names")
             if info.file_size <= 0 or info.file_size > MAX_IMAGE_BYTES:
                 raise ImageArchiveIntegrityError("archive member size is outside the allowed range")
-            raw_paths.add(path)
 
             digest = hashlib.sha256()
             payload = bytearray()
@@ -116,8 +120,15 @@ def audit_train_image_archive(
             )
 
     missing = expected_filenames - identities.keys()
-    if missing:
-        raise ImageArchiveIntegrityError("archive is missing expected train images")
+    if unlisted_members or missing:
+        details = []
+        if unlisted_members:
+            names = ", ".join(sorted(unlisted_members)[:10])
+            details.append(f"unlisted members ({len(unlisted_members)}): {names}")
+        if missing:
+            names = ", ".join(sorted(missing)[:10])
+            details.append(f"missing train images ({len(missing)}): {names}")
+        raise ImageArchiveIntegrityError("archive member set differs: " + "; ".join(details))
     if len(identities) != len(expected_filenames):
         raise ImageArchiveIntegrityError("archive member count differs from annotations")
 
