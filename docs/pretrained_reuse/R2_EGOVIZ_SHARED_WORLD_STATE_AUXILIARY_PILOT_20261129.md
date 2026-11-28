@@ -136,6 +136,10 @@ the synthetic timestamp-matching target into a trusted natural Decision label.
 
 - Source branch/commit: `codex/r2-egoviz-future-imu-20261129`,
   `583853d6bea34f3da424c8b8e7adfcd8e8e84af6`.
+- Runner SHA-256: `audit_egoviz_future_imu_pairs.py`
+  `2175c6c4878df0bf156ffed4ce9b95046a872444967fbdddf7630b0a6d03d602`;
+  `fit_egoviz_fusion_auxiliary_cv.py`
+  `c050338c3095851c533a56c646ec834f5ba4c93a054c5c61d83c02c4e8687996`.
 - Valid command: `python scripts/fit_egoviz_fusion_auxiliary_cv.py --train
   C:\CodexArtifacts\egoviz-train-coverage-merged-20261030-attempt-01\train-samples.jsonl
   --imu-windows C:\CodexArtifacts\egoviz-train-coverage-merged-20261030-attempt-01\imu-windows.npy
