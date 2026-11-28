@@ -1,3 +1,13 @@
+**2026-11-29 R2 VizWiz answerability data gate:** Pinned the official train
+annotations and added a train/validation split materializer that joins equal
+normalized questions and exact image-byte identities, writes source-holdout IDs
+without labels, and keeps all split outputs outside Git. The pinned 11.3 GB
+official train-image archive is still downloading; image identity, final media-
+grouped splits, visual label observability, and model controls remain pending.
+No model was trained, and publisher validation/test annotations remain unopened.
+The train-derived source holdout is not a blind audit because prior train-label
+aggregates were inspected. See [preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md).
+
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
 training coverage from 2 to 4 unique capture points per object (400 train / 100
 validation objects; 1,600 train and 400 validation points), leaving the source,

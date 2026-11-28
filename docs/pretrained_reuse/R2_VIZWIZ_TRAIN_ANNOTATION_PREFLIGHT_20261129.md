@@ -97,7 +97,13 @@ No model has loaded this split, and no model metric has been computed.
 
 ## Reproduction and checks
 
-Implementation: `scripts/audit_vizwiz_train_annotations.py`.
+Implementations: `scripts/audit_vizwiz_train_annotations.py` and
+`scripts/materialize_vizwiz_train_splits.py`. The materializer requires the
+archive auditor's image identity manifest, refuses outputs inside the Git
+repository or an existing output directory, writes train/validation JSONL, and
+writes source-holdout image IDs without the holdout labels. It records ordered
+ID, normalized-question, media-hash-set, component, and output-file hashes.
+It has not run against real images because the pinned archive is incomplete.
 
 ```powershell
 python -m scripts.audit_vizwiz_train_annotations `
@@ -106,8 +112,12 @@ python -m scripts.audit_vizwiz_train_annotations `
 ```
 
 The output path is exclusive and must not already exist. Focused verification:
-15 annotation tests, 3 downloader tests, and 4 archive-auditor tests passed;
-Ruff passed. The first full-source audit attempt rejected two blank crowd responses. Inspection found exactly
+15 annotation tests, 5 split-materializer tests, 3 downloader tests, and 4
+archive-auditor tests passed; Ruff passed. Materializer tests assert that
+same-image hashes join different questions, holdout label fields are not
+read or materialized, and output cannot be written inside the repository. The
+first full-source audit attempt rejected two blank crowd responses. Inspection
+found exactly
 two such records and no malformed answer keys or confidence labels; the
 validator was corrected to preserve blank upstream answers. A regression test
 now fails if the split builder accesses answer-label fields for any holdout
