@@ -1,3 +1,16 @@
+**2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
+training coverage from 2 to 4 unique capture points per object (400 train / 100
+validation objects; 1,600 train and 400 validation points), leaving the source,
+object split, encoders, lens, optimizer, steps, and selector unchanged. The
+selected 4-point checkpoint improved matched-validation macro NLL by 0.152 and
+Brier by 0.0043; the +0.26 pp Accuracy difference was uncertain (object-cluster
+95% CI −0.28 to +0.81 pp). Absolute 100-way accuracy remained 2.40% (1% chance),
+and both runs still overfit after step 20. More samples help probability quality
+slightly, but do not solve task transfer; the data/label/task design remains the
+main issue. A BERT text path is worth a separate, source-disjoint task, but
+cannot fix this image/audio/tactile task. Evaluation data remained unopened.
+See [matched comparison](docs/pretrained_reuse/R2_XCAPTURE_PATH_A_FOUR_POINT_RESULT_20261129.md).
+
 **2026-11-28 R2 X-Capture Path A result:** On 400 train / 100 validation
 object groups (two capture points each), a 180,225-parameter frozen-feature
 cross-sensory lens completed 1,000 CPU updates. Best validation macro NLL was
@@ -6,8 +19,8 @@ accuracy reached 98.83% while validation NLL worsened from 4.61 to 6.28 by the
 final step. This indicates severe overfitting and weak transfer for this
 object-identity retrieval formulation, not a ceiling for multimodal Decision
 models. Evaluation media remained unopened. Define an observable, useful task
-and improve the data/label design before another fit; BERT is text-only and is
-not relevant to this image/audio/tactile experiment. See
+and improve the data/label design before another fit. BERT is a separate
+text-only avenue, not a remedy for this image/audio/tactile experiment. See
 [`R2_XCAPTURE_PATH_A_RESULT_20261128.md`](docs/pretrained_reuse/R2_XCAPTURE_PATH_A_RESULT_20261128.md).
 
 **2026-11-28 R2 X-Capture frozen-feature runtime smoke:** On the frozen
