@@ -52,6 +52,9 @@ question, different images, different answers), but COCO image-use rights are
 not established for product-directed training; keep it unadmitted until they
 are resolved. See
 [`R2_VQA_V2_COMPLEMENTARY_PAIR_FOLLOWUP_20261129.md`](docs/pretrained_reuse/R2_VQA_V2_COMPLEMENTARY_PAIR_FOLLOWUP_20261129.md).
+The larger GQA and native four-choice Visual7W sets are also screened but
+remain unadmitted because annotation and/or source-image rights are unclear;
+see [`R2_IMAGE_QA_DATA_LEADS_20261129.md`](docs/pretrained_reuse/R2_IMAGE_QA_DATA_LEADS_20261129.md).
 
 **2026-11-28 R2 X-Capture Path A result:** On 400 train / 100 validation
 object groups (two capture points each), a 180,225-parameter frozen-feature
