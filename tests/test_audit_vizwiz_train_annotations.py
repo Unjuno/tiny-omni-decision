@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from scripts.audit_vizwiz_train_annotations import (
+    _answerability_vote_summary,
     _assign_question_groups,
     audit_train_annotations,
     load_train_json,
@@ -37,6 +38,26 @@ def test_normalize_question_uses_nfkc_casefold_and_whitespace() -> None:
     assert normalize_text("  ＦＯＯ   Bar\n") == "foo bar"
 
 
+def test_answerability_summary_uses_crowd_votes_without_returning_text() -> None:
+    answers = [
+        {"answer": "unanswerable", "answer_confidence": "yes"}
+        for _ in range(6)
+    ] + [
+        {"answer": "book", "answer_confidence": "yes"}
+        for _ in range(4)
+    ]
+    assert _answerability_vote_summary(0, answers) == (6, "agree")
+    assert _answerability_vote_summary(1, answers) == (6, "conflict")
+    tie_answers = [
+        {"answer": "unanswerable", "answer_confidence": "yes"}
+        for _ in range(5)
+    ] + [
+        {"answer": "book", "answer_confidence": "yes"}
+        for _ in range(5)
+    ]
+    assert _answerability_vote_summary(0, tie_answers) == (5, "tie")
+
+
 def test_question_group_split_is_deterministic_and_disjoint() -> None:
     rows = _fixture_rows()
     assignments, counts = _assign_question_groups(rows)
@@ -44,17 +65,50 @@ def test_question_group_split_is_deterministic_and_disjoint() -> None:
 
     assert _assign_question_groups(rows) == (assignments, counts)
     assert repeated == "train"
-    assert set(assignments.values()) == {"train", "validation", "sealed_audit"}
+    assert set(assignments.values()) == {"train", "validation", "source_holdout"}
     assert sum(counts.values()) == len(rows)
 
 
-def test_split_assignment_does_not_depend_on_labels() -> None:
+def test_audit_group_assignment_does_not_depend_on_labels() -> None:
     rows = _fixture_rows()
     changed = copy.deepcopy(rows)
     for row in changed:
         row["answerable"] = 0
         row["answer_type"] = "unanswerable"
-    assert _assign_question_groups(rows) == _assign_question_groups(changed)
+    original, _ = _assign_question_groups(rows)
+    relabeled, _ = _assign_question_groups(changed)
+    original_audit = {
+        question for question, split in original.items() if split == "source_holdout"
+    }
+    relabeled_audit = {
+        question for question, split in relabeled.items() if split == "source_holdout"
+    }
+    assert original_audit
+    assert original_audit == relabeled_audit
+
+
+def test_audit_label_fields_are_never_accessed() -> None:
+    rows = _fixture_rows()
+    assignments, _ = _assign_question_groups(rows)
+    audit_questions = {
+        question for question, split in assignments.items() if split == "source_holdout"
+    }
+
+    class AuditProtectedRow(dict):
+        def __getitem__(self, key):
+            if key in {"answerable", "answer_type", "answers"}:
+                raise AssertionError("source-holdout label field was accessed")
+            return super().__getitem__(key)
+
+    protected = [
+        AuditProtectedRow(row)
+        if normalize_text(row["question"]) in audit_questions
+        else row
+        for row in rows
+    ]
+    receipt = audit_train_annotations(protected, "e" * 64)
+    assert receipt["split_integrity"]["source_holdout_labels_in_current_receipt"] is False
+    assert receipt["split_integrity"]["eligible_as_blind_sealed_audit"] is False
 
 
 def test_audit_reports_zero_question_and_image_overlap_without_sealed_labels() -> None:
@@ -65,9 +119,10 @@ def test_audit_reports_zero_question_and_image_overlap_without_sealed_labels() -
     assert receipt["split_integrity"] == {
         "normalized_question_overlap": 0,
         "image_reference_overlap": 0,
-        "sealed_audit_labels_summarized": False,
+        "source_holdout_labels_in_current_receipt": False,
+        "eligible_as_blind_sealed_audit": False,
     }
-    assert "answerable_counts" not in receipt["splits"]["sealed_audit"]
+    assert "answerable_counts" not in receipt["splits"]["source_holdout"]
     assert sum(split["rows"] for split in receipt["splits"].values()) == len(rows)
 
 

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_SEED = "vizwiz-train-question-group-seed17-v1"
-SPLIT_FRACTIONS = {"train": 0.70, "validation": 0.15, "sealed_audit": 0.15}
+SPLIT_FRACTIONS = {"train": 0.70, "validation": 0.15, "source_holdout": 0.15}
 ANSWER_TYPES = {"other", "yes/no", "number", "unanswerable"}
 ANSWER_CONFIDENCE = {"yes", "maybe", "no"}
 PINNED_TRAIN_SHA256 = "f0725d0dfa790c48ee27fc3884a2a5d39dd79594da7b40a3a02e0612614ab351"
@@ -33,60 +33,147 @@ def _ordered_ids_hash(image_ids: list[str]) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def _answerability_vote_summary(
+    answerable: int, answers: list[dict[str, Any]]
+) -> tuple[int, str]:
+    """Summarize crowd agreement with the publisher binary label, without text."""
+    unanswerable_votes = sum(
+        normalize_text(answer["answer"]) == "unanswerable" for answer in answers
+    )
+    if unanswerable_votes == 5:
+        agreement = "tie"
+    elif (answerable == 0 and unanswerable_votes > 5) or (
+        answerable == 1 and unanswerable_votes < 5
+    ):
+        agreement = "agree"
+    else:
+        agreement = "conflict"
+    return unanswerable_votes, agreement
+
+
 def _assign_question_groups(
     rows: list[dict[str, Any]], seed: str = DEFAULT_SEED
 ) -> tuple[dict[str, str], dict[str, int]]:
-    """Assign whole normalized-question groups to 70/15/15 splits.
+    """Assign groups to an audit split without labels, then balance train/val.
 
-    The largest repeated question group is fixed to train first so it cannot
-    dominate validation or sealed audit. Remaining groups are placed by a
-    deterministic size-balancing rule. Labels are never consulted.
+    Audit group selection uses only normalized question, seed, and group size.
+    The largest question group is kept in train. Labels from non-audit rows
+    are used only to balance train versus validation prevalence.
     """
-    groups: dict[str, list[str]] = defaultdict(list)
+    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         question = normalize_text(row["question"])
-        groups[question].append(row["image"])
+        groups[question].append(row)
 
     if not groups:
         raise ValueError("training annotations contain no question groups")
 
-    ordered = sorted(
-        groups.items(),
-        key=lambda item: (-len(item[1]), _digest(f"{seed}\0{item[0]}")),
+    largest_question = min(
+        groups,
+        key=lambda question: (
+            -len(groups[question]),
+            _digest(f"{seed}\0largest\0{question}"),
+        ),
     )
     total_rows = len(rows)
+    audit_target = SPLIT_FRACTIONS["source_holdout"] * total_rows
+    audit_questions: set[str] = set()
+    audit_rows = 0
+    audit_order = sorted(
+        (question for question in groups if question != largest_question),
+        key=lambda question: _digest(f"{seed}\0source_holdout\0{question}"),
+    )
+    for question in audit_order:
+        group_size = len(groups[question])
+        if abs(audit_rows + group_size - audit_target) < abs(audit_rows - audit_target):
+            audit_questions.add(question)
+            audit_rows += group_size
+
+    if not audit_questions and audit_order:
+        selected = min(
+            audit_order,
+            key=lambda question: (
+                abs(len(groups[question]) - audit_target),
+                _digest(f"{seed}\0source_holdout\0{question}"),
+            ),
+        )
+        audit_questions.add(selected)
+        audit_rows = len(groups[selected])
+
+    train_validation = [
+        question for question in groups if question not in audit_questions
+    ]
+    train_validation_rows = sum(len(groups[question]) for question in train_validation)
+    train_fraction = SPLIT_FRACTIONS["train"] / (
+        SPLIT_FRACTIONS["train"] + SPLIT_FRACTIONS["validation"]
+    )
+    validation_fraction = 1.0 - train_fraction
     target_rows = {
-        split: fraction * total_rows
-        for split, fraction in SPLIT_FRACTIONS.items()
+        "train": train_validation_rows * train_fraction,
+        "validation": train_validation_rows * validation_fraction,
     }
-    counts = Counter({"train": len(ordered[0][1])})
-    assignments = {ordered[0][0]: "train"}
+    group_positive = {
+        question: sum(row["answerable"] == 1 for row in groups[question])
+        for question in train_validation
+    }
+    positive_total = sum(group_positive.values())
+    negative_total = train_validation_rows - positive_total
+    target_positive = {
+        "train": positive_total * train_fraction,
+        "validation": positive_total * validation_fraction,
+    }
+    target_negative = {
+        "train": negative_total * train_fraction,
+        "validation": negative_total * validation_fraction,
+    }
+    row_counts: Counter[str] = Counter()
+    positive_counts: Counter[str] = Counter()
+    assignments = {question: "source_holdout" for question in audit_questions}
+    assignments[largest_question] = "train"
+    row_counts["train"] = len(groups[largest_question])
+    positive_counts["train"] = sum(
+        row["answerable"] == 1 for row in groups[largest_question]
+    )
 
-    for question, image_ids in ordered[1:]:
-        group_size = len(image_ids)
+    for question in sorted(
+        (item for item in train_validation if item != largest_question),
+        key=lambda item: (-len(groups[item]), _digest(f"{seed}\0train_val\0{item}")),
+    ):
+        size = len(groups[question])
+        positives = group_positive[question]
 
-        def cost(candidate: str, size: int = group_size) -> float:
-            return sum(
-                (
-                    (
-                        counts[split]
-                        + (size if split == candidate else 0)
-                        - target_rows[split]
-                    )
-                    / target_rows[split]
+        def cost(candidate: str, group_size: int = size, group_positive: int = positives) -> float:
+            score = 0.0
+            for split in ("train", "validation"):
+                candidate_rows = row_counts[split] + (
+                    group_size if split == candidate else 0
                 )
-                ** 2
-                for split in SPLIT_FRACTIONS
-            )
+                candidate_positive = positive_counts[split] + (
+                    group_positive if split == candidate else 0
+                )
+                candidate_negative = candidate_rows - candidate_positive
+                score += ((candidate_rows - target_rows[split]) / max(target_rows[split], 1)) ** 2
+                score += (
+                    (candidate_positive - target_positive[split])
+                    / max(target_positive[split], 1)
+                ) ** 2
+                score += (
+                    (candidate_negative - target_negative[split])
+                    / max(target_negative[split], 1)
+                ) ** 2
+            return score
 
         selected = min(
-            SPLIT_FRACTIONS,
+            ("train", "validation"),
             key=lambda split: (cost(split), _digest(f"{seed}\0{split}\0{question}")),
         )
         assignments[question] = selected
-        counts[selected] += group_size
+        row_counts[selected] += size
+        positive_counts[selected] += positives
 
-    return assignments, dict(counts)
+    counts = dict(row_counts)
+    counts["source_holdout"] = audit_rows
+    return assignments, counts
 
 
 def audit_train_annotations(rows: list[dict[str, Any]], source_sha256: str) -> dict[str, Any]:
@@ -112,38 +199,27 @@ def audit_train_annotations(rows: list[dict[str, Any]], source_sha256: str) -> d
         "train": Counter(),
         "validation": Counter(),
     }
+    crowd_unanswerable_vote_counts: dict[str, Counter[int]] = {
+        "train": Counter(),
+        "validation": Counter(),
+    }
+    crowd_label_agreement: dict[str, Counter[str]] = {
+        "train": Counter(),
+        "validation": Counter(),
+    }
 
     for index, row in enumerate(rows):
-        required = {"image", "question", "answers", "answer_type", "answerable"}
+        required = {"image", "question"}
         missing = required - row.keys()
         if missing:
             raise ValueError(f"row {index} is missing required fields")
 
         image = row["image"]
         question = row["question"]
-        answerable = row["answerable"]
-        answer_type = row["answer_type"]
-        answers = row["answers"]
         if not isinstance(image, str) or not image.strip():
             raise ValueError(f"row {index} has an empty image reference")
         if not isinstance(question, str) or not normalize_text(question):
             raise ValueError(f"row {index} has an empty question")
-        if answerable not in (0, 1):
-            raise ValueError(f"row {index} has a non-binary answerability label")
-        if answer_type not in ANSWER_TYPES:
-            raise ValueError(f"row {index} has an unknown answer type")
-        if (answer_type == "unanswerable") != (answerable == 0):
-            raise ValueError(f"row {index} has inconsistent answerability fields")
-        if not isinstance(answers, list) or len(answers) != 10:
-            raise ValueError(f"row {index} must contain exactly ten human answers")
-        for answer in answers:
-            if (
-                not isinstance(answer, dict)
-                or not isinstance(answer.get("answer"), str)
-                or answer.get("answer_confidence") not in ANSWER_CONFIDENCE
-            ):
-                raise ValueError(f"row {index} contains a malformed human answer")
-
         image_ids.append(image)
         question_groups[normalize_text(question)].append(row)
 
@@ -164,10 +240,33 @@ def audit_train_annotations(rows: list[dict[str, Any]], source_sha256: str) -> d
         for row in group_rows:
             split_ids[split].append(row["image"])
             if split in answerable_counts:
-                answerable_counts[split][row["answerable"]] += 1
-                answer_type_counts[split][row["answer_type"]] += 1
+                answerable = row.get("answerable")
+                answer_type = row.get("answer_type")
+                answers = row.get("answers")
+                if type(answerable) is not int or answerable not in (0, 1):
+                    raise ValueError("non-audit rows must have a binary answerability label")
+                if answer_type not in ANSWER_TYPES:
+                    raise ValueError("non-audit rows have an unknown answer type")
+                if (answer_type == "unanswerable") != (answerable == 0):
+                    raise ValueError("non-audit answerability fields are inconsistent")
+                if not isinstance(answers, list) or len(answers) != 10:
+                    raise ValueError("non-audit rows must contain exactly ten human answers")
+                for answer in answers:
+                    if (
+                        not isinstance(answer, dict)
+                        or not isinstance(answer.get("answer"), str)
+                        or answer.get("answer_confidence") not in ANSWER_CONFIDENCE
+                    ):
+                        raise ValueError("non-audit row contains a malformed human answer")
+                answerable_counts[split][answerable] += 1
+                answer_type_counts[split][answer_type] += 1
+                unanswerable_votes, agreement = _answerability_vote_summary(
+                    answerable, answers
+                )
+                crowd_unanswerable_vote_counts[split][unanswerable_votes] += 1
+                crowd_label_agreement[split][agreement] += 1
                 vote_confidence_counts[split].update(
-                    answer["answer_confidence"] for answer in row["answers"]
+                    answer["answer_confidence"] for answer in answers
                 )
 
     assigned = set(assignments.values())
@@ -181,8 +280,8 @@ def audit_train_annotations(rows: list[dict[str, Any]], source_sha256: str) -> d
     image_sets = {split: set(ids) for split, ids in split_ids.items()}
     split_pairs = (
         ("train", "validation"),
-        ("train", "sealed_audit"),
-        ("validation", "sealed_audit"),
+        ("train", "source_holdout"),
+        ("validation", "source_holdout"),
     )
     media_overlap = sum(
         len(image_sets[left] & image_sets[right]) for left, right in split_pairs
@@ -210,6 +309,14 @@ def audit_train_annotations(rows: list[dict[str, Any]], source_sha256: str) -> d
                     "human_vote_confidence_counts": dict(
                         sorted(vote_confidence_counts[split].items())
                     ),
+                    "crowd_unanswerable_vote_count_histogram": {
+                        str(count): crowd_unanswerable_vote_counts[split][count]
+                        for count in range(11)
+                    },
+                    "crowd_strict_majority_label_check": {
+                        key: crowd_label_agreement[split][key]
+                        for key in ("agree", "conflict", "tie")
+                    },
                 }
             )
         else:
@@ -224,7 +331,8 @@ def audit_train_annotations(rows: list[dict[str, Any]], source_sha256: str) -> d
         "seed": DEFAULT_SEED,
         "split_policy": (
             "normalized-question-grouped 70/15/15; largest group fixed to train; "
-            "deterministic row-count balancing; no labels used for assignment"
+            "seeded size-only audit holdout; label-stratified train/validation "
+            "assignment at normalized-question-group level"
         ),
         "record_count": len(rows),
         "unique_image_references": len(set(image_ids)),
@@ -235,7 +343,8 @@ def audit_train_annotations(rows: list[dict[str, Any]], source_sha256: str) -> d
         "split_integrity": {
             "normalized_question_overlap": question_overlap,
             "image_reference_overlap": media_overlap,
-            "sealed_audit_labels_summarized": False,
+            "source_holdout_labels_in_current_receipt": False,
+            "eligible_as_blind_sealed_audit": False,
         },
         "splits": split_summary,
     }
