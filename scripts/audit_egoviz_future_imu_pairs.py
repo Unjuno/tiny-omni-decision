@@ -94,8 +94,8 @@ def build_future_imu_pairs(
     values = np.asarray(imu_windows)
     if values.ndim != 3 or values.shape[0] == 0:
         raise ValueError("IMU windows must have shape [window, channel, time]")
-    if not np.issubdtype(values.dtype, np.number) or not np.isfinite(values).all():
-        raise ValueError("IMU windows must be numeric and finite")
+    if not np.issubdtype(values.dtype, np.number):
+        raise ValueError("IMU windows must be numeric")
     if gap_ns < 0:
         raise ValueError("gap_ns must be nonnegative")
 
@@ -107,6 +107,8 @@ def build_future_imu_pairs(
         chunk_id = str(row["chunk_id"])
         interval_start, interval_end = row["query_interval_ns"]
         current_index = row["candidate_window_indices"][row["target_option_index"]]
+        if not np.isfinite(values[current_index]).all():
+            raise ValueError(f"current train IMU window for {row['sample_id']} must be finite")
         future_start = interval_end + gap_ns
         future_row = by_window.get((chunk_id, future_start))
         if future_row is None:
@@ -123,12 +125,8 @@ def build_future_imu_pairs(
             raise ValueError("future IMU target is present among the decision candidates")
         if current_index == future_index:
             raise ValueError("future target reuses the current input IMU window")
-        if (
-            not np.isfinite(values[current_index]).all()
-            or not np.isfinite(values[future_index]).all()
-        ):
-            excluded["nonfinite_window"] += 1
-            continue
+        if not np.isfinite(values[future_index]).all():
+            raise ValueError(f"future train IMU window for {row['sample_id']} must be finite")
         future_indices.add(future_index)
         pairs.append(
             {
@@ -187,6 +185,8 @@ def audit_files(train_path: Path, imu_path: Path, output_path: Path) -> dict[str
         ),
         "source_split_used": "train only",
         "development_or_evaluation_rows_loaded": False,
+        "nontrain_raw_window_values_scanned": False,
+        "finite_value_checks": "current/future windows referenced by source-train pairs only",
         "model_loaded_or_trained": False,
         "sealed_audit_accessed": False,
         "input_sha256": {

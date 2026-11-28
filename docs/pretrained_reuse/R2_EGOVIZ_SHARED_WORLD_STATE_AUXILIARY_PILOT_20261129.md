@@ -110,7 +110,9 @@ Hashes:
 | `imu-windows.npy` | `26e31282046ec47ff358ba0c18d1e46650fb78d03868186ff239b43f8f206554` |
 | `video-features.npz` | `17b14afdfef6255a11662cd5989732ef4a15a11bdea737f4b8582f233dc9b28c` |
 | `sensor-features.npz` | `4c2201b13403ce5f395591b876fdd78ae9b3a99cff7898556eaa3694f28af431` |
-| Future-pair audit JSON | `5c173e1d04e9dad833f28b277188c3a991ba40596451be99bd4c349647b97ca5` |
+| Pair audit JSON consumed by the model run | `5c173e1d04e9dad833f28b277188c3a991ba40596451be99bd4c349647b97ca5` |
+| Pair content hash | `056ec3ba9d75d5a70e51862956c7e96ed009a247506e2a939aa76dc06c5ff45d` |
+| Hardened train-only re-audit JSON | `69aa6dfcc847ad963e240802929ca94366851b75956c1e81d867d90ec10f8012` |
 | Out-of-fold result JSON | `18eac223f1a9d40037db7fe012fd01f3f6ec48e7de981cb0398cc1d8558e9152` |
 
 For the valid run, the feature loader materialized 677 train video rows and 773
@@ -118,7 +120,17 @@ sensor windows needed by the train candidates/future targets. It streamed and
 discarded non-selected NPZ rows without constructing their NumPy feature
 tensors. The development feature rows materialized count is zero. No
 development labels, sealed audit, media, or pretrained checkpoint were loaded
-or evaluated.
+or scored.
+
+Access nuance: the initial pair-audit script used by the model run called a
+finite-value check over the entire shared 1,080-window raw IMU array. That scan
+read development-associated sensor values for validation only, although no
+development labels or examples entered pairing, fitting, or scoring. Do not
+describe the original audit as having zero development-side raw-data access.
+The hardened audit script now checks finiteness only for current/future
+windows referenced by source-train rows. Its separate re-audit produced the
+same pair-content hash (`056ec3…`) and 677 pairs. The model run used the earlier
+JSON file, whose exact hash is listed above.
 
 The cached feature archive's exact encoder checkpoint revisions and licenses
 are not recoverable from the merged cache report alone (`runner_sha256` is
@@ -136,10 +148,12 @@ the synthetic timestamp-matching target into a trusted natural Decision label.
 
 - Source branch/commit: `codex/r2-egoviz-future-imu-20261129`,
   `583853d6bea34f3da424c8b8e7adfcd8e8e84af6`.
-- Runner SHA-256: `audit_egoviz_future_imu_pairs.py`
+- Runner SHA-256 at model-run time: `audit_egoviz_future_imu_pairs.py`
   `2175c6c4878df0bf156ffed4ce9b95046a872444967fbdddf7630b0a6d03d602`;
   `fit_egoviz_fusion_auxiliary_cv.py`
   `c050338c3095851c533a56c646ec834f5ba4c93a054c5c61d83c02c4e8687996`.
+- The hardened train-only pair-audit runner is now
+  `3c047b70e0101dd0eca242064ea0afac7f934705884747a17abdfa56967121e9`.
 - Valid command: `python scripts/fit_egoviz_fusion_auxiliary_cv.py --train
   C:\CodexArtifacts\egoviz-train-coverage-merged-20261030-attempt-01\train-samples.jsonl
   --imu-windows C:\CodexArtifacts\egoviz-train-coverage-merged-20261030-attempt-01\imu-windows.npy

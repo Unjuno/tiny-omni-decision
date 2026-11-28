@@ -55,8 +55,19 @@ def test_rejects_nonfinite_sensor_target() -> None:
     windows = np.zeros((20, 6, 8), dtype=np.float32)
     windows[1, 0, 0] = np.nan
 
-    with pytest.raises(ValueError, match="numeric and finite"):
+    with pytest.raises(ValueError, match="future train IMU window.*must be finite"):
         build_future_imu_pairs(rows, windows)
+
+
+def test_ignores_unreferenced_nonfinite_windows() -> None:
+    rows = [_row("s0", 0, 0), _row("s2", 2_000_000_000, 1)]
+    windows = np.zeros((20, 6, 8), dtype=np.float32)
+    windows[19, 0, 0] = np.nan
+
+    pairs, summary = build_future_imu_pairs(rows, windows)
+
+    assert len(pairs) == 1
+    assert summary["future_pairs"] == 1
 
 
 def test_rejects_cross_group_future_mapping() -> None:
