@@ -7,7 +7,10 @@ group size concentration diagnostic gives a row-weighted effective group count
 of 40.3; a 70/30 data-only alternative gives 57.2 and retains 14,366 train
 rows. Select the final split once after exact image-byte grouping and before
 fitting. The pinned 11.3 GB train-image archive is still downloading. Visual
-label observability and matched image/question controls remain open. No model was trained;
+label observability and matched image/question controls remain open. The
+publisher's privacy-obfuscated filename range extends five IDs beyond the 523
+matching train annotation rows; exact archive membership must resolve this
+before split admission. No model was trained;
 publisher validation/test annotations remain unopened. Internal validation is
 not blind because train-label aggregates were inspected. See
 [preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md).

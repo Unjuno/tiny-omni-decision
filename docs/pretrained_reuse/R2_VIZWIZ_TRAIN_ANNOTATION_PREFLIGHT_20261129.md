@@ -19,6 +19,15 @@ for identity duplicates, split integrity, and whether the visible content
 supports the binary labels. We will keep the photos local and never include
 sample images in reports.
 
+The publisher page names `VizWiz_train_00023431.jpg` through
+`VizWiz_train_00023958.jpg` as images with private information obfuscated using
+the ImageNet mean. The pinned train annotations contain 523 records in that
+range, IDs 23431–23953; IDs 23954–23958 are absent from `train.json`. Of those
+523 annotated records, 141 have `answerable=0` and 382 have `answerable=1`.
+No images were opened for this check. Treat the five-name discrepancy as
+unresolved until the pinned train archive's exact member set is audited; do not
+silently invent annotation rows or assume the archive omits those names.
+
 ## Source integrity and scope
 
 - Read only the official publisher `train.json`; publisher validation and test
