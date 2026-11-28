@@ -11,8 +11,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-DEFAULT_SEED = "vizwiz-train-source-group-seed17-v2"
-SPLIT_FRACTIONS = {"train": 0.85, "validation": 0.15}
+DEFAULT_SEED = "vizwiz-train-source-group-seed17-v3"
+SPLIT_FRACTIONS = {"train": 0.75, "validation": 0.25}
 ANSWER_TYPES = {"other", "yes/no", "number", "unanswerable"}
 ANSWER_CONFIDENCE = {"yes", "maybe", "no"}
 PINNED_TRAIN_SHA256 = "f0725d0dfa790c48ee27fc3884a2a5d39dd79594da7b40a3a02e0612614ab351"
@@ -110,7 +110,7 @@ def _assign_source_groups(
     seed: str = DEFAULT_SEED,
     image_identity_sha256: dict[str, str] | None = None,
 ) -> tuple[dict[str, str], dict[str, int], dict[str, str]]:
-    """Keep connected question/media groups intact in a stratified 85/15 split."""
+    """Keep connected question/media groups intact in a stratified 75/25 split."""
     groups = _source_groups(rows, image_identity_sha256)
     if not groups:
         raise ValueError("training annotations contain no source groups")
@@ -384,7 +384,7 @@ def audit_train_annotations(
         "image_identity_manifest_sha256": identity_manifest_sha256,
         "seed": DEFAULT_SEED,
         "split_policy": (
-            "85/15 connected source groups; question strings and, when supplied, "
+            "75/25 connected source groups; question strings and, when supplied, "
             "exact image SHA-256 identities are kept together; largest group fixed to "
             "train; label-stratified train/validation assignment"
         ),

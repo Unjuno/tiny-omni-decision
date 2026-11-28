@@ -40,8 +40,13 @@ question string occurs in 2,965 rows. Every row contains ten answer records.
 Two answer strings are blank; these upstream records are preserved rather than
 silently discarded. Their text was not printed.
 
-A fixed seed-17 assignment places every publisher-train record in exactly one
-of train (85%) or internal validation (15%). Connected groups join equal
+The first fixed seed-17 85/15 row-target preview put only 142 normalized
+question groups into validation because group sizes are highly skewed. Before
+any model fit, a revised seed-17 75/25 row-target preview increased the
+validation group count to 961 while retaining 15,392 train records. This is a
+data-split design adjustment, not a model result. The current assignment places
+every publisher-train record in exactly one of train (75%) or internal
+validation (25%). Connected groups join equal
 normalized questions and, once image hashes are available, equal exact media
 identities. The largest group is fixed to train; remaining groups are
 deterministically assigned using answerability labels to balance rows and class
@@ -50,45 +55,46 @@ is not yet checked:
 
 | Split | Rows | Question groups | Answerable | Unanswerable | Largest question group |
 |---|---:|---:|---:|---:|---:|
-| Train | 17,339 | 9,870 | 12,629 | 4,710 | 2,965 |
-| Internal validation | 3,184 | 142 | 2,362 | 822 | 411 |
+| Train | 15,392 | 9,051 | 11,243 | 4,149 | 2,965 |
+| Internal validation | 5,131 | 961 | 3,748 | 1,383 | 411 |
 
 Exact normalized-question overlap is zero, and image-reference overlap is
-zero. Train and internal-validation positive rates are 72.84% and 74.18%.
-Validation has only 142 distinct normalized question groups despite 3,184
-rows, so question-group uncertainty should be reported; this split is for
-model selection and is not a sealed audit.
+zero. Train and internal-validation positive rates are 73.04% and 73.05%.
+The revision increases validation question groups from 142 to 961 (6.8x) and
+uses 1,947 fewer rows for training than the 85/15 preview. This leaves 15,392
+training rows / 9,051 question groups. Model-selection uncertainty must still
+be grouped by question and, after image hashing, by connected media identity.
+This split is for development, not a sealed audit.
 
 On train and validation rows, the publisher's binary `answerable` label agrees
 with a strict majority of the ten crowd responses (counting the exact
-normalized response `unanswerable`) on 16,427/16,481 non-tie train rows and
-3,049/3,050 non-tie validation rows. The remaining rows are 54/1 strict
-majority conflicts and 858/134 exact 5-to-5 ties. This is a descriptive
+normalized response `unanswerable`) on 14,596/14,642 non-tie train rows and
+4,880/4,889 non-tie validation rows. The remaining rows are 46/9 strict
+majority conflicts and 750/242 exact 5-to-5 ties. This is a descriptive
 cross-check of the same source annotations, not independent adjudication.
 
-Using only the train positive rate (0.72836) as a constant score gives the
+Using only the train positive rate (0.73044) as a constant score gives the
 following non-visual validation baseline:
 
 | Baseline | Accuracy | Average Precision | NLL | Brier | ECE-15 |
 |---|---:|---:|---:|---:|---:|
-| Constant train prevalence; predicts answerable for every row | 0.7418 | 0.7418 | 0.5716 | 0.1917 | 0.0135 |
+| Constant train prevalence; predicts answerable for every row | 0.7305 | 0.7305 | 0.5828 | 0.1969 | 0.00002 |
 
-The official task reports Average Precision for answerability. The internal
-validation prevalence differs from train, so this constant predictor's ECE is
-not artificially near zero; it remains only a prevalence baseline and not
-example-level calibration evidence. A candidate must beat it on AP/NLL and
+The official task reports Average Precision for answerability. Label
+stratification makes this constant predictor's ECE near zero by construction;
+it is not example-level calibration evidence. A candidate must beat it on AP/NLL and
 show improvement over question-only and shuffled-image controls before image
 use is considered useful.
 
-The current question-only receipt records split image-ID hashes and explicitly
-marks media identity as unchecked. Its SHA-256 is
-`5eb97c7c93ba2fb91bbdad638ee0ec7d7b29fa8ee91adec7ecd851e39bfa8e94`.
+The current question-only 75/25 receipt records split image-ID hashes and
+explicitly marks media identity as unchecked. Its SHA-256 is
+`0e960b427ff66e3032194656b06daef9f18bf8df07d72c61063ad0c568f9ff09`.
 The local copy is
-`D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-85-15-question-only-v2.json`.
-The previous 70/15/15 question-group preview remains in the artifact directory
-as a superseded historical receipt; no model used either split. A prior source
-survey summarized aggregate train labels, so the internal validation is not a
-blind audit.
+`D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-75-25-question-only-v3.json`.
+The earlier 85/15 and 70/15/15 previews remain in the artifact directory as
+superseded historical receipts; no model used any of these splits. A prior
+source survey summarized aggregate train labels, so the internal validation is
+not a blind audit.
 The official publisher validation annotations and images remain unopened and
 are the only identified candidate for a project-sealed final audit. Before
 model fitting, verify asset and normalized-question identity overlap using
@@ -112,7 +118,7 @@ It has not run against real images because the pinned archive is incomplete.
 ```powershell
 python -m scripts.audit_vizwiz_train_annotations `
   --train-json 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train.json' `
-  --output 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-source-groups-v2.json'
+  --output 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-75-25-question-only-v3.json'
 ```
 
 The output path is exclusive and must not already exist. Focused verification:
@@ -123,23 +129,25 @@ exactly once, and output cannot be written inside the repository. The
 first full-source audit attempt rejected two blank crowd responses. Inspection
 found exactly
 two such records and no malformed answer keys or confidence labels; the
-validator was corrected to preserve blank upstream answers. A regression test
-now fails if the split builder accesses answer-label fields for any holdout
-group. No raw question, answer, or image content is included in the receipt or
-this report.
+validator was corrected to preserve blank upstream answers. Regression tests
+check deterministic grouped assignment, disjoint splits, and use of every
+publisher-train record exactly once. No raw question, answer, or image content
+is included in the receipt or this report.
 
 ## Image archive acquisition preflight
 
 The official training-image URL was rechecked with HTTP HEAD and three exact
 8 MiB byte-range samples. The pinned response was 11,298,421,598 bytes,
 ETag `"2a1703b5e-59afdc1e58080"`, last modified 2019-12-31. All samples
-matched their requested ranges and ETag. Aggregate throughput was 0.535
-MiB/s. At the latest live check on 2026-11-29 05:21 JST, the pinned image
-archive partial was 1,002,438,656/11,298,421,598 bytes (8.87%) and its
-downloader PID was active. The measured recent transfer rate was 0.667 MiB/s,
-with an approximate 4.09 hours remaining. The parallel IntPhys shard-3
-transfer was also active at 23,162,355,393 bytes. These transfers are not
-complete or verified datasets.
+matched their requested ranges and ETag. Three range probes averaged 0.538
+MiB/s. At the latest live check on 2026-11-29 05:59 JST, the train-image
+archive partial was 2,523,922,432/11,298,421,598 bytes (22.34%) and downloader
+PID 166376 was running. Average end-to-end throughput since its 04:58 start
+was about 0.65 MiB/s, implying approximately 3.5 hours remaining at that
+rate. The parallel IntPhys shard-3 transfer, PID 166084, was active at
+27,467,038,081 bytes. Orbitune PID 168044 was using the RTX 3080; no GPU work
+was launched or interrupted. These transfers are not complete or verified
+datasets.
 
 The new downloader uses `If-Match`, validates each byte range and total
 length, resumes without truncating valid partial bytes, and computes SHA-256
@@ -161,7 +169,7 @@ archive. No GPU is used.
    selection and never use publisher test annotations.
 2. Check image bytes for duplicate/near-duplicate identities and ensure those
    identities remain within one split.
-3. Materialize the media-grouped 85/15 train/validation split. Audit the
+3. Materialize the media-grouped 75/25 train/validation split. Audit the
    publisher validation media and normalized-content identities without
    accessing answer labels; reserve its labels for one post-selection audit.
 4. Review whether answerability is actually visible from the image, and compare

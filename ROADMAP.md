@@ -1,11 +1,12 @@
-**2026-11-29 R2 VizWiz answerability data gate:** The publisher-train-only
-question-group preview now assigns all 20,523 rows to an 85/15 internal
-train/validation split. It has 17,339 train rows and 3,184 validation rows;
-exact image-byte grouping is still pending, so this is not the final split.
-The pinned 11.3 GB train-image archive is still downloading. Visual label
-observability and matched image/question controls remain open. No model was
-trained; publisher validation/test annotations remain unopened. Internal
-validation is not blind because train-label aggregates were inspected. See
+**2026-11-29 R2 VizWiz answerability data gate:** A data-only comparison found
+the 85/15 row split had only 142 validation question groups. A revised 75/25
+question-group preview has 15,392 train rows / 9,051 groups and 5,131 internal
+validation rows / 961 groups, with zero normalized-question overlap. Exact
+image-byte grouping is pending, so this is not the final split. The pinned
+11.3 GB train-image archive is still downloading. Visual label observability
+and matched image/question controls remain open. No model was trained;
+publisher validation/test annotations remain unopened. Internal validation is
+not blind because train-label aggregates were inspected. See
 [preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md).
 
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
