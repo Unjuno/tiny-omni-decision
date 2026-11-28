@@ -9,11 +9,14 @@ teacher label. It is not yet admitted for model fitting. The 11.3 GB image
 archive was not downloaded, and image privacy, image-byte duplicates, visual
 label observability, and a frozen-feature baseline remain unverified.
 
-The source page declares CC BY 4.0 for the task data:
-<https://vizwiz.org/tasks-and-datasets/vqa/>. Because the images originate
-from blind users' real submissions, the image content needs a separate privacy
-and suitability review before use. The annotation license alone does not
-resolve that review.
+The source page describes the dataset as photos and questions submitted by
+blind users, declares CC BY 4.0, and states that questions do not ask about the
+private information obfuscated in a specified subset of images:
+<https://vizwiz.org/tasks-and-datasets/vqa/>. The dataset's stated license
+covers its task data, but we still need to check the downloaded image archive
+for identity duplicates, split integrity, and whether the visible content
+supports the binary labels. We will keep the photos local and never include
+sample images in reports.
 
 ## Source integrity and scope
 
@@ -36,30 +39,41 @@ question string occurs in 2,965 rows. Every row contains ten answer records.
 Two answer strings are blank; these upstream records are preserved rather than
 silently discarded. Their text was not printed.
 
-A fixed seed-17, normalized-question-grouped assignment places the largest
-question group in train, then greedily balances row counts to 70/15/15 without
-using labels. The resulting preview is:
+A fixed seed-17, normalized-question-grouped assignment first selects the
+source holdout using only group sizes and hashes, with the largest question
+group reserved for train. It does not access holdout label fields. The
+remaining groups are assigned to train and validation by a deterministic
+group-level stratification on answerability label, balancing both row counts
+and class prevalence. The resulting preview is:
 
 | Split | Rows | Question groups | Answerable | Unanswerable | Largest question group |
 |---|---:|---:|---:|---:|---:|
-| Train | 14,367 | 9,070 | 10,306 | 4,061 | 2,965 |
-| Validation | 3,078 | 471 | 2,397 | 681 | 286 |
-| Sealed-audit candidate | 3,078 | 471 | Not summarized | Not summarized | 411 |
+| Train | 14,337 | 7,950 | 10,536 | 3,801 | 2,965 |
+| Validation | 3,073 | 305 | 2,258 | 815 | 411 |
+| Source holdout | 3,113 | 1,757 | Not summarized | Not summarized | 286 |
 
 Exact normalized-question overlap is zero, and image-reference overlap is
-zero. The validation positive rate is 77.9%, versus 71.7% in train. This
-difference needs attention before model selection; the current assignment
-optimizes row counts and group isolation, not label prevalence. The large
+zero. Train and validation positive rates are 73.47% and 73.48%. The large
 train-only repeated-question group is a known consequence of preventing
-question-string leakage.
+question-string leakage; validation therefore contains 305 independent
+normalized-question groups rather than 3,073 independent question templates.
 
-The receipt records split image-ID hashes and does not summarize sealed-audit
-labels. Its SHA-256 is
-`e584d9bed0f54787642f2444254ff4cbc8942ca182a6e71ed66b1e98c4034235`.
+On train and validation rows, the publisher's binary `answerable` label agrees
+with a strict majority of the ten crowd responses (counting the exact
+normalized response `unanswerable`) on 13,611/13,653 non-tie train rows and
+2,921/2,923 non-tie validation rows. The remaining rows are 42/2 strict
+majority conflicts and 684/150 exact 5-to-5 ties. This is a descriptive
+cross-check of the same source annotations, not independent adjudication.
+
+The current receipt records split image-ID hashes and omits source-holdout
+answer labels. Its SHA-256 is
+`5c398e3c9c9295072647e1bed29b7d0991be3c9df66a94a8fec3bfd6dfb6c1c6`.
 This is a **split preview**, not a sealed dataset artifact: train, validation,
-and audit files have not yet been materialized into separately controlled
-locations. No model has loaded this split, and no sealed-audit metric has been
-computed.
+and holdout files have not been materialized separately. Also, an earlier
+train-source survey summarized overall label counts before the holdout was
+defined. Therefore the holdout is **not eligible as a blind sealed audit**;
+the final audit must come from untouched records that have not been inspected.
+No model has loaded this split, and no model metric has been computed.
 
 ## Reproduction and checks
 
@@ -68,23 +82,44 @@ Implementation: `scripts/audit_vizwiz_train_annotations.py`.
 ```powershell
 python -m scripts.audit_vizwiz_train_annotations `
   --train-json 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train.json' `
-  --output 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-receipt-v1.json'
+  --output 'D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-reproduction.json'
 ```
 
-Focused verification: 9 tests passed; Ruff passed. The first full-source audit
-attempt rejected two blank crowd responses. Inspection found exactly two such
-records and no malformed answer keys or confidence labels; the validator was
-corrected to preserve blank upstream answers. No raw question, answer, or image
-content is included in the receipt or this report.
+The output path is exclusive and must not already exist. Focused verification:
+13 annotation tests and 3 downloader tests passed; Ruff passed. The first full-source
+audit attempt rejected two blank crowd responses. Inspection found exactly
+two such records and no malformed answer keys or confidence labels; the
+validator was corrected to preserve blank upstream answers. A regression test
+now fails if the split builder accesses answer-label fields for any holdout
+group. No raw question, answer, or image content is included in the receipt or
+this report.
+
+## Image archive acquisition preflight
+
+The official training-image URL was rechecked with HTTP HEAD and three exact
+8 MiB byte-range samples. The pinned response was 11,298,421,598 bytes,
+ETag `"2a1703b5e-59afdc1e58080"`, last modified 2019-12-31. All samples
+matched their requested ranges and ETag. Aggregate throughput was 0.535
+MiB/s, giving a rough 5.6-hour transfer estimate. This is an estimate only;
+the full archive has not yet been downloaded.
+
+The new downloader uses `If-Match`, validates each byte range and total
+length, resumes without truncating valid partial bytes, and computes SHA-256
+after completion. The source does not publish a full-file checksum, so the
+strong ETag and length are the transfer pins; the resulting SHA-256 will be
+recorded as the local artifact identity. The three downloader tests cover
+resume and rejection of mismatched responses. The archive will go to a fresh
+D-drive attempt because C has less free space than the archive. No GPU is used.
 
 ## Next data gates
 
-1. Inspect image archive metadata and rights/privacy constraints before any
-   bulk image download; do not use publisher validation/test images or labels.
+1. Complete the pinned train-image download, then check ZIP integrity and
+   extract only its train images; do not use publisher validation/test images
+   or labels.
 2. Check image bytes for duplicate/near-duplicate identities and ensure those
    identities remain within one split.
-3. Materialize train and validation separately; keep the audit candidate
-   outside normal training inputs and freeze its hashes.
+3. Materialize train, validation, and source holdout separately; keep holdout
+   outside normal training inputs. Do not label it a sealed audit.
 4. Review whether answerability is actually visible from the image, and compare
    image-plus-question against question-only and shuffled-image controls.
 5. Only then test a pinned frozen image representation with a small readout.
