@@ -27,6 +27,11 @@ testing BERT further, first admit a new, source-grouped task; prefer compact
 BERT as the controlled text candidate and keep BERT-base as teacher/reference
 because its 110.7M parameters do not fit the entire multimodal budget. Details:
 [text data/BERT follow-up](docs/pretrained_reuse/R0_R2_TEXT_BERT_DATA_FOLLOWUP_20261129.md).
+The recent SoundActions v2 metadata audit found CC BY 4.0 terms but only 365
+recordings from one recorder, 31/365 `unknown` four-way labels, prior published
+five-fold use, and no demonstrated audio-video complementarity; it remains a
+screened development lead, not an admitted quality run. Its media was not
+downloaded. The same follow-up records this data-quality assessment.
 
 **2026-11-28 R2 X-Capture Path A result:** On 400 train / 100 validation
 object groups (two capture points each), a 180,225-parameter frozen-feature

@@ -39,6 +39,21 @@ comparison. Both refer to the already-exposed BANKING77 test cohort, and the
 source provides no speaker/session IDs. Treat the cohort as spent for any
 further model selection.
 
+## Additional data-first candidate check: SoundActions v2
+
+The separately inspected `codex/r2-soundactions-source-audit-20261128`
+branch (`f704a54a8bf82ab18ed873a9902a9098fea8cd3e`) screened the official
+CC BY 4.0 release metadata and labels without downloading media. It offers a
+potentially useful narrow audio/video development question, but is not a good
+next quality run: only 365 recordings are available, all are from one
+recordist, 31 four-way PerceptionType labels are `unknown` and only 158 are
+unanimous, while the same labels were already used in a published five-fold
+study. The paper's results also suggest the task is mostly audio-solvable
+(audio-only accuracy 0.66 vs audio+video 0.60); VideoPrism source overlap is
+unknown. These facts do not disqualify it as an explicitly scoped diagnostic,
+but they make it unsuitable for a clean cross-person or both-input quality
+claim. Keep this as a screened lead, not an admitted training run.
+
 The matching PR search found draft PR #123 and #130; no PR was returned for
 the Banking77 audit, GSM8K, or CommonsenseQA branches. These findings update
 the research decision only; they do not supersede the source branches or imply
@@ -62,6 +77,9 @@ that unrelated PRs are merged.
 - The GSM8K leak is a direct example of why benchmark construction and target
   position audits must precede training. Do not treat its 49.13% model result
   as evidence about BERT performance.
+- SoundActions has clear dataset terms but too few independent recording
+  sources and weak label certainty for a general audio/video claim; do not
+  mistake licensing clearance for adequate data quality.
 
 ## Next useful step
 
