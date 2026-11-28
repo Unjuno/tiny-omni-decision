@@ -11,6 +11,23 @@ main issue. A BERT text path is worth a separate, source-disjoint task, but
 cannot fix this image/audio/tactile task. Evaluation data remained unopened.
 See [matched comparison](docs/pretrained_reuse/R2_XCAPTURE_PATH_A_FOUR_POINT_RESULT_20261129.md).
 
+**2026-11-29 R0/R2 text-data and BERT follow-up:** Read-only review of the
+newer BERT/text branches confirms that BERT can help on bounded text tasks,
+but data quality and source independence are the limiting gates. The exposed
+BANKING77 publisher test has separate MiniLM-L6/L3 results of
+91.82%/89.94% Accuracy, with 7/25 normalized-text overlaps to their respective
+train files and no user/session groups; the test cohort is consumed.
+The Social IQa train audit found conflicting labels for duplicate questions,
+and the GSM8K derived probe is invalid because 89.56% of validation targets
+were in option D. Grouped CommonsenseQA was admitted for one compact BERT-Mini
+probe, which reached 31.79% Accuracy; final-layer adaptation did not improve
+sample Accuracy. These existing branches/PRs and artifacts were preserved;
+none justifies a broad BERT sweep or claims the Omni text gate is closed. If
+testing BERT further, first admit a new, source-grouped task; prefer compact
+BERT as the controlled text candidate and keep BERT-base as teacher/reference
+because its 110.7M parameters do not fit the entire multimodal budget. Details:
+[text data/BERT follow-up](docs/pretrained_reuse/R0_R2_TEXT_BERT_DATA_FOLLOWUP_20261129.md).
+
 **2026-11-28 R2 X-Capture Path A result:** On 400 train / 100 validation
 object groups (two capture points each), a 180,225-parameter frozen-feature
 cross-sensory lens completed 1,000 CPU updates. Best validation macro NLL was
