@@ -1,3 +1,11 @@
+**2026-11-29 R2 IntPhys shard-3 transfer progress:** The official train shard
+3 transfer is active at its pinned publisher ETag. At 03:10 JST it had reached
+7,635,730,432 / 37,146,175,637 bytes (20.56%) on D:, with the 20-GiB reserve
+intact. Hash and structure checks have not run, and no features/model were
+produced. Host RAM remains below the predeclared feature-extraction gate. The
+earlier “no data written to D” note below describes its 2026-11-28 snapshot;
+see the [transfer follow-up](docs/pretrained_reuse/R2_INTPHYS_TRAIN_COVERAGE_PREFLIGHT_20261128.md#2026-11-29-shard-3-transfer-progress).
+
 **2026-11-28 R2 DROID metadata-only preflight:** The official raw index has
 74,896 episode-metadata objects across 13 labs; a fixed 520-record sample had
 explicit success booleans matching success/failure paths, positive trajectory

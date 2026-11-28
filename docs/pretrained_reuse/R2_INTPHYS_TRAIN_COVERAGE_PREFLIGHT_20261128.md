@@ -373,3 +373,18 @@ space drop is unknown. No cleanup or further large data operation was done.
 The predeclared 20-GiB reserve is not currently met, so shard 3–4 acquisition
 and full-corpus extraction remain paused pending storage recovery. No data was
 written to D:.
+
+## 2026-11-29 shard-3 transfer progress
+
+The preceding storage snapshot is historical. At 2026-11-29 03:10 JST, the
+official `train.3.tar.gz` download was running from the pinned publisher URL
+with ETag `"5d9bc99a-8a615a895"` and expected size 37,146,175,637 bytes. The
+active Python process (PID 166084; started 02:04 JST) had written
+7,635,730,432 bytes (20.56%) to the new attempt path on D:. D: had 303.57 GiB
+free, leaving the configured 20-GiB reserve. This is an in-progress partial:
+publisher MD5, local SHA-256, archive structure, identities, and sample counts
+are not yet verified. No extraction, feature generation, or model fitting has
+started; no GPU was used by this transfer. Free host RAM was 4.8 GiB, below
+the frozen 6.5-GiB feature-extraction gate. Next, finish the pinned download,
+verify size/MD5/SHA-256, then run the read-only archive structure and identity
+audits before any feature extraction or comparison.
