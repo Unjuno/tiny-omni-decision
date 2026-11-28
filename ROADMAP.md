@@ -45,6 +45,8 @@ zeroed/shuffled images reduced the joint scorer to about 50.5%, showing image
 use without an accuracy gain over the separate language control. Its
 development validation is exposed; do not retune it. Details are in the data
 follow-up and `R2_TALLYQA_VG_AMT_SOURCE_SCREEN_20261110.md`.
+Current R2 candidate dispositions are consolidated in
+[`R2_TASK_ADMISSION_FOLLOWUP_20261129.md`](docs/pretrained_reuse/R2_TASK_ADMISSION_FOLLOWUP_20261129.md): no screened joint source currently passes rights, group, label-observability, and evaluation-isolation gates for another product-directed fit. Its TallyQA train-only contrast audit found only 82 globally image-disjoint repeated-question pairs, so this task also lacks coverage for another broad fit.
 
 **2026-11-28 R2 X-Capture Path A result:** On 400 train / 100 validation
 object groups (two capture points each), a 180,225-parameter frozen-feature
