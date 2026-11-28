@@ -47,6 +47,11 @@ development validation is exposed; do not retune it. Details are in the data
 follow-up and `R2_TALLYQA_VG_AMT_SOURCE_SCREEN_20261110.md`.
 Current R2 candidate dispositions are consolidated in
 [`R2_TASK_ADMISSION_FOLLOWUP_20261129.md`](docs/pretrained_reuse/R2_TASK_ADMISSION_FOLLOWUP_20261129.md): no screened joint source currently passes rights, group, label-observability, and evaluation-isolation gates for another product-directed fit. Its TallyQA train-only contrast audit found only 82 globally image-disjoint repeated-question pairs, so this task also lacks coverage for another broad fit.
+VQA v2 provides a promising image-required complementary-pair design (same
+question, different images, different answers), but COCO image-use rights are
+not established for product-directed training; keep it unadmitted until they
+are resolved. See
+[`R2_VQA_V2_COMPLEMENTARY_PAIR_FOLLOWUP_20261129.md`](docs/pretrained_reuse/R2_VQA_V2_COMPLEMENTARY_PAIR_FOLLOWUP_20261129.md).
 
 **2026-11-28 R2 X-Capture Path A result:** On 400 train / 100 validation
 object groups (two capture points each), a 180,225-parameter frozen-feature
