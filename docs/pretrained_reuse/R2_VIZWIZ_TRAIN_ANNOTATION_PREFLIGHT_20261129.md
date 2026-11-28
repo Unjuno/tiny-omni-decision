@@ -86,8 +86,8 @@ python -m scripts.audit_vizwiz_train_annotations `
 ```
 
 The output path is exclusive and must not already exist. Focused verification:
-13 annotation tests and 3 downloader tests passed; Ruff passed. The first full-source
-audit attempt rejected two blank crowd responses. Inspection found exactly
+13 annotation tests, 3 downloader tests, and 4 archive-auditor tests passed;
+Ruff passed. The first full-source audit attempt rejected two blank crowd responses. Inspection found exactly
 two such records and no malformed answer keys or confidence labels; the
 validator was corrected to preserve blank upstream answers. A regression test
 now fails if the split builder accesses answer-label fields for any holdout
@@ -107,9 +107,14 @@ The new downloader uses `If-Match`, validates each byte range and total
 length, resumes without truncating valid partial bytes, and computes SHA-256
 after completion. The source does not publish a full-file checksum, so the
 strong ETag and length are the transfer pins; the resulting SHA-256 will be
-recorded as the local artifact identity. The three downloader tests cover
-resume and rejection of mismatched responses. The archive will go to a fresh
-D-drive attempt because C has less free space than the archive. No GPU is used.
+recorded as the local artifact identity. The image archive auditor then checks
+the exact archive receipt and annotation filenames, decodes each JPEG, hashes
+exact file bytes, and identifies duplicate media without writing image pixels
+to disk. Its real-archive audit remains pending until the transfer completes.
+The downloader and archive-auditor tests cover resume, pin mismatch, missing
+and extra members, unsafe ZIP paths, and exact duplicate detection. The archive
+will go to a fresh D-drive attempt because C has less free space than the
+archive. No GPU is used.
 
 ## Next data gates
 
