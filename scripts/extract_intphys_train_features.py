@@ -508,6 +508,9 @@ def main() -> None:
             group_ids=np.asarray(groups),
             status_identity_sha256=np.asarray([status_hashes[index] for index in indices]),
             rgb_sequence_sha256=np.asarray([media_hashes[index] for index in indices]),
+            normalized_input_sha256=np.asarray(
+                [sampled_media_hashes[index] for index in indices]
+            ),
             sampled_rgb_pixels_sha256=np.asarray(
                 [sampled_media_hashes[index] for index in indices]
             ),
@@ -560,6 +563,10 @@ def main() -> None:
         "sampled_rgb_identity": (
             f"SHA-256 of normalized {args.frame_count}-frame VideoPrism input tensor bytes"
         ),
+        "normalized_input_identity": (
+            f"SHA-256 of normalized {args.frame_count}-frame VideoPrism input tensor bytes"
+        ),
+        "sampled_rgb_pixels_sha256_legacy_alias": "normalized_input_sha256",
         "model_revision": MODEL_REVISION,
         "videoprism_source_commit": source_commit,
         "checkpoint_sha256": checkpoint_sha256,

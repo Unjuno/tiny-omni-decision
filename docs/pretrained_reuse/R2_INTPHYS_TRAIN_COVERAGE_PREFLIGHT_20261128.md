@@ -388,3 +388,22 @@ started; no GPU was used by this transfer. Free host RAM was 4.8 GiB, below
 the frozen 6.5-GiB feature-extraction gate. Next, finish the pinned download,
 verify size/MD5/SHA-256, then run the read-only archive structure and identity
 audits before any feature extraction or comparison.
+
+## 2026-11-29 normalized-input identity field clarification
+
+A read-only code-path audit confirmed that `extract_intphys_train_features.py`
+uses the pinned VideoPrism `_preprocess` function and hashes the exact
+contiguous normalized frame tensor consumed by the encoder. The existing cache
+stored this hash under the misleading `sampled_rgb_pixels_sha256` name; the
+global merge and split did use that value, but its name obscured the identity
+being protected. Before extracting any new shard features, the pipeline now
+also writes `normalized_input_sha256`, preserves the old column as an equal
+compatibility alias, and reports zero cross-split overlap under the explicit
+name. The merger accepts old shard caches only when their extraction receipt
+explicitly describes the old column as the exact normalized eight-frame
+VideoPrism input hash, and rejects missing or conflicting descriptions or
+unequal aliases. The data-coverage runner also requires the explicit overlap
+gate. No existing cache, source archive, checkpoint, or live download was
+modified. Ruff passed for the affected files; focused merger/data-coverage
+tests passed (12 tests). The full extraction and four-shard comparison remain
+unrun until the pinned source transfer and resource gates pass.

@@ -109,6 +109,7 @@ def test_end_to_end_comparison_binds_shared_split_and_reload_receipts(tmp_path):
         group_ids=np.asarray(train_groups),
         status_identity_sha256=identities("train-status", train_groups),
         rgb_sequence_sha256=identities("train-rgb", train_groups),
+        normalized_input_sha256=identities("train-sampled", train_groups),
         sampled_rgb_pixels_sha256=identities("train-sampled", train_groups),
     )
     np.savez_compressed(
@@ -118,6 +119,7 @@ def test_end_to_end_comparison_binds_shared_split_and_reload_receipts(tmp_path):
         group_ids=np.asarray(validation_groups),
         status_identity_sha256=identities("val-status", validation_groups),
         rgb_sequence_sha256=identities("val-rgb", validation_groups),
+        normalized_input_sha256=identities("val-sampled", validation_groups),
         sampled_rgb_pixels_sha256=identities("val-sampled", validation_groups),
     )
     from scripts.audit_videoprism_checkpoint import CHECKPOINT_SHA256, MODEL_REVISION
@@ -139,6 +141,7 @@ def test_end_to_end_comparison_binds_shared_split_and_reload_receipts(tmp_path):
         "cross_split_group_overlap": 0,
         "cross_split_status_identity_overlap": 0,
         "cross_split_rgb_sequence_identity_overlap": 0,
+        "cross_split_normalized_input_overlap": 0,
         "cross_split_sampled_rgb_input_overlap": 0,
     }
     (tmp_path / "merge-report.json").write_text(

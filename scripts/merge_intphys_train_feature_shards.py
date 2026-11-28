@@ -26,6 +26,9 @@ IDENTITY_COLUMNS = (
     "sampled_rgb_pixels_sha256",
 )
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_NORMALIZED_INPUT_IDENTITY_DESCRIPTION = (
+    "SHA-256 of normalized 8-frame VideoPrism input tensor bytes"
+)
 
 
 def _read_npz(path: Path) -> dict[str, np.ndarray]:
@@ -35,6 +38,11 @@ def _read_npz(path: Path) -> dict[str, np.ndarray]:
         if missing:
             raise ValueError(f"feature cache {path} lacks columns: {sorted(missing)}")
         data = {name: cache[name] for name in required}
+        data["normalized_input_sha256"] = (
+            cache["normalized_input_sha256"]
+            if "normalized_input_sha256" in cache.files
+            else data["sampled_rgb_pixels_sha256"]
+        )
     count = len(data["sample_ids"])
     if count == 0:
         raise ValueError(f"feature cache {path} is empty")
@@ -42,14 +50,18 @@ def _read_npz(path: Path) -> dict[str, np.ndarray]:
         raise ValueError(f"feature cache {path} has invalid or non-finite features")
     if data["features"].shape[1:] != (8, 768):
         raise ValueError(f"feature cache {path} must contain [N, 8, 768] features")
-    for name in ("sample_ids", "group_ids", *IDENTITY_COLUMNS):
+    for name in ("sample_ids", "group_ids", *IDENTITY_COLUMNS, "normalized_input_sha256"):
         values = data[name].astype(str)
         if values.shape != (count,) or any(not value for value in values):
             raise ValueError(f"feature cache {path} has invalid {name}")
         data[name] = values
-    for name in IDENTITY_COLUMNS:
+    for name in (*IDENTITY_COLUMNS, "normalized_input_sha256"):
         if any(_SHA256.fullmatch(value) is None for value in data[name]):
             raise ValueError(f"feature cache {path} has malformed {name}")
+    if not np.array_equal(
+        data["normalized_input_sha256"], data["sampled_rgb_pixels_sha256"]
+    ):
+        raise ValueError(f"feature cache {path} has inconsistent normalized input aliases")
     if len(set(data["sample_ids"].tolist())) != count:
         raise ValueError(f"feature cache {path} contains duplicate sample IDs")
     return data
@@ -85,6 +97,19 @@ def _load_shard(feature_dir: Path) -> tuple[int, dict[str, Any], dict[str, np.nd
             frame_count = len(selected_frames)
     if frame_count != 8:
         raise ValueError(f"all merged shards must use the same 8-frame policy: {report_path}")
+    descriptions = [
+        report[name]
+        for name in ("normalized_input_identity", "sampled_rgb_identity")
+        if name in report
+    ]
+    if not descriptions or any(
+        description != _NORMALIZED_INPUT_IDENTITY_DESCRIPTION
+        for description in descriptions
+    ):
+        raise ValueError(
+            "shard receipt does not define the exact normalized input hash: "
+            f"{report_path}"
+        )
     if report.get("model_revision") != MODEL_REVISION:
         raise ValueError(f"shard uses a different VideoPrism revision: {report_path}")
     if report.get("checkpoint_sha256") != CHECKPOINT_SHA256:
@@ -115,7 +140,7 @@ def _load_shard(feature_dir: Path) -> tuple[int, dict[str, Any], dict[str, np.nd
 
     combined = {
         name: np.concatenate([chunk[name] for chunk in chunks], axis=0)
-        for name in ("features", "sample_ids", *IDENTITY_COLUMNS)
+        for name in ("features", "sample_ids", *IDENTITY_COLUMNS, "normalized_input_sha256")
     }
     sample_ids = combined["sample_ids"].tolist()
     combined["sample_ids"] = np.asarray(
@@ -158,8 +183,8 @@ def merge_feature_shards(
     features = np.concatenate([item[3]["features"] for item in ordered], axis=0)
     status_hashes = np.concatenate([item[3]["status_identity_sha256"] for item in ordered])
     media_hashes = np.concatenate([item[3]["rgb_sequence_sha256"] for item in ordered])
-    sampled_hashes = np.concatenate(
-        [item[3]["sampled_rgb_pixels_sha256"] for item in ordered]
+    normalized_input_hashes = np.concatenate(
+        [item[3]["normalized_input_sha256"] for item in ordered]
     )
     shard_numbers_per_sample = np.concatenate(
         [item[3]["shard_numbers"] for item in ordered]
@@ -169,18 +194,18 @@ def merge_feature_shards(
         sample_ids.tolist(),
         status_hashes.tolist(),
         media_hashes.tolist(),
-        sampled_media_hashes=sampled_hashes.tolist(),
+        sampled_media_hashes=normalized_input_hashes.tolist(),
         seed=seed,
     )
     train_groups = {group_ids[index] for index in train_indices}
     validation_groups = {group_ids[index] for index in validation_indices}
     train_identity_sets = [
         set(values[train_indices].tolist())
-        for values in (status_hashes, media_hashes, sampled_hashes)
+        for values in (status_hashes, media_hashes, normalized_input_hashes)
     ]
     validation_identity_sets = [
         set(values[validation_indices].tolist())
-        for values in (status_hashes, media_hashes, sampled_hashes)
+        for values in (status_hashes, media_hashes, normalized_input_hashes)
     ]
     if train_groups & validation_groups or any(
         left & right
@@ -207,7 +232,8 @@ def merge_feature_shards(
             group_ids=np.asarray([group_ids[index] for index in indices], dtype=str),
             status_identity_sha256=status_hashes[indices],
             rgb_sequence_sha256=media_hashes[indices],
-            sampled_rgb_pixels_sha256=sampled_hashes[indices],
+            normalized_input_sha256=normalized_input_hashes[indices],
+            sampled_rgb_pixels_sha256=normalized_input_hashes[indices],
         )
         split_file_hashes[split_name] = sha256_file(path)
 
@@ -244,6 +270,7 @@ def merge_feature_shards(
         "cross_split_group_overlap": 0,
         "cross_split_status_identity_overlap": 0,
         "cross_split_rgb_sequence_identity_overlap": 0,
+        "cross_split_normalized_input_overlap": 0,
         "cross_split_sampled_rgb_input_overlap": 0,
         "sample_id_order_sha256": split_hashes,
         "feature_archive_sha256": split_file_hashes,
@@ -251,6 +278,8 @@ def merge_feature_shards(
             "global union of exact status, full RGB sequence, and normalized sampled-input "
             "identity; SHA-256 group bucket 0/5 held for validation"
         ),
+        "normalized_input_identity_column": "normalized_input_sha256",
+        "legacy_sampled_rgb_pixels_sha256_alias": "normalized_input_sha256",
         "sealed_test_accessed": False,
         "quality_scope": "official IntPhys possible-only training corpus; no task-quality claim",
     }

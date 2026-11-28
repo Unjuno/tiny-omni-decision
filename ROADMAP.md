@@ -6,6 +6,14 @@ produced. Host RAM remains below the predeclared feature-extraction gate. The
 earlier “no data written to D” note below describes its 2026-11-28 snapshot;
 see the [transfer follow-up](docs/pretrained_reuse/R2_INTPHYS_TRAIN_COVERAGE_PREFLIGHT_20261128.md#2026-11-29-shard-3-transfer-progress).
 
+**2026-11-29 R2 IntPhys input-identity gate clarification:** The frozen
+extractor hashed the exact normalized VideoPrism input tensor, but the cache
+column name implied raw pixels. New caches now expose `normalized_input_sha256`
+explicitly while keeping the old alias; the merge and comparison paths verify
+the alias/receipt and the explicit zero-overlap gate. Old caches are accepted
+only when their receipt documents the same tensor semantics. Focused tests and
+Ruff pass; no features or model were run. See [audit note](docs/pretrained_reuse/R2_INTPHYS_TRAIN_COVERAGE_PREFLIGHT_20261128.md#2026-11-29-normalized-input-identity-field-clarification).
+
 **2026-11-28 R2 DROID metadata-only preflight:** The official raw index has
 74,896 episode-metadata objects across 13 labs; a fixed 520-record sample had
 explicit success booleans matching success/failure paths, positive trajectory

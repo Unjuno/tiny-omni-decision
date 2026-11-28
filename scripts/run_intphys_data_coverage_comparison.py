@@ -455,6 +455,7 @@ def run_comparison(
         "cross_split_group_overlap",
         "cross_split_status_identity_overlap",
         "cross_split_rgb_sequence_identity_overlap",
+        "cross_split_normalized_input_overlap",
         "cross_split_sampled_rgb_input_overlap",
     ):
         if merge_report.get(overlap_key) != 0:
@@ -471,6 +472,7 @@ def run_comparison(
             for key in (
                 "status_identity_sha256",
                 "rgb_sequence_sha256",
+                "normalized_input_sha256",
                 "sampled_rgb_pixels_sha256",
             )
         }
@@ -480,6 +482,7 @@ def run_comparison(
             for key in (
                 "status_identity_sha256",
                 "rgb_sequence_sha256",
+                "normalized_input_sha256",
                 "sampled_rgb_pixels_sha256",
             )
         }
