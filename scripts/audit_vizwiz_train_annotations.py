@@ -11,8 +11,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-DEFAULT_SEED = "vizwiz-train-question-group-seed17-v1"
-SPLIT_FRACTIONS = {"train": 0.70, "validation": 0.15, "source_holdout": 0.15}
+DEFAULT_SEED = "vizwiz-train-source-group-seed17-v2"
+SPLIT_FRACTIONS = {"train": 0.85, "validation": 0.15}
 ANSWER_TYPES = {"other", "yes/no", "number", "unanswerable"}
 ANSWER_CONFIDENCE = {"yes", "maybe", "no"}
 PINNED_TRAIN_SHA256 = "f0725d0dfa790c48ee27fc3884a2a5d39dd79594da7b40a3a02e0612614ab351"
@@ -110,7 +110,7 @@ def _assign_source_groups(
     seed: str = DEFAULT_SEED,
     image_identity_sha256: dict[str, str] | None = None,
 ) -> tuple[dict[str, str], dict[str, int], dict[str, str]]:
-    """Keep source groups intact; holdout is label-blind, train/val stratified."""
+    """Keep connected question/media groups intact in a stratified 85/15 split."""
     groups = _source_groups(rows, image_identity_sha256)
     if not groups:
         raise ValueError("training annotations contain no source groups")
@@ -122,60 +122,26 @@ def _assign_source_groups(
             _digest(f"{seed}\0largest\0{group_id}"),
         ),
     )
-    total_rows = len(rows)
-    audit_target = SPLIT_FRACTIONS["source_holdout"] * total_rows
-    audit_questions: set[str] = set()
-    audit_rows = 0
-    audit_order = sorted(
-        (group_id for group_id in groups if group_id != largest_group),
-        key=lambda group_id: _digest(f"{seed}\0source_holdout\0{group_id}"),
-    )
-    for group_id in audit_order:
-        group_size = len(groups[group_id])
-        if abs(audit_rows + group_size - audit_target) < abs(audit_rows - audit_target):
-            audit_questions.add(group_id)
-            audit_rows += group_size
-
-    if not audit_questions and audit_order:
-        selected = min(
-            audit_order,
-            key=lambda group_id: (
-                abs(len(groups[group_id]) - audit_target),
-                _digest(f"{seed}\0source_holdout\0{group_id}"),
-            ),
-        )
-        audit_questions.add(selected)
-        audit_rows = len(groups[selected])
-
-    train_validation = [
-        group_id for group_id in groups if group_id not in audit_questions
-    ]
-    train_validation_rows = sum(len(groups[group_id]) for group_id in train_validation)
-    train_fraction = SPLIT_FRACTIONS["train"] / (
-        SPLIT_FRACTIONS["train"] + SPLIT_FRACTIONS["validation"]
-    )
-    validation_fraction = 1.0 - train_fraction
     target_rows = {
-        "train": train_validation_rows * train_fraction,
-        "validation": train_validation_rows * validation_fraction,
+        split: len(rows) * fraction for split, fraction in SPLIT_FRACTIONS.items()
     }
     group_positive = {
         group_id: sum(row["answerable"] == 1 for row in groups[group_id])
-        for group_id in train_validation
+        for group_id in groups
     }
     positive_total = sum(group_positive.values())
-    negative_total = train_validation_rows - positive_total
+    negative_total = len(rows) - positive_total
     target_positive = {
-        "train": positive_total * train_fraction,
-        "validation": positive_total * validation_fraction,
+        split: positive_total * fraction
+        for split, fraction in SPLIT_FRACTIONS.items()
     }
     target_negative = {
-        "train": negative_total * train_fraction,
-        "validation": negative_total * validation_fraction,
+        split: negative_total * fraction
+        for split, fraction in SPLIT_FRACTIONS.items()
     }
     row_counts: Counter[str] = Counter()
     positive_counts: Counter[str] = Counter()
-    group_assignments = {group_id: "source_holdout" for group_id in audit_questions}
+    group_assignments: dict[str, str] = {}
     group_assignments[largest_group] = "train"
     row_counts["train"] = len(groups[largest_group])
     positive_counts["train"] = sum(
@@ -183,7 +149,7 @@ def _assign_source_groups(
     )
 
     for question in sorted(
-        (item for item in train_validation if item != largest_group),
+        (item for item in groups if item != largest_group),
         key=lambda item: (-len(groups[item]), _digest(f"{seed}\0train_val\0{item}")),
     ):
         size = len(groups[question])
@@ -218,8 +184,9 @@ def _assign_source_groups(
         row_counts[selected] += size
         positive_counts[selected] += positives
 
-    counts = dict(row_counts)
-    counts["source_holdout"] = audit_rows
+    counts = {split: row_counts[split] for split in SPLIT_FRACTIONS}
+    if set(group_assignments.values()) != set(SPLIT_FRACTIONS):
+        raise ValueError("group assignment did not populate train and validation")
     image_to_split = {
         row["image"]: group_assignments[group_id]
         for group_id, component_rows in groups.items()
@@ -239,7 +206,7 @@ def audit_train_annotations(
     image_identity_sha256: dict[str, str] | None = None,
     image_identity_manifest_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """Summarize train/validation without accessing source-holdout labels."""
+    """Summarize a train/validation split of publisher train annotations."""
     if not rows:
         raise ValueError("training annotations are empty")
 
@@ -313,20 +280,20 @@ def audit_train_annotations(
             answer_type = row.get("answer_type")
             answers = row.get("answers")
             if type(answerable) is not int or answerable not in (0, 1):
-                raise ValueError("non-holdout rows must have a binary answerability label")
+                raise ValueError("train rows must have a binary answerability label")
             if answer_type not in ANSWER_TYPES:
-                raise ValueError("non-holdout rows have an unknown answer type")
+                raise ValueError("train rows have an unknown answer type")
             if (answer_type == "unanswerable") != (answerable == 0):
-                raise ValueError("non-holdout answerability fields are inconsistent")
+                raise ValueError("train answerability fields are inconsistent")
             if not isinstance(answers, list) or len(answers) != 10:
-                raise ValueError("non-holdout rows must contain exactly ten human answers")
+                raise ValueError("train rows must contain exactly ten human answers")
             for answer in answers:
                 if (
                     not isinstance(answer, dict)
                     or not isinstance(answer.get("answer"), str)
                     or answer.get("answer_confidence") not in ANSWER_CONFIDENCE
                 ):
-                    raise ValueError("non-holdout row contains a malformed human answer")
+                    raise ValueError("train row contains a malformed human answer")
             answerable_counts[split][answerable] += 1
             answer_type_counts[split][answer_type] += 1
             unanswerable_votes, agreement = _answerability_vote_summary(answerable, answers)
@@ -348,11 +315,7 @@ def audit_train_annotations(
 
     question_sets = {split: split_questions[split] for split in SPLIT_FRACTIONS}
     image_sets = {split: set(ids) for split, ids in split_ids.items()}
-    split_pairs = (
-        ("train", "validation"),
-        ("train", "source_holdout"),
-        ("validation", "source_holdout"),
-    )
+    split_pairs = (("train", "validation"),)
     image_reference_overlap = sum(
         len(image_sets[left] & image_sets[right]) for left, right in split_pairs
     )
@@ -406,8 +369,6 @@ def audit_train_annotations(
                     },
                 }
             )
-        else:
-            summary["labels_summarized"] = False
         split_summary[split] = summary
 
     repeated_question_groups = sum(len(group) > 1 for group in question_groups.values())
@@ -423,9 +384,9 @@ def audit_train_annotations(
         "image_identity_manifest_sha256": identity_manifest_sha256,
         "seed": DEFAULT_SEED,
         "split_policy": (
-            "70/15/15 connected source groups; question strings and, when supplied, "
+            "85/15 connected source groups; question strings and, when supplied, "
             "exact image SHA-256 identities are kept together; largest group fixed to "
-            "train; seeded size-only source holdout; label-stratified train/validation"
+            "train; label-stratified train/validation assignment"
         ),
         "record_count": len(rows),
         "unique_image_references": len(set(image_ids)),
@@ -438,8 +399,7 @@ def audit_train_annotations(
             "image_reference_overlap": image_reference_overlap,
             "media_identity_checked": image_identity_sha256 is not None,
             "media_identity_overlap": media_identity_overlap,
-            "source_holdout_labels_in_current_receipt": False,
-            "eligible_as_blind_sealed_audit": False,
+            "publisher_validation_or_test_annotations_loaded": False,
         },
         "splits": split_summary,
     }

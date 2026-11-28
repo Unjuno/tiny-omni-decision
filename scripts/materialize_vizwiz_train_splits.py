@@ -1,4 +1,4 @@
-"""Materialize VizWiz train/validation files with media-group isolation."""
+"""Materialize the media-grouped VizWiz train and validation partitions."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def materialize_splits(
     identity_manifest_sha256: str,
     output_dir: Path,
 ) -> dict[str, Any]:
-    """Write train/validation JSONL and holdout IDs only, without overwriting."""
+    """Write all train records to train/validation JSONL, without overwriting."""
     repository_root = Path(__file__).resolve().parents[1]
     resolved_output = output_dir.resolve()
     if resolved_output == repository_root or repository_root in resolved_output.parents:
@@ -73,16 +73,8 @@ def materialize_splits(
     assignments, expected_counts, component_by_image = _assign_source_groups(
         rows, image_identity_sha256=identity_hashes
     )
-    split_rows: dict[str, list[dict[str, Any]]] = {
-        "train": [],
-        "validation": [],
-    }
-    holdout_ids: list[str] = []
-    split_ids: dict[str, list[str]] = {
-        "train": [],
-        "validation": [],
-        "source_holdout": [],
-    }
+    split_rows: dict[str, list[dict[str, Any]]] = {"train": [], "validation": []}
+    split_ids: dict[str, list[str]] = {"train": [], "validation": []}
     split_questions: dict[str, set[str]] = defaultdict(set)
     split_components: dict[str, set[str]] = defaultdict(set)
     split_media: dict[str, set[str]] = defaultdict(set)
@@ -94,14 +86,11 @@ def materialize_splits(
         split_questions[split].add(normalize_text(row["question"]))
         split_components[split].add(component_by_image[image_id])
         split_media[split].add(identity_hashes[image_id])
-        if split == "source_holdout":
-            holdout_ids.append(image_id)
-        else:
-            split_rows[split].append(row)
+        split_rows[split].append(row)
 
     if {split: len(ids) for split, ids in split_ids.items()} != expected_counts:
         raise ValueError("materialized row counts differ from the split audit")
-    pairs = (("train", "validation"), ("train", "source_holdout"), ("validation", "source_holdout"))
+    pairs = (("train", "validation"),)
     if any(
         split_questions[left] & split_questions[right]
         or split_media[left] & split_media[right]
@@ -117,10 +106,6 @@ def materialize_splits(
             + "\n"
             for row in split_rows[split]
         ).encode("utf-8")
-    files["source_holdout_ids.txt"] = "".join(f"{image_id}\n" for image_id in holdout_ids).encode(
-        "utf-8"
-    )
-
     split_records: dict[str, dict[str, Any]] = {}
     for split, ids in split_ids.items():
         split_records[split] = {
@@ -142,9 +127,10 @@ def materialize_splits(
         "seed": receipt["seed"],
         "split_policy": receipt["split_policy"],
         "split_integrity": receipt["split_integrity"],
-        "source_holdout_labels_materialized": False,
-        "source_holdout_eligible_as_blind_sealed_audit": False,
-        "validation_or_test_annotations_loaded": False,
+        "publisher_train_records_used_exactly_once": True,
+        "project_sealed_audit_candidate": "publisher validation annotations, not loaded",
+        "publisher_validation_or_test_annotations_loaded": False,
+        "publisher_test_annotations_used": False,
         "splits": split_records,
         "files": {
             name: {"bytes": len(payload), "sha256": _sha256(payload)}

@@ -7,7 +7,6 @@ from pathlib import Path
 
 import pytest
 
-from scripts.audit_vizwiz_train_annotations import _assign_source_groups
 from scripts.materialize_vizwiz_train_splits import materialize_splits
 from tests.test_audit_vizwiz_train_annotations import _fixture_rows
 
@@ -26,7 +25,7 @@ def _identity_manifest(rows: list[dict], source_sha256: str) -> dict:
     }
 
 
-def test_materializes_grouped_rows_and_holdout_ids_only(tmp_path) -> None:
+def test_materializes_all_train_rows_with_media_grouped_validation(tmp_path) -> None:
     rows = _fixture_rows()
     source_sha256 = "e" * 64
     identity = _identity_manifest(rows, source_sha256)
@@ -44,53 +43,20 @@ def test_materializes_grouped_rows_and_holdout_ids_only(tmp_path) -> None:
     validation = [
         json.loads(line) for line in (output_dir / "validation.jsonl").read_text().splitlines()
     ]
-    holdout_ids = (output_dir / "source_holdout_ids.txt").read_text().splitlines()
-    assert len(train) + len(validation) + len(holdout_ids) == len(rows)
-    assert manifest["source_holdout_labels_materialized"] is False
-    assert manifest["source_holdout_eligible_as_blind_sealed_audit"] is False
+    assert len(train) + len(validation) == len(rows)
+    assert manifest["publisher_train_records_used_exactly_once"] is True
+    assert manifest["publisher_validation_or_test_annotations_loaded"] is False
+    assert manifest["publisher_test_annotations_used"] is False
+    assert set(manifest["splits"]) == {"train", "validation"}
     assert manifest["split_integrity"]["media_identity_overlap"] == 0
-    assert {row["image"] for row in train}.isdisjoint(holdout_ids)
-    assert {row["image"] for row in validation}.isdisjoint(holdout_ids)
+    assert {row["image"] for row in train}.isdisjoint({row["image"] for row in validation})
     combined = {row["image"]: "train" for row in train}
     combined.update({row["image"]: "validation" for row in validation})
-    combined.update({image_id: "source_holdout" for image_id in holdout_ids})
     assert combined[rows[0]["image"]] == combined[rows[1]["image"]]
     for filename, file_info in manifest["files"].items():
         payload = (output_dir / filename).read_bytes()
         assert len(payload) == file_info["bytes"]
         assert hashlib.sha256(payload).hexdigest() == file_info["sha256"]
-
-
-def test_holdout_labels_are_not_read_or_materialized(tmp_path) -> None:
-    rows = _fixture_rows()
-    source_sha256 = "e" * 64
-    identity = _identity_manifest(rows, source_sha256)
-    assignments, _, _ = _assign_source_groups(
-        rows, image_identity_sha256=identity["image_id_to_sha256"]
-    )
-
-    class ProtectedRow(dict):
-        def __getitem__(self, key):
-            if key in {"answerable", "answer_type", "answers"}:
-                raise AssertionError("holdout label field was accessed")
-            return super().__getitem__(key)
-
-        def get(self, key, default=None):
-            if key in {"answerable", "answer_type", "answers"}:
-                raise AssertionError("holdout label field was accessed")
-            return super().get(key, default)
-
-    protected_rows = [
-        ProtectedRow(row) if assignments[row["image"]] == "source_holdout" else row
-        for row in rows
-    ]
-    materialize_splits(
-        protected_rows,
-        source_train_json_sha256=source_sha256,
-        identity_manifest=identity,
-        identity_manifest_sha256="f" * 64,
-        output_dir=tmp_path / "materialized",
-    )
 
 
 def test_materializer_refuses_existing_output_directory(tmp_path) -> None:

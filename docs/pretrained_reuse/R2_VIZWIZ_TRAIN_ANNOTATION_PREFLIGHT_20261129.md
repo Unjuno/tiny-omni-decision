@@ -40,77 +40,72 @@ question string occurs in 2,965 rows. Every row contains ten answer records.
 Two answer strings are blank; these upstream records are preserved rather than
 silently discarded. Their text was not printed.
 
-A fixed seed-17 assignment first selects the source holdout using group sizes
-and hashes, with the largest source group reserved for train. It does not
-access holdout label fields. The remaining groups are assigned to train and
-validation by deterministic group-level stratification on answerability label,
-balancing row counts and class prevalence. Current source groups join equal
-normalized questions; after image-byte hashes are available, equal image
-identities will also be joined before final split materialization. The current
-preview is question-grouped only:
+A fixed seed-17 assignment places every publisher-train record in exactly one
+of train (85%) or internal validation (15%). Connected groups join equal
+normalized questions and, once image hashes are available, equal exact media
+identities. The largest group is fixed to train; remaining groups are
+deterministically assigned using answerability labels to balance rows and class
+prevalence. The current preview is question-grouped only; exact image identity
+is not yet checked:
 
 | Split | Rows | Question groups | Answerable | Unanswerable | Largest question group |
 |---|---:|---:|---:|---:|---:|
-| Train | 14,366 | 8,276 | 10,499 | 3,867 | 2,965 |
-| Validation | 3,079 | 290 | 2,250 | 829 | 411 |
-| Source holdout | 3,078 | 1,446 | Not summarized | Not summarized | 286 |
+| Train | 17,339 | 9,870 | 12,629 | 4,710 | 2,965 |
+| Internal validation | 3,184 | 142 | 2,362 | 822 | 411 |
 
 Exact normalized-question overlap is zero, and image-reference overlap is
-zero. Exact image-byte identity has not yet been checked. Train and validation
-positive rates are 73.08% and 73.08%. The large
-train-only repeated-question group is a known consequence of preventing
-question-string leakage; validation therefore contains 290 independent
-normalized-question groups rather than 3,079 independent question templates.
+zero. Train and internal-validation positive rates are 72.84% and 74.18%.
+Validation has only 142 distinct normalized question groups despite 3,184
+rows, so question-group uncertainty should be reported; this split is for
+model selection and is not a sealed audit.
 
 On train and validation rows, the publisher's binary `answerable` label agrees
 with a strict majority of the ten crowd responses (counting the exact
-normalized response `unanswerable`) on 13,628/13,674 non-tie train rows and
-2,918/2,919 non-tie validation rows. The remaining rows are 46/1 strict
-majority conflicts and 692/160 exact 5-to-5 ties. This is a descriptive
+normalized response `unanswerable`) on 16,427/16,481 non-tie train rows and
+3,049/3,050 non-tie validation rows. The remaining rows are 54/1 strict
+majority conflicts and 858/134 exact 5-to-5 ties. This is a descriptive
 cross-check of the same source annotations, not independent adjudication.
 
-Using only the train positive rate (0.73082) as a constant score gives the
+Using only the train positive rate (0.72836) as a constant score gives the
 following non-visual validation baseline:
 
 | Baseline | Accuracy | Average Precision | NLL | Brier | ECE-15 |
 |---|---:|---:|---:|---:|---:|
-| Constant train prevalence; predicts answerable for every row | 0.7308 | 0.7308 | 0.5825 | 0.1968 | 0.0001 |
+| Constant train prevalence; predicts answerable for every row | 0.7418 | 0.7418 | 0.5716 | 0.1917 | 0.0135 |
 
-The official task reports Average Precision for answerability. Since
-train/validation were explicitly stratified to nearly equal prevalence, this
-constant predictor's ECE is near zero by construction and is not evidence of
-example-level calibration. A candidate must beat this baseline on AP/NLL and
+The official task reports Average Precision for answerability. The internal
+validation prevalence differs from train, so this constant predictor's ECE is
+not artificially near zero; it remains only a prevalence baseline and not
+example-level calibration evidence. A candidate must beat it on AP/NLL and
 show improvement over question-only and shuffled-image controls before image
 use is considered useful.
 
-The current receipt records split image-ID hashes, explicitly marks media
-identity as unchecked, and omits source-holdout answer labels. Its SHA-256 is
-`4a23c7eb33aec7ca9fed44c6c57433eb2adb271cb8745c0d0b8bbb587187129a`.
+The current question-only receipt records split image-ID hashes and explicitly
+marks media identity as unchecked. Its SHA-256 is
+`5eb97c7c93ba2fb91bbdad638ee0ec7d7b29fa8ee91adec7ecd851e39bfa8e94`.
 The local copy is
-`D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-source-groups-v2.json`.
-This is a **split preview**, not a sealed dataset artifact: train, validation,
-and holdout files have not been materialized separately. Also, an earlier
-train-source survey summarized overall label counts before the holdout was
-defined. Therefore the holdout is **not eligible as a blind sealed audit**;
-the final audit must come from untouched records that have not been inspected.
-The official publisher validation annotations and images have not been opened
-and are the only identified candidate for a project-sealed final audit. Before
-reserving them, verify source and asset identity plus normalized-question
-overlap using integrity metadata only; do not read their answer labels or use
-them for model selection. Because those validation annotations are public,
-such an audit would be sealed only from this project's iteration, not globally
-blind. The publisher test annotations are excluded from this project; the
-official challenge page prohibits use of test annotations even though it later
-released them publicly. No model has loaded this split, and no model metric has
-been computed.
+`D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-source-screen-20261129-attempt-01\train-split-preview-85-15-question-only-v2.json`.
+The previous 70/15/15 question-group preview remains in the artifact directory
+as a superseded historical receipt; no model used either split. A prior source
+survey summarized aggregate train labels, so the internal validation is not a
+blind audit.
+The official publisher validation annotations and images remain unopened and
+are the only identified candidate for a project-sealed final audit. Before
+model fitting, verify asset and normalized-question identity overlap using
+integrity metadata only; do not access its answer labels. After model selection,
+evaluate the untouched publisher validation labels once. Because the labels
+are public, this audit is sealed only from this project's iteration, not
+globally blind. The publisher test annotations are excluded; the official
+challenge page prohibits their use even though it later released them publicly.
+No model has been trained or scored.
 
 ## Reproduction and checks
 
 Implementations: `scripts/audit_vizwiz_train_annotations.py` and
 `scripts/materialize_vizwiz_train_splits.py`. The materializer requires the
 archive auditor's image identity manifest, refuses outputs inside the Git
-repository or an existing output directory, writes train/validation JSONL, and
-writes source-holdout image IDs without the holdout labels. It records ordered
+repository or an existing output directory, writes train/validation JSONL using
+all 20,523 publisher-train records, and records ordered
 ID, normalized-question, media-hash-set, component, and output-file hashes.
 It has not run against real images because the pinned archive is incomplete.
 
@@ -121,10 +116,10 @@ python -m scripts.audit_vizwiz_train_annotations `
 ```
 
 The output path is exclusive and must not already exist. Focused verification:
-15 annotation tests, 5 split-materializer tests, 3 downloader tests, and 4
+13 annotation tests, 4 split-materializer tests, 3 downloader tests, and 4
 archive-auditor tests passed; Ruff passed. Materializer tests assert that
-same-image hashes join different questions, holdout label fields are not
-read or materialized, and output cannot be written inside the repository. The
+same-image hashes join different questions, all source-train rows are written
+exactly once, and output cannot be written inside the repository. The
 first full-source audit attempt rejected two blank crowd responses. Inspection
 found exactly
 two such records and no malformed answer keys or confidence labels; the
@@ -162,12 +157,13 @@ archive. No GPU is used.
 ## Next data gates
 
 1. Complete the pinned train-image download, then check ZIP integrity and
-   extract only its train images; do not use publisher validation/test images
-   or labels.
+   extract only its train images. Keep publisher validation labels out of
+   selection and never use publisher test annotations.
 2. Check image bytes for duplicate/near-duplicate identities and ensure those
    identities remain within one split.
-3. Materialize train, validation, and source holdout separately; keep holdout
-   outside normal training inputs. Do not label it a sealed audit.
+3. Materialize the media-grouped 85/15 train/validation split. Audit the
+   publisher validation media and normalized-content identities without
+   accessing answer labels; reserve its labels for one post-selection audit.
 4. Review whether answerability is actually visible from the image, and compare
    image-plus-question against question-only and shuffled-image controls.
 5. Only then test a pinned frozen image representation with a small readout.
