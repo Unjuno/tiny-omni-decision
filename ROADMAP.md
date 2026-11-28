@@ -27,6 +27,10 @@ testing BERT further, first admit a new, source-grouped task; prefer compact
 BERT as the controlled text candidate and keep BERT-base as teacher/reference
 because its 110.7M parameters do not fit the entire multimodal budget. Details:
 [text data/BERT follow-up](docs/pretrained_reuse/R0_R2_TEXT_BERT_DATA_FOLLOWUP_20261129.md).
+The matched four-modality LINE DistilBERT integration (179.63M parameter
+projection) scored 29.73% macro Accuracy vs 30.71% native and worsened macro
+NLL, with Image down 8.8 pp; its validation is exposed and closed to further
+selection.
 The recent SoundActions v2 metadata audit found CC BY 4.0 terms but only 365
 recordings from one recorder, 31/365 `unknown` four-way labels, prior published
 five-fold use, and no demonstrated audio-video complementarity; it remains a

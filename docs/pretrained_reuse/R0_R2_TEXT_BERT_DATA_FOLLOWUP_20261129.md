@@ -29,6 +29,7 @@ PR, or artifact was modified:
 | `codex/r2-boolq-source-screen-20261126` at `d20d9b926afa3d6a32d413d12cfa4bef12081592`; draft PR [#130](https://github.com/Unjuno/tiny-omni-decision/pull/130) | Social IQa train integrity audit found 28 option-order-invariant duplicate-question groups with conflicting targets (25 in train, 3 in the existing validation), and 31 incomplete answer-origin arrays. | No relabeling or filtering was performed. No supplemental dev/test or model was opened. Preserve the old run as historical evidence; this split is not suitable for another quality comparison. |
 | `codex/r2-gsm8k-bert-decision-20261126` at `b3230b5641d5815fa692314c3a29ad8bf05d49e4` | A trained MiniLM cross-encoder probe was invalidated after a data-builder audit found target-position leakage: 89.56% of validation answers were option D. | The run's quality metrics are invalid. The official test was unopened. Builder was fixed and tested synthetically; exposed validation was not regenerated or rescored. |
 | `codex/r2-commonsenseqa-data-screen-20261126` at `de4670aca7c4c1ef311e5fff89d2770572d2d206` | MIT text MCQA source grouped by question concept. Compact 11.17M-parameter BERT-Mini reached 31.79% alias-aware Accuracy on a fresh concept-grouped validation. Unfreezing its last layer changed Accuracy to 31.40%, with small mixed calibration changes. | Publisher validation/test and sealed audit stayed unopened. Its paper reports about 88.9% human accuracy, so 95–98% is not an appropriate expectation for this benchmark. The model-selection validation is now exposed and closed. |
+| `codex/r2-patha-bert-text-tower-20261124` at `a651819f277379139c0f8a204bd9dca91f1ceede` | A four-layer LINE DistilBERT text tower was integrated into the common four-modality Path A fit. Macro Accuracy was 29.73% versus 30.71% for the matched native baseline; Video improved 5.5 pp and Audio 0.4 pp, but Image fell 8.8 pp and Text 1.3 pp. Macro NLL worsened 0.0513. | The 24,346-row common validation is exposed. This is a mixed trade-off, not an integration win; do not tune or promote it. Arithmetic model total: 179.63M pre-quantization parameters; assembled runtime/package size were not measured. |
 
 There is also a separate MiniLM-L3 BANKING77 one-shot evaluation in the later
 `codex/r2-banking77-data-audit-20261127` branch: it reported 89.94% Accuracy,
@@ -88,6 +89,9 @@ that unrelated PRs are merged.
   can be tested without touching publisher test data, but its low score and
   human/task ceiling show that an encoder swap alone cannot yield the desired
   quality.
+- The measured four-modality BERT integration reduced macro Accuracy and
+  worsened macro NLL while substantially harming Image. Isolated text gains
+  therefore do not establish better Omni fusion.
 - The GSM8K leak is a direct example of why benchmark construction and target
   position audits must precede training. Do not treat its 49.13% model result
   as evidence about BERT performance.
