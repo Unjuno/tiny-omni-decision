@@ -1,5 +1,16 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Throughput update — 2026-11-30 00:54 JST
+
+Three lightweight receipt observations were 2,549 at 00:51:51, 2,560 at
+00:53:20, and 2,571 at 00:54:27. The measured aggregate was 22 videos in 156
+seconds (8.46/min). At 3,485 records remaining, a straight-line extrapolation
+is about 6.9 hours, but these short windows fluctuate and the value is only a
+planning estimate. PID 357 remains live. No full-prefix hash replay was run;
+the last independently verified prefix is 2,448. A single full verification
+will run after extraction finalizes its manifest, avoiding repeated D-drive/9P
+reads during the active run.
+
 ## Throughput and integrity-monitoring policy — 2026-11-30 00:47 JST
 
 Three live receipt samples were 2,478 (00:44:24), 2,490 (00:45:44), and 2,502

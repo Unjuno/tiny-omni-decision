@@ -1,3 +1,11 @@
+**2026-11-30 R2 Perception throughput update (00:54 JST):** Three live
+samples were 2,549 at 00:51:51, 2,560 at 00:53:20, and 2,571 at 00:54:27;
+the aggregate rate was 8.46 videos/min over 156 seconds. With 3,485 records
+remaining, a simple extrapolation is about 6.9 hours, highly approximate.
+Extraction is still live; no full-prefix replay was started because it would
+re-read the D-drive feature cache while the extractor uses the same 9P mount.
+The last independently replay-verified prefix remains 2,448.
+
 **2026-11-30 R2 Perception extraction throughput (00:47 JST):** Three
 receipt samples were 2,478 at 00:44:24, 2,490 at 00:45:44, and 2,502 at
 00:46:58, averaging 9.35 videos/min across the 154-second span. At that rate,
