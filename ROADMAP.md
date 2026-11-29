@@ -1,3 +1,13 @@
+**2026-11-30 R2 Perception action-branch label coverage:** A CPU-only audit
+using the pinned train and development-validation annotation archives found
+12,500 train action intervals (7,168 intersect the frozen 8-frame sample) and
+26,061 validation intervals (15,162 intersect; 18,607 sampled frames labeled).
+All 60 train-vocabulary classes occur in validation, but one validation-only
+class has four intervals and two classes have only three sampled validation
+frames. This supports a disclosed, masked Decision+Action ablation, not broad
+action-quality claims. The exact hashes and support counts are in the [action
+validation coverage report](docs/pretrained_reuse/R2_PERCEPTION_ACTION_VALIDATION_COVERAGE_20261130.md).
+
 **2026-11-30 R2 Wake Egocentric data-quality screen:** A metadata-only audit
 of `wake-inc/egocentric-100h` at pinned revision
 `215e5c207b94b82bb023a3715c659b62b5652168` confirmed video+IMU coverage and
