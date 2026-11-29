@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from scripts.audit_perception_mcqa_data_quality import normalized_text
 from scripts.extract_perception_mcqa_text_features import sha256_file
 
 SAMPLE_PER_REASONING_TYPE = 10
@@ -61,6 +62,7 @@ def select_blinded_rows(
                     "sample_id": sample_id,
                     "video_id": video_id,
                     "reasoning_type": reasoning_type,
+                    "audit_strata": ["reasoning_type_stratified_random"],
                     "question": str(row["question"]),
                     "options_shuffled": [options[index] for index in permutation],
                     "media_path": str(media["media_path"]),
@@ -75,6 +77,45 @@ def select_blinded_rows(
                 }
             )
             selected_video_ids.add(video_id)
+
+    blinded_by_id = {str(row["sample_id"]): row for row in blinded}
+    for row in sorted(rows, key=lambda item: str(item["sample_id"])):
+        options = [normalized_text(str(option)) for option in row["options"]]
+        if len(set(options)) == len(options):
+            continue
+        sample_id = str(row["sample_id"])
+        existing = blinded_by_id.get(sample_id)
+        if existing is not None:
+            existing["audit_strata"].append("duplicate_normalized_option")
+            continue
+        video_id = str(row["video_id"])
+        if video_id not in media_by_video:
+            raise ValueError(f"duplicate-option validation video has no media record: {video_id}")
+        choices = [str(option) for option in row["options"]]
+        target = row.get("target")
+        if len(choices) != 3 or not isinstance(target, int) or target not in (0, 1, 2):
+            raise ValueError(f"invalid three-choice label: {sample_id}")
+        permutation = rng.permutation(3).tolist()
+        media = media_by_video[video_id]
+        blinded_row = {
+            "sample_id": sample_id,
+            "video_id": video_id,
+            "reasoning_type": str(row["reasoning_type"]),
+            "audit_strata": ["duplicate_normalized_option"],
+            "question": str(row["question"]),
+            "options_shuffled": [choices[index] for index in permutation],
+            "media_path": str(media["media_path"]),
+            "media_sha256": str(media["media_sha256"]),
+        }
+        blinded.append(blinded_row)
+        blinded_by_id[sample_id] = blinded_row
+        key.append(
+            {
+                "sample_id": sample_id,
+                "source_target": target,
+                "blinded_target": permutation.index(target),
+            }
+        )
     return blinded, key
 
 
@@ -193,6 +234,7 @@ def build_audit(
                     "reviewed_choice": None,
                     "grounding": "unreviewed",
                     "notes": "",
+                    "audit_strata": row["audit_strata"],
                 },
                 sort_keys=True,
             )
@@ -209,6 +251,12 @@ def build_audit(
         "video_manifest_sha256": sha256_file(video_manifest_path),
         "sample_count": len(blinded),
         "unique_video_groups": len({row["video_id"] for row in blinded}),
+        "reasoning_type_stratified_random_count": sum(
+            "reasoning_type_stratified_random" in row["audit_strata"] for row in blinded
+        ),
+        "duplicate_normalized_option_case_count": sum(
+            "duplicate_normalized_option" in row["audit_strata"] for row in blinded
+        ),
         "answer_key_separate_file": key_path.name,
         "answer_key_sha256": sha256_file(key_path),
         "blinded_review_file": review_path.name,

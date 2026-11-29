@@ -130,13 +130,17 @@ multimodal closed-loop learning, or the product's four-modality target. The
 current validation is a development set, so model selection and later estimates
 are not blind.
 
-Before full training, a fixed-seed diagnostic will render a blinded sample of
-10 validation questions per reasoning type (40 unique video groups in total),
-randomize option order, and keep the transformed answer key separate. This
-checks whether the sampled labels are visibly grounded without modifying the
-corpus or selecting model checkpoints. The generator and its CPU tests are now
-implemented in `scripts/audit_perception_mcqa_video_labels.py`; no sample has
-been drawn or viewed yet because bulk media acquisition is still incomplete.
+Before full training, a fixed-seed diagnostic renders a blinded sample of 10
+validation questions per reasoning type (40 random unique video groups), plus
+all three known rows with duplicate options after the same normalization used
+by the corpus audit. The duplicate-option cases are supplementary annotation
+ambiguity checks, not independent model-quality examples. Options are
+randomized and the transformed answer key is kept in a separate file. This
+checks visible label grounding without modifying corpus labels or selecting
+checkpoints. The implementation and CPU tests are in
+`scripts/audit_perception_mcqa_video_labels.py`. The deterministic sample has
+been selected in memory, but no review packet exists yet because 22 of its 43
+video groups are still downloading; the answer key has not been opened.
 
 ## Verification to date
 
@@ -231,10 +235,35 @@ PID 167408 remains active with 1,793 verified new receipts (206 train,
 training videos plus all 206 missing train videos are now present and verified;
 validation acquisition is still partial. The deterministic 40-video blinded
 validation audit sample was selected from the full frozen validation cohort
-without using availability to choose examples. Eighteen sample videos are
-present so far; the other 22 are all ahead of the acquired archive-offset
-frontier, with none missing behind it. No label key or model prediction was
-reviewed. A CPU decoder smoke on one acquired validation video verified eight
-RGB frames at 720x1280. This supports beginning the blinded label audit once
-its 40 selected videos are available; it does not close full media integrity or
-label correctness gates.
+without using availability to choose examples. Eighteen of the then-selected
+40 random-sample videos are present so far; the other 22 are all ahead of the
+acquired archive-offset frontier, with none missing behind it. No label key or
+model prediction was reviewed. A CPU decoder smoke on one acquired validation
+video verified eight RGB frames at 720x1280. This supports beginning the
+blinded label audit once its 40 selected videos are available; it does not
+close full media integrity or label correctness gates.
+
+## Audit sampling correction — 2026-11-29 17:24 JST
+
+The 40 random, reasoning-type-stratified cases are unchanged. The packet will
+also include all three validation rows previously flagged for duplicate
+options under the frozen Unicode/punctuation normalization. These are marked
+as supplementary ambiguity-review cases, not independent model-quality
+examples; no corpus row or label is removed or rewritten. The combined fixed
+sample contains 43 distinct validation videos. Focused Ruff and three CPU tests
+passed after this correction. At 17:24 the acquisition process had 1,946 new
+receipts (206 train, 1,740 validation), and 19/43 sample videos were available;
+the other 24 were ahead of the archive-offset frontier. No review packet or
+answer-key inspection had occurred.
+
+## Data-quality audit update — 2026-11-29 17:30 JST
+
+After adding the three supplementary duplicate-option cases, the fixed audit
+has 43 cases on 43 distinct validation videos: 40 random examples (10 per
+reasoning type) and all three structural edge cases. At 17:30, 21/43 videos
+were available; all unavailable audit media are still ahead of the archive
+frontier. Acquisition PID 167408 remains active with 2,025 new receipts (206
+train, 1,819 validation) and 31,321,028,931 bytes. Full repository checks on
+this change pass: Ruff; pytest 3,196 passed, 14 skipped in 95.37 seconds.
+No audit packet, answer-key review, VideoPrism feature extraction, or model
+training has occurred.

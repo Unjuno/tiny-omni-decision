@@ -58,3 +58,35 @@ def test_blinded_sample_fails_closed_on_missing_media_or_too_few_groups():
             media_by_video={"video-0": {"media_path": "x", "media_sha256": "a" * 64}},
             per_reasoning_type=3,
         )
+
+
+def test_all_duplicate_normalized_option_rows_are_added_as_supplemental_cases():
+    rows = _rows()
+    rows.append(
+        {
+            "sample_id": "duplicate-options:0",
+            "video_id": "video-duplicate",
+            "reasoning_type": "descriptive",
+            "question": "Which object moved?",
+            "options": ["red ball", "red-ball", "nothing"],
+            "target": 1,
+        }
+    )
+    media = {
+        str(row["video_id"]): {
+            "media_path": f"D:/media/{row['video_id']}.mp4",
+            "media_sha256": "a" * 64,
+        }
+        for row in rows
+    }
+
+    blinded, answer_key = select_blinded_rows(
+        rows, media_by_video=media, per_reasoning_type=2
+    )
+
+    duplicate_rows = [row for row in blinded if row["sample_id"] == "duplicate-options:0"]
+    assert len(duplicate_rows) == 1
+    assert "duplicate_normalized_option" in duplicate_rows[0]["audit_strata"]
+    assert sum("reasoning_type_stratified_random" in row["audit_strata"] for row in blinded) == 4
+    key = next(item for item in answer_key if item["sample_id"] == "duplicate-options:0")
+    assert duplicate_rows[0]["options_shuffled"][key["blinded_target"]] == "red-ball"

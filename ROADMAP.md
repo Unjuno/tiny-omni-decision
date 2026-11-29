@@ -16,8 +16,10 @@ still running, so VideoPrism features, full training, and quality comparisons
 are not yet available. The current data has unresolved label-to-video and
 parent-source verification limits. Separate speech/drawing/motion losses are
 not fabricated from a single MCQA target. A blinded 40-example, reasoning-type
-stratified validation label audit is implemented and will be run before full
-training; it will not edit corpus labels or select checkpoints.
+stratified validation label audit plus all three known duplicate-normalized-
+option cases is implemented and will be run before full training; the
+supplementary cases are not treated as independent model-quality examples. The
+audit will not edit corpus labels or select checkpoints.
 See the [Path A implementation status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
 
 **2026-11-29 R2 Perception Test video-plus-text cohort frozen:** Added a
