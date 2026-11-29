@@ -1,5 +1,15 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Live extraction integrity update — 2026-11-29 23:19 JST
+
+The original WSL PID 357 remained active. A read-only `_load_progress` replay
+verified 1,643 of 6,056 manifest records, all unique train video IDs, matching
+source-media identities, paths inside the attempt output, matching feature and
+tensor SHA-256, finite values, and `[8,768]` shapes. The process advanced to
+1,649 receipts shortly afterward. No validation features or final manifest
+exist yet; Path A fit and evaluation remain pending. The active run was not
+changed.
+
 ## Live extraction integrity update — 2026-11-29 23:10 JST
 
 The existing WSL PID 357 continued the original pinned 6,056-video extraction.
