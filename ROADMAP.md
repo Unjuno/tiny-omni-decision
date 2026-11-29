@@ -1,3 +1,8 @@
+**2026-11-30 R2 Perception extraction progress (01:34 JST):** Receipt count
+rose from 2,898 at 01:29:36 to 2,939 at 01:34:11 (41 videos / 275 seconds,
+about 9.0/min). PID 357 remains active on validation features; 3,117 manifest
+records remain. The final manifest is absent. No full-prefix replay was run.
+
 **2026-11-30 R2 Perception extraction progress (01:30 JST):** Lightweight
 receipt monitoring rose from 2,857 at 01:25:00 to 2,898 at 01:29:36 (41
 videos / 276 seconds, ~8.9 per minute). PID 357 remains active; 3,158 of the
