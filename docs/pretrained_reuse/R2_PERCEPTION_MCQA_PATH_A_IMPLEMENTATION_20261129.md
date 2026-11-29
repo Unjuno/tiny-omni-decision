@@ -280,3 +280,24 @@ frontier. The full acquisition manifest is not yet available. The separate
 IntPhys shard-4 process PID 141716 is active at 16,082,010,112 / 37,379,611,745
 bytes (43.02%). Neither transfer was changed, and no VideoPrism GPU smoke,
 full feature extraction, audit packet, or model training has run.
+
+## Feature extraction progress — 2026-11-29 21:21 JST
+
+Read-only observation found WSL PID 357 still active after 1h19m, with 602
+progress receipts and 602 `.npy` feature files from the pinned 6,056-video
+manifest. The final feature manifest is pending. All completed records are
+training videos; validation feature extraction has not begun. The latest GPU
+query showed 16,105/16,384 MiB allocated. Three 30-second samples earlier in
+the session each added four receipts; the rate since the 21:02 integrity
+replay was about 7.8 videos/minute. Constant-rate projection is about 12 hours
+for the remaining records, only a rough estimate. Features added since the
+last `_load_progress` replay are not yet individually revalidated. No fitting
+or validation scoring has started.
+
+The proposed multi-output architecture remains data-gated. Path A compares
+pooled fusion, temporal LSTM with dot attention, and temporal LSTM with
+text-conditioned cross-attention, alongside text-only, video-only control,
+and an equal-logit ensemble. The current corpus provides one three-choice
+decision target per question; it cannot support separate speech, drawing, or
+motion losses without aligned, verified labels for those outputs. No such
+targets are synthesized from the MCQA answer.

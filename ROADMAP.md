@@ -1,3 +1,13 @@
+**2026-11-29 R2 Perception feature extraction checkpoint (21:21 JST):**
+The pinned VideoPrism-B extraction remains active (WSL PID 357) at 602/6,056
+videos. The 602 progress receipts and feature files agree by count; all are
+train videos, the final manifest is pending, and the complete cache has not
+yet been revalidated. GPU use is 16,105/16,384 MiB. No Path A training or
+validation scoring has started. The development data has only a three-choice
+decision target, so distinct speech/drawing/motion losses remain unsupported
+until corresponding aligned, rights-cleared labels are available. See the
+[Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
 **2026-11-29 R2 Perception blinded label-audit update (20:24 JST):** A CLI keyword mismatch in the planned audit tool was found before review output creation, fixed, and covered by a regression test. The fixed seed 17017 packet now contains 40 reasoning-type-stratified validation questions plus all 3 duplicate-option supplements from 43 unique videos; answer key remained separate until the 43-row visual review was saved and hashed. A small assistant visual review rated 6 clear, 3 probable, 31 uncertain, and 3 duplicate-option cases; source key agreed on 5/6 clear and 1/3 probable predictions. These numbers are reviewer diagnostics, not an estimate of dataset label accuracy; at least one clear disagreement may be reviewer error. Frozen rows and labels were not changed. Path A feature extraction is active at 189/6,056 videos; no training/evaluation has run. See [data-quality follow-up](docs/pretrained_reuse/R2_PERCEPTION_DATA_QUALITY_FOLLOWUP_20261129.md).
 
 **2026-11-29 R2 Perception label-integrity gate:** Path A now excludes single-target MCQA rows with duplicate normalized choices from fit/scored validation, writes excluded IDs and duplicate positions to a hashed run artifact, and preserves the frozen corpus unchanged. Focused CPU tests (including trainer smoke) pass; full feature extraction and model evaluation remain gated on complete media and runtime readiness. No model-quality claim was made. See [data-quality follow-up](docs/pretrained_reuse/R2_PERCEPTION_DATA_QUALITY_FOLLOWUP_20261129.md).
