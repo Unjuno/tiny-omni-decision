@@ -1,0 +1,133 @@
+{
+  "format": "r2m_source_screen_v1",
+  "experiment_id": "r2m-ease-tsd-source-screen-20261129",
+  "recorded_at": "2026-11-29T02:49:24Z",
+  "status": "REVIEW_NOT_ADMITTED_CONSENT_TERMS_CONFLICT_AND_GROUPING_UNRESOLVED",
+  "source": {
+    "name": "EASE Table Setting Dataset (EASE-TSD)",
+    "repository": "OSF node rbyfk",
+    "dataset_url": "https://osf.io/rbyfk/",
+    "osf_node_api": "https://api.osf.io/v2/nodes/rbyfk/",
+    "osf_node_modified": "2026-03-26T08:51:23.718881",
+    "paper_doi": "10.1038/s41597-026-07077-7",
+    "paper_url": "https://doi.org/10.1038/s41597-026-07077-7",
+    "osf_license_id": "563c1cf88c5e4a3877f9e96a",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "license_evidence": "The OSF dataset node itself resolves to CC-By Attribution 4.0 International; the paper license was checked separately.",
+    "reported_sessions": 78,
+    "reported_trials_per_session": 6,
+    "reported_paper_analysis_sessions": 50,
+    "reported_participant_counts": {
+      "paper_table_unique_participants": 49,
+      "paper_abstract_and_data_availability_consent_count": 78,
+      "reconciled": false
+    },
+    "reported_modalities": [
+      "environmental_rgb_video",
+      "first_person_video",
+      "microphone_audio",
+      "manual_and_automatic_speech_transcripts",
+      "motion_capture",
+      "eye_tracking",
+      "acceleration",
+      "emg",
+      "eda",
+      "eeg"
+    ],
+    "annotation_provenance": "ELAN phase/action/motion and object tiers; annotator instructions and workshops reported; numeric inter-annotator reliability not established in this screen; Whisper transcript also provided.",
+    "access_requirement": "Public OSF supplementary files and public MinIO S3 object-list metadata; no account or access request submitted.",
+    "payload_accessed": false,
+    "public_file_listing": {
+      "observed_at_utc": "2026-11-29T02:33:46Z",
+      "visible_folder_count": 1,
+      "visible_file_count": 10,
+      "visible_file_bytes": 24366269,
+      "visible_content_scope": "Supplementary material only; the linked session payloads are in the separate S3 bucket.",
+      "canonical_rows": "sorted by relative path; UTF-8 id|kind|path|size records with final newline",
+      "canonical_sha256": "dc4e3eaa73f51e0614cb701c0c469f29b23a451c1ca3bdcc9eabb28bb7f7da1f"
+    },
+    "s3_metadata_inventory": {
+      "observed_at_utc": "2026-11-29T02:49:24Z",
+      "endpoint": "https://csl-data-sets.informatik.uni-bremen.de:9000",
+      "bucket": "tsd1",
+      "access_method": "Unauthenticated ListObjectsV2 only; no object contents downloaded",
+      "top_level_session_prefixes": 83,
+      "objects": 46637,
+      "total_object_bytes": 301643776095,
+      "total_object_gib": 280.928,
+      "median_prefix_bytes": 3686568121,
+      "min_prefix_mib": 16.98,
+      "max_prefix_gib": 8.213,
+      "latest_object_modified": "2026-02-05T16:45:36.496Z",
+      "canonical_metadata_sha256": "8bd176d80176bfebf318117df1171b7d82e6672cfc666a6fd1842514b5b9c42c",
+      "suffix_counts": {
+        "parquet": 20596,
+        "yaml": 17441,
+        "mp4": 5508,
+        "wav": 2196,
+        "png": 793,
+        "yml": 84,
+        "eaf": 6,
+        "jpg": 6,
+        "pdf": 3,
+        "md": 2,
+        "ipynb": 1,
+        "svg": 1
+      },
+      "payload_sha256": null
+    },
+    "supplementary_document_hashes": {
+      "s3_tutorial_sha256": "132b46e299889ccbb7169c88b2d4c9b983c046b98d42175ba3d4c7b94b7850b3",
+      "consent_form_sha256": "6d26fb543b6bdfff5f9277bd53f6bc339d9ad7baebac41416c17628a361bdcab",
+      "annotation_instructions_sha256": "d991fd1f7bb85a750c17c9e0ab18d1423b927c93128fd0d512cd61840a8e98e6",
+      "annotation_schema_sha256": "e13589578b998730c8430730758c676ba3f0c9555e2ff585806b3136fb365a3c",
+      "participant_information_text_extracted": false
+    },
+    "local_storage_at_screen": {
+      "c_free_gib": 19.2,
+      "d_free_gib": 265.2,
+      "full_bucket_fits_either_checked_drive": false
+    }
+  },
+  "scope": {
+    "modality_route": "video+audio+sensor+text",
+    "proposed_task": "past-only multimodal next-action option scoring with optional train-only next-phase or next-state auxiliary prediction",
+    "status": "candidate_not_admitted",
+    "split_group": [
+      "participant_id",
+      "session_id",
+      "trial_id"
+    ],
+    "proposed_controls": [
+      "video_only",
+      "audio_only",
+      "sensor_only",
+      "paired_inputs",
+      "missing_stream",
+      "time_offset_or_shuffled_stream",
+      "candidate_order_permutation"
+    ],
+    "sealed_audit_accessed": false,
+    "training_started": false,
+    "outputs": "metadata-only source screen; no data payload, feature, or checkpoint",
+    "access_approval_required_before_payload": true,
+    "rights_clarification_required": "Consent form limits use to noncommercial research, prohibits participant identification, and restricts onward sharing; written provider clarification is required for the intended model/product use.",
+    "data_source_gate_open": false,
+    "payload_inventory_gate_open": true,
+    "participant_group_gate_open": false,
+    "label_quality_gate_open": false
+  },
+  "constraints": [
+    "OSF public file API exposes only supplementary material; a public MinIO bucket was found by metadata-only S3 listing",
+    "participant consent form restricts dataset use to noncommercial research and imposes non-identification and onward-sharing conditions despite the CC BY 4.0 OSF node label",
+    "public S3 object inventory totals 280.93 GiB, exceeding both checked local drive free-space amounts; no payload objects were fetched",
+    "paper-reported counts mix 78 released sessions, 50 analyzed sessions, 49 participants in a comparison table, and a statement that 78 participants consented; reconcile before grouping",
+    "annotation boundaries and hand/object assignment are described as challenging; no numeric inter-annotator agreement established here",
+    "published train/test split is already exposed and cannot be treated as this project's blind evaluation",
+    "the 83 session prefixes contain 46,637 objects; actual label contents, missing-stream rate, temporal alignment quality, and participant-level class support are unknown",
+    "reported 49 unique participants fall below the roadmap's provisional 200 independent scene/clip floor when participant is the valid grouping unit",
+    "retrospective speech may reveal future events and must not be used in past-context inputs"
+  ],
+  "report": "docs/pretrained_reuse/R2_EASE_TSD_MULTIMODAL_SOURCE_SCREEN_20261129.md"
+}
