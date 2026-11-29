@@ -18,7 +18,6 @@ from typing import Any
 import numpy as np
 import torch
 from torch.nn import functional as F
-from transformers import AutoModel, AutoTokenizer
 
 from scripts.audit_videoprism_checkpoint import CHECKPOINT_SHA256, MODEL_REVISION
 from scripts.extract_frozen_videoprism_features import SOURCE_COMMIT as VIDEOPRISM_SOURCE_COMMIT
@@ -686,6 +685,8 @@ def _load_arm_predictions(path: Path) -> list[dict[str, Any]]:
 
 
 def main() -> None:
+    from transformers import AutoModel, AutoTokenizer
+
     args = _args()
     started_at = datetime.now(UTC).isoformat()
     baseline_dir = args.baseline_sample.resolve(strict=True)

@@ -8,7 +8,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from transformers import AutoModel, AutoTokenizer
 
 from scripts.range_generalization import sha, write
 from scripts.train_frozen_text_probe import CandidateScorer, _metrics
@@ -32,6 +31,8 @@ def metrics(rows, logits, targets):
 
 
 def main():
+    from transformers import AutoModel, AutoTokenizer
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")

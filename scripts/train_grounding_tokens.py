@@ -8,7 +8,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from transformers import AutoModel, AutoTokenizer
 
 from scripts.grounding_token_bank import extract
 from scripts.range_generalization import sha, write
@@ -41,6 +40,8 @@ def score_batch(model, tokens, candidates):
 
 
 def main():
+    from transformers import AutoModel, AutoTokenizer
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
