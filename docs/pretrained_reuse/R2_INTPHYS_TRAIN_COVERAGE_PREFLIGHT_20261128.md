@@ -407,3 +407,20 @@ gate. No existing cache, source archive, checkpoint, or live download was
 modified. Ruff passed for the affected files; focused merger/data-coverage
 tests passed (12 tests). The full extraction and four-shard comparison remain
 unrun until the pinned source transfer and resource gates pass.
+
+## 2026-11-29 shard-4 transfer progress
+
+The shard-3 archive was subsequently verified and audited; see the separate
+integrity report and manifest. The pinned shard-4 transfer began at 13:14:23
+JST using publisher ETag `"5d9bcb97-8b3ff9c61"`, the resumable downloader,
+and a 20-GiB free-space reserve. At 13:25:57 JST the active downloader had
+written 1,060,110,336 of 37,379,611,745 bytes (2.836%) to the unique attempt
+path on D:. A 45-second interval sample measured 0.652 MB/s; earlier short
+samples varied, so this is not a reliable ETA. D: had about 283.8 GiB free on
+the subsequent check. The partial is not yet verified: no final MD5/SHA-256,
+archive structure, or cross-shard identity result exists for shard 4. No
+archive extraction, feature generation, model fitting, validation/sealed-data
+access, or GPU use has occurred in this step. The separate RTX process was not
+interrupted. Continue by letting the existing transfer finish, then validate
+publisher pins and run the already-frozen structure and exact-input identity
+audits before considering feature extraction.

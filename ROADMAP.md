@@ -1,10 +1,15 @@
-**2026-11-29 R2 IntPhys shard-3 transfer progress:** The official train shard
-3 transfer is active at its pinned publisher ETag. At 03:10 JST it had reached
-7,635,730,432 / 37,146,175,637 bytes (20.56%) on D:, with the 20-GiB reserve
-intact. Hash and structure checks have not run, and no features/model were
-produced. Host RAM remains below the predeclared feature-extraction gate. The
-earlier “no data written to D” note below describes its 2026-11-28 snapshot;
-see the [transfer follow-up](docs/pretrained_reuse/R2_INTPHYS_TRAIN_COVERAGE_PREFLIGHT_20261128.md#2026-11-29-shard-3-transfer-progress).
+**2026-11-29 R2 IntPhys shard-4 transfer update (13:26 JST):** Shard 3 is now
+verified and audited as recorded below. The pinned shard-4 transfer remains
+active on D:; at 13:25:57 JST it had written 1,060,110,336 / 37,379,611,745
+bytes (2.836%). A 45-second sample measured 0.652 MB/s; short samples vary too
+much to give a reliable ETA. The publisher hash, structure, and identities are
+not yet verified. No extraction, features, model, or GPU work has started. See
+the [transfer follow-up](docs/pretrained_reuse/R2_INTPHYS_TRAIN_COVERAGE_PREFLIGHT_20261128.md#2026-11-29-shard-4-transfer-progress).
+
+**2026-11-29 R2 IntPhys shard-3 transfer progress (historical):** The official
+shard-3 transfer had reached 7,635,730,432 / 37,146,175,637 bytes (20.56%) at
+03:10 JST. It later completed and passed archive, structure, and exact
+normalized-input identity checks; see the [completed audit](docs/pretrained_reuse/R2_INTPHYS_SHARD3_TRAIN_INTEGRITY_20261129.md).
 
 **2026-11-29 R2 IntPhys input-identity gate clarification:** The frozen
 extractor hashed the exact normalized VideoPrism input tensor, but the cache
