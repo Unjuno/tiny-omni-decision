@@ -1,3 +1,9 @@
+**2026-11-29 R2 Perception extraction follow-up (22:31 JST):** WSL PID 357
+remains active on its pinned run with 1,099/6,056 receipts, all train videos;
+the output is still incomplete and has no final manifest. GPU memory is
+16,121/16,384 MiB. The auxiliary-label extension was audited on CPU only and
+did not touch the active process. Path A fitting and evaluation remain pending.
+
 **2026-11-29 R2 Perception extraction status (22:22 JST):** The existing
 VideoPrism-B process (WSL PID 357) is still running unchanged at 1,007/6,056
 feature receipts; all 1,007 are train videos. The previous integrity replay
@@ -11,9 +17,12 @@ streaming CPU audit exactly matched all 7,392 MCQA train questions across
 1,955 videos between the frozen corpus and official all-task annotations. The
 same videos also have action localization (12,500 segments / 1,906 videos),
 sound localization (23,338 / 1,932), and object tracks (31,864 / 1,955).
-This identifies an evidence-backed future MCQA+action loss candidate, but does
-not alter the active Path A run or prove label quality or model benefit. Finish
-Path A first; any auxiliary-head comparison must be a separate experiment.
+The current 8-frame temporal sample intersects only 7,168 (57.34%) action
+intervals; 5,332 valid intervals have no sampled frame. This identifies a
+future MCQA+action loss candidate but shows the current cache leaves many
+events unobserved. Do not treat those intervals as negatives; finish Path A
+first and define masked supervision or a separate denser feature extraction
+before an auxiliary-head experiment.
 [Hashes, method, limits and next data gates](docs/pretrained_reuse/R2_PERCEPTION_MULTITASK_LABEL_ALIGNMENT_20261129.md).
 
 **2026-11-29 R2 Perception media-path preflight (21:49 JST):**

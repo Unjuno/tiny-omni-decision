@@ -3,7 +3,10 @@ import zipfile
 
 import pytest
 
-from scripts.audit_perception_train_multitask_overlap import audit_training_alignment
+from scripts.audit_perception_train_multitask_overlap import (
+    _action_sample_coverage,
+    audit_training_alignment,
+)
 
 
 def _write_zip(path, member, value):
@@ -120,3 +123,37 @@ def test_audit_rejects_validation_rows_in_train_corpus(tmp_path):
             expected_all_train_json_sha256=None,
             expected_mcqa_sha256=None,
         )
+
+
+def test_action_coverage_uses_the_extractor_sample_indices_and_checks_bounds():
+    stats, labels = _action_sample_coverage(
+        {"num_frames": 17},
+        [
+            {
+                "label_id": 3,
+                "label": "missed interval",
+                "timestamps": [1, 2],
+                "frame_ids": [3, 4],
+            },
+            {
+                "label_id": 4,
+                "label": "sampled interval",
+                "timestamps": [2, 3],
+                "frame_ids": [5, 6],
+            },
+            {
+                "label_id": 5,
+                "label": "out of bounds",
+                "timestamps": [3, 4],
+                "frame_ids": [1, 17],
+            },
+        ],
+    )
+
+    assert stats["segments_total"] == 3
+    assert stats["segments_valid"] == 2
+    assert stats["segments_invalid"] == 1
+    assert stats["segments_hit_by_sampled_frame"] == 1
+    assert stats["segments_without_sampled_frame"] == 1
+    assert stats["videos_with_any_sampled_action_frame"] == 1
+    assert labels == {"missed interval": 1, "sampled interval": 1}

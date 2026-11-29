@@ -186,6 +186,73 @@ def _validate_mcqa_rows(
             raise ValueError(f"MCQA source/corpus content mismatch: {video_id}:{question_id}")
 
 
+def _uniform_indices(frame_count: int, requested: int = 8) -> list[int]:
+    if frame_count < 1 or requested < 1:
+        raise ValueError("frame counts must be positive")
+    if requested == 1:
+        return [0]
+    step = (frame_count - 1) / (requested - 1)
+    return [round(index * step) for index in range(requested)]
+
+
+def _action_sample_coverage(
+    metadata: dict[str, Any], annotations: Any
+) -> tuple[dict[str, int], Counter[str]]:
+    """Check action interval geometry and intersection with the extractor's 8 frames."""
+    stats: Counter[str] = Counter()
+    labels: Counter[str] = Counter()
+    if not isinstance(annotations, list) or not annotations:
+        return stats, labels
+    stats["videos_with_action_labels"] = 1
+    frame_count = metadata.get("num_frames")
+    if type(frame_count) is not int or frame_count < 1:
+        stats["videos_with_invalid_frame_count"] = 1
+        stats["segments_total"] = len(annotations)
+        stats["segments_invalid"] = len(annotations)
+        return stats, labels
+
+    sampled = _uniform_indices(frame_count)
+    any_hit = False
+    for annotation in annotations:
+        stats["segments_total"] += 1
+        if not isinstance(annotation, dict):
+            stats["segments_invalid"] += 1
+            continue
+        frame_ids = annotation.get("frame_ids")
+        timestamps = annotation.get("timestamps")
+        label_id = annotation.get("label_id")
+        valid = (
+            type(label_id) is int
+            and isinstance(frame_ids, list)
+            and len(frame_ids) == 2
+            and all(type(value) is int for value in frame_ids)
+            and isinstance(timestamps, list)
+            and len(timestamps) == 2
+            and all(type(value) in (int, float) for value in timestamps)
+        )
+        if valid:
+            start, end = frame_ids
+            time_start, time_end = timestamps
+            valid = (
+                0 <= start <= end < frame_count
+                and 0 <= time_start <= time_end
+            )
+        if not valid:
+            stats["segments_invalid"] += 1
+            continue
+
+        stats["segments_valid"] += 1
+        labels[str(annotation.get("label", label_id))] += 1
+        if any(start <= index <= end for index in sampled):
+            stats["segments_hit_by_sampled_frame"] += 1
+            any_hit = True
+        else:
+            stats["segments_without_sampled_frame"] += 1
+    if any_hit:
+        stats["videos_with_any_sampled_action_frame"] = 1
+    return stats, labels
+
+
 def audit_training_alignment(
     *,
     all_train_archive: Path,
@@ -207,6 +274,8 @@ def audit_training_alignment(
 
     task_videos: Counter[str] = Counter()
     task_annotations: Counter[str] = Counter()
+    action_geometry: Counter[str] = Counter()
+    action_labels: Counter[str] = Counter()
     seen_mcqa_videos = 0
     seen_all_videos = 0
     with zipfile.ZipFile(all_train_archive) as archive:
@@ -238,6 +307,12 @@ def audit_training_alignment(
                             raise ValueError(f"task annotations must be lists: {task}")
                         task_videos[task] += 1
                         task_annotations[task] += len(annotations)
+                        if task == "action_localisation":
+                            geometry, labels = _action_sample_coverage(
+                                metadata, annotations
+                            )
+                            action_geometry.update(geometry)
+                            action_labels.update(labels)
             all_train_json_sha256 = reader.sha256.hexdigest()
             all_train_json_bytes = reader.byte_count
 
@@ -275,6 +350,19 @@ def audit_training_alignment(
                 "annotations": task_annotations[task],
             }
             for task in TASK_FIELDS
+        },
+        "action_localisation_8_frame_coverage": {
+            **dict(action_geometry),
+            "segment_sample_coverage_fraction": (
+                action_geometry["segments_hit_by_sampled_frame"]
+                / action_geometry["segments_valid"]
+                if action_geometry["segments_valid"]
+                else None
+            ),
+            "unique_action_labels": len(action_labels),
+            "top_10_action_labels": action_labels.most_common(10),
+            "frame_sampling": "same 8 uniform endpoint-inclusive indices as Path A extractor",
+            "interval_intersection": "inclusive frame_ids start and end",
         },
     }
 
