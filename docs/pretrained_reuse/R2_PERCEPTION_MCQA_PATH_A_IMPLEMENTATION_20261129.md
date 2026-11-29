@@ -198,3 +198,28 @@ bytes written. Compared with 16:35, it added about 3.98 GB over 17 minutes
 about 2 hours 10 minutes. C: had about 12.7 GiB free and D: about 229.8 GiB.
 The Orbitune GPU process and IntPhys transfer both remained active; no
 Perception GPU extraction or training was started.
+
+## Acquisition follow-up — 2026-11-29 17:00 JST
+
+PID 167408 is active with 1,649 verified receipts and 24,929,820,166 bytes
+written. The eight-minute increase since 16:52 was about 1.78 GB, averaging
+3.7 MB/s. About 28.7 GB remain; the constant-rate projection is about 2h10.
+C: had about 12.7 GiB free and D: about 228.5 GiB. Existing GPU process
+102132 and IntPhys transfer PID 141716 were active and left untouched.
+
+## Acquisition follow-up — 2026-11-29 17:04 JST
+
+PID 167408 remains active. Three consecutive short observations from 17:02:28
+to 17:04:30 increased verified media from 25,302,943,545 to 25,701,830,015
+bytes; the three interval rates averaged about 3.3 MB/s. Against the frozen
+53,647,139,465-byte additional-media plan, about 27.95 GB remain, giving a
+rough constant-rate estimate of 2h22. The rate and ETA are provisional. The
+process, separate IntPhys transfer, existing Orbitune GPU process, and frozen
+corpus/configuration remain untouched; no media integrity gate, blind label
+audit, feature extraction, or training has yet run.
+
+At 17:06 JST a read-only receipt-to-plan consistency check found 1,728
+receipts (206 train, 1,522 validation), all on the pinned plan hash, with no
+duplicate or unknown split/video keys and no missing receipt paths. This is
+an incremental acquisition check only; it does not replace the final complete
+media manifest, split-overlap, or end-to-end hash validation.
