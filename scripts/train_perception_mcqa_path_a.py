@@ -103,6 +103,19 @@ def metrics_by_reasoning(
     return result
 
 
+def uniform_chance_metrics(count: int) -> dict[str, float | int]:
+    if count < 1:
+        raise ValueError("uniform baseline requires at least one example")
+    return {
+        "count": count,
+        "accuracy_expected": 1 / 3,
+        "nll": float(np.log(3.0)),
+        "brier": 2 / 3,
+        "ece_10_expected": 0.0,
+        "mean_confidence": 1 / 3,
+    }
+
+
 def _without_prediction_arrays(value: Any) -> Any:
     if isinstance(value, dict):
         return {
@@ -472,6 +485,8 @@ def _fit_arm(
     permutation = torch.randperm(len(train_rows), generator=generator)
     cursor = 0
     run_started = time.perf_counter()
+    interval_started = run_started
+    previous_evaluation_step = 0
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
 
@@ -494,6 +509,7 @@ def _fit_arm(
             targets = (option_permutation == targets[:, None]).long().argmax(dim=1)
         model.train()
         optimizer.zero_grad(set_to_none=True)
+        learning_rate_used = float(optimizer.param_groups[0]["lr"])
         logits = model(texts) if name == "text_only" else model(videos, texts)
         loss = F.cross_entropy(logits, targets)
         if not torch.isfinite(loss):
@@ -509,7 +525,10 @@ def _fit_arm(
         if updates % EVALUATION_INTERVAL != 0 and updates != TOTAL_UPDATES:
             continue
 
+        training_interval_seconds = time.perf_counter() - interval_started
+        evaluation_started = time.perf_counter()
         validation_logits = _evaluate(model, validation_rows, device, text_only=name == "text_only")
+        evaluation_seconds = time.perf_counter() - evaluation_started
         validation_by_type = metrics_by_reasoning(
             validation_logits,
             validation_targets,
@@ -525,9 +544,13 @@ def _fit_arm(
             "model": name,
             "step": updates,
             "epoch": epoch,
-            "lr": float(optimizer.param_groups[0]["lr"]),
+            "lr_used_last_update": learning_rate_used,
+            "lr_next_update": float(optimizer.param_groups[0]["lr"]),
             "rolling_train_loss": float(np.mean(rolling_losses)),
             "gradient_norm_last_update": float(gradient_norm.detach().cpu()),
+            "update_interval_optimizer_steps": updates - previous_evaluation_step,
+            "training_seconds_since_previous_evaluation": training_interval_seconds,
+            "validation_seconds": evaluation_seconds,
             "validation": _without_prediction_arrays(
                 {key: value for key, value in validation_by_type.items() if key != "overall"}
             ),
@@ -549,6 +572,8 @@ def _fit_arm(
             stream.flush()
             os.fsync(stream.fileno())
         rolling_losses.clear()
+        previous_evaluation_step = updates
+        interval_started = time.perf_counter()
 
     _save_weights(arm_dir / "final.pt", model)
     model.load_state_dict(torch.load(arm_dir / "best.pt", map_location=device, weights_only=True))
@@ -571,6 +596,10 @@ def _fit_arm(
         "peak_vram_bytes": int(torch.cuda.max_memory_allocated(device))
         if device.type == "cuda"
         else None,
+        "torch_version": torch.__version__,
+        "cuda_version": torch.version.cuda,
+        "cudnn_version": torch.backends.cudnn.version(),
+        "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU",
         "prediction_file": str(predictions_path),
         "prediction_file_sha256": sha256_file(predictions_path),
         "best_checkpoint_sha256": sha256_file(arm_dir / "best.pt"),
@@ -660,6 +689,12 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         ).hexdigest(),
         "train_samples": len(train_rows),
         "validation_samples": len(validation_rows),
+        "uniform_chance_validation": {
+            reasoning_type: uniform_chance_metrics(count)
+            for reasoning_type, count in sorted(
+                Counter(row["reasoning_type"] for row in validation_rows).items()
+            )
+        },
         "train_unique_video_groups": len({row["video_id"] for row in train_rows}),
         "validation_unique_video_groups": len({row["video_id"] for row in validation_rows}),
         "arms": ["text_only", "pooled_video_text", "lstm_dot", "lstm_cross_attention"],

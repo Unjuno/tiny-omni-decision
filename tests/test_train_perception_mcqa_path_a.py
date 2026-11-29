@@ -9,6 +9,7 @@ from scripts.train_perception_mcqa_path_a import (
     categorical_metrics,
     metrics_by_reasoning,
     paired_video_group_bootstrap,
+    uniform_chance_metrics,
 )
 
 
@@ -27,6 +28,14 @@ def test_metrics_compute_three_choice_metrics_and_task_macro():
     by_task = metrics_by_reasoning(logits, targets, ["a", "a", "b"])
     assert by_task["reasoning_counts"] == {"a": 2, "b": 1}
     assert by_task["macro_reasoning"]["accuracy"] == 0.5
+    assert uniform_chance_metrics(12) == {
+        "count": 12,
+        "accuracy_expected": 1 / 3,
+        "nll": np.log(3.0),
+        "brier": 2 / 3,
+        "ece_10_expected": 0.0,
+        "mean_confidence": 1 / 3,
+    }
 
 
 def test_history_serialization_removes_large_prediction_arrays_recursively():
@@ -92,6 +101,8 @@ def test_short_cpu_training_smoke_writes_best_final_history_and_predictions(tmp_
     ]
     assert len(history) == 2
     assert all("probabilities" not in row["validation"]["temporal"] for row in history)
+    assert all(row["update_interval_optimizer_steps"] == 1 for row in history)
+    assert all(row["validation_seconds"] >= 0 for row in history)
     assert result["selected_validation"]["overall"]["count"] == 4
     predictions = (tmp_path / "lstm_cross_attention" / "validation-predictions.jsonl").read_text()
     assert len(predictions.splitlines()) == 4
