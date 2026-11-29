@@ -180,3 +180,12 @@ receipts and 17,858,637,675 bytes written. The increase from 16:27 was
 371,910,440 bytes over two minutes (about 3.1 MB/s); this short interval is
 consistent with the recent multi-minute average and does not change the
 provisional estimate materially.
+
+## Acquisition follow-up — 2026-11-29 16:35 JST
+
+PID 167408 remains active with 1,246 verified receipts and 19,174,047,597
+bytes written. Since 16:29, 1,315,409,922 bytes were added in six minutes,
+about 3.65 MB/s; about 34.5 GB remain under the frozen acquisition plan, or
+roughly 2h38 at that rate. C: had about 12.7 GiB free and D: about 234.3 GiB.
+The IntPhys PID 141716 and existing GPU process PID 102132 also remain active;
+none were stopped or changed. VideoPrism extraction has not started.

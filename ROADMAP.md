@@ -1,8 +1,8 @@
-**2026-11-29 R2 Perception media acquisition update (16:27 JST):** PID 167408
-is active with 1,141 verified files / 17.49 GB written. The preceding six-minute
-average was about 3.6 MB/s; about 36.2 GB remain, giving a provisional three-
-hour estimate. No model or GPU work has started. The separate IntPhys transfer
-remains active.
+**2026-11-29 R2 Perception media acquisition update (16:35 JST):** PID 167408
+is active with 1,246 verified files / 19.17 GB written. The preceding six-minute
+average was about 3.65 MB/s; about 34.5 GB remain, giving a provisional 2h38m
+estimate. The existing GPU and separate IntPhys transfer remain active; no
+Perception model has started.
 See the [acquisition and Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
 
 **2026-11-29 R2 frozen-feature Path A implementation:** The frozen Perception
