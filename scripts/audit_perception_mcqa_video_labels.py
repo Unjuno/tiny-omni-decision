@@ -279,7 +279,17 @@ def main() -> None:
     parser.add_argument("--media-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(build_audit(**vars(args)), indent=2))
+    print(
+        json.dumps(
+            build_audit(
+                corpus_root=args.corpus_root,
+                video_manifest_path=args.video_manifest,
+                media_root=args.media_root,
+                output=args.output,
+            ),
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

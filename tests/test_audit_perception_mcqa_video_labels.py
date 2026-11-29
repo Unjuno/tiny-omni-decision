@@ -1,5 +1,8 @@
+from pathlib import Path
+
 import pytest
 
+from scripts import audit_perception_mcqa_video_labels as label_audit
 from scripts.audit_perception_mcqa_video_labels import select_blinded_rows
 
 
@@ -90,3 +93,37 @@ def test_all_duplicate_normalized_option_rows_are_added_as_supplemental_cases():
     assert sum("reasoning_type_stratified_random" in row["audit_strata"] for row in blinded) == 4
     key = next(item for item in answer_key if item["sample_id"] == "duplicate-options:0")
     assert duplicate_rows[0]["options_shuffled"][key["blinded_target"]] == "red-ball"
+
+
+def test_cli_maps_video_manifest_to_build_argument(monkeypatch, capsys):
+    captured = {}
+
+    def fake_build_audit(**kwargs):
+        captured.update(kwargs)
+        return {"status": "ok"}
+
+    monkeypatch.setattr(label_audit, "build_audit", fake_build_audit)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "audit_perception_mcqa_video_labels.py",
+            "--corpus-root",
+            "corpus",
+            "--video-manifest",
+            "manifest.json",
+            "--media-root",
+            "media",
+            "--output",
+            "out",
+        ],
+    )
+
+    label_audit.main()
+
+    assert captured == {
+        "corpus_root": Path("corpus"),
+        "video_manifest_path": Path("manifest.json"),
+        "media_root": Path("media"),
+        "output": Path("out"),
+    }
+    assert '"status": "ok"' in capsys.readouterr().out

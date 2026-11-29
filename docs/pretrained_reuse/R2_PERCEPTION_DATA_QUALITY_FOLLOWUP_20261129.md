@@ -251,3 +251,45 @@ PyAV, and psutil deliberately blocked. The full local suite previously passed
 (3,198 passed, 14 skipped). GitHub Actions run 5356 for source commit
 `0361b7e10f9270565e8badced95abe480287c240` completed successfully; the pending
 documentation-only commit will receive its own run after push.
+
+## 2026-11-29 blinded label-audit and extraction update (20:24 JST)
+
+The first real CLI invocation of `audit_perception_mcqa_video_labels.py` failed
+before rendering because `main()` passed the parser's `video_manifest` keyword
+to `build_audit()`, whose parameter is `video_manifest_path`. No output or
+answer key was created by that failed attempt. The CLI now maps the argument
+explicitly, with a regression test. The focused test file passes (4 tests), and
+Ruff passes for the script and test.
+
+The fixed, preselected audit packet completed with seed 17017: 40
+reasoning-type-stratified random validation questions plus the three known
+duplicate-choice supplements, from 43 unique video groups. It binds to the
+frozen validation hash and complete media manifest. The packet and answer key
+are separate. The independent visual reviewer saved and hashed its outcomes
+before opening the key:
+
+- Blind outcomes SHA-256: `c0f1e04c64431bc0ed6cc61134618520b838d59580651ea142e66836e0406e8b`.
+- Answer key SHA-256: `60d6566b743c9ade07c827c4cfb57da0c2c9d118225b0d028b9af908fba62b83`.
+- Comparison SHA-256: `288cb41c52f6bd6004ec0b78abf449286ba29808bae43beb7dde488db3e88e5c`.
+
+Among the 40 random unique-video cases, the assistant visual reviewer marked 6
+clear, 3 probable, and 31 uncertain from eight sampled frames. The three
+duplicate-choice supplements were treated as invalid for single-target
+judgment. After freezing those predictions, the source key matched 5/6 clear
+and 1/3 probable answers. One `clear` prediction disagreed and may be reviewer
+error; the probable disagreements may reflect either reviewer uncertainty or
+label/scene ambiguity. This deliberately small, type-stratified AI review is
+not a label-accuracy estimate and does not establish that any source label is
+wrong. It demonstrates that sparse sampled frames often do not support a
+confident independent judgment, so no row relabeling or broad task-quality
+claim is warranted. The frozen corpus, media, labels, and original answer key
+were not modified.
+
+At 20:24 JST, VideoPrism GPU extraction had produced 189/6,056 per-video
+receipts in new output `perception-mcqa-video-wslgpu-features-20261129-attempt-01`;
+the final feature manifest was not yet present. The pinned checkpoint/source,
+WSL manifest, frame sampling, and Path A configuration remain unchanged. No
+training or model-quality evaluation has run. Current next gates remain full
+feature extraction, cache/split/hash verification, then the predeclared
+five-arm validation comparison with per-reasoning-type and video-grouped
+uncertainty reporting.
