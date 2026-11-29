@@ -5,8 +5,10 @@ import pytest
 
 from scripts.audit_perception_train_multitask_overlap import (
     _action_sample_coverage,
+    _uniform_indices,
     audit_training_alignment,
 )
+from scripts.extract_frozen_videoprism_features import uniform_indices
 
 
 def _write_zip(path, member, value):
@@ -126,7 +128,7 @@ def test_audit_rejects_validation_rows_in_train_corpus(tmp_path):
 
 
 def test_action_coverage_uses_the_extractor_sample_indices_and_checks_bounds():
-    stats, labels = _action_sample_coverage(
+    stats, labels, per_label = _action_sample_coverage(
         {"num_frames": 17, "frame_rate": 30.0},
         [
             {
@@ -160,3 +162,10 @@ def test_action_coverage_uses_the_extractor_sample_indices_and_checks_bounds():
     assert stats["timestamp_endpoints_within_half_frame"] == 4
     assert stats["timestamp_frame_endpoint_mismatches"] == 0
     assert labels == {"missed interval": 1, "sampled interval": 1}
+    assert per_label["missed interval"] == {"segments": 1}
+    assert per_label["sampled interval"] == {"segments": 1, "hit": 1}
+
+
+@pytest.mark.parametrize("frame_count", [1, 8, 17, 301, 1051])
+def test_action_coverage_sampler_matches_path_a(frame_count):
+    assert _uniform_indices(frame_count) == uniform_indices(frame_count)

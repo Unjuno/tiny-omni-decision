@@ -31,10 +31,17 @@ start/end timestamp pairs also map to their annotated frame IDs within 0.5
 frame using each video's recorded frame rate. This is a consistency check of
 annotation fields, not an independent review of event semantics. An action
 auxiliary head attached to the current eight-frame cache would have sparse
-positive temporal supervision; treating
-unobserved intervals as negatives would be unjustified. A later comparison
+positive temporal supervision; treating unobserved intervals as negatives
+would be unjustified. A later comparison
 must mask unsampled positives or use a separately declared denser feature
 extraction, and must define its sampling/label policy before fitting.
+
+The per-label breakdown finds zero classes with zero sampled segments, but
+coverage is uneven: 4/60 classes have under 30% interval coverage; 4/60 have
+fewer than five total segments. Class counts range from 2 to 1,764 (median
+49). Any later auxiliary objective must disclose this skew and use a
+predeclared class-weighting or sampling rule rather than relying on aggregate
+event coverage.
 
 This changes the data feasibility assessment, not the active Path A experiment.
 It provides a plausible future multi-loss design: shared temporal video
@@ -71,10 +78,14 @@ but need target-schema and overlap analysis before use.
   `73181768a54a83a125006719d3cde35eadf0245b39fc9959ea6426e44ad1fd2b`.
 - Timestamp/frame consistency audit SHA-256:
   `36d86b1b86d89f4559e1caab8cec98844c66604d9716fce819b95040879a2004`.
-- Output artifacts (attempts 01–03):
+- Per-label coverage audit SHA-256:
+  `6bc5875f7a1dc9a6e45073d9947a0236c4fbb2efcaa9acaa9c16c42b79244da2`.
+- Output artifacts (attempts 01–05; attempts 04 and 05 are byte-identical):
   `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-01\audit.json`
   `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-02\audit.json`
   `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-03\audit.json`
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-04\audit.json`
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-05\audit.json`
 - Re-run using `scripts/audit_perception_train_multitask_overlap.py` and the
   three pinned local inputs above. The script streams the large all-task JSON,
   verifies source and corpus hashes, exact MCQA question content, unique video
@@ -102,6 +113,7 @@ alone.
 
 ## Test record
 
-Focused regression tests: `4 passed`; full suite with GPU visibility disabled:
-`3,213 passed, 14 skipped`. Ruff: `All checks passed`. No model fit, GPU
+Focused regression tests: `9 passed`, including exact sampler parity at five
+video lengths; full suite with GPU visibility disabled:
+`3,218 passed, 14 skipped`. Ruff: `All checks passed`. No model fit, GPU
 operation, or validation/test annotation read was part of this audit.

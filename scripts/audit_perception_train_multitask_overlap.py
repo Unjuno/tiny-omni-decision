@@ -186,30 +186,22 @@ def _validate_mcqa_rows(
             raise ValueError(f"MCQA source/corpus content mismatch: {video_id}:{question_id}")
 
 
-def _uniform_indices(frame_count: int, requested: int = 8) -> list[int]:
-    if frame_count < 1 or requested < 1:
-        raise ValueError("frame counts must be positive")
-    if requested == 1:
-        return [0]
-    step = (frame_count - 1) / (requested - 1)
-    return [round(index * step) for index in range(requested)]
-
-
 def _action_sample_coverage(
     metadata: dict[str, Any], annotations: Any
-) -> tuple[dict[str, int], Counter[str]]:
+) -> tuple[dict[str, int], Counter[str], dict[str, Counter[str]]]:
     """Check action interval geometry and intersection with the extractor's 8 frames."""
     stats: Counter[str] = Counter()
     labels: Counter[str] = Counter()
+    label_coverage: dict[str, Counter[str]] = {}
     if not isinstance(annotations, list) or not annotations:
-        return stats, labels
+        return stats, labels, label_coverage
     stats["videos_with_action_labels"] = 1
     frame_count = metadata.get("num_frames")
     if type(frame_count) is not int or frame_count < 1:
         stats["videos_with_invalid_frame_count"] = 1
         stats["segments_total"] = len(annotations)
         stats["segments_invalid"] = len(annotations)
-        return stats, labels
+        return stats, labels, label_coverage
 
     sampled = _uniform_indices(frame_count)
     frame_rate = metadata.get("frame_rate")
@@ -243,7 +235,9 @@ def _action_sample_coverage(
             continue
 
         stats["segments_valid"] += 1
-        labels[str(annotation.get("label", label_id))] += 1
+        label = str(annotation.get("label", label_id))
+        labels[label] += 1
+        label_coverage.setdefault(label, Counter())["segments"] += 1
         if type(frame_rate) in (int, float) and frame_rate > 0:
             clock_mismatch = False
             for frame, timestamp in zip(frame_ids, timestamps, strict=True):
@@ -260,12 +254,23 @@ def _action_sample_coverage(
             stats["segments_without_usable_frame_rate"] += 1
         if any(start <= index <= end for index in sampled):
             stats["segments_hit_by_sampled_frame"] += 1
+            label_coverage[label]["hit"] += 1
             any_hit = True
         else:
             stats["segments_without_sampled_frame"] += 1
     if any_hit:
         stats["videos_with_any_sampled_action_frame"] = 1
-    return stats, labels
+    return stats, labels, label_coverage
+
+
+def _uniform_indices(frame_count: int, requested: int = 8) -> list[int]:
+    """Match Path A's endpoint-inclusive frame sampler without loading its model code."""
+    if frame_count < 1 or requested < 1:
+        raise ValueError("frame counts must be positive")
+    if requested == 1:
+        return [0]
+    step = (frame_count - 1) / (requested - 1)
+    return [round(index * step) for index in range(requested)]
 
 
 def audit_training_alignment(
@@ -291,6 +296,7 @@ def audit_training_alignment(
     task_annotations: Counter[str] = Counter()
     action_geometry: Counter[str] = Counter()
     action_labels: Counter[str] = Counter()
+    action_label_coverage: dict[str, Counter[str]] = {}
     seen_mcqa_videos = 0
     seen_all_videos = 0
     with zipfile.ZipFile(all_train_archive) as archive:
@@ -323,11 +329,15 @@ def audit_training_alignment(
                         task_videos[task] += 1
                         task_annotations[task] += len(annotations)
                         if task == "action_localisation":
-                            geometry, labels = _action_sample_coverage(
+                            geometry, labels, label_coverage = _action_sample_coverage(
                                 metadata, annotations
                             )
                             action_geometry.update(geometry)
                             action_labels.update(labels)
+                            for label, counts in label_coverage.items():
+                                action_label_coverage.setdefault(label, Counter()).update(
+                                    counts
+                                )
             all_train_json_sha256 = reader.sha256.hexdigest()
             all_train_json_bytes = reader.byte_count
 
@@ -376,6 +386,15 @@ def audit_training_alignment(
             ),
             "unique_action_labels": len(action_labels),
             "top_10_action_labels": action_labels.most_common(10),
+            "per_label_coverage": [
+                {
+                    "label": label,
+                    "segments": counts["segments"],
+                    "hit_by_sampled_frame": counts["hit"],
+                    "coverage_fraction": counts["hit"] / counts["segments"],
+                }
+                for label, counts in sorted(action_label_coverage.items())
+            ],
             "frame_sampling": "same 8 uniform endpoint-inclusive indices as Path A extractor",
             "interval_intersection": "inclusive frame_ids start and end",
             "timestamp_frame_relation": (

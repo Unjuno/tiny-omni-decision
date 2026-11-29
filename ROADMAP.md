@@ -1,3 +1,9 @@
+**2026-11-29 R2 Perception extraction check (22:41 JST):** PID 357 remains
+active on the original GPU extraction, with 1,212/6,056 train-first receipts
+and no final manifest. GPU memory remains near capacity at 16,113/16,384 MiB.
+No feature cache validation or Path A fit has started since the prior prefix
+check.
+
 **2026-11-29 R2 Perception extraction follow-up (22:31 JST):** WSL PID 357
 remains active on its pinned run with 1,099/6,056 receipts, all train videos;
 the output is still incomplete and has no final manifest. GPU memory is
@@ -20,11 +26,12 @@ sound localization (23,338 / 1,932), and object tracks (31,864 / 1,955).
 The current 8-frame temporal sample intersects only 7,168 (57.34%) action
 intervals; 5,332 valid intervals have no sampled frame. All 25,000 action
 timestamp/frame endpoints are mutually consistent within half a frame under
-the microsecond interpretation. This identifies a future MCQA+action loss
-candidate but shows the current cache leaves many events unobserved. Do not
-treat those intervals as negatives; finish Path A first and define masked
-supervision or a separate denser feature extraction before an auxiliary-head
-experiment.
+the microsecond interpretation. Per-label coverage is uneven: 4/60 labels
+have <30% frame coverage and 4/60 have fewer than five examples. This
+identifies a future MCQA+action loss candidate but shows the current cache
+leaves many events unobserved. Do not treat those intervals as negatives;
+finish Path A first and define masked supervision or a separate denser feature
+extraction and class policy before an auxiliary-head experiment.
 [Hashes, method, limits and next data gates](docs/pretrained_reuse/R2_PERCEPTION_MULTITASK_LABEL_ALIGNMENT_20261129.md).
 
 **2026-11-29 R2 Perception media-path preflight (21:49 JST):**
