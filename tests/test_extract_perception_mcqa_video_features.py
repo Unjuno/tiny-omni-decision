@@ -12,14 +12,14 @@ def _manifest():
     train = {
         "split": "train",
         "video_id": "video_1",
-        "media_path": "C:/media/train/video_1.mp4",
+        "media_path": "/media/train/video_1.mp4",
         "media_sha256": "a" * 64,
         "media_bytes": 123,
     }
     validation = {
         "split": "validation",
         "video_id": "video_2",
-        "media_path": "D:/media/validation/video_2.mp4",
+        "media_path": "/media/validation/video_2.mp4",
         "media_sha256": "b" * 64,
         "media_bytes": 456,
     }

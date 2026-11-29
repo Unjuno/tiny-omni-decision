@@ -9,7 +9,7 @@ import os
 import subprocess
 import sys
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 import numpy as np
@@ -56,7 +56,13 @@ def validate_feature_manifest(value: dict[str, Any]) -> list[dict[str, Any]]:
         seen.add(key)
         video_ids[split].add(key[1])
         group_hashes[split].add(str(record.get("media_sha256")))
-        if not Path(record["media_path"]).is_absolute() or record["media_bytes"] < 1:
+        media_path = record["media_path"]
+        is_absolute = isinstance(media_path, str) and (
+            Path(media_path).is_absolute()
+            or PurePosixPath(media_path).is_absolute()
+            or PureWindowsPath(media_path).is_absolute()
+        )
+        if not is_absolute or record["media_bytes"] < 1:
             raise ValueError("feature media path and byte count must be absolute and positive")
         if len(str(record["media_sha256"])) != 64:
             raise ValueError("invalid media SHA-256")

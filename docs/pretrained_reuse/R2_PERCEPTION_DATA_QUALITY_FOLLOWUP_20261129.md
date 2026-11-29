@@ -166,9 +166,10 @@ development corpus and its original hashes remain intact.
 The first pushed commit's CI failed during test collection because its workflow
 installed only `.[dev]`, while two existing CPU test modules import PyTorch.
 The workflow now installs the project's compatible CPU PyTorch 2.6.0 wheel
-before test collection. The next CI attempt exposed three more tests that only
-exercise pure helpers but were blocked by import-time Transformers imports in
-training scripts. Those imports now occur only when the corresponding training
-entry point runs, keeping model dependencies out of test-only code paths. The
-full local suite passes (3,198 passed, 14 skipped); CI for this follow-up is
-pending verification.
+before test collection. Subsequent attempts showed that CPU helper tests also
+exercise pinned Transformers APIs, so CI now installs the declared Transformers
+5.6 line. Importing training helper functions no longer eagerly imports model
+dependencies. The CI runner also exposed a validator that recognized only the
+host OS path syntax; it now accepts absolute POSIX and Windows media paths
+consistently. The full local suite passes (3,198 passed, 14 skipped); CI for this
+follow-up is pending verification.
