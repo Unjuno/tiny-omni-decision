@@ -1,3 +1,12 @@
+**2026-11-29 R2 Perception train feature milestone (23:49 JST):** The
+train-first extractor crossed the split boundary. A read-only integrity replay
+verified 1,965/6,056 receipts: all 1,955 train videos plus the first 10
+validation videos. It confirmed unique split/video keys, source-media identity,
+in-output paths, file/tensor hashes, finite values, and `[8,768]` shape. The
+live process then advanced to 1,982 receipts, all now in validation. PID 357
+remains active; the remaining 4,091 validation features and final manifest are
+pending, so Path A fit/evaluation cannot yet start.
+
 **2026-11-29 R2 Perception extraction timing sample (23:22 JST):** The
 existing extractor remains unchanged. Across the 1,677 receipts present during
 a CPU-only summary, mean per-video decode was 3.146 s, model forward 3.666 s,
