@@ -6,6 +6,17 @@ much to give a reliable ETA. The publisher hash, structure, and identities are
 not yet verified. No extraction, features, model, or GPU work has started. See
 the [transfer follow-up](docs/pretrained_reuse/R2_INTPHYS_TRAIN_COVERAGE_PREFLIGHT_20261128.md#2026-11-29-shard-4-transfer-progress).
 
+**2026-11-29 R0/R2 cross-branch data-quality reconciliation:** Read-only review
+of open PRs #128, #129, #123 and #135 found that a cross-attention/auxiliary-loss
+EgoViz pilot had unresolved model-generated labels and worse NLL/Brier than a
+uniform predictor; the better-grouped sub-SEVIR forecast shows no proven gain
+over radar-only; FSD50K's 95.43% annotation-presence Accuracy masks 70.53% macro
+positive recall; and the 91.82% BERT Banking77 test is exposed with no source-
+person grouping. Do not repeat these architectures/tasks or treat them as
+multimodal quality. Prioritize label/source/group quality and genuine
+two-input-necessity controls. Full evidence and current PR checks are in the
+[cross-branch reconciliation](docs/pretrained_reuse/R0_R2_CROSS_BRANCH_DATA_QUALITY_RECONCILIATION_20261129.md).
+
 **2026-11-29 R2 IntPhys shard-3 transfer progress (historical):** The official
 shard-3 transfer had reached 7,635,730,432 / 37,146,175,637 bytes (20.56%) at
 03:10 JST. It later completed and passed archive, structure, and exact
