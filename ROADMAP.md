@@ -11,8 +11,12 @@ evaluation artifacts. The remaining 4,101 IDs (13,994 questions) are not a
 blind split: parent script/participant independence is unknown, and all 132
 normalized prompt templates overlap with train. Structural checks pass except
 three duplicate-option rows; label-to-video correctness is not human-verified.
-Treat this only as a possible narrow video+text grounding task, pending data
-adjudication and group-independence evidence. No model was trained or scored.
+However, 432 exact question-plus-option sets recur across train and remaining
+validation; 344 have at least one different correct option across splits, a
+designed video-grounding signal. Admit a narrow video+text frozen-feature Path
+A comparison with text-only, video-only, joint, and video-perturbation controls;
+retain group-independence and row-level label verification as quality limits.
+No model was trained or scored.
 See the [data-quality audit](docs/pretrained_reuse/R2_PERCEPTION_MCQA_DATA_QUALITY_20261129.md).
 
 **2026-11-29 R2 IntPhys shard-4 transfer recheck (13:55 JST):** The original
