@@ -32,6 +32,8 @@ ambiguous for a meaningful subset, the unanswerable class is weak, and human
 visual-observability review has not happened. It is premature to scale its
 model or infer general visual reasoning from its 79.85% result.
 
+The pinned local review packet (`D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-observability-packet-20261129-attempt-02`) was checked without opening the answer key: `review.html` exists (14,422 bytes; SHA-256 `ff3e3692f996c9dd983ae1be09d109938047d24ae9905524d32bcbe231e66db7`), and `responses.csv` contains 60 rows with zero reviewer fields filled (1,678 bytes; SHA-256 `8ef4d6638073e003759ca94a996671413b4de88cadfcf460d907d1486d24cb45`). Treat this CSV hash as the pre-review baseline; after review, freeze/hash the response file before reading the separate answer key.
+
 Therefore:
 
 1. Preserve the IntPhys four-shard comparison as a representation-coverage
