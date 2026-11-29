@@ -293,3 +293,15 @@ training or model-quality evaluation has run. Current next gates remain full
 feature extraction, cache/split/hash verification, then the predeclared
 five-arm validation comparison with per-reasoning-type and video-grouped
 uncertainty reporting.
+
+## 2026-11-29 extraction checkpoint (20:30 JST)
+
+The same live extraction process (WSL PID 357) remains active; it has written
+232 feature files from 6,056 expected videos. The latest receipt is
+`video_11281`, with a finite `[8,768]` feature tensor and both media and output
+hashes recorded. This is an execution checkpoint only: no partial feature set
+is eligible for fitting, no final manifest exists, and no model-quality claim
+is available. Throughput since start is approximately 8.1 videos/minute; the
+full-run ETA remains uncertain and is on the order of twelve hours. Continue
+to prioritize completing and validating the frozen media/features before
+starting any fit; do not infer model or label quality from this progress.
