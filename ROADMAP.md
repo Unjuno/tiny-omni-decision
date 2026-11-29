@@ -1,3 +1,12 @@
+**2026-11-29 R2 acquisition follow-up (17:56 JST):** Perception video
+acquisition PID 167408 remains active with 2,456 new verified receipts
+(206 train, 2,250 validation; 37.30 GB). All training videos are available
+including verified reuse. The fixed 43-case blinded audit sample has 26 media
+files available and 17 still ahead of the archive frontier; the full media
+manifest, blind review, VideoPrism feature extraction and training have not
+run. The independent IntPhys shard-4 transfer PID 141716 is also active at
+16.08 GB / 37.38 GB (43.02%). No active process was changed.
+
 **2026-11-29 R2 Perception media acquisition update (16:52 JST):** PID 167408
 is active with 1,529 verified files / 23.15 GB written. Its 17-minute average
 was about 3.9 MB/s; about 30.5 GB remain, giving a provisional 2h10m estimate.

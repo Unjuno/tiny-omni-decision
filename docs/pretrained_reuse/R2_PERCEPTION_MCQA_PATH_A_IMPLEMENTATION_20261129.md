@@ -267,3 +267,16 @@ train, 1,819 validation) and 31,321,028,931 bytes. Full repository checks on
 this change pass: Ruff; pytest 3,196 passed, 14 skipped in 95.37 seconds.
 No audit packet, answer-key review, VideoPrism feature extraction, or model
 training has occurred.
+
+## Acquisition follow-up — 2026-11-29 17:56 JST
+
+Perception acquisition PID 167408 remains active with 2,456 new receipts
+(206 train, 2,250 validation) and 37,303,074,557 bytes. Including 1,749
+previously verified reused training videos, all 1,955 train media are ready.
+The fixed 43-case audit sample has 26 available media files and 17 ahead of
+the archive-offset frontier (52.11 GB, with the next selected video at
+57.92 GB); none of the remaining selected media was missing behind the
+frontier. The full acquisition manifest is not yet available. The separate
+IntPhys shard-4 process PID 141716 is active at 16,082,010,112 / 37,379,611,745
+bytes (43.02%). Neither transfer was changed, and no VideoPrism GPU smoke,
+full feature extraction, audit packet, or model training has run.
