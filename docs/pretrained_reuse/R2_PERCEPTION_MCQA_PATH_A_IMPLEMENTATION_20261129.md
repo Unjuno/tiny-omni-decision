@@ -1,5 +1,15 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Validation feature progress — 2026-11-30 00:20 JST
+
+A read-only integrity replay verified 2,269 receipts: the full 1,955-video
+train split and 314 validation videos. The replay checked expected manifest
+keys, split and media identities, output-contained feature paths, file/tensor
+SHA-256, finite values, and `[8,768]` shape. The live run reached 2,288
+receipts afterward, leaving those 19 receipts outside this verified count.
+Validation extraction and final manifest generation continue; model evaluation
+has not started.
+
 ## Validation feature progress — 2026-11-30 00:15 JST
 
 The integrity replay verified 2,220 receipts: all 1,955 train videos plus 265
