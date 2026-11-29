@@ -1,8 +1,8 @@
 # Perception Test frozen-feature Path A implementation status
 
-Date: 2026-11-29 15:50 JST  
-Source branch: `codex/r2-intphys-fulltrain-stream-20261128`  
-Source commit before this implementation: `01ecc4447ccac4fdef770e59b9645475640a8f6d`  
+Date: 2026-11-29 15:50 JST
+Source branch: `codex/r2-intphys-fulltrain-stream-20261128`
+Source commit before this implementation: `01ecc4447ccac4fdef770e59b9645475640a8f6d`
 Scope: implement and test a bounded frozen-feature video-plus-text Decision
 experiment. The full VideoPrism extraction and 8,192-update experiments have
 not started.
