@@ -33,6 +33,7 @@ from tiny_omni_decision.perception_video_text_readout import (
     PooledVideoTextScorer,
     SequenceVideoTextScorer,
     TextOnlyScorer,
+    VideoOnlyScorer,
 )
 
 SEED = 17
@@ -383,6 +384,8 @@ def _normalize_train_only(
 def _build_model(name: str):
     if name == "text_only":
         return TextOnlyScorer()
+    if name == "video_only":
+        return VideoOnlyScorer()
     if name == "pooled_video_text":
         return PooledVideoTextScorer()
     if name == "lstm_dot":
@@ -408,7 +411,7 @@ def _evaluate(
     rows: list[dict[str, Any]],
     device: torch.device,
     *,
-    text_only: bool,
+    model_name: str,
     batch_size: int = 256,
 ):
     model.eval()
@@ -417,7 +420,12 @@ def _evaluate(
         for start in range(0, len(rows), batch_size):
             batch = rows[start : start + batch_size]
             videos, texts, _ = _tensors(batch, device)
-            logits = model(texts) if text_only else model(videos, texts)
+            if model_name == "text_only":
+                logits = model(texts)
+            elif model_name == "video_only":
+                logits = model(videos)
+            else:
+                logits = model(videos, texts)
             scores.append(logits.cpu().numpy())
     return np.concatenate(scores, axis=0)
 
@@ -521,7 +529,12 @@ def _fit_arm(
         model.train()
         optimizer.zero_grad(set_to_none=True)
         learning_rate_used = float(optimizer.param_groups[0]["lr"])
-        logits = model(texts) if name == "text_only" else model(videos, texts)
+        if name == "text_only":
+            logits = model(texts)
+        elif name == "video_only":
+            logits = model(videos)
+        else:
+            logits = model(videos, texts)
         loss = F.cross_entropy(logits, targets)
         if not torch.isfinite(loss):
             raise FloatingPointError(f"non-finite loss in {name} at update {updates + 1}")
@@ -538,7 +551,7 @@ def _fit_arm(
 
         training_interval_seconds = time.perf_counter() - interval_started
         evaluation_started = time.perf_counter()
-        validation_logits = _evaluate(model, validation_rows, device, text_only=name == "text_only")
+        validation_logits = _evaluate(model, validation_rows, device, model_name=name)
         evaluation_seconds = time.perf_counter() - evaluation_started
         validation_by_type = metrics_by_reasoning(
             validation_logits,
@@ -588,7 +601,7 @@ def _fit_arm(
 
     _save_weights(arm_dir / "final.pt", model)
     model.load_state_dict(torch.load(arm_dir / "best.pt", map_location=device, weights_only=True))
-    selected_logits = _evaluate(model, validation_rows, device, text_only=name == "text_only")
+    selected_logits = _evaluate(model, validation_rows, device, model_name=name)
     selected_metrics = metrics_by_reasoning(
         selected_logits, validation_targets, [row["reasoning_type"] for row in validation_rows]
     )
@@ -708,7 +721,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         },
         "train_unique_video_groups": len({row["video_id"] for row in train_rows}),
         "validation_unique_video_groups": len({row["video_id"] for row in validation_rows}),
-        "arms": ["text_only", "pooled_video_text", "lstm_dot", "lstm_cross_attention"],
+        "arms": [
+            "text_only",
+            "video_only",
+            "pooled_video_text",
+            "lstm_dot",
+            "lstm_cross_attention",
+        ],
         "sealed_audit_loaded": False,
     }
     (output / "effective-config.json").write_text(json.dumps(effective_config, indent=2) + "\n")
@@ -736,8 +755,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         checkpoint_path = output / name / "best.pt"
         model = _build_model(name).to(device)
         model.load_state_dict(torch.load(checkpoint_path, map_location=device, weights_only=True))
-        correct_logits = _evaluate(model, validation_rows, device, text_only=name == "text_only")
-        permuted_logits = _evaluate(model, permuted_rows, device, text_only=name == "text_only")
+        correct_logits = _evaluate(model, validation_rows, device, model_name=name)
+        permuted_logits = _evaluate(model, permuted_rows, device, model_name=name)
         correct_logits_by_arm[name] = correct_logits
         permuted_logits_by_arm[name] = permuted_logits
         controls[name] = {
@@ -794,7 +813,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     }
 
     model_selection = min(
-        effective_config["arms"], key=lambda name: arms[name]["best_macro_reasoning_nll"]
+        ["pooled_video_text", "lstm_dot", "lstm_cross_attention"],
+        key=lambda name: arms[name]["best_macro_reasoning_nll"],
     )
     summary = {
         "status": "PASS_PATH_A_DEVELOPMENT_EVALUATION",

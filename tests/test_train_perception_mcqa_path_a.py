@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 import torch
 
 import scripts.train_perception_mcqa_path_a as trainer
@@ -80,7 +81,10 @@ def test_paired_video_bootstrap_is_grouped_and_reproducible():
     assert "video_id" in result["resampling_unit"]
 
 
-def test_short_cpu_training_smoke_writes_best_final_history_and_predictions(tmp_path, monkeypatch):
+@pytest.mark.parametrize("model_name", ["video_only", "lstm_cross_attention"])
+def test_short_cpu_training_smoke_writes_best_final_history_and_predictions(
+    tmp_path, monkeypatch, model_name
+):
     monkeypatch.setattr(trainer, "TOTAL_UPDATES", 2)
     monkeypatch.setattr(trainer, "EVALUATION_INTERVAL", 1)
     monkeypatch.setattr(trainer, "BATCH_SIZE", 4)
@@ -97,7 +101,7 @@ def test_short_cpu_training_smoke_writes_best_final_history_and_predictions(tmp_
             }
         )
     result = trainer._fit_arm(
-        name="lstm_cross_attention",
+        name=model_name,
         train_rows=rows,
         validation_rows=rows,
         output=tmp_path,
@@ -105,8 +109,8 @@ def test_short_cpu_training_smoke_writes_best_final_history_and_predictions(tmp_
     )
     assert result["updates_completed"] == 2
     assert result["best_step"] in (1, 2)
-    assert (tmp_path / "lstm_cross_attention" / "best.pt").is_file()
-    assert (tmp_path / "lstm_cross_attention" / "final.pt").is_file()
+    assert (tmp_path / model_name / "best.pt").is_file()
+    assert (tmp_path / model_name / "final.pt").is_file()
     history = [
         json.loads(line) for line in (tmp_path / "training_history.jsonl").read_text().splitlines()
     ]
@@ -115,6 +119,6 @@ def test_short_cpu_training_smoke_writes_best_final_history_and_predictions(tmp_
     assert all(row["update_interval_optimizer_steps"] == 1 for row in history)
     assert all(row["validation_seconds"] >= 0 for row in history)
     assert result["selected_validation"]["overall"]["count"] == 4
-    predictions = (tmp_path / "lstm_cross_attention" / "validation-predictions.jsonl").read_text()
+    predictions = (tmp_path / model_name / "validation-predictions.jsonl").read_text()
     assert len(predictions.splitlines()) == 4
     assert len(result["prediction_file_sha256"]) == 64

@@ -67,24 +67,28 @@ runtime check cannot be mistaken for a complete training corpus.
 
 ## Implemented readouts and fixed training protocol
 
-`src/tiny_omni_decision/perception_video_text_readout.py` defines four small
-readouts over the frozen representations:
+`src/tiny_omni_decision/perception_video_text_readout.py` defines three controls
+and two joint readouts over the frozen representations:
 
 | Arm | Structure | Trainable parameters |
 |---|---|---:|
 | `text_only` | shared option-wise text scorer | 50,049 |
+| `video_only` | video-only 3-way option-index position control | 116,867 |
 | `pooled_video_text` | mean-pooled video and text late fusion | 182,785 |
 | `lstm_dot` | bidirectional 8-frame LSTM and query-weighted temporal pooling | 282,369 |
 | `lstm_cross_attention` | same temporal encoder and 4-head text-to-frame cross-attention | 348,417 |
 
 The comparison isolates temporal sequence processing, cross-attention, and
 input use against a text-only reference. The planned run is seed 17, 8,192
-updates per arm, evaluation every 128 updates, batch 128, AdamW at 1e-3 with
+updates per arm across the text-only, video-only, and three joint readouts,
+evaluation every 128 updates, batch 128, AdamW at 1e-3 with
 1e-3 weight decay, 3% warmup then cosine decay, option permutation augmentation,
 and no performance early stopping. Training-only normalization is used. The
 best checkpoint is chosen by minimum mean validation NLL across reasoning
-types; ties within the fixed `1e-6` margin keep the earlier checkpoint. The
-final checkpoint is stored separately. Validation rows and predictions are
+types within each arm; ties within the fixed `1e-6` margin keep the earlier
+checkpoint. Candidate architecture selection is restricted to the three
+video-text joint arms; text-only/video-only are controls. The final checkpoint
+is stored separately. Validation rows and predictions are
 saved in their frozen order. Each selected model is evaluated again after
 video-group derangement; the paired bootstrap resamples whole videos, retaining
 all questions from each sampled group.
@@ -95,6 +99,12 @@ a secondary ensemble diagnostic. It has no temperature fitting, extra
 training, or checkpoint/model-selection role. This tests the proposed
 multi-output aggregation without claiming modality-specific losses or
 different modalities' ground truth.
+
+The video-only model sees only the video sequence and predicts a shuffled
+option index. Because training independently permutes the options each visit,
+this arm is a label-position/leakage control, not a semantic video-only
+Decision model; it should remain near the uniform baseline. It is excluded from
+joint candidate selection and the joint ensemble.
 
 Current acquisition progress at 15:49 JST: PID 167408 remains active, with 612
 verified receipts and 8,930,731,085 bytes written. PID 141716, the separate
@@ -135,9 +145,9 @@ been drawn or viewed yet because bulk media acquisition is still incomplete.
   training smoke. The smoke verified finite metrics, evaluation history,
   best and final checkpoint separation, validation prediction records, and
   JSON-safe summary metrics.
-- Repository-wide `ruff check .` passed; after adding the guarded VideoPrism
-  smoke and fixed equal-logit ensemble diagnostic, repository-wide `pytest -q`
-  passed with 3,193 passed and 14 skipped in 72.60 seconds.
+- Repository-wide `ruff check .` passed; repository-wide `pytest -q` passed on
+  the current five-arm revision with 3,195 passed and 14 skipped in 72.34
+  seconds. Focused tests for the video-only training and readout passed 13/13.
 - No full-corpus VideoPrism features, 8,192-update training, or quality scores
   have been produced. The acquisition, feature extraction, measured full-run
   throughput/VRAM, and task-level interpretation remain pending.
@@ -164,3 +174,9 @@ with the 16:21 observation (16,197,072,235 bytes), the six-minute average was
 about 3.6 MB/s. Against the planned 53,647,139,465 additional bytes, about
 36.2 GB remain; constant-rate projection is about three hours, subject to
 variation. No extraction or model computation has begun.
+
+At 16:29 JST the acquisition process was still live, with 1,162 verified
+receipts and 17,858,637,675 bytes written. The increase from 16:27 was
+371,910,440 bytes over two minutes (about 3.1 MB/s); this short interval is
+consistent with the recent multi-minute average and does not change the
+provisional estimate materially.

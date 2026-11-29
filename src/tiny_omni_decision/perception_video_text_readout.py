@@ -28,6 +28,26 @@ class TextOnlyScorer(nn.Module):
         return self.scorer(self.text_projection(text)).squeeze(-1)
 
 
+class VideoOnlyScorer(nn.Module):
+    """Predict an option index from video alone as a label-position control."""
+
+    def __init__(self, video_dim: int = 768, hidden_dim: int = 128, option_count: int = 3):
+        super().__init__()
+        self.video_projection = nn.Sequential(
+            nn.LayerNorm(video_dim), nn.Linear(video_dim, hidden_dim), nn.Tanh()
+        )
+        self.classifier = nn.Sequential(
+            nn.Linear(hidden_dim, hidden_dim), nn.GELU(), nn.Linear(hidden_dim, option_count)
+        )
+
+    def forward(self, video: torch.Tensor) -> torch.Tensor:
+        if video.ndim != 3 or video.shape[1] < 1 or video.shape[2] < 1:
+            raise ValueError("video must have shape [batch, time, feature]")
+        if not torch.isfinite(video).all():
+            raise ValueError("features must be finite")
+        return self.classifier(self.video_projection(video.mean(dim=1)))
+
+
 class PooledVideoTextScorer(nn.Module):
     """Late-fusion reference that mean-pools the frozen video sequence."""
 
