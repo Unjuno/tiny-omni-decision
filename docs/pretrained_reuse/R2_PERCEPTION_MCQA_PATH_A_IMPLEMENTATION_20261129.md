@@ -60,6 +60,11 @@ sequence is planned per video. Source code, checkpoint, tokenizer/preprocessing
 and local runtime are pinned; the full dataset acquisition is still in
 progress, so no full feature result is claimed.
 
+The extractor now has a separate `--smoke --require-gpu` mode that chooses one
+video from each split, insists JAX sees a GPU, and marks its output as
+smoke-only. The normal feature loader rejects that status, so the two-video
+runtime check cannot be mistaken for a complete training corpus.
+
 ## Implemented readouts and fixed training protocol
 
 `src/tiny_omni_decision/perception_video_text_readout.py` defines four small
@@ -115,8 +120,9 @@ are not blind.
   training smoke. The smoke verified finite metrics, evaluation history,
   best and final checkpoint separation, validation prediction records, and
   JSON-safe summary metrics.
-- Repository-wide `ruff check .` passed; repository-wide `pytest -q` passed
-  with 3,188 passed and 14 skipped in 70.64 seconds.
+- Repository-wide `ruff check .` passed; after adding the guarded video smoke
+  path, repository-wide `pytest -q` passed with 3,190 passed and 14 skipped in
+  70.91 seconds.
 - No full-corpus VideoPrism features, 8,192-update training, or quality scores
   have been produced. The acquisition, feature extraction, measured full-run
   throughput/VRAM, and task-level interpretation remain pending.

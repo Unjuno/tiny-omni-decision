@@ -74,6 +74,18 @@ def validate_feature_manifest(value: dict[str, Any]) -> list[dict[str, Any]]:
     return records
 
 
+def select_feature_records(records: list[dict[str, Any]], *, smoke: bool) -> list[dict[str, Any]]:
+    if not smoke:
+        return records
+    selected = []
+    for split in ("train", "validation"):
+        match = next((row for row in records if row["split"] == split), None)
+        if match is None:
+            raise ValueError(f"smoke manifest is missing the {split} split")
+        selected.append(match)
+    return selected
+
+
 def _write_json_atomic(path: Path, value: Any) -> None:
     temp = path.with_suffix(path.suffix + ".partial")
     temp.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
@@ -132,7 +144,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     if source_commit != SOURCE_COMMIT:
         raise ValueError("VideoPrism source checkout differs from pinned commit")
     feature_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    records = validate_feature_manifest(feature_manifest)
+    all_records = validate_feature_manifest(feature_manifest)
+    records = select_feature_records(all_records, smoke=args.smoke)
     code_hash = sha256_file(Path(__file__).resolve())
     config = {
         "feature_manifest_sha256": sha256_file(manifest_path),
@@ -148,6 +161,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "RGB float32 [0,1]"
         ),
         "script_sha256": code_hash,
+        "smoke_only": args.smoke,
+        "require_gpu": args.require_gpu,
     }
 
     if output.exists():
@@ -182,6 +197,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             raise ValueError("media changed after its feature was cached")
     if len(done) == len(records):
         result = _finalize(output, config, records, done, started=0.0, resumed=True)
+        if args.smoke:
+            result["status"] = "PASS_VIDEOPRISM_FEATURE_SMOKE_ONLY"
+            result["scope"] = "one video per split; never use for training or quality evaluation"
         _write_json_atomic(output / "feature-manifest.json", result)
         _write_json_atomic(
             output / "run-metadata.json",
@@ -201,6 +219,10 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     import psutil
     import tensorflow as tf
     from videoprism import models as vp
+
+    devices = jax.devices()
+    if args.require_gpu and not any(device.platform == "gpu" for device in devices):
+        raise RuntimeError(f"GPU required for this run; JAX sees only: {[str(d) for d in devices]}")
 
     model = vp.get_model("videoprism_public_v1_base")
     variables = vp.load_pretrained_weights(
@@ -269,6 +291,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             print(f"encoded {len(done)} / {len(records)} videos", flush=True)
 
     result = _finalize(output, config, records, done, started=run_started, resumed=False)
+    if args.smoke:
+        result["status"] = "PASS_VIDEOPRISM_FEATURE_SMOKE_ONLY"
+        result["scope"] = "one video per split; never use for training or quality evaluation"
     result.update(
         {
             "runtime": {
@@ -276,7 +301,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 "jax": jax.__version__,
                 "tensorflow": tf.__version__,
                 "numpy": np.__version__,
-                "devices": [str(device) for device in jax.devices()],
+                "devices": [str(device) for device in devices],
                 "peak_working_set_bytes": getattr(process.memory_info(), "peak_wset", None),
             }
         }
@@ -330,6 +355,8 @@ def main() -> None:
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--require-gpu", action="store_true")
     args = parser.parse_args()
     result = run(args)
     print(json.dumps({key: value for key, value in result.items() if key != "records"}, indent=2))

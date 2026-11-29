@@ -2,7 +2,10 @@ import pytest
 
 from scripts.acquire_perception_mcqa_video_media import sha256_ids
 from scripts.audit_perception_mcqa_data_quality import SOURCE_REVISION
-from scripts.extract_perception_mcqa_video_features import validate_feature_manifest
+from scripts.extract_perception_mcqa_video_features import (
+    select_feature_records,
+    validate_feature_manifest,
+)
 
 
 def _manifest():
@@ -34,6 +37,18 @@ def _manifest():
 
 def test_feature_manifest_accepts_disjoint_media_groups():
     assert len(validate_feature_manifest(_manifest())) == 2
+
+
+def test_video_feature_smoke_selects_one_video_per_split():
+    records = validate_feature_manifest(_manifest())
+    selected = select_feature_records(records, smoke=True)
+    assert [row["split"] for row in selected] == ["train", "validation"]
+    assert len(select_feature_records(records, smoke=False)) == 2
+
+
+def test_video_feature_smoke_fails_closed_if_a_split_is_missing():
+    with pytest.raises(ValueError, match="validation split"):
+        select_feature_records([{"split": "train", "video_id": "video_1"}], smoke=True)
 
 
 @pytest.mark.parametrize("mutation", ["group_overlap", "media_overlap", "count", "revision"])
