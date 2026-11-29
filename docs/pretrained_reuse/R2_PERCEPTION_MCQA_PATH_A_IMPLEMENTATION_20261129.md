@@ -387,3 +387,14 @@ and 5 receipts; the combined 113-second rate is 12.2 videos/minute. The
 observation is deliberately too short for a dependable completion estimate.
 PID 357 remains on the original pinned command, with GPU memory at about
 16.1/16.4 GiB. No active run parameters were changed.
+
+## Cache integrity replay — 2026-11-29 23:02 JST
+
+A second CPU-only `_load_progress` replay in the extractor's WSL environment
+validated 1,447 receipts against the full 6,056-record manifest. It checked
+unique expected split/video keys, source media identities, output-contained
+feature paths, feature-file and tensor hashes, finite values, and `[8,768]`
+shape. All 1,447 verified records were train. The live process advanced to
+1,453 receipts afterward; the complete cache and final manifest are pending.
+PID 357 remains active with about 16.1/16.4 GiB VRAM allocated. No settings,
+features, or run metadata were changed by the replay.
