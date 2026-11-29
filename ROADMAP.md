@@ -41,6 +41,14 @@ these are descriptive subgroup medians only. No rows were relabeled or removed.
 The human-review response gate remains open. See the [train image-quality
 audit](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_IMAGE_QUALITY_AUDIT_20261129.md).
 
+**2026-11-29 R2 UrbanEgo source screen:** The pinned official Zenodo v1
+metadata declares CC BY 4.0 and lists 7.58 GB of RGB/depth/IR/IMU/GPS across
+eight runs. All runs come from one wearer, routes repeat/overlap, there is no
+official split, and the released object detections are automated rather than
+human-validated Decision labels. Keep the source `REVIEW_NOT_ADMITTED` for
+quality/fusion fitting; no media was fetched. See the
+[metadata-only screen](docs/pretrained_reuse/R2_URBANEGO_SOURCE_SCREEN_20261129.md).
+
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
 training coverage from 2 to 4 unique capture points per object (400 train / 100
 validation objects; 1,600 train and 400 validation points), leaving the source,
