@@ -1,3 +1,13 @@
+**2026-11-30 R2 Physion++ train data follow-up:** On 75 preselected exact
+recorded-factor No/Yes pairs (32 sampled frames each, 150 train clips total),
+simple global appearance varies materially between pair members: 66.7% differ
+by >0.01 in mean luminance and 48.0% differ by >0.01 in spatial luminance
+variation. Pooled means are near zero and temporal-difference summaries are
+closer. This cannot distinguish valid initial-state variation from nuisance
+rendering or label-correlated shortcuts; no p-values/model/validation/test data
+were used. It strengthens the need to complete the frozen blinded observability
+review before more fitting. [Protocol and hashes](docs/pretrained_reuse/R2_PHYSIONPP_MATCHED_RENDERING_CUES_20261130.md).
+
 **2026-11-30 R2 Perception Path A result:** Frozen VideoPrism extraction and
 all five video/text frozen-feature arms completed; the earlier extraction
 PID/receipt entries below are historical progress records, not current state.
