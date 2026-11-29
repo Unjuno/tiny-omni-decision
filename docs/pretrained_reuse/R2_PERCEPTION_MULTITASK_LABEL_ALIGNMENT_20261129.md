@@ -26,8 +26,12 @@ The same eight endpoint-inclusive frame indices used by Path A intersect
 ordered frame bounds within the source video's `num_frames`; 5,332 intervals
 (42.656%) contain none of the eight sampled frames. At least one interval is
 sampled in 1,897/1,906 action-labeled videos. There are 60 action labels in
-this cohort. This means an action auxiliary head attached to the current
-eight-frame cache would have sparse positive temporal supervision; treating
+this cohort. Interpreting source timestamps as microseconds, all 25,000
+start/end timestamp pairs also map to their annotated frame IDs within 0.5
+frame using each video's recorded frame rate. This is a consistency check of
+annotation fields, not an independent review of event semantics. An action
+auxiliary head attached to the current eight-frame cache would have sparse
+positive temporal supervision; treating
 unobserved intervals as negatives would be unjustified. A later comparison
 must mask unsampled positives or use a separately declared denser feature
 extraction, and must define its sampling/label policy before fitting.
@@ -65,9 +69,12 @@ but need target-schema and overlap analysis before use.
   `1010463bc1b9b91ed09e3dd5c0c1a461978006ed3709e62c70a677d188f74fac`.
 - Extended alignment and frame-coverage audit SHA-256:
   `73181768a54a83a125006719d3cde35eadf0245b39fc9959ea6426e44ad1fd2b`.
-- Outputs:
+- Timestamp/frame consistency audit SHA-256:
+  `36d86b1b86d89f4559e1caab8cec98844c66604d9716fce819b95040879a2004`.
+- Output artifacts (attempts 01–03):
   `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-01\audit.json`
-  and `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-02\audit.json`.
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-02\audit.json`
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\perception-multitask-alignment-audit-20261129-attempt-03\audit.json`
 - Re-run using `scripts/audit_perception_train_multitask_overlap.py` and the
   three pinned local inputs above. The script streams the large all-task JSON,
   verifies source and corpus hashes, exact MCQA question content, unique video

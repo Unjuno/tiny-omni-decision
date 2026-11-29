@@ -212,6 +212,7 @@ def _action_sample_coverage(
         return stats, labels
 
     sampled = _uniform_indices(frame_count)
+    frame_rate = metadata.get("frame_rate")
     any_hit = False
     for annotation in annotations:
         stats["segments_total"] += 1
@@ -243,6 +244,20 @@ def _action_sample_coverage(
 
         stats["segments_valid"] += 1
         labels[str(annotation.get("label", label_id))] += 1
+        if type(frame_rate) in (int, float) and frame_rate > 0:
+            clock_mismatch = False
+            for frame, timestamp in zip(frame_ids, timestamps, strict=True):
+                stats["timestamp_frame_endpoints"] += 1
+                delta_frames = abs(frame - timestamp * frame_rate / 1_000_000)
+                if delta_frames <= 0.5:
+                    stats["timestamp_endpoints_within_half_frame"] += 1
+                else:
+                    stats["timestamp_frame_endpoint_mismatches"] += 1
+                    clock_mismatch = True
+            if clock_mismatch:
+                stats["segments_with_timestamp_frame_mismatch"] += 1
+        else:
+            stats["segments_without_usable_frame_rate"] += 1
         if any(start <= index <= end for index in sampled):
             stats["segments_hit_by_sampled_frame"] += 1
             any_hit = True
@@ -363,6 +378,10 @@ def audit_training_alignment(
             "top_10_action_labels": action_labels.most_common(10),
             "frame_sampling": "same 8 uniform endpoint-inclusive indices as Path A extractor",
             "interval_intersection": "inclusive frame_ids start and end",
+            "timestamp_frame_relation": (
+                "interpret timestamps as microseconds; compare each endpoint with "
+                "frame_id / metadata.frame_rate within 0.5 frame"
+            ),
         },
     }
 

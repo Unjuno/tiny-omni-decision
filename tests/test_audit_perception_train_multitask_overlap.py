@@ -127,24 +127,24 @@ def test_audit_rejects_validation_rows_in_train_corpus(tmp_path):
 
 def test_action_coverage_uses_the_extractor_sample_indices_and_checks_bounds():
     stats, labels = _action_sample_coverage(
-        {"num_frames": 17},
+        {"num_frames": 17, "frame_rate": 30.0},
         [
             {
                 "label_id": 3,
                 "label": "missed interval",
-                "timestamps": [1, 2],
+                "timestamps": [100_000, 133_333],
                 "frame_ids": [3, 4],
             },
             {
                 "label_id": 4,
                 "label": "sampled interval",
-                "timestamps": [2, 3],
+                "timestamps": [166_667, 200_000],
                 "frame_ids": [5, 6],
             },
             {
                 "label_id": 5,
                 "label": "out of bounds",
-                "timestamps": [3, 4],
+                "timestamps": [33_333, 566_667],
                 "frame_ids": [1, 17],
             },
         ],
@@ -156,4 +156,7 @@ def test_action_coverage_uses_the_extractor_sample_indices_and_checks_bounds():
     assert stats["segments_hit_by_sampled_frame"] == 1
     assert stats["segments_without_sampled_frame"] == 1
     assert stats["videos_with_any_sampled_action_frame"] == 1
+    assert stats["timestamp_frame_endpoints"] == 4
+    assert stats["timestamp_endpoints_within_half_frame"] == 4
+    assert stats["timestamp_frame_endpoint_mismatches"] == 0
     assert labels == {"missed interval": 1, "sampled interval": 1}
