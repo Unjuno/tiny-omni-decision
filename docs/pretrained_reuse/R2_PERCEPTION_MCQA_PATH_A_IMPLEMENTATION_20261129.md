@@ -1,5 +1,14 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Extraction progress — 2026-11-30 01:08 JST
+
+Lightweight receipt observations advanced from 2,660 at 01:04:07 to 2,695 at
+01:07:51, about 9.4 videos/min across 224 seconds. The run remains live under
+PID 357 and the newer records are validation videos; no full prefix replay was
+performed. Train features are complete. By receipt count, 3,361 validation
+records remain; final manifest creation and a single full hash validation are
+still pending. Last independently replay-verified prefix: 2,448 records.
+
 ## Throughput check — 2026-11-30 00:59 JST
 
 Three light observations were 2,592 (00:56:48), 2,601 (00:57:54), and 2,613

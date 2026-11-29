@@ -1,3 +1,10 @@
+**2026-11-30 R2 Perception extraction progress (01:08 JST):** Lightweight
+observations advanced from 2,660 (01:04:07) to 2,695 (01:07:51), a rate of
+about 9.4 videos/min over 224 seconds. All new receipts are in validation;
+train is complete, validation and final manifest generation continue under
+PID 357. No repeated prefix hash scan was run; the last independent replay
+verified 2,448 records. About 3,361 records remain by receipt count.
+
 **2026-11-30 R2 Perception throughput check (00:59 JST):** Three light
 receipt samples were 2,592 at 00:56:48, 2,601 at 00:57:54, and 2,613 at
 00:59:09: 21 new videos in 141 seconds (8.94/min). With 3,443 records left,
