@@ -1,3 +1,14 @@
+**2026-11-29 R2 Perception extraction timing sample (23:22 JST):** The
+existing extractor remains unchanged. Across the 1,677 receipts present during
+a CPU-only summary, mean per-video decode was 3.146 s, model forward 3.666 s,
+and preprocessing 0.015 s (decode/forward medians 2.686/3.286 s). Both video
+decode and per-item inference are material; this does not support a decode-only
+bottleneck diagnosis. The manifest is train-first: 1,681 receipts are now
+present, leaving 274 train videos plus 4,101 validation videos. Extrapolating
+only decode+forward means gives roughly 8.3 hours for those 4,375 videos, before
+startup, file I/O, and other overhead; this is a rough local estimate, not a
+completion promise. No runtime settings or active process were changed.
+
 **2026-11-29 R2 Perception cache integrity replay (23:19 JST):** The
 existing WSL extraction remained live. A read-only incremental `_load_progress`
 replay verified 1,643 of the 6,056 manifest records, all unique train videos,

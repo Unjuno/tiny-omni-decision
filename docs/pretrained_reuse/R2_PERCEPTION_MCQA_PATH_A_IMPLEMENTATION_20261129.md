@@ -1,5 +1,17 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Extraction throughput and remaining work — 2026-11-29 23:22 JST
+
+A CPU-only summary of 1,677 receipts in the still-running pinned extraction
+measured mean decode 3.146 s/video, forward 3.666 s/video, and preprocessing
+0.015 s/video; decode and forward medians were 2.686 and 3.286 seconds. Both
+stages contribute materially, so the data do not justify attributing the delay
+only to media decoding. The process remained unchanged. At the next count, 1,681
+of 6,056 records were present; the manifest is train-first, leaving 274 train
+videos and 4,101 validation videos. A decode+forward-only extrapolation at these
+means is about 8.3 hours, excluding startup, disk I/O, and other overhead. Treat
+this as a rough planning estimate; throughput may vary. It is not an ETA promise.
+
 ## Live extraction integrity update — 2026-11-29 23:19 JST
 
 The original WSL PID 357 remained active. A read-only `_load_progress` replay
