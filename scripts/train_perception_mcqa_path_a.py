@@ -185,6 +185,39 @@ def paired_video_group_bootstrap(
     }
 
 
+def paired_video_group_bootstrap_by_reasoning(
+    reference_logits: np.ndarray,
+    perturbed_logits: np.ndarray,
+    targets: np.ndarray,
+    video_ids: list[str],
+    reasoning_types: list[str],
+    *,
+    repetitions: int = BOOTSTRAP_REPLICATES,
+    seed: int = BOOTSTRAP_SEED,
+) -> dict[str, Any]:
+    """Estimate paired accuracy changes separately, resampling whole videos per type."""
+    labels = np.asarray(targets, dtype=np.int64)
+    if len(video_ids) != len(labels) or len(reasoning_types) != len(labels):
+        raise ValueError("video IDs and reasoning types must align with targets")
+    result = {}
+    for offset, reasoning_type in enumerate(sorted(set(reasoning_types))):
+        indices = np.flatnonzero(np.asarray(reasoning_types) == reasoning_type)
+        group_count = len({video_ids[index] for index in indices})
+        result[reasoning_type] = {
+            "count": int(len(indices)),
+            "unique_video_groups": group_count,
+            **paired_video_group_bootstrap(
+                np.asarray(reference_logits)[indices],
+                np.asarray(perturbed_logits)[indices],
+                labels[indices],
+                [video_ids[index] for index in indices],
+                repetitions=repetitions,
+                seed=seed + offset,
+            ),
+        }
+    return result
+
+
 def _load_rows(path: Path, expected_sha256: str) -> list[dict[str, Any]]:
     if sha256_file(path) != expected_sha256:
         raise ValueError(f"corpus file hash mismatch: {path}")
@@ -791,6 +824,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 validation_targets,
                 validation_video_ids,
             ),
+            "paired_video_group_bootstrap_by_reasoning": paired_video_group_bootstrap_by_reasoning(
+                correct_logits,
+                permuted_logits,
+                validation_targets,
+                validation_video_ids,
+                validation_reasoning,
+            ),
             "derangement_sha256": hashlib.sha256(
                 json.dumps(mapping, sort_keys=True).encode("utf-8")
             ).hexdigest(),
@@ -825,6 +865,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             ensemble_permuted_logits,
             validation_targets,
             validation_video_ids,
+        ),
+        "paired_video_group_bootstrap_by_reasoning": paired_video_group_bootstrap_by_reasoning(
+            ensemble_logits,
+            ensemble_permuted_logits,
+            validation_targets,
+            validation_video_ids,
+            validation_reasoning,
         ),
         "prediction_file": str(ensemble_prediction_path),
         "prediction_file_sha256": sha256_file(ensemble_prediction_path),

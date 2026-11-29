@@ -305,3 +305,33 @@ is available. Throughput since start is approximately 8.1 videos/minute; the
 full-run ETA remains uncertain and is on the order of twelve hours. Continue
 to prioritize completing and validating the frozen media/features before
 starting any fit; do not infer model or label quality from this progress.
+
+## 2026-11-29 source-design review and uncertainty reporting
+
+The [official benchmark paper](https://storage.googleapis.com/dm-perception-test/perception_test_report.pdf)
+and [publisher repository](https://github.com/google-deepmind/perception_test)
+clarify the source design: questions were written by the research team per
+video-script type; script variations were filmed by crowdsourced participants,
+and the corresponding answers were supplied by crowdsourced participants.
+The benchmark describes 37 scripts and a video-held-out generalization regime.
+This makes repeated question/option patterns across video splits an intended
+part of the benchmark, not by itself evidence of accidental row leakage. It
+does **not** show whether this frozen subset is disjoint by script variation,
+participant, or recording session, nor does it independently adjudicate each
+released answer against its media. The local corpus rows do not carry those
+linkage IDs. Accordingly, the 344 repeated question/option sets whose correct
+option changes across splits remain useful evidence for video-specific
+grounding, while the 88 without an observed answer change and all individual
+labels remain unresolved by that statistic.
+
+Before the fixed five-arm fit, the evaluation code was tightened to emit
+video-cluster paired-bootstrap Accuracy intervals separately for each
+reasoning type, in addition to the overall interval. This is diagnostic only:
+it changes neither training, validation rows, the checkpoint selector, nor
+model selection. It makes the sparse predictive/counterfactual support
+visible in the uncertainty report instead of letting descriptive-heavy
+aggregate uncertainty stand in for every task type. The helper and its
+determinism/support regression test are in the Path A trainer test module;
+focused Ruff passes. The local focused pytest invocation could not collect
+because this isolated Windows worktree has no PyTorch installation; the
+repository CI is the authoritative test path for that dependency-bound test.

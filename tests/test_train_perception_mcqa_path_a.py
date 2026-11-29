@@ -11,6 +11,7 @@ from scripts.train_perception_mcqa_path_a import (
     equal_logit_mean,
     metrics_by_reasoning,
     paired_video_group_bootstrap,
+    paired_video_group_bootstrap_by_reasoning,
     uniform_chance_metrics,
 )
 
@@ -79,6 +80,31 @@ def test_paired_video_bootstrap_is_grouped_and_reproducible():
     assert result["delta_accuracy_perturbed_minus_reference"] == 0
     assert result["bootstrap_replicates"] == 200
     assert "video_id" in result["resampling_unit"]
+
+
+def test_paired_video_bootstrap_reports_per_reasoning_type_and_video_support():
+    targets = np.asarray([0, 1, 0, 1, 2, 2])
+    reference = np.asarray(
+        [[2, 0, 0], [0, 2, 0], [2, 0, 0], [0, 2, 0], [0, 0, 2], [0, 0, 2]]
+    )
+    perturbed = np.asarray(
+        [[0, 2, 0], [0, 2, 0], [2, 0, 0], [2, 0, 0], [0, 0, 2], [2, 0, 0]]
+    )
+    videos = ["a", "a", "b", "b", "c", "d"]
+    types = ["descriptive", "descriptive", "descriptive", "descriptive", "predictive", "predictive"]
+
+    result = paired_video_group_bootstrap_by_reasoning(
+        reference, perturbed, targets, videos, types, repetitions=100, seed=41
+    )
+
+    assert set(result) == {"descriptive", "predictive"}
+    assert result["descriptive"]["count"] == 4
+    assert result["descriptive"]["unique_video_groups"] == 2
+    assert result["predictive"]["count"] == 2
+    assert result["predictive"]["unique_video_groups"] == 2
+    assert result["predictive"]["delta_accuracy_perturbed_minus_reference"] == -0.5
+    assert result["predictive"]["bootstrap_replicates"] == 100
+    assert "video_id" in result["predictive"]["resampling_unit"]
 
 
 @pytest.mark.parametrize("model_name", ["video_only", "lstm_cross_attention"])
