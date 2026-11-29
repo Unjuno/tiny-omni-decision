@@ -1,7 +1,8 @@
-**2026-11-29 R2 Perception media acquisition update (16:02 JST):** PID 167408
-is active with 807 verified files / 12.02 GB written. Three 30-second samples
-averaged 6.7 MB/s; about 41.6 GB remain, giving a provisional 1h43m estimate.
-No model or GPU work has started. The separate IntPhys transfer remains active.
+**2026-11-29 R2 Perception media acquisition update (16:27 JST):** PID 167408
+is active with 1,141 verified files / 17.49 GB written. The preceding six-minute
+average was about 3.6 MB/s; about 36.2 GB remain, giving a provisional three-
+hour estimate. No model or GPU work has started. The separate IntPhys transfer
+remains active.
 See the [acquisition and Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
 
 **2026-11-29 R2 frozen-feature Path A implementation:** The frozen Perception
@@ -14,7 +15,9 @@ Ruff and pytest pass (3,191 passed, 14 skipped). The bulk media transfer is
 still running, so VideoPrism features, full training, and quality comparisons
 are not yet available. The current data has unresolved label-to-video and
 parent-source verification limits. Separate speech/drawing/motion losses are
-not fabricated from a single MCQA target.
+not fabricated from a single MCQA target. A blinded 40-example, reasoning-type
+stratified validation label audit is implemented and will be run before full
+training; it will not edit corpus labels or select checkpoints.
 See the [Path A implementation status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
 
 **2026-11-29 R2 Perception Test video-plus-text cohort frozen:** Added a

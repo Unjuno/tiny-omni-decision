@@ -120,6 +120,14 @@ multimodal closed-loop learning, or the product's four-modality target. The
 current validation is a development set, so model selection and later estimates
 are not blind.
 
+Before full training, a fixed-seed diagnostic will render a blinded sample of
+10 validation questions per reasoning type (40 unique video groups in total),
+randomize option order, and keep the transformed answer key separate. This
+checks whether the sampled labels are visibly grounded without modifying the
+corpus or selecting model checkpoints. The generator and its CPU tests are now
+implemented in `scripts/audit_perception_mcqa_video_labels.py`; no sample has
+been drawn or viewed yet because bulk media acquisition is still incomplete.
+
 ## Verification to date
 
 - Focused Ruff checks passed for the new feature, readout, and training code.
@@ -129,7 +137,7 @@ are not blind.
   JSON-safe summary metrics.
 - Repository-wide `ruff check .` passed; after adding the guarded VideoPrism
   smoke and fixed equal-logit ensemble diagnostic, repository-wide `pytest -q`
-  passed with 3,191 passed and 14 skipped in 69.94 seconds.
+  passed with 3,193 passed and 14 skipped in 72.60 seconds.
 - No full-corpus VideoPrism features, 8,192-update training, or quality scores
   have been produced. The acquisition, feature extraction, measured full-run
   throughput/VRAM, and task-level interpretation remain pending.
@@ -146,3 +154,13 @@ minutes, but is provisional and may vary with member sizes and disk/network
 throughput. The independent IntPhys PID 141716 also remains active. At this
 observation C: had about 7.4 GiB free and D: about 242 GiB. Neither process was
 stopped or modified.
+
+## Acquisition follow-up — 2026-11-29 16:27 JST
+
+PID 167408 remains active with 1,141 verified media receipts and
+17,486,727,235 bytes written. C: had about 7.4 GiB free and D: about 236 GiB.
+The separate IntPhys PID 141716 also remains active and untouched. Compared
+with the 16:21 observation (16,197,072,235 bytes), the six-minute average was
+about 3.6 MB/s. Against the planned 53,647,139,465 additional bytes, about
+36.2 GB remain; constant-rate projection is about three hours, subject to
+variation. No extraction or model computation has begun.
