@@ -1,3 +1,11 @@
+**2026-11-29 R2 Perception validation-prefix integrity (23:59 JST):** A
+read-only `_load_progress` replay verified 2,053 receipts: all 1,955 train
+videos plus 98 validation videos, with unique split/video IDs, matching media
+identity and file/tensor hashes, finite `[8,768]` features, and paths contained
+under the output directory. The running extractor had reached 2,072 total
+receipts (117 validation) shortly afterward. It remains active; 4,003
+validation features and the final manifest remain outstanding.
+
 **2026-11-29 R2 Perception train feature milestone (23:49 JST):** The
 train-first extractor crossed the split boundary. A read-only integrity replay
 verified 1,965/6,056 receipts: all 1,955 train videos plus the first 10
