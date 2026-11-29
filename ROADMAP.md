@@ -1,3 +1,12 @@
+**2026-11-30 R2 shared-latent prototype:** Added a CPU-tested causal temporal
+LSTM with text-conditioned Decision cross-attention, a Perception
+action-classification head, and a next-frame latent-prediction head. The action
+loss ignores frames without annotations and shared-trunk gradient cosine is
+measurable. This is not trained;
+Path A feature extraction is still active, now at 3,320/6,056 records. The
+train-only annotation audit found sparse eight-frame action coverage, so no
+audio/drawing labels or quality claims are inferred. See the [Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
 **2026-11-30 R2 Perception extraction progress (01:45 JST):** Receipt count
 rose from 2,981 at 01:38:55 to 3,031 at 01:44:46 (50 videos / 351 seconds,
 about 8.5/min). PID 357 remains active on validation features; 3,025 records

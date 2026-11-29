@@ -1,5 +1,45 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Shared-latent auxiliary-head prototype — 2026-11-30
+
+The current Path A experiment already compares a text-conditioned temporal
+cross-attention readout with other Decision readouts and records an unweighted
+logit-mean ensemble as a secondary diagnostic. It does not yet train multiple
+objectives through one shared representation.
+
+A separate prototype now has three outputs from one **causal** video LSTM: the
+text-conditioned Decision output, a framewise action-classification output, and
+a next-frame VideoPrism-feature prediction output. The action target uses the
+pinned Perception `action_localisation` annotations and existing eight sampled
+frame features. Its loss is evaluated only at sampled frames covered by an
+annotated action segment; uncovered frames are ignored instead of being treated
+as verified negatives. Overlapping annotated actions form a soft categorical
+target. The internal prediction head uses a cosine loss against the detached
+next-frame feature. A diagnostic computes the cosine between Decision and action
+gradients on shared temporal parameters, so gradient conflict can be measured
+before considering a mitigation such as PCGrad. Candidate training must compare
+Decision-only, Decision+prediction, and Decision+action as separate arms; it
+must not combine both auxiliary losses in the first comparison.
+
+This is currently an architecture/loss prototype, **not a trained candidate**.
+The source audit found 12,500 action segments across 1,906 train videos, with
+7,168 (57.34%) intersecting the eight sampled frames; the four least-covered
+classes and four classes with fewer than five segments require explicit
+per-class reporting. Validation action annotations and a held-out action metric
+must be pinned and audited before training this candidate. Audio, drawing, and
+general movement generation heads are not supported by this particular frozen
+corpus/cache. No such labels or features will be fabricated. First finish the
+predeclared Path A baseline and its complete feature integrity check; then run
+the action-head candidate in a fresh output directory against the same frozen
+Decision cohort and compare Decision metrics with baseline. Do not combine this
+result with the baseline ensemble or use it for product promotion.
+
+The prototype's CPU-only tests verify that the branches reach the same temporal
+LSTM, action target alignment matches the frozen frame sampling, the action
+branch is causal, unlabeled frames receive no gradient, prediction targets are
+detached, and gradient cosine is finite. They are architectural checks, not
+data-fit evidence.
+
 ## Extraction progress — 2026-11-30 01:45 JST
 
 Receipt count increased from 2,981 at 01:38:55 to 3,031 at 01:44:46 (50 videos
