@@ -1,5 +1,12 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Extraction progress — 2026-11-30 01:39 JST
+
+Receipt count rose from 2,939 at 01:34:11 to 2,981 at 01:38:55 (42 videos in
+284 seconds, about 8.9/min). The fixed 6,056-record manifest has 3,075
+remaining receipts. PID 357 remains active on validation extraction. The final
+manifest and full integrity check are pending.
+
 ## Extraction progress — 2026-11-30 01:34 JST
 
 Receipt count rose from 2,898 at 01:29:36 to 2,939 at 01:34:11 (41 videos in
