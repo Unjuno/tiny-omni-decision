@@ -18,7 +18,6 @@ from typing import Any
 import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
-from transformers import AutoModel, AutoTokenizer
 
 from tiny_omni_decision.dataset import iter_local_rows, normalize_jsonl, sha256_file
 from tiny_omni_decision.decision import FrozenFeatureCandidateScorer as CandidateScorer
@@ -287,6 +286,8 @@ def _predict(scorer: nn.Module, features: list[Tensor], device: torch.device) ->
 
 
 def main() -> None:
+    from transformers import AutoModel, AutoTokenizer
+
     args = _args()
     output = args.output_dir.resolve()
     if output.exists() and any(output.iterdir()):

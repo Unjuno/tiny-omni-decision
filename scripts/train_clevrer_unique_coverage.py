@@ -22,7 +22,6 @@ from torch.nn import functional as F
 from scripts.audit_videoprism_checkpoint import CHECKPOINT_SHA256, MODEL_REVISION
 from scripts.extract_frozen_videoprism_features import SOURCE_COMMIT as VIDEOPRISM_SOURCE_COMMIT
 from scripts.train_frozen_text_probe import CandidateScorer, _metrics
-from scripts.train_frozen_video_probe import TEXT_REVISION, _combine, _load_rows, _text_features
 
 CONFIG_PATH = Path("configs/pretrained_reuse/clevrer_unique_coverage_v1.json")
 TEXT_CHECKPOINT_SHA256 = "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433"
@@ -686,6 +685,8 @@ def _load_arm_predictions(path: Path) -> list[dict[str, Any]]:
 
 def main() -> None:
     from transformers import AutoModel, AutoTokenizer
+
+    from scripts.train_frozen_video_probe import TEXT_REVISION, _combine, _load_rows, _text_features
 
     args = _args()
     started_at = datetime.now(UTC).isoformat()

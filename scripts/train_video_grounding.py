@@ -11,7 +11,6 @@ import torch
 
 from scripts.range_generalization import sha, write
 from scripts.train_frozen_text_probe import CandidateScorer, _metrics
-from scripts.train_frozen_video_probe import _combine, _predict, _text_features
 
 
 def metrics(rows, logits, targets):
@@ -32,6 +31,8 @@ def metrics(rows, logits, targets):
 
 def main():
     from transformers import AutoModel, AutoTokenizer
+
+    from scripts.train_frozen_video_probe import _combine, _predict, _text_features
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)

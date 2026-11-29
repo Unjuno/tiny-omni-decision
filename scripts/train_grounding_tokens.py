@@ -9,10 +9,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from scripts.grounding_token_bank import extract
 from scripts.range_generalization import sha, write
 from scripts.train_frozen_text_probe import _metrics
-from scripts.train_frozen_video_probe import _text_features
 from tiny_omni_decision.token_readout import VideoTokenReadout
 
 
@@ -41,6 +39,9 @@ def score_batch(model, tokens, candidates):
 
 def main():
     from transformers import AutoModel, AutoTokenizer
+
+    from scripts.grounding_token_bank import extract
+    from scripts.train_frozen_video_probe import _text_features
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
