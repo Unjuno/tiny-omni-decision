@@ -1,3 +1,10 @@
+**2026-11-29 R2 Perception throughput sample (22:58 JST):** PID 357 remains
+active on the same pinned extraction. Receipt counts were 1,387 at 22:56:15,
+1,399 at 22:57:11, 1,405 at 22:57:41, and 1,410 at 22:58:08: three short
+intervals of +12, +6, and +5 videos. The combined 113-second rate is about
+12.2 videos/minute; this is too short to serve as an ETA. GPU memory remains
+about 16.1/16.4 GiB. No settings or outputs were changed.
+
 **2026-11-29 R2 Perception cache integrity replay (22:53 JST):** The existing
 WSL PID 357 continued its pinned extraction. A CPU-only `_load_progress` replay
 verified all 1,338 receipts present at replay against the 6,056-record manifest,

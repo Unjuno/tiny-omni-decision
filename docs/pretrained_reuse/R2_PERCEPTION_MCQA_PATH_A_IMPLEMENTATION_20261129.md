@@ -378,3 +378,12 @@ shape. The live process advanced to 1,349 receipts afterward; no full-cache
 validation or final manifest exists yet. At the latest sample PID 357 remained
 active, and GPU memory was 16,129/16,384 MiB. Path A training and evaluation
 remain pending.
+
+## Short throughput sample — 2026-11-29 22:58 JST
+
+Read-only receipt counts were 1,387 at 22:56:15, 1,399 at 22:57:11, 1,405
+at 22:57:41, and 1,410 at 22:58:08 JST. The three windows advanced by 12, 6,
+and 5 receipts; the combined 113-second rate is 12.2 videos/minute. The
+observation is deliberately too short for a dependable completion estimate.
+PID 357 remains on the original pinned command, with GPU memory at about
+16.1/16.4 GiB. No active run parameters were changed.
