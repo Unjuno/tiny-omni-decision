@@ -1,3 +1,13 @@
+**2026-11-30 R2 IntPhys four-shard data-integrity gate:** The completed
+publisher-pinned shard 4 passes size/MD5/SHA-256 and 3,750-video structure
+audits. Across all four 3,750-record shards, there are zero exact overlaps in
+source ID, status, full RGB sequence, sampled PNG/pixels, or normalized
+VideoPrism input; 15,000 records remain after global identity union. However,
+all 15,000 training labels are `possible=true`, so this is representation-data
+coverage, not balanced Decision supervision or an accuracy result. Parent
+scene independence is unverified. No model/GPU, dev, or sealed data was used.
+The historical “transfer pending” records below remain unchanged. See the
+[shard-4 integrity and data-quality report](docs/pretrained_reuse/R2_INTPHYS_SHARD4_TRAIN_INTEGRITY_20261130.md).
 **2026-11-30 R1 V-JEPA 2.1 rights recheck:** The pinned ViT-B checkpoint
 still matches its full local SHA-256 and the official S3 object is unchanged
 (same version ID); the official repository remains at the audited commit.
