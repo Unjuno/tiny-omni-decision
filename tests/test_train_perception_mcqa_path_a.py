@@ -7,6 +7,7 @@ import scripts.train_perception_mcqa_path_a as trainer
 from scripts.train_perception_mcqa_path_a import (
     _without_prediction_arrays,
     categorical_metrics,
+    equal_logit_mean,
     metrics_by_reasoning,
     paired_video_group_bootstrap,
     uniform_chance_metrics,
@@ -49,6 +50,16 @@ def test_history_serialization_removes_large_prediction_arrays_recursively():
     }
     compact = _without_prediction_arrays(value)
     assert compact == {"overall": {"accuracy": 1.0}, "nested": [{"nll": 0.2}]}
+
+
+def test_equal_logit_mean_requires_aligned_scores_and_is_fixed_arithmetic_mean():
+    left = np.asarray([[1.0, 0.0, -1.0]])
+    right = np.asarray([[0.0, 2.0, -1.0]])
+    assert equal_logit_mean([left, right]).tolist() == [[0.5, 1.0, -1.0]]
+    with np.testing.assert_raises(ValueError):
+        equal_logit_mean([left])
+    with np.testing.assert_raises(ValueError):
+        equal_logit_mean([left, np.zeros((2, 3))])
 
 
 def test_paired_video_bootstrap_is_grouped_and_reproducible():

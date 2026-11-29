@@ -116,6 +116,17 @@ def uniform_chance_metrics(count: int) -> dict[str, float | int]:
     }
 
 
+def equal_logit_mean(logit_arrays: list[np.ndarray]) -> np.ndarray:
+    if len(logit_arrays) < 2:
+        raise ValueError("an ensemble requires at least two prediction arrays")
+    values = [np.asarray(logits, dtype=np.float64) for logits in logit_arrays]
+    if any(
+        item.ndim != 2 or item.shape[1] != 3 or not np.isfinite(item).all() for item in values
+    ) or any(item.shape != values[0].shape for item in values[1:]):
+        raise ValueError("ensemble inputs must be aligned finite three-choice logits")
+    return np.mean(np.stack(values), axis=0)
+
+
 def _without_prediction_arrays(value: Any) -> Any:
     if isinstance(value, dict):
         return {
@@ -719,12 +730,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     mapping = _paired_derangement(validation_rows)
     permuted_rows = _permute_validation_video(validation_rows, mapping)
     controls = {}
+    correct_logits_by_arm = {}
+    permuted_logits_by_arm = {}
     for name in arms:
         checkpoint_path = output / name / "best.pt"
         model = _build_model(name).to(device)
         model.load_state_dict(torch.load(checkpoint_path, map_location=device, weights_only=True))
         correct_logits = _evaluate(model, validation_rows, device, text_only=name == "text_only")
         permuted_logits = _evaluate(model, permuted_rows, device, text_only=name == "text_only")
+        correct_logits_by_arm[name] = correct_logits
+        permuted_logits_by_arm[name] = permuted_logits
         controls[name] = {
             "correct_video": _without_prediction_arrays(
                 metrics_by_reasoning(correct_logits, validation_targets, validation_reasoning)
@@ -746,6 +761,37 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             if not np.allclose(correct_logits, permuted_logits, atol=1e-6, rtol=0.0):
                 raise ValueError("text-only scores changed under video permutation")
         del model
+
+    joint_arms = ["pooled_video_text", "lstm_dot", "lstm_cross_attention"]
+    ensemble_logits = equal_logit_mean([correct_logits_by_arm[name] for name in joint_arms])
+    ensemble_permuted_logits = equal_logit_mean(
+        [permuted_logits_by_arm[name] for name in joint_arms]
+    )
+    ensemble_dir = output / "joint_equal_logit_mean"
+    ensemble_dir.mkdir()
+    ensemble_prediction_path = ensemble_dir / "validation-predictions.jsonl"
+    with ensemble_prediction_path.open("x", encoding="utf-8") as stream:
+        for prediction in _prediction_records(validation_rows, ensemble_logits):
+            stream.write(json.dumps(prediction, sort_keys=True) + "\n")
+    controls["joint_equal_logit_mean"] = {
+        "arms": joint_arms,
+        "aggregation": "unweighted arithmetic mean of raw option logits; no temperature fitting",
+        "correct_video": _without_prediction_arrays(
+            metrics_by_reasoning(ensemble_logits, validation_targets, validation_reasoning)
+        ),
+        "group_deranged_video": _without_prediction_arrays(
+            metrics_by_reasoning(ensemble_permuted_logits, validation_targets, validation_reasoning)
+        ),
+        "paired_video_group_bootstrap": paired_video_group_bootstrap(
+            ensemble_logits,
+            ensemble_permuted_logits,
+            validation_targets,
+            validation_video_ids,
+        ),
+        "prediction_file": str(ensemble_prediction_path),
+        "prediction_file_sha256": sha256_file(ensemble_prediction_path),
+        "not_used_for_checkpoint_or_model_selection": True,
+    }
 
     model_selection = min(
         effective_config["arms"], key=lambda name: arms[name]["best_macro_reasoning_nll"]
@@ -769,6 +815,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         },
         "controls": controls,
         "validation_selector_best_arm": model_selection,
+        "equal_logit_ensemble_is_secondary_diagnostic_only": True,
         "validation_is_blind": False,
         "scope_warning": (
             "This is a single-source video-plus-text MCQA development result. "

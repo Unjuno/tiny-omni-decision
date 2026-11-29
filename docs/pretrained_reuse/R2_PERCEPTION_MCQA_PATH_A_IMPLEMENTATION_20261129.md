@@ -89,6 +89,13 @@ saved in their frozen order. Each selected model is evaluated again after
 video-group derangement; the paired bootstrap resamples whole videos, retaining
 all questions from each sampled group.
 
+After per-arm best checkpoints have been selected, a fixed unweighted mean of
+the pooled, LSTM-dot, and LSTM-cross-attention raw option logits is recorded as
+a secondary ensemble diagnostic. It has no temperature fitting, extra
+training, or checkpoint/model-selection role. This tests the proposed
+multi-output aggregation without claiming modality-specific losses or
+different modalities' ground truth.
+
 Current acquisition progress at 15:49 JST: PID 167408 remains active, with 612
 verified receipts and 8,930,731,085 bytes written. PID 141716, the separate
 IntPhys shard-4 transfer, also remains active and untouched. C: has about 7.7
@@ -120,9 +127,9 @@ are not blind.
   training smoke. The smoke verified finite metrics, evaluation history,
   best and final checkpoint separation, validation prediction records, and
   JSON-safe summary metrics.
-- Repository-wide `ruff check .` passed; after adding the guarded video smoke
-  path, repository-wide `pytest -q` passed with 3,190 passed and 14 skipped in
-  70.91 seconds.
+- Repository-wide `ruff check .` passed; after adding the guarded VideoPrism
+  smoke and fixed equal-logit ensemble diagnostic, repository-wide `pytest -q`
+  passed with 3,191 passed and 14 skipped in 69.94 seconds.
 - No full-corpus VideoPrism features, 8,192-update training, or quality scores
   have been produced. The acquisition, feature extraction, measured full-run
   throughput/VRAM, and task-level interpretation remain pending.
