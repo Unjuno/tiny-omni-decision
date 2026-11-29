@@ -143,3 +143,22 @@ This follow-up does not establish that the dataset is broadly mislabeled. It
 establishes a real duplicate-choice defect in three validation rows, substantial
 question-type imbalance, and an unresolved GPU-backend limitation. Those data
 and runtime gates take priority over architecture or accuracy tuning.
+
+## Path A eligibility gate follow-up
+
+After the audit, the Path A training entry point was updated to apply an explicit
+single-target eligibility rule without editing the frozen corpus. Rows whose
+three choices collide after NFKC normalization, case-folding, and token
+normalization are excluded from both fit and scored validation. Empty normalized
+choices fail closed. Every excluded row is written to
+`excluded-nonunique-choice-rows.json` with split, sample ID, video ID, and
+duplicate choice positions; the effective configuration records the rule,
+counts, and exclusion-file SHA-256. This prevents an undefined target from being
+silently scored while preserving the original corpus and feature alignment.
+
+The focused integrity/data-audit and Path A CPU smoke tests pass (14 passed), and
+Ruff passes for the changed Python files. Tests ran in the existing system
+Python/PyTorch environment; the uv-managed project environment itself has no
+PyTorch installed. No experiment training was started, no run output artifact was
+created, and no media, model, or checkpoint was changed. The immutable
+development corpus and its original hashes remain intact.

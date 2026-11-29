@@ -1,3 +1,5 @@
+**2026-11-29 R2 Perception label-integrity gate:** Path A now excludes single-target MCQA rows with duplicate normalized choices from fit/scored validation, writes excluded IDs and duplicate positions to a hashed run artifact, and preserves the frozen corpus unchanged. Focused CPU tests (including trainer smoke) pass; full feature extraction and model evaluation remain gated on complete media and runtime readiness. No model-quality claim was made. See [data-quality follow-up](docs/pretrained_reuse/R2_PERCEPTION_DATA_QUALITY_FOLLOWUP_20261129.md).
+
 **2026-11-29 R2 Perception data-quality update (18:30 JST):** A fixed-seed,
 42-video validation spot-check found two duplicate-choice rows in its
 media-available sample (three exist in the full frozen validation), five

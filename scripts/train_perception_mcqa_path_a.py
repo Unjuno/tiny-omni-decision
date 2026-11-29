@@ -29,6 +29,7 @@ from scripts.extract_perception_mcqa_text_features import (
 from scripts.extract_perception_mcqa_text_features import (
     sha256_file,
 )
+from tiny_omni_decision.mcqa_integrity import split_unique_choice_rows
 from tiny_omni_decision.perception_video_text_readout import (
     PooledVideoTextScorer,
     SequenceVideoTextScorer,
@@ -326,6 +327,7 @@ def load_inputs(
                     "video_id": key[1],
                     "reasoning_type": str(row["reasoning_type"]),
                     "target": target,
+                    "options": list(row["options"]),
                     "video": videos[key],
                     "text": text,
                 }
@@ -660,10 +662,18 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         video_feature_root=args.video_feature_manifest.parent,
         video_feature_manifest_path=args.video_feature_manifest,
     )
-    normalized = _normalize_train_only(inputs["train"], inputs)
+    train_rows, excluded_train = split_unique_choice_rows(inputs["train"])
+    validation_rows, excluded_validation = split_unique_choice_rows(inputs["validation"])
+    filtered_inputs = {"train": train_rows, "validation": validation_rows}
+    normalized = _normalize_train_only(train_rows, filtered_inputs)
     rows = normalized["rows"]
     train_rows, validation_rows = rows["train"], rows["validation"]
     output.mkdir(parents=True)
+    excluded_rows = [
+        {"split": "train", **row} for row in excluded_train
+    ] + [{"split": "validation", **row} for row in excluded_validation]
+    excluded_path = output / "excluded-nonunique-choice-rows.json"
+    excluded_path.write_text(json.dumps(excluded_rows, indent=2, sort_keys=True) + "\n")
     normalization_path = output / "train-only-normalization.npz"
     np.savez_compressed(
         normalization_path,
@@ -729,6 +739,15 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "lstm_cross_attention",
         ],
         "sealed_audit_loaded": False,
+        "single_target_choice_eligibility": {
+            "rule": (
+                "exclude duplicate options after NFKC/casefold/token normalization; "
+                "preserve frozen corpus unchanged"
+            ),
+            "train_rows_excluded": len(excluded_train),
+            "validation_rows_excluded": len(excluded_validation),
+            "excluded_rows_file_sha256": sha256_file(excluded_path),
+        },
     }
     (output / "effective-config.json").write_text(json.dumps(effective_config, indent=2) + "\n")
     started_utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
