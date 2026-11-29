@@ -1,0 +1,105 @@
+{
+  "format": "r2m_pinned_data_quality_refresh_v1",
+  "experiment_id": "r2m-hifi-umi-2k-data-quality-refresh-20261129",
+  "recorded_at_utc": "2026-11-29",
+  "status": "REVIEW_NOT_ADMITTED_GROUP_ID_AND_DECISION_TASK_UNRESOLVED",
+  "source": {
+    "repo_id": "simple-world-lab/HiFi-UMI-2K",
+    "revision": "a53b7b5784afdd50b2fda9195c9f724ef75ffdaf",
+    "last_modified": "2026-07-29T02:17:44Z",
+    "license": "CC-BY-4.0",
+    "card_explicitly_allows_commercial_adaptation": true,
+    "paper_says_faces_masked": true,
+    "participant_consent_terms_stated_in_card_or_paper": false,
+    "paper_reported_full_source_scenes": "480+",
+    "paper_reported_released_subset_scenes": "110+",
+    "paper_reported_released_episodes": "482100+",
+    "paper_reported_released_hours": 2000
+  },
+  "repository_inventory": {
+    "tree_files": 5176,
+    "total_bytes": 16042058644025,
+    "total_tb_decimal": 16.042,
+    "total_tib": 14.59,
+    "all_chunk_count": 398,
+    "chunk_info_json_count": 398,
+    "chunk_info_json_total_bytes": 4490557,
+    "chunk_info_canonical_path_sha256_manifest": "d7919a777ec1c8e00417c30e09880c917bcd038ebf52ebc7baad5f28e02312f0",
+    "sum_info_json_episodes": 482060,
+    "sum_info_json_frames": 192297515,
+    "all_chunks_declare_train_only": true,
+    "info_schema_variants": 1,
+    "source_key_schema_variants": 1,
+    "distinct_media_map_values": 1
+  },
+  "episode_metadata_sample": {
+    "sampling": "8 approximately evenly spaced chunk IDs across 0..397",
+    "chunk_ids": [0, 57, 113, 170, 227, 284, 340, 397],
+    "parquet_files": 8,
+    "rows": 7785,
+    "downloaded_bytes": 12916934,
+    "schemas_identical": true,
+    "group_identity_columns_found": [],
+    "sampled_columns_include": [
+      "episode_index",
+      "dataset_from_index",
+      "dataset_to_index",
+      "tasks",
+      "length",
+      "video_file_indices_and_time_offsets",
+      "feature_statistics"
+    ],
+    "schema_sample_proves_entire_release_group_key_absent": false
+  },
+  "chunk_0000_label_profile": {
+    "episode_rows": 1125,
+    "task_labels": 38,
+    "episode_support_min": 1,
+    "episode_support_median": 19,
+    "episode_support_max": 112,
+    "median_episode_length_frames": 350,
+    "frame_range_invariant_violations": 0,
+    "episode_features": {
+      "video_streams": 6,
+      "state_dimensions": 20,
+      "action_dimensions": 20,
+      "validity_masks_present": true
+    },
+    "representative_of_full_release": false
+  },
+  "paper_reported_data_quality": {
+    "local_end_effector_error_mm": 3,
+    "cross_sensor_timing_offset_microseconds_upper_bound": 40,
+    "trajectory_reconstruction_success_percent": 98,
+    "simulation_replay_validation_percent": 98,
+    "annotation_pipeline": "AI-assisted task/subtask labels and boundaries, followed by sampling-based human verification",
+    "numeric_inter_annotator_agreement_reported": false
+  },
+  "local_capacity_at_refresh": {
+    "c_free_gib": 19.18,
+    "d_free_gib": 265.2,
+    "full_release_fits_either_drive": false,
+    "sampled_chunk_0000_bytes": 40549578578
+  },
+  "handling": {
+    "all_info_json_downloaded": true,
+    "episode_metadata_parquets_sampled": true,
+    "frame_or_video_payload_downloaded": false,
+    "media_decoded": false,
+    "training_or_feature_extraction": false,
+    "sealed_audit_accessed": false,
+    "gpu_used": false,
+    "paid_compute_used": false
+  },
+  "gates": {
+    "dataset_license_gate": "PASS_WITH_ATTRIBUTION",
+    "participant_consent_provenance": "UNKNOWN",
+    "face_privacy_mitigation": "PAPER_REPORTS_MASKING",
+    "grouped_split": "BLOCKED_NO_SCENE_OR_SUBJECT_GROUP_KEY_IN_INSPECTED_METADATA",
+    "independent_scene_count": "110_PLUS_RELEASED; BELOW_PROVISIONAL_200_GROUP_FLOOR",
+    "decision_target": "NOT_FROZEN_CONTINUOUS_ACTION_AND_TASK_TEXT_ONLY",
+    "label_quality": "PARTIAL_ACTION_FIDELITY_SUPPORTED; TASK_LABEL_AGREEMENT_NOT_QUANTIFIED",
+    "overall": "REVIEW_NOT_ADMITTED"
+  },
+  "report": "docs/pretrained_reuse/R2_HIFI_UMI_2K_DATA_QUALITY_REFRESH_20261129.md"
+}
