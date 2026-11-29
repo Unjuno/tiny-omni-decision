@@ -19,9 +19,12 @@ crowd responses are not independent adjudication, and label-0 disagreements
 must not be dropped or silently relabeled. Details and hashes are in the
 [crowd-label quality audit](R2_VIZWIZ_CROWD_LABEL_QUALITY_20261129.md).
 
-Current next gate: a blinded train-only visual-observability review of a
-predeclared stratified sample, or mark observability `UNKNOWN` if independent
-review is unavailable. Do not use publisher validation/test labels or the
+Current next gate: a 60-item, seed-17, blinded train-only visual-observability
+packet is ready at the external path documented in the
+[review-packet record](R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
+Its response form is blank and the separately stored key must remain closed
+until responses are frozen. If independent review is unavailable, mark
+observability `UNKNOWN`. Do not use publisher validation/test labels or the
 exposed internal validation to tune new experiments. This VizWiz task does not
 establish the broader R0–R8 multimodal objective.
 

@@ -26,6 +26,12 @@ The train-only breakdown found weaker strict crowd consensus for label 0
 no conflicts; 311 tie). 363 normalized-question groups contain both labels,
 so image grounding is required by the task design; this is not independent
 adjudication or proof every image is visually decisive.
+To resolve the remaining data-quality question, a 60-item blinded review packet
+has been produced from train-only images/questions, stratified across both
+labels and crowd agreement, with ten same-question/opposite-label pairs. The
+response CSV is blank; the private label key is held separately and must stay
+closed until responses are frozen. Visual observability remains pending. See
+the [packet protocol and hashes](docs/pretrained_reuse/R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
 
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
 training coverage from 2 to 4 unique capture points per object (400 train / 100

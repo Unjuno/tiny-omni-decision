@@ -61,15 +61,18 @@ capacity: the train annotations themselves show substantially weaker crowd
 consensus for that class. Conversely, the 363 mixed-label question groups make
 this a real image-conditioned task rather than a text-only benchmark.
 
-The next useful evidence is a blinded visual-observability review of a
+The next useful evidence is a blinded visual-observability review of the
 predeclared, stratified sample from the **train split only**, including
-crowd-agree, tie, and conflict cases from both labels. Reviewers should record
-whether the image supports the question, whether answerability is visually
-decidable, and whether the image is degraded/occluded, without seeing the
-publisher label or crowd answers. Keep all original rows and the current model
-validation intact. If no independent reviewer is available, use only
-aggregate-only train-side diagnostics and retain `UNKNOWN` for visual
-observability; do not infer it from the model's errors.
+crowd-agree, tie, and conflict cases from both labels. A 60-item offline packet
+is now ready; its design, local path, and hashes are in the
+[review-packet record](R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
+Reviewers should record whether the image supports the question, whether
+answerability is visually decidable, and whether the image is
+degraded/occluded, without seeing the publisher label or crowd answers. Keep
+all original rows and the current model validation intact. The response form is
+blank; do not open its separately stored key until the response CSV is frozen.
+If no independent reviewer is available, retain `UNKNOWN` for visual
+observability; do not infer it from model errors.
 
 No additional training or validation selection follows from this audit. The
 Path A result remains task-specific exposed-development evidence; publisher

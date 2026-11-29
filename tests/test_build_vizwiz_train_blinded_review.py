@@ -138,6 +138,19 @@ def test_builds_blinded_packet_and_separates_private_key(tmp_path, monkeypatch) 
     assert {card["publisher_answerable_label"] for card in key["cards"]} == {0, 1}
     assert len(list((packet_dir / "images").glob("*.jpg"))) == 7
 
+    repeat_manifest = module.build_review_packet(
+        *paths,
+        tmp_path / "review-packet-repeat",
+        tmp_path / "private-key-repeat",
+        seed=17,
+        per_stratum=1,
+        mixed_question_pairs=1,
+    )
+    assert repeat_manifest == manifest
+    assert (tmp_path / "private-key-repeat" / "answer-key.json").read_bytes() == (
+        key_dir / "answer-key.json"
+    ).read_bytes()
+
 
 def test_refuses_validation_input_and_overwrite(tmp_path, monkeypatch) -> None:
     paths = list(_fixture(tmp_path, monkeypatch))
