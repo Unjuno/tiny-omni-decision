@@ -32,6 +32,12 @@ labels and crowd agreement, with ten same-question/opposite-label pairs. The
 response CSV is blank; the private label key is held separately and must stay
 closed until responses are frozen. Visual observability remains pending. See
 the [packet protocol and hashes](docs/pretrained_reuse/R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
+An all-train low-level image-proxy audit found label-0 images had smaller
+encoded size, lower 96px edge/sharpness proxies, and more near-black/near-white
+pixels than label 1; these are content- and acquisition-confounded associations,
+not human observability or causal evidence. No rows were relabeled or removed.
+The human-review response gate remains open. See the [train image-quality
+audit](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_IMAGE_QUALITY_AUDIT_20261129.md).
 
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
 training coverage from 2 to 4 unique capture points per object (400 train / 100
