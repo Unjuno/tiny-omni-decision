@@ -6,6 +6,12 @@ much to give a reliable ETA. The publisher hash, structure, and identities are
 not yet verified. No extraction, features, model, or GPU work has started. See
 the [transfer follow-up](docs/pretrained_reuse/R2_INTPHYS_TRAIN_COVERAGE_PREFLIGHT_20261128.md#2026-11-29-shard-4-transfer-progress).
 
+**2026-11-29 R1 local checkpoint byte recheck:** The pinned VideoPrism-B and
+EfficientAT local weights match their expected byte lengths and SHA-256 values.
+This pass did not load models or use the GPU; previous runtime/license evidence
+is explicitly distinguished. V-JEPA 2.1 remains review-only because its exact
+checkpoint lacks an explicit grant. See the [R1 recheck](docs/pretrained_reuse/R1_LOCAL_CHECKPOINT_RECHECK_20261129.md).
+
 **2026-11-29 R0/R2 cross-branch data-quality reconciliation:** Read-only review
 of open PRs #128, #129, #123 and #135 found that a cross-attention/auxiliary-loss
 EgoViz pilot had unresolved model-generated labels and worse NLL/Brier than a
