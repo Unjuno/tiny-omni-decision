@@ -1,5 +1,16 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Live extraction integrity update — 2026-11-29 23:10 JST
+
+The existing WSL PID 357 continued the original pinned 6,056-video extraction.
+A read-only `_load_progress` replay verified 1,533 receipts: all were unique
+train video IDs from the frozen manifest; source-media identities matched;
+feature paths remained inside the attempt output; file and tensor hashes
+matched; and every tensor was finite with shape `[8,768]`. The live process
+advanced to 1,542 receipts shortly afterward. The final manifest and validation
+features have not been produced, so Path A training and evaluation remain
+unstarted. No settings, checkpoint, corpus, or process state was changed.
+
 Date: 2026-11-29 15:50 JST
 Source branch: `codex/r2-intphys-fulltrain-stream-20261128`
 Source commit before this implementation: `01ecc4447ccac4fdef770e59b9645475640a8f6d`

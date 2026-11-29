@@ -1,3 +1,12 @@
+**2026-11-29 R2 Perception cache integrity replay (23:10 JST):** An
+incremental WSL `_load_progress` replay verified 1,533 receipts against the
+pinned 6,056-video manifest. It checked unique split/video IDs, source-media
+identities, output-contained feature paths, feature-file and tensor SHA-256,
+finite values, and exact `[8,768]` shape; all verified records are train.
+The extractor remained live at PID 357 and advanced to 1,542 receipts shortly
+afterward. The final manifest, validation features, Path A fit, and evaluation
+remain pending. No active process, data, or run settings were changed.
+
 **2026-11-29 R2 Perception cache integrity replay (23:05 JST):** A second
 incremental WSL-side `_load_progress` replay verified 1,483 receipts against
 the pinned 6,056-video manifest, including media identities, unique expected
