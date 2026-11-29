@@ -301,3 +301,19 @@ and an equal-logit ensemble. The current corpus provides one three-choice
 decision target per question; it cannot support separate speech, drawing, or
 motion losses without aligned, verified labels for those outputs. No such
 targets are synthesized from the MCQA answer.
+
+## Incremental cache integrity — 2026-11-29 21:31 JST
+
+With the extractor still active as WSL PID 357, a CPU-only replay of
+`_load_progress` validated all 647 receipts present at replay time against the
+frozen 6,056-record manifest. Every key was expected and unique; source media
+hashes matched; feature files remained under the attempt directory and
+matched their file hashes; all tensors were finite `[8,768]` arrays matching
+their recorded tensor hashes. The live process advanced to 653 receipts and
+653 files after validation. A separate count confirmed all 653 are train
+records. This is an incremental prefix check, not final cache validation.
+
+The frozen train/validation row schema has `video_id` and `source_video_id`
+but no participant, filming-script/scenario, or variation-group identifiers.
+The split prevents same-video leakage, but group independence at those higher
+levels remains unknown pending upstream metadata verification.

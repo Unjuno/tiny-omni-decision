@@ -1,3 +1,14 @@
+**2026-11-29 R2 Perception feature-integrity checkpoint (21:31 JST):**
+The live VideoPrism-B extractor (WSL PID 357) had 653 progress records and
+653 feature files; an independent CPU-only `_load_progress` replay verified
+all 647 records present at replay time against the pinned media manifest,
+including media/file/tensor hashes, `[8,768]` finite tensors, and in-run paths.
+The extractor advanced to 653 immediately afterward. All completed videos
+remain train split; final manifest and validation features are pending. The
+frozen corpus row schema has video IDs but no participant, scenario, or
+variation-group IDs, so independence at those levels remains unknown. No
+training or validation scoring has started. See the [Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
 **2026-11-29 R2 Perception feature extraction checkpoint (21:21 JST):**
 The pinned VideoPrism-B extraction remains active (WSL PID 357) at 602/6,056
 videos. The 602 progress receipts and feature files agree by count; all are
