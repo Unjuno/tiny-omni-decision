@@ -9,6 +9,7 @@ GATE_VARIABLES = (
     "TINY_OMNI_GPU_GATE_BLOCK_IF_FREE_MIB",
     "TINY_OMNI_GPU_GATE_MIN_CHILD_FREE_MIB",
 )
+ALLOW_CHATGPT_ONDEVICE_VARIABLE = "TINY_OMNI_GPU_GATE_ALLOW_CHATGPT_ONDEVICE"
 
 
 def validate_gpu_preflight(
@@ -22,6 +23,10 @@ def validate_gpu_preflight(
     active_process_commands=None,
 ):
     """Fail closed unless GPU is idle or held by a valid HotGPU guard only."""
+    allow_chatgpt_ondevice = environment.get(ALLOW_CHATGPT_ONDEVICE_VARIABLE, "0")
+    if allow_chatgpt_ondevice not in {"0", "1"}:
+        raise RuntimeError("invalid ChatGPT on-device GPU helper opt-in")
+    allow_chatgpt_ondevice = allow_chatgpt_ondevice == "1"
     supplied = {name for name in GATE_VARIABLES if name in environment}
     if not supplied:
         if active_pids or memory_used_mib > 512 or utilization_pct >= 5:
@@ -54,7 +59,10 @@ def validate_gpu_preflight(
     unverified_pids = {
         pid
         for pid in auxiliary_pids
-        if not is_safe_ui_process(*process_commands.get(pid, ("", ())))
+        if not is_safe_auxiliary_process(
+            *process_commands.get(pid, ("", ())),
+            allow_chatgpt_ondevice=allow_chatgpt_ondevice,
+        )
     }
     if unverified_pids:
         raise RuntimeError("GPU has another process or the HotGPU guard is not the sole owner")
@@ -75,15 +83,35 @@ def validate_gpu_preflight(
         "status": "PASS_HOTGPU_RESERVED",
         "parent_pid": parent_pid,
         "free_mib": free_mib,
-        "verified_ui_pids": sorted(auxiliary_pids),
+        "verified_auxiliary_pids": sorted(auxiliary_pids),
     }
 
 
-def is_safe_ui_process(name, command_line):
-    """Recognize only Cursor's GPU renderer; this process is not model compute."""
-    return name.casefold() == "cursor.exe" and "--type=gpu-process" in " ".join(
-        command_line
-    ).casefold()
+def is_safe_auxiliary_process(name, command_line, *, allow_chatgpt_ondevice=False):
+    """Recognize desktop helpers; ChatGPT requires explicit opt-in and idle GPU."""
+    from pathlib import PureWindowsPath
+
+    name = name.casefold()
+    command = " ".join(command_line).replace("\\", "/").casefold()
+    if name == "cursor.exe" and "--type=gpu-process" in command:
+        return True
+    if name == "chatgpt.exe" and allow_chatgpt_ondevice:
+        executable_parts = (
+            tuple(part.casefold() for part in PureWindowsPath(command_line[0]).parts)
+            if command_line
+            else ()
+        )
+        arguments = {argument.casefold() for argument in command_line[1:]}
+        return (
+            len(executable_parts) >= 6
+            and executable_parts[1:3] == ("program files", "windowsapps")
+            and executable_parts[-3].startswith("openai.codex_")
+            and executable_parts[-2:] == ("app", "chatgpt.exe")
+            and "--type=utility" in arguments
+            and "--utility-sub-type=on_device_model.mojom.ondevicemodelservice"
+            in arguments
+        )
+    return False
 
 
 def process_command(pid):
@@ -99,6 +127,12 @@ def process_command(pid):
         return "", ()
 
 
-def verified_ui_pids(pids):
-    """Filter known UI rendering PIDs while leaving all unknown PIDs visible."""
-    return {pid for pid in pids if is_safe_ui_process(*process_command(pid))}
+def verified_auxiliary_pids(pids, *, allow_chatgpt_ondevice=False):
+    """Filter only recognized desktop helpers; keep all other PIDs visible."""
+    return {
+        pid
+        for pid in pids
+        if is_safe_auxiliary_process(
+            *process_command(pid), allow_chatgpt_ondevice=allow_chatgpt_ondevice
+        )
+    }

@@ -1,3 +1,10 @@
+**2026-11-30 R2 HotGPU desktop-helper opt-in:** The local safety gate now has
+an explicit per-command opt-in for only the exact idle ChatGPT
+`OnDeviceModelService` identity observed on this workstation. Unknown compute
+PIDs remain blockers, and GPU utilization <5% plus >=12 GiB free child VRAM
+are still required and rechecked. Focused HotGPU/multitask tests: 30 passed;
+Ruff clean. See the [gate rationale and scope](docs/pretrained_reuse/R2_HOTGPU_IDLE_CHATGPT_HELPER_20261130.md).
+
 **2026-11-30 R2 Perception action-branch label coverage:** A CPU-only audit
 using the pinned train and development-validation annotation archives found
 12,500 train action intervals (7,168 intersect the frozen 8-frame sample) and

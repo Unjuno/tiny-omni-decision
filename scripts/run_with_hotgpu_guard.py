@@ -8,7 +8,10 @@ import subprocess
 import time
 from pathlib import Path
 
-from scripts.native_gpu_gate import verified_ui_pids
+from scripts.native_gpu_gate import (
+    ALLOW_CHATGPT_ONDEVICE_VARIABLE,
+    verified_auxiliary_pids,
+)
 
 
 def active_gpu_pids():
@@ -50,21 +53,29 @@ def reservation_size(total_mib, used_mib, reserve_mib, block_free_mib):
 def launch_conditions_met(
     active_pids,
     own_pids,
-    safe_ui_processes,
+    safe_auxiliary_processes,
     utilization,
     free_mib,
     block_free_mib,
     min_child_free_mib,
 ):
     return (
-        not (active_pids - own_pids - safe_ui_processes)
+        not (active_pids - own_pids - safe_auxiliary_processes)
         and utilization < 5
         and free_mib < block_free_mib
         and free_mib >= min_child_free_mib
     )
 
 
-def build_child_environment(base_environment, parent_pid, slot, block_free_mib, min_child_free_mib):
+def build_child_environment(
+    base_environment,
+    parent_pid,
+    slot,
+    block_free_mib,
+    min_child_free_mib,
+    *,
+    allow_chatgpt_ondevice=False,
+):
     environment = base_environment.copy()
     environment.update(
         {
@@ -78,6 +89,7 @@ def build_child_environment(base_environment, parent_pid, slot, block_free_mib, 
         }
     )
     environment.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+    environment[ALLOW_CHATGPT_ONDEVICE_VARIABLE] = "1" if allow_chatgpt_ondevice else "0"
     return environment
 
 
@@ -88,12 +100,15 @@ def reserve_after_yield(
     reserve_mib,
     block_free_mib,
     min_child_free_mib,
+    allow_chatgpt_ondevice=False,
 ):
     own_pid = os.getpid()
     while time.monotonic() < deadline:
         pids = active_gpu_pids()
-        safe_ui = verified_ui_pids(pids - {own_pid})
-        competitors = pids - {own_pid} - safe_ui
+        safe_auxiliary = verified_auxiliary_pids(
+            pids - {own_pid}, allow_chatgpt_ondevice=allow_chatgpt_ondevice
+        )
+        competitors = pids - {own_pid} - safe_auxiliary
         utilization, used_mib, total_mib = telemetry()
         if competitors or utilization >= 5:
             print(
@@ -124,12 +139,14 @@ def reserve_after_yield(
 
         utilization_after, used_after, total_after = telemetry()
         pids_after = active_gpu_pids()
-        safe_ui_after = verified_ui_pids(pids_after - {own_pid})
+        safe_auxiliary_after = verified_auxiliary_pids(
+            pids_after - {own_pid}, allow_chatgpt_ondevice=allow_chatgpt_ondevice
+        )
         free_after = total_after - used_after
         if not launch_conditions_met(
             pids_after,
             {own_pid},
-            safe_ui_after,
+            safe_auxiliary_after,
             utilization_after,
             free_after,
             block_free_mib,
@@ -156,6 +173,14 @@ def main():
     parser.add_argument("--reserve-mib", type=int, default=1)
     parser.add_argument("--block-if-free-mib", type=int, default=14000)
     parser.add_argument("--min-child-free-mib", type=int, default=12288)
+    parser.add_argument(
+        "--allow-idle-chatgpt-ondevice-service",
+        action="store_true",
+        help=(
+            "allow ChatGPT's exact on-device helper identity only while GPU "
+            "utilization is idle and child VRAM headroom is preserved"
+        ),
+    )
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if (
@@ -189,6 +214,7 @@ def main():
             args.reserve_mib,
             args.block_if_free_mib,
             args.min_child_free_mib,
+            args.allow_idle_chatgpt_ondevice_service,
         )
         print(
             f"HotGPU reservation active: {slot['reserved_mib']} MiB; "
@@ -201,6 +227,7 @@ def main():
             slot,
             args.block_if_free_mib,
             args.min_child_free_mib,
+            allow_chatgpt_ondevice=args.allow_idle_chatgpt_ondevice_service,
         )
         completed = subprocess.run(command, check=False, env=environment)
     finally:

@@ -6,6 +6,11 @@ from importlib import import_module
 
 import pytest
 
+CHATGPT_EXECUTABLE = (
+    r"C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0"
+    r"\app\ChatGPT.exe"
+)
+
 
 def _validate_gpu_preflight(*args, **kwargs):
     try:
@@ -43,14 +48,18 @@ def test_accepts_only_the_live_hotgpu_parent_reservation():
         "status": "PASS_HOTGPU_RESERVED",
         "parent_pid": 700,
         "free_mib": 13744,
-        "verified_ui_pids": [],
+        "verified_auxiliary_pids": [],
     }
 
 
-def test_guarded_gpu_allows_only_verified_cursor_renderer():
+def test_guarded_gpu_allows_verified_idle_desktop_helpers():
+    from scripts.native_gpu_gate import ALLOW_CHATGPT_ONDEVICE_VARIABLE
+
+    env = _reservation()
+    env[ALLOW_CHATGPT_ONDEVICE_VARIABLE] = "1"
     result = _validate_gpu_preflight(
-        _reservation(),
-        active_pids={700, 701},
+        env,
+        active_pids={700, 701, 702},
         memory_used_mib=2640,
         memory_total_mib=16384,
         utilization_pct=0,
@@ -61,10 +70,56 @@ def test_guarded_gpu_allows_only_verified_cursor_renderer():
                 ["python.exe", "-m", "scripts.run_with_hotgpu_guard"],
             ),
             701: ("Cursor.exe", ["Cursor.exe", "--type=gpu-process"]),
+            702: (
+                "ChatGPT.exe",
+                [
+                    CHATGPT_EXECUTABLE,
+                    "--type=utility",
+                    "--utility-sub-type=on_device_model.mojom.OnDeviceModelService",
+                ],
+            ),
         },
     )
 
-    assert result["verified_ui_pids"] == [701]
+    assert result["verified_auxiliary_pids"] == [701, 702]
+    from scripts.native_gpu_gate import is_safe_auxiliary_process
+
+    assert is_safe_auxiliary_process(
+        "ChatGPT.exe",
+        [
+            CHATGPT_EXECUTABLE,
+            "--type=utility",
+            "--utility-sub-type=on_device_model.mojom.OnDeviceModelService",
+        ],
+        allow_chatgpt_ondevice=True,
+    )
+
+
+def test_chatgpt_process_is_not_safe_without_exact_idle_service_identity():
+    from scripts.native_gpu_gate import is_safe_auxiliary_process
+
+    assert not is_safe_auxiliary_process(
+        "ChatGPT.exe",
+        [
+            CHATGPT_EXECUTABLE,
+            "--type=utility",
+            "--utility-sub-type=on_device_model.mojom.OnDeviceModelService",
+        ],
+    )
+    assert not is_safe_auxiliary_process(
+        "ChatGPT.exe",
+        [r"C:\Temp\ChatGPT.exe", "--type=utility", "--utility-sub-type=other"],
+        allow_chatgpt_ondevice=True,
+    )
+    assert not is_safe_auxiliary_process(
+        "ChatGPT.exe",
+        [
+            CHATGPT_EXECUTABLE,
+            "--type=renderer",
+            "--utility-sub-type=on_device_model.mojom.OnDeviceModelService",
+        ],
+        allow_chatgpt_ondevice=True,
+    )
 
 
 def test_guarded_gpu_rejects_unrecognized_auxiliary_process():
