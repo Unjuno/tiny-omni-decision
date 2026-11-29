@@ -317,3 +317,18 @@ The frozen train/validation row schema has `video_id` and `source_video_id`
 but no participant, filming-script/scenario, or variation-group identifiers.
 The split prevents same-video leakage, but group independence at those higher
 levels remains unknown pending upstream metadata verification.
+
+## Extraction timing profile — 2026-11-29 21:39 JST
+
+The receipt timing fields for the first 707 videos show mean decode time
+3.324 s, preprocess time 0.016 s, and synchronized model forward time 4.532 s.
+For the most recent 100 receipts, means were 3.664 s, 0.015 s, and 4.911 s,
+respectively (decode p90 7.08 s; forward p90 6.95 s). The extraction loop
+invokes the encoder once per video with eight frames. These measurements point
+to decode and encoder forward as the dominant per-video costs; preprocessing
+is negligible. The active process was still PID 357 with 709 receipts/files
+at 21:39; a GPU query shortly afterward showed 16,105/16,384 MiB allocated
+and 71% utilization. No throughput optimization or setting change was
+applied to the active run. A separate future attempt would need to test safe
+batching or decode parallelism against feature-value equivalence and the
+local VRAM limit.

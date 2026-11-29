@@ -1,3 +1,12 @@
+**2026-11-29 R2 Perception extraction throughput check (21:39 JST):**
+Timing fields from 707 receipts show mean video decode 3.324 s, preprocess
+0.016 s, and synchronized VideoPrism forward 4.532 s; for the latest 100,
+the means are 3.664 s, 0.015 s, and 4.911 s. The extractor processes one
+video per call. Decode and encoder forward dominate measured time. The active
+run remains unchanged; any batching or decoder optimization must be evaluated
+in a separate future attempt. At 21:39 the cache had 709 receipts/files.
+See the [Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
 **2026-11-29 R2 Perception feature-integrity checkpoint (21:31 JST):**
 The live VideoPrism-B extractor (WSL PID 357) had 653 progress records and
 653 feature files; an independent CPU-only `_load_progress` replay verified
