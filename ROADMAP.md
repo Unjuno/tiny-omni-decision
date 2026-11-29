@@ -1,3 +1,14 @@
+**2026-11-29 R2 Perception data-quality update (18:30 JST):** A fixed-seed,
+42-video validation spot-check found two duplicate-choice rows in its
+media-available sample (three exist in the full frozen validation), five
+clearly resolvable judgments all matching the source key, and 32 cases too
+ambiguous to score from eight frames. Validation remains heavily descriptive
+(82.2%); do not make aggregate quality claims from it. VideoPrism loads and
+produces finite [8,768] features in a CPU-only two-video smoke, but the pinned
+JAX runtime sees no GPU and the validation media set is incomplete (2,787/4,101).
+No training or model selection ran. See the [data-quality and runtime
+follow-up](docs/pretrained_reuse/R2_PERCEPTION_DATA_QUALITY_FOLLOWUP_20261129.md).
+
 **2026-11-29 R2 acquisition follow-up (17:56 JST):** Perception video
 acquisition PID 167408 remains active with 2,456 new verified receipts
 (206 train, 2,250 validation; 37.30 GB). All training videos are available
