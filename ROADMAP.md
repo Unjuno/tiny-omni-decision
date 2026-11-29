@@ -1,3 +1,11 @@
+**2026-11-29 R2 Perception media-path preflight (21:49 JST):**
+An independent CPU-only pass checked all 6,056 frozen feature-manifest media
+paths: 0 missing/nonabsolute paths, 0 byte-size mismatches, 0 train/validation
+video-ID overlap, and 0 manifest media-hash overlap. This checks path, size,
+and manifest identities, not the SHA of every source file; the extractor
+verifies each media SHA as it consumes it. At the check, PID 357 remained live
+with 779 feature receipts/files and no final feature manifest.
+
 **2026-11-29 R2 Perception cache integrity checkpoint (21:45 JST):**
 The CPU-only `_load_progress` replay independently verified 742 current
 feature receipts against the pinned 6,056-record manifest (expected unique

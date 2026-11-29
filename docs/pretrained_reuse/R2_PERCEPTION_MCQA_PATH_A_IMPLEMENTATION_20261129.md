@@ -343,3 +343,13 @@ under the attempt directory; matching file and tensor hashes; and finite
 receipts/files by the end of this check; a separate split count confirmed
 every current receipt is train. This remains an incremental cache check, not
 the final whole-manifest gate.
+
+## Full media-path preflight — 2026-11-29 21:49 JST
+
+An independent CPU-only scan of all 6,056 frozen feature-manifest records
+checked that each media path is absolute, exists, and has the recorded byte
+size. Results: 0 missing/nonabsolute paths, 0 size mismatches, 0 train/validation
+video-ID overlap, and 0 cross-split media-hash overlap. This is a path/size and
+manifest-identity check; it did not hash every media payload. During extraction
+each media SHA is verified immediately before decode. WSL PID 357 remained
+active with 779 receipts/files and no final feature manifest after the scan.
