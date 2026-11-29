@@ -1,3 +1,9 @@
+**2026-11-30 R2 Perception extraction checkpoint (01:19 JST):** Lightweight
+receipt counts rose from 2,780 at 01:16:46 to 2,804 at 01:19:14 (24 videos in
+148 seconds, about 9.7/min). PID 357 remains live on validation extraction;
+there are 3,252 expected records remaining. D: had about 189 GB free at the
+check. The final manifest is not present, and no full-prefix replay was run.
+
 **2026-11-30 R2 Perception extraction progress (01:08 JST):** Lightweight
 observations advanced from 2,660 (01:04:07) to 2,695 (01:07:51), a rate of
 about 9.4 videos/min over 224 seconds. All new receipts are in validation;
