@@ -1,3 +1,11 @@
+**2026-11-29 R2 Perception cache integrity replay (23:05 JST):** A second
+incremental WSL-side `_load_progress` replay verified 1,483 receipts against
+the pinned 6,056-video manifest, including media identities, unique expected
+split/video IDs, feature file and tensor hashes, finite `[8,768]` tensors, and
+output-contained paths. Every replayed receipt is train. PID 357 advanced to
+1,489 receipts afterward; the run remains active and the full cache is still
+pending.
+
 **2026-11-29 R2 Perception cache integrity replay (23:02 JST):** WSL PID 357
 remained active on the pinned GPU run. A CPU-only `_load_progress` replay
 verified all 1,447 receipts present during the pass against the 6,056-record

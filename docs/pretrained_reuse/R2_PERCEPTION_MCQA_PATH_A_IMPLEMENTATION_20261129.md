@@ -398,3 +398,12 @@ shape. All 1,447 verified records were train. The live process advanced to
 1,453 receipts afterward; the complete cache and final manifest are pending.
 PID 357 remains active with about 16.1/16.4 GiB VRAM allocated. No settings,
 features, or run metadata were changed by the replay.
+
+## Cache integrity replay — 2026-11-29 23:05 JST
+
+An incremental replay validated 1,483 receipts against the pinned manifest
+using `_load_progress` in the extractor's WSL environment. All entries matched
+unique expected train video IDs and media hashes; their output paths remained
+inside the attempt directory and their feature-file/tensor hashes, finite
+values, and `[8,768]` shapes passed. The live extractor advanced to 1,489
+receipts afterward. Complete cache validation and finalization remain pending.
