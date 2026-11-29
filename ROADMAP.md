@@ -35,7 +35,9 @@ the [packet protocol and hashes](docs/pretrained_reuse/R2_VIZWIZ_BLINDED_OBSERVA
 An all-train low-level image-proxy audit found label-0 images had smaller
 encoded size, lower 96px edge/sharpness proxies, and more near-black/near-white
 pixels than label 1; these are content- and acquisition-confounded associations,
-not human observability or causal evidence. No rows were relabeled or removed.
+not human observability or causal evidence. The lower size/edge-proxy medians
+also appear within crowd-majority-agree rows, while tied strata are closer;
+these are descriptive subgroup medians only. No rows were relabeled or removed.
 The human-review response gate remains open. See the [train image-quality
 audit](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_IMAGE_QUALITY_AUDIT_20261129.md).
 

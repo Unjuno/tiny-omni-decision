@@ -73,6 +73,19 @@ proxies, not a large average brightness or geometric shift. The reported
 intervals describe sampling variation across the defined source groups, not
 uncertainty from alternate feature definitions or confound adjustment.
 
+As an exploratory stratification, the row-weighted median encoded size / mean
+absolute gradient / Laplacian variance were 380,138 bytes / 6.97 / 769 for the
+3,663 label-0 rows whose crowd majority agreed with the publisher label, versus
+428,781 bytes / 8.82 / 1,354 for 10,932 agreeing label-1 rows. Among tied rows,
+the corresponding medians were much closer: 409,050 / 7.86 / 1,113 for label 0
+(437 rows) and 415,255 / 7.97 / 1,040 for label 1 (311 rows). This pattern is
+consistent with a data-property association persisting in the majority-agree
+strata, while the tied strata look more similar on these proxies. These are
+descriptive medians, with no subgroup bootstrap or adjustment for content and
+acquisition differences; do not interpret them as evidence that visual quality
+causes the label or as an estimate of human observability. The 49-row conflict
+stratum is not used for a stable comparison.
+
 ## Interpretation and next gate
 
 This strengthens the case that data characteristics may contribute to the
