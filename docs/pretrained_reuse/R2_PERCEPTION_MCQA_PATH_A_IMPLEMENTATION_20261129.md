@@ -669,3 +669,18 @@ unique expected train video IDs and media hashes; their output paths remained
 inside the attempt directory and their feature-file/tensor hashes, finite
 values, and `[8,768]` shapes passed. The live extractor advanced to 1,489
 receipts afterward. Complete cache validation and finalization remain pending.
+
+## Extraction status and throughput — 2026-11-30 03:05 JST
+
+The pinned WSL PID 357 remains active on the original VideoPrism-B extraction
+command. The progress log contains 3,752 of 6,056 video receipts: all 1,955
+train videos and 1,797 validation videos; the final feature manifest is absent.
+At the 3,749-receipt timing sample, mean decode/preprocess/forward times were
+3.138/0.015/3.189 seconds per video (median 2.658/0.014/2.920; p90
+5.782/0.018/5.715). Decode and synchronized encoder forward remain the
+dominant costs. A GPU snapshot attributed 16,065/16,384 MiB to PID 357, with
+0% instantaneous utilization; this is consistent with an allocated JAX GPU
+context and is not evidence that extraction has stopped. The D: volume had
+about 176 GiB free. No process, data, configuration, or output was changed.
+Do not overlap GPU training with this extraction. The whole-cache integrity
+replay, final manifest, and Path A comparisons remain pending.
