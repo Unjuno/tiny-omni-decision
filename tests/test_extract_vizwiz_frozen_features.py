@@ -4,15 +4,19 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
-import torch
-from PIL import Image
+
+pytest.importorskip("torch")
+pytest.importorskip("transformers")
+
+import torch  # noqa: E402
+from PIL import Image  # noqa: E402
 
 from scripts.extract_vizwiz_frozen_features import (
     _encode_split_rows,
     _extract_image_features,
     _extract_question_features,
     _load_rows,
-)
+)  # noqa: E402
 
 
 class _Batch(dict):
