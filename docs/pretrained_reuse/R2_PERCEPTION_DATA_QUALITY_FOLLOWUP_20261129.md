@@ -369,3 +369,16 @@ Inputs are bound to train hash
 `d47113712091559b7d8c8f939201ecbb6f5179371bb6b8fae12a8c280f491cf1` and
 validation hash
 `6b2bf956d5336a8c84f06ad6463668a8e36c26ab364ce689fc961b9d7f758067`.
+
+## 2026-11-29 incremental feature-integrity checkpoint (20:46 JST)
+
+The live extractor had written 345 receipts when an independent read-only
+integrity replay called the extractor's `_load_progress` verifier against the
+frozen 6,056-record WSL manifest. All 345 unique split/video keys matched the
+expected media SHA; every file remained inside this run directory, matched its
+recorded file SHA, loaded as finite `[8,768]` float32 features, and matched the
+recorded tensor SHA. No error was reported. The same live PID 357 continued
+without interruption and advanced to 347 receipts immediately afterward. This
+is an incremental cache-integrity check, not the full-corpus gate; fitting
+remains prohibited until extraction is complete and the final manifest and
+split/asset checks pass.
