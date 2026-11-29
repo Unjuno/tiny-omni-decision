@@ -13,14 +13,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-import av
 import numpy as np
 import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
-from transformers import AutoModel, AutoTokenizer
 
-from scripts.train_frozen_image_probe import _load_vjepa
 from scripts.train_frozen_text_probe import CandidateScorer, _metrics
 from tiny_omni_decision.dataset import sha256_file
 
@@ -57,6 +54,8 @@ def _uniform_indices(frame_count: int, requested: int = FRAME_COUNT) -> list[int
 
 
 def _decode_video(path: Path, requested: int = FRAME_COUNT) -> np.ndarray:
+    import av
+
     with av.open(str(path)) as container:
         streams = [stream for stream in container.streams if stream.type == "video"]
         if not streams:
@@ -196,6 +195,11 @@ def _predict(scorer: nn.Module, features: list[Tensor], device: torch.device) ->
 
 
 def main() -> None:
+    import av
+    from transformers import AutoModel, AutoTokenizer
+
+    from scripts.train_frozen_image_probe import _load_vjepa
+
     args = _args()
     run_started_at = datetime.now(UTC).isoformat()
     output = args.output_dir.resolve()

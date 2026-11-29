@@ -171,5 +171,8 @@ exercise pinned Transformers APIs, so CI now installs the declared Transformers
 5.6 line. Importing training helper functions no longer eagerly imports model
 dependencies. The CI runner also exposed a validator that recognized only the
 host OS path syntax; it now accepts absolute POSIX and Windows media paths
-consistently. The full local suite passes (3,198 passed, 14 skipped); CI for this
-follow-up is pending verification.
+consistently. A subsequent CI run exposed eager PyAV imports in video helper
+modules; PyAV is now imported only by frame decoding or the extraction entry
+point. The affected 32 tests pass locally, including with Transformers, PyAV,
+and psutil imports deliberately blocked. The full local suite previously passed
+(3,198 passed, 14 skipped); the updated CI result remains to be verified.
