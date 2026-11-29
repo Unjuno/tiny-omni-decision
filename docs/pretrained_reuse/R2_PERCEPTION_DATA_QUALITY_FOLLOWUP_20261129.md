@@ -335,3 +335,37 @@ determinism/support regression test are in the Path A trainer test module;
 focused Ruff passes. The local focused pytest invocation could not collect
 because this isolated Windows worktree has no PyTorch installation; the
 repository CI is the authoritative test path for that dependency-bound test.
+
+## 2026-11-29 train-only text-pair baseline
+
+To quantify the consequence of the complete question-template overlap before
+any neural fitting, a fixed Laplace-smoothed lookup scored each validation
+option using only the train frequency of its normalized `(question, option)`
+pair. It used no video features, excluded the same three duplicate-choice
+validation rows, loaded no sealed audit, and was not used for model selection.
+The CPU implementation is `scripts/audit_perception_mcqa_text_pair_prior.py`;
+its three focused tests pass and Ruff passes.
+
+On 13,991 eligible validation questions, the text-pair prior scored 55.11%
+overall Accuracy and 55.52% macro reasoning Accuracy (uniform chance is
+33.33%). By type: descriptive 54.71% (11,502 rows), explanatory 57.76% (1,882),
+predictive 44.79% (317), and counterfactual 64.83% (290). Overall NLL/Brier/ECE
+were 0.9021 / 0.5527 / 0.0659; macro reasoning NLL/Brier/ECE were 0.9060 /
+0.5457 / 0.0847. Train had observed 86.49% of validation question-option
+pairs; all three pairs were seen for 11,666 questions. These results show a
+substantial text-association signal and justify retaining a text-only model
+control. They do not estimate independent generalization: the lookup is
+trained on the same frozen train labels and scored on the reused development
+validation, with repeated script questions. They also do not establish whether
+any individual source label is correct.
+
+The result is preserved at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\perception-mcqa-text-pair-prior-audit-20261129-attempt-01`.
+`summary.json` SHA-256 is
+`28ed0517445091aa59d30e5863788065f38c849fbb3805d0db6d129d3131e982`; the
+ordered per-example predictions hash to
+`eb5bd72e01a7075e7c461e1d79f5bdc2f2dcdf2436bce38a0da4440420ad6c65`.
+Inputs are bound to train hash
+`d47113712091559b7d8c8f939201ecbb6f5179371bb6b8fae12a8c280f491cf1` and
+validation hash
+`6b2bf956d5336a8c84f06ad6463668a8e36c26ab364ce689fc961b9d7f758067`.
