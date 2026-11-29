@@ -1,3 +1,9 @@
+**2026-11-29 R2 Perception media acquisition update (16:02 JST):** PID 167408
+is active with 807 verified files / 12.02 GB written. Three 30-second samples
+averaged 6.7 MB/s; about 41.6 GB remain, giving a provisional 1h43m estimate.
+No model or GPU work has started. The separate IntPhys transfer remains active.
+See the [acquisition and Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
 **2026-11-29 R2 frozen-feature Path A implementation:** The frozen Perception
 video-text cohort now has a CPU-extracted, pinned BERT-Mini question-option
 feature cache, with exact row-order/hash verification. Four compact readouts

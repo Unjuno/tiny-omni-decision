@@ -120,3 +120,16 @@ are not blind.
 - No full-corpus VideoPrism features, 8,192-update training, or quality scores
   have been produced. The acquisition, feature extraction, measured full-run
   throughput/VRAM, and task-level interpretation remain pending.
+
+## Acquisition follow-up — 2026-11-29 16:02 JST
+
+PID 167408 remains active. The acquisition directory had 807 verified media
+receipts and 12,021,963,160 total bytes at the last observation. Three
+consecutive 30-second samples added 304,814,171 bytes, 151,946,112 bytes, and
+150,331,372 bytes, approximately 10.2, 5.1, and 5.0 MB/s; the three-sample
+mean is 6.7 MB/s. Relative to the plan's 53,647,139,465 bytes of additional
+media, about 41.6 GB remain. A constant-rate estimate is about 1 hour 43
+minutes, but is provisional and may vary with member sizes and disk/network
+throughput. The independent IntPhys PID 141716 also remains active. At this
+observation C: had about 7.4 GiB free and D: about 242 GiB. Neither process was
+stopped or modified.
