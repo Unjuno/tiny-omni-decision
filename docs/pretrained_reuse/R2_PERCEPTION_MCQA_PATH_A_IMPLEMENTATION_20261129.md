@@ -1,5 +1,16 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Validation integrity and transient I/O wait — 2026-11-30 00:34 JST
+
+A read-only replay verified 2,403 receipts against the frozen manifest: all
+1,955 train and 448 validation videos. Expected keys, split/media identity,
+output-contained paths, file/tensor SHA-256, finite values, and `[8,768]`
+shapes passed. The active process reached 2,425 receipts afterward. PID 357
+briefly showed WSL `p9_client_rpc` I/O wait; process read counters and receipt
+updates continued, so it was not considered stopped. The remaining 3,653
+validation features and final manifest are pending; Path A evaluation has not
+started.
+
 ## Validation feature progress — 2026-11-30 00:24 JST
 
 A read-only cache replay verified 2,309 records against the pinned manifest:

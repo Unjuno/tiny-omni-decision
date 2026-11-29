@@ -1,3 +1,12 @@
+**2026-11-30 R2 Perception validation integrity (00:34 JST):** A read-only
+replay verified 2,403 receipts: all 1,955 train and 448 validation videos.
+Expected manifest keys, split/media identity, output-contained paths, feature
+and tensor hashes, finite values, and `[8,768]` shapes passed. The live receipt
+count reached 2,425 afterward. WSL briefly reported PID 357 in `p9_client_rpc`
+I/O wait, but receipts and read-byte counters continued to advance; this was
+not treated as process termination. The remaining 3,653 validation features
+and final manifest are pending.
+
 **2026-11-30 R2 Perception validation prefix (00:24 JST):** A read-only
 cache replay verified 2,309 receipts: 1,955 train and 354 validation videos.
 Expected manifest membership, unique split/video keys, media identity,
