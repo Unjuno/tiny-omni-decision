@@ -1,3 +1,14 @@
+**2026-11-30 R2 Wake Egocentric data-quality screen:** A metadata-only audit
+of `wake-inc/egocentric-100h` at pinned revision
+`215e5c207b94b82bb023a3715c659b62b5652168` confirmed video+IMU coverage and
+Apache-2.0, but the 926 episodes have only task/category labels: 38 Commercial
+examples, no success/outcome labels, zero-filled action/state, and no audio.
+A contributor-grouped 70/15/15 feasibility partition left just 3 Commercial
+episodes in held-out data. Do not use it for the next supervised multi-output
+Decision run; acquire no media until task labels and independent group support
+justify it. Details and pinned metadata hashes are in the [Wake source
+screen](docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_METADATA_SCREEN_20261130.md).
+
 **2026-11-30 R2 IntPhys four-shard data-integrity gate:** The completed
 publisher-pinned shard 4 passes size/MD5/SHA-256 and 3,750-video structure
 audits. Across all four 3,750-record shards, there are zero exact overlaps in
