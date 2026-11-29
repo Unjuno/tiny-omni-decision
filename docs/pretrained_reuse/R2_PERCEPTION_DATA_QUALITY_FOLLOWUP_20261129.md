@@ -382,3 +382,14 @@ without interruption and advanced to 347 receipts immediately afterward. This
 is an incremental cache-integrity check, not the full-corpus gate; fitting
 remains prohibited until extraction is complete and the final manifest and
 split/asset checks pass.
+
+## 2026-11-29 incremental feature-integrity checkpoint (21:02 JST)
+
+At the next read-only replay, `_load_progress` validated 453 unique receipts
+against the same frozen 6,056-record media manifest. Every feature remained
+within the dedicated attempt directory, matched both recorded hashes, and was
+finite with shape `[8,768]`; recorded source media hashes matched their
+manifest entries. The process had 456 receipts immediately after this replay
+and remained alive (WSL PID 357). The run is still in the train portion, with
+no validation features or final manifest yet. This confirms only the cached
+prefix; no fit or validation metric is available at this stage.
