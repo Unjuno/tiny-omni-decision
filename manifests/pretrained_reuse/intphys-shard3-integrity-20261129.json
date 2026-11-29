@@ -1,0 +1,73 @@
+{
+  "format": "intphys_train_shard_integrity_v1",
+  "experiment_id": "intphys-shard3-integrity-20261129",
+  "recorded_at": "2026-11-29T04:12:11Z",
+  "status": "PASS_SHARD3_STRUCTURE_AND_NORMALIZED_IDENTITY",
+  "source": {
+    "name": "IntPhys train shard 3",
+    "license": "CC-BY-4.0",
+    "publisher_url": "https://download-intphys.cognitive-ml.fr/train.3.tar.gz",
+    "bytes": 37146175637,
+    "publisher_md5": "389782958ad058f7a7e1db2b07748259",
+    "sha256": "670d26f278d4ed781e724b807dd2ae20555e37f54d47a59518c4bafee77f6028",
+    "filename_preserved_as_partial": true,
+    "archive_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\intphys-fulltrain-shard3-20261129-attempt-01\\downloads\\train.3.tar.gz.partial"
+  },
+  "structure": {
+    "tar_members": 1143750,
+    "videos": 3750,
+    "status_records": 3750,
+    "scene_frames": 375000,
+    "depth_frames": 375000,
+    "mask_frames": 375000,
+    "unique_status_hashes": 3750,
+    "unique_rgb_sequence_hashes": 3750,
+    "unique_sampled_rgb_payload_hashes": 3750,
+    "unique_sampled_decoded_rgb_pixel_hashes": 3750,
+    "all_train_labels_possible": true
+  },
+  "normalized_input": {
+    "frames_1_based": [1, 15, 29, 43, 57, 71, 85, 100],
+    "frame_size": 288,
+    "hash_definition": "SHA-256 of contiguous float32 bytes returned by the exact VideoPrism _preprocess function",
+    "videoprism_source_commit": "c6eba0ece3dd49a24ffc44582966997a4a59f1d8",
+    "videoprism_preprocess_source_sha256": "905b80e053b6fd85d6a92b40982d5aacdfc9f6ff114269e8d72f19bf93ea7ffa",
+    "identity_manifest_sha256": "f51fb2ca6f989341e6d671855c8a914fb23326a25a4502e059541e5ffcddd694",
+    "audit_receipt_sha256": "5ae393f55856b5c058f345cc3a0ea2816511159cf69ddc539ff71037ce0eb53e",
+    "python": "3.11.16",
+    "tensorflow_cpu": "2.18.1",
+    "numpy": "1.26.4",
+    "visible_gpu_count": 0
+  },
+  "cross_shard_identity": {
+    "shards": [1, 2, 3],
+    "sample_counts": {"1": 3750, "2": 3750, "3": 3750},
+    "overlaps_by_shard_pair": {
+      "unqualified_source_id": {"1-2": 0, "1-3": 0, "2-3": 0},
+      "status_identity_sha256": {"1-2": 0, "1-3": 0, "2-3": 0},
+      "rgb_sequence_sha256": {"1-2": 0, "1-3": 0, "2-3": 0},
+      "sampled_rgb_payload_sha256": {"1-2": 0, "1-3": 0, "2-3": 0},
+      "sampled_decoded_rgb_pixels_sha256": {"1-2": 0, "1-3": 0, "2-3": 0},
+      "normalized_input_sha256": {"1-2": 0, "1-3": 0, "2-3": 0}
+    },
+    "global_unique_records_after_identity_union": 11250,
+    "records_removed_by_deduplication": 0,
+    "independent_scene_groups_established": false,
+    "comparison_receipt_sha256": "76afab966b6cde3a4bbd20bb0f9ba6db5c64e0660350a9172115a7fe2292eec8",
+    "input_manifest_sha256": {
+      "shard1": "f72427e4377ef16cac9b8fd2eee3ee53cad35a83ea85dd0230fdf030beb861a5",
+      "shard2": "3437d500e34ad14d8ce83c9fcd7ea50c9bf0775c550480584ae99f16cc257b94",
+      "shard3": "f51fb2ca6f989341e6d671855c8a914fb23326a25a4502e059541e5ffcddd694"
+    }
+  },
+  "audit": {
+    "structure_elapsed_seconds": 668.307,
+    "normalized_identity_elapsed_seconds": 716.273,
+    "model_or_gpu_used": false,
+    "validation_or_sealed_data_accessed": false,
+    "feature_extraction_or_training_performed": false,
+    "source_code_commit": "bdad1df9eed53458514cc8ebfcc305cd536fc98f",
+    "structure_receipt_sha256": "33c5dc9be43d55458a1f09ee7c95693ac27a1883c8e747a19b78ddeae4208975",
+    "structure_identity_manifest_sha256": "325d4abd5c5a0dc44ed16607043854b6bf4dfd3bb2b698851c18ef19e32832cc"
+  }
+}
