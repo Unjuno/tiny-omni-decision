@@ -1,3 +1,14 @@
+**2026-11-30 R2 Perception extraction throughput (00:47 JST):** Three
+receipt samples were 2,478 at 00:44:24, 2,490 at 00:45:44, and 2,502 at
+00:46:58, averaging 9.35 videos/min across the 154-second span. At that rate,
+the 3,554 remaining records imply roughly 6.3 hours, excluding variability and
+final validation. The extractor was running (PID 357) and its I/O counters were
+advancing. A recent full-prefix replay took several minutes while sharing the
+same D-drive/9P I/O; avoid repeated full scans during extraction. The last
+integrity-verified prefix remains 2,448 (1,955 train + 493 validation); rely on
+the extractor's per-record receipts and sparse process/receipt monitoring now,
+then perform one complete verification against the final manifest.
+
 **2026-11-30 R2 Perception validation integrity (00:34 JST):** A read-only
 replay verified 2,403 receipts: all 1,955 train and 448 validation videos.
 Expected manifest keys, split/media identity, output-contained paths, feature

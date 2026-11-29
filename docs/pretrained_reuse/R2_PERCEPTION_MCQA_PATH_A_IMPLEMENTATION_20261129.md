@@ -1,5 +1,20 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Throughput and integrity-monitoring policy — 2026-11-30 00:47 JST
+
+Three live receipt samples were 2,478 (00:44:24), 2,490 (00:45:44), and 2,502
+(00:46:58), a measured 9.35 videos/min over 154 seconds. The 3,554 remaining
+records would take about 6.3 hours at that pace, before variability and final
+validation; this is a short-window estimate, not a completion guarantee. PID
+357 remained live and I/O counters advanced. The most recent full-prefix replay
+took several minutes on the same D-drive/WSL 9P storage used by extraction, so
+repeated full scans could add I/O contention. Stop running incremental full
+hash replays during extraction; monitor receipt count/mtime and PID sparsely,
+then run the full receipt/hash validation once against the finalized manifest.
+The last verified prefix is 2,448 (1,955 train, 493 validation); newer receipts
+are protected by the extractor's own per-record file/tensor hash receipts but
+are not independently replay-verified yet.
+
 ## Validation integrity and transient I/O wait — 2026-11-30 00:34 JST
 
 A read-only replay verified 2,403 receipts against the frozen manifest: all
