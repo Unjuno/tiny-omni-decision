@@ -163,6 +163,75 @@ PyTorch installed. No experiment training was started, no run output artifact wa
 created, and no media, model, or checkpoint was changed. The immutable
 development corpus and its original hashes remain intact.
 
+## 2026-11-29 complete-media and label-distribution recheck
+
+The full media acquisition subsequently completed in a separate output tree.
+The acquisition manifest is `PASS_MEDIA_ACQUISITION` at source revision
+`3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf`; its SHA-256 is
+`8c6546c4d1ed027aa0e8b1f0bc7c8c3554e4bdb39820231e202282be805ef838`.
+All 1,955 train and 4,101 development-validation videos (76,655,118,093 bytes)
+have verified media receipts. The separately generated feature-input manifest
+binds that receipt to the frozen corpus and records zero train/validation video
+and media-SHA overlap. Its SHA-256 is
+`677331676cde51c11457c4b5c2a7a06b69da4be5a02ca21b1cfd843b362f848c`.
+The immutable corpus hashes remain train
+`d47113712091559b7d8c8f939201ecbb6f5179371bb6b8fae12a8c280f491cf1` and
+validation `6b2bf956d5336a8c84f06ad6463668a8e36c26ab364ce689fc961b9d7f758067`.
+This establishes complete, hash-verified media availability; it does not
+establish parent participant/script independence or blind validation.
+
+A CPU-only recount of the frozen JSONL found the following correct-option
+positions, before the predeclared duplicate-option exclusion: train `[2503,
+2495, 2394]` and validation `[4604, 4684, 4706]` for positions 0–2. This is
+close to uniform and does not reveal a large global answer-position shortcut.
+By question type, train/validation row counts remain descriptive 6,144/11,505;
+explanatory 852/1,882; predictive 247/317; counterfactual 149/290. Those are
+question counts, not independent sample counts: rows cluster within 1,955/4,101
+videos. Predictive and counterfactual coverage is therefore particularly thin;
+all reported model metrics must include type-specific support and video-grouped
+uncertainty. The validation duplicate-choice rows are all descriptive and are
+excluded only in the scoring/training view; the frozen source rows are retained.
+
+## 2026-11-29 WSL GPU feature extraction status (20:04 JST)
+
+The original R1 Windows lock is unchanged (SHA-256
+`91012917e8fe29d3a3bedfecc8e3fc641a7a055580bc8c5f4eea1457519c0aad`). For a
+separate WSL Python 3.12.3 environment, a derived lock removes only the Windows
+local `videoprism` URI and Windows-pinned JAX/JAXLIB lines (JAX 0.6.2 CUDA 12
+was installed explicitly), and substitutes `tensorflow-io-gcs-filesystem==0.37.1`
+for Windows lock pin 0.31.0 because the latter has no Python 3.12 Linux wheel.
+The derived lock SHA-256 is
+`ad4820cb7b2e6acecee299c9699b06ffe4b28937bb9ea8d8e6444d222fce13c4`; it also
+pins PyAV 18.1.0. The isolated environment reports Python 3.12.3, JAX/JAXLIB
+0.6.2, NumPy 1.26.4, TensorFlow CPU 2.18.1, PyAV 18.1.0, and `cuda:0`
+(`NVIDIA GeForce RTX 3080 Laptop GPU`, driver 616.92). The existing Windows
+environment and its source lock were not modified.
+
+The WSL-specific path manifest is a separate copy of the verified 6,056-record
+input manifest, with Windows media paths translated to `/mnt/c` or `/mnt/d`;
+all 6,056 paths exist and match recorded byte lengths. Its SHA-256 is
+`693cc4c8b19384133c59010c6215c1eb0ca738e90e957b770ea5f670b562b173`; the
+original Windows manifest is unchanged. The pinned GPU smoke passed on one
+train and one validation video: finite `[8,768]` features, zero media overlap,
+and recorded file/tensor hashes. Smoke manifest SHA-256:
+`4b1900b9eac5533ab9638df054226d0c79db124602bfe77f5394d7aa6e5a0c8f`.
+The first example included 51.8 seconds of compilation; the second warm forward
+took 4.1 seconds. These two examples are smoke-only and are not accepted by the
+training feature consumer.
+
+Full frozen-feature extraction is now running in a new directory,
+`D:\CodexArtifacts\pretrained-reuse-r2-local\perception-mcqa-video-wslgpu-features-20261129-attempt-01`,
+with `--require-gpu`, the same pinned source/checkpoint, and no model/data
+configuration changes. At the last check it had saved 17/6,056 verified
+per-video receipts. Three short throughput observations (11, 13, 17 receipts
+over 30 seconds) imply a provisional rate of 12 videos/minute, or about 8.4
+hours total; this short estimate is uncertain. The extraction process alone
+occupied the GPU after the user's configured watcher automatically yielded
+the previous GPU process. No other process was stopped manually. No Path A fit
+or model evaluation has started yet; the full feature extraction, grouped
+quality metrics, and label-to-video correctness remain unmeasured. The source
+corpus and labels remain unchanged.
+
 The first pushed commit's CI failed during test collection because its workflow
 installed only `.[dev]`, while two existing CPU test modules import PyTorch.
 The workflow now installs the project's compatible CPU PyTorch 2.6.0 wheel
@@ -179,4 +248,6 @@ a `1e-6` absolute tolerance. The next run found a second permutation-invariance
 test failing on a `1.49e-8` CPU rounding difference; its numerical tolerance is
 now `1e-7`. The affected import-only tests passed locally with Transformers,
 PyAV, and psutil deliberately blocked. The full local suite previously passed
-(3,198 passed, 14 skipped); the updated CI result remains to be verified.
+(3,198 passed, 14 skipped). GitHub Actions run 5356 for source commit
+`0361b7e10f9270565e8badced95abe480287c240` completed successfully; the pending
+documentation-only commit will receive its own run after push.
