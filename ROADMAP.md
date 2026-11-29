@@ -1,3 +1,11 @@
+**2026-11-29 R2 Perception cache integrity replay (22:53 JST):** The existing
+WSL PID 357 continued its pinned extraction. A CPU-only `_load_progress` replay
+verified all 1,338 receipts present at replay against the 6,056-record manifest,
+including expected unique split/video keys, media identities, feature file and
+tensor hashes, and finite `[8,768]` arrays. The process advanced to 1,349
+receipts afterward; the complete cache and final manifest remain pending.
+Path A fit/evaluation has not started.
+
 **2026-11-29 R2 Perception extraction check (22:41 JST):** PID 357 remains
 active on the original GPU extraction, with 1,212/6,056 train-first receipts
 and no final manifest. GPU memory remains near capacity at 16,113/16,384 MiB.

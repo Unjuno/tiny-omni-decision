@@ -366,3 +366,15 @@ observed average rate since launch, the remaining extraction is on the order
 of 12 hours; this is a rough projection, not an ETA guarantee. Do not start a
 second GPU workload while this process occupies nearly all VRAM. Path A fit,
 validation scoring, and candidate comparison remain unstarted.
+
+## Cache integrity replay — 2026-11-29 22:53 JST
+
+Using the same WSL Python environment as the extractor, a CPU-only replay of
+`_load_progress` validated all 1,338 receipts present during replay against
+the pinned 6,056-video manifest. The replay checked expected unique split/video
+keys, source media identities, feature paths inside the attempt directory,
+feature-file and tensor SHA-256 values, finite values, and exact `[8,768]`
+shape. The live process advanced to 1,349 receipts afterward; no full-cache
+validation or final manifest exists yet. At the latest sample PID 357 remained
+active, and GPU memory was 16,129/16,384 MiB. Path A training and evaluation
+remain pending.
