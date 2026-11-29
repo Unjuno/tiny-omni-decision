@@ -162,3 +162,9 @@ Python/PyTorch environment; the uv-managed project environment itself has no
 PyTorch installed. No experiment training was started, no run output artifact was
 created, and no media, model, or checkpoint was changed. The immutable
 development corpus and its original hashes remain intact.
+
+The first pushed commit's CI failed during test collection because its workflow
+installed only `.[dev]`, while two existing CPU test modules import PyTorch.
+The workflow now installs the project's compatible CPU PyTorch 2.6.0 wheel
+before test collection. The full local suite passes (3,198 passed, 14 skipped);
+the updated remote CI run is pending verification.
