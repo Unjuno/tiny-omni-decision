@@ -189,3 +189,12 @@ about 3.65 MB/s; about 34.5 GB remain under the frozen acquisition plan, or
 roughly 2h38 at that rate. C: had about 12.7 GiB free and D: about 234.3 GiB.
 The IntPhys PID 141716 and existing GPU process PID 102132 also remain active;
 none were stopped or changed. VideoPrism extraction has not started.
+
+## Acquisition follow-up — 2026-11-29 16:52 JST
+
+PID 167408 is still active with 1,529 verified receipts and 23,152,334,649
+bytes written. Compared with 16:35, it added about 3.98 GB over 17 minutes
+(approximately 3.9 MB/s). About 30.5 GB remain; the constant-rate estimate is
+about 2 hours 10 minutes. C: had about 12.7 GiB free and D: about 229.8 GiB.
+The Orbitune GPU process and IntPhys transfer both remained active; no
+Perception GPU extraction or training was started.
