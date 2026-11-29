@@ -13,8 +13,9 @@ audit were read, and no training was performed.
 
 - Model: `google/bert_uncased_L-4_H-256_A-4`
 - Hub revision: `387825ce42dbb39b87911cdf8e383ee3b25184f8`
-- Model card declares Apache-2.0 (`license: apache-2.0`). The upstream README
-  identifies the BERT Miniature release and links the official BERT project.
+- The [pinned model card](https://huggingface.co/google/bert_uncased_L-4_H-256_A-4/tree/387825ce42dbb39b87911cdf8e383ee3b25184f8)
+  declares Apache-2.0 (`license: apache-2.0`). Its README identifies the BERT
+  Miniature release and links the [official BERT project](https://github.com/google-research/bert).
 - Pinned `pytorch_model.bin`: 45,088,961 bytes; SHA-256
   `01671831dfec6818302153919efbfd6ee4ad91dd9fba7f3649bdd6cb7b0f16e4`; this
   equals the publisher's LFS object hash.
