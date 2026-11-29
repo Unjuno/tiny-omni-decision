@@ -1,3 +1,10 @@
+**2026-11-30 R2 Perception validation prefix (00:15 JST):** The integrity
+replay verified 2,220 receipts: all 1,955 train videos and 265 validation
+videos. Manifest key uniqueness and expected membership, split/media identity, output containment,
+feature/tensor hashes, finiteness, and `[8,768]` shape passed. The active PID
+357 advanced to 2,239 receipts after verification. The remaining 3,836
+validation features and final manifest are pending.
+
 **2026-11-30 R2 Perception validation-prefix replay (00:04 JST):** The
 read-only `_load_progress` replay verified 2,113 receipts: all 1,955 train
 videos and 158 validation videos, with manifest key uniqueness, split/media
