@@ -5,6 +5,16 @@ forward passed without package upgrades or GPU use. The frozen and final-layer
 CommonsenseQA experiments already exist and remain weak, so no duplicate run
 or broader BERT sweep is justified. See the [runtime recheck](docs/pretrained_reuse/R1_BERT_MINI_RUNTIME_RECHECK_20261129.md).
 
+**2026-11-29 R2 Perception Test MCQA data-quality audit:** On the pinned
+official annotations, 1,159/5,260 validation video IDs match prior local
+evaluation artifacts. The remaining 4,101 IDs (13,994 questions) are not a
+blind split: parent script/participant independence is unknown, and all 132
+normalized prompt templates overlap with train. Structural checks pass except
+three duplicate-option rows; label-to-video correctness is not human-verified.
+Treat this only as a possible narrow video+text grounding task, pending data
+adjudication and group-independence evidence. No model was trained or scored.
+See the [data-quality audit](docs/pretrained_reuse/R2_PERCEPTION_MCQA_DATA_QUALITY_20261129.md).
+
 **2026-11-29 R2 IntPhys shard-4 transfer recheck (13:55 JST):** The original
 PID 141716 remains active on the pinned ETag and unique D: output path. The
 partial archive reached 4,042,260,480 / 37,379,611,745 bytes (10.81%). A
