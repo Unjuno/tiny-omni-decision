@@ -1,3 +1,15 @@
+**2026-11-30 R2 Perception Path A result:** Frozen VideoPrism extraction and
+all five video/text frozen-feature arms completed; the earlier extraction
+PID/receipt entries below are historical progress records, not current state.
+Fusion was selected at step 128 and overfit strongly by step 8,192; text-only
+selected at step 512. Video perturbation indicates some aligned-video use,
+mainly on descriptive items, while macro performance remains weak and task
+types are imbalanced. The data-quality limitations (template overlap,
+uncertain labels in a small review, prior exposure, non-blind development
+validation) make better data and independent grouping the next priority, not
+more capacity search on this corpus. No audio/image/sensor quality is claimed.
+See [Path A results](docs/pretrained_reuse/R2_PERCEPTION_PATH_A_RESULTS_20261130.md).
+
 **2026-11-30 02:53 JST R2 Perception / HotGPU safety:** The frozen-feature
 extractor remains live (PID 357) at 3,613/6,056 receipts; manifest pending. The
 new multi-task runner now uses `native_gpu_gate` and requires a valid

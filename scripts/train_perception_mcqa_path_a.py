@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import time
 from collections import Counter
 from pathlib import Path
@@ -246,6 +247,16 @@ def _verify_npz_features(
     return values
 
 
+def _manifest_path_string(value: str | Path, *, windows: bool | None = None) -> str:
+    """Translate WSL drive paths when the manifest is consumed on Windows."""
+    raw = os.fspath(value)
+    use_windows_paths = os.name == "nt" if windows is None else windows
+    match = re.fullmatch(r"/mnt/([A-Za-z])/(.+)", raw)
+    if use_windows_paths and match:
+        return f"{match.group(1).upper()}:/{match.group(2)}"
+    return raw
+
+
 def load_inputs(
     *,
     corpus_root: Path,
@@ -316,7 +327,7 @@ def load_inputs(
         key = (record["split"], str(record["video_id"]))
         if key in videos:
             raise ValueError("duplicate video feature key")
-        path = Path(record["feature_path"]).resolve(strict=True)
+        path = Path(_manifest_path_string(record["feature_path"])).resolve(strict=True)
         if not path.is_relative_to(video_feature_root.resolve(strict=True)):
             raise ValueError("video feature path points outside the frozen feature directory")
         if sha256_file(path) != record["feature_file_sha256"]:

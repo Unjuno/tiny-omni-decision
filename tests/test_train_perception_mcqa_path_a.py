@@ -6,6 +6,7 @@ import torch
 
 import scripts.train_perception_mcqa_path_a as trainer
 from scripts.train_perception_mcqa_path_a import (
+    _manifest_path_string,
     _without_prediction_arrays,
     categorical_metrics,
     equal_logit_mean,
@@ -14,6 +15,21 @@ from scripts.train_perception_mcqa_path_a import (
     paired_video_group_bootstrap_by_reasoning,
     uniform_chance_metrics,
 )
+
+
+def test_manifest_wsl_paths_translate_only_for_windows_consumers():
+    assert (
+        _manifest_path_string("/mnt/d/CodexArtifacts/features/video.npy", windows=True)
+        == "D:/CodexArtifacts/features/video.npy"
+    )
+    assert (
+        _manifest_path_string("/mnt/c/CodexWorktrees/repo/file.npy", windows=True)
+        == "C:/CodexWorktrees/repo/file.npy"
+    )
+    assert (
+        _manifest_path_string("/mnt/d/CodexArtifacts/features/video.npy", windows=False)
+        == "/mnt/d/CodexArtifacts/features/video.npy"
+    )
 
 
 def test_metrics_compute_three_choice_metrics_and_task_macro():
