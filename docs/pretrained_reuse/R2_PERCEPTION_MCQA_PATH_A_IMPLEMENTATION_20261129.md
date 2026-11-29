@@ -675,12 +675,32 @@ receipts afterward. Complete cache validation and finalization remain pending.
 The pinned WSL PID 357 remains active on the original VideoPrism-B extraction
 command. The progress log contains 3,752 of 6,056 video receipts: all 1,955
 train videos and 1,797 validation videos; the final feature manifest is absent.
-At the 3,749-receipt timing sample, mean decode/preprocess/forward times were
-3.138/0.015/3.189 seconds per video (median 2.658/0.014/2.920; p90
-5.782/0.018/5.715). Decode and synchronized encoder forward remain the
-dominant costs. A GPU snapshot attributed 16,065/16,384 MiB to PID 357, with
-0% instantaneous utilization; this is consistent with an allocated JAX GPU
-context and is not evidence that extraction has stopped. The D: volume had
+At the 3,749-receipt timing sample, mean decode/preprocess/`forward_seconds`
+were 3.138/0.015/3.189 seconds per video (median 2.658/0.014/2.920; p90
+5.782/0.018/5.715). Code review confirms that `forward_seconds` begins before
+the encoder call and ends after synchronized result retrieval, pooling,
+feature validation, NPY save/flush/fsync/rename, and feature file/tensor hash
+calculation. It is therefore a post-decode pipeline interval, not pure GPU
+forward time. A GPU snapshot showed 16,065/16,384 MiB device-wide usage and
+0% instantaneous utilization; `nvidia-smi` returned `[Not Found]` / `[N/A]`
+for PID 357, so per-process VRAM attribution is unknown. The D: volume had
 about 176 GiB free. No process, data, configuration, or output was changed.
 Do not overlap GPU training with this extraction. The whole-cache integrity
 replay, final manifest, and Path A comparisons remain pending.
+
+## Timing-field interpretation correction — 2026-11-30
+
+This correction applies to the historical receipt field named
+`forward_seconds` in this extractor: it includes synchronized encoder
+execution **and** pooling, validation, feature persistence/sync/rename, and
+feature hashing. Previous descriptions of this field as model-forward time
+should not be interpreted as isolated accelerator latency. Device-wide VRAM
+snapshots also do not identify memory owned by a process; the WSL
+`nvidia-smi --query-compute-apps` response for PID 357 reported `[N/A]`.
+
+The current run remains slow-but-progressing, so no live change is justified.
+For a future, separate attempt, first add phase timing, then test one
+host-only decoder prefetch worker with a one-video queue while retaining the
+same frame indices, batch-one JAX execution, and atomic feature writes. Accept
+it only if decoded RGB frames, feature tensor/file hashes, and record order
+match the reference path.
