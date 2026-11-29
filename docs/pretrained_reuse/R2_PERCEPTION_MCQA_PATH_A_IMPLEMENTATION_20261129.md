@@ -1,5 +1,15 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Throughput check — 2026-11-30 00:59 JST
+
+Three light observations were 2,592 (00:56:48), 2,601 (00:57:54), and 2,613
+(00:59:09), averaging 8.94 videos/min over 141 seconds. About 3,443 records
+remain, giving a rough straight-line estimate of 6.4 hours. The extraction is
+still active under PID 357. To avoid duplicate reads on the same 9P-backed D:
+volume, no full-prefix replay was run; the last independently replay-verified
+prefix is 2,448. One complete receipt/hash check remains scheduled after final
+manifest creation.
+
 ## Throughput update — 2026-11-30 00:54 JST
 
 Three lightweight receipt observations were 2,549 at 00:51:51, 2,560 at

@@ -1,3 +1,11 @@
+**2026-11-30 R2 Perception throughput check (00:59 JST):** Three light
+receipt samples were 2,592 at 00:56:48, 2,601 at 00:57:54, and 2,613 at
+00:59:09: 21 new videos in 141 seconds (8.94/min). With 3,443 records left,
+straight-line projection is about 6.4 hours. This remains a rough estimate.
+PID 357 is live. No full-prefix hash replay was run; the last independent
+verification remains 2,448, with final full-cache verification deferred until
+the manifest is finalized.
+
 **2026-11-30 R2 Perception throughput update (00:54 JST):** Three live
 samples were 2,549 at 00:51:51, 2,560 at 00:53:20, and 2,571 at 00:54:27;
 the aggregate rate was 8.46 videos/min over 156 seconds. With 3,485 records
