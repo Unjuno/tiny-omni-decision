@@ -173,6 +173,9 @@ dependencies. The CI runner also exposed a validator that recognized only the
 host OS path syntax; it now accepts absolute POSIX and Windows media paths
 consistently. A subsequent CI run exposed eager PyAV imports in video helper
 modules; PyAV is now imported only by frame decoding or the extraction entry
-point. The affected 32 tests pass locally, including with Transformers, PyAV,
-and psutil imports deliberately blocked. The full local suite previously passed
-(3,198 passed, 14 skipped); the updated CI result remains to be verified.
+point. The 3,159 passing CI tests then left one numerically exact tensor equality
+that was sensitive to CPU summation order; it now checks the same invariant with
+a `1e-6` absolute tolerance. The affected import-only tests passed locally with
+Transformers, PyAV, and psutil deliberately blocked. The full local suite
+previously passed (3,198 passed, 14 skipped); the updated CI result remains to be
+verified.

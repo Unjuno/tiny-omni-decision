@@ -63,4 +63,4 @@ def test_shared_scalar_scorer_is_permutation_equivariant() -> None:
     original = scorer(features).squeeze(-1)
     permuted = scorer(features[:, permutation]).squeeze(-1)
 
-    assert torch.equal(permuted, original[:, permutation])
+    assert torch.allclose(permuted, original[:, permutation], rtol=0.0, atol=1e-6)
