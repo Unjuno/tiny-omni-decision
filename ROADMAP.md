@@ -1,3 +1,8 @@
+**2026-11-30 02:26 JST R2 Perception extraction:** PID 357 remains active;
+receipt count rose from 3,361 at 02:24:37 to 3,374 at 02:25:50 (13 in 73
+seconds). The final feature manifest is pending. CI for the shared-latent
+prototype commit `d4d330e5` passed.
+
 **2026-11-30 R2 shared-latent prototype:** Added a CPU-tested causal temporal
 LSTM with text-conditioned Decision cross-attention, a Perception
 action-classification head, and a next-frame latent-prediction head. The action

@@ -1,5 +1,12 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Extraction progress — 2026-11-30 02:26 JST
+
+PID 357 remains active. The lightweight receipt count rose from 3,361 at
+02:24:37 to 3,374 at 02:25:50. The final manifest and one complete cache
+integrity replay are still pending; no Path A fitting or validation evaluation
+has started.
+
 ## Shared-latent auxiliary-head prototype — 2026-11-30
 
 The current Path A experiment already compares a text-conditioned temporal
