@@ -1,3 +1,15 @@
+**2026-11-29 R2 frozen-feature Path A implementation:** The frozen Perception
+video-text cohort now has a CPU-extracted, pinned BERT-Mini question-option
+feature cache, with exact row-order/hash verification. Four compact readouts
+(text-only, pooled video-text, BiLSTM with dot attention, and BiLSTM with
+text-conditioned cross-attention) and a fixed 8,192-update evaluation path are
+implemented; focused Ruff checks and 36 CPU tests, including a short training
+smoke, pass. The bulk media transfer is still running, so VideoPrism features,
+full training, and quality comparisons are not yet available. The current data
+has unresolved label-to-video and parent-source verification limits. Separate
+speech/drawing/motion losses are not fabricated from a single MCQA target.
+See the [Path A implementation status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
 **2026-11-29 R2 Perception Test video-plus-text cohort frozen:** Added a
 reproducible corpus builder and pinned-video acquisition path. The complete
 7,392-row train split and 13,994-row exact-ID-unexposed development validation

@@ -1,0 +1,122 @@
+# Perception Test frozen-feature Path A implementation status
+
+Date: 2026-11-29 15:50 JST  
+Source branch: `codex/r2-intphys-fulltrain-stream-20261128`  
+Source commit before this implementation: `01ecc4447ccac4fdef770e59b9645475640a8f6d`  
+Scope: implement and test a bounded frozen-feature video-plus-text Decision
+experiment. The full VideoPrism extraction and 8,192-update experiments have
+not started.
+
+## Frozen source cohort and quality limits
+
+The input is the frozen Perception Test video-text MCQA cohort at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\perception-mcqa-video-corpus-20261129-attempt-02`.
+It contains 7,392 train questions from 1,955 video groups and 13,994 development
+validation questions from 4,101 video groups; all questions for a video stay in
+one split. The train and validation JSONL SHA-256 values are, respectively,
+`d47113712091559b7d8c8f939201ecbb6f5179371bb6b8fae12a8c280f491cf1` and
+`6b2bf956d5336a8c84f06ad6463668a8e36c26ab364ce689fc961b9d7f758067`.
+
+Validation is not blind. It excludes 1,159 locally exposed video IDs but
+retains 4,101 exact-ID-unexposed groups. Parent filming-script/participant
+independence is unknown, all 132 normalized question templates recur in train,
+three validation rows have duplicate normalized choices, and labels have not
+been independently checked against the video. The same exact question and
+choice set occurs across splits 432 times; 344 have at least one answer change,
+which is evidence of a possible video-grounding signal, not proof that each
+label is visually supported. These limits are retained in the preceding [data
+quality audit](R2_PERCEPTION_MCQA_DATA_QUALITY_20261129.md) and [cohort
+freeze](R2_PERCEPTION_MCQA_VIDEO_TEXT_CORPUS_20261129.md).
+
+## Frozen representations
+
+The CPU text feature pass completed before this implementation was committed.
+It used the pinned Apache-2.0 BERT-Mini checkpoint
+`google/bert_uncased_L-4_H-256_A-4@387825ce42dbb39b87911cdf8e383ee3b25184f8`,
+11,170,560 parameters, checkpoint SHA-256
+`01671831dfec6818302153919efbfd6ee4ad91dd9fba7f3649bdd6cb7b0f16e4`. For each
+question-option pair it stores the frozen `[CLS]` representation of
+`question [SEP] option`, max length 128. The feature run encoded 8,011 unique
+pairs rather than 64,158 repeated occurrences, on CPU in 29.336 seconds using
+four threads. No label or target entered the text encoder.
+
+External feature root:
+`D:\CodexArtifacts\pretrained-reuse-r2-local\perception-mcqa-text-features-20261129-attempt-01`.
+Train features are `[7392,3,256]`, SHA-256
+`1dc68f8a17061184e75716b69c89b787964cb3b31c0f82f051a822854ddbb34a`; validation
+features are `[13994,3,256]`, SHA-256
+`a005cf43a8781c083e52cade6bc4502327873338be5ceec2bb90cbfdffeeb977`. Both
+sample ID arrays were checked against frozen corpus row order. The text feature
+manifest SHA-256 is
+`5ddad4bfba35bb5a7a8a6c1f1b3d020d2be0068a2b0f6de182846b78d563414d`.
+
+The video branch is pinned to VideoPrism-B
+`google/videoprism-base-f16r288@be719a406d563b66f0ac969e7c94bab8e997c81a`,
+upstream source commit `c6eba0ece3dd49a24ffc44582966997a4a59f1d8`,
+checkpoint SHA-256
+`61fa62eedbe4f8d4ba76a99a8b79abd0137426a4931c48204ab70446b6411f29`, with
+114,365,184 frozen parameters. One framewise mean-pooled `[8,768]` feature
+sequence is planned per video. Source code, checkpoint, tokenizer/preprocessing
+and local runtime are pinned; the full dataset acquisition is still in
+progress, so no full feature result is claimed.
+
+## Implemented readouts and fixed training protocol
+
+`src/tiny_omni_decision/perception_video_text_readout.py` defines four small
+readouts over the frozen representations:
+
+| Arm | Structure | Trainable parameters |
+|---|---|---:|
+| `text_only` | shared option-wise text scorer | 50,049 |
+| `pooled_video_text` | mean-pooled video and text late fusion | 182,785 |
+| `lstm_dot` | bidirectional 8-frame LSTM and query-weighted temporal pooling | 282,369 |
+| `lstm_cross_attention` | same temporal encoder and 4-head text-to-frame cross-attention | 348,417 |
+
+The comparison isolates temporal sequence processing, cross-attention, and
+input use against a text-only reference. The planned run is seed 17, 8,192
+updates per arm, evaluation every 128 updates, batch 128, AdamW at 1e-3 with
+1e-3 weight decay, 3% warmup then cosine decay, option permutation augmentation,
+and no performance early stopping. Training-only normalization is used. The
+best checkpoint is chosen by minimum mean validation NLL across reasoning
+types; ties within the fixed `1e-6` margin keep the earlier checkpoint. The
+final checkpoint is stored separately. Validation rows and predictions are
+saved in their frozen order. Each selected model is evaluated again after
+video-group derangement; the paired bootstrap resamples whole videos, retaining
+all questions from each sampled group.
+
+Current acquisition progress at 15:49 JST: PID 167408 remains active, with 612
+verified receipts and 8,930,731,085 bytes written. PID 141716, the separate
+IntPhys shard-4 transfer, also remains active and untouched. C: has about 7.7
+GiB free and D: about 245 GiB. No GPU job has been started by this experiment;
+no legacy run or artifact was stopped, edited, or overwritten.
+
+## Losses, task scope, and limits
+
+The admitted Perception cohort supplies one MCQA target per video-question.
+The readouts therefore share one three-choice cross-entropy objective. They do
+not invent separate speech, drawing, motion, or latent-prediction labels, and
+they do not attach nominally different losses to duplicate targets: that would
+not test distinct capabilities. The LSTM plus text-conditioned cross-attention
+is the supported test of the proposed shared temporal representation and
+conditional fusion on this source. A multi-output, modality-specific-loss
+model remains deferred until independently sourced labels for those output
+functions are admitted and their provenance/split integrity is verified.
+
+This experiment can support only a task-specific video-plus-text MCQA claim.
+It does not measure image, audio, sensor, speech/drawing/motion generation,
+multimodal closed-loop learning, or the product's four-modality target. The
+current validation is a development set, so model selection and later estimates
+are not blind.
+
+## Verification to date
+
+- Focused Ruff checks passed for the new feature, readout, and training code.
+- 36 focused CPU tests passed, including a two-update LSTM cross-attention
+  training smoke. The smoke verified finite metrics, evaluation history,
+  best and final checkpoint separation, validation prediction records, and
+  JSON-safe summary metrics.
+- Repository-wide `ruff check .` passed; repository-wide `pytest -q` passed
+  with 3,188 passed and 14 skipped in 70.64 seconds.
+- No full-corpus VideoPrism features, 8,192-update training, or quality scores
+  have been produced. The acquisition, feature extraction, measured full-run
+  throughput/VRAM, and task-level interpretation remain pending.
