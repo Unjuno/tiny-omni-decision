@@ -1,3 +1,12 @@
+**2026-11-29 R2 Perception cache integrity checkpoint (21:45 JST):**
+The CPU-only `_load_progress` replay independently verified 742 current
+feature receipts against the pinned 6,056-record manifest (expected unique
+split/video keys, unchanged source SHA, in-run feature paths, file and tensor
+SHA, finite `[8,768]` tensors). The live extractor advanced to 748 receipts
+and files afterward; all 748 are train split. The run remains active and its
+final manifest is pending. No model fitting has started. See the [Path A
+status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
 **2026-11-29 R2 Perception extraction throughput check (21:39 JST):**
 Timing fields from 707 receipts show mean video decode 3.324 s, preprocess
 0.016 s, and synchronized VideoPrism forward 4.532 s; for the latest 100,

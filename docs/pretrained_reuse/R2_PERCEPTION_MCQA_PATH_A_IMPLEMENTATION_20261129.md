@@ -332,3 +332,14 @@ and 71% utilization. No throughput optimization or setting change was
 applied to the active run. A separate future attempt would need to test safe
 batching or decode parallelism against feature-value equivalence and the
 local VRAM limit.
+
+## Incremental cache integrity — 2026-11-29 21:45 JST
+
+The GPU-hidden CPU replay of `_load_progress` validated all 742 receipts
+present at replay time against the pinned 6,056-record manifest. It confirmed
+unique expected split/video keys; matching source media hashes; feature paths
+under the attempt directory; matching file and tensor hashes; and finite
+`[8,768]` arrays. The extractor remained WSL PID 357 and advanced to 748
+receipts/files by the end of this check; a separate split count confirmed
+every current receipt is train. This remains an incremental cache check, not
+the final whole-manifest gate.
