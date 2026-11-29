@@ -51,6 +51,23 @@
     ],
     "schema_sample_proves_entire_release_group_key_absent": false
   },
+  "full_episode_metadata_audit": {
+    "episode_parquet_files_read": 398,
+    "task_parquet_files_read": 398,
+    "download_bytes_total": 793994597,
+    "episode_rows": 482060,
+    "episode_frame_lengths_sum": 192297515,
+    "episode_parquet_schema_variants": 1,
+    "group_identity_columns_found": [],
+    "all_episode_rows_length_invariant_violations": 0,
+    "episode_length_frames_p10_p50_p90": [219, 353, 625],
+    "per_chunk_episode_rows_min_median_max": [140, 1205, 1779],
+    "exact_task_string_values": 588,
+    "episode_task_string_support_min_median_max": [1, 849.5, 2585],
+    "task_support_counts_are_surface_strings_not_semantic_classes": true,
+    "full_metadata_file_hash_manifest_sha256": "1f56f2efdee6400e3307e86075a14d7158db6be24d54bac532585b6f1008c380",
+    "video_or_frame_payload_downloaded": false
+  },
   "chunk_0000_label_profile": {
     "episode_rows": 1125,
     "task_labels": 38,
@@ -83,7 +100,9 @@
   },
   "handling": {
     "all_info_json_downloaded": true,
-    "episode_metadata_parquets_sampled": true,
+    "all_episode_metadata_parquets_downloaded_and_read": true,
+    "all_task_tables_downloaded_and_read": true,
+    "metadata_transfer_bytes": 793994597,
     "frame_or_video_payload_downloaded": false,
     "media_decoded": false,
     "training_or_feature_extraction": false,

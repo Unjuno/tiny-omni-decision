@@ -53,8 +53,29 @@ Eight evenly spaced episode-metadata Parquet files were fetched from chunks
 Their schemas were identical. The sampled tables include episode indices,
 task text, frame ranges, camera-file offsets/timestamps, and feature statistics,
 but no scene, site, environment, operator, session, person, subject, collection,
-batch, or device group column. This is a sample across the release, not proof
-that every Parquet file has the same rows or lacks hidden group metadata.
+batch, or device group column.
+
+### Full episode-metadata audit
+
+To test whether the missing group key was only a sampling artifact, all 398
+episode-metadata Parquet files and all 398 task tables were fetched from the
+same pinned revision and read on CPU. Total transfer was 793,994,597 bytes
+(about 757.5 MiB); no frame or video bytes were requested. All 398 episode
+tables have the same schema and none contains a scene, site, environment,
+operator, session, person, subject, collection, batch, or device group column.
+The canonical sorted `path|SHA256(file bytes)` inventory of those tables is
+`1f56f2efdee6400e3307e86075a14d7158db6be24d54bac532585b6f1008c380`.
+
+Across the 398 tables there are 482,060 episode rows and 192,297,515 total
+frames. The sum of each row's frame range matches its declared length for all
+482,060 episodes. Episode length is 219 / 353 / 625 frames at the 10th / 50th /
+90th percentiles. Chunk sizes range from 140 to 1,779 episodes (median 1,205).
+The exact exported task strings have 588 distinct values across the task and
+episode tables. Episode-task assignment support ranges from 1 to 2,585 entries
+per exact string (median 849.5); this is a surface-string count, not a count of
+semantically distinct actions. The long tail and lack of a frozen decision
+target need to be handled in any future protocol. Every chunk still declares
+only `train`.
 
 In chunk 0000, 1,125 episodes span 38 task labels; per-label episode support
 ranges from 1 to 112 (median 19). This is a single-chunk distribution check,
@@ -86,13 +107,15 @@ must be defined without turning arbitrary action bins into a quality claim.
 | Declared reuse license | CC BY 4.0 with commercial adaptation allowed and attribution | Pass for dataset license; consent provenance remains undocumented |
 | Media privacy | Paper says faces are masked; no media was inspected | Partial; do not do identity tasks |
 | Dataset scale | 482,060 episodes / 110+ released scenes / 14.59 TiB | Large corpus, but below the provisional 200 independent-scene floor |
-| Split integrity | One `train` split; no usable group IDs in 8 sampled episode tables | Fail closed pending group mapping |
-| Label quality | Strong trajectory/synchronization checks; AI-assisted task annotation with sampled human review; no numeric agreement | Partial; verify target labels before fitting |
+| Split integrity | One `train` split; all 398 episode tables lack a usable group ID | Fail closed pending group mapping |
+| Label quality | Strong trajectory/synchronization checks; 588 exact task strings with long-tailed support; AI-assisted task annotation with sampled human review; no numeric agreement | Partial; verify target labels before fitting |
 | Decision target | Continuous action plus task text; no fixed option distribution | Not defined |
 | Local feasibility | Full release exceeds C: and D: free capacity; one sampled part is 37.765 GiB | Full acquisition infeasible; no streaming plan tested |
 
 No model, cache, training run, feature extraction, video media, or sealed
-evaluation was changed or accessed. GPU was not used. The exact machine-readable
+evaluation was changed or accessed. GPU was not used. The only new payload was
+the 794 MB episode/task metadata needed to establish the full-schema and
+support results above; no media was downloaded. The exact machine-readable
 receipt is
 [`hifi-umi-2k-data-quality-refresh-20261129.json`](../../manifests/pretrained_reuse/hifi-umi-2k-data-quality-refresh-20261129.json).
 
