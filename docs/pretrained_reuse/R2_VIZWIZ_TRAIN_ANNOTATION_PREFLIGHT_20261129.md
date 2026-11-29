@@ -1,5 +1,30 @@
 # VizWiz train annotation preflight — 2026-11-29
 
+## Later completion update — 2026-11-29
+
+The decision and pending-work statements below describe the initial preflight
+and have been superseded by later evidence. The official train-image archive
+was completed and audited, the media-grouped split was frozen, and a
+frozen-feature Path A image+question baseline plus matched image-ablation
+controls were evaluated on the exposed internal validation. See the
+[archive audit](R2_VIZWIZ_IMAGE_ARCHIVE_AUDIT_20261129.md) and
+[Path A result](R2_VIZWIZ_PATH_A_RESULT_20261129.md).
+
+A subsequent **train-only** crowd-label diagnostic found that strict majority
+agreement is weaker for publisher label 0 (unanswerable): 3,663/4,149 agree,
+49 conflict, 437 tie. For label 1, 10,932/11,243 agree, zero conflict, and 311
+tie. There are 363 mixed-label normalized-question groups (5,938 rows), so
+question-only prediction cannot represent every group consistently. These
+crowd responses are not independent adjudication, and label-0 disagreements
+must not be dropped or silently relabeled. Details and hashes are in the
+[crowd-label quality audit](R2_VIZWIZ_CROWD_LABEL_QUALITY_20261129.md).
+
+Current next gate: a blinded train-only visual-observability review of a
+predeclared stratified sample, or mark observability `UNKNOWN` if independent
+review is unavailable. Do not use publisher validation/test labels or the
+exposed internal validation to tune new experiments. This VizWiz task does not
+establish the broader R0–R8 multimodal objective.
+
 ## Decision
 
 VizWiz is a promising candidate for an image-plus-question **answerability**
@@ -220,7 +245,7 @@ and extra members, unsafe ZIP paths, and exact duplicate detection. The archive
 will go to a fresh D-drive attempt because C has less free space than the
 archive. No GPU is used.
 
-## Next data gates
+## Next data gates (as of initial preflight; superseded by completion update)
 
 1. Complete the pinned train-image download, then check ZIP integrity and
    extract only its train images. Keep publisher validation labels out of

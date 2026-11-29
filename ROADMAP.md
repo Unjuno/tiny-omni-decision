@@ -19,7 +19,13 @@ gate is answerability-label/visual-observability review and, if needed, a
 clearer independently grouped target before increasing capacity. See the
 [annotation preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md)
 and [image archive audit](docs/pretrained_reuse/R2_VIZWIZ_IMAGE_ARCHIVE_AUDIT_20261129.md),
-plus the [Path A result](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RESULT_20261129.md).
+[Path A result](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RESULT_20261129.md), and
+[train-only crowd-label audit](docs/pretrained_reuse/R2_VIZWIZ_CROWD_LABEL_QUALITY_20261129.md).
+The train-only breakdown found weaker strict crowd consensus for label 0
+(3,663/4,149 agree; 49 conflict; 437 tie) than label 1 (10,932/11,243 agree;
+no conflicts; 311 tie). 363 normalized-question groups contain both labels,
+so image grounding is required by the task design; this is not independent
+adjudication or proof every image is visually decisive.
 
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
 training coverage from 2 to 4 unique capture points per object (400 train / 100
