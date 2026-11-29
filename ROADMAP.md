@@ -1,3 +1,18 @@
+**2026-11-30 02:53 JST R2 Perception / HotGPU safety:** The frozen-feature
+extractor remains live (PID 357) at 3,613/6,056 receipts; manifest pending. The
+new multi-task runner now uses `native_gpu_gate` and requires a valid
+`run_with_hotgpu_guard.py` reservation or an idle device plus 12 GiB free. Its
+read-only preflight correctly rejected the present occupied GPU; no training
+was launched. Focused runner/model tests: 14 passed; Ruff clean.
+
+**2026-11-30 02:45 JST R2 Perception / multi-task runner:** Extraction PID
+357 is active at 3,543/6,056 receipts; no final manifest yet. Added a separate
+3-arm trainer for Decision-only, Decision+action, and Decision+next-feature
+losses with pinned all-task train/dev annotation archives, train-only action
+vocabulary, video-grouped splits, and validation-only Decision selection. CPU
+tests: 13 passed; Ruff and CLI import/help pass. It has not trained and will not
+start while feature extraction uses the RTX 3080. See [Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
 **2026-11-30 02:26 JST R2 Perception extraction:** PID 357 remains active;
 receipt count rose from 3,361 at 02:24:37 to 3,374 at 02:25:50 (13 in 73
 seconds). The final feature manifest is pending. CI for the shared-latent

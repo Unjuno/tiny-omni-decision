@@ -63,10 +63,29 @@ class SharedTemporalActionDecisionScorer(nn.Module):
         return temporal
 
     def forward(self, video: torch.Tensor, text: torch.Tensor) -> MultiTaskOutputs:
-        _validate_text(text)
-        if video.shape[0] != text.shape[0]:
-            raise ValueError("video and text batch sizes must match")
         temporal = self.encode_video(video)
+        return MultiTaskOutputs(
+            self._decision_from_temporal(temporal, text),
+            self.action_head(temporal),
+            self.next_feature_head(temporal[:, :-1]),
+        )
+
+    def score_decision(self, video: torch.Tensor, text: torch.Tensor) -> torch.Tensor:
+        return self._decision_from_temporal(self.encode_video(video), text)
+
+    def predict_actions(self, video: torch.Tensor) -> torch.Tensor:
+        return self.action_head(self.encode_video(video))
+
+    def predict_next_features(self, video: torch.Tensor) -> torch.Tensor:
+        temporal = self.encode_video(video)
+        return self.next_feature_head(temporal[:, :-1])
+
+    def _decision_from_temporal(
+        self, temporal: torch.Tensor, text: torch.Tensor
+    ) -> torch.Tensor:
+        _validate_text(text)
+        if temporal.shape[0] != text.shape[0]:
+            raise ValueError("video and text batch sizes must match")
         batch, time_steps, hidden_dim = temporal.shape
         option_count = text.shape[1]
         queries = self.text_projection(text).reshape(batch * option_count, 1, hidden_dim)
@@ -81,11 +100,7 @@ class SharedTemporalActionDecisionScorer(nn.Module):
         decision_logits = self.decision_scorer(combined.squeeze(1)).reshape(
             batch, option_count
         )
-        return MultiTaskOutputs(
-            decision_logits,
-            self.action_head(temporal),
-            self.next_feature_head(temporal[:, :-1]),
-        )
+        return decision_logits
 
 
 def masked_action_cross_entropy(

@@ -1,5 +1,12 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Extraction progress — 2026-11-30 02:53 JST
+
+PID 357 is live at 3,613/6,056 receipts (2,443 remain). The final feature
+manifest is absent. The multi-task runner's read-only GPU preflight observed
+occupied compute processes and refused to start without a cooperative HotGPU
+reservation. No model training has started.
+
 ## Extraction progress — 2026-11-30 02:26 JST
 
 PID 357 remains active. The lightweight receipt count rose from 3,361 at
@@ -24,22 +31,35 @@ as verified negatives. Overlapping annotated actions form a soft categorical
 target. The internal prediction head uses a cosine loss against the detached
 next-frame feature. A diagnostic computes the cosine between Decision and action
 gradients on shared temporal parameters, so gradient conflict can be measured
-before considering a mitigation such as PCGrad. Candidate training must compare
-Decision-only, Decision+prediction, and Decision+action as separate arms; it
-must not combine both auxiliary losses in the first comparison.
+before considering a mitigation such as PCGrad. The separate runner
+`scripts/train_perception_shared_multitask.py` implements three matched arms:
+Decision-only, Decision+prediction, and Decision+action. They share the same
+seed, initialization, Decision batches, update budget, and MCQA selector; the two
+auxiliary losses are not combined in this first comparison. Auxiliary weights
+are derived from initial shared-LSTM gradient norms on the first seeded training
+batches, without consulting validation.
+
+CUDA execution is fail-closed through the repository's native HotGPU gate. The
+runner checks for an idle GPU or a valid reservation inherited from
+`scripts/run_with_hotgpu_guard.py`, verifies the active process list and requires
+12 GiB of child-visible free memory. Launch it through that guard only after the
+current frozen-feature extraction and baseline have completed; a direct CUDA
+launch while Orbitune or another compute process is active is rejected.
 
 This is currently an architecture/loss prototype, **not a trained candidate**.
 The source audit found 12,500 action segments across 1,906 train videos, with
 7,168 (57.34%) intersecting the eight sampled frames; the four least-covered
 classes and four classes with fewer than five segments require explicit
-per-class reporting. Validation action annotations and a held-out action metric
-must be pinned and audited before training this candidate. Audio, drawing, and
-general movement generation heads are not supported by this particular frozen
-corpus/cache. No such labels or features will be fabricated. First finish the
-predeclared Path A baseline and its complete feature integrity check; then run
-the action-head candidate in a fresh output directory against the same frozen
-Decision cohort and compare Decision metrics with baseline. Do not combine this
-result with the baseline ensemble or use it for product promotion.
+per-class reporting. The runner pins the all-train archive and official
+development all-validation archive by SHA-256 and reports only conditional
+classification on annotated sampled frames; it does not claim complete action
+localization because unlabeled frames remain unknown. Audio, drawing, and
+general movement-generation heads are not supported by this particular frozen
+corpus/cache. No such labels or features will be fabricated. The runner has only
+passed CPU tests and CLI import/syntax checks; it has not trained. First finish
+the predeclared Path A baseline and its complete feature integrity check, then
+run this comparison in a fresh output directory. Do not merge it with the
+baseline ensemble or use it for product promotion.
 
 The prototype's CPU-only tests verify that the branches reach the same temporal
 LSTM, action target alignment matches the frozen frame sampling, the action
