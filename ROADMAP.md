@@ -1,3 +1,54 @@
+**2026-11-29 R2 VizWiz answerability data gate:** The 11.3 GB publisher train
+image archive and annotations are now pinned and SHA-256 verified. All 20,523
+annotated JPEGs decode; the archive also contains 3,431 unannotated images,
+which are recorded but excluded. Exact-byte grouping found 355 duplicate
+groups (776 references, 20,102 unique assets). A one-time 75/25 split now
+groups by normalized question and exact image hash: 15,392 train rows / 8,843
+question groups and 5,131 internal-validation rows / 1,169 groups; question,
+image-reference, and media-identity overlap are all zero. Publisher label vs.
+strict crowd-majority disagreements remain (49 train / 6 validation conflicts,
+plus 748 / 244 ties). A frozen-feature Path A evaluation is now complete. On
+the same exposed internal validation, row-uniform paired image+question
+scoring reached 79.85% Accuracy / 0.4347 NLL; question-group macro Accuracy
+was 75.27%, and unanswerable Accuracy was only 45.6%. Zero-image and
+shuffled-image controls degraded, confirming image use for this narrow task,
+while later epochs overfit. Equal-question-group loss did not improve quality.
+Publisher validation/test annotations remain unopened; this is development
+validation, not a blind audit or general multimodal-quality claim. The next
+gate is answerability-label/visual-observability review and, if needed, a
+clearer independently grouped target before increasing capacity. See the
+[annotation preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md)
+and [image archive audit](docs/pretrained_reuse/R2_VIZWIZ_IMAGE_ARCHIVE_AUDIT_20261129.md),
+[Path A result](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RESULT_20261129.md), and
+[train-only crowd-label audit](docs/pretrained_reuse/R2_VIZWIZ_CROWD_LABEL_QUALITY_20261129.md).
+The train-only breakdown found weaker strict crowd consensus for label 0
+(3,663/4,149 agree; 49 conflict; 437 tie) than label 1 (10,932/11,243 agree;
+no conflicts; 311 tie). 363 normalized-question groups contain both labels,
+so image grounding is required by the task design; this is not independent
+adjudication or proof every image is visually decisive.
+To resolve the remaining data-quality question, a 60-item blinded review packet
+has been produced from train-only images/questions, stratified across both
+labels and crowd agreement, with ten same-question/opposite-label pairs. The
+response CSV is blank; the private label key is held separately and must stay
+closed until responses are frozen. Visual observability remains pending. See
+the [packet protocol and hashes](docs/pretrained_reuse/R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
+An all-train low-level image-proxy audit found label-0 images had smaller
+encoded size, lower 96px edge/sharpness proxies, and more near-black/near-white
+pixels than label 1; these are content- and acquisition-confounded associations,
+not human observability or causal evidence. The lower size/edge-proxy medians
+also appear within crowd-majority-agree rows, while tied strata are closer;
+these are descriptive subgroup medians only. No rows were relabeled or removed.
+The human-review response gate remains open. See the [train image-quality
+audit](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_IMAGE_QUALITY_AUDIT_20261129.md).
+
+**2026-11-29 R2 UrbanEgo source screen:** The pinned official Zenodo v1
+metadata declares CC BY 4.0 and lists 7.58 GB of RGB/depth/IR/IMU/GPS across
+eight runs. All runs come from one wearer, routes repeat/overlap, there is no
+official split, and the released object detections are automated rather than
+human-validated Decision labels. Keep the source `REVIEW_NOT_ADMITTED` for
+quality/fusion fitting; no media was fetched. See the
+[metadata-only screen](docs/pretrained_reuse/R2_URBANEGO_SOURCE_SCREEN_20261129.md).
+
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
 training coverage from 2 to 4 unique capture points per object (400 train / 100
 validation objects; 1,600 train and 400 validation points), leaving the source,
