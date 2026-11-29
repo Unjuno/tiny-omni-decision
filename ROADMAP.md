@@ -1,3 +1,11 @@
+**2026-11-30 R1 V-JEPA 2.1 rights recheck:** The pinned ViT-B checkpoint
+still matches its full local SHA-256 and the official S3 object is unchanged
+(same version ID); the official repository remains at the audited commit.
+No checkpoint-specific license grant was found, so product use stays `REVIEW`
+despite a previously successful strict runtime smoke. No GPU was used because
+the separate Orbitune job currently occupies the RTX 3080. See [recheck and
+provenance](docs/pretrained_reuse/R1_VJEPA21_LOCAL_RIGHTS_RECHECK_20261130.md).
+
 **2026-11-30 R2 Physion++ train data follow-up:** On 75 preselected exact
 recorded-factor No/Yes pairs (32 sampled frames each, 150 train clips total),
 simple global appearance varies materially between pair members: 66.7% differ
