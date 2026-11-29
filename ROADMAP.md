@@ -1,3 +1,11 @@
+**2026-11-30 R2 Perception validation prefix (00:24 JST):** A read-only
+cache replay verified 2,309 receipts: 1,955 train and 354 validation videos.
+Expected manifest membership, unique split/video keys, media identity,
+output-contained paths, feature/tensor SHA-256, finite values, and `[8,768]`
+shape passed. The live process reached 2,327 receipts afterward; those 18
+newer records remain unverified. The remaining 3,747 validation features and
+final manifest are pending.
+
 **2026-11-30 R2 Perception validation prefix (00:20 JST):** A read-only
 integrity replay verified 2,269 receipts: all 1,955 train videos and 314
 validation videos. The manifest expected-key check, split/media identities,

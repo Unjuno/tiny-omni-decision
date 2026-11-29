@@ -1,5 +1,14 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Validation feature progress — 2026-11-30 00:24 JST
+
+A read-only cache replay verified 2,309 records against the pinned manifest:
+1,955 train videos and 354 validation videos. Expected key membership, unique
+split/video keys, source-media identities, output-contained paths, file/tensor
+SHA-256, finiteness, and `[8,768]` shape passed. The live process advanced to
+2,327 records afterward; those 18 newer records are not included. The remaining
+3,747 validation features and final manifest are pending.
+
 ## Validation feature progress — 2026-11-30 00:20 JST
 
 A read-only integrity replay verified 2,269 receipts: the full 1,955-video
