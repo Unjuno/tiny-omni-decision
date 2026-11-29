@@ -223,3 +223,18 @@ receipts (206 train, 1,522 validation), all on the pinned plan hash, with no
 duplicate or unknown split/video keys and no missing receipt paths. This is
 an incremental acquisition check only; it does not replace the final complete
 media manifest, split-overlap, or end-to-end hash validation.
+
+## Acquisition and audit readiness — 2026-11-29 17:13 JST
+
+PID 167408 remains active with 1,793 verified new receipts (206 train,
+1,587 validation) and 27,747,669,969 bytes. The 1,749 previously reused
+training videos plus all 206 missing train videos are now present and verified;
+validation acquisition is still partial. The deterministic 40-video blinded
+validation audit sample was selected from the full frozen validation cohort
+without using availability to choose examples. Eighteen sample videos are
+present so far; the other 22 are all ahead of the acquired archive-offset
+frontier, with none missing behind it. No label key or model prediction was
+reviewed. A CPU decoder smoke on one acquired validation video verified eight
+RGB frames at 720x1280. This supports beginning the blinded label audit once
+its 40 selected videos are available; it does not close full media integrity or
+label correctness gates.
