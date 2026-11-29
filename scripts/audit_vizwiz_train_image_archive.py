@@ -120,14 +120,10 @@ def audit_train_image_archive(
             )
 
     missing = expected_filenames - identities.keys()
-    if unlisted_members or missing:
+    if missing:
         details = []
-        if unlisted_members:
-            names = ", ".join(sorted(unlisted_members)[:10])
-            details.append(f"unlisted members ({len(unlisted_members)}): {names}")
-        if missing:
-            names = ", ".join(sorted(missing)[:10])
-            details.append(f"missing train images ({len(missing)}): {names}")
+        names = ", ".join(sorted(missing)[:10])
+        details.append(f"missing train images ({len(missing)}): {names}")
         raise ImageArchiveIntegrityError("archive member set differs: " + "; ".join(details))
     if len(identities) != len(expected_filenames):
         raise ImageArchiveIntegrityError("archive member count differs from annotations")
@@ -151,10 +147,13 @@ def audit_train_image_archive(
         },
     }
     summary = {
-        "schema_version": 1,
+        "schema_version": 2,
         "archive_sha256": actual_archive_sha256,
         "expected_train_images": len(expected_filenames),
         "decoded_train_images": len(identities),
+        "unannotated_archive_member_count": len(unlisted_members),
+        "unannotated_archive_members": sorted(unlisted_members),
+        "unannotated_archive_members_used": False,
         "corrupt_or_missing_images": 0,
         "exact_duplicate_group_count": len(duplicate_groups),
         "images_in_exact_duplicate_groups": sum(map(len, duplicate_groups)),

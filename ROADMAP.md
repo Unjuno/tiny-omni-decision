@@ -1,19 +1,18 @@
-**2026-11-29 R2 VizWiz answerability data gate:** A data-only comparison found
-the 85/15 row split had only 142 validation question groups. A revised 75/25
-question-group preview has 15,392 train rows / 9,051 groups and 5,131 internal
-validation rows / 961 groups, with zero normalized-question overlap. Exact
-image-byte grouping is pending, so this is not the final split. A question-
-group size concentration diagnostic gives a row-weighted effective group count
-of 40.3; a 70/30 data-only alternative gives 57.2 and retains 14,366 train
-rows. Select the final split once after exact image-byte grouping and before
-fitting. The pinned 11.3 GB train-image archive is still downloading. Visual
-label observability and matched image/question controls remain open. The
-publisher's privacy-obfuscated filename range extends five IDs beyond the 523
-matching train annotation rows; exact archive membership must resolve this
-before split admission. No model was trained;
-publisher validation/test annotations remain unopened. Internal validation is
-not blind because train-label aggregates were inspected. See
-[preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md).
+**2026-11-29 R2 VizWiz answerability data gate:** The 11.3 GB publisher train
+image archive and annotations are now pinned and SHA-256 verified. All 20,523
+annotated JPEGs decode; the archive also contains 3,431 unannotated images,
+which are recorded but excluded. Exact-byte grouping found 355 duplicate
+groups (776 references, 20,102 unique assets). A one-time 75/25 split now
+groups by normalized question and exact image hash: 15,392 train rows / 8,843
+question groups and 5,131 internal-validation rows / 1,169 groups; question,
+image-reference, and media-identity overlap are all zero. Publisher label vs.
+strict crowd-majority disagreements remain (49 train / 6 validation conflicts,
+plus 748 / 244 ties). Visual label observability and question-only, image-only,
+paired, shuffled-image, and zero-image controls are still open. No model was
+trained, and publisher validation/test annotations remain unopened. Internal
+validation is development data, not a blind audit. See the
+[annotation preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md)
+and [image archive audit](docs/pretrained_reuse/R2_VIZWIZ_IMAGE_ARCHIVE_AUDIT_20261129.md).
 
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
 training coverage from 2 to 4 unique capture points per object (400 train / 100
