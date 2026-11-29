@@ -1,3 +1,19 @@
+**2026-11-29 R1 BERT-Mini runtime recheck:** Re-fetched the already-selected
+CommonsenseQA text encoder at its pinned revision into a new external
+directory; checkpoint SHA-256 matches the existing run. A CPU-only load and
+forward passed without package upgrades or GPU use. The frozen and final-layer
+CommonsenseQA experiments already exist and remain weak, so no duplicate run
+or broader BERT sweep is justified. See the [runtime recheck](docs/pretrained_reuse/R1_BERT_MINI_RUNTIME_RECHECK_20261129.md).
+
+**2026-11-29 R2 IntPhys shard-4 transfer recheck (13:55 JST):** The original
+PID 141716 remains active on the pinned ETag and unique D: output path. The
+partial archive reached 4,042,260,480 / 37,379,611,745 bytes (10.81%). A
+5m19s interval measured 1.43 MB/s, which is still too short to present as a
+reliable completion estimate. Hash, size, archive structure and input identity
+remain pending; no extraction, features or model were run. D: retains over 280
+GB free (about 261 GiB). Continue the existing transfer and frozen integrity
+checks.
+
 **2026-11-29 R2 IntPhys shard-4 transfer update (13:26 JST):** Shard 3 is now
 verified and audited as recorded below. The pinned shard-4 transfer remains
 active on D:; at 13:25:57 JST it had written 1,060,110,336 / 37,379,611,745
