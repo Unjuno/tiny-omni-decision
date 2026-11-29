@@ -1,3 +1,12 @@
+**2026-11-29 R2 Perception Test video-plus-text cohort frozen:** Added a
+reproducible corpus builder and pinned-video acquisition path. The complete
+7,392-row train split and 13,994-row exact-ID-unexposed development validation
+are frozen with zero video-ID overlap; validation is explicitly not blind, and
+row-level label-to-video correctness remains unverified. One BZIP2 media smoke
+passed. Bulk acquisition is running locally on D: with the earlier IntPhys
+transfer preserved; no model has been trained or scored yet. See the [cohort
+record](docs/pretrained_reuse/R2_PERCEPTION_MCQA_VIDEO_TEXT_CORPUS_20261129.md).
+
 **2026-11-29 R1 BERT-Mini runtime recheck:** Re-fetched the already-selected
 CommonsenseQA text encoder at its pinned revision into a new external
 directory; checkpoint SHA-256 matches the existing run. A CPU-only load and
