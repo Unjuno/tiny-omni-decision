@@ -175,7 +175,8 @@ consistently. A subsequent CI run exposed eager PyAV imports in video helper
 modules; PyAV is now imported only by frame decoding or the extraction entry
 point. The 3,159 passing CI tests then left one numerically exact tensor equality
 that was sensitive to CPU summation order; it now checks the same invariant with
-a `1e-6` absolute tolerance. The affected import-only tests passed locally with
-Transformers, PyAV, and psutil deliberately blocked. The full local suite
-previously passed (3,198 passed, 14 skipped); the updated CI result remains to be
-verified.
+a `1e-6` absolute tolerance. The next run found a second permutation-invariance
+test failing on a `1.49e-8` CPU rounding difference; its numerical tolerance is
+now `1e-7`. The affected import-only tests passed locally with Transformers,
+PyAV, and psutil deliberately blocked. The full local suite previously passed
+(3,198 passed, 14 skipped); the updated CI result remains to be verified.
