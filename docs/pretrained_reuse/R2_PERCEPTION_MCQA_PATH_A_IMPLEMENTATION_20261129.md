@@ -1,5 +1,15 @@
 # Perception Test frozen-feature Path A implementation status
 
+## Validation feature progress — 2026-11-30 00:04 JST
+
+A read-only `_load_progress` replay verified 2,113 receipts against the frozen
+6,056-video manifest: all 1,955 train videos plus 158 validation videos. Unique
+keys, split and media identities, output-contained paths, feature and tensor
+SHA-256, finite values, and `[8,768]` shape all passed. PID 357 advanced to
+2,131 receipts afterward, which are not included in the verified prefix. The
+remaining 3,943 validation videos and final manifest are pending. No model fit
+or validation score has been produced.
+
 ## Validation feature prefix — 2026-11-29 23:59 JST
 
 A read-only `_load_progress` replay verified 2,053 receipts against the pinned
