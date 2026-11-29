@@ -7,12 +7,19 @@ groups by normalized question and exact image hash: 15,392 train rows / 8,843
 question groups and 5,131 internal-validation rows / 1,169 groups; question,
 image-reference, and media-identity overlap are all zero. Publisher label vs.
 strict crowd-majority disagreements remain (49 train / 6 validation conflicts,
-plus 748 / 244 ties). Visual label observability and question-only, image-only,
-paired, shuffled-image, and zero-image controls are still open. No model was
-trained, and publisher validation/test annotations remain unopened. Internal
-validation is development data, not a blind audit. See the
+plus 748 / 244 ties). A frozen-feature Path A evaluation is now complete. On
+the same exposed internal validation, row-uniform paired image+question
+scoring reached 79.85% Accuracy / 0.4347 NLL; question-group macro Accuracy
+was 75.27%, and unanswerable Accuracy was only 45.6%. Zero-image and
+shuffled-image controls degraded, confirming image use for this narrow task,
+while later epochs overfit. Equal-question-group loss did not improve quality.
+Publisher validation/test annotations remain unopened; this is development
+validation, not a blind audit or general multimodal-quality claim. The next
+gate is answerability-label/visual-observability review and, if needed, a
+clearer independently grouped target before increasing capacity. See the
 [annotation preflight](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANNOTATION_PREFLIGHT_20261129.md)
-and [image archive audit](docs/pretrained_reuse/R2_VIZWIZ_IMAGE_ARCHIVE_AUDIT_20261129.md).
+and [image archive audit](docs/pretrained_reuse/R2_VIZWIZ_IMAGE_ARCHIVE_AUDIT_20261129.md),
+plus the [Path A result](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RESULT_20261129.md).
 
 **2026-11-29 R2 X-Capture four-point data-coverage follow-up:** Increased
 training coverage from 2 to 4 unique capture points per object (400 train / 100
