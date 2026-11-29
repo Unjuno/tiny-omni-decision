@@ -353,3 +353,16 @@ video-ID overlap, and 0 cross-split media-hash overlap. This is a path/size and
 manifest-identity check; it did not hash every media payload. During extraction
 each media SHA is verified immediately before decode. WSL PID 357 remained
 active with 779 receipts/files and no final feature manifest after the scan.
+
+## Extraction status — 2026-11-29 22:22 JST
+
+Read-only checks found WSL PID 357 still executing the original pinned
+VideoPrism-B command, now with 1,007 progress receipts out of 6,056. All
+completed receipts are train split. The newest progress file timestamp was
+22:22 JST; features after the earlier 742-record integrity replay have not
+been individually revalidated. The final cache manifest is still absent.
+GPU memory was 16,105/16,384 MiB (about 21% utilization at the sample). At the
+observed average rate since launch, the remaining extraction is on the order
+of 12 hours; this is a rough projection, not an ETA guarantee. Do not start a
+second GPU workload while this process occupies nearly all VRAM. Path A fit,
+validation scoring, and candidate comparison remain unstarted.

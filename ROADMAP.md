@@ -1,3 +1,21 @@
+**2026-11-29 R2 Perception extraction status (22:22 JST):** The existing
+VideoPrism-B process (WSL PID 357) is still running unchanged at 1,007/6,056
+feature receipts; all 1,007 are train videos. The previous integrity replay
+covered only the earlier prefix, so the full cache still needs a final hash and
+manifest validation. GPU memory is 16,105/16,384 MiB; no Path A fit or model
+comparison has begun. The train-only auxiliary-label audit below was CPU-only.
+See the [Path A status](docs/pretrained_reuse/R2_PERCEPTION_MCQA_PATH_A_IMPLEMENTATION_20261129.md).
+
+**2026-11-29 R2 Perception train-only auxiliary-label audit:** A pinned,
+streaming CPU audit exactly matched all 7,392 MCQA train questions across
+1,955 videos between the frozen corpus and official all-task annotations. The
+same videos also have action localization (12,500 segments / 1,906 videos),
+sound localization (23,338 / 1,932), and object tracks (31,864 / 1,955).
+This identifies an evidence-backed future MCQA+action loss candidate, but does
+not alter the active Path A run or prove label quality or model benefit. Finish
+Path A first; any auxiliary-head comparison must be a separate experiment.
+[Hashes, method, limits and next data gates](docs/pretrained_reuse/R2_PERCEPTION_MULTITASK_LABEL_ALIGNMENT_20261129.md).
+
 **2026-11-29 R2 Perception media-path preflight (21:49 JST):**
 An independent CPU-only pass checked all 6,056 frozen feature-manifest media
 paths: 0 missing/nonabsolute paths, 0 byte-size mismatches, 0 train/validation

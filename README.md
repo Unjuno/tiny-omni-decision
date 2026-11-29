@@ -1,5 +1,10 @@
 # Tiny Omni Decision
 
+**2026-11-29 R2 Perception data follow-up:** A pinned train-only audit found
+aligned action, sound, and object annotations on the frozen MCQA video cohort.
+This supports evaluating an auxiliary action loss only after the current Path A
+baseline; no multi-task model result exists yet. [Audit and limits](docs/pretrained_reuse/R2_PERCEPTION_MULTITASK_LABEL_ALIGNMENT_20261129.md).
+
 **2026-10-25 CoGenT-B one-time audit:** A frozen image+question decision
 probe reached 57.90% Accuracy on 15,000 held-out CLEVR-CoGenT-B images and
 responded measurably to image content versus gray/shuffled controls. Results
