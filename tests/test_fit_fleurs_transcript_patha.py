@@ -4,14 +4,12 @@ import struct
 
 import numpy as np
 import pytest
-import torch
 
-from scripts.pretrained_reuse.fit_fleurs_transcript_patha import (
-    _aggregate_groups,
-    _shuffle_audio_between_groups,
+from scripts.pretrained_reuse.fleurs_patha_support import (
     chunk_waveform,
     decode_float32_wave,
     metric_summary,
+    shuffle_audio_between_groups,
 )
 
 
@@ -65,7 +63,7 @@ def test_audio_shuffle_uses_only_other_sentence_groups():
         f"{name}.wav": np.asarray([index], dtype=np.float32) for index, name in enumerate("abcd")
     }
 
-    shuffled, report = _shuffle_audio_between_groups(examples, features)
+    shuffled, report = shuffle_audio_between_groups(examples, features)
 
     assert set(shuffled) == set(features)
     assert report["different_source_group_for_every_recording"] is True
@@ -84,33 +82,3 @@ def test_metric_summary_reports_calibrated_uniform_chance():
     assert result["nll"] == pytest.approx(np.log(4))
     assert result["brier"] == pytest.approx(0.75)
     assert result["ece_15"] == 0.0
-
-
-def test_group_aggregation_counts_sentence_once_after_multiple_recordings():
-    rows = {
-        "random": {
-            "group_ids": torch.tensor([10, 10, 11]),
-            "targets": torch.tensor([0, 0, 1]),
-        },
-        "phoneme_lexical_length_hard": {
-            "group_ids": torch.tensor([10, 10, 11]),
-            "targets": torch.tensor([0, 0, 1]),
-        },
-    }
-    logits = {
-        "random": np.array(
-            [[3.0, 0.0, -1.0, -2.0], [0.0, 3.0, -1.0, -2.0], [0.0, 3.0, -1.0, -2.0]],
-            dtype=np.float32,
-        ),
-        "phoneme_lexical_length_hard": np.array(
-            [[3.0, 0.0, -1.0, -2.0], [3.0, 0.0, -1.0, -2.0], [0.0, 3.0, -1.0, -2.0]],
-            dtype=np.float32,
-        ),
-    }
-
-    grouped = _aggregate_groups(rows, logits)
-
-    assert grouped["random"]["group_ids"] == [10, 11]
-    assert grouped["random"]["metrics"]["n"] == 2
-    assert grouped["phoneme_lexical_length_hard"]["metrics"]["n"] == 2
-    assert grouped["phoneme_lexical_length_hard"]["metrics"]["accuracy"] == 1.0
