@@ -40,6 +40,27 @@ sealed audit, or authorize model training.
   A separate 75-row attempt-01 file is not a second reviewer response.
   Therefore the required two-reviewer observability gate remains open, and
   Physion++ is not cleared for another fit.
+- A newer local Physion++ train-only rendering-cue screen was found in
+  `C:\\CodexArtifacts\\pretrained-reuse-r2-local\\` during this refresh. It
+  compares 75 matched pairs across 10 scenarios, drawn from 652 train rows,
+  using 32 sampled frames per clip. Its inference field is
+  `descriptive_only_no_p_values_or_blind_quality_claims`; it does not test
+  whether the task label is actually observable to a person or model. Attempts
+  01 and 02 use the same pair manifest and have byte-identical
+  `pair-deltas.jsonl` (SHA-256
+  `7052FFD5A580DBB3D8CD7EE42B74AE739C7DBB07E43157D0A3CD5CC865894BD8`). Their
+  audit JSON differs only in the recorded script hash, so they are not
+  independent samples or replications. A local attempt-03 review template has
+  75 rows and zero judgments; its SHA-256 matches the 75-row attempt-02
+  template, `D0B4BC70021DDD84C31FAD121CCC5D0DB9EFD3B05B4BE18DD6AF1CB409C80C59`.
+  Train manifest SHA-256 is
+  `0DE1BBBB1CC54000936C1771EA54E375C214FEDDA36734536F31A44C4F64932B`; pair
+  manifest SHA-256 is
+  `A22FA791B05559DEA1E2DCEDD91DAC687DB07E48B9965B6A8FC82D955FEB17293`.
+  The attempt-01/02 script hashes are
+  `CF955F48B584D10C3F04CDA7FED7EAFDD76C56E031B30C99BCB996655B0B8CE5` and
+  `55E0169856FB55892E465A5D0522BBBFD948EE004C06943E3C2CA99977B17BCA5`.
+  Keep the blinded observability gate closed; do not fit on this basis.
 - X-Capture has a useful matched Path A coverage comparison on
   `codex/r2-xcapture-data-quality-20261128`. Increasing training coverage from
   two to four unique capture points per object changed no other declared fit
@@ -128,6 +149,12 @@ sealed audit, or authorize model training.
   28% utilization. GPU-visible Python PID `155620` was an Orbitune
   `compound_cfe_train.py` run. It was left untouched; no Tiny Omni GPU work was
   started.
+- Rechecked at 2026-11-30 13:30 JST: the same Orbitune command remained
+  GPU-visible as PID `155620`, using 8,264/16,384 MiB at 22% utilization.
+  PID `165028` also showed the corresponding command in the process inventory
+  but was not listed as a CUDA compute process. Neither was touched. C: had
+  18.45 GB free and D: 174.44 GB free. VizWiz review responses remained 0/60;
+  Physion++ attempt-03 remained 0/75.
 - No sealed audit, VizWiz publisher validation/test labels, or private review
   key was opened. No dataset was downloaded in this review.
 
@@ -150,6 +177,10 @@ sealed audit, or authorize model training.
   [leaderboard data restrictions](https://robocasa.ai/leaderboard.html).
 - EgoViz multi-output pilot: `R2_EGOVIZ_SHARED_WORLD_STATE_AUXILIARY_PILOT_20261129.md`
   from `codex/r2-egoviz-future-imu-20261129` at `583853d6`.
+- Physion++ local train-only rendering-cue receipts, outside Git:
+  `physionpp-matched-rendering-cues-20261130-attempt-01/02`; pair-delta data
+  are identical across attempts. Human review template:
+  `physionpp-blinded-review-20261128-attempt-03/annotation-template.csv`.
 - MELD official publisher site: https://affective-meld.github.io/; official
   repository and release description: https://github.com/declare-lab/MELD.
   This was a metadata/terms screen only; no MELD payload was accessed.
