@@ -16,6 +16,11 @@ import torch
 
 from scripts.pretrained_reuse.fit_robocasa_multitask import _make_evaluator
 from scripts.pretrained_reuse.robocasa_multitask_model import RoboCasaMultiTaskReadout
+from scripts.pretrained_reuse.robocasa_target_metrics import (
+    aggregate_scene_and_episode_metrics,
+    paired_scene_bootstrap,
+    regression_metrics,
+)
 
 EXPECTED_SOURCE_SAMPLE_CONFIG = "46b22fe9e249b13700f7c61302f46d6b4d9f471f1b8ff33748571ab17e51d1bf"
 EXPECTED_SOURCE_SAMPLE_RECORDS = "23e0eab66898744ca3a1765f68c0813d0d24e0b30feabcafa7ee36673e8e063d"
@@ -43,73 +48,6 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
-
-
-def regression_metrics(
-    truth: np.ndarray,
-    prediction: np.ndarray,
-    train_mean: np.ndarray,
-    train_std: np.ndarray,
-) -> dict:
-    truth = np.asarray(truth, dtype=np.float64)
-    prediction = np.asarray(prediction, dtype=np.float64)
-    train_mean = np.asarray(train_mean, dtype=np.float64)
-    train_std = np.asarray(train_std, dtype=np.float64)
-    if truth.shape != prediction.shape or truth.ndim != 2:
-        raise ValueError("truth and prediction must share a [samples, dimensions] shape")
-    if train_mean.shape != (truth.shape[1],) or train_std.shape != train_mean.shape:
-        raise ValueError("train-only normalization shape differs from the targets")
-    if not all(np.isfinite(values).all() for values in (truth, prediction, train_mean, train_std)):
-        raise ValueError("metrics received non-finite values")
-    error = prediction - truth
-    normalized_error = error / np.maximum(train_std, 1e-6)
-    return {
-        "count": int(truth.shape[0]),
-        "dimensions": int(truth.shape[1]),
-        "mae": float(np.abs(error).mean()),
-        "rmse": float(np.sqrt(np.square(error).mean())),
-        "normalized_mae": float(np.abs(normalized_error).mean()),
-        "mae_by_dimension": np.abs(error).mean(axis=0).tolist(),
-        "rmse_by_dimension": np.sqrt(np.square(error).mean(axis=0)).tolist(),
-        "normalized_mae_by_dimension": np.abs(normalized_error).mean(axis=0).tolist(),
-    }
-
-
-def paired_scene_bootstrap(
-    full_by_scene: dict[str, float],
-    control_by_scene: dict[str, float],
-    *,
-    replicates: int = 10_000,
-    seed: int = 17,
-) -> dict:
-    if not full_by_scene or set(full_by_scene) != set(control_by_scene):
-        raise ValueError("paired scene bootstrap requires matching non-empty scene keys")
-    if replicates < 1:
-        raise ValueError("replicates must be positive")
-    scenes = sorted(full_by_scene)
-    full = np.asarray([full_by_scene[name] for name in scenes], dtype=np.float64)
-    control = np.asarray([control_by_scene[name] for name in scenes], dtype=np.float64)
-    if not np.isfinite(full).all() or not np.isfinite(control).all():
-        raise ValueError("scene bootstrap received non-finite values")
-    differences = control - full
-    rng = np.random.default_rng(seed)
-    indices = rng.integers(0, len(scenes), size=(replicates, len(scenes)))
-    samples = differences[indices].mean(axis=1)
-    return {
-        "scene_group_count": len(scenes),
-        "replicates": replicates,
-        "seed": seed,
-        "contrast": "control_mae_minus_full_mae; positive favors full inputs",
-        "mean_scene_difference": float(differences.mean()),
-        "percentile_95_interval": [
-            float(np.quantile(samples, 0.025)),
-            float(np.quantile(samples, 0.975)),
-        ],
-        "scene_differences": {
-            name: float(value) for name, value in zip(scenes, differences, strict=True)
-        },
-        "interpretation": "descriptive; only ten independent scene groups",
-    }
 
 
 def _read_jsonl(path: Path) -> list[dict]:
@@ -338,47 +276,6 @@ def _score_arm(
     return scored, predictions, {"checkpoint_sha256": checkpoint_hash, "trainable_parameters": 0}
 
 
-def _aggregate_groups(
-    records: list[dict], prediction: dict[str, np.ndarray], stats: dict
-) -> tuple[list[dict], list[dict]]:
-    def to_numpy(value: np.ndarray | torch.Tensor) -> np.ndarray:
-        return value.detach().cpu().numpy() if torch.is_tensor(value) else np.asarray(value)
-
-    groups: dict[str, list[int]] = {}
-    episodes: dict[tuple[str, int], list[int]] = {}
-    for index, row in enumerate(records):
-        groups.setdefault(row["scene_group"], []).append(index)
-        episodes.setdefault((row["scene_group"], int(row["episode_index"])), []).append(index)
-
-    def summarize(indices: list[int], identity: dict) -> dict:
-        ids = np.asarray(indices, dtype=np.int64)
-        action = regression_metrics(
-            prediction["action_target"][ids],
-            prediction["action_prediction"][ids],
-            to_numpy(stats["action_mean"]),
-            to_numpy(stats["action_std"]),
-        )
-        result = {**identity, "sample_count": len(ids), "action": action}
-        if "future_state_target" in prediction:
-            result["future_state"] = regression_metrics(
-                prediction["future_state_target"][ids],
-                prediction["future_state_prediction"][ids],
-                to_numpy(stats["future_mean"]),
-                to_numpy(stats["future_std"]),
-            )
-        return result
-
-    by_scene = [
-        summarize(indices, {"scene_group": scene})
-        for scene, indices in sorted(groups.items())
-    ]
-    by_episode = [
-        summarize(indices, {"scene_group": scene, "episode_index": episode})
-        for (scene, episode), indices in sorted(episodes.items())
-    ]
-    return by_scene, by_episode
-
-
 def evaluate_target_once(
     target_samples: Path,
     target_features: Path,
@@ -480,13 +377,23 @@ def evaluate_target_once(
         checkpoint_receipts[name] = checkpoint_info
         full_prediction = predictions["none"]
         predictions_by_arm[name] = full_prediction
-        scene_rows, episode_rows = _aggregate_groups(records, full_prediction, tensor_stats)
+        aggregate_stats = {
+            "action_mean": tensor_stats["action_mean_np"],
+            "action_std": tensor_stats["action_std_np"],
+            "future_mean": tensor_stats["future_mean_np"],
+            "future_std": tensor_stats["future_std_np"],
+        }
+        scene_rows, episode_rows = aggregate_scene_and_episode_metrics(
+            records, full_prediction, aggregate_stats
+        )
         per_scene[name] = scene_rows
         per_episode[name] = episode_rows
 
         if name == "cross_attention_multitask":
             for control in ("zero_video", "zero_state", "zero_text"):
-                scene_rows, _ = _aggregate_groups(records, predictions[control], tensor_stats)
+                scene_rows, _ = aggregate_scene_and_episode_metrics(
+                    records, predictions[control], aggregate_stats
+                )
                 full = {row["scene_group"]: row["action"]["mae"] for row in per_scene[name]}
                 changed = {row["scene_group"]: row["action"]["mae"] for row in scene_rows}
                 source_results[name][control]["scene_macro_paired_bootstrap"] = (

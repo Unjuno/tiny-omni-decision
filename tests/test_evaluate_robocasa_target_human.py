@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from scripts.pretrained_reuse.evaluate_robocasa_target_human import (
-    _aggregate_groups,
+from scripts.pretrained_reuse.robocasa_target_metrics import (
+    aggregate_scene_and_episode_metrics,
     paired_scene_bootstrap,
     regression_metrics,
 )
@@ -57,7 +57,7 @@ def test_action_only_scene_metrics_do_not_claim_untrained_future_state():
         "future_mean": np.zeros(1),
         "future_std": np.ones(1),
     }
-    by_scene, by_episode = _aggregate_groups(records, prediction, stats)
+    by_scene, by_episode = aggregate_scene_and_episode_metrics(records, prediction, stats)
     assert by_scene[0]["action"]["mae"] == 1.0
     assert "future_state" not in by_scene[0]
     assert "future_state" not in by_episode[0]
