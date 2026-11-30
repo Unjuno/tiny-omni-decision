@@ -1,0 +1,103 @@
+# R2 data-quality priority review — 2026-11-30
+
+## Decision
+
+Put label validity, independent-group coverage, and input necessity ahead of
+larger BERT towers, more training steps, or additional fusion layers. Recent
+cross-branch work shows that the strongest remaining blockers are data/task
+gates. Do not start another fit on a previously exposed validation set.
+
+This is a read-only reconciliation of existing repository records and their
+local response templates. It does not promote a dataset or model, access a
+sealed audit, or authorize model training.
+
+## Evidence checked
+
+- The latest observed draft roadmap is `583853d6` on
+  `docs/pretrained-reuse-roadmap-20261010`. Its R2 protocol requires source and
+  content grouping, label review, matched unimodal controls, and separate
+  task-specific metrics before architecture expansion.
+- The latest VizWiz branch is `daa86435` on
+  `codex/r2-vizwiz-answerability-20261129`. Its publisher-train-only Path A
+  diagnostic used 20,102 unique image assets and 10,571 exact question strings.
+  The frozen group split has 15,392 train and 5,131 internal-validation rows,
+  with zero exact question/image overlap. Row-uniform image+question scoring
+  reached 79.85% validation accuracy (75.27% equal-question-group accuracy),
+  versus 73.05% for the zero-image control and 65.82% with shuffled images.
+  The paired-minus-zero-image accuracy difference was +6.83 points (95% group
+  bootstrap interval +4.94 to +8.74). Because the same validation selected the
+  checkpoint, these remain development diagnostics, not blind quality claims.
+- The same VizWiz records show a clear label-quality risk: the unanswerable
+  class has 49 train conflicts and 437 exact ties; its paired model accuracy
+  is 45.6%. The train-only 60-card visual-observability packet remains blank.
+  Local `responses.csv` has 60 rows, zero completed judgment rows, and
+  SHA-256 `8EF4D6638073E003759CA94A996671413B4DE88CADFCF460D907D1486D24CB45`
+  (checked 2026-11-30). The private key was not opened.
+- The latest Physion++ review record is on `codex/r2-intphys-fulltrain-stream-20261128`
+  at `9b8e84d3`. Its designated train-only review template contains 75 rows
+  and zero completed judgments; the SHA-256 remains
+  `D0B4BC70021DDD84C31FAD121CCC5D0DB9EFD3B05B4BE18DD6AF1CB409C80C59`.
+  A separate 75-row attempt-01 file is not a second reviewer response.
+  Therefore the required two-reviewer observability gate remains open, and
+  Physion++ is not cleared for another fit.
+- The newest official RoboCasa docs describe 2,200+ hours across human and
+  synthetic demonstrations, with video, proprioception, actions, and language
+  in a LeRobot schema. The code README states CC BY 4.0 for assets and data.
+  Its composite-task annotations are derived from privileged simulator state;
+  the official leaderboard expressly prohibits using those annotations for
+  leaderboard training and permits only unaltered `pretrain_human300`. This is
+  a plausible, separate robot-control task source, not evidence for generic
+  typed-option QA. No RoboCasa payload was fetched or admitted.
+- The latest HiFi-UMI audit (`1067bc28`) checked all 398 episode/task tables:
+  482,060 episodes, 192,297,515 frame rows, one train-only split, and no
+  scene/session/person group key. The full release is 14.59 TiB and its target
+  is continuous action. It remains inadmissible for a held-out Decision fit.
+
+## Data-first next gate
+
+1. Resolve one blinded observability review for the existing VizWiz training
+   packet before interpreting its unanswerable-class ceiling. Keep every
+   example and existing label; the review is for diagnosis, not selective
+   deletion or validation tuning.
+2. Resolve the two-reviewer Physion++ train-only review if that source is to be
+   used. Do not infer answerability from the existing model's errors.
+3. For the next new fit, select a task only after fixing its operational
+   decision, candidate set, label rule, independent group key, and allowed
+   source revisions. Freeze train/validation/sealed splits before feature
+   extraction or model selection.
+4. Predeclare text-only, each relevant modality-only, joint, missing-input,
+   and shuffled-input controls. Report row and independent-group metrics,
+   label ambiguity, accuracy, macro-F1, NLL, Brier, ECE, and abstention.
+5. Only after those gates pass, compare BERT-family encoders or fusion
+   architectures on the same frozen data. Larger encoders cannot fix noisy
+   labels, invalid grouping, or an answer that is not observable in the input.
+
+## Execution and preservation status
+
+- Inspected the current primary worktree without editing it; its pre-existing
+  changes remain untouched.
+- Created this report on isolated branch `codex/r2-data-quality-priority-20261130`
+  based on the latest observed roadmap commit. Legacy branches, PRs, data,
+  checkpoints, and runs were not modified.
+- At 2026-11-30 13:13 JST, the RTX 3080 reported 8,264/16,384 MiB used and
+  28% utilization. GPU-visible Python PID `155620` was an Orbitune
+  `compound_cfe_train.py` run. It was left untouched; no Tiny Omni GPU work was
+  started.
+- No sealed audit, VizWiz publisher validation/test labels, or private review
+  key was opened. No dataset was downloaded in this review.
+
+## Sources
+
+- Current roadmap and prior evidence: `ROADMAP.md` at commit `583853d6`.
+- VizWiz: `R2_VIZWIZ_PATH_A_RESULT_20261129.md`,
+  `R2_VIZWIZ_CROWD_LABEL_QUALITY_20261129.md`, and
+  `R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md` from commit `daa86435`.
+- Physion++: `R2_PHYSIONPP_BLINDED_REVIEW_PACK_20261128.md` from commit
+  `9b8e84d3`.
+- HiFi-UMI: `R2_HIFI_UMI_2K_DATA_QUALITY_REFRESH_20261129.md` from commit
+  `1067bc28`.
+- RoboCasa official sources: [dataset overview](https://robocasa.ai/docs/build/html/datasets/datasets_overview.html),
+  [LeRobot fields](https://robocasa.ai/docs/build/html/datasets/using_datasets.html),
+  [subtask annotation policy](https://robocasa.ai/docs/build/html/use_cases/subtask_annotations.html),
+  [official repository licensing](https://github.com/robocasa/robocasa), and
+  [leaderboard data restrictions](https://robocasa.ai/leaderboard.html).
