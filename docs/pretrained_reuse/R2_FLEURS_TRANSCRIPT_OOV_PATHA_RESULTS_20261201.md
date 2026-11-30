@@ -24,6 +24,41 @@ heuristics are near 25% chance on the new dev cohort, but group-level
 uncertainty remains understated because distractor source transcripts are
 reused across target groups.
 
+## Data-dependence follow-up
+
+A metadata-and-saved-prediction-only audit found 118 unique random and 120
+unique lexical-hard distractor source groups for the 109 target sentence
+groups. Joining targets that share a distractor source across either condition
+produces only 13 connected components (sizes 14, 13, 12, 11, 10, 8, 8, 7, 7,
+6, 6, 4, 3). Thus, 109 sentence groups are not 109 independent source units.
+Speaker IDs are absent, so this graph does not cover possible speaker-level
+dependence.
+
+A paired component bootstrap (10,000 replicates, seed 17; resampling the 13
+connected components) was run on the already exposed saved predictions. For
+new joint minus old joint, the random-condition Accuracy difference was
++7.34 points (95% percentile interval +0.94 to +13.39 points), and lexical-hard
+was +15.60 points (+6.82 to +23.48). NLL differences were -0.378
+(-0.576 to -0.214) and -0.447 (-0.678 to -0.197), respectively. These
+intervals are coarse with only 13 components and remain affected by selecting
+the new checkpoint on the same dev cohort. They are not blind generalization
+intervals and do not establish a causal benefit from added training data.
+
+Joint minus text-only Accuracy differences were +32.11 points (+23.91 to
++40.79) random and +27.52 (+17.17 to +39.33) lexical-hard. Joint NLL was lower
+by 0.357 (interval -0.544 to -0.180) and 0.310 (-0.506 to -0.130). ECE was
+higher for joint than text-only in both conditions, indicating greater
+confidence error despite better accuracy/NLL. This reinforces the need for
+calibration and a separately frozen evaluation cohort. The analysis loaded no
+model, fit no weights, and did not access official FLEURS dev/test or sealed
+audit. Exact hashes and all metrics are in
+`manifests/pretrained_reuse/fleurs-transcript-oov-distractor-dependence-20261201.json`;
+reusable CPU code and tests are in
+`scripts/pretrained_reuse/audit_fleurs_oov_distractor_dependence.py` and
+`tests/test_fleurs_oov_distractor_dependence.py`. The audit code is pinned by
+SHA-256 `82b549c7b128685e792eff6870d596e27a6beed105d748434c8e4dfc4fe27a34`
+against parent commit `3a00890041064154badb99902743dd67776443db`.
+
 ## Selected and reference results
 
 Every row is sentence-group averaged over 109 exposed development groups;
