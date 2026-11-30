@@ -32,6 +32,28 @@ The action labels are temporal localization annotations, not speech, drawing, ro
 
 All three arms used seed 17, the same frozen features and decision IDs, option-order augmentation with remapped targets, AdamW, LR `0.001`, weight decay `0.001`, cosine schedule with 3% warmup, 128-update evaluation intervals, and 8,192 updates per arm. Checkpoint selection minimized macro mean per-reasoning-type validation MCQA NLL (`min_delta=1e-6`). No early stopping was used: all arms reached 8,192 updates and retained separate best and final weights.
 
+### Data exposure and the actual bottleneck
+
+The MCQA batch size is 128, but each epoch's last batch is partial. The saved
+history records 32,640 question presentations and all 7,392 unique training
+rows consumed by selected step 256 (4.42 passes over the fixed rows). By step
+8,192 it records 1,044,064 presentations over those same 7,392 unique rows
+(141.24 passes; 1,036,672 presentations beyond first coverage). The official
+train portion in this frozen source contains only 1,955 videos. Therefore the
+late-run sample volume is overwhelmingly repeated exposure, not new training
+coverage. Every arm had already cycled through the complete finite MCQA corpus
+multiple times by its best checkpoint. This is direct evidence that simply
+adding more updates on this corpus cannot supply the missing unique examples;
+the next quality experiment needs a separate, rights-cleared source or new
+independently labeled scenes. It does not prove that more data alone will fix
+the task or that the architecture is sufficient.
+
+The auxiliary sampler likewise presented 16,200 action rows by selected step
+256 and 518,009 by step 8,192 in the two auxiliary arms; it had sampled all
+1,897 videos with labeled sampled frames by step 256. These are row/video
+presentations, not independent recordings or newly verified labels. Full
+per-step counters are retained in each external `training-history.jsonl`.
+
 The scorer has a shared video projection + causal LSTM, a text-conditioned cross-attention Decision readout, a frame-level action classifier, and a next-feature regressor. It has 488,253 trainable readout parameters; pretrained encoders are represented by cached features and were not trained or included in this parameter count. All arms selected step 256. Initial shared-LSTM gradient cosine was -0.0149 for Decision/Action and +0.0254 for Decision/next-feature. These are first-batch diagnostics only; they do not establish that gradients never conflict later.
 
 ## Selected-checkpoint Decision results
