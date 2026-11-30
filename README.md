@@ -23,6 +23,13 @@ Accuracy corresponds to 85.19% balanced Accuracy and 72.54% positive recall;
 its negative class means “not annotated,” not verified acoustic absence.
 [Data-quality reconciliation](docs/pretrained_reuse/R2_DATA_QUALITY_PRIORITY_20261130.md).
 
+**2026-11-30 Clotho-AQA label experiment:** Balanced uploader-group CV on
+TRAIN-only records found modestly lower NLL/Brier with soft-vote training, but
+Accuracy uncertainty includes zero and 2:1 items did not improve. Two
+pipeline/split attempts were retained and excluded from the primary estimate.
+This reused development data, not a blind confirmation.
+[Methods and results](docs/pretrained_reuse/R2_CLOTHO_SOFT_VOTE_TRAIN_CV_20261130.md).
+
 **2026-10-25 CoGenT-B one-time audit:** A frozen image+question decision
 probe reached 57.90% Accuracy on 15,000 held-out CLEVR-CoGenT-B images and
 responded measurably to image content versus gray/shuffled controls. Results

@@ -4053,6 +4053,16 @@ and include question-only controls. No model or held-out labels were
 evaluated. Do not filter disagreements or tune the already exposed publisher
 validation. [Audit](docs/pretrained_reuse/R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md).
 
+**2026-11-30 Clotho-AQA soft-vote TRAIN-only CV:** Five balanced uploader-group
+folds on the original TRAIN partition found soft-vote training modestly lowered
+OOF NLL (0.6103→0.5993) and Brier (0.4202→0.4107), while Accuracy changed
+0.68 pp with a paired 95% uploader-bootstrap interval spanning zero. The 2:1
+disagreement stratum did not improve in Accuracy or NLL. Two implementation/
+split attempts were retained and excluded from the primary estimate. This is
+developmental evidence from previously used records, not blind confirmation;
+no external validation or sealed audit was loaded. Keep majority labels and
+all examples in the benchmark. [Report](docs/pretrained_reuse/R2_CLOTHO_SOFT_VOTE_TRAIN_CV_20261130.md).
+
 **2026-11-30 R2 RoboCasa365 human-demo source screen:** Pinned the official
 repository at `e1e5355827e76b937255d252d053017e9a225bbd`. Upstream states CC BY
 4.0 for assets/datasets and documents human pretraining/target collections with
