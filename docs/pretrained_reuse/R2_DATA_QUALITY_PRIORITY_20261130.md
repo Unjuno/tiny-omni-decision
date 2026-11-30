@@ -77,6 +77,18 @@ sealed audit, or authorize model training.
   are unrecoverable. The exposed 307-row development split was not scored.
   Preserve this as a negative engineering diagnostic only: it neither
   validates multi-head training nor disproves it on a trusted task.
+- MELD is a structurally relevant audio/video/text dialogue dataset (the
+  publisher describes roughly 13,000 utterances from *Friends*, with emotion
+  and sentiment labels), but it is **not admitted** for this product-directed
+  path. The official project page and repository identify the source TV show
+  and link the media archive, while the repository's GPL-3.0 label does not
+  establish rights to the underlying broadcast footage. No media-specific
+  grant was found in the official source pages reviewed. Its emotion labels
+  are also subjective targets that would need a task-specific reliability
+  audit, and any split would need episode/scene grouping rather than assuming
+  dialogue IDs guarantee source independence. No archive, annotations, or
+  clips were fetched. Reconsider only if the rights holder supplies compatible
+  media terms and the source-group/label audits pass.
 
 ## Data-first next gate
 
@@ -138,3 +150,6 @@ sealed audit, or authorize model training.
   [leaderboard data restrictions](https://robocasa.ai/leaderboard.html).
 - EgoViz multi-output pilot: `R2_EGOVIZ_SHARED_WORLD_STATE_AUXILIARY_PILOT_20261129.md`
   from `codex/r2-egoviz-future-imu-20261129` at `583853d6`.
+- MELD official publisher site: https://affective-meld.github.io/; official
+  repository and release description: https://github.com/declare-lab/MELD.
+  This was a metadata/terms screen only; no MELD payload was accessed.
