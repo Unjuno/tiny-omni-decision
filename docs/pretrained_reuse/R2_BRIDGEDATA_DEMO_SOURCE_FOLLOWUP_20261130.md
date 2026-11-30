@@ -181,3 +181,50 @@ The complete language hash record is preserved externally at
 The compact index report is also external. The repository contains its small
 summary manifest and the reproducible parsers/tests, not the full index or
 language records.
+
+## RSS bounded payload follow-up — 2026-11-30
+
+After the index and instruction-overlap audit, a deterministic RSS-only sample
+was selected with seed 17: five trajectories from each of four environments,
+all from distinct collection sessions and with distinct normalized instruction
+hashes. Only `obs_dict.pkl`, `policy_out.pkl`, `lang.txt`, and the indexed
+first/middle/last frame members were fetched from the ETag-pinned archive (6.68
+MB compressed, 7.08 MB expanded). No complete videos or archive were downloaded.
+
+All 20 sampled trajectories passed ZIP CRC/size checks, restricted NumPy
+unpickling, finite 7D state/action checks, strictly increasing timestamps, and
+the expected N observations / N-1 actions alignment. All 60 selected JPEGs
+decoded at 640x480. This establishes structural consistency for this sample,
+not for every RSS episode or action correctness.
+
+The content review raises a material label question: **all 20 `lang.txt` files
+contain two non-empty instruction lines**; five also contain a `confidence:`
+line. Some line pairs read as different object/goal descriptions (for example,
+“orange … green cloth” versus “orange inside of pot … green cloth”; another
+asks to put a container on a violet cloth while the second says sushi on blue
+cloth). The pinned converter preserves the non-confidence lines as a language
+list while pairing them with the same trajectory's action sequence. The source
+code does not establish which line is authoritative or whether both are valid
+paraphrases for one action. Therefore the sample is a structural pass but a
+semantic-review hold: **do not concatenate both lines into one prompt or begin
+supervised action fitting until their meaning and action alignment are
+resolved**. This is direct evidence that data semantics, not just model size,
+need to be checked before the proposed shared-latent motion branch.
+
+The audit used 20 sessions/20 normalized instruction hashes, so this small
+sample has no within-sample session or exact normalized-text collision. It does
+not yet establish zero overlap against future train/validation/audit splits,
+visual grounding, success labels, or cross-source identity. No split was frozen,
+no model was trained, and no validation or sealed audit was opened. The complete
+per-episode hashes, decoded metadata, paths, and sample plan are preserved
+outside Git under `D:\CodexArtifacts\pretrained-reuse-r2-local\bridge-rss-payload-audit-20261130-attempt-01`;
+the compact record is in the [RSS payload audit manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
+
+A visual spot check gives one concrete example without making a dataset-wide
+error claim. For `rss-005`, the first sampled frame shows sushi beside a purple
+cloth and the last sampled frame shows it on that cloth. Yet the two text lines
+say “container on violet cloth” and “sushi on blue cloth.” The first is close to
+the visual/action outcome; the second conflicts on the object/color wording.
+Another pair (“orange … green cloth” / “orange inside of pot … green cloth”)
+may be compatible paraphrases. This one reviewed episode illustrates why line
+roles and grounding need resolution; it is not an archive-wide mismatch rate.

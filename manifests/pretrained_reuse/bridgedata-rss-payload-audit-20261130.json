@@ -1,0 +1,61 @@
+{
+  "schema": "bridgedata-rss-bounded-payload-audit-v1",
+  "screen_date": "2026-11-30",
+  "source": {
+    "archive_url": "https://rail.eecs.berkeley.edu/datasets/bridge_release/data/demos_8_17.zip",
+    "archive_etag": "\"66c6d3099b-6035eac6028cc\"",
+    "central_directory_sha256": "c087de326addeb27e7565442ea57cefd5118267d529c09720ff9713d5440eb81",
+    "converter_url": "https://github.com/rail-berkeley/bridge_data_v2/blob/bc60a35b701a12021c8c95e9d8601274d3acd928/data_processing/bridgedata_raw_to_numpy.py",
+    "converter_revision": "bc60a35b701a12021c8c95e9d8601274d3acd928"
+  },
+  "sampling": {
+    "seed": 17,
+    "per_environment": 5,
+    "selected_episodes": 20,
+    "environments": {
+      "tabletop_dark_wood": 5,
+      "toykitchen2": 5,
+      "toykitchen6": 5,
+      "toykitchen7": 5
+    },
+    "unique_sessions": 20,
+    "unique_normalized_instruction_hashes": 20,
+    "payloads": "obs_dict.pkl, policy_out.pkl, lang.txt and indexed first/median/last frames only",
+    "compressed_payload_bytes": 6682377,
+    "uncompressed_payload_bytes": 7082294
+  },
+  "checks": {
+    "crc_and_decompressed_sizes": "20/20 episodes all fetched payload members",
+    "restricted_numpy_pickle_schema": "20/20 finite 7D state and action arrays",
+    "observation_action_alignment": "20/20 action rows = observation rows - 1",
+    "strict_timestamps": "20/20",
+    "jpeg_decode": "60/60 frames, each 640x480",
+    "nonempty_language_lines_per_episode": "20/20 episodes contain exactly two non-empty instruction lines",
+    "confidence_metadata_present": "5/20 episodes"
+  },
+  "data_quality_caveat": "The paired language lines are not reconciled with each other or independently verified against the recorded action. Several read like different object/goal descriptions. Treat the text-action supervision as ambiguous until the source's line semantics are resolved; do not train on joined lines as one instruction by default.",
+  "result": {
+    "status": "STRUCTURAL_PASS_SEMANTIC_REVIEW_REQUIRED",
+    "training_performed": false,
+    "split_frozen": false,
+    "validation_or_sealed_audit_opened": false
+  },
+  "artifacts": {
+    "sample_audit_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-01\\sample-audit.json",
+    "sample_audit_sha256": "817be957fd6439c30f81b167b9eec453b60fe0ef0d7281a65eab403a5038c5b2",
+    "sample_plan_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-01\\sample-plan.json",
+    "sample_plan_sha256": "abcb162040504ac141178df4da9f8d1c2aaf25e6d2f921cd047dd91a2741d41e",
+    "raw_images_and_pickles_in_git": false,
+    "audit_script_path": "scripts/audit_bridgedata_rss_payloads.py",
+    "audit_script_sha256": "5bcca0a969973ba36fed68a0cc2a9b629822c09c0e56bb2e092d04101aa2395d"
+  },
+  "manual_visual_review": {
+    "episodes_reviewed": 1,
+    "frames_reviewed": [
+      "rss-005/frame_0.jpg",
+      "rss-005/frame_48.jpg"
+    ],
+    "observation": "Sushi is beside a purple cloth in the first frame and on the purple cloth in the last sampled frame. The two language lines say container on violet cloth and sushi on blue cloth; one is a near match and the other conflicts on object/color wording.",
+    "scope_limit": "Illustrative single-episode review only; not an archive-wide label error estimate."
+  }
+}

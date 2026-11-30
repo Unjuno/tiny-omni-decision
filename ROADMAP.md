@@ -1,3 +1,5 @@
+**2026-11-30 R2 BridgeData RSS payload review:** A pinned, seed-17 sample of 20 trajectories (four environments, distinct sessions/text hashes) passed structural checks for state/action arrays and 60 selected frames. However, all 20 lang.txt payloads contain two instruction lines, with unresolved semantic/action alignment; five also contain confidence metadata. Keep this as a data-quality hold: no RSS action training or split freeze until line semantics are resolved. No model was trained. See [payload audit](docs/pretrained_reuse/R2_BRIDGEDATA_DEMO_SOURCE_FOLLOWUP_20261130.md).
+
 **2026-11-30 R2 HotGPU desktop-helper opt-in:** The local safety gate now has
 an explicit per-command opt-in for only the exact idle ChatGPT
 `OnDeviceModelService` identity observed on this workstation. Unknown compute
