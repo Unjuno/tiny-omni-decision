@@ -1,3 +1,5 @@
+**2026-12-01 R2 VizWiz blinded train-only AI observability screen:** A separate AI visual-language review of the existing 60-card stratified train packet judged 19 answerable / 16 unanswerable / 25 unclear; 7 image-question mismatches and 19 blurred images were flagged. This is not independent human adjudication or a prevalence estimate; no labels, key, validation/test or sealed audit were opened, and the blank response CSV remains hash-identical. Keep every example; do not select models from these judgments. The human-review gate remains open. [Method and result](docs/pretrained_reuse/R2_VIZWIZ_AI_OBSERVABILITY_SCREEN_20261201.md); [receipt](manifests/pretrained_reuse/vizwiz-train-ai-observability-review-20261201.json).
+
 **2026-12-01 R2 LibriSpeech train-clean-100 Path A:** Using the pinned CC BY 4.0
 OpenSLR corpus, 13,902 training utterances and 3,467 speaker-disjoint
 validation utterances supported 96.13% random- and 92.21% hard-distractor
