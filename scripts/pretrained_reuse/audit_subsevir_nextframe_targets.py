@@ -16,8 +16,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import zarr
-from numcodecs import blosc
 
 EXPECTED_SPLIT_SHA256 = "2efe68a530b9a1a1ef3b6bf6aef4edd913f0f36af9f1d34cf898ac414b9092a7"
 EXPECTED_ZMETADATA_SHA256 = "cdcef87021e848a08f661e7caa30abb7a31810d7326f7c9a286c468d0523101a"
@@ -90,6 +88,9 @@ def audit(
     seed: int = 17,
     replicates: int = 5000,
 ) -> dict[str, Any]:
+    import zarr
+    from numcodecs import blosc
+
     blosc.set_nthreads(1)
     metadata_path = zarr_path / ".zmetadata"
     zmetadata_sha = sha256_file(metadata_path)

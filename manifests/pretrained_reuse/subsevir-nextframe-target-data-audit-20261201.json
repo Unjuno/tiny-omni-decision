@@ -5,7 +5,7 @@
   "report": "docs/pretrained_reuse/R2_SUBSEVIR_NEXTFRAME_TARGET_DATA_AUDIT_20261201.md",
   "code": {
     "script": "scripts/pretrained_reuse/audit_subsevir_nextframe_targets.py",
-    "script_sha256": "cd23cc907082e2d80fd255498a7cb7518d161928c87f97790075437c3657f21b",
+    "script_sha256": "8deed95120fd6ceddc60ae01c236ccb398ece5b31661275f48081ae395560969",
     "tests": "tests/test_audit_subsevir_nextframe_targets.py",
     "tests_sha256": "6ae25a8ca56447f04266449be0b1f20f857256d72afe7fd1d77f0bba277292fa",
     "test_command": "python -m pytest tests/test_audit_subsevir_nextframe_targets.py -q",
