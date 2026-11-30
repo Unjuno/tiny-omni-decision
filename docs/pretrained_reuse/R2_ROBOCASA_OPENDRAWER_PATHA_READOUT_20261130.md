@@ -125,14 +125,14 @@ media, cache, or model weight is committed to Git.
 
 ## Next gate
 
-Do not add cross-attention, xLSTM, PCGrad, task-specific generation losses,
-extra model branches, or search hyperparameters from this result. First
-improve the data contract: specify what a correct action option means using
-training records only; sample additional independent scenes and varied
-instruction/action contexts; audit temporal windows and near-duplicate videos;
-and design an independent group split whose instruction and class coverage
-are adequate. Then pre-register an input-aligned task and compare state-only,
-video-only, text-only, early fusion, and a fixed output ensemble under the
-same rows. A separate future-state or task-completion target would be needed
-before testing a shared latent with task-specific losses or recurrent
-world-state prediction.
+This report did not train cross-attention, xLSTM, PCGrad, task-specific
+generation losses, or additional output heads. **Correction:** the prepared
+cache already included one-second-future state targets; the initial Path A
+readout did not inspect or use them. The follow-up
+[shared-latent multi-task experiment](R2_ROBOCASA_SHARED_LATENT_MULTITASK_20261130.md)
+tests that target and a one-second-future DINO feature under a matched
+action-only control. Neither experiment has speech, drawing, or human
+task-completion labels. The next data gate remains an explicit action contract,
+more independent scenes and varied instruction/action contexts, near-duplicate
+screening, and better independent group support before further architecture or
+loss-weight comparisons.
