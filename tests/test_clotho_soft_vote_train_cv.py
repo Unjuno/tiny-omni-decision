@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
 
 from scripts.pretrained_reuse.fit_clotho_soft_vote_train_cv import (
     assign_group_folds,
