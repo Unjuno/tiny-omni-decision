@@ -121,6 +121,17 @@ sealed audit, or authorize model training.
   remains exposed and underpowered at 59 uploader groups. Clotho is only a
   narrow audio-question dataset, not broad audio or Omni Decision evidence.
   See [`R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md`](R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md).
+- Pinned RoboCasa365 code/data metadata at `e1e5355827e76b937255d252d053017e9a225bbd`
+  shows a stronger prospective video + proprioception + instruction source:
+  its README states CC BY 4.0 for assets/datasets, and the registry supports
+  human pretraining and target-human sets. The overview describes target
+  kitchens distinct from pretraining. The LeRobot conversion preserves camera,
+  state/action, and per-episode metadata. However, actual archive hashes,
+  scene-key coverage, task counts, and a valid supplied-option target remain
+  unverified; its subtask labels come from privileged simulator state and are
+  prohibited for leaderboard training. Keep this as `CANDIDATE_NOT_ADMITTED`
+  pending manifest-only preflight; no archive was fetched. See
+  [`R2_ROBOCASA_HUMAN_DEMO_DATA_SCREEN_20261130.md`](R2_ROBOCASA_HUMAN_DEMO_DATA_SCREEN_20261130.md).
 
 ## Data-first next gate
 
@@ -151,6 +162,10 @@ sealed audit, or authorize model training.
 8. For Clotho-AQA, retain all frozen majority-label examples, report human
    disagreement strata, and group splits and intervals by uploader/source. Do
    not filter disagreements or retune on its exposed publisher validation.
+9. For RoboCasa, do not fit from documentation counts alone. First verify
+   pinned archive hashes, actual scene-group coverage and an explicit action
+   or stage option contract on complete episodes; keep subtask-state labels
+   distinct from human action targets.
 
 ## Execution and preservation status
 

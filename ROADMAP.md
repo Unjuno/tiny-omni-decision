@@ -4042,3 +4042,14 @@ distinct clips; future splits and intervals must be uploader/source-grouped
 and include question-only controls. No model or held-out labels were
 evaluated. Do not filter disagreements or tune the already exposed publisher
 validation. [Audit](docs/pretrained_reuse/R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md).
+
+**2026-11-30 R2 RoboCasa365 human-demo source screen:** Pinned the official
+repository at `e1e5355827e76b937255d252d053017e9a225bbd`. Upstream states CC BY
+4.0 for assets/datasets and documents human pretraining/target collections with
+distinct target kitchens; the LeRobot path contains video, proprioception,
+actions, and task instructions. This is a promising narrow held-out-scene
+action/stage Decision candidate, not generic Omni data. Exact archive hashes,
+scene-key coverage, and the option-label contract remain unknown; privileged
+state-derived subtask labels are not human observations and are forbidden for
+leaderboard training. No payload was acquired. Keep `CANDIDATE_NOT_ADMITTED`
+until a manifest-only preflight passes. [Source screen](docs/pretrained_reuse/R2_ROBOCASA_HUMAN_DEMO_DATA_SCREEN_20261130.md).
