@@ -15,9 +15,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import torch
-
-from scripts.pretrained_reuse.robocasa_multitask_model import RoboCasaMultiTaskReadout
 
 
 def sha256_file(path: Path) -> str:
@@ -207,6 +204,10 @@ def _scene_bootstrap_delta(
 def evaluate(
     *, samples_dir: Path, features_dir: Path, checkpoint: Path, output_dir: Path
 ) -> dict[str, Any]:
+    import torch
+
+    from scripts.pretrained_reuse.robocasa_multitask_model import RoboCasaMultiTaskReadout
+
     if output_dir.exists():
         raise FileExistsError(output_dir)
     fit_root = checkpoint.parent.parent
