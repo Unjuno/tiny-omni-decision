@@ -120,9 +120,9 @@ Paired uploader-cluster bootstrap (10,000 resamples, seed 17), soft minus hard:
 
 By disagreement stratum, soft-target training improved unanimous-item
 Accuracy from 73.59% to 75.37% and NLL from 0.5397 to 0.5213. On 2:1 items,
-Accuracy moved from 59.79% to 58.75%; NLL changed from 0.7097 to 0.7091 and
-Brier from 0.5060 to 0.5041. This mixed pattern does not show that soft
-targets resolve ambiguous examples. Fold-level selected epochs and all
+Accuracy moved from 59.79% to 58.75%; NLL improved only 0.0006 (0.7097 to
+0.7091) and Brier improved 0.0019 (0.5060 to 0.5041). This mixed pattern does
+not show that soft targets resolve ambiguous examples. Fold-level selected epochs and all
 learning curves are in `result.json` outside Git.
 
 For transparency, attempt 02's skewed-fold OOF table was: majority versus
@@ -136,11 +136,11 @@ replication.
 
 Within this previously used TRAIN pool, soft-vote targets produced modestly
 better OOF NLL and Brier, with uploader-bootstrap intervals excluding zero;
-Accuracy uncertainty includes zero and ECE is inconclusive. Accuracy and NLL
-did not improve on the 2:1 stratum, though Brier improved slightly. Treat this
-as a hypothesis-generating indication that preserving label uncertainty may
-help probability quality, not as a selected training policy. Do not change the
-frozen benchmark labels or tune against
+Accuracy uncertainty includes zero and ECE is inconclusive. On 2:1 examples,
+Accuracy fell while NLL/Brier changed only slightly. Treat this as a
+hypothesis-generating indication that preserving label uncertainty may help
+overall probability quality, not as a selected training policy. Do not change
+the frozen benchmark labels or tune against
 exposed validation. A follow-up needs a newly admitted, rights-cleared,
 uploader-disjoint cohort and a predeclared label target before it can confirm
 generalization.

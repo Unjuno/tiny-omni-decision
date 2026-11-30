@@ -4056,8 +4056,8 @@ validation. [Audit](docs/pretrained_reuse/R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_2026
 **2026-11-30 Clotho-AQA soft-vote TRAIN-only CV:** Five balanced uploader-group
 folds on the original TRAIN partition found soft-vote training modestly lowered
 OOF NLL (0.6103→0.5993) and Brier (0.4202→0.4107), while Accuracy changed
-0.68 pp with a paired 95% uploader-bootstrap interval spanning zero. The 2:1
-disagreement stratum did not improve in Accuracy or NLL. Two implementation/
+0.61 pp with a paired 95% uploader-bootstrap interval spanning zero. On the 2:1
+stratum, Accuracy fell and NLL/Brier changed only slightly. Two implementation/
 split attempts were retained and excluded from the primary estimate. This is
 developmental evidence from previously used records, not blind confirmation;
 no external validation or sealed audit was loaded. Keep majority labels and

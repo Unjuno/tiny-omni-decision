@@ -25,7 +25,8 @@ its negative class means “not annotated,” not verified acoustic absence.
 
 **2026-11-30 Clotho-AQA label experiment:** Balanced uploader-group CV on
 TRAIN-only records found modestly lower NLL/Brier with soft-vote training, but
-Accuracy uncertainty includes zero and 2:1 items did not improve. Two
+Accuracy uncertainty includes zero; 2:1 Accuracy fell while NLL/Brier changed
+only slightly. Two
 pipeline/split attempts were retained and excluded from the primary estimate.
 This reused development data, not a blind confirmation.
 [Methods and results](docs/pretrained_reuse/R2_CLOTHO_SOFT_VOTE_TRAIN_CV_20261130.md).
