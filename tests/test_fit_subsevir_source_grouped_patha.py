@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-import torch
+import pytest
+
+torch = pytest.importorskip("torch")
 
 from scripts.pretrained_reuse.fit_subsevir_source_grouped_patha import TemporalDecision
 
