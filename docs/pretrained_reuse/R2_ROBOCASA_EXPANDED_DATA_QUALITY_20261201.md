@@ -83,6 +83,21 @@ under `C:\CodexArtifacts\pretrained-reuse-r2-local\`.
 - Media identity / task coverage audit SHA-256:
   `9e718cf8d518d50f19bf3930c3f6b11c4eb2c5fbeff8f22de760b0decf019dbe`.
 
+### Source-to-fit integrity recheck (2026-12-01)
+
+The earlier `robocasa-expanded-pretrain-data-20261201-attempt-01` directory is
+an incomplete retrieval attempt: its four `.tar.partial` files are zero bytes
+and its receipt records `CONTENT_LENGTH_MISMATCH`. It is not the source of the
+fitted samples. The source named above is attempt-02; its receipt records all
+four archives as `VERIFIED`, totaling 1,379,491,840 bytes. The archive
+SHA-256s in that receipt match the per-task `archive_sha256` values in the
+stage-samples config. The fit summary points to that stage-samples config and
+records SHA-256 `ab2f026862794c229b83d2d9459e20be27a1fdfaa0cb801db13838b80d67330a`
+for its sample records, matching the frozen stage-samples file. The fit
+summary also binds to the reported feature-cache SHA-256 and split hash.
+Therefore the failed attempt-01 partials are a retained acquisition failure,
+not evidence that the evaluated fit consumed unverified or empty source data.
+
 The full-fit runner read the frozen train and validation samples only. No
 publisher target data or sealed audit was loaded. The target archive was not
 used. The DINOv2 and MiniLM checkpoints and their parameter counts are recorded
