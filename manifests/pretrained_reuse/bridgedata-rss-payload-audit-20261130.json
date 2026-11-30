@@ -329,9 +329,11 @@
     "sample_plan_sha256": "3f01a23cc2325d9a9464ea6d05c195205a0304c1d384a41bacfcd09cac340e78",
     "payload_audit_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-single-line-review-payload-20261130-attempt-01\\sample-audit.json",
     "payload_audit_sha256": "53cd0ea0eec4f6e71c920935ed7cc8bcbdc1a3e305502687e99a94d5fd80f7ad",
-    "visual_screen_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-single-line-review-payload-20261130-attempt-01\\visual-screen.json",
-    "visual_screen_sha256": "120b494f749d874d4dd2f87a1933bae7b8fbf3e5db84231b822e0220a6356a47",
-    "possible_conflict_followup_candidates": [
+    "remaining_rows": "26 not flagged in a sparse visual screen; not individually verified clean",
+    "data_quality_limits": "Targeted one-person review of five evenly spaced frames per trajectory; possible conflicts/no-op demonstrations need full-timeline adjudication; not an error-rate estimate or success-label audit.",
+    "training_performed": false,
+    "raw_frames_and_pickles_in_git": false,
+    "sparse_screen_followup_candidates": [
       "solo-000",
       "solo-018",
       "solo-022",
@@ -339,9 +341,25 @@
       "solo-027",
       "solo-030"
     ],
-    "remaining_rows": "26 not flagged in a sparse visual screen; not individually verified clean",
-    "data_quality_limits": "Targeted one-person review of five evenly spaced frames per trajectory; possible conflicts/no-op demonstrations need full-timeline adjudication; not an error-rate estimate or success-label audit.",
-    "training_performed": false,
-    "raw_frames_and_pickles_in_git": false
+    "sparse_visual_screen_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-single-line-review-payload-20261130-attempt-01\\visual-screen.json",
+    "sparse_visual_screen_sha256": "120b494f749d874d4dd2f87a1933bae7b8fbf3e5db84231b822e0220a6356a47",
+    "all_frame_followup": {
+      "review_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-single-line-review-payload-20261130-attempt-01\\full-timeline-followup.json",
+      "review_sha256": "e9e31e6f7ff727a29a86ff17bdbf010bca7dd34df92a68febd1f098c29b5a5e9",
+      "examples_with_possible_instruction_action_mismatch": [
+        "solo-022",
+        "solo-024"
+      ],
+      "unresolved_target_location": [
+        "solo-018"
+      ],
+      "plausibly_compatible_on_visual_inspection": [
+        "solo-000",
+        "solo-027",
+        "solo-030"
+      ],
+      "other_sample_rows": "26 not adjudicated",
+      "scope": "One-person qualitative review; no independent annotation, task-success labels, or prevalence estimate."
+    }
   }
 }

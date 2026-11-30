@@ -391,11 +391,14 @@ cross-environment generalization.
 
 A one-person visual screen reviewed five evenly spaced frames per trajectory.
 Six rows (`solo-000`, `solo-018`, `solo-022`, `solo-024`, `solo-027`, and
-`solo-030`) were flagged as possible instruction/trajectory conflicts or
-no-op demonstrations requiring full-timeline review. These are follow-up
-candidates only: sparse frames do not prove the action failed or that the text
-is wrong. The remaining 26 were not verified clean. The external payload audit,
-sample plan, visual-screen record, and contact-sheet hashes are in the
+`solo-030`) were selected for full-timeline follow-up. Reviewing every indexed
+frame then found two possible instruction/trajectory mismatches
+(`solo-022`, `solo-024`), one unresolved target-location case (`solo-018`), and
+three plausibly compatible trajectories. This remains one-person qualitative
+review; it is not independent annotation, an action-success label, or an
+archive-wide error-rate estimate. The other 26 samples were not adjudicated.
+The external payload audit,
+sample plan, sparse and full-timeline review records, and contact-sheet hashes are in the
 [machine-readable manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
 
 This result reinforces the data gate: a one-line filter avoids choosing among
