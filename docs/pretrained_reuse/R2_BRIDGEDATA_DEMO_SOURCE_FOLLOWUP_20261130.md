@@ -117,3 +117,67 @@ never as overall Omni or success-rate quality.
 Source revision, per-file hashes, exact paths, structural findings, licensing
 evidence, and limits are recorded in the machine-readable manifest. No source
 weights, frozen corpora, previous runs, or checkpoints were changed.
+
+
+## Full archive-index and instruction-content audit
+
+The complete ZIP64 central directory was fetched from the pinned official archive
+with HTTP byte ranges; the 411 GB archive itself was not downloaded. Its
+990,435,354-byte directory has SHA-256
+`c087de326addeb27e7565442ea57cefd5118267d529c09720ff9713d5440eb81` and
+4,883,915 entries. The pinned compact inventory report and parser are recorded
+in the [index audit manifest](../../manifests/pretrained_reuse/bridgedata-demo-index-20261130.json).
+
+The index identifies 50,420 trajectory paths in 2,379 full collection sessions.
+Only 43,852 have `lang.txt`; 50,418 have both observation and action pickle
+members. There are 43,851 episodes with language, both pickle members, and at
+least three indexed frames. The official project page reports 60,096
+trajectories, so 9,676 records are not reconciled by this archive inventory.
+The index contains a median of 36 frames per trajectory (range 0–120). Its
+compressed image members sum to about 182 GB; no frame payloads were read in
+this full-index pass.
+
+We fetched only the 43,852 small language members in pinned multi-range
+requests (2.11 MB compressed member payload; 512-byte bounded range windows),
+then checked ZIP CRC, decompressed length, UTF-8 decoding, and the converter's
+confidence-line removal. All 43,852 passed; none normalized to empty. Exact
+normalization was NFC, casefold, and collapsed whitespace after removing any
+line containing `confidence`.
+
+| Archive family | Indexed trajectories | Language episodes | Sessions with language | Unique normalized instruction texts | Largest exact-text/session component |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BridgeData V1 | 13,192 | 13,192 | 815 | 169 | 40 sessions |
+| BridgeData V2 | 24,827 | 18,363 | 697 | 11,613 | 627 sessions |
+| RSS | 9,162 | 9,162 | 466 | 9,021 | 80 sessions |
+| ICRA | 2,294 | 2,190 | 114 | 1,984 | 102 sessions |
+| FLAP | 945 | 945 | 120 | 80 | 4 sessions |
+
+Across the full corpus, 22,672 normalized instruction strings occur. There are
+1,304 exact strings shared across sessions and 179 shared across archive
+families. Building connected components from shared normalized text and full
+session identity yields 644 components among the 2,212 sessions that have
+non-empty language content; 445 are singleton sessions. The largest component
+contains 824 sessions and 20,763 language episodes. A future split must assign
+these components intact, or deliberately discard duplicate-text rows after
+session assignment and report the dropped count. Row-level random splitting is
+not acceptable. BridgeData V2's 627-session component makes a balanced,
+source-representative validation split especially difficult if all V2 sessions
+are kept intact. BridgeData V1 has high trajectory count but only 169 unique
+normalized instruction strings.
+
+Among these source families, RSS is the strongest *candidate* for a first
+language-conditioned motion pilot based on indexed instruction diversity and
+smaller connected groups: 9,021 unique texts across 466 language-bearing
+sessions, with a largest component of 80 sessions. This is only a data-screen
+inference; RSS is heavily concentrated in pick/place and sweep path contexts,
+and source-specific robot/action semantics still need a broader payload sample.
+Do not describe it as a general Decision benchmark. Recorded actions are not
+verified success labels. No BridgeData split was frozen, no model was trained,
+and no BridgeData validation or audit was opened.
+
+The complete language hash record is preserved externally at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\bridge-language-content-audit-20261130-attempt-04`
+(SHA-256 `05c77ba6ac809c22360b709d5011b8bffbcc982201d2145d9494584dd715dad1`).
+The compact index report is also external. The repository contains its small
+summary manifest and the reproducible parsers/tests, not the full index or
+language records.
