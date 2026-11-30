@@ -64,6 +64,19 @@ sealed audit, or authorize model training.
   482,060 episodes, 192,297,515 frame rows, one train-only split, and no
   scene/session/person group key. The full release is 14.59 TiB and its target
   is continuous action. It remains inadmissible for a held-out Decision fit.
+- The EgoViz shared-world-state pilot (`583853d6`) is directly relevant to the
+  proposed multi-branch/shared-latent design, but it is not an architecture
+  verdict because its task labels and feature provenance are not yet suitable
+  for a quality claim. On 677 source-train pairs with 48 capture-session
+  groups, a fixed logit ensemble of late fusion and cross-attention reached
+  41.06% four-choice Accuracy, but NLL 2.733 and Brier 0.922 were worse than
+  uniform prediction (NLL 1.386, Brier 0.750). Cross-attention alone was below
+  late fusion; adding future-IMU MSE did not consistently improve the decision
+  or prediction baselines. The activity labels were model-generated, session
+  independence is unverified, and exact pretrained feature-encoder revisions
+  are unrecoverable. The exposed 307-row development split was not scored.
+  Preserve this as a negative engineering diagnostic only: it neither
+  validates multi-head training nor disproves it on a trusted task.
 
 ## Data-first next gate
 
@@ -86,6 +99,11 @@ sealed audit, or authorize model training.
 6. Only after those gates pass, compare BERT-family encoders or fusion
    architectures on the same frozen data. Larger encoders cannot fix noisy
    labels, invalid grouping, or an answer that is not observable in the input.
+7. Treat separate output heads/losses and their ensembles as hypotheses, not as
+   automatic representation diversity. Before fitting them, verify that each
+   target is measured from its claimed input, group splits reflect independent
+   sources, and every loss has a meaningful fixed baseline. Measure calibration
+   and modality-necessity controls, not Accuracy alone.
 
 ## Execution and preservation status
 
@@ -118,3 +136,5 @@ sealed audit, or authorize model training.
   [subtask annotation policy](https://robocasa.ai/docs/build/html/use_cases/subtask_annotations.html),
   [official repository licensing](https://github.com/robocasa/robocasa), and
   [leaderboard data restrictions](https://robocasa.ai/leaderboard.html).
+- EgoViz multi-output pilot: `R2_EGOVIZ_SHARED_WORLD_STATE_AUXILIARY_PILOT_20261129.md`
+  from `codex/r2-egoviz-future-imu-20261129` at `583853d6`.
