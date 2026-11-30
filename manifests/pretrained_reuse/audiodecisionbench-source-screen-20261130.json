@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "screen_id": "audiodecisionbench-source-screen-20261130",
+  "screened_at": "2026-11-30",
+  "dataset": "decagon-ai/AudioDecisionBench-v0",
+  "dataset_revision": "18925e0c3f3584ec6ce9dee33e42b7112bf2617e",
+  "dataset_revision_is_immutable": true,
+  "hub_public": true,
+  "hub_gated": false,
+  "hub_card_license": "apache-2.0",
+  "project_policy": "REVIEW",
+  "disposition": "REVIEW_NOT_ADMITTED_MIXED_THIRD_PARTY_AUDIO_RIGHTS",
+  "intended_use": "candidate one-shot evaluation only after complete per-asset rights and group audit; never training or tuning on public benchmark items",
+  "task_fit": {
+    "modalities": [
+      "audio",
+      "text"
+    ],
+    "decision_options": true,
+    "probability_output": true,
+    "public_decisions": 1989,
+    "public_audio_assets_direct": 443,
+    "public_audio_assets_including_parents": 478,
+    "public_independent_groups": 106,
+    "full_benchmark_decisions": 9989,
+    "heldout_decisions_absent_from_public_release": 8000,
+    "public_task_types": 32,
+    "full_task_types": 40,
+    "minimum_option_count": 2,
+    "maximum_option_count": 78,
+    "subjective_soft_label_items": 701,
+    "missing_context_items": 98,
+    "source_family_count_card": 19
+  },
+  "source_coverage": {
+    "decision_source_ids_recorded": 1989,
+    "decision_source_revisions_recorded": 0,
+    "assets_with_recorded_license_reference": 478,
+    "assets_with_parent_chain_present": 478,
+    "assets_with_original_creator_recorded": 136,
+    "assets_with_upstream_locator_recorded": 386,
+    "protected_heldout_decision_ids_in_public_provenance": 0,
+    "protected_heldout_audio_asset_ids_in_public_provenance": 0,
+    "provenance_trace_metadata_accessed": true,
+    "trace_question_options_or_targets_accessed": false
+  },
+  "rights": {
+    "apache_applies_to_original_publisher_contributions_only": true,
+    "third_party_audio_and_inherited_annotation_terms_remain": true,
+    "examples_requiring_exclusion_or_item_level_review": [
+      "SpokenWOZ: CC BY-NC 4.0",
+      "ESC-50: CC BY-NC 3.0 except individually identified ESC-10 subset",
+      "TAU Urban Acoustic Scenes 2019: noncommercial experimental terms",
+      "Dusha-Crowd: custom license",
+      "CREMA-D: ODbL/DbCL obligations",
+      "VocalSound and constructed VocalSound: CC BY-SA 4.0",
+      "FMA/OpenMIC and Freesound-derived sources: per-recording terms"
+    ],
+    "potential_clear_source_family_rows_not_admitted": {
+      "RealDESED": 927,
+      "FLEURS": 205,
+      "VoiceBank": 242,
+      "Speech Commands": 42,
+      "sum": 1416,
+      "meaning": "publisher source-family row counts only; not an admitted per-asset cohort"
+    },
+    "metadata_only_recorded_term_audit": {
+      "audit_json_external_path": "C:/CodexArtifacts/pretrained-reuse-r2/audiodecisionbench-source-screen-20261130-attempt-01/asset-license-audit-attempt-01/rights-audit-attempt-04.json",
+      "audit_json_sha256": "C5B62A09425D057B47832111F1B40278A4759E1902BC6CAC5E747CB8734E8BF9",
+      "audit_json_bytes": 2655,
+      "audit_type": "recorded-term allowlist screen with complete contrast-group closure; not legal clearance",
+      "contrast_group_id_count": 181,
+      "groups_matching_recorded_cc0_cc_by_terms": 83,
+      "decisions_after_group_closure": 1416,
+      "unique_assets_and_parents_after_closure": 309,
+      "assets_and_parents_with_creator_or_track_credit": 83,
+      "assets_and_parents_with_original_recording_id": 309,
+      "assets_and_parents_with_upstream_source_url": 259,
+      "decision_source_revisions_recorded": 0,
+      "distinct_independent_evidence_ids_after_closure": 309,
+      "mapping_to_official_component_id_verified": false,
+      "source_label_conflict": "242 rows labeled VCTK in provenance trace; publisher source license table labels 242 VoiceBank; mapping unresolved",
+      "disposition": "REVIEW_NOT_ADMITTED; rights, attribution, source revision, and independence mapping remain unresolved",
+      "audit_json_repo_path": "docs/pretrained_reuse/R2_AUDIODECISIONBENCH_RECORDED_TERMS_20261130.json"
+    }
+  },
+  "provenance_conflicts": [
+    {
+      "field": "release_manifest.private",
+      "pinned_value": true,
+      "hub_api_private": false,
+      "resolution": "unknown; retained as an unexplained source inconsistency"
+    }
+  ],
+  "evaluation_integrity": {
+    "public_subset_is_exposed": true,
+    "decibel_checkpoint_selected_using_full_benchmark": true,
+    "decibel_published_result_is_clean_heldout_reference": false,
+    "one_shot_only_if_admitted": true,
+    "item_level_public_decisions_opened": false,
+    "audio_assets_opened": false,
+    "parquet_payloads_opened": false,
+    "heldout_set_accessed": false,
+    "model_inference_performed": false,
+    "training_performed": false,
+    "public_provenance_trace_metadata_opened": true,
+    "trace_question_options_targets_read": false
+  },
+  "data_artifact": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2/audiodecisionbench-source-screen-20261130-attempt-01/metadata-receipt.json",
+    "sha256": "785cfccd49af276228e148bf7a282a4ff6836701ac27aefdc9de51c4e8d12ec4",
+    "tree_sha256": "f361435c1014b3cea1a19bad2a32e786c56b36ef61bba4f6842c80661731a4af",
+    "parquet_audio_data_bytes_not_downloaded": 281747284
+  },
+  "primary_sources": {
+    "dataset_card": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/tree/18925e0c3f3584ec6ce9dee33e42b7112bf2617e",
+    "readme": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/resolve/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/README.md",
+    "provenance": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/resolve/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/PROVENANCE.md",
+    "third_party_notices": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/resolve/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/THIRD_PARTY_NOTICES.md",
+    "source_licenses": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/resolve/18925e0c3f3584ec6ce9dee33e42b7112bf2617e/source_licenses.json"
+  },
+  "next_gate": "Resolve attribution/source revision gaps, reconcile VCTK versus VoiceBank, and verify independent_evidence_id to official component_id mapping from pinned metadata before any question, option, answer, audio, or Parquet payload access."
+}
