@@ -120,6 +120,12 @@
   "official_description_vs_converter": {
     "official_project_description": "Each trajectory is labeled with a natural-language instruction.",
     "pinned_converter_behavior": "Removes lines containing confidence and stores every remaining lang.txt line as a language list.",
-    "interpretation": "Format/description ambiguity; no line-level provenance or equivalence check exists in this converter."
+    "interpretation": "Project docs describe one instruction per trajectory; pinned converter preserves multiple candidate lines; pinned loader randomly samples a candidate. Candidate equivalence is assumed by usage, not validated."
+  },
+  "official_language_sampling": {
+    "source_path": "jaxrl_m/data/bridge_dataset.py",
+    "source_revision": "bc60a35b701a12021c8c95e9d8601274d3acd928",
+    "behavior": "When load_language is enabled, uniformly samples one entry from traj[language], broadcasts it across the trajectory, then removes the list.",
+    "quality_gate": "No candidate-to-action semantic/alignment validation is performed by this loader."
   }
 }

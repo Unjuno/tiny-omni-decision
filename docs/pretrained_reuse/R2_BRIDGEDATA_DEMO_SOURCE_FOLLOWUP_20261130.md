@@ -255,12 +255,16 @@ cloth blue. These are qualitative flags from sparse sampled frames; we do not
 count them as a dataset-wide error rate or success/failure labels. They show
 that the multiple language entries cannot be blindly concatenated or assumed
 equivalent. The [official project page](https://rail-berkeley.github.io/bridgedata/)
-describes each trajectory as carrying a natural-language instruction, singular.
-The [pinned converter](https://github.com/rail-berkeley/bridge_data_v2/blob/bc60a35b701a12021c8c95e9d8601274d3acd928/data_processing/bridgedata_raw_to_numpy.py)
-preserves every non-confidence line from `lang.txt` as a list. It provides no
-per-line provenance or confidence mapping beyond removing confidence lines.
-This is a format/description ambiguity; the list does not prove every line is
-a verified equivalent instruction.
+describes one natural-language instruction per trajectory. The [pinned
+converter](https://github.com/rail-berkeley/bridge_data_v2/blob/bc60a35b701a12021c8c95e9d8601274d3acd928/data_processing/bridgedata_raw_to_numpy.py)
+preserves every non-confidence `lang.txt` line as a list. The [pinned downstream
+loader](https://github.com/rail-berkeley/bridge_data_v2/blob/bc60a35b701a12021c8c95e9d8601274d3acd928/jaxrl_m/data/bridge_dataset.py#L382)
+uniformly samples one list entry when language conditioning is enabled, then
+broadcasts that instruction across the trajectory. Thus the intended operational
+role is alternative task instructions, but the loader does not verify that each
+candidate matches the recorded actions. The four visually flagged examples are
+consistent with that unverified-alternative risk; they do not establish an
+archive-wide error rate.
 
 The external attempt-02 result, hashes, session overlap, and environment
 counts are summarized in the [RSS payload audit manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
