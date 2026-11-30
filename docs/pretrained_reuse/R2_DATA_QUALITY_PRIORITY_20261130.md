@@ -40,6 +40,18 @@ sealed audit, or authorize model training.
   A separate 75-row attempt-01 file is not a second reviewer response.
   Therefore the required two-reviewer observability gate remains open, and
   Physion++ is not cleared for another fit.
+- X-Capture has a useful matched Path A coverage comparison on
+  `codex/r2-xcapture-data-quality-20261128`. Increasing training coverage from
+  two to four unique capture points per object changed no other declared fit
+  condition. On the same 100-way object-disjoint development validation,
+  macro Accuracy moved from 2.14% to 2.40% (difference +0.26 points, object
+  bootstrap 95% interval −0.28 to +0.81), while NLL improved from 4.6462 to
+  4.4945 and Brier from 0.99210 to 0.98779. Both fits selected step 20 and
+  overfit thereafter. This is evidence that more within-object variation can
+  improve probability quality, but it did not make unseen-object retrieval
+  useful. The target is identity retrieval, not a semantic object decision;
+  the authors' archive contains no semantic-label table. Do not add steps or
+  change the fusion model on this exposed validation.
 - The newest official RoboCasa docs describe 2,200+ hours across human and
   synthetic demonstrations, with video, proprioception, actions, and language
   in a LeRobot schema. The code README states CC BY 4.0 for assets and data.
@@ -61,14 +73,17 @@ sealed audit, or authorize model training.
    deletion or validation tuning.
 2. Resolve the two-reviewer Physion++ train-only review if that source is to be
    used. Do not infer answerability from the existing model's errors.
-3. For the next new fit, select a task only after fixing its operational
+3. Do not use BERT as a substitute for weak visual/audio/tactile labels. Its
+   plausible role is a separate text task or question encoder; compare it only
+   on a new, admitted split with the same scorer and frozen task contract.
+4. For the next new fit, select a task only after fixing its operational
    decision, candidate set, label rule, independent group key, and allowed
    source revisions. Freeze train/validation/sealed splits before feature
    extraction or model selection.
-4. Predeclare text-only, each relevant modality-only, joint, missing-input,
+5. Predeclare text-only, each relevant modality-only, joint, missing-input,
    and shuffled-input controls. Report row and independent-group metrics,
    label ambiguity, accuracy, macro-F1, NLL, Brier, ECE, and abstention.
-5. Only after those gates pass, compare BERT-family encoders or fusion
+6. Only after those gates pass, compare BERT-family encoders or fusion
    architectures on the same frozen data. Larger encoders cannot fix noisy
    labels, invalid grouping, or an answer that is not observable in the input.
 
@@ -94,6 +109,8 @@ sealed audit, or authorize model training.
   `R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md` from commit `daa86435`.
 - Physion++: `R2_PHYSIONPP_BLINDED_REVIEW_PACK_20261128.md` from commit
   `9b8e84d3`.
+- X-Capture: `R2_XCAPTURE_PATH_A_RESULT_20261128.md` and
+  `R2_XCAPTURE_PATH_A_FOUR_POINT_RESULT_20261129.md` from commit `834f8e67`.
 - HiFi-UMI: `R2_HIFI_UMI_2K_DATA_QUALITY_REFRESH_20261129.md` from commit
   `1067bc28`.
 - RoboCasa official sources: [dataset overview](https://robocasa.ai/docs/build/html/datasets/datasets_overview.html),
