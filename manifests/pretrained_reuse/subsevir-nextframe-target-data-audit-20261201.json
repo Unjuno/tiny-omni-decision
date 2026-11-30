@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "status": "complete_data_only_train_split_diagnostic",
+  "source_commit": "772b41c028a76a2f6615b8def4e956a7548dba43",
+  "report": "docs/pretrained_reuse/R2_SUBSEVIR_NEXTFRAME_TARGET_DATA_AUDIT_20261201.md",
+  "code": {
+    "script": "scripts/pretrained_reuse/audit_subsevir_nextframe_targets.py",
+    "script_sha256": "cd23cc907082e2d80fd255498a7cb7518d161928c87f97790075437c3657f21b",
+    "tests": "tests/test_audit_subsevir_nextframe_targets.py",
+    "tests_sha256": "6ae25a8ca56447f04266449be0b1f20f857256d72afe7fd1d77f0bba277292fa",
+    "test_command": "python -m pytest tests/test_audit_subsevir_nextframe_targets.py -q",
+    "test_result": "2 passed",
+    "ruff_command": "python -m ruff check scripts/pretrained_reuse/audit_subsevir_nextframe_targets.py tests/test_audit_subsevir_nextframe_targets.py",
+    "ruff_result": "All checks passed"
+  },
+  "data": {
+    "zarr_path": "C:/CodexArtifacts/pretrained-reuse-r2-active/sub-sevir-train.zarr",
+    "zarr_metadata_sha256": "cdcef87021e848a08f661e7caa30abb7a31810d7326f7c9a286c468d0523101a",
+    "shape": [60000, 48, 48, 4],
+    "channels": ["ir069", "ir107", "vil", "vis"],
+    "split_path": "C:/CodexArtifacts/pretrained-reuse-r2-active/sevir-catalog-split-overlap-20261201-attempt-01/source-group-split-attempt-02.json",
+    "split_sha256": "2efe68a530b9a1a1ef3b6bf6aef4edd913f0f36af9f1d34cf898ac414b9092a7",
+    "source_task_manifest_path": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-patha-manifest-seed17-v1.json",
+    "source_task_manifest_sha256": "3adcaf1713a562772ff44ba0bbf15533c411eb187699b96d0764139745e46b4b",
+    "train_sample_id_sha256_newline_delimited": "0b088742707a23c8c2b61867dfae54365f7e8cf952a5ae4e7effb73a119c255a",
+    "train_windows": 9032,
+    "unique_target_rows": 9032,
+    "events": 2265,
+    "source_groups": 1675,
+    "validation_or_sealed_audit_feature_rows_read": false,
+    "label_arrays_read": false,
+    "task_labels_or_predictions_read": false,
+    "source_task_manifest_content_parsed": false
+  },
+  "protocol": {
+    "comparators": {
+      "persistence": "x[t+1] = x[t]",
+      "linear_extrapolation": "x[t+1] = 2*x[t] - x[t-1], no clipping"
+    },
+    "metric": "per-frame mean absolute error over finite stored channel pixels; average within source group, then macro average over groups",
+    "bootstrap": {
+      "unit": "source group",
+      "replicates": 5000,
+      "seed": 17,
+      "interval": "paired percentile 95%",
+      "reported_delta": "linear extrapolation MAE minus persistence MAE; positive favors persistence"
+    },
+    "gpu_used": false,
+    "model_loaded": false,
+    "model_trained": false
+  },
+  "execution": {
+    "environment": {
+      "python": "3.11.16",
+      "numpy": "2.1.3",
+      "zarr": "2.18.7",
+      "numcodecs": "0.15.1",
+      "blosc_threads": 1,
+      "device": "CPU"
+    },
+    "initial_pass_wall_seconds": 61.0,
+    "validated_replay": "completed; exact per-channel metric and bootstrap equality; exact duration not captured",
+    "cloud_compute_cost": 0
+  },
+  "result": {
+    "validated_result_path": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-nextframe-target-audit-20261201-attempt-01/results-validated.json",
+    "validated_result_sha256": "e9e46df23a43f256336b4e625822231666f36e88376079d0aa05774c83587e53",
+    "initial_result_path": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-nextframe-target-audit-20261201-attempt-01/results.json",
+    "initial_result_sha256": "3e895f4d4f651d1dc961ffe583d301813285a2e02590cf2aa5f0a3a174a67d21",
+    "per_channel": {
+      "ir069": {
+        "persistence_group_macro_mae": 0.07399125069239486,
+        "linear_extrapolation_group_macro_mae": 0.09574812151709917,
+        "linear_minus_persistence_mae": 0.021756870824704313,
+        "paired_group_bootstrap_95_ci": [0.01978093785376491, 0.02396984875513964],
+        "exactly_persistent_pixel_fraction": 0.01904032575533904,
+        "finite_pixel_fraction": 1.0
+      },
+      "ir107": {
+        "persistence_group_macro_mae": 0.0828311541482343,
+        "linear_extrapolation_group_macro_mae": 0.10458562730444668,
+        "linear_minus_persistence_mae": 0.02175447315621239,
+        "paired_group_bootstrap_95_ci": [0.020485071257070043, 0.023070859270083417],
+        "exactly_persistent_pixel_fraction": 0.010147994245768134,
+        "finite_pixel_fraction": 1.0
+      },
+      "vil": {
+        "persistence_group_macro_mae": 0.06969572434629093,
+        "linear_extrapolation_group_macro_mae": 0.10330928456543607,
+        "linear_minus_persistence_mae": 0.033613560219145154,
+        "paired_group_bootstrap_95_ci": [0.031176202720805127, 0.036017855466403396],
+        "exactly_persistent_pixel_fraction": 0.682529295913911,
+        "finite_pixel_fraction": 1.0
+      },
+      "vis": {
+        "persistence_group_macro_mae": 0.08412570805665577,
+        "linear_extrapolation_group_macro_mae": 0.1274741477222414,
+        "linear_minus_persistence_mae": 0.04334843966558563,
+        "paired_group_bootstrap_95_ci": [0.04057925057548659, 0.04627404439578261],
+        "exactly_persistent_pixel_fraction": 0.11428731793130598,
+        "finite_pixel_fraction": 1.0
+      }
+    },
+    "interpretation_limit": "data-only baseline diagnostic; not evidence for/against learned latent prediction, multimodal quality, or product performance"
+  }
+}
