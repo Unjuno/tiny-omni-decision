@@ -273,3 +273,30 @@ flags are captured in the external
 review trace, not an adjudicated label set. The external attempt-02 result,
 hashes, session overlap, and environment counts are summarized in the [RSS
 payload audit manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
+
+## Third bounded sample — 2026-11-30
+
+A third sample used seed 43 and selected eight trajectories per RSS environment
+(32 total). All 32 had distinct collection sessions and normalized instruction
+hashes within the sample. The sample passed CRC, restricted-pickle structure,
+finite 7D state/action, timestamp, observation/action alignment, and 96/96
+selected-image decode checks. It overlaps earlier samples (10 sessions with
+attempt 01 and 12 with attempt 02), so the 84 sampled episode selections are
+not 84 independent episodes.
+
+The sample contains 27 episodes with two non-confidence instruction lines and
+five with one task line plus confidence metadata. Visual/text screening flagged
+four pairs for adjudication because candidate lines name materially different
+objects or actions: `rss-009` (towel vs. kadai), `rss-011` (spoon vs. green
+spatula), `rss-025` (pan vs. pot), and `rss-028` (spatula vs. spoon). Sparse
+first/middle/last frames cannot prove which instruction matches the complete
+action sequence. These are possible annotation conflicts, not confirmed label
+errors or a prevalence estimate. The external review sheets and payload hashes
+are recorded in the [sample manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
+
+Across the three draws, 61 distinct collection sessions were screened from 84
+episode selections. The overlap means these draws are not independent. The
+repeated multiple-line instruction issue is enough to keep RSS supervised
+fitting on hold pending per-line adjudication against full trajectories and a
+session-grouped split. No model was trained; no validation or sealed audit was
+opened.

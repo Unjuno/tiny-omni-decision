@@ -134,5 +134,38 @@
     "rows": 52,
     "possible_conflicts_flagged": 4,
     "interpretation": "Qualitative sparse-frame screening, not an error prevalence estimate or ground-truth success annotation."
+  },
+  "third_sample": {
+    "seed": 43,
+    "episodes": 32,
+    "per_environment": 8,
+    "unique_sessions": 32,
+    "unique_normalized_instruction_hashes": 32,
+    "overlap_with_attempt_01_sessions": 10,
+    "overlap_with_attempt_02_sessions": 12,
+    "environment_episode_counts": {
+      "tabletop_dark_wood": 8,
+      "toykitchen2": 8,
+      "toykitchen6": 8,
+      "toykitchen7": 8
+    },
+    "two_nonconfidence_instruction_lines": 27,
+    "one_nonconfidence_instruction_plus_confidence_metadata": 5,
+    "payloads": "obs_dict.pkl, policy_out.pkl, lang.txt, indexed first/middle/last frames",
+    "compressed_payload_bytes": 10708116,
+    "uncompressed_payload_bytes": 11330835,
+    "structural_status": "32/32 trajectory validation passed; 96/96 selected images decoded at 640x480",
+    "candidate_text_disagreement_examples_requiring_adjudication": [
+      {"sample_id": "rss-009", "difference": "towel placement versus moving a kadai near a yellow cloth"},
+      {"sample_id": "rss-011", "difference": "spoon moved to another side versus green spatula positioned above a pot"},
+      {"sample_id": "rss-025", "difference": "pan moved left versus pot placed left of spoon"},
+      {"sample_id": "rss-028", "difference": "spatula moved to a table corner versus spoon moved to the front-right"}
+    ],
+    "interpretation": "Textually divergent candidate instructions are flagged for human adjudication. Sparse first/middle/last frames do not establish which line, if either, matches the complete action sequence; these are not confirmed error labels or prevalence estimates.",
+    "sample_audit_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\sample-audit.json",
+    "sample_audit_sha256": "4613ecac1d949edcfb170eb48e762cbd7081f4794e8bbcd8b2060594ab68ad8f",
+    "sample_plan_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\sample-plan.json",
+    "sample_plan_sha256": "0fac415fe67e04094f8b848732ba3b18258744da9e7c1bdcfefbd22b79195edd",
+    "review_sheets_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\review-sheets"
   }
 }
