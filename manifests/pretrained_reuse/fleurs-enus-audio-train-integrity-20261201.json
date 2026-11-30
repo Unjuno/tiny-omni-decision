@@ -1,0 +1,31 @@
+{
+  "archive_bytes": 1380572241,
+  "archive_path_in_source": "data/en_us/audio/train.tar.gz",
+  "archive_sha256": "5f4491948c2bd29ac00f4b8afae2378f0a1dcdde4041b5cd284a80dff01fa9f5",
+  "audio_data_bytes_total": 1725881600,
+  "audio_duration_seconds_total": 26966.9,
+  "audio_rows": 2602,
+  "auditor_sha256": "c2554825e7090c8b797d5597b3f6e6f1af1d74598dc5b5286ff6c5600803afe4",
+  "dataset": "google/fleurs",
+  "exact_duplicate_pcm_payloads": 0,
+  "metadata_tsv_sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+  "missing_or_extra_members": 0,
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "sample_frames_total": 431470400,
+  "schema_version": 1,
+  "split": "train",
+  "test_split_downloaded_or_read": false,
+  "wav_header_formats": {
+    "format_3_ch1_32bit": 2602
+  },
+  "wav_members": 2602,
+  "waveform_samples_decoded": true,
+  "waveform_summary": {
+    "clips_with_nonfinite_samples": 0,
+    "clips_with_only_zero_samples": 0,
+    "maximum_sample": 1.0,
+    "minimum_sample": -1.0,
+    "samples": 431470400,
+    "samples_with_absolute_value_at_least_one": 4943
+  }
+}
