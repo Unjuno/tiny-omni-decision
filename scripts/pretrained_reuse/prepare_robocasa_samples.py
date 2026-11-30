@@ -69,12 +69,42 @@ def _episode_table(archive: tarfile.TarFile, task: str, episode_index: int) -> d
     return rows
 
 
+def resolve_stage_label(
+    stage_values: list[Any] | None,
+    stage_name_values: list[Any] | None,
+    query: int,
+    task_map: dict[int, str],
+    stage_names_by_id: dict[int, str],
+    *,
+    enabled: bool,
+) -> tuple[int | None, str | None]:
+    """Resolve an optional source-local stage ID for a sampled frame."""
+    if not enabled:
+        return None, None
+    stage_id = None
+    stage_name = None
+    if stage_values is not None and stage_values[query] is not None:
+        stage_id = int(stage_values[query])
+        if stage_id not in task_map:
+            raise ValueError(f"stage ID missing from task map: {stage_id}")
+        stage_name = task_map[stage_id]
+        previous = stage_names_by_id.setdefault(stage_id, stage_name)
+        if previous != stage_name:
+            raise ValueError(f"stage ID collision: {stage_id}")
+    if stage_name_values is not None and stage_name_values[query] is not None:
+        subtask_name_id = int(stage_name_values[query])
+        if subtask_name_id not in task_map:
+            raise ValueError("subtask-name ID missing from task map")
+    return stage_id, stage_name
+
+
 def prepare_samples(
     archives: list[tuple[str, Path]],
     manifest_path: Path,
     output_dir: Path,
     *,
     stage_label_origin: str = "simulator-derived; masked when absent",
+    include_stage_labels: bool = True,
 ) -> dict[str, Any]:
     if output_dir.exists():
         raise FileExistsError(output_dir)
@@ -127,22 +157,14 @@ def prepare_samples(
                 stage_name_values = rows.get("annotation.human.subtask_name")
                 query_specs = sample_query_frames(len(states))
                 for query, history, future in query_specs:
-                    stage_id = None
-                    stage_name = None
-                    if stage_values is not None and stage_values[query] is not None:
-                        stage_id = int(stage_values[query])
-                        if stage_id not in task_map:
-                            raise ValueError(
-                                f"stage ID missing from task map: {task}/{episode_index}"
-                            )
-                        stage_name = task_map[stage_id]
-                        previous = stage_names_by_id.setdefault(stage_id, stage_name)
-                        if previous != stage_name:
-                            raise ValueError(f"stage ID collision: {stage_id}")
-                    if stage_name_values is not None and stage_name_values[query] is not None:
-                        subtask_name_id = int(stage_name_values[query])
-                        if subtask_name_id not in task_map:
-                            raise ValueError("subtask-name ID missing from task map")
+                    stage_id, stage_name = resolve_stage_label(
+                        stage_values,
+                        stage_name_values,
+                        query,
+                        task_map,
+                        stage_names_by_id,
+                        enabled=include_stage_labels,
+                    )
                     arrays["video_frame_indices"].append(history)
                     arrays["state_sequences"].append(states[list(history)])
                     arrays["action_targets"].append(actions[query])
@@ -183,6 +205,11 @@ def prepare_samples(
         raise ValueError("validation contains a stage label absent from train")
     if not records:
         raise ValueError("no temporal examples were generated")
+    effective_stage_label_origin = (
+        stage_label_origin
+        if include_stage_labels
+        else "disabled for this corpus; stage targets are not part of the task"
+    )
 
     output_dir.mkdir(parents=True)
     np.savez_compressed(
@@ -213,7 +240,8 @@ def prepare_samples(
         "validation_samples": sum(row["split"] == "validation" for row in records),
         "target_samples": sum(row["split"] == "target" for row in records),
         "stage_vocabulary_train_only": stage_vocab,
-        "stage_label_origin": stage_label_origin,
+        "stage_label_origin": effective_stage_label_origin,
+        "stage_labels_included": include_stage_labels,
         "sampling_without_replacement": True,
     }
     (output_dir / "config.json").write_text(
@@ -227,6 +255,11 @@ def main() -> None:
     parser.add_argument("--archive", action="append", required=True, metavar="TASK=PATH")
     parser.add_argument("--split-manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--disable-stage-labels",
+        action="store_true",
+        help="Ignore source-local stage IDs when stage labels are not part of the task.",
+    )
     args = parser.parse_args()
     archives = []
     for item in args.archive:
@@ -234,7 +267,12 @@ def main() -> None:
         if not separator or not task or not raw_path:
             parser.error("--archive values must have the form TASK=PATH")
         archives.append((task, Path(raw_path)))
-    config = prepare_samples(archives, args.split_manifest, args.output)
+    config = prepare_samples(
+        archives,
+        args.split_manifest,
+        args.output,
+        include_stage_labels=not args.disable_stage_labels,
+    )
     print(
         json.dumps(
             {key: config[key] for key in ("samples", "train_samples", "validation_samples")},
