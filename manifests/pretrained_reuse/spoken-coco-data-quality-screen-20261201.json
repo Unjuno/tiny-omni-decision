@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "audit_id": "spoken-coco-data-quality-screen-20261201",
+  "date": "2026-12-01",
+  "status": "REVIEW_NOT_ADMITTED",
+  "audit_scope": "official source metadata, license statements, task fit, and local capacity only",
+  "payload_opened": false,
+  "annotations_opened": false,
+  "media_opened": false,
+  "model_or_gpu_used": false,
+  "sources": [
+    {
+      "dataset_id": "MIT-SLS/SpokenCOCO",
+      "source_revision": "official SLS catalog page accessed 2026-12-01; release described as the Hsu et al. 2020 corpus",
+      "upstream_url": "https://sls.csail.mit.edu/downloads/placesaudio/",
+      "license_statement": "CC-BY-SA per MIT SLS catalog",
+      "scale": "approximately 600000 recordings; 64 GB compressed per official download page",
+      "task_fit": "narrow spoken-caption to image matching; not multi-target action/future supervision",
+      "grouping_requirements": ["image_id", "normalized_caption", "speaker"],
+      "disposition": "NOT_ADMITTED_LICENSE_AND_IMAGE_RIGHTS_AND_TASK_SCOPE_AND_STORAGE_GATES"
+    },
+    {
+      "dataset_id": "SPEECH-COCO/Havard-2017",
+      "source_revision": "Zenodo record 4282267 version v1; author repository HEAD 7849347dbf6b84560084a4f5cccb1b2fc6c6f92b",
+      "upstream_url": "https://zenodo.org/records/4282267",
+      "license_statement": "CC-BY-4.0 on Zenodo and author repository; separate MIT SLS corpus listing says CC-BY-SA for listed corpora and scope reconciliation is unresolved",
+      "scale": "616767 captions; approximately 75 GB decompressed",
+      "audio_provenance": "Voxygen TTS, 8 voices, tempo variants, approximately 30 percent caption text modified with disfluencies",
+      "task_fit": "narrow synthetic-speech to image matching; not multi-target action/future supervision",
+      "grouping_requirements": ["image_id", "normalized_caption", "speaker_or_voice"],
+      "disposition": "NOT_ADMITTED_LICENSE_SCOPE_AND_IMAGE_RIGHTS_AND_TASK_SCOPE_AND_STORAGE_GATES"
+    },
+    {
+      "dataset_id": "MS-COCO-images",
+      "source_revision": "official terms page accessed 2026-12-01",
+      "upstream_url": "https://cocodataset.org/dataset/termsofuse.htm",
+      "license_statement": "annotations CC-BY-4.0; images subject to Flickr terms and per-image rights were not audited",
+      "disposition": "NOT_CLEARED_FOR_PAIRED_IMAGE_USE"
+    },
+    {
+      "dataset_id": "Spoken-ObjectNet",
+      "source_revision": "official SLS and ObjectNet pages accessed 2026-12-01",
+      "upstream_url": "https://sls.csail.mit.edu/downloads/son/index.cgi",
+      "license_statement": "audio CC-BY-SA; image license prohibits model parameter tuning",
+      "scale": "184 GB ObjectNet image archive",
+      "disposition": "NOT_A_TRAINING_FALLBACK"
+    }
+  ],
+  "local_snapshot": {
+    "c_free_bytes": 15729254400,
+    "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "gpu_memory_used_mib": 8259,
+    "gpu_memory_total_mib": 16384,
+    "gpu_utilization_percent": 66,
+    "process_intervention": false
+  },
+  "conclusion": "No candidate in this screen passes all product-directed source, rights, task-quality, and local-storage gates. Do not download or fit. Seek synchronized multi-target data whose labels describe the same episode and can be split by independent source groups.",
+  "report": "docs/pretrained_reuse/R2_SPOKEN_COCO_DATA_QUALITY_SCREEN_20261201.md"
+}
