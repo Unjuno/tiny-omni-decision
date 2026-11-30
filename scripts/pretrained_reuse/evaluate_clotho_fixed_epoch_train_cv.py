@@ -9,27 +9,20 @@ The result is internal development evidence, not a fresh holdout.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-import torch
-
-from scripts.pretrained_reuse.fit_clotho_soft_vote_train_cv import (
-    BOOTSTRAP_REPLICATES,
-    HIDDEN_SIZE,
-    SEED,
-    binary_metrics,
-    cluster_bootstrap_deltas,
-    load_train_only,
-    normalize_candidate_features,
-    sha256_bytes,
-)
-from tiny_omni_decision.decision import FrozenFeatureCandidateScorer
 
 ARMS = ("hard_majority", "soft_vote")
+SEED = 17
+
+
+def sha256_bytes(value: bytes) -> str:
+    return hashlib.sha256(value).hexdigest()
 
 
 def load_saved_fold_ids(rows: list[dict[str, Any]], payload: list[dict[str, Any]]) -> list[int]:
@@ -86,6 +79,8 @@ def validate_fixed_run(
 
 
 def _metrics(rows: list[dict[str, Any]], probabilities: np.ndarray) -> dict[str, Any]:
+    from scripts.pretrained_reuse.fit_clotho_soft_vote_train_cv import binary_metrics
+
     target = np.asarray([int(row["target"]) for row in rows], dtype=np.int64)
     vote_fraction = np.asarray([float(row["yes_vote_fraction"]) for row in rows], dtype=np.float64)
     metrics = binary_metrics(target, probabilities)
@@ -115,6 +110,17 @@ def evaluate_fixed_epoch(
 ) -> dict[str, Any]:
     if output_dir.exists():
         raise FileExistsError(f"refusing to overwrite existing result directory: {output_dir}")
+    import torch
+
+    from scripts.pretrained_reuse.fit_clotho_soft_vote_train_cv import (
+        BOOTSTRAP_REPLICATES,
+        HIDDEN_SIZE,
+        cluster_bootstrap_deltas,
+        load_train_only,
+        normalize_candidate_features,
+    )
+    from tiny_omni_decision.decision import FrozenFeatureCandidateScorer
+
     torch.set_num_threads(4)
     started = time.perf_counter()
     rows, features, provenance = load_train_only(train_json, text_feature_dir, audio_feature_dir)
