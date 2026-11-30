@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import pyarrow.parquet as pq
 
 CONTEXT_INDICES = (-60, -40, -20, 0)
 QUERY_STEP = 20
@@ -50,6 +49,8 @@ def _load_task_map(archive: tarfile.TarFile) -> dict[int, str]:
 
 
 def _episode_table(archive: tarfile.TarFile, task: str, episode_index: int) -> dict[str, Any]:
+    import pyarrow.parquet as pq
+
     member_name = f"lerobot/data/chunk-000/episode_{episode_index:06d}.parquet"
     stream = archive.extractfile(member_name)
     if stream is None:
