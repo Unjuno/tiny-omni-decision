@@ -116,5 +116,10 @@
       "attempt-02/rss-029"
     ],
     "interpretation": "Qualitative, seed-based source screen only. These flagged examples demonstrate label ambiguity but do not estimate the archive-wide error rate."
+  },
+  "official_description_vs_converter": {
+    "official_project_description": "Each trajectory is labeled with a natural-language instruction.",
+    "pinned_converter_behavior": "Removes lines containing confidence and stores every remaining lang.txt line as a language list.",
+    "interpretation": "Format/description ambiguity; no line-level provenance or equivalence check exists in this converter."
   }
 }
