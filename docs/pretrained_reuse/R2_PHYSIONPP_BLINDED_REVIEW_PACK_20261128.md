@@ -50,3 +50,18 @@ use the CSV template, judge left and right independently, and mark occluded or
 ambiguous cases as uncertain. The paired sample is train-only and previously
 observed; it cannot support blind model-quality claims or replace an
 independent dataset audit.
+
+### Read-only status recheck — 2026-11-30
+
+The designated attempt-02 `images/annotation-template.csv` still has 75 rows
+and zero completed fields. Its SHA-256 remains
+`d0b4bc70021ddd84c31fad121ccc5d0db9efd3b05b4be18dd6af1cb409c80c59`; its last
+write time is 2026-11-28 13:30:41 JST. The review-pack report SHA-256 remains
+`758761cbd9dac2ae12526f4c8be228bed1409d72ad03ec89b48ab164039aa570`.
+The separate attempt-01 observability card response file also has 75 rows and
+zero completed judgments (SHA-256
+`882432f4397fcae5b2176e7b31a096e354d7342acae4c5b643e55e1e9d8b4981`). These
+are separate review instruments; neither is a second independent reviewer
+response for attempt 02. No private answer key was opened. The two-reviewer
+gate therefore remains unmet, and the frozen Physion++ training subset is not
+cleared for another model fit by this review.
