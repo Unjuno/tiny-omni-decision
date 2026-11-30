@@ -148,6 +148,25 @@
     "lexical_length_hard": 120,
     "random": 118
   },
+  "fleurs_train_group_inventory": {
+    "attempt07_manifest_sha256": "9c1d215a6ea8c72dd34ed37340a209da430e5037fd911ba39f3c4551539ad68e",
+    "conclusion": "all pinned English train source groups are already assigned to prior fit or exposed dev candidate pools; no fresh train-sourced group remains",
+    "dataset": "google/fleurs en_us train",
+    "oov_manifest_sha256": "0271771f82cdcaf981d407b9eede505275129c9e8d0c59ef6174cb1a20d63529",
+    "pool_counts": {
+      "0:dev_negative_group_ids_held_out_from_fit": 210,
+      "0:train_fit_target_and_negative_group_ids": 853,
+      "1:dev_previously_unused_oov_group_ids": 197,
+      "1:train_previously_unused_oov_group_ids": 216,
+      "1:train_prior_fit_candidate_group_ids": 853
+    },
+    "pool_ids_outside_pinned_train_tsv": 0,
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "train_tsv_sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+    "unallocated_train_sentence_ids": 0,
+    "union_of_fit_and_dev_candidate_source_pools": 1476,
+    "unique_train_sentence_ids": 1476
+  },
   "group_level_metrics": {
     "joint": {
       "lexical_length_hard": {

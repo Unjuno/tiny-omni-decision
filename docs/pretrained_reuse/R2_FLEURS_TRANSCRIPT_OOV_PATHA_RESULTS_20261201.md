@@ -59,6 +59,18 @@ reusable CPU code and tests are in
 SHA-256 `82b549c7b128685e792eff6870d596e27a6beed105d748434c8e4dfc4fe27a34`
 against parent commit `3a00890041064154badb99902743dd67776443db`.
 
+The source-group inventory also shows that no untouched English FLEURS train
+group remains for another split: the union of the original attempt-07 fit and
+dev-candidate pools with the OOV extension pools is exactly the 1,476 sentence
+IDs in the pinned train TSV (zero missing, zero outside). The current train
+TSV SHA-256 is `3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852`.
+The pool manifests are pinned at
+`9c1d215a6ea8c72dd34ed37340a209da430e5037fd911ba39f3c4551539ad68e` and
+`0271771f82cdcaf981d407b9eede505275129c9e8d0c59ef6174cb1a20d63529`.
+Consequently, do not carve another “fresh” validation cohort out of this train
+split. The official FLEURS dev split is a separate 150-group source but its
+metadata was already inspected; it is not a sealed audit.
+
 ## Selected and reference results
 
 Every row is sentence-group averaged over 109 exposed development groups;

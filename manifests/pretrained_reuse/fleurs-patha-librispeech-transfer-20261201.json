@@ -1,0 +1,356 @@
+{
+  "cloud_cost_usd": 0,
+  "evaluation_report_sha256": "d820029b9aad32e2638b062b041058008a0257fc1b5e6ecc444456e7f9ecc9e6",
+  "evaluator_sha256": "74d787f1722979b40ab6f9e1f121cea6362ec50c7746a18b8474877bf4b4bc79",
+  "execution": {
+    "audio_feature_extraction": {
+      "encoded_chunks": 1938,
+      "pooling": "Whisper encoder token mean per <=30s chunk, duration-weighted across chunks",
+      "recordings": 1938,
+      "seconds": 41.813626300005126
+    },
+    "av": "18.1.0",
+    "checkpoint_updated": false,
+    "cohort": {
+      "chapters": 97,
+      "examples": 1938,
+      "ordered_sample_id_sha256": "709687d926f46907a3c5d447d8921b51cb8f1188163f25fd777b11dfae34384c",
+      "speakers": 40,
+      "unique_audio": 1938
+    },
+    "cuda_runtime": "12.4",
+    "device": "cuda",
+    "encoders": {
+      "audio_parameters": 37760640,
+      "audio_revision": "openai/whisper-tiny@169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "text_parameters": 17389824,
+      "text_revision": "sentence-transformers/paraphrase-MiniLM-L3-v2@4ca70771034acceecb2e72475f72050fcdde4ddc"
+    },
+    "finished_utc": "2026-11-30T21:18:31.614551+00:00",
+    "official_librispeech_test_accessed": false,
+    "peak_vram_bytes": 377683968,
+    "python": "3.11.9",
+    "sealed_audit_accessed": false,
+    "started_utc": "2026-11-30T21:17:27.136577+00:00",
+    "text_feature_extraction": {
+      "max_tokens": 64,
+      "pooling": "attention-mask mean of final MiniLM token states",
+      "texts_over_64_tokens": 0,
+      "unique_texts": 1986
+    },
+    "torch": "2.6.0+cu124",
+    "training_performed": false,
+    "transformers": "5.6.2",
+    "wall_seconds": 64.48881609999808
+  },
+  "input_sha256": {
+    "archive": "76f87d090650617fca0cac8f88b9416e0ebf80350acb97b343a85fa903728ab3",
+    "bundle_manifest": "574640d88d6ddbbdb2d12f2466a248ce13c8d9eb3ac542d099b2f08981b690f4",
+    "examples": "1f17d86a15faecc3ba3e13cd406dfd0119ef17850d1a7206956a70f4eb801923",
+    "new_joint_checkpoint": "fddc4d8a5c1e95e8061d20ce410926758d64ae3d2636785e19cdb8db7cdc87d4",
+    "new_text_only_checkpoint": "b82fc58b1294ca64a792e2047b5215d01c6765e46e04800f885209d18dd83bdc",
+    "old_joint_checkpoint": "34670a31b5a204636b97b367b8c0c6fc5c4358925a5a34af6eeb24717853375f"
+  },
+  "local_artifacts": {
+    "evaluation_dir": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\fleurs-patha-librispeech-transfer-20261201-attempt-01",
+    "paired_analysis": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\fleurs-patha-librispeech-transfer-20261201-attempt-01-posthoc\\paired-analysis.json"
+  },
+  "metrics": {
+    "oov_joint_selected": {
+      "hard_distractors": {
+        "accuracy": 0.4411764705882353,
+        "brier": 0.7980636896971486,
+        "ece_15": 0.27490698102519484,
+        "mean_confidence": 0.7160394458240523,
+        "n": 1938,
+        "nll": 1.7097644684314346
+      },
+      "random_distractors": {
+        "accuracy": 0.4674922600619195,
+        "brier": 0.7640236730985923,
+        "ece_15": 0.2763681705306804,
+        "mean_confidence": 0.7438604305925999,
+        "n": 1938,
+        "nll": 1.6301413209528128
+      }
+    },
+    "oov_joint_zero_audio": {
+      "hard_distractors": {
+        "accuracy": 0.2770897832817337,
+        "brier": 0.9715310701721197,
+        "ece_15": 0.35410870165709246,
+        "mean_confidence": 0.6311984849388262,
+        "n": 1938,
+        "nll": 2.0295979074048955
+      },
+      "random_distractors": {
+        "accuracy": 0.2631578947368421,
+        "brier": 1.0289062514500047,
+        "ece_15": 0.4043835729852673,
+        "mean_confidence": 0.6649988905533425,
+        "n": 1938,
+        "nll": 2.3255469223903256
+      }
+    },
+    "oov_text_only_selected": {
+      "hard_distractors": {
+        "accuracy": 0.24561403508771928,
+        "brier": 0.749898344076512,
+        "ece_15": 0.00987267258920166,
+        "mean_confidence": 0.255486707676921,
+        "n": 1938,
+        "nll": 1.3860849758206861
+      },
+      "random_distractors": {
+        "accuracy": 0.24974200206398348,
+        "brier": 0.7500845149682429,
+        "ece_15": 0.005925693502121049,
+        "mean_confidence": 0.2556676955661045,
+        "n": 1938,
+        "nll": 1.3864612912916208
+      }
+    },
+    "prior_joint_reference": {
+      "hard_distractors": {
+        "accuracy": 0.39009287925696595,
+        "brier": 0.8876908398419529,
+        "ece_15": 0.3417471083817221,
+        "mean_confidence": 0.7317007473440239,
+        "n": 1938,
+        "nll": 1.980924081296466
+      },
+      "random_distractors": {
+        "accuracy": 0.46181630546955627,
+        "brier": 0.7923268754296489,
+        "ece_15": 0.29081657224395324,
+        "mean_confidence": 0.7525203133269114,
+        "n": 1938,
+        "nll": 1.726743222390134
+      }
+    }
+  },
+  "paired_analysis_sha256": "f05551f965b57cfdd1cfca98194267b0fd59994c1f8f1bfc71249d83f323e565",
+  "paired_speaker_bootstrap": {
+    "new_joint_minus_prior_joint": {
+      "hard_distractors": {
+        "clusters": 40,
+        "left_minus_right": {
+          "accuracy": 0.05108359133126933,
+          "brier": -0.08962715014480427,
+          "ece_15": -0.06684012735652728,
+          "nll": -0.2711596128650313
+        },
+        "limitation": "Distractor text reused across target speakers may induce residual dependence.",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.024269161654229154,
+            0.07576694661654974
+          ],
+          "brier": [
+            -0.12611105107585147,
+            -0.052507975067664255
+          ],
+          "ece_15": [
+            -0.09049009705478334,
+            -0.040654486217258874
+          ],
+          "nll": [
+            -0.3752378035801677,
+            -0.17056557318340518
+          ]
+        },
+        "replicates": 2000,
+        "resampling_unit": "target speaker, paired sample IDs",
+        "seed": 17
+      },
+      "random_distractors": {
+        "clusters": 40,
+        "left_minus_right": {
+          "accuracy": 0.005675954592363253,
+          "brier": -0.028303202331056543,
+          "ece_15": -0.01444840171327283,
+          "nll": -0.09660190143732117
+        },
+        "limitation": "Distractor text reused across target speakers may induce residual dependence.",
+        "percentile_95_ci": {
+          "accuracy": [
+            -0.025141329433635916,
+            0.035919814691067815
+          ],
+          "brier": [
+            -0.07080995935691692,
+            0.016248900169855057
+          ],
+          "ece_15": [
+            -0.04229723213365271,
+            0.014735543771340186
+          ],
+          "nll": [
+            -0.19614486926194513,
+            0.0010256380187184683
+          ]
+        },
+        "replicates": 2000,
+        "resampling_unit": "target speaker, paired sample IDs",
+        "seed": 17
+      }
+    },
+    "new_joint_minus_text_only": {
+      "hard_distractors": {
+        "clusters": 40,
+        "left_minus_right": {
+          "accuracy": 0.195562435500516,
+          "brier": 0.04816534562063657,
+          "ece_15": 0.2650343084359932,
+          "nll": 0.32367949261074846
+        },
+        "limitation": "Distractor text reused across target speakers may induce residual dependence.",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.15534096477187354,
+            0.23533637102532032
+          ],
+          "brier": [
+            0.003916475891834964,
+            0.09274816058877461
+          ],
+          "ece_15": [
+            0.22656532075555372,
+            0.2975819358276664
+          ],
+          "nll": [
+            0.19949069958625928,
+            0.4512194545268934
+          ]
+        },
+        "replicates": 2000,
+        "resampling_unit": "target speaker, paired sample IDs",
+        "seed": 17
+      },
+      "random_distractors": {
+        "clusters": 40,
+        "left_minus_right": {
+          "accuracy": 0.21775025799793604,
+          "brier": 0.013939158130349405,
+          "ece_15": 0.2704424770285594,
+          "nll": 0.24368002966119207
+        },
+        "limitation": "Distractor text reused across target speakers may induce residual dependence.",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.18152409088780103,
+            0.2525924124886087
+          ],
+          "brier": [
+            -0.028831356960134467,
+            0.05477394207155867
+          ],
+          "ece_15": [
+            0.23379844190074806,
+            0.29906172398379727
+          ],
+          "nll": [
+            0.13434519368298212,
+            0.3487021185202827
+          ]
+        },
+        "replicates": 2000,
+        "resampling_unit": "target speaker, paired sample IDs",
+        "seed": 17
+      }
+    },
+    "new_joint_minus_zero_audio": {
+      "hard_distractors": {
+        "clusters": 40,
+        "left_minus_right": {
+          "accuracy": 0.16408668730650156,
+          "brier": -0.17346738047497112,
+          "ece_15": -0.07920172063189762,
+          "nll": -0.31983343897346095
+        },
+        "limitation": "Distractor text reused across target speakers may induce residual dependence.",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.13541410017423436,
+            0.19135297837903634
+          ],
+          "brier": [
+            -0.21284016455480262,
+            -0.13362376691265343
+          ],
+          "ece_15": [
+            -0.10642110845084403,
+            -0.049036974526470246
+          ],
+          "nll": [
+            -0.4281268122646611,
+            -0.21378295427924096
+          ]
+        },
+        "replicates": 2000,
+        "resampling_unit": "target speaker, paired sample IDs",
+        "seed": 17
+      },
+      "random_distractors": {
+        "clusters": 40,
+        "left_minus_right": {
+          "accuracy": 0.20433436532507743,
+          "brier": -0.2648825783514124,
+          "ece_15": -0.12801540245458687,
+          "nll": -0.6954056014375127
+        },
+        "limitation": "Distractor text reused across target speakers may induce residual dependence.",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.17000302881233964,
+            0.2355385479948859
+          ],
+          "brier": [
+            -0.3046996777839552,
+            -0.22115625210120207
+          ],
+          "ece_15": [
+            -0.1575717653485076,
+            -0.09615583345408349
+          ],
+          "nll": [
+            -0.8213797562811876,
+            -0.5626067345380903
+          ]
+        },
+        "replicates": 2000,
+        "resampling_unit": "target speaker, paired sample IDs",
+        "seed": 17
+      }
+    }
+  },
+  "predictions_sha256": "7858a35561138fa513451c5bae7ad4bc13a036fd85d13376c655c0a3d08350b0",
+  "saved_prediction_analyzer_sha256": "4404eeacfd4458e4fb2cb865c6dc7e4a6cffca256c0df19d55871539bbb591ab",
+  "schema_version": 1,
+  "scope": "FLEURS Path A checkpoints evaluated once on exposed LibriSpeech dev-clean hard-negative task; no fitting/calibration/selection",
+  "source_commit_before_evaluation": "ec1af126ed898644954e4af008ad2daf1132f44d",
+  "source_train_exhaustion": {
+    "attempt07_manifest_sha256": "9c1d215a6ea8c72dd34ed37340a209da430e5037fd911ba39f3c4551539ad68e",
+    "conclusion": "all pinned English train source groups are already assigned to prior fit or exposed dev candidate pools; no fresh train-sourced group remains",
+    "dataset": "google/fleurs en_us train",
+    "oov_manifest_sha256": "0271771f82cdcaf981d407b9eede505275129c9e8d0c59ef6174cb1a20d63529",
+    "pool_counts": {
+      "0:dev_negative_group_ids_held_out_from_fit": 210,
+      "0:train_fit_target_and_negative_group_ids": 853,
+      "1:dev_previously_unused_oov_group_ids": 197,
+      "1:train_previously_unused_oov_group_ids": 216,
+      "1:train_prior_fit_candidate_group_ids": 853
+    },
+    "pool_ids_outside_pinned_train_tsv": 0,
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "train_tsv_sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+    "unallocated_train_sentence_ids": 0,
+    "union_of_fit_and_dev_candidate_source_pools": 1476,
+    "unique_train_sentence_ids": 1476
+  },
+  "status": "inference_only_cross_corpus_evaluation_complete",
+  "tests": {
+    "passed": 3,
+    "path": "tests/test_fleurs_patha_librispeech_transfer.py"
+  }
+}
