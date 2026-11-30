@@ -9,7 +9,7 @@
     "scripts/pretrained_reuse/fit_subsevir_source_grouped_patha.py": "cef6581781755e438561e6dc6e13ea13fef6f4e78fbce5b5269907e2b5289aaa",
     "tests/test_audit_subsevir_episode_overlap.py": "088a45ee2d49f49e6819fce9d2102dc43fe15dee02b645b2e6824b6091252433",
     "tests/test_build_subsevir_source_group_split.py": "4c5ede1a8a2533484ca2b26000c45afd135b22192eca80a1e9171c78e8c74db4",
-    "tests/test_fit_subsevir_source_grouped_patha.py": "84eba40690775cd9aa9889f338adee9eeb56e6ba75db04222cb51d13783fc2cc"
+    "tests/test_fit_subsevir_source_grouped_patha.py": "016b74fa1a7ca892633b970d17556e26e1d0a805088ba7d15cd08ec02fbb58a0"
   },
   "source_catalog": {
     "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/sevir-catalog-split-overlap-20261201-attempt-01/CATALOG.csv",
