@@ -145,6 +145,13 @@ sealed audit, or authorize model training.
   prohibited for leaderboard training. Keep this as `CANDIDATE_NOT_ADMITTED`
   pending manifest-only preflight; no archive was fetched. See
   [`R2_ROBOCASA_HUMAN_DEMO_DATA_SCREEN_20261130.md`](R2_ROBOCASA_HUMAN_DEMO_DATA_SCREEN_20261130.md).
+- The official 365 Sound Actions v2 source is now checksum- and vote-audited
+  from metadata only. It has 365 audio/video clips from one recordist, 31
+  three-way disagreements, publisher free-marginal kappa 0.46, and prior
+  published model selection on the full public set. Official media Range
+  probes returned 403. Keep it as a narrow development candidate, not a fresh
+  AV quality gate; no alternate download path or model run is justified. See
+  [`R2_SOUNDACTIONS_V2_SOURCE_PREFLIGHT_20261130.md`](R2_SOUNDACTIONS_V2_SOURCE_PREFLIGHT_20261130.md).
 
 ## Data-first next gate
 
@@ -197,6 +204,11 @@ sealed audit, or authorize model training.
   but was not listed as a CUDA compute process. Neither was touched. C: had
   18.45 GB free and D: 174.44 GB free. VizWiz review responses remained 0/60;
   Physion++ attempt-03 remained 0/75.
+- Rechecked again at 2026-11-30 22:04 JST before the follow-up metadata-only
+  work: the RTX 3080 reported 8,259/16,384 MiB and 67% utilization, with
+  Orbitune training PID `10056` / CUDA process PID `11000`. Both are outside
+  this repository and were left untouched. C: had 20.33 GB free and D: 202.87
+  GB. The SoundActions label audit and all tests in this turn ran CPU-only.
 - No sealed audit, VizWiz publisher validation/test labels, or private review
   key was opened. No dataset was downloaded in this review.
 
