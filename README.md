@@ -1,5 +1,12 @@
 # Tiny Omni Decision
 
+**2026-11-30 RoboCasa shared-branch pilot:** A frozen-feature, scene-grouped
+development comparison found shared cross-attention with action/future-state/
+stage outputs better than late fusion on selected validation, but auxiliary
+loss effects versus action-only were mixed and video ablation did not hurt.
+This three-task video+state+instruction action study is not evidence of broad
+multimodal quality. [Results and data limits](docs/pretrained_reuse/R2_ROBOCASA_SHARED_BRANCHES_RESULTS_20261130.md).
+
 **2026-10-25 CoGenT-B one-time audit:** A frozen image+question decision
 probe reached 57.90% Accuracy on 15,000 held-out CLEVR-CoGenT-B images and
 responded measurably to image content versus gray/shuffled controls. Results
