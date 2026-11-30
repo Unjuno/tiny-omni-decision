@@ -118,6 +118,77 @@ def _asset_chain_license(
     return bool(classes) and classes <= {"cc0", "cc-by"}, classes, seen
 
 
+def _source_identity_summary(group_rows: dict[str, list[dict]], assets: dict[str, dict]) -> dict:
+    """Summarize cross-contrast-group media identity links without emitting IDs."""
+    parent = {group_id: group_id for group_id in group_rows}
+
+    def find(group_id: str) -> str:
+        while parent[group_id] != group_id:
+            parent[group_id] = parent[parent[group_id]]
+            group_id = parent[group_id]
+        return group_id
+
+    def union(left: str, right: str) -> None:
+        left_root, right_root = find(left), find(right)
+        if left_root != right_root:
+            parent[right_root] = left_root
+
+    identity_groups: dict[str, dict[str, set[str]]] = {
+        key: defaultdict(set)
+        for key in (
+            "asset_id",
+            "original_recording_id",
+            "recording_group_id",
+            "sha256",
+            "pcm_sha256",
+        )
+    }
+    for group_id, rows in group_rows.items():
+        for row in rows:
+            for asset_id in row["asset_chain_ids"]:
+                asset = assets.get(asset_id)
+                if asset is None:
+                    continue
+                values = {
+                    "asset_id": asset_id,
+                    "original_recording_id": asset.get("original_recording_id"),
+                    "recording_group_id": asset.get("recording_group_id"),
+                    "sha256": asset.get("sha256"),
+                    "pcm_sha256": asset.get("pcm_sha256"),
+                }
+                for identity_type, value in values.items():
+                    if value:
+                        identity_groups[identity_type][str(value)].add(group_id)
+
+    shared_identity_counts: dict[str, dict[str, int]] = {}
+    groups_touched_by_identity: dict[str, int] = {}
+    for identity_type, identities in identity_groups.items():
+        shared = [groups for groups in identities.values() if len(groups) > 1]
+        touched = set().union(*shared) if shared else set()
+        shared_identity_counts[identity_type] = {
+            "distinct_identity_values": len(identities),
+            "identity_values_shared_across_groups": len(shared),
+        }
+        groups_touched_by_identity[identity_type] = len(touched)
+        for groups in shared:
+            ordered = sorted(groups)
+            for group_id in ordered[1:]:
+                union(ordered[0], group_id)
+
+    component_sizes: Counter[str] = Counter(find(group_id) for group_id in group_rows)
+    return {
+        "groups_touched_by_cross_group_identity": groups_touched_by_identity,
+        "identity_overlap_counts": shared_identity_counts,
+        "source_connected_components_after_identity_closure": len(component_sizes),
+        "largest_source_connected_component_groups": max(component_sizes.values(), default=0),
+        "independent_component_id_mapping_verified": False,
+        "interpretation": (
+            "Metadata identity components are a conservative resampling unit, "
+            "not the benchmark's official component_id."
+        ),
+    }
+
+
 def audit_public_cohort(
     decisions: list[dict],
     assets_rows: list[dict],
@@ -220,6 +291,10 @@ def audit_public_cohort(
             "with_creator_or_track_credit_metadata": creator_metadata_count,
             "with_original_recording_id": original_recording_id_count,
             "with_upstream_source_url": upstream_locator_count,
+        },
+        "source_identity_after_contrast_group_closure": {
+            "public_release": _source_identity_summary(group_rows, assets),
+            "recorded_term_allowlist_candidate": _source_identity_summary(complete_groups, assets),
         },
         "source_counts_after_group_closure": dict(sorted(source_counts.items())),
         "task_family_counts_after_group_closure": dict(sorted(task_counts.items())),

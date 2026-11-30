@@ -84,3 +84,61 @@ def test_rights_screen_excludes_a_group_when_parent_license_is_unknown():
     )
     assert result["contrast_groups_whose_recorded_terms_all_match_allowlist"] == 0
     assert result["contrast_groups_with_any_nonwhitelisted_or_unknown_recorded_terms"] == 1
+
+
+def test_source_identity_clusters_repeated_recording_groups_without_emitting_ids():
+    decisions = [
+        _decision("1", "group-a", "by"),
+        _decision("2", "group-b", "by"),
+        _decision("3", "group-c", "by"),
+    ]
+    assets = [
+        {
+            "asset_id": "asset-1",
+            "recorded_license_ref": "by",
+            "parent_asset_ids": [],
+            "original_recording_id": "recording-1",
+            "recording_group_id": "speaker-session-1",
+            "sha256": "a" * 64,
+            "pcm_sha256": "1" * 64,
+        },
+        {
+            "asset_id": "asset-2",
+            "recorded_license_ref": "by",
+            "parent_asset_ids": [],
+            "original_recording_id": "recording-2",
+            "recording_group_id": "speaker-session-1",
+            "sha256": "b" * 64,
+            "pcm_sha256": "2" * 64,
+        },
+        {
+            "asset_id": "asset-3",
+            "recorded_license_ref": "by",
+            "parent_asset_ids": [],
+            "original_recording_id": "recording-3",
+            "recording_group_id": "speaker-session-3",
+            "sha256": "c" * 64,
+            "pcm_sha256": "3" * 64,
+        },
+    ]
+
+    result = audit_public_cohort(
+        decisions,
+        assets,
+        {"by": {"value": "CC-BY-4.0"}},
+    )
+
+    identity_audit = result["source_identity_after_contrast_group_closure"]
+    candidate = identity_audit["recorded_term_allowlist_candidate"]
+    assert candidate["source_connected_components_after_identity_closure"] == 2
+    assert candidate["largest_source_connected_component_groups"] == 2
+    assert (
+        candidate["identity_overlap_counts"]["recording_group_id"][
+            "identity_values_shared_across_groups"
+        ]
+        == 1
+    )
+    assert candidate["groups_touched_by_cross_group_identity"]["recording_group_id"] == 2
+    assert candidate["independent_component_id_mapping_verified"] is False
+    assert "asset-1" not in str(result)
+    assert "speaker-session-1" not in str(result)
