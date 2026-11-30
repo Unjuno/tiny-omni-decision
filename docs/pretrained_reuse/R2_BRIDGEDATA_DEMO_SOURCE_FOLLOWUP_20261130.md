@@ -378,6 +378,32 @@ in one split, and report how many sessions and environments survive. If that
 review is too costly, prefer another source with unambiguous action labels over
 scaling this unverified corpus.
 
+### Single-line cohort screen
+
+To see whether the apparent multi-line pairing issue could be avoided without
+discarding the rest of the corpus blindly, a deterministic 32-record sample was
+drawn from the one-task-line cohort, unique by session and normalized
+instruction. The pinned source yielded 32/32 structurally valid trajectories
+and 1,058/1,058 fetched frames passed ZIP CRC and JPEG decode checks. The sample
+is entirely from `toykitchen6`; this reflects the full census, where all 1,916
+single-task-line records are in that environment. It cannot establish
+cross-environment generalization.
+
+A one-person visual screen reviewed five evenly spaced frames per trajectory.
+Six rows (`solo-000`, `solo-018`, `solo-022`, `solo-024`, `solo-027`, and
+`solo-030`) were flagged as possible instruction/trajectory conflicts or
+no-op demonstrations requiring full-timeline review. These are follow-up
+candidates only: sparse frames do not prove the action failed or that the text
+is wrong. The remaining 26 were not verified clean. The external payload audit,
+sample plan, visual-screen record, and contact-sheet hashes are in the
+[machine-readable manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
+
+This result reinforces the data gate: a one-line filter avoids choosing among
+multiple candidate instructions, but narrows the source to one environment and
+does not guarantee successful execution. Before supervised action fitting,
+pair each instruction to a full trajectory and add explicit task-success
+labels or a defensible completion rule. Keep the session as the split unit.
+
 Across the three draws, 61 distinct collection sessions were screened from 84
 episode selections. The overlap means these draws are not independent. The
 repeated multiple-line instruction issue is enough to keep RSS supervised

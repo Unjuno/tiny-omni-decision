@@ -156,10 +156,22 @@
     "uncompressed_payload_bytes": 11330835,
     "structural_status": "32/32 trajectory validation passed; 96/96 selected images decoded at 640x480",
     "pre_full_frame_text_screen_examples_flagged_for_followup": [
-      {"sample_id": "rss-009", "difference": "towel placement versus moving a kadai near a yellow cloth"},
-      {"sample_id": "rss-011", "difference": "spoon moved to another side versus green spatula positioned above a pot"},
-      {"sample_id": "rss-025", "difference": "pan moved left versus pot placed left of spoon"},
-      {"sample_id": "rss-028", "difference": "spatula moved to a table corner versus spoon moved to the front-right"}
+      {
+        "sample_id": "rss-009",
+        "difference": "towel placement versus moving a kadai near a yellow cloth"
+      },
+      {
+        "sample_id": "rss-011",
+        "difference": "spoon moved to another side versus green spatula positioned above a pot"
+      },
+      {
+        "sample_id": "rss-025",
+        "difference": "pan moved left versus pot placed left of spoon"
+      },
+      {
+        "sample_id": "rss-028",
+        "difference": "spatula moved to a table corner versus spoon moved to the front-right"
+      }
     ],
     "interpretation": "Textually divergent candidate instructions are flagged for human adjudication. Sparse first/middle/last frames do not establish which line, if either, matches the complete action sequence; these are not confirmed error labels or prevalence estimates.",
     "sample_audit_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\sample-audit.json",
@@ -168,13 +180,25 @@
     "sample_plan_sha256": "0fac415fe67e04094f8b848732ba3b18258744da9e7c1bdcfefbd22b79195edd",
     "review_sheets_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\review-sheets",
     "full_frame_followup": {
-      "targeted_samples": ["rss-009", "rss-011", "rss-025", "rss-028"],
+      "targeted_samples": [
+        "rss-009",
+        "rss-011",
+        "rss-025",
+        "rss-028"
+      ],
       "all_indexed_images0_frames_fetched_and_decoded": 156,
       "compressed_bytes": 17061424,
       "uncompressed_bytes": 17085622,
-      "moderate_visual_mismatch_evidence": ["rss-009"],
-      "likely_compatible": ["rss-025"],
-      "unresolved_or_ambiguous": ["rss-011", "rss-028"],
+      "moderate_visual_mismatch_evidence": [
+        "rss-009"
+      ],
+      "likely_compatible": [
+        "rss-025"
+      ],
+      "unresolved_or_ambiguous": [
+        "rss-011",
+        "rss-028"
+      ],
       "review_scope": "Targeted one-person qualitative review, not random sampling, independent adjudication, success labeling, or error-rate estimation.",
       "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03-full-trajectories-attempt-02\\full-frame-review.json",
       "receipt_sha256": "fece576f32324ee5b4dbd90bb0ae8ac753ba25fa8875ce636c51eed6859c82e7",
@@ -183,12 +207,23 @@
     }
   },
   "prior_sparse_flag_full_frame_followup": {
-    "targeted_samples": ["attempt-01/rss-005", "attempt-02/rss-008", "attempt-02/rss-013", "attempt-02/rss-029"],
+    "targeted_samples": [
+      "attempt-01/rss-005",
+      "attempt-02/rss-008",
+      "attempt-02/rss-013",
+      "attempt-02/rss-029"
+    ],
     "all_indexed_images0_frames_fetched_and_decoded": 159,
     "compressed_bytes": 17066851,
     "uncompressed_bytes": 17090402,
-    "moderate_visual_mismatch_evidence": ["attempt-02/rss-008", "attempt-02/rss-013"],
-    "compatible_or_unresolved": ["attempt-01/rss-005", "attempt-02/rss-029"],
+    "moderate_visual_mismatch_evidence": [
+      "attempt-02/rss-008",
+      "attempt-02/rss-013"
+    ],
+    "compatible_or_unresolved": [
+      "attempt-01/rss-005",
+      "attempt-02/rss-029"
+    ],
     "review_scope": "One-person qualitative review of cases preselected by sparse-frame screening; not random sampling, independent adjudication, success labeling, or error-rate estimation.",
     "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-prior-flags-full-frames-attempt-01\\full-frame-review.json",
     "receipt_sha256": "89fed7c245a46c58fb0bfe66a8c2621f6af25860997af1135456c480a0201619",
@@ -200,8 +235,16 @@
     "seed": 43,
     "episodes": 32,
     "unique_sessions": 32,
-    "per_environment": {"tabletop_dark_wood": 8, "toykitchen2": 8, "toykitchen6": 8, "toykitchen7": 8},
-    "task_line_distribution": {"1": 5, "2": 27},
+    "per_environment": {
+      "tabletop_dark_wood": 8,
+      "toykitchen2": 8,
+      "toykitchen6": 8,
+      "toykitchen7": 8
+    },
+    "task_line_distribution": {
+      "1": 5,
+      "2": 27
+    },
     "all_frames_fetched_and_decoded": 1214,
     "compressed_bytes": 127317829,
     "uncompressed_bytes": 127517379,
@@ -222,7 +265,10 @@
     "sampling": "Census of every RSS lang.txt member in the pinned archive index; no media/pickle payloads read",
     "raw_language_episodes": 9162,
     "sessions": 466,
-    "task_line_count_distribution": {"1": 1916, "2": 7246},
+    "task_line_count_distribution": {
+      "1": 1916,
+      "2": 7246
+    },
     "confidence_metadata_episodes": 1602,
     "unique_individual_normalized_task_lines": 14215,
     "action_candidate_eligibility": {
@@ -234,15 +280,68 @@
       "ineligible_reason": "toykitchen2 has one indexed episode with fewer than 3 frames"
     },
     "by_environment": {
-      "tabletop_dark_wood": {"episodes": 100, "sessions": 8, "task_lines_1": 0, "task_lines_2": 100},
-      "toykitchen2": {"episodes": 4987, "sessions": 300, "task_lines_1": 0, "task_lines_2": 4987, "action_eligible": 4986},
-      "toykitchen6": {"episodes": 2238, "sessions": 114, "task_lines_1": 1916, "task_lines_2": 322},
-      "toykitchen7": {"episodes": 1837, "sessions": 44, "task_lines_1": 0, "task_lines_2": 1837}
+      "tabletop_dark_wood": {
+        "episodes": 100,
+        "sessions": 8,
+        "task_lines_1": 0,
+        "task_lines_2": 100
+      },
+      "toykitchen2": {
+        "episodes": 4987,
+        "sessions": 300,
+        "task_lines_1": 0,
+        "task_lines_2": 4987,
+        "action_eligible": 4986
+      },
+      "toykitchen6": {
+        "episodes": 2238,
+        "sessions": 114,
+        "task_lines_1": 1916,
+        "task_lines_2": 322
+      },
+      "toykitchen7": {
+        "episodes": 1837,
+        "sessions": 44,
+        "task_lines_1": 0,
+        "task_lines_2": 1837
+      }
     },
     "profile_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-language-line-profile-20261130-attempt-01\\summary.json",
     "profile_sha256": "8ea3031a587d491a7ffcb6dcf3175aaa2c35aa9d365568971312bb4eaeaf7118",
     "record_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-language-line-profile-20261130-attempt-01\\rss-language-lines.jsonl",
     "record_sha256": "2f0c3b23c9d979c52b68c6fdc57a0ebcdcbf87d672ae10bc1e920ac0d59704be",
     "interpretation": "Most task-eligible RSS episodes have two task lines, and every single-task-line episode is in toykitchen6. This is a data-coverage/annotation gate; line counts do not prove correctness or mismatch prevalence."
+  },
+  "single_line_review_sample": {
+    "status": "PASS_STRUCTURE_CRC_UTF8_IMAGE_DECODE; SEMANTIC_REVIEW_REQUIRED",
+    "seed": 61,
+    "episodes": 32,
+    "unique_sessions": 32,
+    "unique_normalized_instruction_hashes": 32,
+    "environment_counts": {
+      "toykitchen6": 32
+    },
+    "selection": "Single task line after confidence metadata removal; unique session and normalized instruction; minimum three frames",
+    "all_indexed_frames_fetched_and_decoded": 1058,
+    "compressed_bytes": 101988234,
+    "uncompressed_bytes": 102731501,
+    "sample_plan_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-single-line-review-20261130-attempt-01\\sample-plan.json",
+    "sample_plan_sha256": "3f01a23cc2325d9a9464ea6d05c195205a0304c1d384a41bacfcd09cac340e78",
+    "payload_audit_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-single-line-review-payload-20261130-attempt-01\\sample-audit.json",
+    "payload_audit_sha256": "53cd0ea0eec4f6e71c920935ed7cc8bcbdc1a3e305502687e99a94d5fd80f7ad",
+    "visual_screen_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-single-line-review-payload-20261130-attempt-01\\visual-screen.json",
+    "visual_screen_sha256": "120b494f749d874d4dd2f87a1933bae7b8fbf3e5db84231b822e0220a6356a47",
+    "possible_conflict_followup_candidates": [
+      "solo-000",
+      "solo-018",
+      "solo-022",
+      "solo-024",
+      "solo-027",
+      "solo-030"
+    ],
+    "remaining_rows": "26 not flagged in a sparse visual screen; not individually verified clean",
+    "data_quality_limits": "Targeted one-person review of five evenly spaced frames per trajectory; possible conflicts/no-op demonstrations need full-timeline adjudication; not an error-rate estimate or success-label audit.",
+    "training_performed": false,
+    "raw_frames_and_pickles_in_git": false
   }
 }
