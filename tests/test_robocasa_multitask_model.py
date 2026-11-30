@@ -22,14 +22,17 @@ def test_readout_emits_three_finite_task_outputs_and_shared_gradients(fusion):
         output["action"].square().mean()
         + output["future_state"].square().mean()
         + output["stage_logits"].square().mean()
+        + output["future_video"].square().mean()
     )
     loss.backward()
 
     assert output["action"].shape == (3, 12)
     assert output["future_state"].shape == (3, 16)
     assert output["stage_logits"].shape == (3, 4)
+    assert output["future_video"].shape == (3, 768)
     assert all(torch.isfinite(value).all() for value in output.values())
     assert all(parameter.grad is not None for parameter in model.shared_parameters())
+    assert all(parameter.grad is not None for parameter in model.future_video_branch.parameters())
     assert all(parameter.requires_grad for parameter in model.parameters())
 
 

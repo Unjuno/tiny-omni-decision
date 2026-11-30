@@ -74,10 +74,11 @@ class RoboCasaMultiTaskReadout(nn.Module):
         self.action_branch = OutputBranch(width, 12, attention_heads, dropout)
         self.future_state_branch = OutputBranch(width, 16, attention_heads, dropout)
         self.stage_branch = OutputBranch(width, stage_classes, attention_heads, dropout)
+        self.future_video_branch = OutputBranch(width, 768, attention_heads, dropout)
 
     def shared_parameters(self):
         """Parameters shared by all objective heads, for gradient-conflict checks."""
-        excluded = ("action_branch", "future_state_branch", "stage_branch")
+        excluded = ("action_branch", "future_state_branch", "stage_branch", "future_video_branch")
         return [
             parameter
             for name, parameter in self.named_parameters()
@@ -126,4 +127,5 @@ class RoboCasaMultiTaskReadout(nn.Module):
             "action": self.action_branch(shared_tokens),
             "future_state": self.future_state_branch(shared_tokens),
             "stage_logits": self.stage_branch(shared_tokens),
+            "future_video": self.future_video_branch(shared_tokens),
         }
