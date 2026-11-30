@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from scripts.pretrained_reuse.fit_robocasa_multitask import (
-    _per_task_future_video_mse,
+from scripts.pretrained_reuse.robocasa_multitask_data import (
     align_future_video_targets,
+    per_task_future_video_mse,
 )
 
 
@@ -74,6 +74,6 @@ def test_future_video_alignment_rejects_duplicate_identity_and_invalid_indices()
 
 def test_future_video_error_metrics_are_grouped_by_the_requested_task():
     errors = np.asarray([[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]], dtype=np.float64)
-    result = _per_task_future_video_mse(errors, np.asarray([True, True, False]), ["a", "b", "a"])
+    result = per_task_future_video_mse(errors, np.asarray([True, True, False]), ["a", "b", "a"])
 
     assert result == {"a": {"count": 1, "mse": 0.5}, "b": {"count": 1, "mse": 2.0}}
