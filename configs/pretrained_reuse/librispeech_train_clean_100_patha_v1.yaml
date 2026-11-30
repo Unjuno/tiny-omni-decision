@@ -1,0 +1,44 @@
+schema_version: 1
+experiment_id: librispeech-train-clean-100-transcript-choice-patha-v1
+seed: 17
+source:
+  dataset_manifest: manifests/candidates/librispeech-train-clean-100.yaml
+  dataset_id: openslr/SLR12
+  revision: 3130b726e566ad4eae520d028ef53e5ffd4459b2
+  archive_sha256: d4ddd1d5a6ab303066f14971d768ee43278a5f2a0aa43dc716b0e64ecbbbf6e2
+  prepared_train_sha256: a4d171d36237b44972361ccb0985889a98ddab47731173ddf2aca7ee3559e78c
+  prepared_validation_sha256: df2d590b97af91a847f0982c20d1e88a449d289327678f632504db560bcfb6ed
+  train_examples: 13902
+  validation_examples: 3467
+task:
+  type: four_choice_exact_transcript_match
+  conditions: [random_distractors, hard_distractors]
+  hard_distractor_policy: phoneme_similarity_plus_lexical_and_length_similarity
+  options: 4
+model:
+  audio_encoder: openai/whisper-tiny
+  audio_revision: 169d4a4341b33bc18d8881c4b69c2e104e1cc0af
+  audio_parameters: 37760640
+  audio_weights_sha256: 7ebd0e69e78190ffe1438491fa05cc1f5c1aa3a4c4db3bc1723adbb551ea2395
+  text_encoder: sentence-transformers/paraphrase-MiniLM-L3-v2
+  text_revision: 4ca70771034acceecb2e72475f72050fcdde4ddc
+  text_parameters: 17389824
+  text_weights_sha256: cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433
+  trainable_component: FrozenFeatureCandidateScorer
+  trainable_parameters: 344321
+  encoder_policy: frozen
+training:
+  max_epochs: 40
+  patience: 8
+  min_delta: 0.0001
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  brier_loss_weight: 0.2
+  checkpoint_selector: minimum_mean_validation_nll_across_both_conditions
+  seed: 17
+evaluation:
+  split: speaker_disjoint_validation
+  metrics: [accuracy, nll, brier, ece]
+  controls: [text_only_fit, joint_zero_audio, joint_speaker_shuffled_audio]
+  sealed_audit: false

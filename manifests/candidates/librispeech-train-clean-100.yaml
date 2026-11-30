@@ -1,0 +1,43 @@
+schema_version: 1
+dataset_id: openslr/SLR12
+revision: 3130b726e566ad4eae520d028ef53e5ffd4459b2
+subset: train-clean-100
+split: train
+modalities: [audio, text]
+upstream_url: https://www.openslr.org/12/
+license: CC-BY-4.0
+commercial_use: true
+derivative_model_training_allowed: true
+redistribution_allowed: true
+media_redistribution_allowed: true
+attribution: >
+  LibriSpeech ASR corpus; Vassil Panayotov, Guoguo Chen, Daniel Povey, and
+  Sanjeev Khudanpur; cite the ICASSP 2015 LibriSpeech paper.
+source_citation: https://www.openslr.org/12/
+usage: training
+trust_status: trusted
+schema:
+  state: one 16 kHz mono read-audiobook utterance from train-clean-100
+  question: Which exact transcript matches the spoken audio?
+  options: one exact transcript and three source-grounded transcript distractors
+  target: transcript aligned to the source utterance
+  media: LibriSpeech train-clean-100 FLAC utterance
+notes:
+  release_id: OpenSLR SLR12
+  revision_kind: content-derived pin; OpenSLR publishes no commit revision for this static archive
+  revision_recipe: SHA-1 of "openslr.org/12/train-clean-100.tar.gz|<archive SHA-256>"
+  archive_url: https://openslr.org/resources/12/train-clean-100.tar.gz
+  archive_official_md5: 2a93770f6d5c6c964bc36631d331a522
+  archive_sha256: d4ddd1d5a6ab303066f14971d768ee43278a5f2a0aa43dc716b0e64ecbbbf6e2
+  archive_bytes: 6387309499
+  use_policy: training subset only; no dev-clean, test-clean, or sealed audit media used
+  task_limit: read English audiobooks, not conversational speech or general audio reasoning
+  distractor_dictionary: cmusphinx/cmudict@74790861f652b15e4ac49015a90074ad62a27690
+  distractor_dictionary_license: permissive CMU terms; retain upstream attribution
+  source_grouping: >
+    Speaker-disjoint train/validation split, seed 17; chapter, audio asset, and
+    normalized transcript identities are verified within the pinned task corpus.
+  prepared_task_hashes:
+    corpus_split_manifest: 42eff72b4e6894f6c48b028828b1d282a536f1b95c01e02524cb7e1923f103f2
+    train_examples: a4d171d36237b44972361ccb0985889a98ddab47731173ddf2aca7ee3559e78c
+    validation_examples: df2d590b97af91a847f0982c20d1e88a449d289327678f632504db560bcfb6ed

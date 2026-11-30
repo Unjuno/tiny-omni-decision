@@ -2,6 +2,9 @@ schema_version: 1
 manifest_type: candidate_catalog
 purpose: training
 sources:
+  - manifest: candidates/librispeech-train-clean-100.yaml
+    include: false
+    reason: custom archive-backed frozen-feature Path A; prepared examples retain relocated absolute media references and are consumed only by the pinned experiment runner.
   - manifest: candidates/typed-synth-validation.yaml
     include: false
     reason: evaluation split is held out
