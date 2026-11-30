@@ -332,6 +332,35 @@ random selection of multiple language entries as a data-cleaning policy. A
 future supervised subset needs per-line pairing adjudication and a frozen
 session-grouped split before fitting.
 
+### RSS language-line census — 2026-11-30
+
+To determine whether a one-line-only filter would provide broad coverage, a
+new CPU/HTTP-range audit profiled every RSS `lang.txt` member without reading
+images or pickles. The pinned census found 9,162 language records across 466
+sessions: 1,916 have one task-description line and 7,246 have two; 1,602 also
+contain confidence metadata. The indexed task-eligible set requires language,
+observation and action pickles, plus at least three frames. One `toykitchen2`
+record fails only the frame-count criterion, leaving 9,161 eligible records:
+1,916 single-line and 7,245 two-line.
+
+All 1,916 single-task-line records are in `toykitchen6`. The other three
+environments have two task lines on every record; `toykitchen6` has 322 such
+records in addition to its 1,916 single-line records. Therefore, simply
+discarding all multi-line entries would reduce coverage to one environment and
+roughly 21% of eligible episodes. Conversely, training on both lines or
+randomly selecting a line assumes they are equivalent, which the targeted
+full-frame reviews do not support for every examined case. This census measures
+text structure, not semantic correctness. The reproducible script,
+per-episode line-count/hash trace, summary hashes, and eligibility counts are in
+the [machine-readable manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
+
+The data decision is therefore not “keep only one-line rows” or “use all lines
+as-is.” Before any action fit, create an adjudicated subset by pairing each
+candidate instruction to its trajectory, retaining the whole recording session
+in one split, and report how many sessions and environments survive. If that
+review is too costly, prefer another source with unambiguous action labels over
+scaling this unverified corpus.
+
 Across the three draws, 61 distinct collection sessions were screened from 84
 episode selections. The overlap means these draws are not independent. The
 repeated multiple-line instruction issue is enough to keep RSS supervised

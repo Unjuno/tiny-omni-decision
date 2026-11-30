@@ -193,5 +193,36 @@
     "receipt_sha256": "89fed7c245a46c58fb0bfe66a8c2621f6af25860997af1135456c480a0201619",
     "language_review_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-prior-flags-full-frames-attempt-01\\language-review.json",
     "language_review_sha256": "fbb31e1e27f94a4576ad07a65a9fc1d27a9c434b2541fb2b3f5ee5e736f46935"
+  },
+  "rss_language_line_census": {
+    "status": "PASS_BYTES_CRC_UTF8; LINE_STRUCTURE_PROFILED",
+    "script": "scripts/audit_bridgedata_rss_language_lines.py",
+    "script_sha256": "4c71e46507d467b64c11ff0b157ed34921509b9971d2fe035ac3cf332be57905",
+    "seed": null,
+    "sampling": "Census of every RSS lang.txt member in the pinned archive index; no media/pickle payloads read",
+    "raw_language_episodes": 9162,
+    "sessions": 466,
+    "task_line_count_distribution": {"1": 1916, "2": 7246},
+    "confidence_metadata_episodes": 1602,
+    "unique_individual_normalized_task_lines": 14215,
+    "action_candidate_eligibility": {
+      "rule": "lang.txt + obs_dict.pkl + policy_out.pkl + at least 3 indexed frames",
+      "eligible_episodes": 9161,
+      "two_task_line_episodes": 7245,
+      "one_task_line_episodes": 1916,
+      "ineligible_episodes": 1,
+      "ineligible_reason": "toykitchen2 has one indexed episode with fewer than 3 frames"
+    },
+    "by_environment": {
+      "tabletop_dark_wood": {"episodes": 100, "sessions": 8, "task_lines_1": 0, "task_lines_2": 100},
+      "toykitchen2": {"episodes": 4987, "sessions": 300, "task_lines_1": 0, "task_lines_2": 4987, "action_eligible": 4986},
+      "toykitchen6": {"episodes": 2238, "sessions": 114, "task_lines_1": 1916, "task_lines_2": 322},
+      "toykitchen7": {"episodes": 1837, "sessions": 44, "task_lines_1": 0, "task_lines_2": 1837}
+    },
+    "profile_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-language-line-profile-20261130-attempt-01\\summary.json",
+    "profile_sha256": "8ea3031a587d491a7ffcb6dcf3175aaa2c35aa9d365568971312bb4eaeaf7118",
+    "record_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-language-line-profile-20261130-attempt-01\\rss-language-lines.jsonl",
+    "record_sha256": "2f0c3b23c9d979c52b68c6fdc57a0ebcdcbf87d672ae10bc1e920ac0d59704be",
+    "interpretation": "Most task-eligible RSS episodes have two task lines, and every single-task-line episode is in toykitchen6. This is a data-coverage/annotation gate; line counts do not prove correctness or mismatch prevalence."
   }
 }
