@@ -4,7 +4,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from scripts.pretrained_reuse.fit_clotho_soft_vote_train_cv import (
+from scripts.pretrained_reuse.fit_clotho_soft_vote_train_cv import (  # noqa: E402
     assign_group_folds,
     candidate_inputs,
     normalize_candidate_features,
