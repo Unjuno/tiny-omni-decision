@@ -1,0 +1,478 @@
+{
+  "disposition": {
+    "next_gate": "Before any fit, build a deterministic session-grouped subset from the official archive index, quantify instruction/action coverage and per-session sizes, verify split disjointness, and set a minimum-group validation plan. Keep the Perception Test exposed validation out of model selection.",
+    "status": "REVIEW_CANDIDATE_FOR_NARROW_VIDEO_STATE_ACTION_BRANCH",
+    "why": "The sample supports aligned RGB, state, instruction and action supervision, but it does not establish task success, representative task balance, source/session independence, audio coverage, or product Decision quality."
+  },
+  "sample_audit": {
+    "all_shapes_finite_timestamps_and_action_state_alignment_pass": true,
+    "attempt_01": "discarded for evidence because duplicate top-level and inner raw path names were parsed at the wrong depth; its output is preserved externally and not used",
+    "attempt_02_artifacts": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-demo-metadata-sample-20261130-attempt-02",
+    "distinct_sessions": 11,
+    "episodes": [
+      {
+        "action_finite": true,
+        "action_rows": 32,
+        "action_shape": [
+          32,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 114675,
+            "sha256": "223995ec3a79d914040ed92c09c7fe883bd1967265315c5a37f7dee47c47428a"
+          },
+          "lang.txt": {
+            "bytes": 85,
+            "sha256": "88e2304f0fc107c5911c7a58e03468cd67cac0e584e15815d58cb7c29209c728"
+          },
+          "obs_dict.pkl": {
+            "bytes": 18463,
+            "sha256": "db3b0240ab1abdced02dcb48fb9edf9c5aad3c94817eff9e50d7730e3fabcf35"
+          },
+          "policy_out.pkl": {
+            "bytes": 13638,
+            "sha256": "9a7cfe0c41aa25615a9eea5c75a42f2f54d699d8307c1c7d9aa1236dc89bccb1"
+          }
+        },
+        "instruction": "Move the yellow spoon behind and left of the mushroom\nPLACE THE SPOON SIDE THE TABLE",
+        "metadata_policy": null,
+        "obs_rows": 33,
+        "relative_offset": 0,
+        "session": "raw/rss/toykitchen7/pnp_sweep_target_fixed/00/2023-03-01_11-34-36",
+        "state_finite": true,
+        "state_shape": [
+          33,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/rss/toykitchen7/pnp_sweep_target_fixed/00/2023-03-01_11-34-36/raw/traj_group0/traj1"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 44,
+        "action_shape": [
+          44,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 109886,
+            "sha256": "cd63db6cd65f8d0f7093a7d7fb7eaf414da47f820f79ae203db5f76b517e5536"
+          },
+          "lang.txt": {
+            "bytes": 75,
+            "sha256": "4a1d47ba6dd34564d1c92ca642c220adf1ec74534438976d53c54e8889ef4f81"
+          },
+          "obs_dict.pkl": {
+            "bytes": 24957,
+            "sha256": "70a6f9cf9feb240f3280c5f6303ac3fbe368a2da33159aca04e2d1215c88c921"
+          },
+          "policy_out.pkl": {
+            "bytes": 18680,
+            "sha256": "a8fb1ddd7b4354b8cf3a6ccffd40c0290649c5422cb44a917f9becc61adcef9a"
+          }
+        },
+        "instruction": "take the eggplant and put it between the two right burners\nconfidence: 0.6",
+        "metadata_policy": null,
+        "obs_rows": 45,
+        "relative_offset": 89944252,
+        "session": "raw/icra/toykitchen_fixed_cam_resetfree/toykitchen2/04/2022-07-12_14-31-10",
+        "state_finite": true,
+        "state_shape": [
+          45,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/icra/toykitchen_fixed_cam_resetfree/toykitchen2/04/2022-07-12_14-31-10/raw/traj_group0/traj0"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 32,
+        "action_shape": [
+          32,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 101292,
+            "sha256": "4e8b044f5f16758349dd16629e6ca0e09a20664ec862c1a34b63b33d619a69df"
+          },
+          "lang.txt": {
+            "bytes": 17,
+            "sha256": "458c655a7ab21b45f9dbab204dc771bc7da593fae75183f0de0684757c59c50c"
+          },
+          "obs_dict.pkl": {
+            "bytes": 18463,
+            "sha256": "9e47448c1c075f253bdc088446a571a209b231dcf83f69c6e6530e059d5ad61f"
+          },
+          "policy_out.pkl": {
+            "bytes": 13638,
+            "sha256": "57c85167df2840f998d3149a6b25aed8cb9eb5318ea562e09cc11ec10bceb74e"
+          }
+        },
+        "instruction": "put pear in bowl",
+        "metadata_policy": null,
+        "obs_rows": 33,
+        "relative_offset": 179888505,
+        "session": "raw/bridge_data_v1/berkeley/toykitchen2/put_pear_in_bowl_cardboardfence/2022-01-22_16-00-02",
+        "state_finite": true,
+        "state_shape": [
+          33,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/bridge_data_v1/berkeley/toykitchen2/put_pear_in_bowl_cardboardfence/2022-01-22_16-00-02/raw/traj_group0/traj0"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 24,
+        "action_shape": [
+          24,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 96277,
+            "sha256": "65defc18b087b9e08dc37ee3f5b63834ab3961222775bed8bfb72cba37e6c687"
+          },
+          "lang.txt": {
+            "bytes": 27,
+            "sha256": "9d368c71a23ff6dc56750904ae7145256d02ffdd5f467a3439eee5a7ab093ce8"
+          },
+          "obs_dict.pkl": {
+            "bytes": 13894,
+            "sha256": "33c7ef62261ea00aed3d2b8673ea5fd8d0e9f8d786d2443a079f3b187ac54d48"
+          },
+          "policy_out.pkl": {
+            "bytes": 10155,
+            "sha256": "24ce0dbb3fab781fc6e826bef80672772340d9f831fc7878c6b84a09198d3832"
+          }
+        },
+        "instruction": "put knife on cutting board",
+        "metadata_policy": null,
+        "obs_rows": 25,
+        "relative_offset": 269832757,
+        "session": "raw/bridge_data_v1/berkeley/toykitchen2_room8052/put_knife_on_cutting_board/2021-06-11_20-40-02",
+        "state_finite": true,
+        "state_shape": [
+          25,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/bridge_data_v1/berkeley/toykitchen2_room8052/put_knife_on_cutting_board/2021-06-11_20-40-02/raw/traj_group0/traj1"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 21,
+        "action_shape": [
+          21,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 96801,
+            "sha256": "42ebdde42a8093e84158fc3865eca5a7f78816edb37a90447f666f86a311b662"
+          },
+          "lang.txt": {
+            "bytes": 22,
+            "sha256": "e5109da914d87f2db78e80b8a2b14d319831e26da78dba1b170a126060ae875d"
+          },
+          "obs_dict.pkl": {
+            "bytes": 12298,
+            "sha256": "282f63459730681447da1abab88d865b24a27d44d59a699ffef982fb9f86ea1f"
+          },
+          "policy_out.pkl": {
+            "bytes": 8907,
+            "sha256": "d3050208ae6551559c1582d220eb27a40156b2927d16b72565c6e25ac264fdc5"
+          }
+        },
+        "instruction": "put eggplant into pan",
+        "metadata_policy": null,
+        "obs_rows": 22,
+        "relative_offset": 359777010,
+        "session": "raw/bridge_data_v1/berkeley/toysink1_room8052/put_eggplant_into_pan/2021-06-10_19-56-20",
+        "state_finite": true,
+        "state_shape": [
+          22,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/bridge_data_v1/berkeley/toysink1_room8052/put_eggplant_into_pan/2021-06-10_19-56-20/raw/traj_group0/traj0"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 36,
+        "action_shape": [
+          36,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 82574,
+            "sha256": "6530f8310308688d43275e240b5a515546501cd3cfd63730470511f2337313ff"
+          },
+          "lang.txt": {
+            "bytes": 66,
+            "sha256": "b0bbe8265b19fead191ed1206ec96aa844052b7652954b7df108eaceb9e75845"
+          },
+          "obs_dict.pkl": {
+            "bytes": 20627,
+            "sha256": "fc71c698d525e6efdd0b1700823c3d8deec88941be496d9d99f5a40496c36ed5"
+          },
+          "policy_out.pkl": {
+            "bytes": 15318,
+            "sha256": "02f5a158775f19d57c75338fc8a9e76b1919c1765e90bc66a27778a1923d1435"
+          }
+        },
+        "instruction": "moved the  silver pot to the center of the burner\nconfidence: 0.8",
+        "metadata_policy": null,
+        "obs_rows": 37,
+        "relative_offset": 449721262,
+        "session": "raw/bridge_data_v2/datacol1_toykitchen6/pnp_sweep/00/2023-01-25_17-39-22",
+        "state_finite": true,
+        "state_shape": [
+          37,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/bridge_data_v2/datacol1_toykitchen6/pnp_sweep/00/2023-01-25_17-39-22/raw/traj_group0/traj0"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 98,
+        "action_shape": [
+          98,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 116744,
+            "sha256": "7d99170742b1a27577df63fbe991340c7318e5df8de0b42df8041aad152f8586"
+          },
+          "lang.txt": {
+            "bytes": 16,
+            "sha256": "bfa0f43ac042ff0fa962311549463f74e472afcdd75bbc369b6ffd609724b8d4"
+          },
+          "obs_dict.pkl": {
+            "bytes": 54169,
+            "sha256": "4042cf7c9567bf599c7ba0fd66fb381422d3ceeb33b6a20d5783f8bb0bccfd98"
+          },
+          "policy_out.pkl": {
+            "bytes": 41358,
+            "sha256": "e30f5c06036094230cc64cbf1c0078238b0b831059bda9c9323e776d3e60b255"
+          }
+        },
+        "instruction": "sweep into pile",
+        "metadata_policy": null,
+        "obs_rows": 99,
+        "relative_offset": 539665515,
+        "session": "raw/bridge_data_v2/datacol2_toykitchen7/sweep_granular/01/2023-04-21_09-19-02",
+        "state_finite": true,
+        "state_shape": [
+          99,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/bridge_data_v2/datacol2_toykitchen7/sweep_granular/01/2023-04-21_09-19-02/raw/traj_group0/traj0"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 73,
+        "action_shape": [
+          73,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 89024,
+            "sha256": "ab7a7288a35cbfe6311f69a66543a25528beb37263b382c21aed1306d701b396"
+          },
+          "lang.txt": {
+            "bytes": 16,
+            "sha256": "bfa0f43ac042ff0fa962311549463f74e472afcdd75bbc369b6ffd609724b8d4"
+          },
+          "obs_dict.pkl": {
+            "bytes": 40644,
+            "sha256": "c28ac4bc019158f815af2d85fcc876a36a14663a9d4a3389c5085bfc45648f94"
+          },
+          "policy_out.pkl": {
+            "bytes": 30858,
+            "sha256": "f045e3dcfd525d31e00f995b8214f28f9d738317d6e3b2d6625d169662cbe210"
+          }
+        },
+        "instruction": "sweep into pile",
+        "metadata_policy": null,
+        "obs_rows": 74,
+        "relative_offset": 629609767,
+        "session": "raw/bridge_data_v2/minsky_folding_table_white_tray/sweep_granular/01/2023-05-26_19-59-47",
+        "state_finite": true,
+        "state_shape": [
+          74,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/bridge_data_v2/minsky_folding_table_white_tray/sweep_granular/01/2023-05-26_19-59-47/raw/traj_group0/traj0"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 39,
+        "action_shape": [
+          39,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 91073,
+            "sha256": "92111061fbbb7ccd3b3e985baf6723cc70110a3d6b336f4fb7993f8ad107fcb6"
+          },
+          "lang.txt": {
+            "bytes": 61,
+            "sha256": "50032664dff957f1b43a4eec83ac565e690c08ec831c09f49d59a776f9d7aee3"
+          },
+          "obs_dict.pkl": {
+            "bytes": 22250,
+            "sha256": "13a37a669bf296e0d29533d7ddefd4edc20caa398b91619022a562435c944c10"
+          },
+          "policy_out.pkl": {
+            "bytes": 16578,
+            "sha256": "bce9bfbdc7d4174bd906ad7d405191235e284ef2f60d90ed0954b4846aaa4e59"
+          }
+        },
+        "instruction": "fold the cloth from bottom left to top right\nconfidence: 0.8",
+        "metadata_policy": null,
+        "obs_rows": 40,
+        "relative_offset": 719554020,
+        "session": "raw/bridge_data_v2/datacol2_tabletop_dark_wood/fold_cloth_pnp/02/2023-05-15_12-57-39",
+        "state_finite": true,
+        "state_shape": [
+          40,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/bridge_data_v2/datacol2_tabletop_dark_wood/fold_cloth_pnp/02/2023-05-15_12-57-39/raw/traj_group0/traj0"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 34,
+        "action_shape": [
+          34,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 111725,
+            "sha256": "848f7351cc5e2f4a58a1a8c28a3876626392be1f86f522deea3297199ecb9a3a"
+          },
+          "lang.txt": {
+            "bytes": 41,
+            "sha256": "0a00e38fdb403c7590826f757d749fba71fbdc950de529eb5aede4d04c9d869f"
+          },
+          "obs_dict.pkl": {
+            "bytes": 19545,
+            "sha256": "9aea830baf1d4c9080e2c74208fc2feeeb0de9ca9d8da5ddcf04e043c9a7791a"
+          },
+          "policy_out.pkl": {
+            "bytes": 14478,
+            "sha256": "0304eb83dcdefe7b1466e27278fa1b750750f3ef6fd5b83194d02556047207fc"
+          }
+        },
+        "instruction": "it has opened the drawer\nconfidence: 0.2",
+        "metadata_policy": null,
+        "obs_rows": 35,
+        "relative_offset": 899442525,
+        "session": "raw/bridge_data_v2/datacol2_folding_table/drawer_pnp/00/2023-05-28_16-02-57",
+        "state_finite": true,
+        "state_shape": [
+          35,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/bridge_data_v2/datacol2_folding_table/drawer_pnp/00/2023-05-28_16-02-57/raw/traj_group0/traj0"
+      },
+      {
+        "action_finite": true,
+        "action_rows": 18,
+        "action_shape": [
+          18,
+          7
+        ],
+        "action_state_aligned": true,
+        "files": {
+          "images0/im_0.jpg": {
+            "bytes": 104961,
+            "sha256": "736afaf90875af6cb611c8adc3f7183a68d9b7862008d05343428e896e43f874"
+          },
+          "lang.txt": {
+            "bytes": 33,
+            "sha256": "5f75ccbd40617d7f6c77a86fe2549dd04de94c2159e01ced81db852f2efd0f4b"
+          },
+          "obs_dict.pkl": {
+            "bytes": 10889,
+            "sha256": "51eeb112d6d60eff3350320f01b8a62adde01c590ec71419a3133d1acd174d20"
+          },
+          "policy_out.pkl": {
+            "bytes": 7758,
+            "sha256": "f450c7148d8a38146d97f522ad7732d75883d95a60f6800a014ea2bf8f0fefb2"
+          }
+        },
+        "instruction": "end effector reaching pot or pan",
+        "metadata_policy": null,
+        "obs_rows": 19,
+        "relative_offset": 989386778,
+        "session": "raw/flap/toykitchen_end_effector_tasks/toykitchen2/end_effector_reaching_pot_or_pan/2022-05-29_20-06-04",
+        "state_finite": true,
+        "state_shape": [
+          19,
+          7
+        ],
+        "timestamps_strictly_increasing": true,
+        "trajectory": "raw/flap/toykitchen_end_effector_tasks/toykitchen2/end_effector_reaching_pot_or_pan/2022-05-29_20-06-04/raw/traj_group0/traj0"
+      }
+    ],
+    "sample_count": 11,
+    "sample_strategy": "first path-sorted eligible episode per equally spaced central-directory window, distinct session; schema preview only, not representative or training data"
+  },
+  "schema": "pretrained_reuse_multimodal_action_source_screen_v1",
+  "screen_date": "2026-11-30",
+  "source": {
+    "archive_bytes": 441422383515,
+    "archive_url": "https://rail.eecs.berkeley.edu/datasets/bridge_release/data/demos_8_17.zip",
+    "dataset": "BridgeData V2 demonstrations (official Berkeley archive)",
+    "etag_is_content_hash": false,
+    "http_etag": "\"66c6d3099b-6035eac6028cc\"",
+    "last_modified": "Sun, 20 Aug 2023 18:10:14 GMT",
+    "official_code_revision": "bc60a35b701a12021c8c95e9d8601274d3acd928",
+    "official_download_index": "https://rail.eecs.berkeley.edu/datasets/bridge_release/data/",
+    "rights": "Official project page states Creative Commons Attribution 4.0 International; attribution required.",
+    "rights_url": "https://rail-berkeley.github.io/bridgedata/"
+  },
+  "technical_scope": {
+    "action_targets_are_success_or_optimality_labels": false,
+    "audio": "not established by this screen",
+    "full_archive_downloaded": false,
+    "modalities_present_in_sample": [
+      "text instruction",
+      "RGB image",
+      "7D robot state",
+      "7D recorded action"
+    ],
+    "official_split_code_path": "data_processing/bridgedata_raw_to_numpy.py:process_dc",
+    "official_split_warning": "official raw-to-NumPy converter randomizes trajectories within each dated collection directory; it can place trajectories from the same session in train and validation. A new experiment must split by full collection session.",
+    "payload_scope": "12 central-directory windows (12,582,912 metadata bytes) plus 11 small sample trajectories; no full archive or broad media subset",
+    "pickle_handling": "sample state/action pickles were parsed with a restricted NumPy-only unpickler; no arbitrary globals allowed",
+    "quality_claim": "none; these are recorded demonstration targets, not independently verified successful/optimal actions",
+    "task_candidate": "given a fixed camera frame, current robot state and instruction, predict the recorded 7D next action",
+    "visual_review": "3 sampled images visually checked; no people visible in those 3 only"
+  }
+}

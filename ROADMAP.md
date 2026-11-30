@@ -3593,6 +3593,8 @@ these limits remain explicit in `docs/pretrained_reuse/R2_STARSS23_SPLITS_202610
 
 **2026-11-30 data-exposure check:** each run had already consumed all 7,392 unique MCQA training rows by its selected step 256 (32,640 presentations); the full run presented those same rows 1,044,064 times. The auxiliary sampler had also covered all 1,897 labeled sampled-frame videos by step 256. More updates on this frozen corpus do not add data coverage; do not repeat training on it as a remedy for the quality gap. A new rights-cleared and independently labeled source is required before another quality fit.
 
+**2026-11-30 BridgeData V2 motion-source follow-up:** the official demo archive supports a narrow video + proprioception + language → recorded 7D action task. Eleven range-fetched sample trajectories from distinct collection sessions had finite aligned state/action arrays and instructions. The full archive is 441 GB, so only indexed samples were read. The upstream converter randomly splits trajectories within sessions; any use must instead group complete sessions. Demo actions are not verified success labels. Keep this as a review candidate, not a product-quality pass; see [source/task screen](docs/pretrained_reuse/R2_BRIDGEDATA_DEMO_SOURCE_FOLLOWUP_20261130.md) and [machine-readable sample receipt](manifests/pretrained_reuse/bridgedata-demo-sample-20261130.json).
+
 **Exit:** a reproducible, measured A baseline that meets stated functional requirements; otherwise diagnose missing features/labels before spending on new backbone training.
 
 ### R3 — Shared video backbone + modality Lenses B (**only if A has a measurable inefficiency**)
