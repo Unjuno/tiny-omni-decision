@@ -49,6 +49,7 @@ FLEURS_AUDIO_RECEIPT_SHA256 = {
 }
 QUESTION = "Which exact transcript matches the spoken audio?"
 CHOICE_CONDITIONS = ("random", "phoneme_lexical_length_hard")
+CANDIDATE_POOL_RESERVE_FRACTION = 0.20
 
 
 def _stable_seed(seed: int, split: str, sentence_id: int) -> int:
@@ -88,6 +89,38 @@ def _sentence_groups(rows: list[dict[str, Any]]) -> dict[int, dict[str, Any]]:
     return groups
 
 
+def _split_train_candidate_pool(
+    phonemized: dict[int, dict[str, Any]],
+    *,
+    seed: int,
+) -> tuple[dict[int, dict[str, Any]], dict[int, dict[str, Any]]]:
+    """Reserve train transcripts for dev negatives without exposing them to fitting."""
+    by_word_count: dict[int, list[dict[str, Any]]] = {}
+    for row in phonemized.values():
+        by_word_count.setdefault(len(row["words"]), []).append(row)
+    fit_pool = {}
+    reserved_pool = {}
+    for bucket in by_word_count.values():
+        ordered = sorted(
+            bucket,
+            key=lambda row: _stable_seed(seed, "heldout_distractor", row["sentence_id"]),
+        )
+        reserve_count = (
+            min(len(ordered) - 1, max(1, round(len(ordered) * CANDIDATE_POOL_RESERVE_FRACTION)))
+            if len(ordered) >= 4
+            else 0
+        )
+        for row in ordered[:reserve_count]:
+            reserved_pool[int(row["sentence_id"])] = row
+        for row in ordered[reserve_count:]:
+            fit_pool[int(row["sentence_id"])] = row
+    if not fit_pool:
+        raise ValueError("could not create a fitting target pool")
+    if set(fit_pool) & set(reserved_pool):
+        raise ValueError("fitting and held-out distractor source groups overlap")
+    return fit_pool, reserved_pool
+
+
 def _phoneme_hard_candidates(
     target: dict[str, Any],
     candidates: list[dict[str, Any]],
@@ -105,20 +138,18 @@ def _phoneme_hard_candidates(
         if candidate["normalized_text"] == target_norm:
             continue
         word_delta = abs(len(target_words) - len(candidate["words"]))
-        if word_delta > 1:
+        if word_delta != 0:
             continue
         candidate_char_len = max(1, len(candidate["normalized_text"]))
         length_ratio = min(target_char_len, candidate_char_len) / max(
             target_char_len, candidate_char_len
         )
-        if length_ratio < 0.65:
+        if length_ratio < 0.85:
             continue
         jaccard = vocabulary_jaccard(target_words, candidate["words"])
         if jaccard <= 0:
             continue
-        phone_similarity = phoneme_sequence_similarity(
-            target_phones, candidate["phonemes"]
-        )
+        phone_similarity = phoneme_sequence_similarity(target_phones, candidate["phonemes"])
         phone_dice = multiset_dice_similarity(target_phones, candidate["phonemes"])
         matches.append(
             {
@@ -159,6 +190,10 @@ def _random_candidates(
         if candidate["sentence_id"] != target["sentence_id"]
         and candidate["normalized_text"] != target["normalized_text"]
         and candidate["sentence_id"] not in hard_ids
+        and len(candidate["words"]) == len(target["words"])
+        and min(len(target["normalized_text"]), len(candidate["normalized_text"]))
+        / max(len(target["normalized_text"]), len(candidate["normalized_text"]))
+        >= 0.85
     ]
     if len(pool) < 3:
         return []
@@ -180,9 +215,7 @@ def _random_candidates(
                 "phoneme_bigram_dice": multiset_dice_similarity(
                     target["phonemes"], candidate["phonemes"]
                 ),
-                "vocabulary_jaccard": vocabulary_jaccard(
-                    target["words"], candidate["words"]
-                ),
+                "vocabulary_jaccard": vocabulary_jaccard(target["words"], candidate["words"]),
                 "word_count_delta": abs(len(target["words"]) - len(candidate["words"])),
                 "character_length_ratio": min(target_len, candidate_len)
                 / max(target_len, candidate_len),
@@ -192,9 +225,7 @@ def _random_candidates(
 
 
 def _hardness_summary(examples: list[dict[str, Any]], condition: str) -> dict[str, float | int]:
-    group_examples = {
-        int(example["sentence_id"]): example for example in examples
-    }
+    group_examples = {int(example["sentence_id"]): example for example in examples}
     rows = [
         distractor
         for example in group_examples.values()
@@ -282,9 +313,7 @@ def build_manifest(
         for recording in group["recordings"]
     }
     dev_filenames = {
-        recording["file_name"]
-        for group in dev_groups.values()
-        for recording in group["recordings"]
+        recording["file_name"] for group in dev_groups.values() for recording in group["recordings"]
     }
     if train_texts & dev_texts:
         raise ValueError("normalized transcript content crosses train/dev")
@@ -306,11 +335,24 @@ def build_manifest(
                 "phonemes": phones,
             }
 
-    candidate_pool = list(phonemized["train"].values())
+    fit_train_groups, dev_negative_pool = _split_train_candidate_pool(
+        phonemized["train"], seed=seed
+    )
+    target_groups_by_split = {"train": fit_train_groups, "dev": phonemized["dev"]}
+    candidate_pools = {"train": fit_train_groups, "dev": dev_negative_pool}
+    train_fit_texts = {group["normalized_text"] for group in fit_train_groups.values()}
+    dev_option_texts = {group["normalized_text"] for group in phonemized["dev"].values()}
+    dev_option_texts.update(group["normalized_text"] for group in dev_negative_pool.values())
+    if train_fit_texts & dev_option_texts:
+        raise ValueError("fit train text overlaps a dev target or held-out dev distractor")
+
     examples_by_split: dict[str, list[dict[str, Any]]] = {}
     excluded_no_hard = Counter()
     excluded_no_random = Counter()
-    for split, groups in phonemized.items():
+    for split, groups in target_groups_by_split.items():
+        # Dev negatives are drawn from a deterministic train-source partition withheld
+        # from every fitting target/option, so all dev option text is unseen at fit time.
+        candidate_pool = list(candidate_pools[split].values())
         eligible_groups = []
         built: dict[int, dict[str, Any]] = {}
         for sentence_id, target in groups.items():
@@ -318,9 +360,7 @@ def build_manifest(
             if len(hard) != 3:
                 excluded_no_hard[split] += 1
                 continue
-            random_set = _random_candidates(
-                target, candidate_pool, hard, seed=seed
-            )
+            random_set = _random_candidates(target, candidate_pool, hard, seed=seed)
             if len(random_set) != 3:
                 excluded_no_random[split] += 1
                 continue
@@ -348,9 +388,7 @@ def build_manifest(
                     options = [item["text"] for item in negatives]
                     options.insert(index, target["text"])
                     if len(set(map(normalize_transcript, options))) != 4:
-                        raise ValueError(
-                            f"non-unique normalized options in {split}/{sentence_id}"
-                        )
+                        raise ValueError(f"non-unique normalized options in {split}/{sentence_id}")
                     options_by_condition[condition] = options
                 examples.append(
                     {
@@ -371,8 +409,7 @@ def build_manifest(
     position_counts = {}
     for split in ("train", "dev"):
         group_positions = {
-            example["sentence_id"]: example["target_index"]
-            for example in examples_by_split[split]
+            example["sentence_id"]: example["target_index"] for example in examples_by_split[split]
         }
         position_counts[split] = {
             str(position): sum(value == position for value in group_positions.values())
@@ -401,23 +438,37 @@ def build_manifest(
             "fleurs_test_read_or_downloaded": False,
             "sealed_audit_read": False,
             "validation_used_for_checkpoint_selection": False,
-            "candidate_transcripts_for_both_splits": "train-only groups",
+            "candidate_transcripts_for_each_split": (
+                "fit train groups for training; separate held-out train-source groups "
+                "for dev negatives"
+            ),
+            "dev_target_novelty_shortcut": (
+                "blocked; every dev target and negative transcript is absent from fit inputs"
+            ),
+            "option_length_shortcut": (
+                "controlled by exact word count and >=0.85 character-length ratio"
+            ),
             "cross_split_sentence_id_overlap": 0,
             "cross_split_normalized_transcript_overlap": 0,
             "cross_split_audio_filename_overlap": 0,
+            "fit_train_vs_dev_negative_group_overlap": 0,
+            "fit_train_vs_dev_option_normalized_text_overlap": 0,
             "speaker_identity_available": False,
             "audio_files_match_pinned_archive_receipts": True,
             "license": "CC BY 4.0; retain FLEURS and FLORES-101 attribution",
         },
         "distractor_policy": {
-            "random": "seeded sample from train transcript groups excluding target and hard set",
+            "random": (
+                "seeded same-split sample with exact word count and character-length ratio "
+                ">=0.85; excludes target and hard set"
+            ),
             "phoneme_lexical_length_hard": (
-                "CMUdict phoneme sequence ranked; <=1 word count difference; "
-                "character length ratio >=0.65; shared vocabulary required"
+                "CMUdict phoneme sequence ranked; exact word count; "
+                "character length ratio >=0.85; shared vocabulary required"
             ),
             "hard_thresholds": {
-                "maximum_word_count_delta": 1,
-                "minimum_character_length_ratio": 0.65,
+                "maximum_word_count_delta": 0,
+                "minimum_character_length_ratio": 0.85,
                 "minimum_vocabulary_jaccard_exclusive": 0.0,
                 "hard_count": 3,
             },
@@ -429,6 +480,8 @@ def build_manifest(
             "dev_source_groups": len(dev_groups),
             "train_phonemizable_groups": len(phonemized["train"]),
             "dev_phonemizable_groups": len(phonemized["dev"]),
+            "fit_train_target_source_groups": len(fit_train_groups),
+            "heldout_dev_negative_source_groups": len(dev_negative_pool),
             "excluded_oov_groups": dict(excluded_oov),
             "excluded_no_three_hard_negatives": dict(excluded_no_hard),
             "excluded_no_three_random_negatives": dict(excluded_no_random),
@@ -436,14 +489,15 @@ def build_manifest(
                 split: len({item["sentence_id"] for item in examples_by_split[split]})
                 for split in ("train", "dev")
             },
-            "audio_examples": {
-                split: len(examples_by_split[split]) for split in ("train", "dev")
-            },
+            "audio_examples": {split: len(examples_by_split[split]) for split in ("train", "dev")},
+        },
+        "candidate_source_pools": {
+            "train_fit_target_and_negative_group_ids": sorted(fit_train_groups),
+            "dev_negative_group_ids_held_out_from_fit": sorted(dev_negative_pool),
         },
         "hardness_summary": condition_summary,
         "metadata_only_baselines": {
-            split: _metadata_only_baselines(examples_by_split[split])
-            for split in ("train", "dev")
+            split: _metadata_only_baselines(examples_by_split[split]) for split in ("train", "dev")
         },
         "long_audio": {
             split: {
@@ -486,9 +540,7 @@ def main() -> None:
         digest = sha256_file(path)
         if digest != FLEURS_TSV_SHA256[split]:
             raise ValueError(f"{split} TSV hash differs from pinned FLEURS content")
-        receipt_digest = receipt.get("downloaded_files", {}).get(f"{split}.tsv", {}).get(
-            "sha256"
-        )
+        receipt_digest = receipt.get("downloaded_files", {}).get(f"{split}.tsv", {}).get("sha256")
         if receipt_digest != digest:
             raise ValueError(f"{split} TSV hash differs from source receipt")
     audio_receipts = {}

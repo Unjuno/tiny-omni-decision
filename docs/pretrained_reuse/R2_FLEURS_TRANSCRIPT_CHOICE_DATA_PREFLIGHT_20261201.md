@@ -2,14 +2,39 @@
 
 ## Disposition
 
+**The attempt-04 manifest described below is retained as an audit record, but it
+must not be used for model fitting.** A follow-up data-integrity review found
+that every dev negative transcript came from the fitting train candidate pool,
+while every dev positive transcript was unseen. A text model could therefore
+use transcript novelty as a label shortcut. Attempt-05 removed that shortcut
+but still left a 40.3% median-word-count heuristic on the hard dev choices.
+Attempt-06 controlled option length more tightly but retained only 19 dev
+groups, too few for a useful validation selector.
+
+The corrected fit candidate is attempt-07. It reserves 20% of phonemizable
+train transcript groups exclusively as dev negative text; those groups are
+absent from all fit targets and options. Dev positives and negatives are all
+unseen during fitting. All four choices have the same word count and every
+distractor has character-length ratio >=0.85 to the target. This leaves 767
+train groups / 1,343 recordings and 68 dev groups / 182 recordings. The simple
+metadata-only rules score 25.0% on median/word-count cues and 18.4–29.4% on
+character-length cues, around four-choice chance (25%). The 68-group dev set
+is still small and exposed; its checkpoint-selection metrics are exploratory,
+not a blind audit or a stable quality estimate. Do not tune the task further
+against these dev results.
+
+Attempt-07 exact hashes, group accounting, option balance and measured
+metadata-only baselines are captured in
+[`fleurs-transcript-choice-data-preflight-20261201-v2.json`](../../manifests/pretrained_reuse/fleurs-transcript-choice-data-preflight-20261201-v2.json).
+Only that corrected manifest may be passed to the Path A fit script.
+
 The pinned FLEURS English train/dev material can support a small audio-plus-text
 four-choice transcript-matching Path A development experiment. This is a
 single-task probe, not evidence for multimodal multi-head learning, general
 speech understanding, or a blind audit. The official FLEURS test split and all
 sealed-audit material remained untouched.
 
-The candidate task is frozen, but it has two material limitations before
-training:
+The historical attempt-04 task had two material limitations before training:
 
 - CMUdict covers only 1,063 / 1,476 train sentence groups and 120 / 150 dev
   groups. The phoneme-matched policy leaves 1,051 train groups and 119 dev
@@ -26,7 +51,7 @@ payload was used in this preflight. The development examples were read to
 construct and inspect the frozen task, so they are exposed development data,
 not a blind audit.
 
-## Pinned inputs and task construction
+## Historical attempt-04 construction (superseded; do not fit)
 
 - Dataset: `google/fleurs`, `en_us`, revision
   `70bb2e84b976b7e960aa89f1c648e09c59f894dd`.

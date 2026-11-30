@@ -37,25 +37,15 @@ def _row(sentence_id: int, transcript: str, *, suffix: str = "a") -> dict:
 
 
 def _corpus():
-    train_texts = [
-        "The cat sees a red dog",
-        "The cat sees a red fog",
-        "The hat sees a red dog",
-        "The cat sees a red log",
-        "The cat sees a dog red",
-        "The dog sees a red cat",
-        "The cat sees a red rat",
-        "The cat sees a red hat",
-        "The cat sees a red mat",
-    ]
+    nouns = ("cat", "dog", "rat", "bat", "hat", "mat", "log", "fog")
+    pairs = [(subject, obj) for subject in nouns for obj in nouns if subject != obj]
+    train_texts = [f"The {subject} sees a red {obj} fast here" for subject, obj in pairs[:40]]
     train = [_row(index + 1, text) for index, text in enumerate(train_texts)]
     # Multiple recordings of one sentence must share one task/option set.
     train.append(_row(1, train_texts[0], suffix="b"))
     dev = [
-        _row(101, "The cat runs fast here"),
-        _row(102, "The dog runs fast here"),
-        _row(103, "The rat runs fast here"),
-        _row(104, "The bat runs fast here"),
+        _row(101 + index, f"The {subject} sees a red {obj} here fast")
+        for index, (subject, obj) in enumerate(pairs[:10])
     ]
     return train, dev
 
@@ -76,7 +66,7 @@ def test_manifest_groups_audio_and_freezes_balanced_hard_and_random_choices():
         group_counts = list(counts[split].values())
         assert max(group_counts) - min(group_counts) <= 1
 
-    for split, examples in result["examples"].items():
+    for _split, examples in result["examples"].items():
         assert all(len(example["options_by_condition"]) == 2 for example in examples)
         for example in examples:
             for condition, options in example["options_by_condition"].items():
@@ -84,26 +74,38 @@ def test_manifest_groups_audio_and_freezes_balanced_hard_and_random_choices():
                 assert len({option.casefold() for option in options}) == 4
                 assert options[example["target_index"]] == example["target_text"]
                 assert len(example["distractors"][condition]) == 3
-                if split == "dev":
-                    assert all(
-                        1 <= item["sentence_id"] <= 9
-                        for item in example["distractors"][condition]
-                    )
+                assert all(
+                    item["word_count"] == len(example["target_text"].split())
+                    for item in example["distractors"][condition]
+                )
+
+    fit_ids = set(result["candidate_source_pools"]["train_fit_target_and_negative_group_ids"])
+    reserved_ids = set(result["candidate_source_pools"]["dev_negative_group_ids_held_out_from_fit"])
+    assert fit_ids.isdisjoint(reserved_ids)
+    assert {example["sentence_id"] for example in result["examples"]["train"]} <= fit_ids
+    assert all(
+        item["sentence_id"] in reserved_ids
+        for example in result["examples"]["dev"]
+        for condition in result["conditions"]
+        for item in example["distractors"][condition]
+    )
 
     assert result["source_constraints"]["cross_split_sentence_id_overlap"] == 0
     assert result["source_constraints"]["cross_split_normalized_transcript_overlap"] == 0
+    assert result["source_constraints"]["dev_target_novelty_shortcut"].startswith("blocked")
+    assert result["source_constraints"]["fit_train_vs_dev_option_normalized_text_overlap"] == 0
     assert result["source_constraints"]["fleurs_test_read_or_downloaded"] is False
-    assert result["hardness_summary"]["dev"]["phoneme_lexical_length_hard"][
-        "mean_phoneme_similarity"
-    ] > result["hardness_summary"]["dev"]["random"]["mean_phoneme_similarity"]
-    assert result["hardness_summary"]["dev"]["random"]["distractors"] == 3 * 4
+    assert (
+        result["hardness_summary"]["dev"]["phoneme_lexical_length_hard"]["mean_phoneme_similarity"]
+        > result["hardness_summary"]["dev"]["random"]["mean_phoneme_similarity"]
+    )
+    assert result["hardness_summary"]["dev"]["random"]["distractors"] == 3 * 10
     for condition in ("random", "phoneme_lexical_length_hard"):
         baselines = result["metadata_only_baselines"]["dev"][condition]
-        assert baselines["sentence_groups"] == 4
+        assert baselines["sentence_groups"] == 10
         assert baselines["uniform_chance_accuracy"] == 0.25
         assert all(
-            0.0 <= accuracy <= 1.0
-            for accuracy in baselines["heuristic_expected_accuracy"].values()
+            0.0 <= accuracy <= 1.0 for accuracy in baselines["heuristic_expected_accuracy"].values()
         )
 
 
