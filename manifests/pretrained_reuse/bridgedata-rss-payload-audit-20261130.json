@@ -30,10 +30,10 @@
     "observation_action_alignment": "20/20 action rows = observation rows - 1",
     "strict_timestamps": "20/20",
     "jpeg_decode": "60/60 frames, each 640x480",
-    "nonempty_language_lines_per_episode": "20/20 episodes contain exactly two non-empty instruction lines",
+    "nonempty_language_lines_per_episode": "Among first sample: 15/20 have two task-description lines, 5/20 have one task line plus confidence. Among second sample: 25/32 and 7/32 respectively.",
     "confidence_metadata_present": "5/20 episodes"
   },
-  "data_quality_caveat": "The paired language lines are not reconciled with each other or independently verified against the recorded action. Several read like different object/goal descriptions. Treat the text-action supervision as ambiguous until the source's line semantics are resolved; do not train on joined lines as one instruction by default.",
+  "data_quality_caveat": "Pinned converter retains multiple non-confidence language lines as a list paired with one action trajectory. A 52-episode visual screen flagged four examples with object/destination/color wording that appears inconsistent with the observed trajectory. This is qualitative evidence of ambiguity, not a prevalence estimate; do not concatenate lines or treat each as valid without further annotation checks.",
   "result": {
     "status": "STRUCTURAL_PASS_SEMANTIC_REVIEW_REQUIRED",
     "training_performed": false,
@@ -50,12 +50,71 @@
     "audit_script_sha256": "5bcca0a969973ba36fed68a0cc2a9b629822c09c0e56bb2e092d04101aa2395d"
   },
   "manual_visual_review": {
-    "episodes_reviewed": 1,
-    "frames_reviewed": [
-      "rss-005/frame_0.jpg",
-      "rss-005/frame_48.jpg"
+    "episodes_screened": 52,
+    "frames_screened": 156,
+    "line_pair_mismatch_examples_reviewed": 4,
+    "scope_limit": "Qualitative review of first/middle/last frames; not an archive-wide text-action error rate or success-label adjudication."
+  },
+  "rss_inventory_by_environment": {
+    "eligible_episode_records": {
+      "tabletop_dark_wood": 100,
+      "toykitchen2": 4986,
+      "toykitchen6": 2238,
+      "toykitchen7": 1837
+    },
+    "independent_collection_sessions": {
+      "tabletop_dark_wood": 8,
+      "toykitchen2": 300,
+      "toykitchen6": 114,
+      "toykitchen7": 44
+    },
+    "total_eligible_episodes": 9161,
+    "total_sessions": 466,
+    "sampling_limit": "A uniform 20 distinct-session-per-environment request failed closed because tabletop_dark_wood has only 8 indexed sessions."
+  },
+  "second_sample": {
+    "seed": 29,
+    "episodes": 32,
+    "per_environment": {
+      "tabletop_dark_wood": 8,
+      "toykitchen2": 8,
+      "toykitchen6": 8,
+      "toykitchen7": 8
+    },
+    "sessions": 32,
+    "normalized_instruction_hashes": 32,
+    "overlap_with_first_sample": {
+      "session_count": 9,
+      "normalized_instruction_hash_count": 0
+    },
+    "expanded_payload_bytes": 11372559,
+    "compressed_payload_bytes": 10761061,
+    "structural_checks": "32/32 trajectories pass; 96/96 selected JPEGs decode at 640x480",
+    "task_line_counts": {
+      "two_description_lines": 25,
+      "one_description_plus_confidence": 7
+    },
+    "visually_flagged_mismatch_examples": [
+      "rss-008",
+      "rss-013",
+      "rss-029"
     ],
-    "observation": "Sushi is beside a purple cloth in the first frame and on the purple cloth in the last sampled frame. The two language lines say container on violet cloth and sushi on blue cloth; one is a near match and the other conflicts on object/color wording.",
-    "scope_limit": "Illustrative single-episode review only; not an archive-wide label error estimate."
+    "sample_audit_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-02\\sample-audit.json",
+    "sample_audit_sha256": "6f3cc2492ea4588ecb5b26e93c433b66aa17b4246b062f74b536baf07ec507c7",
+    "sample_plan_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-02\\sample-plan.json",
+    "sample_plan_sha256": "31699e3aeeeda2d3e79faf20bb63df70b66196768c4b39b0305230f0fe416d03"
+  },
+  "combined_review": {
+    "episodes": 52,
+    "distinct_sessions": 43,
+    "distinct_normalized_instruction_hashes": 52,
+    "confidence_metadata_episodes": 12,
+    "visually_flagged_mismatch_examples": [
+      "attempt-01/rss-005",
+      "attempt-02/rss-008",
+      "attempt-02/rss-013",
+      "attempt-02/rss-029"
+    ],
+    "interpretation": "Qualitative, seed-based source screen only. These flagged examples demonstrate label ambiguity but do not estimate the archive-wide error rate."
   }
 }

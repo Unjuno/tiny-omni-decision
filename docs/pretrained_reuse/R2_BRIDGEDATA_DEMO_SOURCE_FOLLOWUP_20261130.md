@@ -197,9 +197,12 @@ the expected N observations / N-1 actions alignment. All 60 selected JPEGs
 decoded at 640x480. This establishes structural consistency for this sample,
 not for every RSS episode or action correctness.
 
-The content review raises a material label question: **all 20 `lang.txt` files
-contain two non-empty instruction lines**; five also contain a `confidence:`
-line. Some line pairs read as different object/goal descriptions (for example,
+The content review raises a material label question. All 20 raw `lang.txt` files
+have two non-empty lines, but `confidence:` is metadata: **15 episodes contain
+two task-description lines; five contain one task-description line plus one
+confidence line**. The earlier summary counted confidence metadata as a task
+line; the counts here are corrected. Some line pairs read as different
+object/goal descriptions (for example,
 “orange … green cloth” versus “orange inside of pot … green cloth”; another
 asks to put a container on a violet cloth while the second says sushi on blue
 cloth). The pinned converter preserves the non-confidence lines as a language
@@ -220,11 +223,40 @@ per-episode hashes, decoded metadata, paths, and sample plan are preserved
 outside Git under `D:\CodexArtifacts\pretrained-reuse-r2-local\bridge-rss-payload-audit-20261130-attempt-01`;
 the compact record is in the [RSS payload audit manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
 
-A visual spot check gives one concrete example without making a dataset-wide
-error claim. For `rss-005`, the first sampled frame shows sushi beside a purple
-cloth and the last sampled frame shows it on that cloth. Yet the two text lines
-say “container on violet cloth” and “sushi on blue cloth.” The first is close to
+We screened first/middle/last frames for all 20 selected episodes, then reviewed
+one text-image mismatch example in detail. This qualitative screen is not a
+dataset-wide error estimate. For `rss-005`, the first sampled frame shows sushi beside a purple cloth and the last
+sampled frame shows it on that cloth. Yet the two text lines say “container on violet cloth” and “sushi on blue cloth.” The first is close to
 the visual/action outcome; the second conflicts on the object/color wording.
 Another pair (“orange … green cloth” / “orange inside of pot … green cloth”)
 may be compatible paraphrases. This one reviewed episode illustrates why line
 roles and grounding need resolution; it is not an archive-wide mismatch rate.
+
+The second deterministic sample used seed 29 and eight episodes per environment
+(32 total); the requested 20 per environment failed closed because
+`tabletop_dark_wood` has only eight independent collection sessions despite 100
+eligible episode rows. Across RSS, eligible episode/session counts by
+environment are 100/8 (`tabletop_dark_wood`), 4,986/300 (`toykitchen2`),
+2,238/114 (`toykitchen6`), and 1,837/44 (`toykitchen7`). The source is therefore
+strongly imbalanced in independent session coverage. The second sample passed
+structural checks for 32 trajectories and 96 images. It shares nine sessions
+with the first sample but no normalized instruction hashes; the combined screen
+covers 43 distinct sessions and 52 distinct instruction hashes.
+
+After screening first/middle/last images for all 52 episodes, four line-pair
+mismatch examples were flagged: first sample `rss-005`, second sample
+`rss-008`, `rss-013`, and `rss-029`. In `rss-008`, the cloth is moved to the
+upper-left area, while one of the two task descriptions says to put it on a
+spoon. In `rss-013`, the red pear/beet-like object ends to the right of the pot,
+while the other line says to place it at the left edge. In `rss-029`, the pot
+ends at the left edge, while the other line says the front edge. The first
+sample `rss-005` shows sushi placed on a purple cloth, while one line calls the
+cloth blue. These are qualitative flags from sparse sampled frames; we do not
+count them as a dataset-wide error rate or success/failure labels. They show
+that the multiple language entries cannot be blindly concatenated or assumed
+equivalent. The official converter explicitly stores the non-confidence lines
+as a list, but provides no per-line provenance or confidence mapping beyond
+removing confidence lines.
+
+The external attempt-02 result, hashes, session overlap, and environment
+counts are summarized in the [RSS payload audit manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
