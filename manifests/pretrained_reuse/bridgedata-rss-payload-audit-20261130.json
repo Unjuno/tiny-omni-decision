@@ -155,7 +155,7 @@
     "compressed_payload_bytes": 10708116,
     "uncompressed_payload_bytes": 11330835,
     "structural_status": "32/32 trajectory validation passed; 96/96 selected images decoded at 640x480",
-    "candidate_text_disagreement_examples_requiring_adjudication": [
+    "pre_full_frame_text_screen_examples_flagged_for_followup": [
       {"sample_id": "rss-009", "difference": "towel placement versus moving a kadai near a yellow cloth"},
       {"sample_id": "rss-011", "difference": "spoon moved to another side versus green spatula positioned above a pot"},
       {"sample_id": "rss-025", "difference": "pan moved left versus pot placed left of spoon"},
@@ -172,13 +172,14 @@
       "all_indexed_images0_frames_fetched_and_decoded": 156,
       "compressed_bytes": 17061424,
       "uncompressed_bytes": 17085622,
-      "moderate_visual_mismatch_evidence": ["rss-009", "rss-025"],
+      "moderate_visual_mismatch_evidence": ["rss-009"],
+      "likely_compatible": ["rss-025"],
       "unresolved_or_ambiguous": ["rss-011", "rss-028"],
       "review_scope": "Targeted one-person qualitative review, not random sampling, independent adjudication, success labeling, or error-rate estimation.",
       "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03-full-trajectories-attempt-02\\full-frame-review.json",
       "receipt_sha256": "fece576f32324ee5b4dbd90bb0ae8ac753ba25fa8875ce636c51eed6859c82e7",
       "language_review_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03-full-trajectories-attempt-02\\language-review.json",
-      "language_review_sha256": "815a05cc5537b54ddcd0ca356a5609f733b89ef143e1f78f09ca611a3d6afebf"
+      "language_review_sha256": "cf3124023a1f6c78fe9b9e37486cc25b9c69d67bec37390d675cd6b31678c67e"
     }
   },
   "prior_sparse_flag_full_frame_followup": {
@@ -193,6 +194,25 @@
     "receipt_sha256": "89fed7c245a46c58fb0bfe66a8c2621f6af25860997af1135456c480a0201619",
     "language_review_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-prior-flags-full-frames-attempt-01\\language-review.json",
     "language_review_sha256": "fbb31e1e27f94a4576ad07a65a9fc1d27a9c434b2541fb2b3f5ee5e736f46935"
+  },
+  "seed43_full_sample_frame_screen": {
+    "sample_plan": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\sample-plan.json",
+    "seed": 43,
+    "episodes": 32,
+    "unique_sessions": 32,
+    "per_environment": {"tabletop_dark_wood": 8, "toykitchen2": 8, "toykitchen6": 8, "toykitchen7": 8},
+    "task_line_distribution": {"1": 5, "2": 27},
+    "all_frames_fetched_and_decoded": 1214,
+    "compressed_bytes": 127317829,
+    "uncompressed_bytes": 127517379,
+    "visual_screen_sampling": "Five evenly spaced temporal points per trajectory shown with candidate instructions; all source frames retained and hash-checked",
+    "possible_conflict_example": "rss-009",
+    "other_two_line_pairs": "Not individually adjudicated; unflagged does not mean clean",
+    "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03-all-full-frames-attempt-01\\full-frame-review.json",
+    "receipt_sha256": "808013c8aafe7ea09895c14a719ad7fe91702aae309aac94e1151ad66e384169",
+    "language_screen_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03-all-full-frames-attempt-01\\language-screen.json",
+    "language_screen_sha256": "82916add34427e72eca0761bc5252e778b254bdb40a1a9a3e69910bacc6a67d4",
+    "interpretation": "A deterministic stratified 32-episode visual screen, not a prevalence estimate or ground-truth annotation audit."
   },
   "rss_language_line_census": {
     "status": "PASS_BYTES_CRC_UTF8; LINE_STRUCTURE_PROFILED",

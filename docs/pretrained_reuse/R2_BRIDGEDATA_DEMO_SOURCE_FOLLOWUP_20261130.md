@@ -299,15 +299,16 @@ are recorded in the [sample manifest](../../manifests/pretrained_reuse/bridgedat
 To resolve whether the four flagged pairs were only lexical variation, all
 156 indexed `images0` frames were fetched and CRC/decode checked for those four
 preselected trajectories (49, 41, 32, and 34 frames). A one-person qualitative
-review found moderate visual evidence in `rss-009` and `rss-025` that one
-candidate line conflicts with the object motion/initial relation while the
-other is consistent with the visible result. `rss-011` and `rss-028` remain
-ambiguous, including possible utensil aliases. The exact observations and
-limits are in the external `language-review.json`; raw frames and hashes remain
-outside Git. This targeted follow-up cannot estimate prevalence, replace
-independent annotation, or prove task success. It strengthens the decision to
-exclude unresolved multi-line samples from supervised fitting until their
-instruction/action pairing is adjudicated.
+review found moderate visual evidence in `rss-009` that the towel stays put
+while the kadai moves; the other candidate better matches the visible action.
+`rss-025` was initially assessed as a conflict from sparse frames, but the full
+sequence shows the pan starts on the blue cloth and is moved left of the spoon,
+so both candidate phrasings are plausibly compatible. This corrects the earlier
+assessment. `rss-011` and `rss-028` remain ambiguous, including possible utensil
+aliases. The exact observations and limits are in the external
+`language-review.json`; raw frames and hashes remain outside Git. This targeted
+follow-up cannot estimate prevalence, replace independent annotation, or prove
+task success.
 
 ### Full-frame follow-up for the earlier four flags
 
@@ -324,13 +325,29 @@ wording, and `attempt-02/rss-029` may describe the same front-left placement as
 external follow-up manifest. This targeted set was selected because it was
 already suspicious; it is not an error-rate sample or independent adjudication.
 
-Across both full-frame follow-ups, four of eight preselected cases show
-moderate visual evidence of a candidate instruction/trajectory mismatch; the
-other four are unresolved or plausibly compatible. This count must not be
-extrapolated to the RSS archive. It is enough to reject blind concatenation or
-random selection of multiple language entries as a data-cleaning policy. A
-future supervised subset needs per-line pairing adjudication and a frozen
-session-grouped split before fitting.
+Across both targeted full-frame follow-ups, three of eight preselected cases
+show moderate visual evidence of a candidate instruction/trajectory mismatch;
+the other five are unresolved or plausibly compatible. This count must not be
+extrapolated to the RSS archive.
+
+### Full-frame screen of the seed-43 sample
+
+All 1,214 indexed frames were also fetched and decoded for the full seed-43
+sample: eight episodes from each environment, each with a distinct session.
+Five evenly spaced temporal points per trajectory were reviewed alongside both
+task lines. The screen flagged `rss-009`: the towel remains stationary while
+the kadai is moved, so the towel instruction conflicts with the visible action.
+Of the 27 two-task-line records, the other 26 were **not individually
+adjudicated**; unflagged here does not mean verified clean. Five sampled
+episodes had only one task line after excluding confidence metadata. The
+one-person screen and all frame hashes are recorded externally in the
+[manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
+This stratified diagnostic is not a prevalence estimate or action-success
+evaluation.
+
+The practical data gate remains per-line pairing review with session grouping.
+Do not concatenate candidate lines or sample one at random for supervised
+action fitting until that pairing is resolved.
 
 ### RSS language-line census — 2026-11-30
 
