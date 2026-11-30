@@ -70,7 +70,11 @@ def _episode_table(archive: tarfile.TarFile, task: str, episode_index: int) -> d
 
 
 def prepare_samples(
-    archives: list[tuple[str, Path]], manifest_path: Path, output_dir: Path
+    archives: list[tuple[str, Path]],
+    manifest_path: Path,
+    output_dir: Path,
+    *,
+    stage_label_origin: str = "simulator-derived; masked when absent",
 ) -> dict[str, Any]:
     if output_dir.exists():
         raise FileExistsError(output_dir)
@@ -207,8 +211,9 @@ def prepare_samples(
         "samples": len(records),
         "train_samples": sum(row["split"] == "train" for row in records),
         "validation_samples": sum(row["split"] == "validation" for row in records),
+        "target_samples": sum(row["split"] == "target" for row in records),
         "stage_vocabulary_train_only": stage_vocab,
-        "stage_label_origin": "simulator-derived; masked when absent",
+        "stage_label_origin": stage_label_origin,
         "sampling_without_replacement": True,
     }
     (output_dir / "config.json").write_text(

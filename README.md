@@ -7,6 +7,13 @@ loss effects versus action-only were mixed and video ablation did not hurt.
 This three-task video+state+instruction action study is not evidence of broad
 multimodal quality. [Results and data limits](docs/pretrained_reuse/R2_ROBOCASA_SHARED_BRANCHES_RESULTS_20261130.md).
 
+**2026-11-30 RoboCasa target-human check:** The two frozen readouts were
+evaluated once on 502 demos / 10 scene-disjoint target kitchens (4,825 windows).
+Action-only MAE was 0.09141; the multi-task arm was 0.10020, and zeroing video
+slightly improved action MAE while zeroing state worsened it. This is one-task
+human-action imitation, not calibrated Decision quality; data validity still
+limits what the architecture result means. [Data audit and full results](docs/pretrained_reuse/R2_ROBOCASA_TARGET_HUMAN_ONE_SHOT_RESULTS_20261130.md).
+
 **2026-11-30 compact Japanese text checkpoint audit:** Light-SPLADE Japanese
 28M passed pinned-weight, tokenizer and CPU-forward checks; Decision quality
 remains unmeasured. It is a candidate, not a selected text scorer.
