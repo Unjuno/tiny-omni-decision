@@ -210,7 +210,7 @@ def _speaker_bootstrap(
         for speaker in unique_speakers
     }
     rng = np.random.default_rng(17)
-    diffs = {name: [] for name in ("accuracy", "nll", "brier", "ece")}
+    diffs = {name: [] for name in ("accuracy", "nll", "brier", "ece_15")}
     for _ in range(replicates):
         sampled = rng.choice(unique_speakers, size=len(unique_speakers), replace=True)
         indices = np.concatenate([groups_by_speaker[speaker] for speaker in sampled])
@@ -516,7 +516,7 @@ def main() -> None:
             )
             for condition in fitter.CONDITIONS
         },
-        "joint_minus_speaker_shuffled_audio": {
+        "joint_minus_utterance_shuffled_audio": {
             condition: _speaker_bootstrap(
                 joint["group_metrics"][condition],
                 shuffled_groups[condition],
@@ -530,7 +530,7 @@ def main() -> None:
         "joint": {k: v["metrics"] for k, v in joint["group_metrics"].items()},
         "text_only": {k: v["metrics"] for k, v in text_only["group_metrics"].items()},
         "joint_zero_audio": {k: v["metrics"] for k, v in zero_groups.items()},
-        "joint_speaker_shuffled_audio": {
+        "joint_utterance_shuffled_audio": {
             k: v["metrics"] for k, v in shuffled_groups.items()
         },
     }
@@ -559,7 +559,7 @@ def main() -> None:
         validation,
         shuffled_rows,
         shuffled_logits,
-        "joint_speaker_shuffled_audio",
+        "joint_utterance_shuffled_audio",
         append=True,
         audio_source_by_filename=shuffle_report["mapping"],
     )
@@ -598,7 +598,7 @@ def main() -> None:
         "validation_metrics": grouped,
         "joint_audio_interventions": {
             "zero_audio_macro_nll": zero_nll,
-            "speaker_shuffled_audio_macro_nll": shuffled_nll,
+            "utterance_shuffled_audio_macro_nll": shuffled_nll,
             "speaker_shuffle": shuffle_report,
         },
         "speaker_cluster_paired_bootstrap": speaker_bootstrap,

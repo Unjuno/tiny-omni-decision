@@ -1,3 +1,17 @@
+**2026-12-01 R2 LibriSpeech train-clean-100 Path A:** Using the pinned CC BY 4.0
+OpenSLR corpus, 13,902 training utterances and 3,467 speaker-disjoint
+validation utterances supported 96.13% random- and 92.21% hard-distractor
+four-choice transcript Accuracy with frozen Whisper/MiniLM and a 344,321
+parameter scorer. Zero-audio Accuracy fell to 26–29%; train CE approached zero
+while validation NLL peaked at epoch 11 and then worsened. This supports the
+specific audio-text task but does not establish general audio reasoning or
+four-modality quality. A deterministic cache-only replay recovered histories
+after a report-schema error and exactly matched both original checkpoint
+hashes. Keep the exposed validation result task-scoped; do not promote or use
+it to justify a larger multi-output architecture. [Full data, learning curve,
+metrics, recovery and limitations](docs/pretrained_reuse/R2_LIBRISPEECH_TRAIN_CLEAN100_PATHA_20261201.md);
+[machine-readable receipt](manifests/pretrained_reuse/librispeech-train-clean100-patha-20261201.json).
+
 **2026-12-01 R2 sub-SEVIR source-grouped Path A:** Auditing official catalog identities found 13 NOAA storm episode IDs shared across the old event-ID train/validation split (52 validation windows); the old 89.62% result cannot be treated as storm-disjoint generalization, and its metric impact is unknown. Froze a metadata-only source-group split excluding all old validation-connected components, then ran three CPU readouts on 2,184 held-out windows / 423 source groups. Radar-only reached 91.39% Accuracy / 0.2463 NLL; joint satellite+radar reached 91.25% / 0.2325, with paired group-bootstrap intervals inconclusive for joint vs radar. Time reversal had little effect, while zeroing radar clearly hurt. This is one exposed weather task, not general multimodal quality; NOAA-missing storm identity remains a proxy limitation. Keep as evidence for data/group quality and do not expand architecture from it. [Full data, split, evaluation, and integrity report](docs/pretrained_reuse/R2_SUBSEVIR_SOURCE_GROUPED_PATHA_20261201.md); [hash receipt](manifests/pretrained_reuse/subsevir-noaa-grouped-patha-20261201.json).
 
 **2026-12-01 R2 FLEURS English metadata quality:** Rechecked the exact pinned `google/fleurs` train/dev TSV hashes and parser. The English subset has 2,602 train recordings across 1,476 sentence groups and 394 dev recordings across 150 groups, with zero transcript, filename, or sentence-ID overlap between splits and no within-group transcript conflicts. Six train and one dev clip exceed 30 seconds; 33 IDs are absent within the train ID range for an unknown reason. FLEURS and upstream FLORES-101 primary paper both state CC BY 4.0. This is only a read-speech audio/text development candidate; speaker IDs are unavailable in the TSV, official dev is exposed, and no audio/model was accessed. Earlier scratch counts were incorrect and superseded. Freeze the option/negative protocol and long-audio handling before Path A fitting. [Audit report](docs/pretrained_reuse/R2_FLEURS_ENUS_METADATA_QUALITY_20261201.md); [aggregate receipt](manifests/pretrained_reuse/fleurs-enus-metadata-quality-20261201.json).

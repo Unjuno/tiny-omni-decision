@@ -40,5 +40,5 @@ training:
 evaluation:
   split: speaker_disjoint_validation
   metrics: [accuracy, nll, brier, ece]
-  controls: [text_only_fit, joint_zero_audio, joint_speaker_shuffled_audio]
+  controls: [text_only_fit, joint_zero_audio, joint_utterance_shuffled_audio]
   sealed_audit: false

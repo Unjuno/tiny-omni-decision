@@ -1,0 +1,1028 @@
+{
+  "artifact_directories": {
+    "original_attempt": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\librispeech-train-clean-100-patha-20261201-attempt-01",
+    "original_attempt_files": {
+      "effective-config.json": {
+        "bytes": 5440,
+        "sha256": "72d3a0b151ee0370eb4bfe8249d8dbea18197fb05842befe84dbae0ca19c3649"
+      },
+      "joint-best.pt": {
+        "bytes": 1379304,
+        "sha256": "e09a40be94710b58e300508664b1b6ba0dc1088d29703221ba4be587be1cbfa6"
+      },
+      "text-features.npz": {
+        "bytes": 26894065,
+        "sha256": "75d5fecd358498c1c9f13ad39ea7eada2e155e9da13894d8f50e883c9fd4c13a"
+      },
+      "text-only-best.pt": {
+        "bytes": 1379336,
+        "sha256": "a7c0267838d00d30e28e7bd47a6968a6e39705a9fcd7959190aea21d6794753c"
+      },
+      "train-audio-features.npz": {
+        "bytes": 19950185,
+        "sha256": "f130791ee4108840d79c8aa3e397368d1f315cf5706dcc11e5b124eb7b9b5ddb"
+      },
+      "validation-audio-features.npz": {
+        "bytes": 4975835,
+        "sha256": "9befbf361034b151aadfdfe0a5c79fda48ac406f7b2fe5c51a5e8749f2535f2e"
+      }
+    },
+    "recovery_evaluation": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\librispeech-train-clean-100-patha-20261201-recovery-attempt-01",
+    "recovery_files": {
+      "joint-best.pt": {
+        "bytes": 1379304,
+        "sha256": "e09a40be94710b58e300508664b1b6ba0dc1088d29703221ba4be587be1cbfa6"
+      },
+      "prediction-label-correction.json": {
+        "bytes": 1017,
+        "sha256": "088fd037b2cd6ba8543632c018bdc664a4314e295337a423c485c40565b8e12f"
+      },
+      "recovery-report.json": {
+        "bytes": 20552,
+        "sha256": "32404e545c4f7337f8228e6c7dd23314cd9b7580fe5b516baebbddc2e74a8853"
+      },
+      "text-only-best.pt": {
+        "bytes": 1379336,
+        "sha256": "a7c0267838d00d30e28e7bd47a6968a6e39705a9fcd7959190aea21d6794753c"
+      },
+      "training-history.json": {
+        "bytes": 11158,
+        "sha256": "4725dd594c455762c045c60f7236d69f38502f80146667f61e2895a78b759f87"
+      },
+      "validation-predictions-utterance-shuffled-label-correction.jsonl": {
+        "bytes": 29507087,
+        "sha256": "08732e9f0be00a9ce623f9413b02af936361c7e4ea80f164c8f6a9c8751051da"
+      },
+      "validation-predictions.jsonl": {
+        "bytes": 29493219,
+        "sha256": "73310a838c27f6c503a833879daab406d571342b5ad1596b4ee5aa5272b2128a"
+      }
+    }
+  },
+  "configuration": {
+    "checkpoint_selector": "minimum mean validation group NLL across random and hard conditions; min_delta=1e-4; patience=8; max_epochs=40",
+    "dev_clean_or_test_clean_loaded": false,
+    "effective_config": {
+      "archive_sha256": "d4ddd1d5a6ab303066f14971d768ee43278a5f2a0aa43dc716b0e64ecbbbf6e2",
+      "audio_model_revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "audio_weights_sha256": "7ebd0e69e78190ffe1438491fa05cc1f5c1aa3a4c4db3bc1723adbb551ea2395",
+      "brier_weight": 0.2,
+      "command_argv": [
+        "C:\\CodexWorktrees\\pretrained-reuse-goal-20261130\\scripts\\pretrained_reuse\\fit_librispeech_train_clean100_patha.py",
+        "--archive",
+        "C:\\CodexArtifacts\\pretrained-reuse-r2\\librispeech-train-clean-100-taskadapt-20261117-attempt-01\\train-clean-100.tar.gz",
+        "--prepared-dir",
+        "C:\\CodexArtifacts\\pretrained-reuse-r2\\librispeech-train-clean-100-taskadapt-20261117-prepared-v1",
+        "--model-dir",
+        "C:\\CodexArtifacts\\pretrained-reuse-r2\\path-a-audio-multiquery-runtime-bundle-v2\\models",
+        "--output-dir",
+        "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\librispeech-train-clean-100-patha-20261201-attempt-01",
+        "--device",
+        "cuda"
+      ],
+      "conditions": [
+        "random",
+        "phoneme_lexical_length_hard"
+      ],
+      "config_contract": {
+        "evaluation": {
+          "controls": [
+            "text_only_fit",
+            "joint_zero_audio",
+            "joint_speaker_shuffled_audio"
+          ],
+          "metrics": [
+            "accuracy",
+            "nll",
+            "brier",
+            "ece"
+          ],
+          "sealed_audit": false,
+          "split": "speaker_disjoint_validation"
+        },
+        "experiment_id": "librispeech-train-clean-100-transcript-choice-patha-v1",
+        "model": {
+          "audio_encoder": "openai/whisper-tiny",
+          "audio_parameters": 37760640,
+          "audio_revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+          "audio_weights_sha256": "7ebd0e69e78190ffe1438491fa05cc1f5c1aa3a4c4db3bc1723adbb551ea2395",
+          "encoder_policy": "frozen",
+          "text_encoder": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+          "text_parameters": 17389824,
+          "text_revision": "4ca70771034acceecb2e72475f72050fcdde4ddc",
+          "text_weights_sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433",
+          "trainable_component": "FrozenFeatureCandidateScorer",
+          "trainable_parameters": 344321
+        },
+        "schema_version": 1,
+        "seed": 17,
+        "source": {
+          "archive_sha256": "d4ddd1d5a6ab303066f14971d768ee43278a5f2a0aa43dc716b0e64ecbbbf6e2",
+          "dataset_id": "openslr/SLR12",
+          "dataset_manifest": "manifests/candidates/librispeech-train-clean-100.yaml",
+          "prepared_train_sha256": "a4d171d36237b44972361ccb0985889a98ddab47731173ddf2aca7ee3559e78c",
+          "prepared_validation_sha256": "df2d590b97af91a847f0982c20d1e88a449d289327678f632504db560bcfb6ed",
+          "revision": "3130b726e566ad4eae520d028ef53e5ffd4459b2",
+          "train_examples": 13902,
+          "validation_examples": 3467
+        },
+        "task": {
+          "conditions": [
+            "random_distractors",
+            "hard_distractors"
+          ],
+          "hard_distractor_policy": "phoneme_similarity_plus_lexical_and_length_similarity",
+          "options": 4,
+          "type": "four_choice_exact_transcript_match"
+        },
+        "training": {
+          "brier_loss_weight": 0.2,
+          "checkpoint_selector": "minimum_mean_validation_nll_across_both_conditions",
+          "learning_rate": 0.001,
+          "max_epochs": 40,
+          "min_delta": 0.0001,
+          "optimizer": "AdamW",
+          "patience": 8,
+          "seed": 17,
+          "weight_decay": 0.0001
+        }
+      },
+      "config_file": "C:\\CodexWorktrees\\pretrained-reuse-goal-20261130\\configs\\pretrained_reuse\\librispeech_train_clean_100_patha_v1.yaml",
+      "config_file_sha256": "6388f04bea965be5180d99604ebc8728ac88c640e6209419a7666d430435b119",
+      "encoders_frozen": true,
+      "experiment_id": "librispeech-train-clean-100-transcript-choice-patha-v1",
+      "integrity": {
+        "cross_split_audio_asset_overlap": 0,
+        "cross_split_chapter_overlap": 0,
+        "cross_split_normalized_target_overlap": 0,
+        "cross_split_speaker_overlap": 0,
+        "train_assets": 13902,
+        "train_chapters": 459,
+        "train_examples": 13902,
+        "train_speakers": 201,
+        "train_unique_target_content": 13902,
+        "validation_assets": 3467,
+        "validation_chapters": 126,
+        "validation_examples": 3467,
+        "validation_speakers": 50,
+        "validation_unique_target_content": 3467
+      },
+      "learning_rate": 0.001,
+      "max_epochs": 40,
+      "min_delta": 0.0001,
+      "patience": 8,
+      "reference_readout_loaded": false,
+      "seed": 17,
+      "smoke_limit": null,
+      "source_git_commit": "3eb02c9cced570b7b561ab7ef6e518fc8a45db91",
+      "source_worktree_status": [],
+      "task": "four-choice exact transcript matching with random and phonetic/lexical/length hard negatives",
+      "task_file_hashes": {
+        "corpus-split-manifest.jsonl": "42eff72b4e6894f6c48b028828b1d282a536f1b95c01e02524cb7e1923f103f2",
+        "split-report.json": "64a05914c9377d871dd1db3a9f5a4df435b852f3562a123fa833a621462c2fd7",
+        "train-examples.jsonl": "a4d171d36237b44972361ccb0985889a98ddab47731173ddf2aca7ee3559e78c",
+        "validation-examples.jsonl": "df2d590b97af91a847f0982c20d1e88a449d289327678f632504db560bcfb6ed"
+      },
+      "text_model_revision": "4ca70771034acceecb2e72475f72050fcdde4ddc",
+      "text_weights_sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433",
+      "train_examples": 13902,
+      "validation_examples": 3467,
+      "validation_selector": "minimum mean validation group NLL across random and hard conditions",
+      "weight_decay": 0.0001
+    },
+    "effective_config_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\librispeech-train-clean-100-patha-20261201-attempt-01\\effective-config.json",
+    "effective_config_sha256": "72d3a0b151ee0370eb4bfe8249d8dbea18197fb05842befe84dbae0ca19c3649",
+    "path": "configs/pretrained_reuse/librispeech_train_clean_100_patha_v1.yaml",
+    "quantization_performed": false,
+    "sealed_audit_loaded": false,
+    "sha256": "b3eef8fc8765b0539db941405d880dc3c8f55017f1c04a3dbf6601c543b7545e"
+  },
+  "intervention_label_correction": {
+    "corrected_arm_label": "joint_utterance_shuffled_audio",
+    "corrected_file": "validation-predictions-utterance-shuffled-label-correction.jsonl",
+    "corrected_predictions_sha256": "08732e9f0be00a9ce623f9413b02af936361c7e4ea80f164c8f6a9c8751051da",
+    "integrity_check": {
+      "arms": [
+        "joint",
+        "text_only",
+        "joint_zero_audio",
+        "joint_utterance_shuffled_audio"
+      ],
+      "conditions": [
+        "random_distractors",
+        "hard_distractors"
+      ],
+      "duplicate_identity_rows": 0,
+      "examples_per_arm_condition": 3467,
+      "probability_integrity": "finite, four-option, normalized, argmax-consistent",
+      "rows": 27736,
+      "unexpected_or_missing_rows": 0
+    },
+    "original_arm_label": "joint_speaker_shuffled_audio",
+    "original_file": "validation-predictions.jsonl",
+    "probabilities_or_order_changed": false,
+    "reason": "The cyclic permutation is over individual transcript target groups; it does not enforce a different speaker.",
+    "rows_renamed": 6934
+  },
+  "limitations": [
+    "Exposed speaker-disjoint development validation used for checkpoint selection.",
+    "Single seed and one read-audiobook transcript-choice task; not general audio QA.",
+    "No image, video, sensor, speech generation, drawing, motion, or multi-output target was tested.",
+    "Training CE approached zero while validation NLL increased after the selected joint epoch.",
+    "Unquantized runtime package remains about 227.1 MB.",
+    "The initial run-report finalization failed; a same-seed replay exactly reproduced both selected readout hashes and completed evaluation.",
+    "Original validation prediction file retains a misnamed speaker-shuffle arm; a separate corrected-label copy was written without changing any value or row order."
+  ],
+  "models": {
+    "bundle_manifest_sha256": "574640d88d6ddbbdb2d12f2466a248ce13c8d9eb3ac542d099b2f08981b690f4",
+    "encoder_parameters_updated": false,
+    "frozen_audio": {
+      "id": "openai/whisper-tiny",
+      "parameters": 37760640,
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "weights_sha256": "7ebd0e69e78190ffe1438491fa05cc1f5c1aa3a4c4db3bc1723adbb551ea2395"
+    },
+    "frozen_text": {
+      "id": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+      "parameters": 17389824,
+      "revision": "4ca70771034acceecb2e72475f72050fcdde4ddc",
+      "weights_sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433"
+    },
+    "prior_readout_loaded": false,
+    "total_parameters": 55494785,
+    "trainable_readout_parameters": 344321
+  },
+  "prediction_integrity": {
+    "arms": [
+      "joint",
+      "text_only",
+      "joint_zero_audio",
+      "joint_utterance_shuffled_audio"
+    ],
+    "conditions": [
+      "random_distractors",
+      "hard_distractors"
+    ],
+    "duplicate_identity_rows": 0,
+    "examples_per_arm_condition": 3467,
+    "probability_integrity": "finite, four-option, normalized, argmax-consistent",
+    "rows": 27736,
+    "unexpected_or_missing_rows": 0
+  },
+  "product_gates": {
+    "200MB_package_target": false,
+    "200M_parameter_ceiling": true,
+    "all_four_modalities_95_to_98": false,
+    "audio_text_transcript_task_hard_accuracy_ge_95": false,
+    "audio_text_transcript_task_random_accuracy_ge_95": true,
+    "sealed_release_evaluation": false
+  },
+  "runtime": {
+    "cloud_cost_usd": 0,
+    "cuda": "12.4",
+    "full_run_peak_allocated_bytes": null,
+    "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "gpu_total_memory_bytes": 17179869184,
+    "original_run_exact_wall_seconds": null,
+    "pre_run_free_vram_bytes": 8301576192,
+    "pyav": "18.1.0",
+    "python": "3.11.9",
+    "pytorch": "2.6.0+cu124",
+    "same_seed_replay_readout_seconds": 87.4496619000056,
+    "smoke_encoder_peak_allocated_bytes": 377683968,
+    "train_audio_feature_seconds_approx": 263.0,
+    "transformers": "5.6.2",
+    "validation_audio_feature_seconds_approx": 68.0,
+    "wall_time_note": "Effective config file was written 2026-12-01 06:54:37 JST; last original checkpoint was written 07:01:23 JST. Exact start/end and peak allocator were not persisted before finalization failed."
+  },
+  "schema_version": 1,
+  "scope": "Seed-17 four-choice exact English read-audiobook transcript matching using frozen audio/text encoders; development validation only.",
+  "source": {
+    "archive_bytes": 6387309499,
+    "archive_official_md5": "2a93770f6d5c6c964bc36631d331a522",
+    "archive_sha256": "d4ddd1d5a6ab303066f14971d768ee43278a5f2a0aa43dc716b0e64ecbbbf6e2",
+    "dataset": "OpenSLR SLR12 train-clean-100",
+    "license": "CC-BY-4.0",
+    "license_source": "https://www.openslr.org/12/",
+    "prepared_files": {
+      "corpus-split-manifest.jsonl": "42eff72b4e6894f6c48b028828b1d282a536f1b95c01e02524cb7e1923f103f2",
+      "split-report.json": "64a05914c9377d871dd1db3a9f5a4df435b852f3562a123fa833a621462c2fd7",
+      "train-examples.jsonl": "a4d171d36237b44972361ccb0985889a98ddab47731173ddf2aca7ee3559e78c",
+      "validation-examples.jsonl": "df2d590b97af91a847f0982c20d1e88a449d289327678f632504db560bcfb6ed"
+    },
+    "revision": "3130b726e566ad4eae520d028ef53e5ffd4459b2",
+    "source_preflight": {
+      "input_counts": {
+        "duplicate_normalized_transcripts": 2,
+        "excluded_cmudict_oov_rows": 10833,
+        "malformed_rows": 0,
+        "phonemized_rows": 17706,
+        "raw_rows": 28539,
+        "transcript_files": 585,
+        "unique_chapters": 585,
+        "unique_media_assets": 17706,
+        "unique_speakers": 251
+      },
+      "split": {
+        "assigned_validation_speakers": [
+          "103",
+          "1116",
+          "118",
+          "1455",
+          "163",
+          "1723",
+          "196",
+          "2007",
+          "2136",
+          "2182",
+          "2416",
+          "248",
+          "2514",
+          "2518",
+          "2764",
+          "2836",
+          "2911",
+          "302",
+          "3168",
+          "322",
+          "3526",
+          "3664",
+          "3699",
+          "3830",
+          "40",
+          "405",
+          "4397",
+          "458",
+          "5104",
+          "5652",
+          "5678",
+          "587",
+          "6019",
+          "6078",
+          "6272",
+          "6385",
+          "6454",
+          "696",
+          "7059",
+          "7190",
+          "7264",
+          "7517",
+          "7780",
+          "7794",
+          "8051",
+          "8095",
+          "8312",
+          "8580",
+          "8770",
+          "89"
+        ],
+        "seed": 17,
+        "train_rows": 14168,
+        "train_rows_removed_for_cross_split_text_duplicate": 0,
+        "train_speakers": 201,
+        "train_validation_audio_asset_overlap": 0,
+        "train_validation_normalized_text_overlap": 0,
+        "train_validation_speaker_overlap": 0,
+        "validation_fraction": 0.2,
+        "validation_rows": 3538,
+        "validation_speakers": 50
+      },
+      "train_construction": {
+        "eligible_targets": 13945,
+        "examples_with_paired_conditions": 13902,
+        "excluded_duplicate_normalized_content_targets": 2,
+        "excluded_insufficient_hard_negatives": 41,
+        "excluded_insufficient_random_negatives": 0,
+        "max_phoneme_similarity_candidates_scored": 256,
+        "unique_normalized_content_targets": 13943
+      },
+      "train_ids_sha256": "ecb9c1836e27c8061ab3d0dc173953970b68501d6d7ae53cffa92fc5533ac6d5",
+      "validation_construction": {
+        "eligible_targets": 3481,
+        "examples_with_paired_conditions": 3467,
+        "excluded_duplicate_normalized_content_targets": 0,
+        "excluded_insufficient_hard_negatives": 14,
+        "excluded_insufficient_random_negatives": 0,
+        "max_phoneme_similarity_candidates_scored": 256,
+        "unique_normalized_content_targets": 3481
+      },
+      "validation_ids_sha256": "0885800343eefc416486ef7450018242070a3483d9ef2f7e701813428b63a73b"
+    }
+  },
+  "speaker_cluster_paired_bootstrap": {
+    "joint_minus_text_only": {
+      "hard_distractors": {
+        "contrast": "left_minus_right",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.5568395759095788,
+            0.6182444090941044
+          ],
+          "brier": [
+            -0.6317290068914081,
+            -0.6023700767342366
+          ],
+          "ece_15": [
+            -0.0465160638086156,
+            0.02212451614660789
+          ],
+          "nll": [
+            -1.1642757544633533,
+            -1.1037531972354127
+          ]
+        },
+        "replicates": 2000,
+        "seed": 17,
+        "speaker_count": 50,
+        "unit": "speaker"
+      },
+      "random_distractors": {
+        "contrast": "left_minus_right",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.67510021759481,
+            0.7377541871678244
+          ],
+          "brier": [
+            -0.7075274606084204,
+            -0.6821257425911851
+          ],
+          "ece_15": [
+            -0.05591381516881938,
+            0.005915077786123009
+          ],
+          "nll": [
+            -1.3109446365487232,
+            -1.2597174436389893
+          ]
+        },
+        "replicates": 2000,
+        "seed": 17,
+        "speaker_count": 50,
+        "unit": "speaker"
+      }
+    },
+    "joint_minus_utterance_shuffled_audio": {
+      "hard_distractors": {
+        "contrast": "left_minus_right",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.42759392354531356,
+            0.476947387707257
+          ],
+          "brier": [
+            -0.8298620926317052,
+            -0.7415388872605785
+          ],
+          "ece_15": [
+            -0.4036907757198034,
+            -0.3579506318307428
+          ],
+          "nll": [
+            -3.224175764098031,
+            -2.787236179140775
+          ]
+        },
+        "replicates": 2000,
+        "seed": 17,
+        "speaker_count": 50,
+        "unit": "speaker"
+      },
+      "random_distractors": {
+        "contrast": "left_minus_right",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.4412389918007896,
+            0.49488374246901823
+          ],
+          "brier": [
+            -0.8628189336017135,
+            -0.7687661660264301
+          ],
+          "ece_15": [
+            -0.41251810761618635,
+            -0.3626720956477413
+          ],
+          "nll": [
+            -3.7558529928636557,
+            -3.2268939669268395
+          ]
+        },
+        "replicates": 2000,
+        "seed": 17,
+        "speaker_count": 50,
+        "unit": "speaker"
+      }
+    },
+    "joint_minus_zero_audio": {
+      "hard_distractors": {
+        "contrast": "left_minus_right",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.6003842351303443,
+            0.6691248026485148
+          ],
+          "brier": [
+            -1.1701164146192535,
+            -1.0440948075672651
+          ],
+          "ece_15": [
+            -0.5727536318010147,
+            -0.5023756231258247
+          ],
+          "nll": [
+            -5.035254659190468,
+            -4.073192461919725
+          ]
+        },
+        "replicates": 2000,
+        "seed": 17,
+        "speaker_count": 50,
+        "unit": "speaker"
+      },
+      "random_distractors": {
+        "contrast": "left_minus_right",
+        "percentile_95_ci": {
+          "accuracy": [
+            0.6620640627628934,
+            0.7355882627068607
+          ],
+          "brier": [
+            -1.3104242476139774,
+            -1.1673805675585691
+          ],
+          "ece_15": [
+            -0.6330288448035143,
+            -0.5562948734631591
+          ],
+          "nll": [
+            -7.196010624653462,
+            -5.837598234809954
+          ]
+        },
+        "replicates": 2000,
+        "seed": 17,
+        "speaker_count": 50,
+        "unit": "speaker"
+      }
+    }
+  },
+  "split": {
+    "all_referenced_media_files_found": true,
+    "cross_split_chapter_overlap": 0,
+    "cross_split_media_overlap": 0,
+    "cross_split_normalized_target_overlap": 0,
+    "cross_split_speaker_overlap": 0,
+    "seed": 17,
+    "train": {
+      "chapters": 459,
+      "examples": 13902,
+      "sample_ids_sha256": "ecb9c1836e27c8061ab3d0dc173953970b68501d6d7ae53cffa92fc5533ac6d5",
+      "speakers": 201,
+      "unique_audio_assets": 13902
+    },
+    "validation": {
+      "chapters": 126,
+      "examples": 3467,
+      "sample_ids_sha256": "0885800343eefc416486ef7450018242070a3483d9ef2f7e701813428b63a73b",
+      "speakers": 50,
+      "unique_audio_assets": 3467
+    }
+  },
+  "status": "complete_path_a_fit_recovered_and_hash_verified",
+  "test_status_before_followup_code": {
+    "dataset_manifest_validation": "passed",
+    "full_pytest": "3098 passed, 11 skipped",
+    "ruff": "passed",
+    "training_catalog_validation": "passed"
+  },
+  "training": {
+    "batch_size": 64,
+    "data_gate_sha256": "09ca8198c5b9d550f645d6ddae3febb5e66dfd96be963fad546eb371b6758233",
+    "fit_runner_after_fix_sha256": "e128d96905ab15307c5417f3e934af0dd921783d88f2fe999151af9a67da17f1",
+    "joint": {
+      "best_checkpoint_sha256": "e09a40be94710b58e300508664b1b6ba0dc1088d29703221ba4be587be1cbfa6",
+      "best_epoch": 11,
+      "best_validation_macro_nll": 0.16603287208833792,
+      "epochs_run": 19,
+      "optimizer_updates": 8265
+    },
+    "learning_rate": 0.001,
+    "loss": "cross entropy + 0.2 Brier",
+    "optimizer": "AdamW",
+    "original_finalization_error": "speaker bootstrap requested metric key ece; helper exposes ece_15. Best checkpoints and feature caches were already persisted.",
+    "original_runner_sha256": "5347fd99406f0d6a2872d099541f7ae653cfbce6fc04f3f5dbd661abfee01945",
+    "readout_recovery_source_sha256": "8cb2fa1254185fedd441a055ea5cd03504ab391bda81e604df764ffe61617ee9",
+    "recovery_readout_source_sha256": "2876077904a9b10d9658fec98dbe195ec01f1a9db92ff9176eff9caa48a3672b",
+    "same_seed_replay": {
+      "device": "cuda",
+      "exact_weight_hash_match": true,
+      "original_best_checkpoint_sha256": {
+        "joint": "e09a40be94710b58e300508664b1b6ba0dc1088d29703221ba4be587be1cbfa6",
+        "text_only": "a7c0267838d00d30e28e7bd47a6968a6e39705a9fcd7959190aea21d6794753c"
+      },
+      "purpose": "Recover epoch history and verify checkpoint parity; not a new hyperparameter experiment.",
+      "replay_best_checkpoint_sha256": {
+        "joint": "e09a40be94710b58e300508664b1b6ba0dc1088d29703221ba4be587be1cbfa6",
+        "text_only": "a7c0267838d00d30e28e7bd47a6968a6e39705a9fcd7959190aea21d6794753c"
+      },
+      "seconds": 87.4496619000056
+    },
+    "seed": 17,
+    "source_commit": "3eb02c9cced570b7b561ab7ef6e518fc8a45db91",
+    "termination": "validation patience exhausted; final state was not selected",
+    "text_only": {
+      "best_checkpoint_sha256": "a7c0267838d00d30e28e7bd47a6968a6e39705a9fcd7959190aea21d6794753c",
+      "best_epoch": 7,
+      "epochs_run": 15,
+      "optimizer_updates": 6525
+    },
+    "training_history": {
+      "joint": [
+        {
+          "epoch": 1,
+          "mean_gradient_norm": 0.8053339664620914,
+          "optimizer_updates": 435,
+          "train_brier_weighted": 0.4643149927087214,
+          "train_ce_weighted": 0.8447181840737661,
+          "train_loss_weighted": 0.9375811845406719,
+          "validation_macro_group_nll": 0.4728065485270949
+        },
+        {
+          "epoch": 2,
+          "mean_gradient_norm": 1.16214239624725,
+          "optimizer_updates": 870,
+          "train_brier_weighted": 0.16178880561699813,
+          "train_ce_weighted": 0.2977491267453665,
+          "train_loss_weighted": 0.33010688787219167,
+          "validation_macro_group_nll": 0.3088943048077754
+        },
+        {
+          "epoch": 3,
+          "mean_gradient_norm": 1.0474661979867124,
+          "optimizer_updates": 1305,
+          "train_brier_weighted": 0.08446001880641642,
+          "train_ce_weighted": 0.16160262215925358,
+          "train_loss_weighted": 0.17849462679747877,
+          "validation_macro_group_nll": 0.25076040638692787
+        },
+        {
+          "epoch": 4,
+          "mean_gradient_norm": 0.8604908706470468,
+          "optimizer_updates": 1740,
+          "train_brier_weighted": 0.04498961507717426,
+          "train_ce_weighted": 0.09257043645470991,
+          "train_loss_weighted": 0.1015683598730756,
+          "validation_macro_group_nll": 0.23638052855816413
+        },
+        {
+          "epoch": 5,
+          "mean_gradient_norm": 0.6753164754174221,
+          "optimizer_updates": 2175,
+          "train_brier_weighted": 0.023176017441604843,
+          "train_ce_weighted": 0.053203240426621216,
+          "train_loss_weighted": 0.057838443842256206,
+          "validation_macro_group_nll": 0.2086406259503332
+        },
+        {
+          "epoch": 6,
+          "mean_gradient_norm": 0.5374793079735218,
+          "optimizer_updates": 2610,
+          "train_brier_weighted": 0.012812260966935335,
+          "train_ce_weighted": 0.03333592241865465,
+          "train_loss_weighted": 0.03589837458948123,
+          "validation_macro_group_nll": 0.21148889747348287
+        },
+        {
+          "epoch": 7,
+          "mean_gradient_norm": 0.4655988526241533,
+          "optimizer_updates": 3045,
+          "train_brier_weighted": 0.00906877713090601,
+          "train_ce_weighted": 0.024543137520808597,
+          "train_loss_weighted": 0.026356892977123972,
+          "validation_macro_group_nll": 0.18281805986342659
+        },
+        {
+          "epoch": 8,
+          "mean_gradient_norm": 0.2618671377328621,
+          "optimizer_updates": 3480,
+          "train_brier_weighted": 0.0029346000932972617,
+          "train_ce_weighted": 0.01212801807238881,
+          "train_loss_weighted": 0.012714938130550857,
+          "validation_macro_group_nll": 0.17468549307766862
+        },
+        {
+          "epoch": 9,
+          "mean_gradient_norm": 0.13967792926163508,
+          "optimizer_updates": 3915,
+          "train_brier_weighted": 0.0008554136450803871,
+          "train_ce_weighted": 0.006134313330236266,
+          "train_loss_weighted": 0.006305396063627953,
+          "validation_macro_group_nll": 0.17278291714006172
+        },
+        {
+          "epoch": 10,
+          "mean_gradient_norm": 0.07939849947846826,
+          "optimizer_updates": 4350,
+          "train_brier_weighted": 0.00026680436288909826,
+          "train_ce_weighted": 0.0036521572744120556,
+          "train_loss_weighted": 0.0037055181569537556,
+          "validation_macro_group_nll": 0.1701270146109733
+        },
+        {
+          "epoch": 11,
+          "mean_gradient_norm": 0.04578711579114884,
+          "optimizer_updates": 4785,
+          "train_brier_weighted": 8.104905383365333e-05,
+          "train_ce_weighted": 0.0023070717611799723,
+          "train_loss_weighted": 0.0023232815737686194,
+          "validation_macro_group_nll": 0.16603287208833792
+        },
+        {
+          "epoch": 12,
+          "mean_gradient_norm": 0.033041101122467685,
+          "optimizer_updates": 5220,
+          "train_brier_weighted": 4.1514640168775936e-05,
+          "train_ce_weighted": 0.001688091691058857,
+          "train_loss_weighted": 0.001696394619949419,
+          "validation_macro_group_nll": 0.1718936368224728
+        },
+        {
+          "epoch": 13,
+          "mean_gradient_norm": 0.025272519792290938,
+          "optimizer_updates": 5655,
+          "train_brier_weighted": 2.2906362742680525e-05,
+          "train_ce_weighted": 0.001286149588841731,
+          "train_loss_weighted": 0.0012907308579861432,
+          "validation_macro_group_nll": 0.17289972832209655
+        },
+        {
+          "epoch": 14,
+          "mean_gradient_norm": 0.020518617995682803,
+          "optimizer_updates": 6090,
+          "train_brier_weighted": 1.3798025591917205e-05,
+          "train_ce_weighted": 0.0010063396245254545,
+          "train_loss_weighted": 0.0010090992258441494,
+          "validation_macro_group_nll": 0.17419468396646598
+        },
+        {
+          "epoch": 15,
+          "mean_gradient_norm": 0.015412404197642858,
+          "optimizer_updates": 6525,
+          "train_brier_weighted": 7.788502974411434e-06,
+          "train_ce_weighted": 0.0007665276456819633,
+          "train_loss_weighted": 0.0007680853487570481,
+          "validation_macro_group_nll": 0.17956472194766718
+        },
+        {
+          "epoch": 16,
+          "mean_gradient_norm": 0.01260886261528679,
+          "optimizer_updates": 6960,
+          "train_brier_weighted": 4.806200733606476e-06,
+          "train_ce_weighted": 0.0006029487698574433,
+          "train_loss_weighted": 0.000603910005783887,
+          "validation_macro_group_nll": 0.17728526472821216
+        },
+        {
+          "epoch": 17,
+          "mean_gradient_norm": 0.010406115585831047,
+          "optimizer_updates": 7395,
+          "train_brier_weighted": 3.0706121659195244e-06,
+          "train_ce_weighted": 0.0004792938730478736,
+          "train_loss_weighted": 0.00047990799765771616,
+          "validation_macro_group_nll": 0.17843250174545822
+        },
+        {
+          "epoch": 18,
+          "mean_gradient_norm": 0.008160327883951109,
+          "optimizer_updates": 7830,
+          "train_brier_weighted": 1.8049312795506796e-06,
+          "train_ce_weighted": 0.0003694344324330082,
+          "train_loss_weighted": 0.0003697954185658948,
+          "validation_macro_group_nll": 0.18079835625032536
+        },
+        {
+          "epoch": 19,
+          "mean_gradient_norm": 0.006381510631395397,
+          "optimizer_updates": 8265,
+          "train_brier_weighted": 1.0821466301438014e-06,
+          "train_ce_weighted": 0.00028598667201037444,
+          "train_loss_weighted": 0.00028620310244484987,
+          "validation_macro_group_nll": 0.1848443658161894
+        }
+      ],
+      "text_only": [
+        {
+          "epoch": 1,
+          "mean_gradient_norm": 0.1286148908323255,
+          "optimizer_updates": 435,
+          "train_brier_weighted": 0.7488288109329925,
+          "train_ce_weighted": 1.3838671999416132,
+          "train_loss_weighted": 1.5336329638272865,
+          "validation_macro_group_nll": 1.3789650283324324
+        },
+        {
+          "epoch": 2,
+          "mean_gradient_norm": 0.16023325010620315,
+          "optimizer_updates": 870,
+          "train_brier_weighted": 0.7465196105255478,
+          "train_ce_weighted": 1.379202830380407,
+          "train_loss_weighted": 1.5285067588433452,
+          "validation_macro_group_nll": 1.3773533755167904
+        },
+        {
+          "epoch": 3,
+          "mean_gradient_norm": 0.2112967268488873,
+          "optimizer_updates": 1305,
+          "train_brier_weighted": 0.7457339773232909,
+          "train_ce_weighted": 1.3776108777386018,
+          "train_loss_weighted": 1.526757673011429,
+          "validation_macro_group_nll": 1.3766042146994901
+        },
+        {
+          "epoch": 4,
+          "mean_gradient_norm": 0.24398536990428793,
+          "optimizer_updates": 1740,
+          "train_brier_weighted": 0.7452686372844652,
+          "train_ce_weighted": 1.3766119178684277,
+          "train_loss_weighted": 1.5256656465859249,
+          "validation_macro_group_nll": 1.3766326380265763
+        },
+        {
+          "epoch": 5,
+          "mean_gradient_norm": 0.25424519037378246,
+          "optimizer_updates": 2175,
+          "train_brier_weighted": 0.7447764350079942,
+          "train_ce_weighted": 1.3756458649690124,
+          "train_loss_weighted": 1.524601151203287,
+          "validation_macro_group_nll": 1.377363502974107
+        },
+        {
+          "epoch": 6,
+          "mean_gradient_norm": 0.26323658375219366,
+          "optimizer_updates": 2610,
+          "train_brier_weighted": 0.7444443761617288,
+          "train_ce_weighted": 1.3750853908473049,
+          "train_loss_weighted": 1.5239742684638362,
+          "validation_macro_group_nll": 1.3776315197208457
+        },
+        {
+          "epoch": 7,
+          "mean_gradient_norm": 0.28359383125414794,
+          "optimizer_updates": 3045,
+          "train_brier_weighted": 0.744262896187004,
+          "train_ce_weighted": 1.3746404209356198,
+          "train_loss_weighted": 1.523492997542195,
+          "validation_macro_group_nll": 1.376222608367462
+        },
+        {
+          "epoch": 8,
+          "mean_gradient_norm": 0.2912156483222698,
+          "optimizer_updates": 3480,
+          "train_brier_weighted": 0.7439538659720585,
+          "train_ce_weighted": 1.374021525218569,
+          "train_loss_weighted": 1.5228123007149532,
+          "validation_macro_group_nll": 1.37675911136922
+        },
+        {
+          "epoch": 9,
+          "mean_gradient_norm": 0.30721163444820493,
+          "optimizer_updates": 3915,
+          "train_brier_weighted": 0.743778720806385,
+          "train_ce_weighted": 1.3737512117144706,
+          "train_loss_weighted": 1.5225069536559883,
+          "validation_macro_group_nll": 1.3768510885678853
+        },
+        {
+          "epoch": 10,
+          "mean_gradient_norm": 0.3228844695050141,
+          "optimizer_updates": 4350,
+          "train_brier_weighted": 0.7436704158782959,
+          "train_ce_weighted": 1.3734869819948043,
+          "train_loss_weighted": 1.522221063745433,
+          "validation_macro_group_nll": 1.3763758262190962
+        },
+        {
+          "epoch": 11,
+          "mean_gradient_norm": 0.3343168516953786,
+          "optimizer_updates": 4785,
+          "train_brier_weighted": 0.7435521434093344,
+          "train_ce_weighted": 1.373248430504196,
+          "train_loss_weighted": 1.5219588586653787,
+          "validation_macro_group_nll": 1.3761577368157099
+        },
+        {
+          "epoch": 12,
+          "mean_gradient_norm": 0.3500305584792433,
+          "optimizer_updates": 5220,
+          "train_brier_weighted": 0.7435587117041664,
+          "train_ce_weighted": 1.373174571442878,
+          "train_loss_weighted": 1.5218863130986005,
+          "validation_macro_group_nll": 1.3768563600818005
+        },
+        {
+          "epoch": 13,
+          "mean_gradient_norm": 0.39419995477829856,
+          "optimizer_updates": 5655,
+          "train_brier_weighted": 0.7435115378478477,
+          "train_ce_weighted": 1.3731790504236332,
+          "train_loss_weighted": 1.521881357006643,
+          "validation_macro_group_nll": 1.3761587117619527
+        },
+        {
+          "epoch": 14,
+          "mean_gradient_norm": 0.39859580531202515,
+          "optimizer_updates": 6090,
+          "train_brier_weighted": 0.7432501139311954,
+          "train_ce_weighted": 1.372660029893634,
+          "train_loss_weighted": 1.521310048267759,
+          "validation_macro_group_nll": 1.3786924864657717
+        },
+        {
+          "epoch": 15,
+          "mean_gradient_norm": 0.4161366764841409,
+          "optimizer_updates": 6525,
+          "train_brier_weighted": 0.7432400434866718,
+          "train_ce_weighted": 1.3726673145403807,
+          "train_loss_weighted": 1.5213153318427075,
+          "validation_macro_group_nll": 1.3768785085924664
+        }
+      ]
+    },
+    "weight_decay": 0.0001
+  },
+  "validation_metrics": {
+    "joint": {
+      "hard_distractors": {
+        "accuracy": 0.9221228728006923,
+        "brier": 0.11761763531878748,
+        "ece_15": 0.03057948393542511,
+        "mean_confidence": 0.9503870569287717,
+        "n": 3467,
+        "nll": 0.2212842031979288
+      },
+      "random_distractors": {
+        "accuracy": 0.961349870204788,
+        "brier": 0.05957249697024505,
+        "ece_15": 0.014010641213483936,
+        "mean_confidence": 0.9743445595317524,
+        "n": 3467,
+        "nll": 0.11078154097874703
+      }
+    },
+    "joint_utterance_shuffled_audio": {
+      "hard_distractors": {
+        "accuracy": 0.4695702336313816,
+        "brier": 0.9036201891289107,
+        "ece_15": 0.41241583003755744,
+        "mean_confidence": 0.8796978299749114,
+        "n": 3467,
+        "nll": 3.226659352964062
+      },
+      "random_distractors": {
+        "accuracy": 0.4932218055956158,
+        "brier": 0.8763935659547719,
+        "ece_15": 0.4039737435043253,
+        "mean_confidence": 0.8971955490999411,
+        "n": 3467,
+        "nll": 3.607531130559063
+      }
+    },
+    "joint_zero_audio": {
+      "hard_distractors": {
+        "accuracy": 0.2872800692241131,
+        "brier": 1.22437865480592,
+        "ece_15": 0.5683972526858511,
+        "mean_confidence": 0.8556247024584958,
+        "n": 3467,
+        "nll": 4.749862499619225
+      },
+      "random_distractors": {
+        "accuracy": 0.26362849725987886,
+        "brier": 1.2952280900739124,
+        "ece_15": 0.6081682103303245,
+        "mean_confidence": 0.8715789961323189,
+        "n": 3467,
+        "nll": 6.581517571257472
+      }
+    },
+    "text_only": {
+      "hard_distractors": {
+        "accuracy": 0.33371791173925586,
+        "brier": 0.735022995224082,
+        "ece_15": 0.04298093993209234,
+        "mean_confidence": 0.292732813136874,
+        "n": 3467,
+        "nll": 1.3560451172975838
+      },
+      "random_distractors": {
+        "accuracy": 0.2555523507355062,
+        "brier": 0.754888284844946,
+        "ece_15": 0.03877827680726405,
+        "mean_confidence": 0.29433062754277023,
+        "n": 3467,
+        "nll": 1.3964000994373404
+      }
+    }
+  }
+}

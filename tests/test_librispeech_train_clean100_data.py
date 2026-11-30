@@ -4,7 +4,10 @@ import copy
 
 import pytest
 
-from scripts.pretrained_reuse.librispeech_train_clean100_data import validate_frozen_task_splits
+from scripts.pretrained_reuse.librispeech_train_clean100_data import (
+    validate_frozen_task_splits,
+    validate_saved_predictions,
+)
 
 
 def _fixture():
@@ -76,3 +79,33 @@ def test_frozen_librispeech_task_split_fails_closed(mutation):
         train[0]["target_index"] = 0
     with pytest.raises(ValueError):
         validate_frozen_task_splits(corpus, train, validation)
+
+
+def test_saved_predictions_require_exact_option_and_id_coverage():
+    _corpus_rows, train, validation = _fixture()
+    del train
+    example = validation[0]
+    predictions = []
+    for arm in ("joint", "text_only"):
+        for condition, options in example["options_by_condition"].items():
+            predictions.append(
+                {
+                    "arm": arm,
+                    "condition": condition,
+                    "audio_file": "e.flac",
+                    "target_index": 1,
+                    "prediction_index": 1,
+                    "options": options,
+                    "probabilities": [0.1, 0.7, 0.1, 0.1],
+                }
+            )
+    result = validate_saved_predictions(
+        predictions, validation, arms=("joint", "text_only")
+    )
+    assert result["rows"] == 4
+    assert result["duplicate_identity_rows"] == 0
+
+    broken = copy.deepcopy(predictions)
+    broken[0]["probabilities"] = [0.1, 0.7, 0.1, 0.2]
+    with pytest.raises(ValueError, match="probabilities are malformed"):
+        validate_saved_predictions(broken, validation, arms=("joint", "text_only"))

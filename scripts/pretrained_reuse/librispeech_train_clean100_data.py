@@ -120,3 +120,62 @@ def validate_frozen_task_splits(
         "cross_split_audio_asset_overlap": 0,
         "cross_split_normalized_target_overlap": 0,
     }
+
+
+def validate_saved_predictions(
+    predictions: list[dict[str, Any]],
+    validation_examples: list[dict[str, Any]],
+    *,
+    arms: tuple[str, ...],
+) -> dict[str, Any]:
+    """Check prediction coverage, row pairing, options, and finite probabilities."""
+    conditions = ("random_distractors", "hard_distractors")
+    expected = {
+        (arm, condition, str(example["sample_id"])): example
+        for arm in arms
+        for condition in conditions
+        for example in validation_examples
+    }
+    seen: set[tuple[str, str, str]] = set()
+    for row in predictions:
+        arm = row.get("arm")
+        condition = row.get("condition")
+        audio_file = row.get("audio_file")
+        if not isinstance(audio_file, str) or not audio_file.endswith(".flac"):
+            raise ValueError("prediction row has invalid audio identity")
+        sample_id = audio_file[:-5]
+        key = (arm, condition, sample_id)
+        example = expected.get(key)
+        if example is None or key in seen:
+            raise ValueError("prediction identity is unexpected or duplicated")
+        seen.add(key)
+        if (
+            row.get("target_index") != example["target_index"]
+            or row.get("options") != example["options_by_condition"][condition]
+        ):
+            raise ValueError("saved prediction target/options differ from frozen validation data")
+        probabilities = row.get("probabilities")
+        if (
+            not isinstance(probabilities, list)
+            or len(probabilities) != 4
+            or any(
+                not isinstance(value, (int, float)) or not 0 <= value <= 1
+                for value in probabilities
+            )
+            or abs(sum(probabilities) - 1.0) > 1e-5
+        ):
+            raise ValueError("saved option probabilities are malformed")
+        predicted = max(range(4), key=probabilities.__getitem__)
+        if row.get("prediction_index") != predicted:
+            raise ValueError("saved prediction index differs from probability argmax")
+    if seen != set(expected):
+        raise ValueError(f"saved predictions omit {len(set(expected) - seen)} expected rows")
+    return {
+        "rows": len(predictions),
+        "examples_per_arm_condition": len(validation_examples),
+        "arms": list(arms),
+        "conditions": list(conditions),
+        "duplicate_identity_rows": 0,
+        "unexpected_or_missing_rows": 0,
+        "probability_integrity": "finite, four-option, normalized, argmax-consistent",
+    }

@@ -1,5 +1,13 @@
 # Tiny Omni Decision
 
+**2026-12-01 LibriSpeech train-clean-100 Path A:** A pinned, speaker-disjoint
+audio/text transcript-choice task reached 96.13% random-distractor and 92.21%
+hard-distractor validation Accuracy with a 344k-parameter scorer over frozen
+Whisper/MiniLM features. Zeroing audio reduced accuracy to 26–29%, while the
+training curve showed post-epoch-11 overfit. This is read-audiobook transcript
+matching only; it does not qualify the other modalities or the multi-output
+world-model idea. [Protocol, metrics, curves, hashes and limits](docs/pretrained_reuse/R2_LIBRISPEECH_TRAIN_CLEAN100_PATHA_20261201.md).
+
 **2026-11-30 RoboCasa shared-branch pilot:** A frozen-feature, scene-grouped
 development comparison found shared cross-attention with action/future-state/
 stage outputs better than late fusion on selected validation, but auxiliary
