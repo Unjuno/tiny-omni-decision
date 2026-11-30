@@ -10,27 +10,11 @@ import subprocess
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import numpy as np
-import torch
 
-from scripts.pretrained_reuse.evaluate_robocasa_target_human import (
-    EXPECTED_CHECKPOINTS,
-    EXPECTED_DINO_SHA256,
-    EXPECTED_MODEL_SOURCE_SHA256,
-    EXPECTED_SOURCE_COMMIT,
-    EXPECTED_SOURCE_SAMPLE_CONFIG,
-    EXPECTED_SOURCE_SAMPLE_RECORDS,
-    EXPECTED_SOURCE_SPLIT,
-    EXPECTED_TEXT_SHA256,
-    EXPECTED_TRAIN_RUNNER_SHA256,
-    _load_train_only_stats,
-    _score_arm,
-    sha256_file,
-)
 from scripts.pretrained_reuse.robocasa_target_metrics import (
-    aggregate_scene_and_episode_metrics,
-    paired_scene_bootstrap,
     regression_metrics,
 )
 
@@ -76,8 +60,17 @@ def _prepare_transfer_data(
     feature_dir: Path,
     preflight_dir: Path,
     pretraining_samples: Path,
-    device: torch.device,
+    device: Any,
 ) -> tuple[dict, dict, list[dict], dict, dict]:
+    import torch
+
+    from scripts.pretrained_reuse.evaluate_robocasa_target_human import (
+        EXPECTED_DINO_SHA256,
+        EXPECTED_TEXT_SHA256,
+        _load_train_only_stats,
+        sha256_file,
+    )
+
     audit_path = preflight_dir / "data-integrity-audit.json"
     manifest_path = preflight_dir / "target-sample-manifest.json"
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
@@ -228,6 +221,24 @@ def evaluate_target_task_transfer_once(
     device_name: str = "cuda",
     batch_size: int = 64,
 ) -> dict:
+    import torch
+
+    from scripts.pretrained_reuse.evaluate_robocasa_target_human import (
+        EXPECTED_CHECKPOINTS,
+        EXPECTED_MODEL_SOURCE_SHA256,
+        EXPECTED_SOURCE_COMMIT,
+        EXPECTED_SOURCE_SAMPLE_CONFIG,
+        EXPECTED_SOURCE_SAMPLE_RECORDS,
+        EXPECTED_SOURCE_SPLIT,
+        EXPECTED_TRAIN_RUNNER_SHA256,
+        _score_arm,
+        sha256_file,
+    )
+    from scripts.pretrained_reuse.robocasa_target_metrics import (
+        aggregate_scene_and_episode_metrics,
+        paired_scene_bootstrap,
+    )
+
     if output_dir.exists():
         raise FileExistsError(output_dir)
     if device_name.startswith("cuda") and not torch.cuda.is_available():
