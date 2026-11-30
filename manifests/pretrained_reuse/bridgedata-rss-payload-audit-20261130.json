@@ -180,5 +180,18 @@
       "language_review_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03-full-trajectories-attempt-02\\language-review.json",
       "language_review_sha256": "815a05cc5537b54ddcd0ca356a5609f733b89ef143e1f78f09ca611a3d6afebf"
     }
+  },
+  "prior_sparse_flag_full_frame_followup": {
+    "targeted_samples": ["attempt-01/rss-005", "attempt-02/rss-008", "attempt-02/rss-013", "attempt-02/rss-029"],
+    "all_indexed_images0_frames_fetched_and_decoded": 159,
+    "compressed_bytes": 17066851,
+    "uncompressed_bytes": 17090402,
+    "moderate_visual_mismatch_evidence": ["attempt-02/rss-008", "attempt-02/rss-013"],
+    "compatible_or_unresolved": ["attempt-01/rss-005", "attempt-02/rss-029"],
+    "review_scope": "One-person qualitative review of cases preselected by sparse-frame screening; not random sampling, independent adjudication, success labeling, or error-rate estimation.",
+    "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-prior-flags-full-frames-attempt-01\\full-frame-review.json",
+    "receipt_sha256": "89fed7c245a46c58fb0bfe66a8c2621f6af25860997af1135456c480a0201619",
+    "language_review_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-prior-flags-full-frames-attempt-01\\language-review.json",
+    "language_review_sha256": "fbb31e1e27f94a4576ad07a65a9fc1d27a9c434b2541fb2b3f5ee5e736f46935"
   }
 }

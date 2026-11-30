@@ -309,6 +309,29 @@ independent annotation, or prove task success. It strengthens the decision to
 exclude unresolved multi-line samples from supervised fitting until their
 instruction/action pairing is adjudicated.
 
+### Full-frame follow-up for the earlier four flags
+
+The four examples flagged in the earlier sparse-frame review were also
+checked using every indexed frame (159 images total). `attempt-02/rss-008`
+shows the green cloth moved toward the upper-left while the red spoon stays at
+the front, supporting the towel-to-upper-left instruction and conflicting with
+the “cloth on red spoon” alternative. `attempt-02/rss-013` shows a red
+pepper/beet-like object moved from inside a pan to the counter on the pan's
+right, supporting that candidate and conflicting with the other line's
+left-edge destination. `attempt-01/rss-005` remains ambiguous on object/color
+wording, and `attempt-02/rss-029` may describe the same front-left placement as
+“front edge” versus “left edge.” The one-person review and hashes are in the
+external follow-up manifest. This targeted set was selected because it was
+already suspicious; it is not an error-rate sample or independent adjudication.
+
+Across both full-frame follow-ups, four of eight preselected cases show
+moderate visual evidence of a candidate instruction/trajectory mismatch; the
+other four are unresolved or plausibly compatible. This count must not be
+extrapolated to the RSS archive. It is enough to reject blind concatenation or
+random selection of multiple language entries as a data-cleaning policy. A
+future supervised subset needs per-line pairing adjudication and a frozen
+session-grouped split before fitting.
+
 Across the three draws, 61 distinct collection sessions were screened from 84
 episode selections. The overlap means these draws are not independent. The
 repeated multiple-line instruction issue is enough to keep RSS supervised
