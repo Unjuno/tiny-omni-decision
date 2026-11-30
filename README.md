@@ -12,6 +12,12 @@ multimodal quality. [Results and data limits](docs/pretrained_reuse/R2_ROBOCASA_
 remains unmeasured. It is a candidate, not a selected text scorer.
 [R1 audit and parameter accounting](docs/pretrained_reuse/R1_LIGHT_SPLADE_JAPANESE_28M_RUNTIME_20261130.md).
 
+**2026-11-30 video-data admission:** CAP is a promising consented, CC BY 4.0
+fine-grained action source, but its smallest training archive is 288 GB and
+collector-disjointness is not established in the public metadata. It is not
+admitted for acquisition on the current local storage budget.
+[Source screen](docs/pretrained_reuse/R2_CAP_SOURCE_SCREEN_20261130.md).
+
 **2026-10-25 CoGenT-B one-time audit:** A frozen image+question decision
 probe reached 57.90% Accuracy on 15,000 held-out CLEVR-CoGenT-B images and
 responded measurably to image content versus gray/shuffled controls. Results
