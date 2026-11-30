@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "complete_train_only_label_transition_diagnostic",
+  "source_commit": "2e12c67190563e1c1c1f2e3d4c8c630f2de54067",
+  "report": "docs/pretrained_reuse/R2_SUBSEVIR_LIGHTNING_TRANSITION_DATA_AUDIT_20261201.md",
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_subsevir_lightning_transitions.py",
+    "tests": "tests/test_audit_subsevir_lightning_transitions.py",
+    "test_command": "python -m pytest tests/test_audit_subsevir_lightning_transitions.py -q",
+    "test_result": "3 passed",
+    "ruff_command": "ruff check scripts/pretrained_reuse/audit_subsevir_lightning_transitions.py tests/test_audit_subsevir_lightning_transitions.py",
+    "ruff_result": "All checks passed",
+    "script_sha256": "b8541bd9788f6eebc9154351f5dda4adf61bee5521ade3abcdc9e3cb977d2227",
+    "tests_sha256": "41d6bb67d969b33dbe29a13b0d00dd00d73f0882163a0639481acb0b9c02a369"
+  },
+  "data": {
+    "zarr_path": "C:/CodexArtifacts/pretrained-reuse-r2-active/sub-sevir-train.zarr",
+    "zarr_metadata_sha256": "cdcef87021e848a08f661e7caa30abb7a31810d7326f7c9a286c468d0523101a",
+    "split_sha256": "2efe68a530b9a1a1ef3b6bf6aef4edd913f0f36af9f1d34cf898ac414b9092a7",
+    "source_task_manifest_sha256": "3adcaf1713a562772ff44ba0bbf15533c411eb187699b96d0764139745e46b4b",
+    "train_sample_ids_sha256_newline_delimited": "0b088742707a23c8c2b61867dfae54365f7e8cf952a5ae4e7effb73a119c255a",
+    "train_targets": 9032,
+    "unique_target_rows": 9032,
+    "events": 2265,
+    "source_groups": 1675
+  },
+  "method": {
+    "transition": "label_1d_class[t-1] -> label_1d_class[t] for frozen train targets, with both rows verified in the same source event",
+    "read_arrays": [
+      "id",
+      "label_1d_class"
+    ],
+    "validation_labels_read": false,
+    "sealed_audit_labels_read": false,
+    "feature_arrays_read": false,
+    "predictions_or_checkpoints_read": false,
+    "gpu_used": false,
+    "bootstrap": {
+      "unit": "source group",
+      "replicates": 5000,
+      "seed": 17,
+      "interval": "percentile 95% for macro-group rates"
+    }
+  },
+  "result": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-lightning-transition-audit-20261201-attempt-01/results.json",
+    "sha256": "424247a7784dbe6e633e7e964df4ae25a508d78120b37033b3fc13b303665d3a",
+    "transition_windows": {
+      "0->0": 4799,
+      "0->1": 158,
+      "1->0": 165,
+      "1->1": 3910
+    },
+    "groups_with_transition": {
+      "0->0": 1036,
+      "0->1": 132,
+      "1->0": 142,
+      "1->1": 734
+    },
+    "events_with_transition": {
+      "0->0": 1269,
+      "0->1": 138,
+      "1->0": 152,
+      "1->1": 1041
+    },
+    "persistence_rule_accuracy_train_only": 0.9642382639503986,
+    "changed_rate_macro_group": 0.03552700781805259,
+    "changed_rate_group_bootstrap_95_ci": [
+      0.02964814321250888,
+      0.04161157604832977
+    ],
+    "onset_rate_macro_group": 0.017020611229566454,
+    "cessation_rate_macro_group": 0.01850639658848614,
+    "interpretation_limit": "train-only label persistence diagnostic; not model generalization or product performance"
+  }
+}
