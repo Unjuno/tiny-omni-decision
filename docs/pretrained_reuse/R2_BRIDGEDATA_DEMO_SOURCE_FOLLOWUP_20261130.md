@@ -266,5 +266,10 @@ candidate matches the recorded actions. The four visually flagged examples are
 consistent with that unverified-alternative risk; they do not establish an
 archive-wide error rate.
 
-The external attempt-02 result, hashes, session overlap, and environment
-counts are summarized in the [RSS payload audit manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
+Per-episode candidate text, sampled frame numbers, and the four qualitative
+flags are captured in the external
+`manual-language-screen.json` (SHA-256
+`03503633861fe9f7418a0d765f202728b3d45f65badda799fdca7acf931cd4c1`). It is a
+review trace, not an adjudicated label set. The external attempt-02 result,
+hashes, session overlap, and environment counts are summarized in the [RSS
+payload audit manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).

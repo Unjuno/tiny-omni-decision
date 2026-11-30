@@ -127,5 +127,12 @@
     "source_revision": "bc60a35b701a12021c8c95e9d8601274d3acd928",
     "behavior": "When load_language is enabled, uniformly samples one entry from traj[language], broadcasts it across the trajectory, then removes the list.",
     "quality_gate": "No candidate-to-action semantic/alignment validation is performed by this loader."
+  },
+  "manual_review_record": {
+    "path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-02\\manual-language-screen.json",
+    "sha256": "03503633861fe9f7418a0d765f202728b3d45f65badda799fdca7acf931cd4c1",
+    "rows": 52,
+    "possible_conflicts_flagged": 4,
+    "interpretation": "Qualitative sparse-frame screening, not an error prevalence estimate or ground-truth success annotation."
   }
 }
