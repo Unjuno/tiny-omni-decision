@@ -116,3 +116,19 @@ for this candidate split. Keep all public-test feature records excluded. A
 small Decision readout may proceed only after this mapping and the split
 exposure check pass. Raw video access remains outside scope without the
 publisher's separate approval.
+
+### 2026-11-30 retrieval attempt
+
+The official Zenodo file endpoint returned HTTP 403 for three bounded 4 MiB
+Range requests at byte offsets 0, 268,435,456, and 1,073,741,824. Each response
+was a 763-byte error body, with no `Content-Range`; these are not usable
+throughput measurements. HEAD checks against the record download URL, direct
+file URL, and API content URL also returned 403. The advertised archive size
+is 2,063,124,480 bytes, but no transfer-time estimate is justified by these
+responses. No archive bytes were retained and no alternate mirror or access
+control was bypassed. The request log is kept outside Git at
+`D:\CodexArtifacts\pretrained-reuse-r2\avmit-source-screen-20261130-attempt-03\range-speed-probes.json`
+(SHA-256 `ab9643befb9def5027d2711bc82b3f34f08923871ec79dd3ecc4197a8126c8dd`).
+AVMIT feature fitting is blocked pending an ordinary authorized download path;
+the annotations-only audit remains valid and no model-quality conclusion can
+be drawn from it.
