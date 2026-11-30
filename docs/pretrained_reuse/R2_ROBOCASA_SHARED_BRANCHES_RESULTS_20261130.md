@@ -94,23 +94,37 @@ multiple branches generally produce specialized cognition.
 ## Input and data-quality controls
 
 On the selected cross-attention multi-task checkpoint, zeroing video slightly
-improved action MAE (0.07893 vs 0.07780 baseline) and stage accuracy (0.98288
-vs 0.97603); shuffling video within task produced action MAE 0.08051 and the
-same stage accuracy 0.97603. Reversing time degraded action MAE to 0.15339 and
+worsened action MAE (0.07893 vs 0.07780 intact), normalized action MAE
+(0.34037 vs 0.33587), and future-state MAE (0.10755 vs 0.09458). Coffee stage
+accuracy improved (0.98288 vs 0.97603), with lower NLL/Brier but no paired
+uncertainty interval for this ablation. Shuffling video within task also
+worsened action MAE to 0.08051 and future-state MAE to 0.09906, while stage
+accuracy stayed at 0.97603. Reversing time degraded action MAE to 0.15339 and
 stage accuracy to 0.86530. Zeroing state degraded action MAE to 0.17189 and
 stage accuracy to 0.35274. Zeroing text degraded action MAE to 0.08898 while
 stage accuracy remained 0.97717.
 
-This is evidence that state and temporal order matter for this task and
-checkpoint. It is **not evidence of useful video dependence**: video ablation
-did not hurt, and simulator stage can be inferred largely without video. The
-dominant state signal, benchmark task progression, and short history horizon
-limit the experiment's relevance to a general multimodal world model. Improve
-the task/data design before expanding architecture search: require held-out
-scenes with measurable visual contribution, audit state/task shortcuts, and
-add independently sourced targets for other output skills before comparing
-their losses. Do not infer that cross-attention or multi-branch training solves
-multi-modal reasoning from this run.
+This is evidence that state and temporal order matter strongly for this task
+and checkpoint, while removing video causes small point-estimate regressions
+on action and future-state prediction but improves the simulator-stage head.
+The video ablation has no paired scene uncertainty interval, and stage is
+simulator-derived; do not generalize these mixed effects into a robust
+video-necessity claim. The dominant state signal, three task identities, mostly
+fixed instructions, and short history horizon limit the experiment's
+relevance to a general multimodal world model. Improve the task/data design
+before expanding architecture search: use held-out scenes where visual
+information has a grounded causal role, audit state/task shortcuts, and add
+independently sourced targets for other output skills before comparing their
+losses. Do not infer that cross-attention or multi-branch training solves
+multimodal reasoning from this run.
+
+**Correction (2026-11-30):** The original paragraph reversed the interpretation
+of the action MAE ablation. Lower MAE is better, so 0.07893 with zero video is
+slightly worse than 0.07780 with video intact. The stage accuracy direction
+was read correctly. The saved validation aggregate SHA-256 is
+e2e341ed98c76a8b66b01f419b562e93a9f657805ec270ca5ed6047da53a33c9.
+The correction does not change the independent target-human one-shot result;
+see its separate report for that task and cohort.
 
 Gradient cosines sampled at epochs 1, 5, 10, 20, and 30 showed mostly near-zero
 or positive pairwise alignment, with occasional mild negative values (minimum
