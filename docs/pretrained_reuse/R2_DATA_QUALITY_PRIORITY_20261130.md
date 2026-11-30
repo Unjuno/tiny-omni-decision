@@ -110,6 +110,17 @@ sealed audit, or authorize model training.
   dialogue IDs guarantee source independence. No archive, annotations, or
   clips were fetched. Reconsider only if the rights holder supplies compatible
   media terms and the source-group/label audits pass.
+- A follow-up CPU-only audit of the existing Clotho-AQA TRAIN eligible pool
+  found 3,422 questions over 856 audio assets and 564 uploader groups. Of
+  these, 1,429 (41.8%) have 2:1 human-vote disagreement; all remain included
+  under the frozen majority-vote rule. Uploader group size is highly skewed
+  (4/4/68 min/median/max rows), so rows are not independent. There are 2,824
+  normalized question templates; 273 repeat across multiple clips and one
+  appears on 37 clips. This is not media leakage by itself, but makes
+  question-only and source-clustered controls essential. Publisher validation
+  remains exposed and underpowered at 59 uploader groups. Clotho is only a
+  narrow audio-question dataset, not broad audio or Omni Decision evidence.
+  See [`R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md`](R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md).
 
 ## Data-first next gate
 
@@ -137,6 +148,9 @@ sealed audit, or authorize model training.
    target is measured from its claimed input, group splits reflect independent
    sources, and every loss has a meaningful fixed baseline. Measure calibration
    and modality-necessity controls, not Accuracy alone.
+8. For Clotho-AQA, retain all frozen majority-label examples, report human
+   disagreement strata, and group splits and intervals by uploader/source. Do
+   not filter disagreements or retune on its exposed publisher validation.
 
 ## Execution and preservation status
 

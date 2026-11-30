@@ -4033,3 +4033,12 @@ readout. See [full protocol and outputs](docs/pretrained_reuse/R2_PHYSICALAI_FRE
 **2026-11-26 R2 Clotho-AQA publisher-validation transfer:** The one-shot, frozen question-only versus audio+question comparison completed on 244 exact-CC0 questions (61 audio assets, 59 uploader groups). Audio+question reached 65.98% Accuracy / 0.6171 NLL versus question-only 65.16% / 0.6226, but all paired uploader-bootstrap intervals include zero and the pre-registered 200-group floor was not met. Treat results as descriptive only; no training, fitting, checkpoint selection, or sealed-test access occurred. This does not establish reliable audio benefit or close R2. [Protocol](docs/pretrained_reuse/R2_CLOTHO_AQA_PUBLISHER_VAL_PROTOCOL_20261126.md), [results](docs/pretrained_reuse/R2_CLOTHO_AQA_PUBLISHER_VAL_RESULTS_20261126.md).
 
 **2026-11-26 R2 Clotho-AQA Path A runtime smoke:** Added a CPU-only WAV+question-to-typed-JSON runtime using the same pinned frozen MiniLM, EfficientAT, calibration and readout. On six fixed existing internal-validation clips, maximum saved-probability difference was `8.94e-8`; reversing `[No, Yes]` produced exact probability permutation. The task-only runtime has 19.40M parameters and 77.86 MB in its four checkpoint/normalization files, excluding tokenizer and runtime; its 6.03-second cold load and six-request mean latency are smoke measurements, not deployment guarantees. This is not four-modality quality or a product candidate; the underpowered external transfer remains inconclusive. [Runtime report](docs/pretrained_reuse/R2_CLOTHO_AQA_PATH_A_RUNTIME_20261126.md).
+
+**2026-11-30 R2 Clotho-AQA TRAIN label-quality audit:** A deterministic
+train-only CPU audit retained all 3,422 eligible majority-vote questions and
+found 1,429 (41.8%) with 2:1 disagreement, across 856 clips and 564 uploader
+groups. Group size is skewed and normalized question templates repeat across
+distinct clips; future splits and intervals must be uploader/source-grouped
+and include question-only controls. No model or held-out labels were
+evaluated. Do not filter disagreements or tune the already exposed publisher
+validation. [Audit](docs/pretrained_reuse/R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md).
