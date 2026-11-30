@@ -294,6 +294,21 @@ action sequence. These are possible annotation conflicts, not confirmed label
 errors or a prevalence estimate. The external review sheets and payload hashes
 are recorded in the [sample manifest](../../manifests/pretrained_reuse/bridgedata-rss-payload-audit-20261130.json).
 
+### Full-frame follow-up for four flagged examples
+
+To resolve whether the four flagged pairs were only lexical variation, all
+156 indexed `images0` frames were fetched and CRC/decode checked for those four
+preselected trajectories (49, 41, 32, and 34 frames). A one-person qualitative
+review found moderate visual evidence in `rss-009` and `rss-025` that one
+candidate line conflicts with the object motion/initial relation while the
+other is consistent with the visible result. `rss-011` and `rss-028` remain
+ambiguous, including possible utensil aliases. The exact observations and
+limits are in the external `language-review.json`; raw frames and hashes remain
+outside Git. This targeted follow-up cannot estimate prevalence, replace
+independent annotation, or prove task success. It strengthens the decision to
+exclude unresolved multi-line samples from supervised fitting until their
+instruction/action pairing is adjudicated.
+
 Across the three draws, 61 distinct collection sessions were screened from 84
 episode selections. The overlap means these draws are not independent. The
 repeated multiple-line instruction issue is enough to keep RSS supervised

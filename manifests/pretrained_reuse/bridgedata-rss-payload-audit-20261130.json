@@ -166,6 +166,19 @@
     "sample_audit_sha256": "4613ecac1d949edcfb170eb48e762cbd7081f4794e8bbcd8b2060594ab68ad8f",
     "sample_plan_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\sample-plan.json",
     "sample_plan_sha256": "0fac415fe67e04094f8b848732ba3b18258744da9e7c1bdcfefbd22b79195edd",
-    "review_sheets_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\review-sheets"
+    "review_sheets_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03\\review-sheets",
+    "full_frame_followup": {
+      "targeted_samples": ["rss-009", "rss-011", "rss-025", "rss-028"],
+      "all_indexed_images0_frames_fetched_and_decoded": 156,
+      "compressed_bytes": 17061424,
+      "uncompressed_bytes": 17085622,
+      "moderate_visual_mismatch_evidence": ["rss-009", "rss-025"],
+      "unresolved_or_ambiguous": ["rss-011", "rss-028"],
+      "review_scope": "Targeted one-person qualitative review, not random sampling, independent adjudication, success labeling, or error-rate estimation.",
+      "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03-full-trajectories-attempt-02\\full-frame-review.json",
+      "receipt_sha256": "fece576f32324ee5b4dbd90bb0ae8ac753ba25fa8875ce636c51eed6859c82e7",
+      "language_review_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bridge-rss-payload-audit-20261130-attempt-03-full-trajectories-attempt-02\\language-review.json",
+      "language_review_sha256": "815a05cc5537b54ddcd0ca356a5609f733b89ef143e1f78f09ca611a3d6afebf"
+    }
   }
 }
