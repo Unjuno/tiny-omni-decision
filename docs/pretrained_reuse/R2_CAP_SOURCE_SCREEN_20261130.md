@@ -31,6 +31,16 @@ The existing official train/validation archive is not enough to establish a fres
 
 The current C: drive has 19,643,277,312 bytes free, versus 288 GB for the smallest listed classification archive. This source cannot be safely acquired in full under the local-storage constraint. The dataset's 0.9 GB challenge validation archive is not a substitute for train data, and this audit does not authorize evaluating it.
 
+### Selective-access check — 2026-11-30
+
+A read-only anonymous S3 `ListObjectsV2` request to the official bucket host,
+limited to the first 100 object names, returned HTTP 403. No credentials were
+used, no alternate route was tried, and no object body or media bytes were
+requested. The repository publishes only the 288/386 GB archive links and no
+individual clip URLs, so a small subset cannot currently be selected through
+the public metadata path. This is an access/listing limitation; it does not
+change the declared CC BY 4.0 license.
+
 ## Decision and next gate
 
 Keep CAP as `REVIEW_NOT_ADMITTED` for this worktree. Reconsider only if an official small train subset or selective per-object access is available, the CC BY attribution/provenance requirements are recorded, and collector/session identities or a defensible group key support frozen train/validation/sealed splits. Before fitting, audit the selected labels, class/group support, exact and near-duplicate clips, and whether VideoPrism's pretraining may overlap CAP. Use only training records to derive option sets; keep every selected example and freeze the candidate options and selector before validation.
