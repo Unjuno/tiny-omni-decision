@@ -121,6 +121,19 @@ sealed audit, or authorize model training.
   remains exposed and underpowered at 59 uploader groups. Clotho is only a
   narrow audio-question dataset, not broad audio or Omni Decision evidence.
   See [`R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md`](R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md).
+- A separate FSD50K annotation-presence experiment on
+  `codex/fsd50k-budget-resume-20261116` at `9681c00a` is a useful warning about
+  task semantics and class balance. Its four-label macro Accuracy is 95.32%,
+  but balanced Accuracy is 85.19%, and the always-negative baseline already
+  reaches 89.33% macro Accuracy (50% balanced Accuracy); the 72.54% macro
+  positive recall misses 39.51% of Vehicle positives. The
+  negative label means “not annotated,” not verified acoustic absence, and the
+  same validation selected epoch 12. Treat this as a narrow annotation-index
+  classifier, not sound-presence quality or independent confirmation. Keep the
+  data pipeline/results intact; any future audio task must audit label
+  observability, prevalence, balanced metrics and uploader-group uncertainty
+  before interpreting an apparently high Accuracy. See the
+  [fixed report at its source commit](https://github.com/Unjuno/tiny-omni-decision/blob/9681c00a47ff58b66dc46788cfbe06164c71195e/docs/pretrained_reuse/R2_FSD50K_ANNOTATION_DECISION_RESULTS_20261116.md).
 - Pinned RoboCasa365 code/data metadata at `e1e5355827e76b937255d252d053017e9a225bbd`
   shows a stronger prospective video + proprioception + instruction source:
   its README states CC BY 4.0 for assets/datasets, and the registry supports
