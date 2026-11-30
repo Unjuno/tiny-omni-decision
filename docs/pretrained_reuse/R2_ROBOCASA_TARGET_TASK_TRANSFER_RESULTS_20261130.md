@@ -65,6 +65,35 @@ easy to distort and means the task is not a clean general-purpose Decision
 benchmark. All dimensions were retained and channel-wise metrics are present in
 the external prediction/evaluation artifact; no target rows were removed.
 
+### Post-hoc label-distribution diagnostic
+
+After the fixed evaluation was complete, a CPU-only script read the saved
+prediction JSONL once and checked its SHA-256 against the immutable evaluation
+receipt. It did not load a model, run inference, fit, select, or change an
+experiment. These already-exposed target labels are used here only to describe
+data quality, never for tuning. The aggregate output is
+[`R2_ROBOCASA_TARGET_LABEL_QUALITY_20261130.json`](R2_ROBOCASA_TARGET_LABEL_QUALITY_20261130.json)
+(SHA-256 `fb7112df51ee125c1e07db3941dd08060655428673cedd727936e03d2af5d9bb`);
+the source prediction hash remains
+`8969588ee65a6bcb79986ea4584f8cd85af7d874574753024b37b2db346d53d3`.
+
+| Task | Windows / episodes / scenes | Constant action dimensions | Dimensions with >=97% near-zero labels | Dimensions always at abs(action) >=0.999 | Adjacent sampled pairs within episodes; all-12-dim identical |
+|---|---:|---:|---:|---:|---:|
+| PrepareCoffee | 12,166 / 514 / 10 | 5 of 12 | 4 of 12 | 2 of 12 | 11,652; 99 (0.85%) |
+| LoadDishwasher | 16,713 / 501 / 6 | 1 of 12 | 4 of 12 | 2 of 12 | 16,212; 1 (0.006%) |
+
+Equal-weighting the 12 channels changes the apparent difficulty relative to
+the pooled raw MAE. Against the same source-train global-mean action baseline,
+the selected action-only model improves per-channel MAE on 6/12 PrepareCoffee
+channels and 5/12 LoadDishwasher channels (one channel is effectively tied in
+each task). Large per-channel errors are concentrated in a few dimensions;
+the two always-boundary LoadDishwasher channels are not constant channels.
+Consecutive sampled windows are separated by 20 frames, but remain within the
+same 514/501 episodes and 10/6 scenes; they are not independent observations.
+This reinforces reporting per-channel and scene-level data diagnostics
+alongside window-level scores. It does not supply independent task-success or
+adjudicated Decision labels.
+
 ## Frozen evaluation
 
 - Source run: seed 17, scene-split hash
@@ -182,8 +211,11 @@ into an independent population guarantee.
   A post-run pass verified all prediction rows and IDs, finite outputs, both
   checkpoint hashes, zero trainable parameters, and prediction-file hash.
 - Final repository checks: `ruff check .` passed; the full CPU suite passed
-  (`2,986 passed, 11 skipped`); CI-equivalent model/dataset manifest and
+  (`2,988 passed, 11 skipped`); CI-equivalent model/dataset manifest and
   catalog validation passed.
+- The post-hoc label-distribution analyzer was tested on synthetic fixtures
+  and run once over the saved immutable predictions; it performed no model
+  evaluation or target-guided selection.
 - An initial preflight attempt stopped because the implementation incorrectly
   required exactly 500 episodes. The frozen protocol says retain and report
   publisher-count discrepancies, so the gate was corrected; no rows were
