@@ -121,6 +121,15 @@ sealed audit, or authorize model training.
   remains exposed and underpowered at 59 uploader groups. Clotho is only a
   narrow audio-question dataset, not broad audio or Omni Decision evidence.
   See [`R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md`](R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md).
+- A no-fit follow-up evaluated the already saved epoch-24 checkpoints on the
+  same five uploader-group folds without per-fold best-epoch selection. On
+  these previously used TRAIN rows, majority-target NLL/ECE were 0.7754/0.1645
+  and soft-vote NLL/ECE were 0.6376/0.0983, both worse than the same-fold
+  best-selected table; Accuracy remained similar. This is consistent with
+  optimistic same-fold checkpoint selection, but is not a fresh holdout or a
+  clean estimate of generalization. No GPU, publisher validation/test,
+  calibration, or sealed audit was used. See
+  [`R2_CLOTHO_FIXED_EPOCH_TRAIN_FOLD_AUDIT_20261130.md`](R2_CLOTHO_FIXED_EPOCH_TRAIN_FOLD_AUDIT_20261130.md).
 - A separate FSD50K annotation-presence experiment on
   `codex/fsd50k-budget-resume-20261116` at `9681c00a` is a useful warning about
   task semantics and class balance. Its four-label macro Accuracy is 95.32%,
