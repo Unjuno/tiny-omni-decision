@@ -92,3 +92,29 @@ decisions and enough independent source groups. Before media or labels are
 opened, pin the source revision and terms, define the decision contract, and
 freeze group/identity exclusions. Do not substitute a large corpus with
 uncleared media, or use accuracy on an exposed split as a clean quality claim.
+
+## SONIC-O1 follow-up screen (2026-12-01)
+
+SONIC-O1 is a promising task-shape lead, but it is **not admitted** for this
+product-directed path. Its official project and dataset pages describe 231
+videos, 1,335 evidence-grounded multiple-choice questions (four answers plus
+"Not enough evidence"), 3,392 temporal-localization questions, and 4,958
+human-verified annotations across 13 conversational topics. This is closer to
+the desired audiovisual Decision contract than robotics action imitation.
+
+The dataset card, however, limits access and use to academic entities for
+non-commercial academic research or Vector Institute sponsors/partners. It
+also requires attribution and product notices. The public card does not
+establish that this project qualifies for either access category, nor does it
+clear rights for the underlying source videos. Therefore do not download or
+open its data under the current product-directed objective. The reported 231
+videos do not establish 231 independent source groups; group identity, grouped
+split integrity, and whether each MCQ truly requires both audio and video
+would still need auditing if a suitable license were obtained.
+
+This was a metadata-only review of the official [project page](https://vectorinstitute.github.io/sonic-o1/),
+[dataset card](https://huggingface.co/datasets/vector-institute/sonic-o1), and
+[source repository](https://github.com/VectorInstitute/sonic-o1). No
+annotations, media, model, or evaluation split were downloaded or opened. No
+license was accepted and no access request was made. The candidate is retained
+as a rights-gated lead, not as a usable training or evaluation set.
