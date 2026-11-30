@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "experiment_id": "four_choice_spoken_transcript_matching_oov_lexical",
+  "status": "task_specific_development_fit_complete",
+  "branch": "codex/r2-data-quality-priority-20261130",
+  "source_commit": "b0747040ee6a1cf9ce6a28fa8f10b6cc8f43d74d",
+  "seed": 17,
+  "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "frozen_manifest_sha256": "0271771f82cdcaf981d407b9eede505275129c9e8d0c59ef6174cb1a20d63529",
+  "canonical_manifest_sha256": "0e80498559509ea1f56fdd4686984c6787cce5a081f415f9125062980c2a2d8a",
+  "effective_config_sha256": "d45d487caf3978f0c31c5c093b31cdebc008495bd5dc11c4a86ff5484b74c65d",
+  "train_groups": 986,
+  "train_recordings": 1728,
+  "dev_groups": 109,
+  "dev_recordings": 191,
+  "train_dev_source_group_overlap": 0,
+  "train_dev_audio_overlap": 0,
+  "train_dev_normalized_option_text_overlap": 0,
+  "conditions": {
+    "random": {
+      "joint_selected": {
+        "accuracy": 0.5504587155963303,
+        "nll": 1.0356156424100484,
+        "brier": 0.5892940552894205,
+        "ece_15": 0.17093910345243754,
+        "mean_confidence": 0.7141357909101959
+      },
+      "text_only": {
+        "accuracy": 0.22935779816513763,
+        "nll": 1.3887123479934769,
+        "brier": 0.7512020685396856,
+        "ece_15": 0.027004547895641495,
+        "mean_confidence": 0.2563623460607791
+      },
+      "old_joint_reference": {
+        "accuracy": 0.47706422018348627,
+        "nll": 1.4115018390350478,
+        "brier": 0.7259355599511716,
+        "ece_15": 0.2559539128880982,
+        "mean_confidence": 0.7048094048412568
+      }
+    },
+    "lexical_length_hard": {
+      "joint_selected": {
+        "accuracy": 0.5779816513761468,
+        "nll": 1.0747113212577875,
+        "brier": 0.5837755960545378,
+        "ece_15": 0.15870124757836718,
+        "mean_confidence": 0.6881750258830709
+      },
+      "text_only": {
+        "accuracy": 0.30275229357798167,
+        "nll": 1.384713842244779,
+        "brier": 0.7492044876237925,
+        "ece_15": 0.04677961725707447,
+        "mean_confidence": 0.2559726763209072
+      },
+      "old_joint_reference": {
+        "accuracy": 0.42201834862385323,
+        "nll": 1.521751521694655,
+        "brier": 0.7559350472060538,
+        "ece_15": 0.278402553239,
+        "mean_confidence": 0.7004209018628532
+      }
+    }
+  },
+  "joint_selected_epoch": 10,
+  "joint_completed_epochs": 18,
+  "joint_selected_optimizer_updates": 540,
+  "joint_full_run_optimizer_updates": 972,
+  "text_only_selected_epoch": 1,
+  "text_only_completed_epochs": 9,
+  "text_only_selected_optimizer_updates": 54,
+  "text_only_full_run_optimizer_updates": 486,
+  "trained_parameters": 344321,
+  "resident_parameters": 55494785,
+  "artifacts": {
+    "joint_checkpoint_sha256": "fddc4d8a5c1e95e8061d20ce410926758d64ae3d2636785e19cdb8db7cdc87d4",
+    "text_only_checkpoint_sha256": "b82fc58b1294ca64a792e2047b5215d01c6765e46e04800f885209d18dd83bdc",
+    "old_joint_reference_sha256": "34670a31b5a204636b97b367b8c0c6fc5c4358925a5a34af6eeb24717853375f",
+    "old_reference_predictions_sha256": "38d0f47f8a5e6c3674449de38a5cbedf1e75fdc9691ac1d3983051f016ae5c9b"
+  },
+  "sealed_audit_accessed": false,
+  "official_fleurs_dev_or_test_accessed": false,
+  "cloud_cost_usd": 0,
+  "report": "docs/pretrained_reuse/R2_FLEURS_TRANSCRIPT_OOV_PATHA_RESULTS_20261201.md"
+}

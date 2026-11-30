@@ -14,6 +14,8 @@ import json
 import math
 import platform
 import random
+import subprocess
+import sys
 import tarfile
 import time
 from collections import defaultdict
@@ -146,8 +148,12 @@ def extract_audio_features(
     processor: WhisperFeatureExtractor,
     device: torch.device,
     batch_size: int = BATCH_SIZE,
+    archive_source_split: str | None = None,
 ) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
-    archive = ARCHIVES[split]
+    source_split = archive_source_split or split
+    if source_split not in ARCHIVES:
+        raise ValueError(f"unsupported audio archive source split: {source_split}")
+    archive = ARCHIVES[source_split]
     if (
         archive_path.stat().st_size != archive["bytes"]
         or sha256_file(archive_path) != archive["sha256"]
@@ -595,25 +601,43 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--train-archive", type=Path, required=True)
     parser.add_argument("--dev-archive", type=Path, required=True)
+    parser.add_argument(
+        "--dev-archive-source-split", choices=("train", "dev"), default="dev"
+    )
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument(
+        "--expected-canonical-manifest-sha256",
+        default=FROZEN_TASK_MANIFEST_SHA256,
+        help="Fail closed unless the frozen manifest matches this canonical payload hash.",
+    )
     args = parser.parse_args()
     if args.output_dir.exists():
         raise FileExistsError(args.output_dir)
     manifest_path = args.manifest.resolve(strict=True)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    conditions = manifest.get("conditions")
+    if (
+        not isinstance(conditions, list)
+        or len(conditions) != 2
+        or conditions[0] != "random"
+        or conditions[1] not in {"phoneme_lexical_length_hard", "lexical_length_hard"}
+    ):
+        raise ValueError("manifest must define random and one supported hard-negative condition")
     if (
         manifest.get("status") != "frozen_data_preflight"
         or manifest.get("dataset_revision") != "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
-        or manifest.get("canonical_manifest_sha256") != FROZEN_TASK_MANIFEST_SHA256
+        or manifest.get("canonical_manifest_sha256") != args.expected_canonical_manifest_sha256
         or not str(
             manifest.get("source_constraints", {}).get("dev_target_novelty_shortcut", "")
         ).startswith("blocked")
     ):
         raise ValueError("task manifest is not the corrected frozen FLEURS preflight")
-    if manifest.get("seed") != SEED or manifest.get("conditions") != list(CONDITIONS):
+    if manifest.get("seed") != SEED:
         raise ValueError("task seed or conditions differ from the frozen task contract")
+    global CONDITIONS
+    CONDITIONS = tuple(conditions)
     device = torch.device(args.device)
     if device.type == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is unavailable")
@@ -628,12 +652,40 @@ def main() -> None:
     started_at_utc = datetime.now(UTC).isoformat()
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=False)
+    repository_root = Path(__file__).resolve().parents[2]
+    source_commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repository_root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    source_changes = subprocess.run(
+        ["git", "status", "--short"],
+        cwd=repository_root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.splitlines()
     config_path = output_dir / "effective-config.json"
     config_path.write_text(
         json.dumps(
             {
                 "seed": SEED,
+                "experiment_id": manifest["task"],
+                "canonical_manifest_sha256": manifest["canonical_manifest_sha256"],
+                "conditions": list(CONDITIONS),
+                "command_argv": sys.argv,
+                "source_git_commit": source_commit,
+                "source_worktree_dirty": bool(source_changes),
+                "source_worktree_status": source_changes,
+                "fitter_script_sha256": sha256_file(Path(__file__).resolve()),
+                "support_module_sha256": sha256_file(
+                    Path(__file__).with_name("fleurs_patha_support.py")
+                ),
+                "task_manifest_file_sha256": sha256_file(manifest_path),
                 "device": args.device,
+                "dev_archive_source_split": args.dev_archive_source_split,
                 "batch_size": BATCH_SIZE,
                 "readout_batch_size": READOUT_BATCH,
                 "max_epochs": MAX_EPOCHS,
@@ -680,6 +732,9 @@ def main() -> None:
             audio_model.encoder,
             processor,
             device,
+            archive_source_split=(
+                args.dev_archive_source_split if split == "dev" else "train"
+            ),
         )
         print(
             f"[features] {split} complete recordings={len(frozen_audio[split])} "
@@ -825,17 +880,32 @@ def main() -> None:
 
     report = {
         "status": "complete_path_a_frozen_feature_fit",
-        "experiment_id": "fleurs-en-us-transcript-choice-patha-v0",
+        "experiment_id": manifest["task"],
         "scope": "single-task audio+text supplied-option development task",
         "started_at_utc": started_at_utc,
         "source": {
             "manifest": str(manifest_path),
             "manifest_sha256": sha256_file(manifest_path),
             "canonical_manifest_sha256": manifest["canonical_manifest_sha256"],
-            "preflight_attempt": "fleurs-transcript-choice-preflight-20261201-attempt-07",
+            "command_argv": sys.argv,
+            "source_git_commit": source_commit,
+            "source_worktree_dirty": bool(source_changes),
+            "source_worktree_status": source_changes,
+            "fitter_script_sha256": sha256_file(Path(__file__).resolve()),
+            "support_module_sha256": sha256_file(
+                Path(__file__).with_name("fleurs_patha_support.py")
+            ),
+            "task_manifest_file_sha256": sha256_file(manifest_path),
+            "task": manifest["task"],
+            "preflight_manifest_status": manifest["status"],
+            "data_source_hashes": manifest.get("source_hashes", {}),
             "effective_config_sha256": sha256_file(config_path),
             "train_archive_sha256": ARCHIVES["train"]["sha256"],
-            "dev_archive_sha256": ARCHIVES["dev"]["sha256"],
+            "dev_archive_sha256": ARCHIVES[args.dev_archive_source_split]["sha256"],
+            "audio_archive_source_splits": {
+                "train": "train",
+                "dev": args.dev_archive_source_split,
+            },
             "test_split_read_or_downloaded": False,
             "sealed_audit_loaded": False,
         },
@@ -878,6 +948,13 @@ def main() -> None:
             },
         },
         "grouped_validation_metrics": grouped_metrics,
+        "frozen_data_contract": {
+            "conditions": list(CONDITIONS),
+            "negative_policy": manifest.get("negative_policy", {}),
+            "group_counts": manifest.get("group_counts", {}),
+            "metadata_only_baselines": manifest.get("metadata_only_baselines", {}),
+            "source_constraints": manifest.get("source_constraints", {}),
+        },
         "task_data_accounting": {
             "unique_fit_train_sentence_groups": len(
                 {int(row["sentence_id"]) for row in manifest["examples"]["train"]}
@@ -887,8 +964,13 @@ def main() -> None:
                 {int(row["sentence_id"]) for row in manifest["examples"]["dev"]}
             ),
             "unique_dev_audio_recordings": len(manifest["examples"]["dev"]),
-            "heldout_dev_negative_transcript_groups": len(
-                manifest["candidate_source_pools"]["dev_negative_group_ids_held_out_from_fit"]
+            "dev_option_candidate_source_groups": len(
+                manifest["candidate_source_pools"].get(
+                    "dev_negative_group_ids_held_out_from_fit",
+                    manifest["candidate_source_pools"].get(
+                        "dev_previously_unused_oov_group_ids", []
+                    ),
+                )
             ),
             "rows_per_epoch_per_arm_by_condition": {
                 split: {condition: len(rows[condition]["targets"]) for condition in CONDITIONS}
@@ -965,7 +1047,13 @@ def main() -> None:
             "text_only_checkpoint_sha256": fits["text_only"]["best_checkpoint_sha256"],
         },
         "limits": [
-            "Development set has 68 independent sentence groups and is exposed.",
+            (
+                "Development set has "
+                f"{len({int(row['sentence_id']) for row in manifest['examples']['dev']})} "
+                "sentence groups and is exposed."
+            ),
+            "FLEURS speaker identity is absent from source metadata; "
+            "speaker-disjointness is unverified.",
             "Bootstrap resamples target groups but does not cluster shared dev "
             "distractor transcripts.",
             "Checkpoint selection and reported comparisons use the same exposed "
