@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "task": "same-time demonstrated gripper command reproduction",
+  "options": ["open", "close"],
+  "label_contract": "action[11] sign at query frame; negative=open, positive=close; zero rejected",
+  "data": {
+    "source": "robocasa/robocasa",
+    "source_revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+    "split_manifest_sha256": "476ffe8c58550b068b483642d018475e1d88248065f6627c26770709efb52858",
+    "split_policy": "seeded greedy task-instruction stratification by layout/style scene group, seed 17",
+    "train_samples": 1841,
+    "validation_samples": 2117,
+    "train_scene_groups": 198,
+    "validation_scene_groups": 198,
+    "sample_records_sha256": "3989b484052990f43c67aad66ec28ef446de2f082fd8cd7449d10da53a8127e6",
+    "validation_exposed": true,
+    "sealed_audit_accessed": false
+  },
+  "frozen_encoders": {
+    "vision": {
+      "repo": "facebook/dinov2-small",
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "parameters": 22056576,
+      "source": "robot0_agentview_left",
+      "feature_cache_sha256": "aceb8a2fae5ec5b4fd3afee2f0699006bd77d088cc34af8ecdb2f7c0ab43aa57"
+    },
+    "instruction": {
+      "repo": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+      "revision": "4ca70771034acceecb2e72475f72050fcdde4ddc",
+      "sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433",
+      "parameters": 17389824
+    }
+  },
+  "fit_policy": {
+    "seed": 17,
+    "readout": "torch.nn.Linear( input_dim, 2 )",
+    "optimizer": "full-batch LBFGS, lr=0.8, max_iter=120, strong_wolfe",
+    "weight_decay": 0.001,
+    "early_stopping": false,
+    "validation_model_selection": false,
+    "paired_bootstrap": {
+      "unit": "layout_style_scene_group",
+      "replicates": 2000,
+      "seed": 17
+    }
+  },
+  "fixed_development_results": {
+    "task_only": {"accuracy": 0.6122, "nll": 0.6627, "brier": 0.4700, "ece_15": 0.0214, "macro_accuracy": 0.5994},
+    "task_gripper_position_only": {"accuracy": 0.8951, "nll": 0.3044, "brier": 0.1679, "ece_15": 0.0419, "macro_accuracy": 0.8856},
+    "task_state_including_gripper": {"accuracy": 0.8914, "nll": 0.2947, "brier": 0.1638, "ece_15": 0.0229, "macro_accuracy": 0.8795},
+    "task_state_without_gripper": {"accuracy": 0.6802, "nll": 0.6280, "brier": 0.4236, "ece_15": 0.0493, "macro_accuracy": 0.6800},
+    "task_temporal_video": {"accuracy": 0.7246, "nll": 1.4771, "brier": 0.4815, "ece_15": 0.2276, "macro_accuracy": 0.7231},
+    "task_state_without_gripper_text_temporal_video": {"accuracy": 0.7496, "nll": 1.3437, "brier": 0.4407, "ece_15": 0.2040, "macro_accuracy": 0.7459}
+  },
+  "overfitting": {
+    "no_gripper_state_text_video_train_accuracy": 1.0,
+    "no_gripper_state_text_video_train_nll": 0.0115,
+    "validation_accuracy": 0.7496,
+    "validation_nll": 1.3437,
+    "validation_ece_15": 0.2040,
+    "trainable_parameters": 6950
+  },
+  "paired_group_bootstrap_differences": {
+    "no_gripper_state_text_video_minus_no_gripper_state": {
+      "accuracy_ci95": [0.0471, 0.0924],
+      "nll_ci95": [0.5757, 0.8599]
+    },
+    "full_state_video_minus_full_state": {
+      "accuracy_ci95": [-0.0674, -0.0220],
+      "nll_ci95": [0.2559, 0.4592]
+    }
+  },
+  "conclusion": "The same-time label is strongly shortcut-predicted by current gripper position. Visual routes overfit and are poorly calibrated; no readout was selected. This is not a product or four-modality quality claim.",
+  "artifacts": {
+    "report": "docs/pretrained_reuse/R2_ROBOCASA_PICKPLACE_GRIPPER_DECISION_20261201.md",
+    "audit_code": "scripts/pretrained_reuse/audit_robocasa_pickplace_source_data.py",
+    "sample_manifest_code": "scripts/pretrained_reuse/freeze_robocasa_pickplace_sample_manifest.py",
+    "fit_code": "scripts/pretrained_reuse/fit_robocasa_pickplace_gripper_decision.py",
+    "v3_source_commit": "39b430c1da72394ba16dd116ace6032f7fe3a34b",
+    "v3_run_metadata_sha256": "b155e611b41a3979fe983de174356940df491531bf2b75ccf6699cbf87653616",
+    "v3_validation_predictions_sha256": "f0f6a20a7803db218077aaa07fbe641bc4ca49ec3c2f6f2e93e6a06933d5f4d0",
+    "v3_linear_readouts_sha256": "0f583e959f71076ea0389bf861445966f2123ade0a34a5851d8520d4111cb535",
+    "v3_train_metrics_sha256": "3ff25d773ebc65b4822ac6a0da048ded22039983ff86634624ea0541a772c22e",
+    "v3_paired_ablation_sha256": "fb49869c82c6963faf6eaee440f9ce80f4091402af30b39e25c0b10dfdab3751"
+  },
+  "compute": {
+    "feature_extraction_device": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "feature_extraction_seconds": 73.0967,
+    "feature_extraction_peak_vram_bytes": 362429952,
+    "readout_device": "CPU",
+    "v3_readout_fit_seconds": 4.7652,
+    "cloud_cost_usd": 0
+  }
+}
