@@ -12,13 +12,17 @@ licensed CC BY 4.0 at its pinned Zenodo record. This is a narrow Earth
 observation task; it does not cover natural-language, audio, or ordinary
 camera-video quality.
 
-No archive, image, parcel mask, crop target, or model feature was downloaded
-or read. The official ZIP is 53,695,489,854 bytes. The official preview says it
-is too large to preview. A one-byte HTTP Range probe succeeded, but an
-attempted bounded end-of-file range for the ZIP central directory returned
-HTTP 500; a separate 22-byte end probe timed out. The attempt produced no
-archive bytes and no local file. Do not repeat the same end-range request or
-fall back to downloading the full archive without a storage plan.
+No archive payload, image, parcel mask, crop target, or model feature was
+downloaded or read. The official ZIP is 53,695,489,854 bytes. The official
+preview says it is too large to preview. Bounded byte ranges totaling 301
+response bytes (241 unique ZIP bytes) exposed only the initial directory
+headers and the first file name, `PASTIS-R/DATA_S2/S2_30000.npy`; no payload
+byte was requested or retained. A bounded request for bytes 180-240 first
+returned HTTP 500, then a request for bytes 150-240 succeeded. The earlier
+bounded end-of-file central-directory request returned HTTP 500 and a
+separate 22-byte end probe timed out. The archive has not been locally
+written. Do not repeat the same end-range request or fall back to downloading
+the full archive without a storage plan.
 
 A public Hugging Face copy, `nextav/PASTIS-HD` at revision
 `ff4c6267c31028ed11c12a24f2497742413db10a`, is not an acceptable substitute:
@@ -98,6 +102,13 @@ source screen alone.
   checksum, and license agree with the rendered record.
 - A request for byte range `0-0` against the official `/content` endpoint
   returned HTTP 206 and `Content-Range: bytes 0-0/53695489854`.
+- Later bounded header probes returned HTTP 206 for ranges `0-29`, `0-70`,
+  `71-100`, `101-149`, `150-179`, and `150-240`. These exposed the top-level
+  directory, `DATA_S2/`, and the first member name `S2_30000.npy`; the member
+  payload begins after byte 240 and was not requested. The `180-240` request
+  returned HTTP 500 (228-byte JSON error body), not ZIP content. Total HTTP
+  response bytes across successful probes were 301, with 241 unique ZIP bytes;
+  none was written to disk.
 - The ZIP reader's bounded end-of-file central-directory request returned
   HTTP 500. A direct 22-byte end-of-file request timed out after 15 seconds.
 - No successful payload bytes were retained; no fallback mirror, login, or

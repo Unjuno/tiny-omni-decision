@@ -37,6 +37,19 @@
   },
   "retrieval": {
     "metadata_api_read": true,
+    "bounded_local_header_probes": {
+      "successful_ranges": ["0-29", "0-70", "71-100", "101-149", "150-179", "150-240"],
+      "first_member_name": "PASTIS-R/DATA_S2/S2_30000.npy",
+      "member_payload_requested": false,
+      "successful_response_bytes_total": 301,
+      "unique_zip_bytes_received": 241,
+      "local_file_written": false,
+      "intermediate_range_180_240": {
+        "status": 500,
+        "error_body_bytes": 228,
+        "zip_payload": false
+      }
+    },
     "single_byte_range": {
       "status": 206,
       "content_range": "bytes 0-0/53695489854",
