@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "dataset": "MAVC100",
+  "status": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT",
+  "source": "https://github.com/Yuanbo2020/Audio-Visual-VAD",
+  "source_revision": "f14749de7116247b097cef070ae7d32491170fc3",
+  "source_tree_sha": "f3512e8befa296d6aaf5457583a9a6103ee5f720",
+  "dataset_readme_blob_sha": "9831487e722f6e547868a097e6db1fe0e05f416f",
+  "root_readme_blob_sha": "b49ee7840bc6ab310f413bcf86308489577bc6a7",
+  "root_license_blob_sha": "de20fb86ebeefd62e124cb0952d2b369bd81c16d",
+  "rights": {
+    "repository_code_license": "MIT",
+    "provider_dataset_terms": "research purposes only; provider reserves rights in annotations",
+    "source_media_rights": "UNKNOWN; provider says original videos are from the Internet",
+    "secondary_catalog_license": "CC BY 4.0",
+    "conflict": true,
+    "product_fit_allowed": false
+  },
+  "task": {
+    "modalities": ["audio", "video"],
+    "branches": ["audio", "visual", "audio_visual"],
+    "branch_targets": {
+      "audio": ["silence", "speech", "singing", "other"],
+      "visual": ["anchor_vocalizing", "anchor_not_vocalizing"],
+      "audio_visual": ["anchor_speech", "anchor_singing", "silence", "other"]
+    },
+    "branch_specific_loss_weights_described": true,
+    "calibrated_option_probabilities": false
+  },
+  "metadata_only": true,
+  "annotation_payload_opened": false,
+  "media_payload_opened": false,
+  "features_or_checkpoints_opened": false,
+  "model_fit_or_scoring_performed": false,
+  "gpu_used": false,
+  "reported_file_sizes_bytes": {
+    "video_archive_parts_total": 775168311,
+    "audio_label_archive": 52122,
+    "audio_visual_label_archive": 54058
+  },
+  "report": "docs/pretrained_reuse/R2_MAVC100_SOURCE_GATE_20261201.md"
+}
