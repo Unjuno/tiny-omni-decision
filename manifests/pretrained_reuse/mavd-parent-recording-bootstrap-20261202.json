@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "POST_HOC_DEVELOPMENT_CV_UNCERTAINTY_ANALYSIS_NOT_BLIND",
+  "experiment_id": "mavd-parent-recording-bootstrap-20261202",
+  "predictions_sha256": "6bab6e27e37e6bb3a1c6aec83f087961b526db9934c15b48150907fade497718",
+  "method": "paired percentile bootstrap resampling 19 parent recordings with replacement",
+  "replicates": 10000,
+  "seed": 17,
+  "parent_recording_count": 19,
+  "clip_count": 540,
+  "decision_count": 2160,
+  "comparisons": {
+    "joint_single_minus_audio_only": {
+      "point_difference": {
+        "accuracy": 0.035648148148148096,
+        "nll": -0.26896809592642623,
+        "brier": -0.0361309986047941
+      },
+      "percentile_95_interval": {
+        "accuracy": [
+          0.018793231225296397,
+          0.0519373615287229
+        ],
+        "nll": [
+          -0.3960157313532909,
+          -0.13567393470682115
+        ],
+        "brier": [
+          -0.05168109375256421,
+          -0.02026551834250041
+        ]
+      }
+    },
+    "joint_single_minus_video_only": {
+      "point_difference": {
+        "accuracy": 0.17037037037037028,
+        "nll": -0.18772740509967245,
+        "brier": -0.11132103692511702
+      },
+      "percentile_95_interval": {
+        "accuracy": [
+          0.10060822334685857,
+          0.24145734548724657
+        ],
+        "nll": [
+          -0.7033490788445305,
+          0.28841424633446827
+        ],
+        "brier": [
+          -0.17546647516254407,
+          -0.04969189725181336
+        ]
+      }
+    },
+    "joint_aux_minus_joint_single": {
+      "point_difference": {
+        "accuracy": -0.006944444444444309,
+        "nll": -0.0649347429954682,
+        "brier": 0.004522975912448185
+      },
+      "percentile_95_interval": {
+        "accuracy": [
+          -0.02171772068511196,
+          0.006445672191528476
+        ],
+        "nll": [
+          -0.15516454509052616,
+          0.01126257366847334
+        ],
+        "brier": [
+          -0.007157063183646365,
+          0.017460106279725062
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Development cross-validation predictions; not a blind evaluation.",
+    "Only 19 parent recordings and four sites, so percentile intervals are descriptive.",
+    "Intervals do not account for checkpoint or architecture selection outside this fixed pilot.",
+    "The bootstrap estimates parent-recording sampling variability, not label correctness."
+  ],
+  "analyzer": "scripts/pretrained_reuse/bootstrap_mavd_parent_recordings.py"
+}
