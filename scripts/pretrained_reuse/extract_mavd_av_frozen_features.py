@@ -40,6 +40,41 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def md5_file(path: Path) -> str:
+    digest = hashlib.md5(usedforsecurity=False)
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_download_manifest(
+    archive_paths: list[Path], manifest_path: Path
+) -> list[dict[str, Any]]:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    expected_files = {
+        str(row["name"]): row for row in manifest.get("files", [])
+    }
+    receipts = []
+    for path in archive_paths:
+        expected = expected_files.get(path.name)
+        if expected is None:
+            raise ValueError(f"download manifest does not pin archive: {path.name}")
+        actual = {
+            "bytes": path.stat().st_size,
+            "md5": md5_file(path),
+            "sha256": sha256_file(path),
+        }
+        if actual["bytes"] != int(expected["bytes"]):
+            raise ValueError(f"archive size differs from verified download manifest: {path.name}")
+        if actual["md5"] != str(expected["expected_md5"]).lower():
+            raise ValueError(f"official Zenodo MD5 mismatch: {path.name}")
+        if actual["sha256"] != str(expected["sha256"]).lower():
+            raise ValueError(f"download-manifest SHA-256 mismatch: {path.name}")
+        receipts.append({"path": str(path), **actual})
+    return receipts
+
+
 def pool_ast_temporal_tokens(hidden: torch.Tensor, *, bins: int = 10) -> torch.Tensor:
     """Pool AST's frequency-by-time patch grid into evenly sized time bins."""
     if hidden.ndim != 3 or bins < 1:
@@ -142,6 +177,7 @@ def extract_features(
     audio_archives: list[Path],
     video_archives: list[Path],
     *,
+    download_manifest_path: Path,
     ast_dir: Path,
     dino_dir: Path,
     device: torch.device,
@@ -149,6 +185,9 @@ def extract_features(
 ) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
     if len(set(clip_ids)) != len(clip_ids) or not clip_ids:
         raise ValueError("clip IDs must be unique and nonempty")
+    archive_receipts = verify_download_manifest(
+        audio_archives + video_archives, download_manifest_path
+    )
     audio_index, audio_receipts = _archive_index(audio_archives, ".wav")
     video_index, video_receipts = _archive_index(video_archives, ".mp4")
     missing = {
@@ -255,6 +294,8 @@ def extract_features(
         "trainable_encoder_parameters": 0,
         "audio_archives": audio_receipts,
         "video_archives": video_receipts,
+        "download_manifest_sha256": sha256_file(download_manifest_path),
+        "verified_download_archives": archive_receipts,
         "frame_times_seconds": list(FRAME_TIMES_SECONDS),
         "audio_temporal_pooling": (
             "AST 12x101 patch grid; mean over frequency then 10 equal temporal bins"
@@ -284,6 +325,7 @@ def extract_features(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--examples", type=Path, required=True)
+    parser.add_argument("--download-manifest", type=Path, required=True)
     parser.add_argument("--audio-archive", type=Path, action="append", required=True)
     parser.add_argument("--video-archive", type=Path, action="append", required=True)
     parser.add_argument("--ast-dir", type=Path, required=True)
@@ -302,6 +344,7 @@ def main() -> None:
         clip_ids,
         args.audio_archive,
         args.video_archive,
+        download_manifest_path=args.download_manifest,
         ast_dir=args.ast_dir,
         dino_dir=args.dino_dir,
         device=torch.device(args.device),
