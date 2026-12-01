@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "train_only_scene_grouped_cv_complete",
+  "date": "2026-12-01",
+  "source_commit": "ba5355d1b180ec5947328ea9db596e637fb0594a",
+  "dataset": "RoboCasa human-pretraining subset",
+  "dataset_revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+  "split_hash": "49335e3cd50a7a4fb24e525099e702f9e9e91934ce66bf1933ce5698ea27302d",
+  "inputs": {
+    "sample_config_sha256": "7439580ea9f2d8d5f5eb00775538fcb936138f6160bfb7bfb81c12175c5854af",
+    "sample_records_sha256": "ab2f026862794c229b83d2d9459e20be27a1fdfaa0cb801db13838b80d67330a",
+    "feature_cache_sha256": "b6f1bbf6176bda0e8c0b9b7bc77f7eb4c3cc62cf27521d654f4c1259089445fd",
+    "feature_records_sha256": "ab2f026862794c229b83d2d9459e20be27a1fdfaa0cb801db13838b80d67330a",
+    "targets_and_inputs_npz_sha256": "8d9398d73c170869096b82cc56e3ac9b170fe8f58f76a4e6d23bcf9082334f9f"
+  },
+  "experiment": {
+    "task": "4-second DINOv2-small frozen-feature prediction",
+    "seed": 17,
+    "horizon_frames": 80,
+    "outer_scene_group_folds": 5,
+    "inner_checkpoint_selection_folds": 10,
+    "outer_folds_used_for_selection": false,
+    "train_pairs": 7600,
+    "train_scene_groups": 364,
+    "paired_task_episode_assets": 400,
+    "readout_trainable_parameters": 284608,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "maximum_epochs": 50,
+    "patience": 8,
+    "min_delta": 0.0001,
+    "training_device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "paid_compute_usd": 0,
+    "peak_vram_bytes": null,
+    "peak_vram_status": "unknown; counters were not serialized after a post-training metadata key error",
+    "validation_values_used": false,
+    "sealed_audit_accessed": false
+  },
+  "unique_pairs_by_task": {
+    "CloseBlenderLid": {"pairs": 814, "scene_groups": 82, "episodes": 82},
+    "LoadDishwasher": {"pairs": 2706, "scene_groups": 78, "episodes": 79},
+    "NavigateKitchen": {"pairs": 412, "scene_groups": 154, "episodes": 160},
+    "StirVegetables": {"pairs": 3668, "scene_groups": 76, "episodes": 79}
+  },
+  "oof_metrics_normalized_mse": {
+    "persistence": {
+      "CloseBlenderLid": 0.46678200364112854,
+      "LoadDishwasher": 0.25093376636505127,
+      "NavigateKitchen": 2.3197805881500244,
+      "StirVegetables": 0.46119847893714905,
+      "macro_task": 0.8746737092733383,
+      "sample_weighted": 0.4876859188079834
+    },
+    "training_mean": {
+      "macro_task": 1.2662072330713272,
+      "sample_weighted": 1.095533013343811
+    },
+    "linear_extrapolation": {
+      "macro_task": 211.78238773345947,
+      "sample_weighted": 91.37297058105469
+    },
+    "video_only": {
+      "CloseBlenderLid": 0.5626856088638306,
+      "LoadDishwasher": 0.6810442805290222,
+      "NavigateKitchen": 1.3159483671188354,
+      "StirVegetables": 0.5733417868614197,
+      "macro_task": 0.783255010843277,
+      "sample_weighted": 0.6508052945137024
+    },
+    "video_state_instruction": {
+      "CloseBlenderLid": 0.5365878939628601,
+      "LoadDishwasher": 0.663357138633728,
+      "NavigateKitchen": 1.0501599311828613,
+      "StirVegetables": 0.5836252570152283,
+      "macro_task": 0.7084325551986694,
+      "sample_weighted": 0.6322671175003052
+    }
+  },
+  "paired_scene_bootstrap": {
+    "replicates": 2000,
+    "seed": 17,
+    "video_state_instruction_minus_persistence_sample_weighted": {
+      "mean_difference": 0.18421531023862037,
+      "percentile_95_ci": [0.15860643796352997, 0.2098598574959159]
+    },
+    "video_state_instruction_minus_persistence_macro_task": {
+      "mean_difference": 0.038581921983350774,
+      "percentile_95_ci": [0.018709785863868476, 0.059096425471127575]
+    },
+    "video_state_instruction_minus_video_only_macro_task": {
+      "mean_difference": -0.031670115085419635,
+      "percentile_95_ci": [-0.039707251134113955, -0.023735220249411423]
+    }
+  },
+  "attempts": {
+    "attempt_01": {
+      "status": "stopped_before_first_forward",
+      "reason": "deterministic CUDA required CUBLAS_WORKSPACE_CONFIG",
+      "optimizer_updates": 0,
+      "checkpoint_written": false,
+      "output_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-four-second-group-cv-20261201-attempt-01"
+    },
+    "attempt_02": {
+      "status": "training_complete_summary_recovered",
+      "reason": "all five folds and ten checkpoints completed; post-training summary had a field-name typo and was reconstructed without retraining",
+      "output_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-four-second-group-cv-20261201-attempt-02"
+    }
+  },
+  "artifact_hashes": {
+    "effective_config_sha256": "e15c92f238cc53657921a4f90dd86a8d9e9f5d70212b9f3ba2d27afdf2eb7fe2",
+    "outer_fold_assignment_sha256": "59f4a5c2be7daede8ecd6977d6c61ec85392f8bb212265034311d1f52a3e7f5e",
+    "oof_predictions_sha256": "ec6b973dc10e4252eb18e0e50a2c1550a14642642297047fbf5fd33ba238eabe",
+    "run_metadata_sha256": "506dbdadbbcd044916dcd32e05559d5322ad41a2eb5d681046279488cb2af67a",
+    "integrity_validation_sha256": "5509a68d207c200fb055926db3d10db77616dd3bd0086682c565d69897bff494",
+    "training_runner_runtime_sha256": "128f92375602f16f80f600117ee07962e80a948de6e9374a147ca8fd56cb6ab5",
+    "training_runner_current_sha256": "efe5d2771dffb2f99cc45801d92f78c8c37fae0e807d2667408a37cc684ae4ec",
+    "finalizer_sha256": "c27895bbabb3e78f310e68bf02e091351c53ba79b2d55482f842a7363f3a755d",
+    "test_file_sha256": "4075700495de435ae13da87d04c90e6f2d3264e3efadf435be5c74ce55d50218",
+    "report_sha256": "f724154939ee80982ccb084cd63c814fd9984ad67f65307c6cd36cc3c8fb4d26"
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA_FOUR_SECOND_GROUP_CV_20261201.md"
+}
