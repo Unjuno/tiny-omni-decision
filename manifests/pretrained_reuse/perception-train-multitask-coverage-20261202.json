@@ -1,5 +1,5 @@
 {
-  "analysis_code_sha256": "6d86ed213b7a97fd0d1bc507beb73aeaf9dacbef9c777c7681aefb7c55c98a8f",
+  "analysis_code_sha256": "ad19a20cbb34fa2697df5f74235c00b74ff631a53f59dd48a7774da5484fa05e",
   "limits": [
     "Video IDs do not establish independent participant, capture-session, or script groups.",
     "No media, validation, test, sealed-audit, model, feature, or prediction was read or evaluated by this script.",
@@ -12,6 +12,17 @@
     "all_video_metadata_split_train": true,
     "annotation_archive": "train_annotations.zip",
     "annotation_archive_sha256": "9eaa6aad3fabdf4cde4955f333cfddf3b9e6839c5abcb271afa410870f640d78",
+    "annotation_metadata_fields": [
+      "audio_sample_rate",
+      "audio_samples",
+      "frame_rate",
+      "is_camera_moving",
+      "is_cup_game",
+      "num_frames",
+      "resolution",
+      "split",
+      "video_id"
+    ],
     "annotation_video_count": 2184,
     "name": "Google DeepMind Perception Test",
     "revision": "3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf",
@@ -163,6 +174,10 @@
         "video_overlap": 0
       }
     ],
-    "templates_repeated_across_videos": 132
+    "templates_repeated_across_videos": 132,
+    "video_cooccurrence_component_count": 1,
+    "video_cooccurrence_component_sizes_descending": [
+      132
+    ]
   }
 }

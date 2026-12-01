@@ -125,6 +125,32 @@ def _template_folds(
     return output
 
 
+def _template_cooccurrence_component_sizes(videos: dict[str, dict[str, Any]]) -> list[int]:
+    parent: dict[str, str] = {}
+
+    def find(item: str) -> str:
+        parent.setdefault(item, item)
+        if parent[item] != item:
+            parent[item] = find(parent[item])
+        return parent[item]
+
+    def union(left: str, right: str) -> None:
+        left_root, right_root = find(left), find(right)
+        if left_root != right_root:
+            parent[right_root] = left_root
+
+    for record in videos.values():
+        templates = sorted(
+            {normalize_question(question["question"]) for question in record.get("mc_question", [])}
+        )
+        for template in templates:
+            find(template)
+        for template in templates[1:]:
+            union(templates[0], template)
+
+    return sorted(Counter(find(template) for template in parent).values(), reverse=True)
+
+
 def analyze(archive: Path, *, source_revision: str, seed: int = 17) -> dict[str, Any]:
     with zipfile.ZipFile(archive) as zipped:
         members = [item.filename for item in zipped.infolist()]
@@ -178,6 +204,7 @@ def analyze(archive: Path, *, source_revision: str, seed: int = 17) -> dict[str,
             area_counts[str(question.get("area", "UNKNOWN"))] += 1
 
     template_video_counts = sorted(len(groups) for groups in normalized_video_groups.values())
+    template_components = _template_cooccurrence_component_sizes(videos)
     questions = sum(item_counts["mc_question"])
     return {
         "schema_version": 1,
@@ -191,6 +218,9 @@ def analyze(archive: Path, *, source_revision: str, seed: int = 17) -> dict[str,
             "annotation_archive_sha256": sha256_file(archive),
             "annotation_video_count": len(videos),
             "all_video_metadata_split_train": True,
+            "annotation_metadata_fields": sorted(
+                {field for record in videos.values() for field in record.get("metadata", {})}
+            ),
         },
         "task_coverage": {
             "nonempty_video_counts": task_presence,
@@ -212,6 +242,8 @@ def analyze(archive: Path, *, source_revision: str, seed: int = 17) -> dict[str,
                 "median": template_video_counts[len(template_video_counts) // 2],
                 "max": template_video_counts[-1],
             },
+            "video_cooccurrence_component_count": len(template_components),
+            "video_cooccurrence_component_sizes_descending": template_components,
             "template_folds": _template_folds(videos, seed=seed, fold_count=5),
         },
         "limits": [

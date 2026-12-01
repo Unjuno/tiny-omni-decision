@@ -18,7 +18,13 @@ def _write_annotations(path, *, split="train"):
                     "options": ["a", "b", "c"],
                     "answer_id": index % 3,
                     "area": "physics",
-                }
+                },
+                {
+                    "question": f"Which object is moving {(template + 1) % 5}?",
+                    "options": ["a", "b", "c"],
+                    "answer_id": (index + 1) % 3,
+                    "area": "physics",
+                },
             ],
             "action_localisation": [{"label_id": 1}],
             "sound_localisation": [{"label_id": 2}],
@@ -38,10 +44,15 @@ def test_train_multitask_coverage_and_split_invariants(tmp_path):
 
     assert normalize_question("Which object is moving 1?") == "which object is moving 1"
     assert result["source"]["annotation_video_count"] == 10
+    assert "participant_id" not in result["source"]["annotation_metadata_fields"]
+    assert "session_id" not in result["source"]["annotation_metadata_fields"]
     assert result["task_coverage"]["co_located_video_counts"]["mc_action_sound"] == 10
-    assert result["template_concentration"]["normalized_question_template_count"] == 5
-    assert result["template_concentration"]["templates_repeated_across_videos"] == 5
-    for fold in result["template_concentration"]["template_folds"]:
+    concentration = result["template_concentration"]
+    assert concentration["normalized_question_template_count"] == 5
+    assert concentration["templates_repeated_across_videos"] == 5
+    assert concentration["video_cooccurrence_component_count"] == 1
+    assert concentration["video_cooccurrence_component_sizes_descending"] == [5]
+    for fold in concentration["template_folds"]:
         assert fold["video_overlap"] == 0
         assert fold["template_overlap"] == 0
         assert fold["train_video_count"] > 0

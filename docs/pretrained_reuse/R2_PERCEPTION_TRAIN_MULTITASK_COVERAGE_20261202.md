@@ -21,6 +21,14 @@ validation set for further selection. The publisher's pinned source README
 declares non-code materials CC BY 4.0; the exact source revision and archive
 hash are recorded in the machine-readable receipt.
 
+The official paper says variations of a script shot by a participant are kept
+in the same **official** split. That helps separate the publisher's train,
+validation, and test sets, but the training annotation metadata does not expose
+the participant/script key needed to reproduce that grouping for a new
+train-only holdout. The audited metadata fields are limited to split, video ID,
+frame rate, frame count, resolution, audio sample count/rate, cup-game flag, and
+camera-motion flag; there is no participant, session, or script identifier.
+
 ## What the train data supports
 
 The train annotation archive contains 2,184 video records, all marked `train`,
@@ -58,6 +66,14 @@ templates. Every template occurs in multiple videos. The number of distinct
 videos per template ranges from 6 to 688 (median 45). A split by video alone
 would therefore place identical normalized question wording on both sides and
 could reward memorizing the template-to-answer pattern.
+
+The template co-occurrence graph is also fully connected: all 132 nodes form
+one component because different templates appear together in videos. Therefore
+its connected components cannot serve as a nontrivial split unit or recover
+source-script identities. This does not itself prove train/validation leakage;
+it shows that the annotation graph cannot resolve higher-level independence.
+The template-holdout counts below are only row/video feasibility bounds, not a
+substitute for independent source groups.
 
 The audit constructs five **feasibility-only** template-holdout splits (seed 17) by
 assigning entire normalized question templates to splits, balancing question
@@ -100,6 +116,10 @@ their exposed validation IDs remain unavailable for further tuning.
 - Source revision: `3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf`.
 - Train annotation archive SHA-256: `9eaa6aad3fabdf4cde4955f333cfddf3b9e6839c5abcb271afa410870f640d78`.
 - Analyzer: `scripts/analyze_perception_train_multitask_coverage.py`.
+- Pinned official README and source license:
+  [Perception Test README at the audited revision](https://github.com/google-deepmind/perception_test/blob/3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf/README.md).
+- Official split-group description:
+  [Perception Test paper, split generation](https://storage.googleapis.com/dm-perception-test/perception_test_report.pdf#page=21).
 - Machine-readable results, including all five split-count rows:
   `manifests/pretrained_reuse/perception-train-multitask-coverage-20261202.json`.
 - The analyzer refuses any archive record whose `metadata.split` is not
