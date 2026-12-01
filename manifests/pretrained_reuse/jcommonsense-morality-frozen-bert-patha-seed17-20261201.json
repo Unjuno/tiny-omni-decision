@@ -64,6 +64,17 @@
     "feature": "last_hidden_state CLS token; max length 128",
     "truncated_rows": 0
   },
+  "train_only_label_quality": {
+    "unique_normalized_sentences": 13975,
+    "exact_duplicate_texts": 0,
+    "exact_text_label_conflict_keys": 0,
+    "mixed_label_heuristic_groups": 5208,
+    "heuristic_group_count": 7070,
+    "interpretation": "mixed groups reflect contrast-like candidate grouping and are not an annotation-error estimate",
+    "rows_removed_or_relabeled": false,
+    "artifact_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-data-quality-followup-20261201-attempt-01\\label-quality.json",
+    "artifact_sha256": "4e73d699a5528580e6e55c2547ea1d0b34de116d5fa06ae86859215fbc771435"
+  },
   "readout": {
     "type": "single linear layer, 768 -> 2",
     "trainable_parameters": 1538,

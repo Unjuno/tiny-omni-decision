@@ -49,6 +49,15 @@ this is still heuristic grouping, not recovered source identity. Thresholds
 and group rules are conservative screens, not proof that all semantic or
 authoring-template duplicates have been removed.
 
+A separate train-only label check found 13,975 unique normalized sentences
+among 13,975 rows and no exact sentence with conflicting labels. 5,208 / 7,070
+heuristic content groups (73.66%) contain both labels, but this is **not** an
+annotation-error rate: the grouping rule intentionally connects contrast-like
+neighbors, and the publisher did not provide pair IDs. No rows were removed
+or relabeled. The machine-readable follow-up is stored outside Git at
+`C:\CodexArtifacts\pretrained-reuse-r2-local\jcommonsense-morality-data-quality-followup-20261201-attempt-01\label-quality.json`
+(SHA-256 `4e73d699a5528580e6e55c2547ea1d0b34de116d5fa06ae86859215fbc771435`).
+
 The split uses no examples from official dev/test and removes no difficult
 examples. The source's unknown pair IDs, annotator grouping, label ambiguity,
 and source generation history remain material data-quality limits.
