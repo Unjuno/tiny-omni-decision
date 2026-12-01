@@ -1,0 +1,149 @@
+{
+  "format": "bsd35kcs_audio_train_data_preflight_v1",
+  "recorded_at": "2026-12-02",
+  "source_commit": "f1ef9fb5e5f55d058ebcb4702267fb6e47013bb5",
+  "status": "METADATA_AUDIT_AND_AUDIO_SMOKE_PASS_LARGE_TRAIN_CANDIDATE_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "record_id": "19187100",
+    "doi": "10.5281/zenodo.19187100",
+    "version": "1",
+    "official_url": "https://zenodo.org/records/19187100",
+    "publisher_upload_window": "2025-04-01 through 2026-01-27 inclusive",
+    "metadata_rows": 33829,
+    "unique_sound_ids": 33829,
+    "unique_uploaders": 2681,
+    "metadata_archive_bytes": 4374871,
+    "metadata_archive_md5": "9876254ce2ed845691a9a76efe13fe5a",
+    "metadata_archive_sha256": "b595129c00e65f098bee06aaf442ed454cb30430fadd28461bcdd6628b235a51",
+    "metadata_csv_member_sha256": "2128c89e39d2024ac015bb7053e07099ec287d89122ea0c084e8a3460ab6d363",
+    "readme_sha256": "5cdb59e10c5e63b836ea9d70c8d9e2e5a6e061c1623493b48a7b8ef5915f4ab5",
+    "audio_archive_bytes_not_downloaded": 35100000000,
+    "estimated_uncompressed_audio_bytes_not_downloaded": 45000000000,
+    "precomputed_features_archive_bytes_not_downloaded": 151900000
+  },
+  "license_gate": {
+    "collection_license": "CC-BY-4.0",
+    "per_file_allowlist": ["CC0-1.0", "CC-BY-4.0"],
+    "per_file_counts": {
+      "CC0-1.0": 25035,
+      "CC-BY-4.0": 6811,
+      "CC-BY-NC-4.0": 1983
+    },
+    "allowlisted_license_rows": 31846
+  },
+  "task_gate": {
+    "target": "23 BST second-level sound taxonomy labels",
+    "excluded_other_label_count_after_license_filter": 2165,
+    "eligible_23_class_rows_before_identity_exclusion": 29681,
+    "noise_note": "Creator-selected labels; publisher warns labels can be inconsistent; no independent adjudication or confidence field",
+    "metadata_shortcut_fields_present": ["title", "tags", "description"],
+    "metadata_fields_used_as_audio_input": false
+  },
+  "identity_gate": {
+    "reference_dataset": "BSD10k v1.2 record 19868804",
+    "reference_metadata_sha256": "c090b97e5cdac221f867d5a970b0a8326833e57cfe586c5886494170b25413f1",
+    "reference_validation_seed": 17,
+    "sound_id_overlap_with_all_bsd10k_metadata": 0,
+    "shared_uploaders_with_all_bsd10k_metadata": 97,
+    "shared_uploaders_with_bsd10k_validation": 22,
+    "eligible_train_candidate_examples_after_dev_uploader_exclusion": 28590,
+    "candidate_unique_sound_ids": 28590,
+    "candidate_unique_uploaders": 2218,
+    "candidate_sound_id_overlap": 0,
+    "candidate_uploader_overlap_with_bsd10k_validation": 0,
+    "candidate_sample_id_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf",
+    "candidate_class_counts": {
+      "fx-a": 676,
+      "fx-el": 1953,
+      "fx-ex": 801,
+      "fx-h": 1347,
+      "fx-m": 1492,
+      "fx-n": 601,
+      "fx-o": 4353,
+      "fx-v": 1671,
+      "is-e": 1314,
+      "is-k": 38,
+      "is-p": 1711,
+      "is-s": 289,
+      "is-w": 33,
+      "m-m": 1822,
+      "m-si": 1297,
+      "m-sp": 929,
+      "sp-c": 41,
+      "sp-p": 57,
+      "sp-s": 960,
+      "ss-i": 347,
+      "ss-n": 4302,
+      "ss-s": 559,
+      "ss-u": 1997
+    }
+  },
+  "accessed": {
+    "bsd35kcs_metadata_and_readme": true,
+    "audio": true,
+    "precomputed_clap_features": false,
+    "dcase_evaluation_media_or_labels": false,
+    "model_or_gpu": false,
+    "paid_compute": false
+  },
+  "local_receipts": {
+    "metadata_archive": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-01/metadata.zip",
+      "sha256": "b595129c00e65f098bee06aaf442ed454cb30430fadd28461bcdd6628b235a51"
+    },
+    "readme": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-01/README.md",
+      "sha256": "5cdb59e10c5e63b836ea9d70c8d9e2e5a6e061c1623493b48a7b8ef5915f4ab5"
+    },
+    "audit_json": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-03/audit.json",
+      "sha256": "c65f01a7ace7dd804c5893e1d1e5ddcded943624be3200bdaF17e48ecba75b00"
+    },
+    "licensed_audio_smoke": {
+      "unique_examples": 32,
+      "license_counts": {
+        "CC0-1.0": 18,
+        "CC-BY-4.0": 14
+      },
+      "classes_covered": 12,
+      "decoded_bytes": 46915876,
+      "media_manifest_sha256": "4720acf2e09a825877e6adecd78977b04063275068de949b58e59c4c8d78b39b",
+      "payload_sha256_set": "ea9a16e6d1daddbb7aa7ba6cf23e4aa2633bea83bb46fcb04fc290d185c20bbe",
+      "run_metadata_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-smallbatch-smoke-20261202-attempt-01/run-metadata.json",
+      "media_manifest_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-smallbatch-smoke-20261202-attempt-01/media-manifest.jsonl",
+      "status": "COMPLETE_FORMAT_AND_CRC_SMOKE_ONLY_NOT_FIT_READY"
+    },
+    "acquisition_implementation": {
+      "script": "scripts/pretrained_reuse/acquire_bsd35kcs_licensed_audio.py",
+      "script_sha256": "9e7de72e0b3a6a312eb11622d8016f78ef07e888df484d5bd5fa2611784549fe",
+      "tests": "tests/test_acquire_bsd35kcs_licensed_audio.py",
+      "tests_sha256": "d24070f2e45f8367793175d539072ce360341ec960148ab34feb5468f7f34a3c"
+    },
+    "full_candidate_transfer_attempt": {
+      "selected_examples": 28590,
+      "selected_uncompressed_bytes": 39759953682,
+      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-01",
+      "status": "INCOMPLETE_NO_WAV_WRITTEN"
+    }
+  },
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_bsd35kcs_metadata.py",
+    "script_sha256": "78dce9904d610b07fb07824c1ea2d80a1ef78e2d0da5fe62dfcd1a68b705d2a3",
+    "tests": "tests/test_audit_bsd35kcs_metadata.py",
+    "tests_sha256": "bf1d01e0e43f4bbdcf6dbceb6ba41e90af4a6d60b438f497fd55fc3f95c63a76",
+    "report": "docs/pretrained_reuse/R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md",
+    "report_sha256": "c5102b0bafb3b940865d25f4f85f5dd890f1481292a387c5c3c206bf2009875b"
+  },
+  "remaining_gates": [
+    "audit pinned audio encoder license, pretraining source cutoff, preprocessing, parameter count, and local runtime",
+    "design class-balanced, uploader-group-aware train/validation subset and acquire a representative scale beyond the 32-file transport smoke",
+    "validate exact and perceptual media duplicates, decode integrity, durations, and split identity",
+    "freeze supplied-option task and random/sibling-hard-negative controls",
+    "measure label-only and metadata-only shortcuts",
+    "keep BSD10k public validation as development only; do not access DCASE evaluation labels or media"
+  ],
+  "primary_sources": [
+    "https://zenodo.org/records/19187100",
+    "https://dcase.community/challenge2026/task-heterogeneous-audio-classification"
+  ]
+}
