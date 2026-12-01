@@ -4261,3 +4261,4 @@ until a manifest-only preflight passes. [Source screen](docs/pretrained_reuse/R2
 
 
 \n
+**2026-12-02 R2 action-data alternatives recheck:** Rechecked OFAI's adjacent action corpora against the existing AVC rights/group gate. AVC's CC BY 4.0 publisher page still conflicts with the pinned Zenodo version-description CC BY-NC-SA term; Zenodo API/record timed out, no payload was touched, and its gate remains closed. AVCext adds 41 recordings but only two experienced users and points to the same DOI, so it does not add independent-user support or resolve rights. LKG offers 22-person gaze/motion/video/speech annotations but is CC BY-NC-SA 4.0 and is not admitted to product-directed fitting. No model or GPU was used. Next data search requires consistent product-compatible rights, adequate independent source groups, aligned labels and shortcut controls; see [recheck](docs/pretrained_reuse/R2_ACTION_DATA_ALTERNATIVES_RECHECK_20261202.md).
