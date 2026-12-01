@@ -59,6 +59,14 @@
     "model_or_gpu_used": false,
     "paid_compute_used": false
   },
+  "rejected_alternative": {
+    "name": "PASTIS-HD Hugging Face copy",
+    "revision": "ff4c6267c31028ed11c12a24f2497742413db10a",
+    "card_url": "https://huggingface.co/datasets/nextav/PASTIS-HD/tree/ff4c6267c31028ed11c12a24f2497742413db10a",
+    "card_claim": "Expanded PASTIS/PASTIS-R release; repository card reserves all dataset-repository IP to NextAV",
+    "metadata_or_data_files_accessed": false,
+    "reason_rejected": "Does not establish that its metadata copy is covered by the original PASTIS-R Zenodo CC BY 4.0 grant; do not use as a substitute for official metadata."
+  },
   "disposition": {
     "fit_admitted": false,
     "quality_selection_admitted": false,

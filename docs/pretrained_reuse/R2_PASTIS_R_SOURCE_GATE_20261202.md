@@ -20,6 +20,15 @@ HTTP 500; a separate 22-byte end probe timed out. The attempt produced no
 archive bytes and no local file. Do not repeat the same end-range request or
 fall back to downloading the full archive without a storage plan.
 
+A public Hugging Face copy, `nextav/PASTIS-HD` at revision
+`ff4c6267c31028ed11c12a24f2497742413db10a`, is not an acceptable substitute:
+it is an expanded PASTIS/PASTIS-R release with SPOT imagery, and its card says
+all IP in the hosted dataset repository (including curation, alignment,
+annotations and split definitions) is exclusively owned by NextAV. It does not
+establish that its `metadata.geojson` is the original Zenodo file under the
+original CC BY 4.0 grant. Only the public card was read; no file was accessed.
+Do not use this copy to bypass the official metadata retrieval gate.
+
 ## Pinned publisher evidence
 
 - Official dataset record: [Zenodo 5735646](https://zenodo.org/records/5735646),
@@ -93,6 +102,8 @@ source screen alone.
   HTTP 500. A direct 22-byte end-of-file request timed out after 15 seconds.
 - No successful payload bytes were retained; no fallback mirror, login, or
   access control was used. No GPU, model, training, or paid compute was used.
+- The PASTIS-HD third-party card was read to assess the apparent metadata
+  alternative; its metadata/data files were not accessed.
 - No existing code, data, checkpoints, or runs were changed.
 
 ## Sources
