@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED_LICENSE_CONFLICT_AND_SMALL_GROUP_COUNT",
+  "source": "Action Verb Corpus (AVC)",
+  "publisher": {
+    "url": "https://www.ofai.at/resources/avc",
+    "stated_license": "CC BY 4.0",
+    "stated_data_shape": {
+      "recordings": 46,
+      "participants": 12,
+      "action_instances": 390,
+      "action_verbs": ["take", "put", "push"],
+      "modalities": ["audio", "video", "hand_arm_motion", "spoken_language"]
+    }
+  },
+  "pinned_record": {
+    "doi": "10.5281/zenodo.5140014",
+    "record_url": "https://zenodo.org/records/5140014",
+    "api_url": "https://zenodo.org/api/records/5140014",
+    "record_modified": "2024-07-19",
+    "structured_license_field": "CC BY 4.0",
+    "version_description_license": "CC BY-NC-SA 4.0",
+    "license_conflict": true,
+    "metadata_file_count": 10,
+    "sum_listed_file_bytes": 590654857,
+    "record_data_volume_display": "37.4 GB",
+    "size_discrepancy_resolved": false
+  },
+  "task_fit": {
+    "shared_temporal_representation_relevance": "high for a narrow mechanism pilot",
+    "supports_distinct_audio_video_motion_language_targets": true,
+    "broad_quality_benchmark": false,
+    "independent_group_count_upper_bound": 12,
+    "official_train_validation_test_split": false,
+    "temporal_alignment_verified_from_payload": false
+  },
+  "decision_gates": {
+    "written_commercial_model_training_permission": "required_before_payload_access",
+    "subject_recording_group_audit": "required_before_fit",
+    "action_label_and_alignment_quality_audit": "required_before_fit"
+  },
+  "access": {
+    "metadata_only": true,
+    "payload_downloaded": false,
+    "media_or_annotations_opened": false,
+    "model_loaded": false,
+    "training_or_evaluation_run": false,
+    "gpu_used": false,
+    "publisher_contacted": false
+  },
+  "sources": [
+    "https://www.ofai.at/resources/avc",
+    "https://zenodo.org/records/5140014",
+    "https://zenodo.org/api/records/5140014"
+  ],
+  "report": "docs/pretrained_reuse/R2_ACTION_VERB_CORPUS_SOURCE_GATE_20261201.md"
+}
