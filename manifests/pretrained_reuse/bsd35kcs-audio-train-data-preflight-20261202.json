@@ -23,7 +23,10 @@
   },
   "license_gate": {
     "collection_license": "CC-BY-4.0",
-    "per_file_allowlist": ["CC0-1.0", "CC-BY-4.0"],
+    "per_file_allowlist": [
+      "CC0-1.0",
+      "CC-BY-4.0"
+    ],
     "per_file_counts": {
       "CC0-1.0": 25035,
       "CC-BY-4.0": 6811,
@@ -36,7 +39,11 @@
     "excluded_other_label_count_after_license_filter": 2165,
     "eligible_23_class_rows_before_identity_exclusion": 29681,
     "noise_note": "Creator-selected labels; publisher warns labels can be inconsistent; no independent adjudication or confidence field",
-    "metadata_shortcut_fields_present": ["title", "tags", "description"],
+    "metadata_shortcut_fields_present": [
+      "title",
+      "tags",
+      "description"
+    ],
     "metadata_fields_used_as_audio_input": false
   },
   "identity_gate": {
@@ -107,8 +114,20 @@
       "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-11-uploader-group-fold/audit.json",
       "sha256": "dd4c7b917eebfc182d9a7e1d568171465d919fb7d189a39893df5fe9e8c95dcd",
       "assignment_sha256": "04c24eb7cb0dcd2c65d9928adb98cb96bd7d45225bca72a8098bc30e240ee8dd",
-      "fold_unique_uploaders": [443, 444, 443, 444, 444],
-      "fold_example_counts": [6557, 3733, 7525, 4481, 6294],
+      "fold_unique_uploaders": [
+        443,
+        444,
+        443,
+        444,
+        444
+      ],
+      "fold_example_counts": [
+        6557,
+        3733,
+        7525,
+        4481,
+        6294
+      ],
       "classes_missing_uploader_group_support_across_folds": 0,
       "status": "METADATA_ONLY_CANDIDATE_PENDING_MEDIA_DUPLICATE_CLOSURE"
     },
@@ -128,9 +147,17 @@
     },
     "acquisition_implementation": {
       "script": "scripts/pretrained_reuse/acquire_bsd35kcs_licensed_audio.py",
-      "script_sha256": "9e7de72e0b3a6a312eb11622d8016f78ef07e888df484d5bd5fa2611784549fe",
+      "script_sha256": "79b39f2dea8474d6bfaa692a3598ec7b805e6a0fa3fa835e593951742ac2ba0a",
       "tests": "tests/test_acquire_bsd35kcs_licensed_audio.py",
-      "tests_sha256": "d24070f2e45f8367793175d539072ce360341ec960148ab34feb5468f7f34a3c"
+      "tests_sha256": "008b1d5203013afbaaea1b7f1f912cb040dac61d015e1dbe1160f298c01235a1",
+      "tested_source_commit": "6383eb6",
+      "validator": {
+        "script": "scripts/pretrained_reuse/validate_bsd35kcs_audio_corpus.py",
+        "script_sha256": "77d55c2ae44e52a14b83e2d8a3c36758746e40e914f02fcd9051c58e64d7fb4a",
+        "tests": "tests/test_validate_bsd35kcs_audio_corpus.py",
+        "tests_sha256": "841448af182d7be9f0d5726183a3f9cb5628b70858c8d4a72d1d4ca1ffc5e605",
+        "tested_source_commit": "6383eb6"
+      }
     },
     "full_candidate_transfer_attempt": {
       "selected_examples": 28590,
@@ -139,25 +166,58 @@
       "status": "INCOMPLETE_NO_WAV_WRITTEN"
     },
     "active_allowlisted_audio_acquisition": {
-      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02",
+      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume",
       "status": "IN_PROGRESS",
-      "started_at_local": "2026-12-02T01:05:21+09:00",
-      "snapshot_at_local": "2026-12-02T01:26:18+09:00",
+      "started_at_local": "2026-12-02T02:11:16+09:00",
+      "snapshot_at_local": "2026-12-02T02:20:10+09:00",
       "selected_examples": 28590,
-      "completed_examples_at_snapshot": 208,
+      "completed_examples_at_snapshot": 664,
+      "resumed_verified_prefix_examples": 544,
+      "newly_acquired_since_resume": 120,
       "completed_license_counts": {
-        "CC0-1.0": 93,
-        "CC-BY-4.0": 115
+        "CC0-1.0": 439,
+        "CC-BY-4.0": 225
       },
-      "classes_covered_at_snapshot": 19,
-      "decoded_bytes_at_snapshot": 423505078,
-      "unique_payload_hashes_at_snapshot": 208,
+      "classes_covered_at_snapshot": 22,
+      "decoded_bytes_at_snapshot": 858254938,
+      "unique_payload_hashes_at_snapshot": 664,
       "exact_duplicate_groups_at_snapshot": 0,
-      "observed_examples_per_minute": 9.9,
-      "linear_eta_hours_from_short_window": 48,
-      "eta_confidence": "LOW_SHORT_WINDOW_ONLY",
+      "cross_fold_duplicate_groups_at_snapshot": 0,
+      "sample_order": "lexicographic_sound_id_prefix; nonrepresentative",
       "non_allowlisted_audio_accessed": false,
       "dcase_evaluation_accessed": false,
+      "gpu_or_paid_compute_used": false,
+      "resumed_from": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02",
+      "range_requests_before_payload": 4,
+      "resumed_manifest_sha256": "5f2aa214195ac5a0d8181eb904768a01bfc14de6856f27918c97bfec5eb219c9"
+    },
+    "attempt_02_parser_failure_partial_diagnostic": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02/partial-diagnostic-528.json",
+      "sha256": "d3cc61d788fce1f3ff11a2ceae32dca19d42268354170e311aa3452a78c79500",
+      "status": "PARTIAL_PREFIX_DIAGNOSTIC_ONLY_NOT_FULL_DATA_CERTIFICATION"
+    },
+    "attempt_03_partial_prefix_diagnostic": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume-partial-audit-664.json",
+      "sha256": "da012f3c4ac898329149e6eed4f216a409036eb31a8c58cc7c7090f41283fd36",
+      "status": "PARTIAL_PREFIX_VALIDATED_NOT_FIT_ADMITTED",
+      "snapshot_at_local": "2026-12-02T02:20:10+09:00",
+      "examples": 664,
+      "decoded_bytes": 858254938,
+      "unique_payload_hashes": 664,
+      "cross_fold_exact_duplicate_hashes": 0,
+      "class_coverage": 22,
+      "license_counts": {
+        "CC0-1.0": 439,
+        "CC-BY-4.0": 225
+      }
+    },
+    "attempt_02_failed_acquisition": {
+      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02",
+      "status": "STOPPED_AFTER_PARSER_UNICODE_DECODE_ERROR; PRESERVED_READ_ONLY",
+      "completed_examples": 544,
+      "selected_examples": 28590,
+      "reason": "multipart payload bytes reached strict ASCII header decoding at offset 93; no WAV/hash validation failure was found in the preserved prefix",
+      "resume_prefix_revalidated": true,
       "gpu_or_paid_compute_used": false
     }
   },
@@ -167,7 +227,8 @@
     "tests": "tests/test_audit_bsd35kcs_metadata.py",
     "tests_sha256": "824def64f74a409b16c990597e7d80f5bcf28ddd378ded5bf4f4d1a9402839e2",
     "report": "docs/pretrained_reuse/R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md",
-    "report_sha256": "ea4ced34972e285e3eed623cf73671d64cf377ebe69167c44d2262926a0187e7"
+    "report_sha256": "2aa6f12ad96c93b089d507306a06eb843c67a38a3b789d738241e0a3d109bb0f",
+    "latest_source_commit": "6383eb6"
   },
   "remaining_gates": [
     "audit pinned audio encoder license, pretraining source cutoff, preprocessing, parameter count, and local runtime",

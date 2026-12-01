@@ -150,24 +150,32 @@ Before fitting, still required:
 - Uploader-presence-balanced fold diagnostic:
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-11-uploader-group-fold\audit.json`.
 - Full allowlisted audio acquisition is live at
-  `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-audio-allowlisted-train-20261202-attempt-02\`.
-  As of 2026-12-02 01:26 JST, 208/28,590 files (423,505,078 decoded bytes)
-  have passed the per-file license, ZIP CRC, and WAV checks. The prefix covers
-  19 classes and has 208 unique payload hashes, with no exact duplicates yet;
-  its current license counts are CC0 93 / CC BY 115 (prefix only; not the full
-  candidate distribution).
-  this is not enough to establish corpus-wide duplicate rates or class
-  coverage. The process started at 01:05 JST; observed throughput is about
-  9.9 files/minute, projecting approximately 48 hours for all candidates if
-  this short-window rate persists. This ETA is provisional and will be updated
-  from later measurements.
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume\`.
+  Attempt-02 stopped after 544 valid files with a `UnicodeDecodeError` in the
+  multipart response parser; all 544 files and its manifest remain preserved.
+  The same selected-ID prefix was checked against the pinned metadata, file
+  sizes/SHA-256 and full WAV decoding before being copied to the new attempt-03
+  output. The parser now handles both normal and single-line multipart headers;
+  an actual Zenodo eight-range response passes, and the resume path has CPU
+  regression coverage. At 02:20 JST, attempt-03 had 664/28,590 rows: 544
+  verified prefix files plus 120 new files. All 664 IDs, per-file licenses,
+  hashes, WAV formats and full frame decoding passed a partial-prefix audit;
+  there were 664 unique payload hashes and no exact duplicate so far. The
+  prefix covers 22 classes and contains 439 CC0 / 225 CC BY files. It is sorted
+  by ID and visibly class-skewed, so it is not representative and cannot
+  support class-coverage, label-quality or model-quality conclusions. See the
+  timestamped partial diagnostic at
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume-partial-audit-664.json`.
+  The attempt-03 process started at 02:11 JST; throughput is variable and no
+  completion ETA is claimed.
 - Input metadata and generated receipt are stored under
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-01\`
   and `...attempt-03\` respectively.
-- No fitting, feature extraction, paid compute, or sealed evaluation
-  occurred. Limited media access was restricted to the 32 allowlisted files
-  described above; non-allowlisted archive members and DCASE evaluation were
-  not accessed.
+- No fitting, feature extraction, paid compute, or sealed evaluation occurred.
+  Media read so far consists of the 32-file format smoke and the 664-file
+  attempt-03 prefix; the verified 544-file attempt-02 prefix was copied locally,
+  not fetched again. Non-allowlisted archive members, CLAP features and DCASE
+  evaluation media/labels were not accessed.
 
 ## Primary sources
 
