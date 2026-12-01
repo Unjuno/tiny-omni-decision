@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_NOT_ADMITTED_ACCESS_AND_TARGET_QUALITY_PENDING",
+  "source": "HubEgo-100K",
+  "repository": "HubLabs/HubEgo-100K",
+  "revision": "a92c91094e9b847047175817313692b7a62a9d61",
+  "api_last_modified": "2026-11-25T16:55:33Z",
+  "license": {
+    "publisher_card": "CC BY 4.0",
+    "pinned_license_file": "CC BY 4.0",
+    "conflict_observed": false,
+    "access_gate_requires_user_approval": true
+  },
+  "public_card_scope": {
+    "release": 2,
+    "hours": 20113,
+    "episodes": 124991,
+    "contributors": 21259,
+    "contributor_environments": 28104,
+    "task_types": 56,
+    "work_categories": 30,
+    "action_families": 35,
+    "audio_present": false,
+    "video_present": true,
+    "imu_present": true,
+    "human_verified_decision_labels": false
+  },
+  "metadata_tree_files": [
+    {"path":"mono/catalog.parquet","bytes":16538779,"repository_oid":"8181b1ca0e599a37b28ad81534ff1855621a3406"},
+    {"path":"mono/episode_flags.parquet","bytes":12036,"repository_oid":"bfebd992fbed475e5a3d22838f2fa96570d416f8"},
+    {"path":"mono/meta/annotations.parquet","bytes":18917884,"repository_oid":"c898daafa498b8758b6207a3e22670ee43a53bbf"},
+    {"path":"mono/meta/subtask_occurrences.parquet","bytes":30278803,"repository_oid":"ef82c06576b93c8b99208ec9979f08c744995012"},
+    {"path":"mono/meta/subtasks.parquet","bytes":12573338,"repository_oid":"c98fe478fea2c90b0c01571a959455869941ec01"},
+    {"path":"mono/meta/tasks.parquet","bytes":3862,"repository_oid":"be87976f6ac9a8a6aaa63af841a28eadba6b9b62"}
+  ],
+  "access": {
+    "public_card_and_api_metadata_only": true,
+    "gated_form_submitted": false,
+    "personal_information_submitted": false,
+    "dataset_file_downloaded": false,
+    "annotations_opened": false,
+    "media_opened": false,
+    "features_or_model_used": false,
+    "training_or_evaluation": false,
+    "gpu_used": false,
+    "paid_compute_used": false
+  },
+  "next_gate": "Obtain explicit user approval before submitting the gated access form or downloading even dataset metadata; after approval, pin SHA-256 and audit contributor/task/recording support before defining any task.",
+  "report": "docs/pretrained_reuse/R2_HUBEGO100K_METADATA_SOURCE_PREFLIGHT_20261202.md",
+  "sources": [
+    "https://huggingface.co/datasets/HubLabs/HubEgo-100K",
+    "https://huggingface.co/datasets/HubLabs/HubEgo-100K/blob/a92c91094e9b847047175817313692b7a62a9d61/LICENSE.md",
+    "https://arxiv.org/abs/2611.21938",
+    "https://huggingface.co/api/datasets/HubLabs/HubEgo-100K"
+  ]
+}
