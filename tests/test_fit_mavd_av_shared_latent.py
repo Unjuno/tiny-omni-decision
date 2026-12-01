@@ -13,6 +13,33 @@ def test_shared_latent_model_returns_finite_decision_and_auxiliary_logits():
     assert set(output) == {"decision", "audio", "video"}
     assert all(value.shape == (3,) for value in output.values())
     assert all(torch.isfinite(value).all() for value in output.values())
+    shared = model.shared_parameters()
+    for task in ("decision", "audio", "video"):
+        gradients = torch.autograd.grad(
+            output[task].sum(), shared, retain_graph=True, allow_unused=True
+        )
+        assert any(gradient is not None and torch.any(gradient != 0) for gradient in gradients)
+
+
+def test_auxiliary_task_gradient_cosines_are_measured_on_shared_parameters():
+    model = fit_module.SharedLatentAVDecision()
+    tensors = {
+        "audio": torch.randn(8, 10, 768),
+        "video": torch.randn(8, 10, 384),
+        "candidate": torch.arange(8) % len(fit_module.CLASSES),
+        "target": torch.tensor([0, 1] * 4, dtype=torch.float32),
+        "audio_target": torch.tensor([0, 0, 1, 1] * 2, dtype=torch.float32),
+        "video_target": torch.tensor([0, 1, 0, 1] * 2, dtype=torch.float32),
+    }
+    diagnostic = fit_module.task_gradient_cosines(model, tensors)
+    assert diagnostic["sample_count"] == 8
+    assert diagnostic["shared_parameter_count"] > 0
+    assert set(diagnostic["gradient_norms"]) == {"decision", "audio", "video"}
+    assert len(diagnostic["pairwise_cosines"]) == 3
+    assert all(
+        torch.isfinite(torch.tensor(value))
+        for value in diagnostic["pairwise_cosines"].values()
+    )
 
 
 def test_binary_metrics_report_class_balance_and_calibration_metrics():

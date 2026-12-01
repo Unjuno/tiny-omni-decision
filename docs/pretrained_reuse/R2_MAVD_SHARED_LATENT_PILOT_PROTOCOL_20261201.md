@@ -57,7 +57,11 @@ sample-weighted Accuracy. The selected checkpoint is the fixed final epoch.
 
 The small Decision readout uses AST and DINOv2 feature sequences. Its shared
 latent path has bidirectional cross-attention between audio and video tokens,
-followed by a GRU. Compare four fixed readouts:
+followed by a GRU. Each of the three output heads is conditioned on this shared
+state, so decision, audio, and video losses all reach the shared parameters.
+For the auxiliary-loss variant, record pairwise gradient cosine and gradient
+norms on the first fixed training minibatch; this is diagnostic only and does
+not choose or reweight a candidate. Compare four fixed readouts:
 
 1. Audio-only sequence readout for the audio/video conjunction label.
 2. Video-only sequence readout for the same conjunction label.

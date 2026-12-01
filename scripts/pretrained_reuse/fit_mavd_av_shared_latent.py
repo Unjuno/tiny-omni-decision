@@ -43,9 +43,19 @@ class SharedLatentAVDecision(nn.Module):
         self.video_to_audio = nn.MultiheadAttention(width, 4, batch_first=True)
         self.shared_input = nn.Linear(width * 4, width)
         self.shared_recurrence = nn.GRU(width, width, batch_first=True)
-        self.audio_head = nn.Linear(width * 2, 1)
-        self.video_head = nn.Linear(width * 2, 1)
+        self.audio_head = nn.Linear(width * 3, 1)
+        self.video_head = nn.Linear(width * 3, 1)
         self.decision_head = nn.Linear(width * 2, 1)
+
+    def shared_parameters(self) -> list[nn.Parameter]:
+        modules = (
+            self.candidate_embedding,
+            self.audio_to_video,
+            self.video_to_audio,
+            self.shared_input,
+            self.shared_recurrence,
+        )
+        return [parameter for module in modules for parameter in module.parameters()]
 
     def forward(self, audio: torch.Tensor, video: torch.Tensor, candidate: torch.Tensor):
         audio_tokens = self.audio_projection(audio)
@@ -71,10 +81,10 @@ class SharedLatentAVDecision(nn.Module):
                 torch.cat((shared_summary, candidate_token), dim=-1)
             ).squeeze(-1),
             "audio": self.audio_head(
-                torch.cat((audio_summary, candidate_token), dim=-1)
+                torch.cat((shared_summary, audio_summary, candidate_token), dim=-1)
             ).squeeze(-1),
             "video": self.video_head(
-                torch.cat((video_summary, candidate_token), dim=-1)
+                torch.cat((shared_summary, video_summary, candidate_token), dim=-1)
             ).squeeze(-1),
         }
 
@@ -139,6 +149,63 @@ def _standardize(
     if not np.isfinite(result).all():
         raise ValueError("feature standardization produced non-finite values")
     return result, mean.astype(np.float32), scale.astype(np.float32)
+
+
+def task_gradient_cosines(
+    model: SharedLatentAVDecision,
+    tensors: dict[str, torch.Tensor],
+    *,
+    sample_limit: int = 64,
+) -> dict[str, Any]:
+    """Measure task-gradient alignment on the same fixed training minibatch."""
+    sample_count = min(sample_limit, len(tensors["target"]))
+    batch = {key: value[:sample_count] for key, value in tensors.items()}
+    logits = model(batch["audio"], batch["video"], batch["candidate"])
+    losses = {
+        "decision": F.binary_cross_entropy_with_logits(logits["decision"], batch["target"]),
+        "audio": F.binary_cross_entropy_with_logits(logits["audio"], batch["audio_target"]),
+        "video": F.binary_cross_entropy_with_logits(logits["video"], batch["video_target"]),
+    }
+    parameters = model.shared_parameters()
+    vectors = {}
+    norms = {}
+    for task, loss in losses.items():
+        gradients = torch.autograd.grad(
+            loss, parameters, retain_graph=True, allow_unused=True
+        )
+        vector = torch.cat(
+            [
+                gradient.detach().reshape(-1)
+                if gradient is not None
+                else parameter.new_zeros(parameter.numel())
+                for parameter, gradient in zip(parameters, gradients, strict=True)
+            ]
+        )
+        vectors[task] = vector
+        norms[task] = float(torch.linalg.vector_norm(vector).cpu())
+    cosines = {}
+    task_names = tuple(losses)
+    for left_index, left in enumerate(task_names):
+        for right in task_names[left_index + 1 :]:
+            left_vector, right_vector = vectors[left], vectors[right]
+            denominator = torch.linalg.vector_norm(left_vector) * torch.linalg.vector_norm(
+                right_vector
+            )
+            cosine = (
+                torch.dot(left_vector, right_vector) / denominator
+                if denominator > 0
+                else torch.tensor(float("nan"), device=left_vector.device)
+            )
+            cosines[f"{left}_vs_{right}"] = float(cosine.cpu())
+    if not all(np.isfinite(value) and value > 0 for value in norms.values()):
+        raise ValueError("at least one task loss failed to reach the shared latent parameters")
+    return {
+        "sample_count": sample_count,
+        "shared_parameter_count": sum(parameter.numel() for parameter in parameters),
+        "gradient_norms": norms,
+        "pairwise_cosines": cosines,
+        "selection_used": False,
+    }
 
 
 def _train_epochs(
@@ -361,6 +428,11 @@ def run_pilot(
                 if parameter.requires_grad
             )
             model_parameter_counts[variant] = trainable
+            gradient_diagnostic = (
+                task_gradient_cosines(model, train_tensors)
+                if variant == "joint_aux"
+                else None
+            )
             optimizer = torch.optim.AdamW(
                 model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY
             )
@@ -391,6 +463,7 @@ def run_pilot(
                 "train_history": history,
                 "training_seconds": training_seconds,
                 "evaluation_seconds": evaluation_seconds,
+                "shared_task_gradient_diagnostic": gradient_diagnostic,
                 "train_metrics": train_metric,
                 "train_validation_macro_accuracy_gap": (
                     train_metric["macro_candidate_accuracy"]

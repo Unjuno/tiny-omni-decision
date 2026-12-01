@@ -55,6 +55,7 @@
     "per-site metrics",
     "macro candidate accuracy and NLL",
     "training metrics and train-validation gaps",
+    "shared task gradient norms and pairwise cosines on fixed training minibatch",
     "audio/video held-out feature reassignment controls"
   ],
   "blind_evaluation": false,
