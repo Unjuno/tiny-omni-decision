@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "dataset": "CATER",
+  "status": "REVIEW_NOT_ADMITTED_FOR_FIT",
+  "date": "2026-12-01",
+  "source_repository": "https://github.com/rohitgirdhar/CATER",
+  "source_revision": "13a19643f1a2fb24e931df25abd74353e4f2fdcb",
+  "publisher_license_claim": "Apache-2.0",
+  "local_checkout": "D:\\CodexArtifacts\\pretrained-reuse-r2\\cater-source-audit-20261201",
+  "source_file_sha256": {
+    "README.md": "EC1924CAA09E9DB3A72A445D366B612CF300DA424A282124A559E80D589C3CB4",
+    "generate/README.md": "41B16EF0ED6D8A1EF70424D3AA3638D475052E112D2EAB33FAB3C91E01005612",
+    "LICENSE": "1EB85FC97224598DAD1852B5D6483BBCF0AA8608790DCC657A5A2A761AE9C8C6",
+    "generate/launch.py": "81E189534C49504DA2AE53458F35D69B09271D06B92B4C6E8D28EBFDCEE6E7B9",
+    "generate/gen_train_test.py": "2A1935BA81988F1A670441CD152B7017852C3D75CC23C2D227BFE2E71A13356C"
+  },
+  "task_scope": "synthetic_video_temporal_reasoning_only",
+  "official_pre_generated_archive_head_status": {
+    "max2action_videos_zip": 404,
+    "max2action_scenes_zip": 404,
+    "max2action_lists_zip": 404
+  },
+  "generator_environment": {
+    "required_blender": "2.79b",
+    "required_generator_stack": "legacy Singularity/Caffe2-era environment",
+    "local_python": "3.11.9",
+    "blender_on_path": false,
+    "generator_executed": false
+  },
+  "data_archive_downloaded": false,
+  "labels_or_scene_metadata_opened": false,
+  "model_loaded_or_fitted": false,
+  "gpu_used": false,
+  "sealed_audit_accessed": false,
+  "unresolved": [
+    "official archive size and hashes",
+    "supported acquisition or generator runtime",
+    "individual provenance and terms for embedded CLEVR-derived scene/shape/material assets",
+    "split grouping and exact Decision label conversion",
+    "storage-safe subset feasibility"
+  ],
+  "report": "docs/pretrained_reuse/R2_CATER_TEMPORAL_SOURCE_PREFLIGHT_20261201.md"
+}
