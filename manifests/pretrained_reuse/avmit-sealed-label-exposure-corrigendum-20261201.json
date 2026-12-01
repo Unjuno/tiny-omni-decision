@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "prior_sealed_split_exposed_to_public_source_label_audit",
+  "date": "2026-12-01",
+  "source_annotation_csv_sha256": "0a4c607b99acb248e30d3c3eb29ab074ac668989e02518459530b4de6994ded9",
+  "november_10_eligible_source_pool": 54559,
+  "november_30_audited_source_training_rows": 54559,
+  "november_10_partition_counts": {
+    "train": 38231,
+    "calibration": 5284,
+    "development_validation": 5510,
+    "sealed_audit": 5534
+  },
+  "exposure_basis": "same annotation CSV SHA-256 and same eligible source-pool count; November 30 audit aggregates labels over the entire eligible source pool without consulting the November 10 split allowlists",
+  "fields_aggregated_for_eligible_pool": ["r1", "r2", "r3", "AVMIT_label", "MIT_label"],
+  "sealed_split_file_opened_for_reconciliation": false,
+  "sealed_feature_payload_opened_for_reconciliation": false,
+  "sealed_model_scoring_performed": false,
+  "sealed_rows_used_for_model_training_or_selection": false,
+  "test_and_source_validation_values": "csv.DictReader materializes complete row dictionaries before filename/location exclusion; values were not aggregated or serialized",
+  "mitigation": "Do not treat this AVMIT split as a blind audit or use it for selection; preserve the historical SAVC run; future audits must use explicit non-sealed filename allowlists before reading annotation values",
+  "report": "docs/pretrained_reuse/R2_AVMIT_SEALED_LABEL_EXPOSURE_CORRIGENDUM_20261201.md"
+}

@@ -132,3 +132,18 @@ control was bypassed. The request log is kept outside Git at
 AVMIT feature fitting is blocked pending an ordinary authorized download path;
 the annotations-only audit remains valid and no model-quality conclusion can
 be drawn from it.
+
+## Post-audit partition-exposure corrigendum — 2026-12-01
+
+The source-label audit above did not consult the prior November 10 project
+partition allowlists. Its 54,559 eligible source-training rows match the
+exactly hash-pinned 54,559-row pool used by the earlier SAVC split, including
+5,534 clips assigned there to `sealed_audit`. The audit aggregated human vote
+and class fields across that whole pool. No model was trained or scored on
+those 5,534 clips, and the old sealed manifest and feature payloads were not
+opened during the reconciliation, but the split is no longer blind to source
+label analysis. A code-scope review also found that `csv.DictReader`
+materializes complete test/validation row dictionaries before the later
+exclusion checks; those labels were not aggregated or emitted, but the earlier
+phrase “before target access” was too strong. See the [full corrigendum](R2_AVMIT_SEALED_LABEL_EXPOSURE_CORRIGENDUM_20261201.md)
+and [machine-readable receipt](../../manifests/pretrained_reuse/avmit-sealed-label-exposure-corrigendum-20261201.json).
