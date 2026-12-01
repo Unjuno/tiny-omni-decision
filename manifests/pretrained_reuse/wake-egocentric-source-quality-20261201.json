@@ -86,5 +86,15 @@
     "no_gpu_or_cloud_compute": true
   },
   "external_artifact_root": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\wake-egocentric-100h-source-audit-20261201-attempt-01",
+  "reproduction_check": {
+    "date": "2026-12-01",
+    "result": "exact_json_content_match_to_attempt_01",
+    "artifact_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\wake-egocentric-100h-source-audit-20261201-reproduction-attempt-02\\audit.json",
+    "artifact_sha256": "64B5A61F9B45C2399F4FE44797995BEAAED082E4987D37F214522CB164D4F5F5",
+    "c_free_bytes": 0,
+    "d_free_bytes": 235936522240,
+    "media_downloaded": false,
+    "decision_fit_authorized": false
+  },
   "report": "docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_SOURCE_QUALITY_20261201.md"
 }

@@ -132,3 +132,16 @@ disjoint engineering smoke on a few files to validate frame/IMU alignment and
 the output masking; report it only as plumbing, then decide whether a
 low-power regression comparison is worth the 10h media pass. Do not reuse the
 same video under the two Wake release names as extra training data.
+
+## Reproduction check — 2026-12-01
+
+The checked-in metadata-only audit script was rerun against the pinned local
+metadata in a separate output directory. Its parsed JSON content exactly
+matches the original attempt-01 receipt; the reproduced file SHA-256 is
+`64B5A61F9B45C2399F4FE44797995BEAAED082E4987D37F214522CB164D4F5F5` at
+`C:\CodexArtifacts\pretrained-reuse-r2-local\wake-egocentric-100h-source-audit-20261201-reproduction-attempt-02\audit.json`.
+This confirms the episode/group counts and exact 242/242 cross-release media
+hash matches from the pinned metadata. It does not upgrade the source's task
+labels or create an independent split. At reproduction time C: had 0 bytes
+free and D: had 235,936,522,240 bytes free; no payload was downloaded and the
+existing media-free disposition is unchanged.
