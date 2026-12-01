@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "HEURISTIC_TRAIN_ONLY_DEVELOPMENT_SPLIT",
+  "source": {
+    "repository": "https://github.com/Language-Media-Lab/commonsense-moral-ja",
+    "revision": "1d232e86b0448a2686939a5e7bc1a3731637fe37",
+    "train_path": "data_train.csv",
+    "train_sha256": "46c01bdb6e2f79c2bb2c553606813bc887bda3670949a188b764ccc70b96c828"
+  },
+  "split": {
+    "script": "scripts/make_jcommonsense_train_group_split.py",
+    "runtime": "Python 3.11.9",
+    "seed": 17,
+    "requested_validation_fraction": 0.2,
+    "assignment": "seeded group permutation; no label stratification or tuning",
+    "official_dev_used": false,
+    "official_test_used": false,
+    "pair_identity": "inferred from fixed adjacent rows; not verified source IDs",
+    "template_rule": {
+      "algorithm": "exact pair_skeleton equality",
+      "minimum_literal_characters": 8,
+      "maximum_replacement_spans": 3,
+      "status": "heuristic candidate grouping"
+    },
+    "total_rows": 13975,
+    "group_count_after_union": 6980,
+    "train_rows": 11180,
+    "validation_rows": 2795,
+    "validation_fraction_realized": 0.2,
+    "inferred_adjacent_pair_count": 6987,
+    "unpaired_final_row_count": 1,
+    "row_pair_splits": 0,
+    "max_group_rows": 12,
+    "exact_text_cross_split_overlap": 0,
+    "train_index_sha256": "faa566cb6a6128712a4e48beda9f2cca96b19a8f4538abf3de8586adddcefcb2",
+    "validation_index_sha256": "19214b967d732cc41ab0e78a75003001c9f99e6f556ea446a3c50f7dc8fd7252",
+    "external_index_manifest": {
+      "path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-data-audit-20261201-attempt-01\\train-grouped-split-seed17.json",
+      "sha256": "c5f7c70a334b643758b2b4cb9702831521c79ef99121e91c99cf63e5d8eb35c3"
+    },
+    "label_counts": {
+      "train": {"0": 6017, "1": 5163},
+      "validation": {"0": 1498, "1": 1297}
+    }
+  },
+  "majority_baseline": {
+    "script": "scripts/evaluate_jcommonsense_majority_baseline.py",
+    "training_prior_probabilities_class_0_then_1": [
+      0.5381932021466905,
+      0.46180679785330947
+    ],
+    "predicted_class": 0,
+    "metrics": {
+      "accuracy": 0.5359570661896244,
+      "nll": 0.690569182927733,
+      "brier": 0.49742417939011285,
+      "ece_15": 0.002236135957066009
+    },
+    "external_output": {
+      "path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-data-audit-20261201-attempt-01\\majority-baseline.json",
+      "sha256": "798be0d30d50b9f84df2a9dc98436aaf75ca30ce6348d1ac7fe4b43b3f874e45"
+    },
+    "official_dev_used": false,
+    "official_test_used": false
+  },
+  "next_gate": "audit pinned Japanese-BERT checkpoint/runtime then run frozen-feature readout on this fixed split; no model score exists yet",
+  "report": "docs/pretrained_reuse/R2_JCOMMONSENSE_MORALITY_DATA_QUALITY_AUDIT_20261201.md"
+}

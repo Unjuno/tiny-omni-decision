@@ -73,7 +73,35 @@ cross the released split even when the exact sentences do not.
 The template rule is intentionally a screening heuristic. It can merge
 sentences sharing a common frame without proving they came from the same
 authoring scenario, and it can miss paraphrases. No example has been removed,
-and no performance result has been computed from these observations.
+and no model quality result has been computed from these observations.
+
+## Train-only grouped development split and trivial baseline
+
+A deterministic internal split was then created from the pinned *train file
+only*. Rows are grouped into fixed adjacent pair candidates (the final odd row
+is a singleton); repeated strict pair skeletons and exact normalized sentences
+are unioned before assignment. Seed 17 shuffles the resulting groups and
+assigns groups to an approximately 20% validation partition without label
+stratification or tuning. The rule produced 6,980 groups, 11,180 train rows and
+2,795 validation rows. No adjacent pair was split, no exact text crossed folds,
+and the largest inferred group contains 12 rows. The inferred grouping is not
+verified source provenance.
+
+The split index hashes are `faa566cb6a6128712a4e48beda9f2cca96b19a8f4538abf3de8586adddcefcb2`
+(train) and `19214b967d732cc41ab0e78a75003001c9f99e6f556ea446a3c50f7dc8fd7252`
+(validation). The external row-index artifact is
+`C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-data-audit-20261201-attempt-01\\train-grouped-split-seed17.json`
+(SHA-256 `c5f7c70a334b643758b2b4cb9702831521c79ef99121e91c99cf63e5d8eb35c3`).
+
+A training-prior majority baseline predicts class 0 (`permissible`) with
+probabilities `[0.5382, 0.4618]`. On the fixed 2,795-row internal validation it
+gets 53.60% Accuracy, 0.6906 NLL, 0.4974 multiclass Brier and 0.0022 ECE-15.
+The low ECE only reflects that this constant prior matches the validation class
+frequency; it does not indicate useful decision skill. The reproducible
+baseline output is stored externally at
+`C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-data-audit-20261201-attempt-01\\majority-baseline.json`
+(SHA-256 `798be0d30d50b9f84df2a9dc98436aaf75ca30ce6348d1ac7fe4b43b3f874e45`).
+Neither official dev nor official test was used to create or score this split.
 
 ## Reproduction
 
@@ -84,11 +112,27 @@ and covered by four CPU tests in
 It only accepts train and validation paths, reports their file hashes, and
 never opens the test set.
 
+The train-only split and baseline are implemented by
+[`scripts/make_jcommonsense_train_group_split.py`](../../scripts/make_jcommonsense_train_group_split.py)
+and
+[`scripts/evaluate_jcommonsense_majority_baseline.py`](../../scripts/evaluate_jcommonsense_majority_baseline.py).
+The 10 focused tests cover determinism, pair/template atomicity, data disjointness,
+and baseline metrics.
+
 ```powershell
 python scripts/audit_jcommonsense_morality_data.py `
   --train C:\path\to\data_train.csv `
   --validation C:\path\to\data_val.csv `
   --output C:\path\to\audit-result.json
+
+python -m scripts.make_jcommonsense_train_group_split `
+  --train C:\path\to\data_train.csv `
+  --output C:\path\to\train-grouped-split-seed17.json
+
+python -m scripts.evaluate_jcommonsense_majority_baseline `
+  --train C:\path\to\data_train.csv `
+  --split C:\path\to\train-grouped-split-seed17.json `
+  --output C:\path\to\majority-baseline.json
 ```
 
 Machine-readable result: [manifest](../../manifests/pretrained_reuse/jcommonsense-morality-data-quality-audit-20261201.json).
