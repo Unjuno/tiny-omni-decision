@@ -1,7 +1,7 @@
 {
   "format": "bsd35kcs_audio_train_data_preflight_v1",
   "recorded_at": "2026-12-02",
-  "source_commit": "7b33b1f35a9c35cb1f5fad613622b9411862d220",
+  "source_commit": "313e7d4417621926c232edc7662cf4ed92acc032",
   "status": "METADATA_AUDIT_AND_AUDIO_SMOKE_PASS_LARGE_TRAIN_CANDIDATE_NOT_ADMITTED_FOR_FIT",
   "source": {
     "record_id": "19187100",
@@ -103,6 +103,15 @@
       "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-08-uploader-skew/audit.json",
       "sha256": "b59d2022ff05999ed3586c9876f3320e9e533144c1524b122e5223acc2cbc324"
     },
+    "uploader_presence_group_split": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-11-uploader-group-fold/audit.json",
+      "sha256": "dd4c7b917eebfc182d9a7e1d568171465d919fb7d189a39893df5fe9e8c95dcd",
+      "assignment_sha256": "04c24eb7cb0dcd2c65d9928adb98cb96bd7d45225bca72a8098bc30e240ee8dd",
+      "fold_unique_uploaders": [443, 444, 443, 444, 444],
+      "fold_example_counts": [6557, 3733, 7525, 4481, 6294],
+      "classes_missing_uploader_group_support_across_folds": 0,
+      "status": "METADATA_ONLY_CANDIDATE_PENDING_MEDIA_DUPLICATE_CLOSURE"
+    },
     "licensed_audio_smoke": {
       "unique_examples": 32,
       "license_counts": {
@@ -128,20 +137,42 @@
       "selected_uncompressed_bytes": 39759953682,
       "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-01",
       "status": "INCOMPLETE_NO_WAV_WRITTEN"
+    },
+    "active_allowlisted_audio_acquisition": {
+      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02",
+      "status": "IN_PROGRESS",
+      "started_at_local": "2026-12-02T01:05:21+09:00",
+      "snapshot_at_local": "2026-12-02T01:26:18+09:00",
+      "selected_examples": 28590,
+      "completed_examples_at_snapshot": 208,
+      "completed_license_counts": {
+        "CC0-1.0": 93,
+        "CC-BY-4.0": 115
+      },
+      "classes_covered_at_snapshot": 19,
+      "decoded_bytes_at_snapshot": 423505078,
+      "unique_payload_hashes_at_snapshot": 208,
+      "exact_duplicate_groups_at_snapshot": 0,
+      "observed_examples_per_minute": 9.9,
+      "linear_eta_hours_from_short_window": 48,
+      "eta_confidence": "LOW_SHORT_WINDOW_ONLY",
+      "non_allowlisted_audio_accessed": false,
+      "dcase_evaluation_accessed": false,
+      "gpu_or_paid_compute_used": false
     }
   },
   "implementation": {
     "script": "scripts/pretrained_reuse/audit_bsd35kcs_metadata.py",
-    "script_sha256": "538e747334f1a1ca93cfccfa9a01668a672884bad405dc21b251dce3b451c272",
+    "script_sha256": "59b816bc966238c7e443fd19ee81ca0680e14f3cf8f3d788967a5e701bd669df",
     "tests": "tests/test_audit_bsd35kcs_metadata.py",
-    "tests_sha256": "5f15b4e2ad7874bbdd22c26cc0e898d5609c8fa894f826a9f92673432d488f31",
+    "tests_sha256": "824def64f74a409b16c990597e7d80f5bcf28ddd378ded5bf4f4d1a9402839e2",
     "report": "docs/pretrained_reuse/R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md",
-    "report_sha256": "d840dec53ac19b4864bb50d4b3cf100de99bcfa92b0505e664ba7f62c7e1f8ff"
+    "report_sha256": "ea4ced34972e285e3eed623cf73671d64cf377ebe69167c44d2262926a0187e7"
   },
   "remaining_gates": [
     "audit pinned audio encoder license, pretraining source cutoff, preprocessing, parameter count, and local runtime",
-    "design class-balanced, uploader-group-aware train/validation subset and acquire a representative scale beyond the 32-file transport smoke",
-    "validate exact and perceptual media duplicates, decode integrity, durations, and split identity",
+    "complete authorized acquisition of the metadata-approved candidates and reconcile the media manifest",
+    "validate exact and perceptual media duplicates across uploader-presence folds, decode integrity, durations, and split identity",
     "freeze supplied-option task and random/sibling-hard-negative controls",
     "measure label-only and metadata-only shortcuts",
     "keep BSD10k public validation as development only; do not access DCASE evaluation labels or media"

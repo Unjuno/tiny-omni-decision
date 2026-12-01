@@ -96,6 +96,18 @@ therefore does not establish a representative validation estimate. Any fit
 must preregister group evaluation, report per-class and macro metrics, and
 expose fold sensitivity; do not select one fold because it scores better.
 
+A second split diagnostic assigns whole uploaders while balancing the **number
+of independent uploader groups per class**, rather than forcing clip counts to
+match. With seed 17, the five folds contain 441–444 uploaders, every one of the
+23 classes has uploader support in all folds, and the rarest classes have only
+3–5 independent uploaders per fold (`is-w`, `is-k`, `sp-c`, `sp-p`). Clip counts
+still range from 3,733 to 7,525 because several large uploader groups cannot be
+split. Use uploader-macro metrics as the primary summary and clip-weighted
+metrics secondarily; publish all fold results. This is a frozen metadata-only
+split candidate, not final until media-hash/near-duplicate clusters are checked
+after acquisition. Its uploader assignment SHA-256 is
+`04c24eb7cb0dcd2c65d9928adb98cb96bd7d45225bca72a8098bc30e240ee8dd`.
+
 ## Task fit and next data gates
 
 The available labels support only a 23-way broad sound taxonomy task. A
@@ -118,8 +130,10 @@ Before fitting, still required:
    exact/perceptual duplicates, and media/split identity. The 32-file smoke is
    transport/format evidence only, not sufficient task data. Do not acquire
    the mixed-license full archive as a shortcut to extraction.
-   The current deterministic uploader fold heuristic is a diagnostic, not a
-   final split policy, because large groups cause substantial label imbalance.
+   The uploader-presence-balanced split is the current pre-registered
+   candidate; verify it against exact/perceptual duplicate clusters before
+   freezing the final task split. Keep uploader-group evaluation primary and
+   disclose the unavoidable clip-count imbalance.
 3. Freeze the Decision task and distractor policy; run label-only, metadata-
    only, text-option, random, and sibling-hard-negative baselines.
 4. Preserve the current BSD10k results as the reference and report BSD35k-CS
@@ -133,6 +147,20 @@ Before fitting, still required:
 - Machine receipt: `manifests/pretrained_reuse/bsd35kcs-audio-train-data-preflight-20261202.json`.
 - Refreshed uploader-skew diagnostic:
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-08-uploader-skew\audit.json`.
+- Uploader-presence-balanced fold diagnostic:
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-11-uploader-group-fold\audit.json`.
+- Full allowlisted audio acquisition is live at
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-audio-allowlisted-train-20261202-attempt-02\`.
+  As of 2026-12-02 01:26 JST, 208/28,590 files (423,505,078 decoded bytes)
+  have passed the per-file license, ZIP CRC, and WAV checks. The prefix covers
+  19 classes and has 208 unique payload hashes, with no exact duplicates yet;
+  its current license counts are CC0 93 / CC BY 115 (prefix only; not the full
+  candidate distribution).
+  this is not enough to establish corpus-wide duplicate rates or class
+  coverage. The process started at 01:05 JST; observed throughput is about
+  9.9 files/minute, projecting approximately 48 hours for all candidates if
+  this short-window rate persists. This ETA is provisional and will be updated
+  from later measurements.
 - Input metadata and generated receipt are stored under
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-01\`
   and `...attempt-03\` respectively.

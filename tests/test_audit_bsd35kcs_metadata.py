@@ -136,3 +136,12 @@ def test_candidate_audit_reports_uploader_concentration_and_grouped_fold_support
     assert split["group_key"] == "casefolded uploader"
     assert sum(split["fold_sizes"].values()) == 13
     assert split["class_folds_missing_support"] == {"fx-a": 0}
+    group_split = result["candidate_uploader_presence_5fold_split"]
+    assert group_split["status"] == "AUDITED"
+    assert group_split["objective"].startswith("balance unique uploader presence")
+    assert set(group_split["fold_unique_uploaders"].values()) == {2}
+    assert all(
+        counts == {"fx-a": 2}
+        for counts in group_split["fold_class_uploader_groups"].values()
+    )
+    assert sum(group_split["fold_example_counts_for_context"].values()) == 13

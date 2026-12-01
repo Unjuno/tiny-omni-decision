@@ -16,6 +16,7 @@ try:
     from scripts.pretrained_reuse.audit_bsd10k_metadata import (
         ALLOWED_AUDIO_LICENSES,
         _group_stratified_folds,
+        _stable_group_key,
         normalize_license,
     )
     from scripts.pretrained_reuse.audit_bsd10k_metadata import (
@@ -28,6 +29,7 @@ except ModuleNotFoundError:  # Executed as a standalone script from this directo
     from audit_bsd10k_metadata import (  # type: ignore[no-redef]
         ALLOWED_AUDIO_LICENSES,
         _group_stratified_folds,
+        _stable_group_key,
         normalize_license,
     )
     from audit_bsd10k_metadata import (
@@ -154,6 +156,59 @@ def candidate_train_rows(
     ]
 
 
+def uploader_presence_stratified_folds(
+    rows: list[dict[str, str]], *, seed: int = 17, fold_count: int = 5
+) -> dict[str, int]:
+    """Stratify independent uploader groups by class presence, not clip volume."""
+    group_labels: dict[str, set[str]] = {}
+    for row in rows:
+        group = row["uploader"].strip().casefold()
+        label = row["class"].strip()
+        group_labels.setdefault(group, set()).add(label)
+    if len(group_labels) < fold_count:
+        raise ValueError("fewer uploader groups than requested folds")
+
+    total_groups = Counter(label for labels in group_labels.values() for label in labels)
+    targets = {label: count / fold_count for label, count in total_groups.items()}
+    group_targets = len(group_labels) / fold_count
+    order = sorted(
+        group_labels,
+        key=lambda group: (
+            -sum(1 / total_groups[label] for label in group_labels[group]),
+            _stable_group_key(seed, group),
+        ),
+    )
+    fold_labels = [Counter() for _ in range(fold_count)]
+    fold_group_counts = [0] * fold_count
+    assignment: dict[str, int] = {}
+    for group in order:
+        scores: list[tuple[float, bytes, int]] = []
+        for fold in range(fold_count):
+            class_delta = sum(
+                (
+                    (fold_labels[fold][label] + 1 - targets[label]) ** 2
+                    - (fold_labels[fold][label] - targets[label]) ** 2
+                )
+                / (targets[label] + 1)
+                for label in group_labels[group]
+            )
+            old_size_error = fold_group_counts[fold] - group_targets
+            new_size_error = old_size_error + 1
+            group_delta = 0.15 * (new_size_error**2 - old_size_error**2) / (group_targets + 1)
+            scores.append(
+                (
+                    class_delta + group_delta,
+                    _stable_group_key(seed, f"{group}|fold={fold}"),
+                    fold,
+                )
+            )
+        selected_fold = min(scores)[2]
+        assignment[group] = selected_fold
+        fold_labels[selected_fold].update(group_labels[group])
+        fold_group_counts[selected_fold] += 1
+    return assignment
+
+
 def audit_metadata(
     bsd35k_rows: list[dict[str, str]], bsd10k_rows: list[dict[str, str]], *, seed: int = 17
 ) -> dict[str, Any]:
@@ -201,6 +256,76 @@ def audit_metadata(
             )
             for fold in range(5)
         }
+    uploader_fold_assignment = (
+        uploader_presence_stratified_folds(candidate, seed=seed)
+        if len(candidate_uploaders) >= 5
+        else {}
+    )
+    uploader_class_labels: dict[str, set[str]] = {}
+    for label, groups in class_uploader_counts.items():
+        for uploader in groups:
+            uploader_class_labels.setdefault(uploader, set()).add(label)
+    uploader_fold_group_counts = {
+        str(fold): sum(value == fold for value in uploader_fold_assignment.values())
+        for fold in range(5)
+    }
+    uploader_fold_class_groups = {
+        str(fold): dict(
+            sorted(
+                Counter(
+                    label
+                    for uploader, fold_value in uploader_fold_assignment.items()
+                    if fold_value == fold
+                    for label in uploader_class_labels[uploader]
+                ).items()
+            )
+        )
+        for fold in range(5)
+    }
+    uploader_fold_example_counts = (
+        {
+            str(fold): sum(
+                uploader_fold_assignment[row["uploader"]] == fold for row in candidate
+            )
+            for fold in range(5)
+        }
+        if uploader_fold_assignment
+        else {}
+    )
+    uploader_fold_id_hashes = {
+        str(fold): _sha256(
+            "\n".join(
+                sorted(
+                    row["sound_id"]
+                    for row in candidate
+                    if uploader_fold_assignment[row["uploader"]] == fold
+                )
+            ).encode()
+        )
+        for fold in range(5)
+    } if uploader_fold_assignment else {}
+    uploader_fold_group_hashes = {
+        str(fold): _sha256(
+            "\n".join(
+                sorted(
+                    uploader
+                    for uploader, fold_value in uploader_fold_assignment.items()
+                    if fold_value == fold
+                )
+            ).encode()
+        )
+        for fold in range(5)
+    } if uploader_fold_assignment else {}
+    uploader_assignment_hash = (
+        _sha256(
+            "\n".join(
+                f"{uploader}\t{fold}"
+                for uploader, fold in sorted(uploader_fold_assignment.items())
+            ).encode()
+        )
+        if uploader_fold_assignment
+        else None
+    )
     return {
         "source": {
             "record_id": RECORD_ID,
@@ -266,6 +391,26 @@ def audit_metadata(
                 for label in sorted(class_uploader_counts)
             } if candidate_fold_class_counts else {},
             "purpose": "split quality diagnostic only; not an approved final split",
+        },
+        "candidate_uploader_presence_5fold_split": {
+            "seed": seed,
+            "group_key": "casefolded uploader",
+            "status": "AUDITED" if uploader_fold_assignment else "INSUFFICIENT_GROUPS",
+            "objective": "balance unique uploader presence per class; do not balance clip counts",
+            "fold_unique_uploaders": uploader_fold_group_counts,
+            "fold_uploader_sha256": uploader_fold_group_hashes,
+            "fold_sound_id_sha256": uploader_fold_id_hashes,
+            "uploader_fold_assignment_sha256": uploader_assignment_hash,
+            "fold_class_uploader_groups": uploader_fold_class_groups,
+            "fold_example_counts_for_context": uploader_fold_example_counts,
+            "class_folds_missing_group_support": {
+                label: sum(label not in counts for counts in uploader_fold_class_groups.values())
+                for label in sorted(class_uploader_counts)
+            } if uploader_fold_assignment else {},
+            "purpose": (
+                "pre-registered grouped evaluation candidate; report uploader-"
+                "weighted and clip-weighted metrics"
+            ),
         },
         "metadata_shortcut_fields_present": ["title", "tags", "description"],
         "confidence_available": any(row.get("confidence", "").strip() for row in rows),
