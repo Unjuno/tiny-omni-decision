@@ -62,6 +62,25 @@ The split uses no examples from official dev/test and removes no difficult
 examples. The source's unknown pair IDs, annotator grouping, label ambiguity,
 and source generation history remain material data-quality limits.
 
+The original [2023 construction paper](https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/D2-1.pdf)
+adds important context: 50 crowdworkers authored 10,000 contrast pairs; each
+sentence was re-annotated by three annotators, the released hard label was a
+majority vote, and the paper reports mean Fleiss' kappa 0.74. The paper says
+the official dev and test contain only items where all three annotators
+agreed. Our internal validation was sampled from the official **train** split,
+so this unanimity guarantee does not apply. The public train CSV contains only
+the resulting binary label, not the three votes; item-level disagreement and
+train-specific agreement cannot be measured here. The observed absence of
+exact duplicate texts is consistent with the paper's deduplication step, but
+does not verify independent source scenarios.
+
+The authors' later [JETHICS release](https://github.com/Language-Media-Lab/jethics)
+contains the same 19,963-example Commonsense category and reports its kappa as
+0.74. It is therefore not an independent replacement corpus for this task.
+JETHICS adds other text tasks, but they have different target semantics and
+their own agreement rates; they should be audited separately before mixing
+them into this readout.
+
 ## Pinned model and method
 
 - Model: `tohoku-nlp/bert-base-japanese-v3`

@@ -8,6 +8,19 @@
     "license": "MIT (source repository); paper CC BY 4.0",
     "train_sha256": "46c01bdb6e2f79c2bb2c553606813bc887bda3670949a188b764ccc70b96c828",
     "train_rows": 13975,
+    "paper_annotation_protocol": {
+      "authors": 50,
+      "created_contrast_pairs": 10000,
+      "annotators_per_sentence": 3,
+      "released_label": "majority vote",
+      "reported_mean_fleiss_kappa": 0.74,
+      "official_dev_test_require_all_three_annotators_to_agree": true,
+      "item_level_votes_in_public_csv": false,
+      "internal_validation_is_sampled_from_train": true,
+      "internal_validation_unanimity_guaranteed": false,
+      "paper_url": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/D2-1.pdf"
+    },
+    "later_jethics_commonsense_is_independent": false,
     "official_dev_used": false,
     "official_test_downloaded_or_read": false,
     "pair_ids_or_split_provenance": "not published / unknown"
