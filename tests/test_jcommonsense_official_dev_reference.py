@@ -2,6 +2,10 @@ from argparse import Namespace
 
 import pytest
 
+pytest.importorskip("torch")
+pytest.importorskip("transformers")
+pytest.importorskip("safetensors")
+
 from scripts.evaluate_jcommonsense_official_dev_reference import run
 
 
