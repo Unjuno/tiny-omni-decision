@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT_OR_EVALUATION",
+  "screen_type": "metadata_only",
+  "observed_date": "2026-12-01",
+  "source": {
+    "repository": "https://github.com/GeWu-Lab/MUSIC-AVQA",
+    "revision": "cc8809514a2ee3d7ae81a3021c15e7c0679170d7",
+    "readme_git_blob": "d9e23c16ce0ac3cec9ace9dd0c0683f424c3d871",
+    "readme_bytes": 9469,
+    "license_git_blob": "725be984065c163d26416d73149449c765be3692",
+    "license_bytes": 1065,
+    "official_page": "https://gewu-lab.github.io/MUSIC-AVQA/",
+    "official_page_response_bytes": 70578,
+    "official_page_response_sha256": "b424c209cfdd6c8097cbdce87abd9f25cb8bd1417ead7eff36a332316ea04e4d",
+    "paper": "https://arxiv.org/abs/2203.14072"
+  },
+  "task_summary_from_publisher_metadata": {
+    "videos": 9288,
+    "question_answer_pairs": 45867,
+    "hours": "150+",
+    "question_templates": 33,
+    "answer_values": 42,
+    "modality_scenarios": ["audio", "visual", "audio-visual"],
+    "includes_real_and_synthetic_videos": true,
+    "all_av_questions_proven_both_input_required": false
+  },
+  "rights": {
+    "official_page_scope": "publicly available for research purposes",
+    "readme_license_claim": "GPL-3.0 in repository README license section",
+    "root_license_file": "MIT",
+    "dataset_annotation_commercial_rights": "unresolved; scholarly source identifies CC BY-NC 4.0",
+    "underlying_media_rights": "unresolved; third-party/source video terms remain applicable",
+    "product_directed_use_allowed": false
+  },
+  "quality_gates_not_inspected": [
+    "annotation rows and answer distributions",
+    "exact split files and source-group identity",
+    "cross-video source duplicates",
+    "annotator agreement and label quality",
+    "whether AV items require both audio and video"
+  ],
+  "data_access": {
+    "annotations_downloaded_or_opened": false,
+    "media_downloaded_or_opened": false,
+    "features_opened": false,
+    "test_or_sealed_labels_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  },
+  "report": "docs/pretrained_reuse/R2_MUSIC_AVQA_SOURCE_GATE_20261201.md"
+}
