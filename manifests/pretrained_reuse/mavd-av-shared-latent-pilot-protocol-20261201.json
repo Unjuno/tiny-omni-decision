@@ -41,6 +41,7 @@
     "optimizer": "AdamW",
     "learning_rate": 0.001,
     "weight_decay": 0.001,
+    "class_weighting": "none; unweighted BCE and per-candidate imbalance metrics",
     "early_stopping": false,
     "feature_normalization": "training-site clips only"
   },

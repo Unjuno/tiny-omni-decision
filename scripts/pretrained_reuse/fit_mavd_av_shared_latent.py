@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import json
+import platform
 import random
 import time
 from collections import defaultdict
@@ -362,6 +364,7 @@ def run_pilot(
             optimizer = torch.optim.AdamW(
                 model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY
             )
+            train_started = time.perf_counter()
             history = _train_epochs(
                 model,
                 optimizer,
@@ -369,8 +372,11 @@ def run_pilot(
                 train_tensors,
                 variant=variant,
             )
+            training_seconds = time.perf_counter() - train_started
+            evaluation_started = time.perf_counter()
             test_tensors_device = {key: value.to(device) for key, value in test_tensors.items()}
             prediction = _predict(model, variant, test_tensors_device)["probability"]
+            evaluation_seconds = time.perf_counter() - evaluation_started
             metric = _evaluate_predictions(test_rows, prediction, variant)
             fold_result = {
                 "held_out_group": held_out,
@@ -381,6 +387,8 @@ def run_pilot(
                 "selected_epoch": EPOCHS,
                 "selection_rule": "fixed final epoch; no held-out checkpoint selection",
                 "train_history": history,
+                "training_seconds": training_seconds,
+                "evaluation_seconds": evaluation_seconds,
                 "metrics": metric,
                 "audio_normalization_mean_sha256": hashlib_sha_array(audio_mean),
                 "audio_normalization_scale_sha256": hashlib_sha_array(audio_scale),
@@ -440,6 +448,19 @@ def run_pilot(
                             ),
                         }
                     )
+                    all_predictions.extend(
+                        {
+                            "sample_id": row["sample_id"],
+                            "clip_id": row["clip_id"],
+                            "group_id": row["group_id"],
+                            "candidate": row["candidate"],
+                            "target": int(row["target"]),
+                            "condition": f"{variant}_shuffle_{modality}",
+                            "probability_yes": float(probability),
+                            "prediction": int(probability >= 0.5),
+                        }
+                        for row, probability in zip(test_rows, altered, strict=True)
+                    )
             del model, optimizer
         results.extend(fold_results)
 
@@ -466,6 +487,7 @@ def run_pilot(
         "batch_size": BATCH_SIZE,
         "learning_rate": LEARNING_RATE,
         "weight_decay": WEIGHT_DECAY,
+        "class_weighting": "none; unweighted BCE; imbalance assessed with per-class metrics",
         "auxiliary_audio_weight": AUXILIARY_AUDIO_WEIGHT,
         "auxiliary_video_weight": AUXILIARY_VIDEO_WEIGHT,
         "feature_archive_sha256": hashlib_sha_file(features_path),
@@ -477,6 +499,12 @@ def run_pilot(
         "total_decisions": len(rows),
         "trainable_parameters_by_variant": model_parameter_counts,
         "elapsed_seconds": elapsed,
+        "environment": {
+            "python": platform.python_version(),
+            "torch": torch.__version__,
+            "numpy": importlib.metadata.version("numpy"),
+            "device": device,
+        },
         "held_out_metrics": results,
         "all_held_out_predictions_combined": all_conditions,
         "prediction_sha256": hashlib_sha_file(prediction_path),

@@ -51,7 +51,9 @@ For each of four leave-one-physical-site-out folds, train 100 epochs with seed
 17 (fold/model-specific deterministic seed offsets), batch size 128, AdamW
 learning rate `1e-3`, weight decay `1e-3`; no early stopping or held-out
 checkpoint selection. Normalization statistics are computed from train-site
-clips only. The selected checkpoint is the fixed final epoch.
+clips only. BCE is unweighted; class imbalance is reported through
+per-candidate positive recall and balanced Accuracy rather than hidden by
+sample-weighted Accuracy. The selected checkpoint is the fixed final epoch.
 
 The small Decision readout uses AST and DINOv2 feature sequences. Its shared
 latent path has bidirectional cross-attention between audio and video tokens,
@@ -78,5 +80,8 @@ select a model based on these four site folds or claim 95–98% general accuracy
 
 `extract_mavd_av_frozen_features.py` and
 `fit_mavd_av_shared_latent.py` are implemented and have synthetic/unit smoke
-coverage. The full media extraction and real-data fit have not yet completed.
-No model-quality result is claimed by this protocol.
+coverage. Media extraction rechecks all six archives against the pinned
+Zenodo record, verifies the AST processor uses the R1-audited matching
+torchaudio runtime, and records per-clip predictions including modality
+reassignment controls. The full media extraction and real-data fit have not
+yet completed. No model-quality result is claimed by this protocol.
