@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "DATA_SCREEN_ONLY_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "repository": "https://github.com/Language-Media-Lab/commonsense-moral-ja",
+    "revision": "1d232e86b0448a2686939a5e7bc1a3731637fe37",
+    "dataset_license": "MIT",
+    "paper_license": "CC-BY-4.0",
+    "official_test_downloaded_or_read": false
+  },
+  "audit": {
+    "script": "scripts/audit_jcommonsense_morality_data.py",
+    "runtime": "Python 3.11.9",
+    "source_pair_ids_available": false,
+    "split_generation_provenance": "UNKNOWN",
+    "adjacent_rows_are_verified_pairs": false,
+    "train": {
+      "rows": 13975,
+      "label_wrong": 6460,
+      "label_permissible": 7515,
+      "sha256": "46c01bdb6e2f79c2bb2c553606813bc887bda3670949a188b764ccc70b96c828",
+      "adjacent_pair_candidates": 6987,
+      "candidate_pairs_opposite_label": 5474,
+      "candidate_pairs_char_similarity_ge_0_55": 4548,
+      "unpaired_final_row": 1
+    },
+    "validation": {
+      "rows": 1996,
+      "label_wrong": 938,
+      "label_permissible": 1058,
+      "sha256": "28872666ba47ac057b3ffffb8554bdd692db39425089719f8e137d683e81e7f8",
+      "adjacent_pair_candidates": 998,
+      "candidate_pairs_opposite_label": 876,
+      "candidate_pairs_char_similarity_ge_0_55": 933,
+      "unpaired_final_row": 0
+    },
+    "exact_normalized_sentence_overlap": 0,
+    "template_match_rule": {
+      "algorithm": "SequenceMatcher character diff on adjacent row-pair skeletons",
+      "minimum_literal_characters": 8,
+      "maximum_replacement_spans": 3,
+      "identity_is_heuristic": true
+    },
+    "shared_candidate_template_skeletons": 3,
+    "train_pair_candidates_in_shared_templates": 8,
+    "validation_pair_candidates_in_shared_templates": 6,
+    "model_loaded": false,
+    "features_extracted": false,
+    "gpu_used": false
+  },
+  "local_artifacts": {
+    "root": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-data-audit-20261201-attempt-01",
+    "readme_sha256": "8e50161bf259a02e805e6acec52d2341a2b587ee52784d7ba93e581772e6ae60",
+    "license_sha256": "06bcef836351adcbfcc944fbd985a43704745a3c067e86bc0c431be8f01074e9",
+    "official_test_present": false
+  },
+  "report": "docs/pretrained_reuse/R2_JCOMMONSENSE_MORALITY_DATA_QUALITY_AUDIT_20261201.md"
+}
