@@ -1,5 +1,12 @@
 # Tiny Omni Decision
 
+**2026-12-01 audio/video shared-latent pilot:** Four-site development CV on
+540 MAVD clips found 85.79% Accuracy for joint cross-attention/GRU versus
+82.22% audio-only; auxiliary task losses lowered NLL but slightly reduced
+Accuracy and overfit the small site set. Truck positives are only 18/540 and
+original-test overlap is unknown, so this is a narrow data diagnostic, not a
+general Omni result. [Methods, data correction and metrics](docs/pretrained_reuse/R2_MAVD_SHARED_LATENT_PILOT_RESULTS_20261201.md).
+
 **2026-12-01 LibriSpeech train-clean-100 Path A:** A pinned, speaker-disjoint
 audio/text transcript-choice task reached 96.13% random-distractor and 92.21%
 hard-distractor validation Accuracy with a 344k-parameter scorer over frozen

@@ -267,12 +267,24 @@ def _predict(
     with torch.inference_mode():
         if variant.startswith("joint"):
             outputs = model(tensors["audio"], tensors["video"], tensors["candidate"])
-            logits = outputs["decision"].cpu().numpy()
+            probabilities = {
+                name: 1 / (1 + np.exp(-np.clip(value.cpu().numpy(), -40, 40)))
+                for name, value in outputs.items()
+            }
+            return {f"{name}_probability": value for name, value in probabilities.items()}
         elif variant == "audio_only":
             logits = model(tensors["audio"], tensors["candidate"]).cpu().numpy()
         else:
             logits = model(tensors["video"], tensors["candidate"]).cpu().numpy()
-    return {"probability": 1 / (1 + np.exp(-np.clip(logits, -40, 40)))}
+    return {"decision_probability": 1 / (1 + np.exp(-np.clip(logits, -40, 40)))}
+
+
+def _task_target_rows(
+    rows: list[dict[str, Any]], task: str
+) -> list[dict[str, Any]]:
+    if task not in {"audio", "video"}:
+        raise ValueError(f"unknown auxiliary task: {task}")
+    return [{**row, "target": int(row[f"{task}_target"])} for row in rows]
 
 
 def _evaluate_predictions(
@@ -446,12 +458,35 @@ def run_pilot(
             )
             training_seconds = time.perf_counter() - train_started
             evaluation_started = time.perf_counter()
-            train_prediction = _predict(model, variant, train_tensors)["probability"]
+            train_outputs = _predict(model, variant, train_tensors)
             test_tensors_device = {key: value.to(device) for key, value in test_tensors.items()}
-            prediction = _predict(model, variant, test_tensors_device)["probability"]
+            outputs = _predict(model, variant, test_tensors_device)
             evaluation_seconds = time.perf_counter() - evaluation_started
-            train_metric = _evaluate_predictions(train_rows, train_prediction, f"{variant}_train")
+            train_prediction = train_outputs["decision_probability"]
+            prediction = outputs["decision_probability"]
+            train_metric = _evaluate_predictions(
+                train_rows, train_prediction, f"{variant}_train"
+            )
             metric = _evaluate_predictions(test_rows, prediction, variant)
+            auxiliary_metrics = None
+            train_auxiliary_metrics = None
+            if variant == "joint_aux":
+                auxiliary_metrics = {
+                    task: _evaluate_predictions(
+                        _task_target_rows(test_rows, task),
+                        outputs[f"{task}_probability"],
+                        f"joint_aux_{task}_head",
+                    )
+                    for task in ("audio", "video")
+                }
+                train_auxiliary_metrics = {
+                    task: _evaluate_predictions(
+                        _task_target_rows(train_rows, task),
+                        train_outputs[f"{task}_probability"],
+                        f"joint_aux_{task}_head_train",
+                    )
+                    for task in ("audio", "video")
+                }
             fold_result = {
                 "held_out_group": held_out,
                 "variant": variant,
@@ -465,6 +500,8 @@ def run_pilot(
                 "evaluation_seconds": evaluation_seconds,
                 "shared_task_gradient_diagnostic": gradient_diagnostic,
                 "train_metrics": train_metric,
+                "train_auxiliary_metrics": train_auxiliary_metrics,
+                "auxiliary_metrics": auxiliary_metrics,
                 "train_validation_macro_accuracy_gap": (
                     train_metric["macro_candidate_accuracy"]
                     - metric["macro_candidate_accuracy"]
@@ -479,19 +516,27 @@ def run_pilot(
                 "video_normalization_scale_sha256": hashlib_sha_array(video_scale),
             }
             fold_results.append(fold_result)
-            all_predictions.extend(
-                {
+            for row_index, row in enumerate(test_rows):
+                prediction_record = {
                     "sample_id": row["sample_id"],
                     "clip_id": row["clip_id"],
                     "group_id": row["group_id"],
                     "candidate": row["candidate"],
                     "target": int(row["target"]),
                     "condition": variant,
-                    "probability_yes": float(probability),
-                    "prediction": int(probability >= 0.5),
+                    "probability_yes": float(prediction[row_index]),
+                    "prediction": int(prediction[row_index] >= 0.5),
                 }
-                for row, probability in zip(test_rows, prediction, strict=True)
-            )
+                if variant == "joint_aux":
+                    prediction_record.update(
+                        {
+                            "audio_target": int(row["audio_target"]),
+                            "video_target": int(row["video_target"]),
+                            "audio_probability": float(outputs["audio_probability"][row_index]),
+                            "video_probability": float(outputs["video_probability"][row_index]),
+                        }
+                    )
+                all_predictions.append(prediction_record)
 
             if variant.startswith("joint"):
                 for modality in ("audio", "video"):
@@ -515,7 +560,7 @@ def run_pilot(
                     shuffled[modality] = torch.from_numpy(
                         ((source[source_index.numpy()] - mean) / scale).astype(np.float32)
                     ).to(device)
-                    altered = _predict(model, variant, shuffled)["probability"]
+                    altered = _predict(model, variant, shuffled)["decision_probability"]
                     fold_results.append(
                         {
                             "held_out_group": held_out,
@@ -557,6 +602,15 @@ def run_pilot(
             np.asarray([row["probability_yes"] for row in condition_rows]),
             condition,
         )
+    joint_aux_rows = [row for row in all_predictions if row["condition"] == "joint_aux"]
+    auxiliary_output_metrics = {
+        task: _evaluate_predictions(
+            _task_target_rows(joint_aux_rows, task),
+            np.asarray([row[f"{task}_probability"] for row in joint_aux_rows]),
+            f"joint_aux_{task}_head",
+        )
+        for task in ("audio", "video")
+    }
     prediction_path = output_dir / "predictions.jsonl"
     prediction_path.write_text(
         "".join(json.dumps(row, sort_keys=True) + "\n" for row in all_predictions),
@@ -590,6 +644,7 @@ def run_pilot(
         },
         "held_out_metrics": results,
         "all_held_out_predictions_combined": all_conditions,
+        "joint_auxiliary_output_metrics": auxiliary_output_metrics,
         "prediction_sha256": hashlib_sha_file(prediction_path),
         "limitations": [
             "only four physical recording sites",

@@ -85,8 +85,15 @@ based on these four site folds or claim 95–98% general accuracy.
 
 `extract_mavd_av_frozen_features.py` and
 `fit_mavd_av_shared_latent.py` are implemented and have synthetic/unit smoke
-coverage. Media extraction rechecks all six archives against the pinned
-Zenodo record, verifies the AST processor uses the R1-audited matching
-torchaudio runtime, and records per-clip predictions including modality
-reassignment controls. The full media extraction and real-data fit have not
-yet completed. No model-quality result is claimed by this protocol.
+coverage. The six pinned media archives and 540 ten-second clip windows were
+verified, then frozen features were extracted with the pinned AST/DINOv2
+checkpoints. The real four-site, 100-epoch readout comparison also completed;
+both auxiliary branch outputs and the conjunction output are reported.
+
+The publisher media ZIPs contain `.flac` / `.avi` parent recordings, while the
+annotation IDs identify ten-second clips by a numeric split suffix. The first
+extractor draft assumed per-clip `.wav` / `.mp4` members; it was corrected
+before fitting to use the split index as a ten-second offset and decode each
+parent recording once. All requested offsets fit the verified source media.
+See [the full results and limits](R2_MAVD_SHARED_LATENT_PILOT_RESULTS_20261201.md)
+and the [result manifest](../../manifests/pretrained_reuse/mavd-av-shared-latent-pilot-results-20261201.json).

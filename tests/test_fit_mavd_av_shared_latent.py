@@ -21,6 +21,23 @@ def test_shared_latent_model_returns_finite_decision_and_auxiliary_logits():
         assert any(gradient is not None and torch.any(gradient != 0) for gradient in gradients)
 
 
+def test_joint_prediction_keeps_each_branch_probability_for_task_metrics():
+    model = fit_module.SharedLatentAVDecision()
+    tensors = {
+        "audio": torch.randn(3, 10, 768),
+        "video": torch.randn(3, 10, 384),
+        "candidate": torch.tensor([0, 1, 2]),
+    }
+    output = fit_module._predict(model, "joint_aux", tensors)
+    assert set(output) == {
+        "decision_probability",
+        "audio_probability",
+        "video_probability",
+    }
+    assert all(value.shape == (3,) for value in output.values())
+    assert all(fit_module.np.isfinite(value).all() for value in output.values())
+
+
 def test_auxiliary_task_gradient_cosines_are_measured_on_shared_parameters():
     model = fit_module.SharedLatentAVDecision()
     tensors = {
