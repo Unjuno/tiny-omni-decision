@@ -8,6 +8,15 @@ training curve showed post-epoch-11 overfit. This is read-audiobook transcript
 matching only; it does not qualify the other modalities or the multi-output
 world-model idea. [Protocol, metrics, curves, hashes and limits](docs/pretrained_reuse/R2_LIBRISPEECH_TRAIN_CLEAN100_PATHA_20261201.md).
 
+**2026-12-01 Japanese text Path A data correction:** A frozen Japanese-BERT
+CLS readout scored 70.13% Accuracy / 0.5952 NLL on a train-only grouped split,
+versus 53.45% / 0.6908 for the same-split majority prior. The earlier split was
+invalidated after odd-offset near-duplicate rows crossed folds; the replacement
+groups heuristic text neighbors and has zero matches in an independent
+cross-fold screen at the declared threshold. This remains a narrow text task
+with unknown source-pair provenance, not general or multimodal quality.
+[Data audit and Path A result](docs/pretrained_reuse/R2_JCOMMONSENSE_MORALITY_PATH_A_20261201.md).
+
 **2026-11-30 RoboCasa shared-branch pilot:** A frozen-feature, scene-grouped
 development comparison found shared cross-attention with action/future-state/
 stage outputs better than late fusion on selected validation, but auxiliary

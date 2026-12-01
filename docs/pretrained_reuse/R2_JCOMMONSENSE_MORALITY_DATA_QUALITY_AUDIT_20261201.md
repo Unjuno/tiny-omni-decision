@@ -150,3 +150,23 @@ reference material; never inspect/use the public test in this workstream.
 Even if the grouped text baseline is strong, it would support only a Japanese
 text classification task. It cannot satisfy the goal's image/audio/video or
 joint-input gates by itself.
+
+## 2026-12-01 correction: first grouped split invalidated
+
+The first train-only split used fixed even/odd row pairs. A follow-up
+cross-fold nearest-neighbor audit found high-similarity opposite-label rows
+separated by an odd offset. Since the source does not publish pair IDs, the
+fixed parity assumption was not justified. Preserve the first split and
+majority-baseline files as historical artifacts, but do not use its validation
+score or the first BERT Path A score as clean validation evidence.
+
+A second split implementation now groups adjacent high-similarity rows
+regardless of parity, repeated pair-text skeletons, exact normalized text and
+conservative near-duplicate text components. Its 11,180/2,795 train/validation
+partition was independently screened across 3,441,146 candidate
+train/validation pairs and 6,384 precise comparisons, with zero cross-fold
+matches at SequenceMatcher >=0.88 under the reported length/Jaccard candidate
+rules. This remains heuristic content grouping, not proof of source identity.
+The frozen Japanese-BERT Path A fit and same-split majority comparison are
+reported separately in
+[`R2_JCOMMONSENSE_MORALITY_PATH_A_20261201.md`](R2_JCOMMONSENSE_MORALITY_PATH_A_20261201.md).
