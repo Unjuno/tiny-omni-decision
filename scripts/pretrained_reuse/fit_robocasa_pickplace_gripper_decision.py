@@ -66,6 +66,16 @@ def _metrics(target: np.ndarray, probabilities: np.ndarray) -> dict[str, float]:
     }
 
 
+def _binary_gripper_targets(actions: np.ndarray, expected_rows: int) -> np.ndarray:
+    values = np.asarray(actions, dtype=np.float32)
+    if values.shape != (expected_rows, 12) or not np.isfinite(values).all():
+        raise ValueError("action targets do not match sample records")
+    gripper = values[:, 11]
+    if np.any(np.abs(gripper) < 1e-7):
+        raise ValueError("gripper decision label contains an undefined zero action")
+    return (gripper > 0).astype(np.int64)  # 0=open command, 1=close command.
+
+
 def _design_matrices(
     records: list[dict[str, Any]], sample_inputs: Any, frozen: Any
 ) -> dict[str, np.ndarray]:
@@ -233,7 +243,13 @@ def _paired_group_bootstrap(
     }
 
 
-def fit_run(samples_dir: Path, feature_dir: Path, output_dir: Path) -> dict[str, Any]:
+def fit_run(
+    samples_dir: Path,
+    feature_dir: Path,
+    output_dir: Path,
+    *,
+    target_field: str = "action_targets",
+) -> dict[str, Any]:
     import torch
 
     if output_dir.exists():
@@ -255,13 +271,12 @@ def fit_run(samples_dir: Path, feature_dir: Path, output_dir: Path) -> dict[str,
         raise ValueError("frozen encoders were not strictly loaded and frozen")
     inputs = np.load(samples_dir / "targets-and-inputs.npz", allow_pickle=False)
     frozen = np.load(feature_dir / "frozen-features.npz", allow_pickle=False)
-    actions = np.asarray(inputs["action_targets"], dtype=np.float32)
-    if actions.shape != (len(records), 12) or not np.isfinite(actions).all():
-        raise ValueError("action targets do not match the sample records")
-    gripper = actions[:, 11]
-    if np.any(np.abs(gripper) < 1e-7):
-        raise ValueError("gripper decision label contains an undefined zero action")
-    target = (gripper > 0).astype(np.int64)  # 0=open command, 1=close command.
+    if target_field not in {"action_targets", "future_action_targets"}:
+        raise ValueError("target_field must be action_targets or future_action_targets")
+    if target_field not in inputs.files:
+        raise ValueError(f"sample corpus does not contain target field {target_field}")
+    actions = np.asarray(inputs[target_field], dtype=np.float32)
+    target = _binary_gripper_targets(actions, len(records))
     train_indices = np.asarray([i for i, row in enumerate(records) if row["split"] == "train"])
     validation_indices = np.asarray(
         [i for i, row in enumerate(records) if row["split"] == "validation"]
@@ -357,8 +372,16 @@ def fit_run(samples_dir: Path, feature_dir: Path, output_dir: Path) -> dict[str,
     np.savez_compressed(parameter_path, **parameter_arrays)
     metadata = {
         "schema_version": 1,
-        "task": "predict demonstrated binary gripper command at current query frame",
+        "task": (
+            "predict demonstrated binary gripper command at current query frame"
+            if target_field == "action_targets"
+            else "predict demonstrated binary gripper command one second after query frame"
+        ),
         "options": ["open", "close"],
+        "target_field": target_field,
+        "target_offset_frames": int(sample_config.get("future_offset_frames", 0))
+        if target_field == "future_action_targets"
+        else 0,
         "label_contract": (
             "action dimension 11 (gripper_close) sign; negative=open, positive=close; zero rejected"
         ),
@@ -406,8 +429,13 @@ def main() -> None:
     parser.add_argument("--samples", type=Path, required=True)
     parser.add_argument("--features", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--target-field",
+        choices=("action_targets", "future_action_targets"),
+        default="action_targets",
+    )
     args = parser.parse_args()
-    result = fit_run(args.samples, args.features, args.output)
+    result = fit_run(args.samples, args.features, args.output, target_field=args.target_field)
     print(
         json.dumps(
             {"output": str(args.output), "validation_metrics": result["validation_metrics"]},

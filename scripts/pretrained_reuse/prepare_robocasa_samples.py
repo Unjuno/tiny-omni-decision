@@ -119,6 +119,7 @@ def prepare_samples(
         "video_frame_indices": [],
         "state_sequences": [],
         "action_targets": [],
+        "future_action_targets": [],
         "future_state_targets": [],
         "stage_ids": [],
     }
@@ -168,6 +169,7 @@ def prepare_samples(
                     arrays["video_frame_indices"].append(history)
                     arrays["state_sequences"].append(states[list(history)])
                     arrays["action_targets"].append(actions[query])
+                    arrays["future_action_targets"].append(actions[future])
                     arrays["future_state_targets"].append(states[future])
                     arrays["stage_ids"].append(-1 if stage_id is None else stage_id)
                     records.append(
@@ -217,6 +219,7 @@ def prepare_samples(
         video_frame_indices=np.asarray(arrays["video_frame_indices"], dtype=np.int32),
         state_sequences=np.asarray(arrays["state_sequences"], dtype=np.float32),
         action_targets=np.asarray(arrays["action_targets"], dtype=np.float32),
+        future_action_targets=np.asarray(arrays["future_action_targets"], dtype=np.float32),
         future_state_targets=np.asarray(arrays["future_state_targets"], dtype=np.float32),
         stage_ids=np.asarray(arrays["stage_ids"], dtype=np.int32),
     )
@@ -234,6 +237,8 @@ def prepare_samples(
         "context_indices": list(CONTEXT_INDICES),
         "query_step_frames": QUERY_STEP,
         "future_offset_frames": FUTURE_OFFSET,
+        "action_targets_offset_frames": 0,
+        "future_action_targets_offset_frames": FUTURE_OFFSET,
         "video_fps": 20,
         "samples": len(records),
         "train_samples": sum(row["split"] == "train" for row in records),

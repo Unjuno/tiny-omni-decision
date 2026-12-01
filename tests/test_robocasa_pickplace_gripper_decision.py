@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from scripts.pretrained_reuse.fit_robocasa_pickplace_gripper_decision import (
+    _binary_gripper_targets,
     _design_matrices,
     _metrics,
     _paired_group_bootstrap,
@@ -23,6 +24,23 @@ def test_binary_metrics_are_computed_from_calibrated_probability_rows():
 def test_binary_metrics_reject_non_normalized_probabilities():
     with pytest.raises(ValueError, match="normalized"):
         _metrics(np.asarray([0]), np.asarray([[0.4, 0.4]]))
+
+
+def test_current_and_future_gripper_actions_map_to_open_close_consistently():
+    actions = np.zeros((2, 12), dtype=np.float32)
+    actions[:, 11] = [-1.0, 1.0]
+
+    assert _binary_gripper_targets(actions, expected_rows=2).tolist() == [0, 1]
+
+
+def test_gripper_target_labels_reject_zero_and_nonfinite_values():
+    zero = np.zeros((1, 12), dtype=np.float32)
+    with pytest.raises(ValueError, match="zero action"):
+        _binary_gripper_targets(zero, expected_rows=1)
+    invalid = zero.copy()
+    invalid[0, 11] = np.nan
+    with pytest.raises(ValueError, match="do not match"):
+        _binary_gripper_targets(invalid, expected_rows=1)
 
 
 def test_input_routes_keep_task_identity_and_expected_modalities():
