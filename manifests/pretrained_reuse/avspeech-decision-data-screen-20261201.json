@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "experiment_id": "avspeech-decision-data-screen-20261201",
+  "status": "NOT_ADMITTED_FOR_DECISION_FIT",
+  "screen_date": "2026-12-01",
+  "sources": [
+    {
+      "name": "AVSpeech",
+      "official_project_url": "https://looking-to-listen.github.io/avspeech/",
+      "official_download_url": "https://looking-to-listen.github.io/avspeech/download.html",
+      "publisher_claimed_license": "CC-BY-4.0",
+      "license_scope_for_underlying_media": "UNKNOWN",
+      "released_target": "single visible speaker face-center point at segment start",
+      "candidate_option_decision": false,
+      "multiple_competing_candidates_in_release": false,
+      "audio_necessity_established": false,
+      "speaker_disjoint_train_test_claimed": true,
+      "machine_auditable_speaker_group_key_verified": false,
+      "media_or_annotations_accessed": false,
+      "reason_not_admitted": "Published single-speaker construction permits video-only candidate identification; no supplied-option or audio-necessity target, and underlying media rights scope is unresolved."
+    },
+    {
+      "name": "AVA ActiveSpeaker / AVA Speech",
+      "official_project_url": "https://research.google.com/ava/",
+      "publisher_claimed_license": "UNKNOWN",
+      "license_scope_for_underlying_media": "UNKNOWN",
+      "released_target": "speech activity labels associated with visible face tracks / audio segments",
+      "candidate_option_decision": false,
+      "audio_necessity_established": false,
+      "source_group_split_verified": false,
+      "media_or_annotations_accessed": false,
+      "reason_not_admitted": "Movie-source media rights and auditable source-group split were not established for product-directed use."
+    }
+  ],
+  "access": {
+    "metadata_only": true,
+    "annotation_payload_downloaded": false,
+    "media_downloaded_or_opened": false,
+    "validation_test_or_sealed_audit_accessed": false,
+    "model_fit_or_evaluation": false,
+    "gpu_or_cloud_used": false
+  },
+  "report": "docs/pretrained_reuse/R2_AVSPEECH_DECISION_DATA_SCREEN_20261201.md"
+}
