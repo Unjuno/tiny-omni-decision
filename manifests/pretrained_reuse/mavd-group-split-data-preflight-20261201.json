@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "promising_source_official_train_validation_split_not_admitted",
+  "source": "MAVD-traffic",
+  "record_doi": "10.5281/zenodo.4741232",
+  "record_version": "0.1.0",
+  "record_license": "CC BY 4.0",
+  "access_right": "open",
+  "parent_dataset": "Urbansas",
+  "mavd_media_license_in_urbansas": "CC BY 4.0",
+  "tau_media_license_in_urbansas": "non-commercial; excluded",
+  "train_annotation_file": {
+    "bytes": 19829,
+    "sha256": "7ec998fb8c579cbf22be51f36e699396eafe1f4671b53b09c6b5ee226463d761",
+    "annotation_files": 24,
+    "parent_sessions": ["rivera0923", "rivera1015", "rivera1016"],
+    "event_interval_rows": 1737
+  },
+  "validation_annotation_file": {
+    "bytes": 6150,
+    "sha256": "89120b4386685995a9295671b86cdb1788b6005bd0b6b3cfb40cf6249adf41c5",
+    "annotation_files": 7,
+    "parent_sessions": ["rivera0922", "rivera0923", "rivera1015", "rivera1016"],
+    "event_interval_rows": 556
+  },
+  "shared_train_validation_parent_sessions": ["rivera0923", "rivera1015", "rivera1016"],
+  "train_validation_shared_parent_session_count": 3,
+  "train_validation_site_count": 1,
+  "source_metadata": {
+    "bytes": 2864,
+    "sha256": "e68000ebe59980987da7df3b7a26515944492bd9cf818efc6f6901a6967c3a42"
+  },
+  "local_preflight_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\mavd-source-preflight-20261201-attempt-01",
+  "train_annotations_accessed": true,
+  "validation_annotations_accessed": true,
+  "official_test_annotations_accessed": false,
+  "media_accessed": false,
+  "urbansas_merged_annotations_accessed": false,
+  "model_loaded": false,
+  "training_performed": false,
+  "gpu_used": false,
+  "both_inputs_required_established": false,
+  "fit_allowed_on_official_split": false,
+  "product_promotion": false,
+  "report": "docs/pretrained_reuse/R2_MAVD_GROUP_SPLIT_DATA_PREFLIGHT_20261201.md"
+}
