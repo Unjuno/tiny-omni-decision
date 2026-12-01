@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "experiment_id": "mavd-av-probability-ensemble-20261201",
+  "status": "completed_posthoc_exposed_development_cv_diagnostic",
+  "source_experiment": "mavd-av-shared-latent-pilot-20261201",
+  "source_predictions_sha256": "6bab6e27e37e6bb3a1c6aec83f087961b526db9934c15b48150907fade497718",
+  "code_sha256": "d57aa5bced0ad1f8e9e8542a0646436e1354958b98af14148b1b3fc2f944b65d",
+  "method": {
+    "left_condition": "audio_only",
+    "right_condition": "video_only",
+    "probability_combination": "arithmetic_mean",
+    "weights": [0.5, 0.5],
+    "decision_threshold": 0.5,
+    "matching_key": "sample_id",
+    "pair_integrity": "target and held-out site must match",
+    "fit_or_tuning": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false
+  },
+  "predictions": {
+    "count": 2160,
+    "sha256": "8de07aaaf9fd8fcf5ff8e9e75ae6a585bffec78104d468be3ea0299ebbb80dc6",
+    "path_outside_git": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\mavd-av-probability-ensemble-20261201-attempt-02\\ensemble-predictions.jsonl"
+  },
+  "metrics": {
+    "count": 2160,
+    "positive_count": 524,
+    "accuracy": 0.8222222222222222,
+    "balanced_accuracy": 0.7451426865003079,
+    "nll": 0.5358807752455506,
+    "brier": 0.1464499641593915,
+    "ece_15": 0.1029185142954041,
+    "mean_confidence": 0.8358309863560972
+  },
+  "interpretation": "Ensembling improved probability metrics over audio-only but left Accuracy unchanged and did not beat joint cross-attention + GRU on Accuracy, balanced Accuracy, or Brier. This is an exposed development diagnostic, not a selected or product model."
+}
