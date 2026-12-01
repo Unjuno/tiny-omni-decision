@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "FIXED_PUBLIC_DEV_REFERENCE_COMPLETE_NOT_BLIND_AUDIT",
+  "purpose": "Single no-selection evaluation of fixed train-only Japanese-BERT readout on public dev",
+  "source": {
+    "repository": "https://github.com/Language-Media-Lab/commonsense-moral-ja",
+    "revision": "1d232e86b0448a2686939a5e7bc1a3731637fe37",
+    "train_sha256": "46c01bdb6e2f79c2bb2c553606813bc887bda3670949a188b764ccc70b96c828",
+    "official_dev_sha256": "28872666ba47ac057b3ffffb8554bdd692db39425089719f8e137d683e81e7f8",
+    "official_dev_rows": 1996,
+    "official_dev_label_counts": {"permissible": 1058, "wrong": 938},
+    "paper_reports_unanimous_three_annotator_official_dev": true,
+    "item_level_votes_available": false,
+    "official_test_accessed": false,
+    "official_dev_is_exposed": true
+  },
+  "model": {
+    "id": "tohoku-nlp/bert-base-japanese-v3",
+    "revision": "65243d6e5629b969c77309f217bd7b1a79d43c7e",
+    "weights_sha256": "e172862e0674054d65e0ba40d67df2a4687982f589db44aa27091c386e5450a4",
+    "encoder_parameters_frozen": 110616576,
+    "readout_parameters": 1538,
+    "readout_sha256": "7f3974a0db6ba39fd2a3abd823e43593a555ef98aee263ba4c0106326e0d3756",
+    "fit_used_official_dev": false,
+    "selection_or_calibration_used_official_dev": false
+  },
+  "metrics": {
+    "count": 1996,
+    "accuracy": 0.7139278557114228,
+    "macro_accuracy": 0.7109856469744177,
+    "nll": 0.5730976559353502,
+    "brier": 0.38795850683413374,
+    "ece_15": 0.029892028751736414,
+    "mean_confidence": 0.7292161798309945,
+    "recall_permissible": 0.7599243856332704,
+    "recall_wrong": 0.662046908315565
+  },
+  "runtime": {
+    "device": "cpu",
+    "cpu_threads": 8,
+    "torch": "2.6.0+cu124",
+    "elapsed_seconds": 49.7145571,
+    "paid_compute": false
+  },
+  "data_quality_audit": {
+    "exact_normalized_sentence_overlap": 0,
+    "shared_candidate_template_skeletons": 3,
+    "candidate_pairs_on_train_side": 8,
+    "candidate_pairs_on_dev_side": 6,
+    "pair_author_identity": "unknown; release publishes no pair or author IDs",
+    "audit_sha256": "3b516c1677c6b847f3e3d602af88b0c0be0bc663514d0da810aaaac39f540fad"
+  },
+  "artifacts": {
+    "evaluation_script": "scripts/evaluate_jcommonsense_official_dev_reference.py",
+    "evaluation_script_sha256": "95763c58d3e762c17e1b6a1529041e7666397e0071d839cae55c4e3d37510f22",
+    "evaluation_output_dir": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-bert-official-dev-reference-20261201-attempt-01",
+    "run_metadata_sha256": "f2d348635ba9d94cbab8c06155909b1e3c4129628487311a18570f698e823d63",
+    "prediction_sha256": "27ab2a72fb9d0c60f8aa878859b77e66f7cacde28c93bb25c106c7a7fa917a30",
+    "overlap_audit_dir": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-official-dev-quality-audit-20261201-attempt-01"
+  },
+  "decision": "No capacity/model-family expansion on this exposed dataset; data provenance and label-source quality remain the limiting qualification gates."
+}
