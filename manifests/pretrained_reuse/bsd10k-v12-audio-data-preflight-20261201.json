@@ -1,0 +1,91 @@
+{
+  "format": "bsd10k_v12_audio_data_preflight_v1",
+  "recorded_at": "2026-12-01",
+  "status": "METADATA_AUDIT_PASS_LICENSE_FILTERED_CANDIDATE_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "record_id": "19868804",
+    "doi": "10.5281/zenodo.19868804",
+    "version": "1.2",
+    "official_url": "https://zenodo.org/records/19868804",
+    "metadata_archive_sha256": "c090b97e5cdac221f867d5a970b0a8326833e57cfe586c5886494170b25413f1",
+    "metadata_archive_md5": "4c62c705fc39b83cd351098ab314274c",
+    "csv_member_sha256": "d9059aa56fff0f8aa9556415ab18acd40bd457605dbdbfc4670b1088cfde05cd",
+    "rows": 10956,
+    "unique_sound_ids": 10956,
+    "unique_uploaders": 2481,
+    "audio_archive_bytes_not_downloaded": 8576285410
+  },
+  "license_gate": {
+    "allowlist": ["CC0-1.0", "CC-BY-4.0"],
+    "per_file_counts": {
+      "CC-BY-3.0": 2156,
+      "CC-BY-4.0": 3814,
+      "CC-BY-NC-3.0": 419,
+      "CC-BY-NC-4.0": 821,
+      "CC-SAMPLING+-1.0": 412,
+      "CC0-1.0": 3334
+    },
+    "eligible_rows": 7148,
+    "excluded_rows": 3808,
+    "eligible_uploaders": 1694
+  },
+  "split": {
+    "algorithm": "seed-17 deterministic greedy group-stratification by uploader across five folds; folds 0-3 train and fold 4 public-development validation",
+    "train": {
+      "examples": 5623,
+      "unique_assets": 5623,
+      "uploader_groups": 1373,
+      "sample_id_sha256": "88c6b59d65332c3625e2d5d420f401266c1b4e3fe4cfb613aff6075f74493bb5"
+    },
+    "validation": {
+      "examples": 1525,
+      "unique_assets": 1525,
+      "uploader_groups": 321,
+      "sample_id_sha256": "78ff1778c8115d4174abb06407ca48b88fe0c14acb8c778faa9ccfccf4826a97",
+      "classes_below_30_examples": ["fx-a", "fx-el", "fx-v", "sp-c", "sp-p", "ss-i"],
+      "ss-s_examples": 136,
+      "ss-s_total_eligible": 179,
+      "ss-s_validation_concentration_fraction": 0.7598
+    },
+    "uploader_overlap": 0,
+    "sound_id_overlap": 0,
+    "validation_role": "public development only; not blind or sealed"
+  },
+  "confidence_counts_eligible": {"1": 59, "2": 498, "3": 2210, "4": 3961, "5": 420},
+  "integrity_receipt": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd10k-metadata-audit-20261201-attempt-04/audit.json",
+    "sha256": "7358b93faadd38ca4a0af0a6cee71e548c967e0f8f93343a9e239d0f5c358c6f"
+  },
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_bsd10k_metadata.py",
+    "script_sha256": "931f4f17d62927d2c3172609790417f06e8e5c3ee7ee1d59b8c1ae0e4b21e6cf",
+    "tests": "tests/test_audit_bsd10k_metadata.py",
+    "tests_sha256": "21d888f61df19fc3451828fa0e1bb684724bed57db8797759869f03108e057dc",
+    "report": "docs/pretrained_reuse/R2_BSD10K_V12_AUDIO_DATA_PREFLIGHT_20261201.md",
+    "report_sha256": "1fcd5a7b4fa67c85c976a74041174e88055d954cb893612e7d5a4b822a2fdbe0"
+  },
+  "accessed": {
+    "audio": false,
+    "precomputed_features": false,
+    "DCASE_2026_evaluation_media_or_labels": false,
+    "model_or_gpu": false
+  },
+  "remaining_gates": [
+    "pinned audio encoder license, provenance, preprocessing, parameter count and runtime audit",
+    "authorized per-file allowlisted audio acquisition, decode integrity and exact/perceptual duplicate checks",
+    "freeze 23-class Decision option construction and random/sibling-hard-negative baselines",
+    "label-only and metadata-only shortcut controls",
+    "verify a separate label-hidden evaluation route and encoder cutoff compliance"
+  ],
+  "limitations": [
+    "metadata contains no audio content hashes; re-uploads across source IDs cannot yet be excluded",
+    "validation is public and already used in DCASE systems, not a sealed audit",
+    "six validation classes have only 24-29 examples and ss-s is highly uploader-concentrated",
+    "confidence is a single annotator self-report, not independent agreement",
+    "dataset supports narrow 23-way environmental sound taxonomy classification, not multimodal or temporal decision claims"
+  ],
+  "primary_sources": [
+    "https://zenodo.org/records/19868804",
+    "https://dcase.community/challenge2026/task-heterogeneous-audio-classification"
+  ]
+}
