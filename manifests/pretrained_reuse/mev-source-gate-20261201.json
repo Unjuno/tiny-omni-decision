@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED",
+  "source": "MultiEventVideo/MEV",
+  "revision": "cae7b543ace360d2ce9cca7a21ff799230abd3b1",
+  "source_type": "Hugging Face dataset repository",
+  "files_reviewed": [
+    "README.md",
+    "LICENSE"
+  ],
+  "official_metadata": {
+    "original_videos": 8016,
+    "event_segments": 25262,
+    "saved_human_review_subset_videos": 226,
+    "saved_human_review_subset_events": 721,
+    "reported_full_archive_plus_extracted_storage_gb": 450,
+    "reported_hub_dataset_size_gb": 76.3
+  },
+  "license_review": {
+    "annotations_and_author_metadata": "CC-BY-4.0",
+    "video_assets": "mixed third-party source terms; Mixkit, YouTube, and other original terms remain applicable",
+    "product_training_rights_for_all_assets": "UNRESOLVED"
+  },
+  "task_review": {
+    "primary_purpose": "long-take multi-event video generation and event-level video annotation",
+    "audio_input_or_audio_decision_labels": false,
+    "supplied_option_decision_contract": false,
+    "clean_independent_source_split_verified": false,
+    "sample_representative_of_population": false
+  },
+  "access_boundary": {
+    "read": [
+      "pinned dataset README and LICENSE",
+      "official project page",
+      "paper abstract and dataset description"
+    ],
+    "not_read_or_fetched": [
+      "dataset event-label payload",
+      "video archives or media",
+      "publisher validation/test labels",
+      "sealed audit"
+    ],
+    "model_or_gpu_used": false
+  },
+  "decision": "Do not fetch or use the mixed-rights video assets. Reconsider only after source-specific rights, group integrity, and a directly relevant supplied-option Decision task are resolved.",
+  "primary_sources": [
+    "https://huggingface.co/datasets/MultiEventVideo/MEV/blob/cae7b543ace360d2ce9cca7a21ff799230abd3b1/README.md",
+    "https://huggingface.co/datasets/MultiEventVideo/MEV/blob/cae7b543ace360d2ce9cca7a21ff799230abd3b1/LICENSE",
+    "https://mev-dataset.github.io/",
+    "https://arxiv.org/abs/2610.38241"
+  ]
+}
