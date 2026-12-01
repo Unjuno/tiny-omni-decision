@@ -79,7 +79,11 @@ action statistics or split for modeling. The subsequent v3 audit applied the
 50% seeded-hash group split and read Parquet only for training groups. This v4
 audit adds metadata-only stratification and was rerun from the pinned archives;
 it is the current candidate split. No validation action/state labels were
-opened in v4 and no model-selection metric was calculated.
+opened in v4 and no model-selection metric was calculated. After the split was
+frozen, a separate sample-corpus materialization read validation actions and
+states to create fixed development examples, and frozen features were
+extracted for both partitions. This validation cohort is now exposed
+development data and must not be described as a blind audit set.
 
 The data pass is not a training go-ahead by itself. Before fitting, freeze the
 query-time/action-label contract and compare at least task/instruction-only,
