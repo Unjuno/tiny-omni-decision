@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "screened_not_admitted_for_joint_av_quality_or_product_fit",
+  "screen_date": "2026-12-01",
+  "source": {
+    "publisher": "fourMs Lab, University of Oslo",
+    "record_id": "23971067",
+    "version": "2",
+    "doi": "10.5281/zenodo.23971067",
+    "record_url": "https://zenodo.org/records/23971067",
+    "api_url": "https://zenodo.org/api/records/23971067",
+    "api_response_bytes": 17425,
+    "api_response_sha256": "f34e31f597f0029a8c6326282b2bc75ec59083b0086c1d603ca279accfb4f4e9",
+    "created": "2026-11-05T06:44:26.821282+00:00",
+    "license": "CC-BY-4.0",
+    "license_basis": "publisher record metadata"
+  },
+  "data_facts_from_publisher_metadata": {
+    "recordings": 365,
+    "recordists": 1,
+    "raters": 3,
+    "total_duration_minutes": 56.3,
+    "median_duration_seconds": 6.0,
+    "perception_type_counts": {
+      "impulsive": 126,
+      "iterative": 125,
+      "sustained": 83,
+      "unknown_no_majority": 31
+    },
+    "rater_agreement": {
+      "unanimous": 158,
+      "two_of_three": 176,
+      "three_distinct": 31,
+      "free_marginal_kappa_including_unknown": 0.46
+    },
+    "archives": {
+      "sound-actions-labels.zip": {
+        "bytes": 58315,
+        "publisher_md5": "b60d7f2e82e3791dc23880841ba3dfef"
+      },
+      "sound-actions-audio.zip": {
+        "bytes": 325905634,
+        "publisher_md5": "61a43a32e1ea8a69399a82ef7e25bcec"
+      },
+      "sound-actions-video.zip": {
+        "bytes": 1877548445,
+        "publisher_md5": "300fd4c64d367482bbbff59ab6b1d1ca"
+      }
+    }
+  },
+  "access_boundary": {
+    "metadata_api_read": true,
+    "label_archive_downloaded": false,
+    "audio_downloaded": false,
+    "video_downloaded": false,
+    "models_or_features_accessed": false,
+    "fit_or_evaluation_performed": false,
+    "sealed_data_accessed": false
+  },
+  "gate_findings": {
+    "source_pin": "pass",
+    "record_license": "pass_for_source_screen",
+    "human_label_provenance": "partial_moderate_agreement_and_ambiguity",
+    "synchronization": "metadata_only_not_media_verified",
+    "independent_group_evaluation": "fail_single_recordist_no_certified_group_split",
+    "both_input_necessity": "fail_not_established_target_is_auditory",
+    "broad_quality_scale": "fail_365_recordings_one_recordist",
+    "decision": "do_not_fit_or_use_for_blind_evaluation"
+  },
+  "report": "docs/pretrained_reuse/R2_365_SOUND_ACTIONS_DATA_SCREEN_20261201.md"
+}
