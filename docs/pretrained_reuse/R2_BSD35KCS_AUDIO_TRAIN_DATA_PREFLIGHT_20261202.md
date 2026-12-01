@@ -149,7 +149,21 @@ Before fitting, still required:
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-08-uploader-skew\audit.json`.
 - Uploader-presence-balanced fold diagnostic:
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-11-uploader-group-fold\audit.json`.
-- Full allowlisted audio acquisition is live at
+- Full allowlisted audio acquisition attempt-03 stopped at 02:30 JST,
+  2026-12-02, on the strict duration gate. It preserved 744 verified rows
+  through sound ID `799288` in its separate D: directory. The next selected
+  row, `799289`, was rejected because its decoded WAV exceeded the source's
+  stated 30-second maximum. The exact duration was not persisted and remains
+  unknown. The process is no longer running. The 744-row audit confirmed
+  pinned metadata/license identity, full WAV decoding, 744 unique payload
+  hashes, and mono/44.1 kHz/16-bit format. This sorted prefix is strongly
+  biased (22 classes, 107 uploaders; the largest uploader supplies 260 rows)
+  and is not representative or fit-admitted. See
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume-partial-audit-744.json`
+  (SHA-256 `b8b6f3a50e445c9f735d11072d4eaa208c387ac04c4fca1e9569b34511cf5f95`).
+  Preserve attempt-03 read-only; rerunning the same selection would stop at
+  the same item.
+- Earlier, full allowlisted audio acquisition attempt-03 was live at
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume\`.
   Attempt-02 stopped after 544 valid files with a `UnicodeDecodeError` in the
   multipart response parser; all 544 files and its manifest remain preserved.
@@ -166,13 +180,13 @@ Before fitting, still required:
   support class-coverage, label-quality or model-quality conclusions. See the
   timestamped partial diagnostic at
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume-partial-audit-664.json`.
-  The attempt-03 process started at 02:11 JST; throughput is variable and no
-  completion ETA is claimed.
+  The attempt-03 process started at 02:11 JST and later stopped at 744 rows as
+  recorded above; no completion ETA is claimed.
 - Input metadata and generated receipt are stored under
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-01\`
   and `...attempt-03\` respectively.
 - No fitting, feature extraction, paid compute, or sealed evaluation occurred.
-  Media read so far consists of the 32-file format smoke and the 664-file
+  Media read so far consists of the 32-file format smoke and the 744-file
   attempt-03 prefix; the verified 544-file attempt-02 prefix was copied locally,
   not fetched again. Non-allowlisted archive members, CLAP features and DCASE
   evaluation media/labels were not accessed.

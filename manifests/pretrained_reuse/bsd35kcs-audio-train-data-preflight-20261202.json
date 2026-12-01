@@ -165,32 +165,6 @@
       "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-01",
       "status": "INCOMPLETE_NO_WAV_WRITTEN"
     },
-    "active_allowlisted_audio_acquisition": {
-      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume",
-      "status": "IN_PROGRESS",
-      "started_at_local": "2026-12-02T02:11:16+09:00",
-      "snapshot_at_local": "2026-12-02T02:20:10+09:00",
-      "selected_examples": 28590,
-      "completed_examples_at_snapshot": 664,
-      "resumed_verified_prefix_examples": 544,
-      "newly_acquired_since_resume": 120,
-      "completed_license_counts": {
-        "CC0-1.0": 439,
-        "CC-BY-4.0": 225
-      },
-      "classes_covered_at_snapshot": 22,
-      "decoded_bytes_at_snapshot": 858254938,
-      "unique_payload_hashes_at_snapshot": 664,
-      "exact_duplicate_groups_at_snapshot": 0,
-      "cross_fold_duplicate_groups_at_snapshot": 0,
-      "sample_order": "lexicographic_sound_id_prefix; nonrepresentative",
-      "non_allowlisted_audio_accessed": false,
-      "dcase_evaluation_accessed": false,
-      "gpu_or_paid_compute_used": false,
-      "resumed_from": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02",
-      "range_requests_before_payload": 4,
-      "resumed_manifest_sha256": "5f2aa214195ac5a0d8181eb904768a01bfc14de6856f27918c97bfec5eb219c9"
-    },
     "attempt_02_parser_failure_partial_diagnostic": {
       "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02/partial-diagnostic-528.json",
       "sha256": "d3cc61d788fce1f3ff11a2ceae32dca19d42268354170e311aa3452a78c79500",
@@ -219,6 +193,67 @@
       "reason": "multipart payload bytes reached strict ASCII header decoding at offset 93; no WAV/hash validation failure was found in the preserved prefix",
       "resume_prefix_revalidated": true,
       "gpu_or_paid_compute_used": false
+    },
+    "attempt_03_last_live_snapshot": {
+      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume",
+      "status": "HISTORICAL_LIVE_SNAPSHOT_SUPERSEDED_BY_STOPPED_ATTEMPT",
+      "started_at_local": "2026-12-02T02:11:16+09:00",
+      "snapshot_at_local": "2026-12-02T02:20:10+09:00",
+      "selected_examples": 28590,
+      "completed_examples_at_snapshot": 664,
+      "resumed_verified_prefix_examples": 544,
+      "newly_acquired_since_resume": 120,
+      "completed_license_counts": {
+        "CC0-1.0": 439,
+        "CC-BY-4.0": 225
+      },
+      "classes_covered_at_snapshot": 22,
+      "decoded_bytes_at_snapshot": 858254938,
+      "unique_payload_hashes_at_snapshot": 664,
+      "exact_duplicate_groups_at_snapshot": 0,
+      "cross_fold_duplicate_groups_at_snapshot": 0,
+      "sample_order": "lexicographic_sound_id_prefix; nonrepresentative",
+      "non_allowlisted_audio_accessed": false,
+      "dcase_evaluation_accessed": false,
+      "gpu_or_paid_compute_used": false,
+      "resumed_from": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02",
+      "range_requests_before_payload": 4,
+      "resumed_manifest_sha256": "5f2aa214195ac5a0d8181eb904768a01bfc14de6856f27918c97bfec5eb219c9"
+    },
+    "attempt_03_stopped_duration_violation": {
+      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume",
+      "process_status": "STOPPED; process exit confirmed from local execution log",
+      "stopped_at_local": "2026-12-02T02:30:04+09:00",
+      "completed_examples": 744,
+      "last_completed_sound_id": "799288",
+      "next_candidate_sound_id": "799289",
+      "selection_size": 28590,
+      "decoded_bytes": 1016241980,
+      "unique_ids": 744,
+      "unique_payload_sha256": 744,
+      "class_coverage": 22,
+      "unique_uploaders": 107,
+      "top_uploader_examples": 260,
+      "license_counts": {
+        "CC0-1.0": 492,
+        "CC-BY-4.0": 252
+      },
+      "duration_min_median_max_seconds": [
+        0.07115646258503401,
+        12.484331065759637,
+        30.0
+      ],
+      "stop_reason": "strict WAV validation rejected next candidate as exceeding source-stated 30-second duration maximum before writing it; exact duration was not persisted and remains UNKNOWN",
+      "partial_diagnostic": {
+        "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-03-resume-partial-audit-744.json",
+        "sha256": "b8b6f3a50e445c9f735d11072d4eaa208c387ac04c4fca1e9569b34511cf5f95",
+        "status": "PARTIAL_PREFIX_VALIDATED_NOT_FIT_ADMITTED"
+      },
+      "representative_or_fit_ready": false,
+      "non_allowlisted_audio_accessed": false,
+      "dcase_evaluation_accessed": false,
+      "gpu_or_paid_compute_used": false,
+      "existing_attempt_modified_after_stop": false
     }
   },
   "implementation": {
@@ -227,7 +262,7 @@
     "tests": "tests/test_audit_bsd35kcs_metadata.py",
     "tests_sha256": "824def64f74a409b16c990597e7d80f5bcf28ddd378ded5bf4f4d1a9402839e2",
     "report": "docs/pretrained_reuse/R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md",
-    "report_sha256": "2aa6f12ad96c93b089d507306a06eb843c67a38a3b789d738241e0a3d109bb0f",
+    "report_sha256": "ff4b830b4c5c590081db51698e1aedbc363b205377637a4ee7915108a70bc19a",
     "latest_source_commit": "6383eb6"
   },
   "remaining_gates": [
@@ -236,7 +271,8 @@
     "validate exact and perceptual media duplicates across uploader-presence folds, decode integrity, durations, and split identity",
     "freeze supplied-option task and random/sibling-hard-negative controls",
     "measure label-only and metadata-only shortcuts",
-    "keep BSD10k public validation as development only; do not access DCASE evaluation labels or media"
+    "keep BSD10k public validation as development only; do not access DCASE evaluation labels or media",
+    "resolve and document the publisher 30-second duration mismatch before defining a new immutable acquisition selection; do not resume attempt-03 unchanged"
   ],
   "primary_sources": [
     "https://zenodo.org/records/19187100",
