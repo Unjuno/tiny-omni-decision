@@ -118,6 +118,12 @@ def _design_matrices(
         "task_single_frame": join(video[:, -1]),
         "task_temporal_video": join(video.reshape(n, -1)),
         "task_state_temporal_video": join(state_last, video.reshape(n, -1)),
+        "task_state_without_gripper_temporal_video": join(
+            state_without_gripper, video.reshape(n, -1)
+        ),
+        "task_state_without_gripper_text_temporal_video": join(
+            state_without_gripper, text, video.reshape(n, -1)
+        ),
         "task_state_text_temporal_video": join(state_last, text, video.reshape(n, -1)),
     }
 

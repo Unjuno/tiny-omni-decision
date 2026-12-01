@@ -47,6 +47,14 @@ def test_input_routes_keep_task_identity_and_expected_modalities():
     assert matrices["task_state"].shape == (2, 4 + 16)
     assert matrices["task_single_frame"].shape == (2, 4 + 768)
     assert matrices["task_temporal_video"].shape == (2, 4 + 4 * 768)
+    assert matrices["task_state_without_gripper_temporal_video"].shape == (
+        2,
+        4 + 14 + 4 * 768,
+    )
+    assert matrices["task_state_without_gripper_text_temporal_video"].shape == (
+        2,
+        4 + 14 + 384 + 4 * 768,
+    )
     assert matrices["task_state_text_temporal_video"].shape == (2, 4 + 16 + 384 + 4 * 768)
     assert matrices["task_only"][0, 0] == 1
     assert matrices["task_only"][1, 1] == 1
