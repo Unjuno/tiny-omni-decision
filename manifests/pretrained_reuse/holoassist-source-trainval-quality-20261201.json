@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "experiment_id": "holoassist-source-trainval-quality-20261201",
+  "status": "SCREEN_ONLY_NO_NEW_FIT",
+  "screen_date": "2026-12-01",
+  "source": "HoloAssist official dataset",
+  "source_repository": {
+    "url": "https://github.com/holoAssist/holoassist.github.io",
+    "revision": "8e2f38a8a7f5846fb31ceee17be2e9186ee62cfb",
+    "readme_blob": "f2525be53c10f7e16e3ed75cf32a33999277f68a",
+    "readme_sha256": "5409932a234e241ec3f7967e856f01b948725c4268edc1bb4923b124a29ebeb6"
+  },
+  "license": "CDLA-Permissive-2.0",
+  "files": {
+    "split_archive": {
+      "name": "data-splits-v1_2.zip",
+      "bytes": 10554,
+      "sha256": "e10674e7ac32957386d5e88afa60acf3335251b92ba2f8cfb97a736dc85e1621"
+    },
+    "trainval_annotations": {
+      "name": "data-annotation-trainval-v1_1.json",
+      "bytes": 117011015,
+      "sha256": "cc7898b49958a62fe021ae2ffa53a709c3fd6f45fd3f893960b8aac6d13dfe9c"
+    }
+  },
+  "split_ids": {
+    "train": {"count": 1466, "sha256_sorted_ids": "c7bebf4a1b3bfebcfcde4daf91e8e6115b7aafb13f3d5055bf0c1d6bb5570b39"},
+    "validation": {"count": 207, "sha256_sorted_ids": "9bb029aedbf1937b4325e64c3fa1da8d10ccf9e854b34936cb6a4904e8f71127"},
+    "test": {"count": 438, "sha256_sorted_ids": "4beb27ed615f29a1917d69ccbcf682506a4d68c872517148be9aaa7900c145b1"}
+  },
+  "annotation_join": {
+    "rows": 1758,
+    "unique_session_ids": 1758,
+    "assigned_train": 1466,
+    "assigned_validation": 207,
+    "unassigned_to_current_splits": 85,
+    "test_id_matches": 0,
+    "participant_or_pair_id_fields": []
+  },
+  "quality": {
+    "fine_action_correctness": {
+      "train": {"total": 124759, "correct": 118482, "majority_accuracy": 0.949683},
+      "validation": {"total": 17905, "correct": 16966, "majority_accuracy": 0.947501},
+      "raw_label_schema_mismatch": [
+        "wrong action, corrected by student vs documented performer",
+        "otherwise vs documented Others"
+      ]
+    },
+    "event_timing_invalid": {"train": 10, "validation": 2},
+    "task_count": 20,
+    "independent_participant_or_pair_groups": "UNKNOWN",
+    "paper_split_description": "random per-task session split 70/10/20",
+    "paper_reported_split_counts": {"train": 1545, "validation": 213, "test": 463, "total": 2221},
+    "current_release_split_counts": {"train": 1466, "validation": 207, "test": 438, "total": 2111},
+    "unresolved_count_difference": 110
+  },
+  "access": {
+    "train_annotations_read": true,
+    "validation_annotations_read": true,
+    "test_annotations_opened": false,
+    "sealed_audit_opened": false,
+    "media_downloaded": false,
+    "model_fit_or_scoring": false,
+    "gpu_or_cloud_used": false
+  },
+  "known_constraints": [
+    "HoloAssist official validation groups were already exposed in prior repository work; do not reuse for new selection.",
+    "No participant/pair identity mapping is provided in the inspected annotation fields.",
+    "Majority correctness baseline is about 94.8% on validation and masks mistake recall.",
+    "Current release split count differs from primary paper counts by 110 sessions."
+  ],
+  "report": "docs/pretrained_reuse/R2_HOLOASSIST_SOURCE_TRAINVAL_QUALITY_20261201.md"
+}

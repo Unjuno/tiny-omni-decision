@@ -1,0 +1,31 @@
+{
+  "archive_bytes": 171250900,
+  "archive_path_in_source": "data/en_us/audio/dev.tar.gz",
+  "archive_sha256": "2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c",
+  "audio_data_bytes_total": 240971520,
+  "audio_duration_seconds_total": 3765.18,
+  "audio_rows": 394,
+  "auditor_sha256": "c2554825e7090c8b797d5597b3f6e6f1af1d74598dc5b5286ff6c5600803afe4",
+  "dataset": "google/fleurs",
+  "exact_duplicate_pcm_payloads": 0,
+  "metadata_tsv_sha256": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec",
+  "missing_or_extra_members": 0,
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "sample_frames_total": 60242880,
+  "schema_version": 1,
+  "split": "dev",
+  "test_split_downloaded_or_read": false,
+  "wav_header_formats": {
+    "format_3_ch1_32bit": 394
+  },
+  "wav_members": 394,
+  "waveform_samples_decoded": true,
+  "waveform_summary": {
+    "clips_with_nonfinite_samples": 0,
+    "clips_with_only_zero_samples": 0,
+    "maximum_sample": 0.9913097620010376,
+    "minimum_sample": -0.9920587539672852,
+    "samples": 60242880,
+    "samples_with_absolute_value_at_least_one": 0
+  }
+}

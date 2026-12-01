@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "experiment_id": "mavd-av-shared-latent-pilot-20261201",
+  "status": "completed_narrow_development_cv_not_blind",
+  "source_commit_before_result_pipeline_fixes": "ca433f5b",
+  "code_sha256": {
+    "feature_extractor": "e6ce351b3e60c6dcfc754185c5f09ffdb074fcd8191d0c835753ec267fefb023",
+    "readout_fit": "d2c5d2626142b3a7a798bf1cc8d01c37f93ab4943f67cf5ee6ffcb2f34082fe7"
+  },
+  "source": {
+    "media": "MAVD-traffic",
+    "media_doi": "10.5281/zenodo.4741232",
+    "media_license": "CC BY 4.0",
+    "annotations": "Urbansas MAVD rows",
+    "annotation_doi": "10.5281/zenodo.6658386",
+    "annotation_license": "CC BY 4.0",
+    "official_mavd_test_annotations_opened": false,
+    "original_mavd_test_partition_overlap": "unknown; not blind or sealed"
+  },
+  "data": {
+    "decision_count": 2160,
+    "unique_ten_second_clips": 540,
+    "unique_parent_recordings": 19,
+    "physical_sites": 4,
+    "positive_conjunctions": 524,
+    "audio_positive_targets": 573,
+    "video_positive_targets": 687,
+    "positive_conjunctions_by_candidate": {
+      "car": 350,
+      "bus": 96,
+      "motorbike": 60,
+      "truck": 18
+    },
+    "audio_positive_targets_by_candidate": {
+      "car": 356,
+      "bus": 125,
+      "motorbike": 72,
+      "truck": 20
+    },
+    "video_positive_targets_by_candidate": {
+      "car": 471,
+      "bus": 107,
+      "motorbike": 76,
+      "truck": 33
+    },
+    "clip_windowing": "clip_split_id suffix times 10 seconds into source recording",
+    "media_files_missing_for_requested_clips": 0,
+    "requested_windows_beyond_source_duration": 0,
+    "decision_examples_sha256": "818bf4acc39695e23e4e7c3b27afcf8ee5809e220830b8f59e5e323e7d171a8b",
+    "download_manifest_sha256": "a82adbb38a7d9cd7d59d356970979f9412868333f0ad5e9be093541c2d283e1a"
+  },
+  "feature_extraction": {
+    "recipe": "one sequential decode per parent source, 10 fixed one-second audio/video bins per clip",
+    "audio_encoder_revision": "MIT/ast-finetuned-audioset-10-10-0.4593@f826b80d28226b62986cc218e5cec390b1096902",
+    "audio_encoder_sha256": "ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d",
+    "audio_encoder_parameters_frozen": 86594063,
+    "video_encoder_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "video_encoder_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "video_encoder_parameters_frozen": 22056576,
+    "audio_feature_shape": [540, 10, 768],
+    "video_feature_shape": [540, 10, 384],
+    "trainable_encoder_parameters": 0,
+    "feature_archive_bytes": 23064912,
+    "feature_archive_sha256": "10a1ec198e02af308bf7e4673efc658fcf4ae5862a1fbd241c58bb4897520064",
+    "feature_manifest_sha256": "b9f7ba6df87df27be7a3f43b8ddcaf39fdae923e7f85bea52b28b70b82c17dc8",
+    "process_started_local": "2026-12-01T17:57:56+09:00",
+    "process_finished_local": "2026-12-01T18:07:17+09:00",
+    "elapsed_seconds": 547.2894604999892,
+    "peak_cuda_allocated_bytes": 845432832
+  },
+  "readout": {
+    "split": "four-fold leave-one-physical-site-out",
+    "seed": 17,
+    "epochs": 100,
+    "batch_size": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "loss": "unweighted BCE; auxiliary audio/video weights 0.5 each",
+    "checkpoint_selection": "fixed final epoch 100; no held-out selection",
+    "readout_parameters": {
+      "joint_single": 151619,
+      "joint_aux": 151619,
+      "audio_only": 76097,
+      "video_only": 50753
+    },
+    "elapsed_seconds": 113.85989550000522,
+    "process_started_local": "2026-12-01T18:13:50+09:00",
+    "process_finished_local": "2026-12-01T18:15:47+09:00",
+    "device": "cuda",
+    "fit_peak_vram": "not instrumented",
+    "joint_single": {
+      "count": 2160,
+      "accuracy": 0.8578703703703704,
+      "balanced_accuracy": 0.7966255247813411,
+      "nll": 1.0359296505225124,
+      "brier": 0.1377335304991067,
+      "ece_15": 0.13669211987413778,
+      "per_candidate_positive_recall": {
+        "car": 0.8428571428571429,
+        "bus": 0.5,
+        "motorbike": 0.2,
+        "truck": 0.0
+      }
+    },
+    "joint_aux": {
+      "count": 2160,
+      "accuracy": 0.850925925925926,
+      "balanced_accuracy": 0.7945565503427213,
+      "nll": 0.970972622263793,
+      "brier": 0.1422656471081373,
+      "ece_15": 0.13780010518867592,
+      "per_candidate_positive_recall": {
+        "car": 0.8171428571428572,
+        "bus": 0.5416666666666666,
+        "motorbike": 0.31666666666666665,
+        "truck": 0.1111111111111111
+      }
+    },
+    "audio_only": {
+      "count": 2160,
+      "accuracy": 0.8222222222222222,
+      "balanced_accuracy": 0.7387094682142593,
+      "nll": 1.304901713016922,
+      "brier": 0.17389363569696733,
+      "ece_15": 0.1736998386695885
+    },
+    "video_only": {
+      "count": 2160,
+      "accuracy": 0.6875,
+      "balanced_accuracy": 0.6548678810423002,
+      "nll": 1.2236368612215718,
+      "brier": 0.24912699556175734,
+      "ece_15": 0.22775343362622238
+    },
+    "joint_auxiliary_heads": {
+      "audio": {
+        "positive_count": 573,
+        "accuracy": 0.8111111111111111,
+        "balanced_accuracy": 0.7577173170755847,
+        "positive_recall": 0.643979057591623,
+        "nll": 1.1787910587704207,
+        "brier": 0.175967831442133,
+        "ece_15": 0.1678577186137975
+      },
+      "video": {
+        "positive_count": 687,
+        "accuracy": 0.8393518518518519,
+        "balanced_accuracy": 0.8348334059653086,
+        "positive_recall": 0.8224163027656477,
+        "nll": 0.7985946940881568,
+        "brier": 0.1437566613240855,
+        "ece_15": 0.13204122492220577
+      }
+    },
+    "gradient_cosines": {
+      "decision_vs_audio": [-0.10668977349996567, 0.43051910400390625, -0.11525505781173706, -0.0926113873720169],
+      "decision_vs_video": [0.00011147180339321494, 0.0117743369191885, -0.05483679845929146, -0.029210688546299934],
+      "audio_vs_video": [-0.029383504763245583, 0.03602131828665733, -0.08354709297418594, 0.1226910948753357]
+    },
+    "per_example_prediction_count": 17280,
+    "predictions_sha256": "6bab6e27e37e6bb3a1c6aec83f087961b526db9934c15b48150907fade497718",
+    "readout_weights_saved": false,
+    "summary_artifact": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\mavd-av-shared-latent-fit-20261201-attempt-02\\summary.json",
+    "summary_sha256": "71df79eb102d5b07881d1349d2bd736d3dd6b434ee62aed1e8bd7712eeba38ce",
+    "prediction_artifact": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\mavd-av-shared-latent-fit-20261201-attempt-02\\predictions.jsonl"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "torchaudio": "2.6.0+cu124",
+    "transformers": "5.6.2",
+    "pyav": "18.1.0",
+    "pillow": "10.4.0",
+    "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "gpu_memory_mib": 16384,
+    "paid_compute_cost": 0
+  },
+  "interpretation": {
+    "fusion_vs_audio_only_accuracy_delta": 0.0356481481481482,
+    "fusion_vs_audio_only_nll_delta": -0.2689720624944096,
+    "auxiliary_vs_single_accuracy_delta": -0.00694444444444442,
+    "auxiliary_vs_single_nll_delta": -0.0649570282587194,
+    "joint_single_audio_shuffle_accuracy_drop": 0.06759259259259253,
+    "joint_single_video_shuffle_accuracy_drop": 0.01574074074074072,
+    "mean_fold_joint_single_train_accuracy": 1.0,
+    "mean_fold_joint_aux_train_accuracy": 1.0,
+    "claims": "narrow development CV only; no product promotion or 95-98 percent claim"
+  }
+}

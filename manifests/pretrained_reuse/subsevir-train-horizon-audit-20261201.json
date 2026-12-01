@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "train_horizon_data_audit_complete_with_prior_read_scope_incident",
+  "parent_commit": "a5234edefebb51b42665a0a18a93d08f5bf88406",
+  "report": "docs/pretrained_reuse/R2_SUBSEVIR_TRAIN_HORIZON_DATA_AUDIT_20261201.md",
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_subsevir_label_horizon_support.py",
+    "script_sha256": "dbd376c9a60df24048ce0c0b4f7a9b072450b8259bcf463fd08c9df87737742b",
+    "tests": "tests/test_audit_subsevir_label_horizon_support.py",
+    "tests_sha256": "b9f60516cb0503feae1b7b2109ff67bad8557e14dad43f3496e8501eae8be609",
+    "test_command": "python -m pytest tests/test_audit_subsevir_label_horizon_support.py -q",
+    "test_result": "3 passed",
+    "ruff_command": "ruff check scripts/pretrained_reuse/audit_subsevir_label_horizon_support.py tests/test_audit_subsevir_label_horizon_support.py",
+    "ruff_result": "All checks passed"
+  },
+  "inputs": {
+    "zarr_metadata_sha256": "cdcef87021e848a08f661e7caa30abb7a31810d7326f7c9a286c468d0523101a",
+    "source_group_split_sha256": "2efe68a530b9a1a1ef3b6bf6aef4edd913f0f36af9f1d34cf898ac414b9092a7",
+    "source_task_manifest_sha256": "3adcaf1713a562772ff44ba0bbf15533c411eb187699b96d0764139745e46b4b",
+    "train_sample_ids_sha256_newline_terminated": "128ac54eece12711bdaaf71a7cb1ba148d93a2d8f09dad7f4d990a72cd8edc0b",
+    "train_samples": 9032,
+    "train_source_groups": 1675
+  },
+  "successful_attempt": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-label-horizon-audit-20261201-attempt-02/results.json",
+    "sha256": "a7c5a0fc6690939f84f7353d774d9c79b7345effdc0e7e7f9c490824d4a7c2de",
+    "candidate_id_metadata_rows_read": 27596,
+    "train_label_rows_read_after_same_event_identity_check": 11306,
+    "validation_labels_read_by_successful_attempt": false,
+    "sealed_audit_labels_read_by_successful_attempt": false,
+    "gpu_used": false,
+    "bootstrap": {"unit": "source group", "replicates": 5000, "seed": 17},
+    "horizons": {
+      "5_minutes": {
+        "samples": 9032,
+        "events": 2265,
+        "groups": 1675,
+        "persistence_accuracy": 0.9642382639503986,
+        "changed_rate_macro_group": 0.03552700781805259,
+        "changed_rate_ci95": [0.029746179815209668, 0.041575772921108735]
+      },
+      "15_minutes": {
+        "samples": 4515,
+        "events": 2260,
+        "groups": 1673,
+        "persistence_accuracy": 0.9541528239202658,
+        "changed_rate_macro_group": 0.04455070731221359,
+        "changed_rate_ci95": [0.037049212990635585, 0.05239091452480573]
+      },
+      "30_minutes": {"samples": 0, "status": "not_estimable_no_same_event_future_rows"},
+      "60_minutes": {"samples": 0, "status": "not_estimable_no_same_event_future_rows"}
+    }
+  },
+  "prior_failed_attempt_incident": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-label-horizon-audit-20261201-attempt-01",
+    "output_file_created": false,
+    "failure": "no same-event rows at 30-minute horizon",
+    "bug": "labels were bulk-read before filtering future indices by frozen event/split ID",
+    "candidate_id_metadata_rows_read": 27596,
+    "labels_materialized_before_failure": 27596,
+    "identity_breakdown_from_id_metadata": {
+      "frozen_train_group": 16384,
+      "frozen_validation_group": 2115,
+      "other_known_group": 0,
+      "unknown_or_empty_event_id": 9097
+    },
+    "validation_labels_accessed": true,
+    "unknown_rows_may_belong_to_protected_partition": true,
+    "sealed_audit_non_access_certifiable": false,
+    "label_values_logged_or_used_for_model_selection": false,
+    "remediation": "do not treat failed-attempt rows or corresponding data as blind; corrected code checks event and train-group identity before every label read"
+  },
+  "execution": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "zarr": "2.18.7",
+    "numcodecs": "0.15.1",
+    "blosc_threads": 1,
+    "cloud_cost_usd": 0
+  }
+}

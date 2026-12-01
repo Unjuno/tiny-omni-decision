@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_NOT_ADMITTED",
+  "source": "Consented Activities of People (CAP)",
+  "official_repository": {
+    "repository": "visym/cap",
+    "revision": "8a04fd865667cd80c661e552e260ea0de8ab41d5",
+    "revision_source": "git ls-remote refs/heads/main"
+  },
+  "task": {
+    "primary_modality": "video",
+    "video_audio_or_sensor_pairing": false,
+    "official_fine_classes": 512,
+    "official_coarse_classes": 144,
+    "collectors": 780,
+    "countries": 33,
+    "reported_classification_train_validation_clips": 905369,
+    "reported_sequestered_classification_test_clips": 132271,
+    "reported_activity_detection_clips": 416900,
+    "collector_disjoint_split_verified": false,
+    "supplied_option_contract_frozen": false
+  },
+  "license_and_consent": {
+    "published_license": "CC-BY-4.0",
+    "publisher_says_subjects_consented_to_public_sharing_for": "advancing computer vision research",
+    "product_model_development_scope": "REVIEW_REQUIRED"
+  },
+  "storage_preflight": {
+    "c_free_bytes_at_inspection": 0,
+    "d_free_bytes_at_inspection": 236098232320,
+    "train_clip_archive_bytes": 308736485473,
+    "train_padded_archive_bytes": 414871950280,
+    "objects_listed_under_train_prefix": [
+      {
+        "key": "train/cap_classification_clip.tar.gz",
+        "bytes": 308736485473,
+        "etag": "ca39e49a488d8601f0ddbde089d258b2-9202",
+        "etag_is_sha256": false
+      },
+      {
+        "key": "train/cap_classification_pad.tar.gz",
+        "bytes": 414871950280,
+        "etag": "c07c2115dd5eb4b2aa58d0c0ff6d9092-6183",
+        "etag_is_sha256": false
+      }
+    ],
+    "range_support": true,
+    "per_example_shards_listed": false,
+    "downloaded": false
+  },
+  "data_access": {
+    "read": [
+      "official project page",
+      "official visym/cap repository README",
+      "WACV 2023 paper",
+      "S3 HEAD metadata for the two train archive objects",
+      "S3 bucket listing limited to train/ object keys"
+    ],
+    "not_read": [
+      "training/validation archive payload",
+      "media",
+      "annotation payload",
+      "sequestered test labels",
+      "sealed audit"
+    ],
+    "model_or_gpu_used": false
+  },
+  "next_gates": [
+    "resolve consent scope for product-model development",
+    "provide enough local storage or a supported smaller acquisition unit",
+    "verify collector/subject and source group fields from the exact archive manifest",
+    "freeze an untouched collector-disjoint supplied-option development split before fitting"
+  ],
+  "primary_sources": [
+    "https://visym.github.io/cap/",
+    "https://github.com/visym/cap/tree/8a04fd865667cd80c661e552e260ea0de8ab41d5",
+    "https://openaccess.thecvf.com/content/WACV2023/papers/Byrne_Fine-Grained_Activities_of_People_Worldwide_WACV_2023_paper.pdf",
+    "https://consented-activities-of-people.s3.us-west-2.amazonaws.com/train/cap_classification_clip.tar.gz",
+    "https://consented-activities-of-people.s3.us-west-2.amazonaws.com/train/cap_classification_pad.tar.gz"
+  ]
+}

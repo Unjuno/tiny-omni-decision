@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "dataset": "Open Images V7 human image-level labels joined to official train image metadata",
+  "seed": 17,
+  "split_policy": "SHA256(seed:AuthorProfileURL) mod 5; hold out 20% of author groups from train metadata; exclude authors also present in official validation metadata",
+  "input_files": {
+    "train_metadata": {
+      "path": "C:\\CodexArtifacts\\open-images-v7-metadata-audit-20261201-attempt-01\\train-images-boxable-with-rotation.csv",
+      "bytes": 638407721,
+      "sha256": "05F3D68DBBB03728D1A37E51479F4F35C062B871E1A6CAE8C4CEFBE0E0C80ED0"
+    },
+    "official_validation_metadata": {
+      "path": "C:\\CodexArtifacts\\open-images-v7-metadata-audit-20261201-attempt-01\\validation-images-with-rotation.csv",
+      "bytes": 15245485,
+      "sha256": "ED93A0E121FE345EFFDFC7359B848DBC64A1FF6778C8C73563157CB500B33A17"
+    },
+    "human_labels": {
+      "path": "C:\\CodexArtifacts\\open-images-v7-metadata-audit-20261201-attempt-01\\oidv7-train-annotations-human-imagelabels.csv",
+      "bytes": 2735816020,
+      "sha256": "0237E1E4080291B959CEB99484A8F2D723AEEB7D15B2ADF60337F2C027174116"
+    },
+    "class_descriptions": {
+      "path": "C:\\CodexArtifacts\\open-images-v7-metadata-audit-20261201-attempt-01\\oidv7-class-descriptions.csv",
+      "bytes": 501178,
+      "sha256": "84A4373A0EFB7FD6D93FE19B0E7CEB6C1B855C233D13B9B78A9A33655C9FDCE3"
+    }
+  },
+  "metadata": {
+    "train_metadata_rows": 1743042,
+    "train_unique_authors": 77023,
+    "official_validation_metadata_rows": 41620,
+    "official_validation_unique_authors": 17527,
+    "official_train_validation_author_overlap": 16232,
+    "official_train_validation_image_id_overlap": 0,
+    "official_train_validation_original_md5_overlap": 0,
+    "overlapping_authors_excluded_from_candidate_counts": 16232,
+    "train_license_counts": {
+      "https://creativecommons.org/licenses/by/2.0/": 1743042
+    },
+    "train_declared_allowed_license_rows": 1743042,
+    "nonempty_original_md5_rows": 1743042,
+    "train_duplicate_original_md5_groups": 0,
+    "train_rows_in_duplicate_original_md5_groups": 0,
+    "selected_human_binary_label_rows": 5222639,
+    "selected_label_rows_joined_to_train_metadata": 1720235,
+    "selected_image_label_pairs": 1720235,
+    "conflicting_human_vote_pairs_excluded": 0,
+    "image_label_pairs_excluded_for_official_author_overlap": 1314967,
+    "image_label_pairs_excluded_for_duplicate_md5": 0,
+    "image_label_pairs_excluded_for_cross_split_media_identity": 0,
+    "image_label_pairs_excluded_for_license": 0,
+    "eligible_image_label_pairs": 405268,
+    "available_target_classes": 15,
+    "unavailable_requested_class_names": [
+      "ball"
+    ]
+  },
+  "class_counts": {
+    "Apple": {
+      "display_name": "Apple",
+      "train_positive_images": 210,
+      "train_negative_images": 103,
+      "validation_positive_images": 62,
+      "validation_negative_images": 29,
+      "train_positive_authors": 194,
+      "train_negative_authors": 99,
+      "validation_positive_authors": 51,
+      "validation_negative_authors": 28
+    },
+    "Traffic light": {
+      "display_name": "Traffic light",
+      "train_positive_images": 424,
+      "train_negative_images": 183,
+      "validation_positive_images": 100,
+      "validation_negative_images": 44,
+      "train_positive_authors": 351,
+      "train_negative_authors": 173,
+      "validation_positive_authors": 89,
+      "validation_negative_authors": 42
+    },
+    "Bicycle": {
+      "display_name": "Bicycle",
+      "train_positive_images": 4629,
+      "train_negative_images": 3914,
+      "validation_positive_images": 1222,
+      "validation_negative_images": 986,
+      "train_positive_authors": 2423,
+      "train_negative_authors": 2775,
+      "validation_positive_authors": 652,
+      "validation_negative_authors": 702
+    },
+    "Bus": {
+      "display_name": "Bus",
+      "train_positive_images": 1586,
+      "train_negative_images": 1817,
+      "validation_positive_images": 449,
+      "validation_negative_images": 472,
+      "train_positive_authors": 953,
+      "train_negative_authors": 1436,
+      "validation_positive_authors": 227,
+      "validation_negative_authors": 381
+    },
+    "Laptop": {
+      "display_name": "Laptop",
+      "train_positive_images": 3380,
+      "train_negative_images": 3246,
+      "validation_positive_images": 886,
+      "validation_negative_images": 966,
+      "train_positive_authors": 1741,
+      "train_negative_authors": 1929,
+      "validation_positive_authors": 447,
+      "validation_negative_authors": 511
+    },
+    "Person": {
+      "display_name": "Person",
+      "train_positive_images": 167415,
+      "train_negative_images": 5740,
+      "validation_positive_images": 42543,
+      "validation_negative_images": 1582,
+      "train_positive_authors": 31016,
+      "train_negative_authors": 4069,
+      "validation_positive_authors": 7829,
+      "validation_negative_authors": 1086
+    },
+    "Chair": {
+      "display_name": "Chair",
+      "train_positive_images": 9634,
+      "train_negative_images": 1172,
+      "validation_positive_images": 2662,
+      "validation_negative_images": 327,
+      "train_positive_authors": 5133,
+      "train_negative_authors": 1058,
+      "validation_positive_authors": 1353,
+      "validation_negative_authors": 291
+    },
+    "Cat": {
+      "display_name": "Cat",
+      "train_positive_images": 2408,
+      "train_negative_images": 1078,
+      "validation_positive_images": 698,
+      "validation_negative_images": 313,
+      "train_positive_authors": 1519,
+      "train_negative_authors": 931,
+      "validation_positive_authors": 407,
+      "validation_negative_authors": 269
+    },
+    "Bottle": {
+      "display_name": "Bottle",
+      "train_positive_images": 4491,
+      "train_negative_images": 1668,
+      "validation_positive_images": 1114,
+      "validation_negative_images": 421,
+      "train_positive_authors": 2820,
+      "train_negative_authors": 1387,
+      "validation_positive_authors": 749,
+      "validation_negative_authors": 352
+    },
+    "Mobile phone": {
+      "display_name": "Mobile phone",
+      "train_positive_images": 857,
+      "train_negative_images": 161,
+      "validation_positive_images": 203,
+      "validation_negative_images": 48,
+      "train_positive_authors": 630,
+      "train_negative_authors": 147,
+      "validation_positive_authors": 149,
+      "validation_negative_authors": 44
+    },
+    "Tree": {
+      "display_name": "Tree",
+      "train_positive_images": 62177,
+      "train_negative_images": 19357,
+      "validation_positive_images": 15947,
+      "validation_negative_images": 5034,
+      "train_positive_authors": 20589,
+      "train_negative_authors": 10840,
+      "validation_positive_authors": 5204,
+      "validation_negative_authors": 2839
+    },
+    "Truck": {
+      "display_name": "Truck",
+      "train_positive_images": 1168,
+      "train_negative_images": 259,
+      "validation_positive_images": 242,
+      "validation_negative_images": 86,
+      "train_positive_authors": 741,
+      "train_negative_authors": 237,
+      "validation_positive_authors": 206,
+      "validation_negative_authors": 73
+    },
+    "Banana": {
+      "display_name": "Banana",
+      "train_positive_images": 149,
+      "train_negative_images": 114,
+      "validation_positive_images": 45,
+      "validation_negative_images": 33,
+      "train_positive_authors": 140,
+      "train_negative_authors": 107,
+      "validation_positive_authors": 45,
+      "validation_negative_authors": 30
+    },
+    "Dog": {
+      "display_name": "Dog",
+      "train_positive_images": 3619,
+      "train_negative_images": 2719,
+      "validation_positive_images": 995,
+      "validation_negative_images": 739,
+      "train_positive_authors": 2187,
+      "train_negative_authors": 2221,
+      "validation_positive_authors": 630,
+      "validation_negative_authors": 585
+    },
+    "Car": {
+      "display_name": "Car",
+      "train_positive_images": 12655,
+      "train_negative_images": 5869,
+      "validation_positive_images": 3249,
+      "validation_negative_images": 1569,
+      "train_positive_authors": 6703,
+      "train_negative_authors": 3760,
+      "validation_positive_authors": 1707,
+      "validation_negative_authors": 957
+    }
+  },
+  "limitations": [
+    "Publisher metadata does not warrant each image's license; image rights remain unverified, so this audit does not admit media for model training.",
+    "No image pixels, official validation labels, publisher test files, or sealed-audit data were accessed.",
+    "Missing labels are not treated as negatives; only explicit human confidence 0/1 votes are counted.",
+    "OriginalMD5 checks exact publisher-provided hashes only; perceptual/normalized content overlap is not checked.",
+    "Image-level presence labels support only a narrow class-presence Decision task, not general visual reasoning or multimodal fusion.",
+    "The 15 available class names were selected for a metadata volume screen; no model accuracy or task quality is inferred."
+  ]
+}

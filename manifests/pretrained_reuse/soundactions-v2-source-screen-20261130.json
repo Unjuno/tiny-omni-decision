@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "dataset": "365 Sound Actions",
+  "status": "NARROW_AV_DEVELOPMENT_CANDIDATE_NOT_PRODUCT_ADMITTED",
+  "source": {
+    "publisher": "fourMs Lab, University of Oslo",
+    "record_id": "23971067",
+    "version": 2,
+    "doi": "10.5281/zenodo.23971067",
+    "record_url": "https://zenodo.org/records/23971067",
+    "dataset_license": "CC BY 4.0",
+    "source_paper_doi": "10.5334/tismir.223"
+  },
+  "scope": {
+    "items": 365,
+    "modalities": ["audio", "video"],
+    "recordists": 1,
+    "human_raters_per_item": 3,
+    "publisher_test_split": false,
+    "prior_public_model_selection_on_all_items": true,
+    "media_downloaded": false,
+    "sealed_audit_accessed": false
+  },
+  "labels": {
+    "majority_counts": {
+      "impulsive": 126,
+      "iterative": 125,
+      "sustained": 83,
+      "no_majority_unknown": 31
+    },
+    "maximum_rater_agreement_counts": {
+      "one_of_three": 31,
+      "two_of_three": 176,
+      "three_of_three": 158
+    },
+    "non_abstaining_votes_per_item": {
+      "two": 6,
+      "three": 359
+    },
+    "publisher_free_marginal_kappa": 0.46,
+    "corrected_master_mismatches": 0,
+    "overview_mismatches": 0,
+    "correction_log_changed_cells": 39,
+    "correction_log_changed_items": 35
+  },
+  "media_archives": {
+    "audio": {
+      "file": "sound-actions-audio.zip",
+      "bytes": 325905634,
+      "publisher_md5": "61a43a32e1ea8a69399a82ef7e25bcec",
+      "range_probe_http_statuses": [403, 403, 403]
+    },
+    "video": {
+      "file": "sound-actions-video.zip",
+      "bytes": 1877548445,
+      "publisher_md5": "300fd4c64d367482bbbff59ab6b1d1ca",
+      "range_probe_http_statuses": [403, 403, 403]
+    }
+  },
+  "local_metadata_inputs": {
+    "README.md": {
+      "bytes": 8194,
+      "publisher_md5": "6886ef72a0aab72fa3d8ce5bd6bcbf7c",
+      "sha256": "9aa763e114d398f87bf16e5c3df0738f3fdcb6c53f863b710ee22be1496b1c94"
+    },
+    "overview.csv": {
+      "bytes": 126126,
+      "publisher_md5": "fed6e4f1812670e5fdc9210134203742",
+      "sha256": "6e1307f24b696ef8079374db1f4102dbf1b1028a1024d0b714316dbc919a2de5"
+    },
+    "statistics.json": {
+      "bytes": 857,
+      "publisher_md5": "d4cc8259c3de50c074c91282a1fcd95d",
+      "sha256": "1e01d6285f449b8306735379d3ec7eeb51262b6cbbddc110eca87542139b06d0"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 118025,
+      "publisher_md5": "e2b91979b1bdcbdba9dbf8a06a53d1ca",
+      "sha256": "9648b000cfff5e9295ec59ae39346486e68362733d9fe89cfbd68e1d94bffec0"
+    },
+    "LICENSE.txt": {
+      "bytes": 345,
+      "publisher_md5": "106cd200a98097687f0bb834bf3ad1d0",
+      "sha256": "c517ddfa462d4ee86c5f5ddc13ebfd3476c8e881f83558e7b1d4bf19ea99ae63"
+    },
+    "sound-actions-labels.zip": {
+      "bytes": 58315,
+      "publisher_md5": "b60d7f2e82e3791dc23880841ba3dfef",
+      "sha256": "c08d18a856c3ef10879e7a7c4b6b95d5ddc05f1f878670ee309013440e4ad601"
+    },
+    "label_audit_attempt": 3,
+    "label_audit_json": "D:\\CodexArtifacts\\pretrained-reuse-r2\\soundactions-source-screen-20261130-attempt-03\\label-audit-attempt-03.json",
+    "label_audit_json_sha256": "572ae477867aca920aa14cba423b3dc5bd39b68c487fab6d7e8e1d1197080f78"
+  },
+  "decision": "Do not treat this single-recordist, 365-item public benchmark as blind or as evidence of 95-98% general multimodal decision quality. Preserve the raw three-rater soft labels and re-evaluate only with matched audio-only, video-only, fused, missing, and shuffled controls if official media become obtainable."
+}

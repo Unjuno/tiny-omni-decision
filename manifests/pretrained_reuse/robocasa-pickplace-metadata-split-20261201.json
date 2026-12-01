@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "purpose": "R2 data-quality gate for a candidate frozen-feature Decision probe; no model training or validation-label access",
+  "source": {
+    "repository": "robocasa/robocasa",
+    "revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+    "catalog_sha256": "531440a2ba57f0e98f7816936245b965ae94cf90db69f5f9b58e3e897e0f6232",
+    "license_note": "Pinned upstream README declares dataset/assets CC BY 4.0; third-party asset provenance remains unresolved",
+    "download_scope": "pretrain-human archives only; no target-human archive acquired or accessed"
+  },
+  "archives": [
+    {
+      "task": "PickPlaceCounterToStove",
+      "registry_path": "v1.0/pretrain/atomic/PickPlaceCounterToStove/20250819",
+      "bytes": 101468160,
+      "sha256": "9ca2f9e95a73382711273f885c496011e30629c2c4ee23f29168811b866ef74a"
+    },
+    {
+      "task": "PickPlaceDrawerToCounter",
+      "registry_path": "v1.0/pretrain/atomic/PickPlaceDrawerToCounter/20250820",
+      "bytes": 135424000,
+      "sha256": "04346aaa9030d86114d097f420240bc6df5e8e606bd01042aa81f433a86bbb49"
+    },
+    {
+      "task": "PickPlaceSinkToCounter",
+      "registry_path": "v1.0/pretrain/atomic/PickPlaceSinkToCounter/20250819",
+      "bytes": 99624960,
+      "sha256": "aa209b91e822c69918199b5ed0aefe922a26c5a605493f7783c2396c9a2074d0"
+    },
+    {
+      "task": "PickPlaceToasterToCounter",
+      "registry_path": "v1.0/pretrain/atomic/PickPlaceToasterToCounter/20250819",
+      "bytes": 107131392,
+      "sha256": "4cfdfe0b676a0262e95b8958b9915b562cc86416b0d71000f0166ca062120ce2"
+    }
+  ],
+  "audit": {
+    "external_output": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-pickplace-cross-task-pretrain-20261201-attempt-02\\pretrain-data-audit-v4-stratified.json",
+    "output_sha256": "f45f79bba459e8f39a657561ddbe50290c8d7c42de5660560808ed32f2bc29c9",
+    "seed": 17,
+    "validation_fraction": 0.5,
+    "split_policy": "seeded-greedy-task-instruction-stratification-by-layout-style-group-v1",
+    "split_manifest_sha256": "744a06d9f73d0a60d3c6e3db370e6d637d414cf8c97c65cf85d5fab636985f05",
+    "episodes": 424,
+    "unique_layout_style_groups": 396,
+    "train_groups": 198,
+    "validation_groups": 198,
+    "cross_task_groups_kept_intact": 19,
+    "unique_video_stream_hashes": 1272,
+    "validation_action_state_labels_read": false,
+    "model_loaded": false,
+    "training_performed": false
+  },
+  "train_only_support": {
+    "samples_at_1hz": 1841,
+    "per_task": {
+      "PickPlaceCounterToStove": {"episodes_train": 59, "episodes_validation": 49, "instruction_types_train": 26, "instruction_types_validation": 25, "instruction_types_shared": 24, "train_samples_1hz": 452, "gripper_close_positive_fraction": 0.5642, "gripper_close_negative_fraction": 0.4358},
+      "PickPlaceDrawerToCounter": {"episodes_train": 51, "episodes_validation": 52, "instruction_types_train": 9, "instruction_types_validation": 9, "instruction_types_shared": 9, "train_samples_1hz": 608, "gripper_close_positive_fraction": 0.352, "gripper_close_negative_fraction": 0.648},
+      "PickPlaceSinkToCounter": {"episodes_train": 59, "episodes_validation": 49, "instruction_types_train": 31, "instruction_types_validation": 28, "instruction_types_shared": 27, "train_samples_1hz": 497, "gripper_close_positive_fraction": 0.5835, "gripper_close_negative_fraction": 0.4165},
+      "PickPlaceToasterToCounter": {"episodes_train": 30, "episodes_validation": 75, "instruction_types_train": 1, "instruction_types_validation": 1, "instruction_types_shared": 1, "train_samples_1hz": 284, "gripper_close_positive_fraction": 0.6338, "gripper_close_negative_fraction": 0.3662}
+    }
+  },
+  "limitations": [
+    "Rare instruction types represented by one scene group cannot be present in both splits without violating group integrity.",
+    "ToasterToCounter has a single instruction string and cannot measure language grounding or prompt generalization.",
+    "Action sign labels are demonstrated gripper commands, not task success labels.",
+    "The source has no audio and cannot support Omni or four-modality claims.",
+    "Third-party asset provenance remains unresolved."
+  ]
+}

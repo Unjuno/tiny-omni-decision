@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "status": "PROMISING_SOURCE_LEAD_NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION",
+  "source": {
+    "name": "PASTIS-R",
+    "zenodo_record": "https://zenodo.org/records/5735646",
+    "doi": "10.5281/zenodo.5735646",
+    "version": "1",
+    "authors_repository": "https://github.com/VSainteuf/pastis-benchmark",
+    "authors_repository_revision": "43a0eceb9f40a6e6b0863b1a591407877812efcc",
+    "license": "CC BY 4.0",
+    "archive": {
+      "name": "PASTIS-R.zip",
+      "size_bytes": 53695489854,
+      "publisher_md5": "4887513d6c2d2b07fa935d325bd53e09",
+      "full_archive_hash_verified": false
+    },
+    "author_reported": {
+      "patches": 2433,
+      "parcels": 124422,
+      "crop_types": 18,
+      "regions_or_sentinel_tiles": 4,
+      "official_folds": 5,
+      "sentinel2_acquisitions_per_patch_min": 38,
+      "sentinel2_acquisitions_per_patch_max": 61,
+      "sentinel1_acquisitions_per_orbit_approx": 70,
+      "targets": ["crop_class", "parcel_instance_or_boundary"]
+    }
+  },
+  "split_risk": {
+    "official_folds_include_all_regions": true,
+    "adjacent_patches_separated_across_official_folds": true,
+    "official_folds_prove_region_ood": false,
+    "top_level_geographic_groups": 4,
+    "region_level_uncertainty_power": "insufficient_to_assume; report each region"
+  },
+  "retrieval": {
+    "metadata_api_read": true,
+    "bounded_local_header_probes": {
+      "successful_ranges": ["0-29", "0-70", "71-100", "101-149", "150-179", "150-240"],
+      "first_member_name": "PASTIS-R/DATA_S2/S2_30000.npy",
+      "member_payload_requested": false,
+      "successful_response_bytes_total": 301,
+      "unique_zip_bytes_received": 241,
+      "local_file_written": false,
+      "intermediate_range_180_240": {
+        "status": 500,
+        "error_body_bytes": 228,
+        "zip_payload": false
+      }
+    },
+    "single_byte_range": {
+      "status": 206,
+      "content_range": "bytes 0-0/53695489854",
+      "payload_bytes_received": 1,
+      "payload_bytes_written": 0
+    },
+    "zip_central_directory_range": {
+      "status": 500,
+      "payload_bytes_retained": 0
+    },
+    "direct_22_byte_end_range": {
+      "result": "read_timeout_after_15_seconds",
+      "payload_bytes_retained": 0
+    },
+    "dataset_archive_downloaded": false,
+    "metadata_geojson_downloaded": false,
+    "images_or_masks_read": false,
+    "target_labels_read": false,
+    "test_or_sealed_data_read": false,
+    "model_or_gpu_used": false,
+    "paid_compute_used": false
+  },
+  "rejected_alternative": {
+    "name": "PASTIS-HD Hugging Face copy",
+    "revision": "ff4c6267c31028ed11c12a24f2497742413db10a",
+    "card_url": "https://huggingface.co/datasets/nextav/PASTIS-HD/tree/ff4c6267c31028ed11c12a24f2497742413db10a",
+    "card_claim": "Expanded PASTIS/PASTIS-R release; repository card reserves all dataset-repository IP to NextAV",
+    "metadata_or_data_files_accessed": false,
+    "reason_rejected": "Does not establish that its metadata copy is covered by the original PASTIS-R Zenodo CC BY 4.0 grant; do not use as a substitute for official metadata."
+  },
+  "disposition": {
+    "fit_admitted": false,
+    "quality_selection_admitted": false,
+    "reason": "The location metadata could not yet be obtained from the pinned official archive; group independence, actual spatial coverage and per-region label support are not measured.",
+    "next_gate": "Obtain and hash only publisher-approved metadata.geojson; audit patch identity, tile/fold support, spatial separation and sensor date alignment without opening labels; then construct a spatially held-out task split."
+  },
+  "report": "docs/pretrained_reuse/R2_PASTIS_R_SOURCE_GATE_20261202.md"
+}

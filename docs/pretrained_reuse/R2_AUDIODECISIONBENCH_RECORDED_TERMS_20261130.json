@@ -1,0 +1,65 @@
+{
+  "allowed_recorded_audio_and_annotation_terms": [
+    "CC0",
+    "CC BY 3.0",
+    "CC BY 4.0"
+  ],
+  "audio_asset_chain_metadata_after_closure": {
+    "unique_asset_and_parent_count": 309,
+    "with_creator_or_track_credit_metadata": 83,
+    "with_original_recording_id": 309,
+    "with_upstream_source_url": 259
+  },
+  "audio_asset_trace_sha256": "6c6106241b432432ece28bb6816dacacb0cae55c0c71572722aa5133ee6f5fe0",
+  "audio_assets_metadata_total": 478,
+  "audio_payload_read": false,
+  "audit_type": "metadata_only_recorded_license_term_complete_contrast_group_screen",
+  "auditor_source_sha256": "787492513a2cba3068ec726b890d2e28e0a4bd814ce72ef22ed67bfded62d0de",
+  "contrast_groups_total": 181,
+  "contrast_groups_whose_recorded_terms_all_match_allowlist": 83,
+  "contrast_groups_with_any_nonwhitelisted_or_unknown_recorded_terms": 98,
+  "dataset_revision": "18925e0c3f3584ec6ce9dee33e42b7112bf2617e",
+  "decision_answers_read": false,
+  "decision_ids_or_asset_ids_written": false,
+  "decision_trace_sha256": "4b2c2fc262493e9405fb742c238a1a375a6b845f8c7d2b58e18c2023a7fd3366",
+  "decisions_after_complete_contrast_group_closure": 1416,
+  "distinct_independent_evidence_ids_after_closure": 309,
+  "license_registry_sha256": "651d859236a84e63e35c0d23c333898497b3c6b9b1570c15288e523585cf32ab",
+  "mapping_of_independent_evidence_id_to_benchmark_component_id_verified": false,
+  "metadata_receipt_sha256": "462f6c30f1deb9d9618835d75144094bb8501361b1fe9af053f95eac606bd98a",
+  "model_or_predictions_read": false,
+  "public_decisions_total": 1989,
+  "row_recorded_term_classes_before_group_closure": {
+    "excluded_restrictive_or_sharealike": 394,
+    "excluded_restrictive_or_sharealike+nonstandard_or_unresolved": 18,
+    "nonstandard_or_unresolved": 161,
+    "recorded_terms_match_allowlist": 1416
+  },
+  "schema_version": 1,
+  "source_counts_after_group_closure": {
+    "FLEURS": 205,
+    "RealDESED": 927,
+    "Speech Commands": 42,
+    "VCTK": 242
+  },
+  "task_family_counts_after_group_closure": {
+    "audio_internal_first_half": 192,
+    "audio_internal_increase_across_halves": 120,
+    "audio_internal_later_share": 90,
+    "audio_internal_second_half": 135,
+    "audio_internal_total_after_both": 135,
+    "cooccurrence": 13,
+    "event_count": 32,
+    "event_presence": 24,
+    "language": 56,
+    "missing_window_evidence": 14,
+    "multi_event_relation": 28,
+    "overlap_duration": 28,
+    "query_selected_relation": 16,
+    "spoken_content": 433,
+    "temporal": 34,
+    "window_overlap_subtraction_policy": 14,
+    "windowed_count": 27,
+    "windowed_duration": 25
+  }
+}

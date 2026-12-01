@@ -1,0 +1,51 @@
+{
+  "format": "bridgedata_tfds_pinned_recheck_v1",
+  "recorded_at": "2026-12-02",
+  "status": "NOT_ADMITTED_FOR_GROUPED_EVALUATION_METADATA_AND_CODE_ONLY",
+  "source": {
+    "name": "BridgeData V2",
+    "official_project_url": "https://rail-berkeley.github.io/bridgedata/",
+    "official_code_url": "https://github.com/rail-berkeley/bridge_data_v2",
+    "official_code_revision": "bc60a35b701a12021c8c95e9d8601274d3acd928",
+    "dataset_license": "CC BY 4.0 per official project page; preserve attribution",
+    "builder_url": "https://github.com/kpertsch/bridge_rlds_builder/blob/f0d16c5a8384c1476aa1c274a9aef3a5f76cbada/bridge_dataset/bridge_dataset_dataset_builder.py",
+    "builder_revision": "f0d16c5a8384c1476aa1c274a9aef3a5f76cbada",
+    "builder_code_license": "MIT",
+    "raw_converter_revision": "bc60a35b701a12021c8c95e9d8601274d3acd928",
+    "raw_converter_sha256": "66b0320a8de7e2b1ee6121f6dd4e92438d50134bd2e3c9d070190c67d2610079",
+    "tfds_release": "bridge_dataset/1.0.0"
+  },
+  "tfds_metadata": {
+    "train_examples": 53192,
+    "train_shards": 1024,
+    "train_bytes": 117084911456,
+    "validation_examples": 6872,
+    "validation_shards": 128,
+    "validation_bytes": 15401054101,
+    "total_examples": 60064,
+    "total_bytes": 132485965557,
+    "project_page_reported_examples": 60096,
+    "count_difference_unknown": 32,
+    "dataset_info_sha256": "977f2efb2a4be1d839b0b67b9cae8f2007568a1da689ad170f1b72846dc54653",
+    "features_sha256": "b1b139dc3d48bc71b1f01552f6ad267fc35527cb756dbea4b089a44d6d128c4f"
+  },
+  "quality_gates": {
+    "episode_identity": "file_path plus episode_id; episode_id alone is not unique",
+    "published_split_mechanism": "raw converter randomly shuffles trajectories within each dated collection attempt and partitions by train_ratio before writing train/out.npy and val/out.npy under the same parent; session-group leakage is confirmed by code",
+    "session_group_disjoint": false,
+    "action_state_schema": "declared shape 7 conflicts with descriptions listing 10 scalar components",
+    "reward_semantics": "1 only on final demonstration step; not independently adjudicated success",
+    "media_overlap_audit": false,
+    "fit_admitted": false,
+    "quality_selection_admitted": false
+  },
+  "access": {
+    "local_metadata_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/bridgedata-v2-source-metadata-audit-20261202-attempt-01",
+    "tfrecord_or_media_downloaded": false,
+    "annotations_or_labels_loaded": false,
+    "model_or_gpu_used": false,
+    "paid_compute_used": false,
+    "free_disk_bytes_at_audit": 231606145024
+  },
+  "report": "docs/pretrained_reuse/R2_BRIDGEDATA_TFDS_PINNED_RECHECK_20261202.md"
+}

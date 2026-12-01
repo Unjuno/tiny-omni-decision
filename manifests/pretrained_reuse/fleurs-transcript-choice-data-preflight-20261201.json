@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "status": "complete_data_preflight",
+  "experiment_id": "fleurs-en-us-four-choice-transcript-match-v0",
+  "dataset": "google/fleurs",
+  "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "seed": 17,
+  "task": {
+    "question": "Which exact transcript matches the spoken audio?",
+    "option_count": 4,
+    "conditions": ["random", "phoneme_lexical_length_hard"],
+    "audio_required_by_task_definition": true,
+    "speaker_identity_in_tsv": false
+  },
+  "integrity": {
+    "train_tsv_sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+    "dev_tsv_sha256": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec",
+    "train_audio_receipt_sha256": "7053b3a191be357a0cb34f33721c78e00ea41988bb798791eeed2494d650d89c",
+    "dev_audio_receipt_sha256": "4ef8a9a702ffd539e247157e58f84df42cc072151b9900b24dda95f6525fce50",
+    "cmudict_revision": "cmusphinx/cmudict@74790861f652b15e4ac49015a90074ad62a27690",
+    "cmudict_sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "cmudict_license_sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+    "external_manifest_path": "C:/CodexArtifacts/pretrained-reuse-r2-active/fleurs-transcript-choice-preflight-20261201-attempt-04/manifest.json",
+    "external_manifest_sha256": "941b15822d2cef027a85d36ea89232a4c6fd51b3afb290c59048f3638fc34105",
+    "canonical_manifest_sha256": "543355c31a8b85b75002eae7129ebb5c2a1919206843f9eee754766a023d8c4e"
+  },
+  "split_counts": {
+    "train": {
+      "source_sentence_groups": 1476,
+      "cmudict_covered_groups": 1063,
+      "eligible_groups": 1051,
+      "eligible_recordings": 1845,
+      "excluded_uncovered_transcript_groups": 413,
+      "excluded_insufficient_hard_negative_groups": 12,
+      "correct_option_positions_by_group": {
+        "0": 263,
+        "1": 263,
+        "2": 263,
+        "3": 262
+      }
+    },
+    "dev": {
+      "source_sentence_groups": 150,
+      "cmudict_covered_groups": 120,
+      "eligible_groups": 119,
+      "eligible_recordings": 313,
+      "excluded_uncovered_transcript_groups": 30,
+      "excluded_insufficient_hard_negative_groups": 1,
+      "correct_option_positions_by_group": {
+        "0": 30,
+        "1": 30,
+        "2": 30,
+        "3": 29
+      }
+    }
+  },
+  "dev_hardness_means": {
+    "random": {
+      "phoneme_similarity": 0.243101,
+      "phoneme_bigram_dice": 0.294889,
+      "vocabulary_jaccard": 0.049739,
+      "word_count_delta": 7.030812,
+      "character_length_ratio": 0.723917
+    },
+    "phoneme_lexical_length_hard": {
+      "phoneme_similarity": 0.370951,
+      "phoneme_bigram_dice": 0.346808,
+      "vocabulary_jaccard": 0.077614,
+      "word_count_delta": 0.680672,
+      "character_length_ratio": 0.899235
+    }
+  },
+  "dev_metadata_only_expected_accuracy": {
+    "chance": 0.25,
+    "random": {
+      "longest_word_count": 0.271709,
+      "shortest_word_count": 0.254902,
+      "longest_character_length": 0.256303,
+      "shortest_character_length": 0.260504,
+      "closest_to_median_word_count": 0.194678
+    },
+    "phoneme_lexical_length_hard": {
+      "longest_word_count": 0.126751,
+      "shortest_word_count": 0.14916,
+      "longest_character_length": 0.235294,
+      "shortest_character_length": 0.168067,
+      "closest_to_median_word_count": 0.37465
+    }
+  },
+  "disposition": {
+    "small_path_a_development_fit_admissible": true,
+    "multi_output_shared_latent_justified": false,
+    "dev_is_blind_or_sealed": false,
+    "test_split_read_or_downloaded": false,
+    "sealed_audit_read": false,
+    "model_training_or_inference_performed": false,
+    "limitations": [
+      "Only 119 eligible dev sentence groups remain.",
+      "CMUdict coverage excludes 413 train and 30 dev sentence groups.",
+      "A median-word-count heuristic reaches 37.5% on the hard dev set.",
+      "Speaker identity is absent and publisher speaker-disjointness is not independently verifiable.",
+      "This single audio-text task cannot validate multiple independent output losses or world representation quality."
+    ]
+  },
+  "builder_sha256": "cadeb86d28bc631035f55c7add45c66ff498cc1adae36f56615213aa32492d3e",
+  "test_sha256": "dc435df09981f316bf4070f1a9cee5963d44bfa13a3c9935d09ca142fded24a6",
+  "tests": "3 passed",
+  "ruff": "passed",
+  "compute": {
+    "device": "CPU",
+    "wall_seconds_approx": 70,
+    "cloud_cost_usd": 0
+  }
+}

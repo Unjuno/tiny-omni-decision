@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "review_only_not_admitted_for_multi_output_fit",
+  "source": {
+    "dataset_id": "CLEVRER-Humans",
+    "zenodo_record": "7250812",
+    "zenodo_version": 1,
+    "license": "CC0",
+    "split": "train_question.json",
+    "file_hashes": {
+      "README.md": {
+        "bytes": 2292,
+        "md5": "b4d9c112e44609199569207fd4f471e1",
+        "sha256": "be16fa42306a147f67738dc556d8b58f89a4d2203d60fd6a9a2d57f9ec3228cc"
+      },
+      "train_question.json": {
+        "bytes": 310639,
+        "md5": "98dc276c3599fee91c2eedcbe768d393",
+        "sha256": "c6382723e6356aec826a31f5de2bf6858afda50191fb1d70e2b1c58400719d1c"
+      },
+      "train_ceg_data.p": {
+        "bytes": 1227761,
+        "md5": "64cb2de14665517108652e1949c9c8ba",
+        "sha256": "c63fa1560090d7a5a072cb33da99e5758679c9ce0ccf88ea39f959534e1d21b3",
+        "downloaded": true,
+        "parsed_or_unpickled": false
+      },
+      "causal_cloze.json": {
+        "bytes": 253367,
+        "md5": "4067f838c2db935fdfe6663cbb004adf",
+        "sha256": "260635454d189cc22e59d9da9de8bcc2d58b03b0a9e11940b1cb8b40aeb04d6a",
+        "split_scope": "UNKNOWN",
+        "excluded_from_analysis": true,
+        "accidentally_emitted_once_during_format_check": true
+      }
+    }
+  },
+  "train_question_audit": {
+    "unique_scenes": 535,
+    "question_count": 1197,
+    "question_types": {
+      "explanatory": 1197
+    },
+    "choices_per_question": {
+      "1": 1197
+    },
+    "candidate_label_count": {
+      "correct": 618,
+      "wrong": 579
+    },
+    "duplicate_scene_question_ids": 0,
+    "repeated_normalized_question_keys": 232,
+    "extra_rows_from_repeated_questions": 448,
+    "repeated_normalized_question_candidate_keys": 11,
+    "conflicting_labels_for_repeated_pairs": 0,
+    "repeated_candidate_phrases_across_scenes": 191
+  },
+  "prior_exposure": {
+    "known_scene_overlap_with_scanned_train_manifests": 396,
+    "not_found_in_scanned_manifests_candidate_scenes": 139,
+    "candidate_pool_certified_unused": false,
+    "reason": "Existing inventory explicitly calls unseen counts an upper bound; historical receipts were not audited."
+  },
+  "experiment_decision": {
+    "model_fit_run": false,
+    "validation_used": false,
+    "sealed_audit_opened": false,
+    "gpu_used": false,
+    "eligible_for_multi_output_branch_comparison": false,
+    "possible_future_use": "Single explanatory binary Decision readout only after source exposure and scene-group split review."
+  }
+}

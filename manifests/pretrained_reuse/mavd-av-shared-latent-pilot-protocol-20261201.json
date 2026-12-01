@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "protocol_fixed; no_real_model_fit_yet",
+  "source_task_manifest": "manifests/pretrained_reuse/mavd-av-decision-task-support-20261201.json",
+  "annotation_quality_manifest": "manifests/pretrained_reuse/mavd-temporal-alignment-quality-20261201.json",
+  "seed": 17,
+  "outer_split": "four physical sites; leave one site out",
+  "selection_rule": "fixed final epoch 100; no held-out checkpoint selection",
+  "variants": [
+    "audio_only_binary_decision",
+    "video_only_binary_decision",
+    "joint_cross_attention_gru_decision_loss",
+    "joint_cross_attention_gru_with_audio_video_auxiliary_losses"
+  ],
+  "auxiliary_loss_weights": {
+    "decision": 1.0,
+    "audio": 0.5,
+    "video": 0.5
+  },
+  "audio_encoder": {
+    "revision": "MIT/ast-finetuned-audioset-10-10-0.4593@f826b80d28226b62986cc218e5cec390b1096902",
+    "weights_sha256": "ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d",
+    "trainable": false,
+    "parameters": 86594063
+  },
+  "video_encoder": {
+    "revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "trainable": false,
+    "parameters": 22056576
+  },
+  "feature_sequence": {
+    "steps": 10,
+    "seconds_per_step": 1,
+    "audio": "AST patch grid mean pooled over frequency and then temporal bins",
+    "video": "DINOv2 CLS feature at nearest frame to each one-second bin center"
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "class_weighting": "none; unweighted BCE and per-candidate imbalance metrics",
+    "early_stopping": false,
+    "feature_normalization": "training-site clips only"
+  },
+  "metrics": [
+    "per-candidate accuracy",
+    "per-candidate balanced accuracy",
+    "per-candidate positive recall",
+    "per-candidate NLL",
+    "per-candidate Brier",
+    "per-candidate top-label ECE",
+    "per-site metrics",
+    "macro candidate accuracy and NLL",
+    "training metrics and train-validation gaps",
+    "shared task gradient norms and pairwise cosines on fixed training minibatch",
+    "audio/video held-out feature reassignment controls"
+  ],
+  "blind_evaluation": false,
+  "limitations": [
+    "only four physical recording sites",
+    "Urbansas annotation overlap with original MAVD test sources is unknown",
+    "same class presence does not mean the same physical vehicle instance",
+    "development CV does not establish general multimodal decision quality"
+  ],
+  "extractor": "scripts/pretrained_reuse/extract_mavd_av_frozen_features.py",
+  "fit_script": "scripts/pretrained_reuse/fit_mavd_av_shared_latent.py",
+  "protocol": "docs/pretrained_reuse/R2_MAVD_SHARED_LATENT_PILOT_PROTOCOL_20261201.md"
+}

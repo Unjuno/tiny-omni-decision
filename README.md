@@ -1,5 +1,67 @@
 # Tiny Omni Decision
 
+**2026-12-01 audio/video shared-latent pilot:** Four-site development CV on
+540 MAVD clips found 85.79% Accuracy for joint cross-attention/GRU versus
+82.22% audio-only; auxiliary task losses lowered NLL but slightly reduced
+Accuracy and overfit the small site set. Truck positives are only 18/540 and
+original-test overlap is unknown, so this is a narrow data diagnostic, not a
+general Omni result. [Methods, data correction and metrics](docs/pretrained_reuse/R2_MAVD_SHARED_LATENT_PILOT_RESULTS_20261201.md).
+
+**2026-12-01 LibriSpeech train-clean-100 Path A:** A pinned, speaker-disjoint
+audio/text transcript-choice task reached 96.13% random-distractor and 92.21%
+hard-distractor validation Accuracy with a 344k-parameter scorer over frozen
+Whisper/MiniLM features. Zeroing audio reduced accuracy to 26–29%, while the
+training curve showed post-epoch-11 overfit. This is read-audiobook transcript
+matching only; it does not qualify the other modalities or the multi-output
+world-model idea. [Protocol, metrics, curves, hashes and limits](docs/pretrained_reuse/R2_LIBRISPEECH_TRAIN_CLEAN100_PATHA_20261201.md).
+
+**2026-12-01 Japanese text Path A data correction:** A frozen Japanese-BERT
+CLS readout scored 70.13% Accuracy / 0.5952 NLL on a train-only grouped split,
+versus 53.45% / 0.6908 for the same-split majority prior. The earlier split was
+invalidated after odd-offset near-duplicate rows crossed folds; the replacement
+groups heuristic text neighbors and has zero matches in an independent
+cross-fold screen at the declared threshold. This remains a narrow text task
+with unknown source-pair provenance, not general or multimodal quality.
+[Data audit and Path A result](docs/pretrained_reuse/R2_JCOMMONSENSE_MORALITY_PATH_A_20261201.md).
+
+**2026-11-30 RoboCasa shared-branch pilot:** A frozen-feature, scene-grouped
+development comparison found shared cross-attention with action/future-state/
+stage outputs better than late fusion on selected validation, but auxiliary
+loss effects versus action-only were mixed and video ablation did not hurt.
+This three-task video+state+instruction action study is not evidence of broad
+multimodal quality. [Results and data limits](docs/pretrained_reuse/R2_ROBOCASA_SHARED_BRANCHES_RESULTS_20261130.md).
+
+**2026-11-30 RoboCasa target-human check:** The two frozen readouts were
+evaluated once on 502 demos / 10 scene-disjoint target kitchens (4,825 windows).
+Action-only MAE was 0.09141; the multi-task arm was 0.10020, and zeroing video
+slightly improved action MAE while zeroing state worsened it. This is one-task
+human-action imitation, not calibrated Decision quality; data validity still
+limits what the architecture result means. [Data audit and full results](docs/pretrained_reuse/R2_ROBOCASA_TARGET_HUMAN_ONE_SHOT_RESULTS_20261130.md).
+
+**2026-11-30 compact Japanese text checkpoint audit:** Light-SPLADE Japanese
+28M passed pinned-weight, tokenizer and CPU-forward checks; Decision quality
+remains unmeasured. It is a candidate, not a selected text scorer.
+[R1 audit and parameter accounting](docs/pretrained_reuse/R1_LIGHT_SPLADE_JAPANESE_28M_RUNTIME_20261130.md).
+
+**2026-11-30 video-data admission:** CAP is a promising consented, CC BY 4.0
+fine-grained action source, but its smallest training archive is 288 GB and
+collector-disjointness is not established in the public metadata. It is not
+admitted for acquisition on the current local storage budget.
+[Source screen](docs/pretrained_reuse/R2_CAP_SOURCE_SCREEN_20261130.md).
+
+**2026-11-30 audio-label quality:** The FSD50K four-tag probe's 95.32% macro
+Accuracy corresponds to 85.19% balanced Accuracy and 72.54% positive recall;
+its negative class means “not annotated,” not verified acoustic absence.
+[Data-quality reconciliation](docs/pretrained_reuse/R2_DATA_QUALITY_PRIORITY_20261130.md).
+
+**2026-11-30 Clotho-AQA label experiment:** Balanced uploader-group CV on
+TRAIN-only records found modestly lower NLL/Brier with soft-vote training, but
+Accuracy uncertainty includes zero; 2:1 Accuracy fell while NLL/Brier changed
+only slightly. Two
+pipeline/split attempts were retained and excluded from the primary estimate.
+This reused development data, not a blind confirmation.
+[Methods and results](docs/pretrained_reuse/R2_CLOTHO_SOFT_VOTE_TRAIN_CV_20261130.md).
+
 **2026-10-25 CoGenT-B one-time audit:** A frozen image+question decision
 probe reached 57.90% Accuracy on 15,000 held-out CLEVR-CoGenT-B images and
 responded measurably to image content versus gray/shuffled controls. Results

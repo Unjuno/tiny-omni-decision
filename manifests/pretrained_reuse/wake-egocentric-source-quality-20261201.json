@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "experiment_id": "wake-egocentric-source-quality-20261201",
+  "status": "CANDIDATE_REVIEW_NOT_ADMITTED_FOR_DECISION_FIT",
+  "screen_date": "2026-12-01",
+  "license": "Apache-2.0",
+  "access": {
+    "readme_and_checksums": true,
+    "episode_summary_metadata": true,
+    "task_metadata": true,
+    "frame_level_parquet": false,
+    "raw_sensor_sequences": false,
+    "video_or_media_opened_or_downloaded": false,
+    "test_or_sealed_audit_accessed": false,
+    "model_fit_or_evaluation": false,
+    "gpu_or_cloud_used": false
+  },
+  "releases": [
+    {
+      "repo_id": "wake-inc/egocentric-100h",
+      "revision": "b4d2fe6bab57e83fce2edb3a1178f0660428057e",
+      "readme_sha256": "503f3be6a4173d385eedfe02ab91f83a2e718f53a85b5b29a08a5aa58ef89c0f",
+      "checksums_sha256": "0f22afbc6efaeccf31a4557bbecc1c5f2d53b9c79d1b7b54bd1361e31958f157",
+      "info_json_sha256": "929ae0d47f66de3a90477d353efcc7864b47a2863a40453bae2bfc33bbc6da8e",
+      "stats_json_sha256": "37558e7db5c080df1a82393231b856caf3ba907b23e9f70cb29594a10055e335",
+      "episodes_parquet_sha256": "332d7ebae087dcb1df2fd99b9418f119fe79dcfe0325f89f1ea9b9cdab08baee",
+      "file_inventory_json_sha256": "b7a79c06c171396c77bde0eeaab519f1ad97a494f84b254dc33e7848813c0622",
+      "episodes": 926,
+      "contributors": 448,
+      "tasks": 160,
+      "frames": 10832086,
+      "duration_hours": 100.3077,
+      "video_bytes": 526659807332,
+      "imu_frames_with_samples": 10659857,
+      "hand_state_frames_with_samples": 0,
+      "task_counts_ge_5": 52,
+      "max_groups_per_task": 57
+    },
+    {
+      "repo_id": "wake-inc/wake-egocentric-10h-sample",
+      "revision": "d768084a6e320c238055294541e02e3df2da5598",
+      "readme_sha256": "329531f1b061123bb1c50c11fe4d37d3ddb7de89fb375ee3cd4be02ca447c6d8",
+      "checksums_sha256": "724277236776e3ea1d792357628e5fbfb0c4347da636d8def155b6f5da9a43ea",
+      "info_json_sha256": "02ac0966b013e7db3d7f841aa637c69e22b937b9dd376e2acaa7865c78790950",
+      "stats_json_sha256": "d99b307dd638e1a65787bfe474395959a85979ddc27a1767df81f5b428309812",
+      "episodes_parquet_sha256": "dee41211eb7ea9199684685723293103ee264734e190224c91cf5925fc2918c7",
+      "file_inventory_json_sha256": "08e4248b53f50d74fec13943684066543e62d92397688541e53fc9be6a772123",
+      "episodes": 242,
+      "contributors": 196,
+      "tasks": 130,
+      "frames": 1102625,
+      "duration_hours": 10.2109,
+      "video_bytes": 54988907290,
+      "imu_frames_with_samples": 1079815,
+      "imu_episodes_with_samples": 240,
+      "estimated_hand_pose_frames": 1061940,
+      "estimated_hand_pose_episodes_with_samples": 242,
+      "task_counts_ge_5": 8,
+      "max_groups_per_task": 9
+    }
+  ],
+  "cross_release_deduplication": {
+    "sample_video_hashes": 242,
+    "exact_media_sha256_matches_in_full_release": 242,
+    "overlap_fraction": 1.0,
+    "sample_contributor_groups_mapped_to_full_release_ids": 196,
+    "sample_and_full_release_contributor_strings_directly_overlap": 0,
+    "count_sample_as_new_media_examples": false
+  },
+  "data_gates": {
+    "participant_group_key_exists": true,
+    "official_group_disjoint_validation_or_test": false,
+    "sample_meets_200_group_floor": false,
+    "any_per_task_1000_example_floor_met": false,
+    "human_verified_action_or_hand_pose_target": false,
+    "audio_present": false,
+    "decision_option_target_present": false,
+    "estimated_hand_pose_must_be_masked_and_reported_as_pseudolabel": true
+  },
+  "disk_and_compute": {
+    "c_free_gib_at_screen": 13.26,
+    "project_free_space_reserve_gib": 2,
+    "sample_video_dataset_gib": 51.2,
+    "full_video_dataset_gib": 490.6,
+    "no_media_retained_locally": true,
+    "no_gpu_or_cloud_compute": true
+  },
+  "external_artifact_root": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\wake-egocentric-100h-source-audit-20261201-attempt-01",
+  "reproduction_check": {
+    "date": "2026-12-01",
+    "result": "exact_json_content_match_to_attempt_01",
+    "artifact_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\wake-egocentric-100h-source-audit-20261201-reproduction-attempt-02\\audit.json",
+    "artifact_sha256": "64B5A61F9B45C2399F4FE44797995BEAAED082E4987D37F214522CB164D4F5F5",
+    "c_free_bytes": 0,
+    "d_free_bytes": 235936522240,
+    "media_downloaded": false,
+    "decision_fit_authorized": false
+  },
+  "report": "docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_SOURCE_QUALITY_20261201.md"
+}

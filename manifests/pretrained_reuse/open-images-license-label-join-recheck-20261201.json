@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "open-images-license-label-join-recheck-20261201",
+  "date": "2026-12-01",
+  "source": {
+    "dataset": "Open Images V7",
+    "train_metadata_revision": "publisher-linked 2018_04 train boxable snapshot",
+    "label_revision": "V7 human image-level labels",
+    "inputs": [
+      {
+        "path": "oidv7-class-descriptions.csv",
+        "bytes": 501178,
+        "sha256": "84A4373A0EFB7FD6D93FE19B0E7CEB6C1B855C233D13B9B78A9A33655C9FDCE3"
+      },
+      {
+        "path": "oidv7-train-annotations-human-imagelabels.csv",
+        "bytes": 2735816020,
+        "sha256": "0237E1E4080291B959CEB99484A8F2D723AEEB7D15B2ADF60337F2C027174116"
+      },
+      {
+        "path": "train-images-boxable-with-rotation.csv",
+        "bytes": 638407721,
+        "sha256": "05F3D68DBBB03728D1A37E51479F4F35C062B871E1A6CAE8C4CEFBE0E0C80ED0"
+      },
+      {
+        "path": "validation-images-with-rotation.csv",
+        "bytes": 15245485,
+        "sha256": "ED93A0E121FE345EFFDFC7359B848DBC64A1FF6778C8C73563157CB500B33A17",
+        "use": "metadata-only author-overlap count; labels not read"
+      }
+    ]
+  },
+  "protocol": {
+    "seed": 17,
+    "author_split": "sha256(seed + ':' + AuthorProfileURL), first 8 digest bytes modulo 5; one residue is internal development",
+    "human_label_sources": ["verification", "crowdsource-verification"],
+    "confidence_values": [0.0, 1.0],
+    "allowed_license_uris_from_current_repository_policy": [
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    ],
+    "media_pixels_read": false,
+    "publisher_validation_labels_read": false,
+    "publisher_test_or_sealed_audit_read": false,
+    "model_or_gpu_used": false
+  },
+  "results": {
+    "train_metadata_rows": 1743042,
+    "train_unique_authors": 77023,
+    "train_license_counts": {
+      "https://creativecommons.org/licenses/by/2.0/": 1743042
+    },
+    "current_policy_eligible_train_metadata_rows": 0,
+    "official_validation_metadata_rows": 41620,
+    "official_validation_unique_authors": 17527,
+    "train_validation_author_overlap": 16232,
+    "train_nonempty_original_md5_rows": 1743042,
+    "repeated_train_original_md5_groups": 0,
+    "explicit_human_binary_label_rows": 58783034,
+    "human_label_rows_joined_to_train_metadata": 21485020,
+    "conflicting_image_class_vote_groups": 0,
+    "policy_eligible_classes": 0
+  },
+  "artifacts": {
+    "source_commit": "383afe7a689eb2a29f90421e72378c0507bb3b77",
+    "script": {
+      "path": "scripts/pretrained_reuse/audit_open_images_train_metadata.py",
+      "sha256": "3C1EF21782479B610FDC92D7AA09D073DC6E0B55063B11AE6C279EBB2523229D"
+    },
+    "test": {
+      "path": "tests/test_audit_open_images_train_metadata.py",
+      "sha256": "4E2DF888AF0148AEF522746BD19FA00E49A2DA1BB834F7C4D1B2B7DD88AA4313",
+      "result": "2 passed"
+    },
+    "ruff": "passed",
+    "audit_output": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/open-images-v7-metadata-audit-20261201-attempt-03/audit.json",
+      "bytes": 1407,
+      "sha256": "E1EB4EA269AE46DE82961CB7BC8A651205A581704B9932D09C5A3A99868275F8"
+    },
+    "original_md5_coverage": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/open-images-v7-metadata-audit-20261201-attempt-03/original-md5-coverage.json",
+      "rows_checked": 1743042,
+      "nonempty_rows": 1743042,
+      "blank_rows": 0,
+      "sha256": "1995D811119DB763330763635901BFCA127190FDB069323071B71FBF8375BD1B"
+    }
+  },
+  "disposition": "not admitted under current source-license gate; task coverage is also too small per the separate same-image four-choice audit",
+  "limitations": [
+    "Publisher image-license metadata is not an independent per-asset rights verification.",
+    "OriginalMD5 checks exact byte-identity only; no image or perceptual duplicate audit was run.",
+    "The author-group holdout is development-only and not a sealed audit."
+  ]
+}

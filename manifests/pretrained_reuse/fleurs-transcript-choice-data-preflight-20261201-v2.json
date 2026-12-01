@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "status": "frozen_data_preflight",
+  "experiment_id": "fleurs-transcript-choice-preflight-20261201-attempt-07",
+  "dataset": "google/fleurs",
+  "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "seed": 17,
+  "manifest_external_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\fleurs-transcript-choice-preflight-20261201-attempt-07\\manifest.json",
+  "manifest_file_sha256": "9c1d215a6ea8c72dd34ed37340a209da430e5037fd911ba39f3c4551539ad68e",
+  "canonical_manifest_sha256": "f25659f37b2b1d8c79011a15cf1c5b7f201a1abaefa6f71a377617e1674ce1b0",
+  "source_hashes": {
+    "train_tsv_sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+    "dev_tsv_sha256": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec",
+    "train_audio_sha256": "5f4491948c2bd29ac00f4b8afae2378f0a1dcdde4041b5cd284a80dff01fa9f5",
+    "dev_audio_sha256": "2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c",
+    "cmudict_revision": "cmusphinx/cmudict@74790861f652b15e4ac49015a90074ad62a27690",
+    "cmudict_sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "cmudict_license_sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a"
+  },
+  "task": {
+    "name": "four_choice_spoken_transcript_matching",
+    "options": 4,
+    "conditions": ["random", "phoneme_lexical_length_hard"],
+    "hard_constraints": {
+      "word_count_delta": 0,
+      "minimum_character_length_ratio": 0.85,
+      "shared_vocabulary_required": true,
+      "hard_candidates": 3
+    },
+    "random_constraints": {
+      "word_count_delta": 0,
+      "minimum_character_length_ratio": 0.85,
+      "hard_candidates_excluded": true,
+      "random_candidates": 3
+    },
+    "dev_candidate_integrity": {
+      "fit_train_text_vs_dev_options_normalized_overlap": 0,
+      "fit_train_group_vs_reserved_dev_negative_group_overlap": 0,
+      "all_dev_target_and_negative_text_absent_from_fit": true,
+      "target_position_counts": {"0": 17, "1": 17, "2": 17, "3": 17}
+    }
+  },
+  "counts": {
+    "train_source_groups": 1476,
+    "train_phonemizable_groups": 1063,
+    "fit_train_target_source_groups": 853,
+    "heldout_dev_negative_source_groups": 210,
+    "eligible_train_groups": 767,
+    "eligible_train_recordings": 1343,
+    "dev_source_groups": 150,
+    "dev_phonemizable_groups": 120,
+    "eligible_dev_groups": 68,
+    "eligible_dev_recordings": 182,
+    "oov_train_groups_excluded": 413,
+    "oov_dev_groups_excluded": 30,
+    "train_groups_excluded_hard_negatives": 55,
+    "dev_groups_excluded_hard_negatives": 27,
+    "train_groups_excluded_random_negatives": 31,
+    "dev_groups_excluded_random_negatives": 25
+  },
+  "dev_metadata_only_expected_accuracy": {
+    "chance": 0.25,
+    "hard": {
+      "closest_to_median_word_count": 0.25,
+      "longest_word_count": 0.25,
+      "shortest_word_count": 0.25,
+      "longest_character_length": 0.183824,
+      "shortest_character_length": 0.242647
+    },
+    "random": {
+      "closest_to_median_word_count": 0.25,
+      "longest_word_count": 0.25,
+      "shortest_word_count": 0.25,
+      "longest_character_length": 0.227941,
+      "shortest_character_length": 0.294118
+    },
+    "scoring": "ties receive fractional credit"
+  },
+  "license": "CC BY 4.0; retain FLEURS and FLORES-101 attribution",
+  "limitations": [
+    "68 independent dev sentence groups are underpowered for stable model selection.",
+    "Dev data is exposed development data, not a sealed audit.",
+    "Speaker identity is not present in the pinned metadata.",
+    "This task measures spoken transcript matching, not general audio QA or audiovisual fusion.",
+    "FLEURS test split and sealed audit were not read or downloaded."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "posthoc_exposed_validation_transition_diagnostic_complete",
+  "parent_commit_before_diagnostic": "baf9fcb35f7ca8f01a1c0b13f3b0d3b775a2bffa",
+  "report": "docs/pretrained_reuse/R2_SUBSEVIR_VALIDATION_PERSISTENCE_DIAGNOSTIC_20261201.md",
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_subsevir_validation_persistence.py",
+    "script_sha256": "23574d884f99fd6f53c1ace2ac48ed840b24e4f0b7805ae06f45f6ee365097f9",
+    "tests": "tests/test_audit_subsevir_validation_persistence.py",
+    "tests_sha256": "040ad038360ea4c76f086b3731c8e8fead619c82ea1b0d8bd48c5b3076a67266",
+    "test_command": "python -m pytest tests/test_audit_subsevir_validation_persistence.py -q",
+    "test_result": "2 passed",
+    "ruff_command": "ruff check scripts/pretrained_reuse/audit_subsevir_validation_persistence.py tests/test_audit_subsevir_validation_persistence.py",
+    "ruff_result": "All checks passed"
+  },
+  "inputs": {
+    "zarr_metadata_sha256": "cdcef87021e848a08f661e7caa30abb7a31810d7326f7c9a286c468d0523101a",
+    "source_group_split_sha256": "2efe68a530b9a1a1ef3b6bf6aef4edd913f0f36af9f1d34cf898ac414b9092a7",
+    "validation_sample_ids_sha256_newline_terminated": "9518de4db2249014392ba51eab36133b18e338d72b77d823853005d53bf63ba4",
+    "joint_predictions_sha256": "543fca252eda068f0355acec932441d673c3f90f746b7c856c2fac6a29de67e0",
+    "radar_predictions_sha256": "bff4cb76ebcbb1755bb74d0e291e680dc4ed1c151e3c30f191d7de28c6ad1158",
+    "samples": 2184,
+    "source_groups": 423,
+    "source_events": 547,
+    "validation_exposed_and_used_for_checkpoint_selection": true
+  },
+  "method": {
+    "labels_read": "label_1d_class at 2,184 validation targets and same-event predecessors (2,731 unique rows)",
+    "feature_arrays_read": false,
+    "saved_predictions_read": true,
+    "checkpoint_loaded": false,
+    "inference_or_training_performed": false,
+    "sealed_audit_read": false,
+    "gpu_used": false,
+    "bootstrap": {
+      "unit": "frozen source group",
+      "replicates": 2000,
+      "seed": 17,
+      "interval": "paired percentile 95%"
+    }
+  },
+  "result": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-validation-persistence-audit-20261201-attempt-03/results.json",
+    "sha256": "c5f161b13dc53f681fa5dc4616db08fcfb2b7ea3367cc8406cc24aef183b3042",
+    "persistence_accuracy": 0.9665750915750916,
+    "transition_support": {
+      "0->0": {"samples": 1138, "groups": 257},
+      "0->1": {"samples": 39, "groups": 33},
+      "1->0": {"samples": 34, "groups": 28},
+      "1->1": {"samples": 973, "groups": 188}
+    },
+    "joint": {
+      "accuracy": 0.9125457875457875,
+      "accuracy_on_changed_targets": 0.4794520547945205,
+      "overall_delta_vs_persistence": -0.05402930402930406,
+      "overall_delta_ci95": [-0.07303648870441856, -0.03597320576334654],
+      "0->1_accuracy": 0.38461538461538464,
+      "1->0_accuracy": 0.5882352941176471,
+      "changed_delta_ci95": [0.4193439407149085, 0.5373134328358209]
+    },
+    "radar": {
+      "accuracy": 0.9139194139194139,
+      "accuracy_on_changed_targets": 0.4520547945205479,
+      "overall_delta_vs_persistence": -0.05265567765567769,
+      "overall_delta_ci95": [-0.0738013571410882, -0.03414796538111147],
+      "0->1_accuracy": 0.3333333333333333,
+      "1->0_accuracy": 0.5882352941176471,
+      "changed_delta_ci95": [0.36666666666666664, 0.5232585307541839]
+    },
+    "interpretation_limit": "post-hoc data/task diagnostic on validation already used for checkpoint selection; no model selection or tuning"
+  },
+  "execution": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "zarr": "2.18.7",
+    "numcodecs": "0.15.1",
+    "blosc_threads": 1,
+    "wall_seconds_approx": 8,
+    "cloud_cost_usd": 0
+  }
+}

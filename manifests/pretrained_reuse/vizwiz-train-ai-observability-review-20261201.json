@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "status": "ai_assisted_screen_only_independent_human_gate_open",
+  "source": {
+    "packet_directory": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\vizwiz-train-observability-packet-20261129-attempt-02",
+    "public_packet_manifest_sha256": "bd09b583a617576b67ef58ee6562b95080520adab6a1e3fa373e16545aa4e758",
+    "review_html_sha256": "ff3e3692f996c9dd983ae1be09d109938047d24ae9905524d32bcbe231e66db7",
+    "blank_response_csv_sha256_before": "8ef4d6638073e003759ca94a996671413b4de88cadfcf460d907d1486d24cb45",
+    "blank_response_csv_sha256_after": "8ef4d6638073e003759ca94a996671413b4de88cadfcf460d907d1486d24cb45",
+    "train_only_packet": true,
+    "stratified_nonprevalence_sample": true
+  },
+  "protocol": {
+    "reviewer": "AI visual-language reviewer; exact model build UNKNOWN",
+    "reviewed_fields": [
+      "visual answerability",
+      "question-image relevance",
+      "image quality",
+      "confidence"
+    ],
+    "visible_inputs": [
+      "opaque review id",
+      "question text",
+      "selected train image"
+    ],
+    "opened": [
+      "review.html",
+      "responses.csv headers and blank rows",
+      "packet-manifest.json",
+      "60 selected image files"
+    ],
+    "not_opened": [
+      "private answer key",
+      "publisher labels/crowd answers",
+      "validation annotations",
+      "test annotations",
+      "sealed audit"
+    ],
+    "response_csv_modified": false,
+    "example_removal_or_training_authorized": false,
+    "independent_human_gate_resolved": false
+  },
+  "summary": {
+    "visual_answerability": {
+      "unanswerable": 16,
+      "answerable": 19,
+      "unclear": 25
+    },
+    "question_image_relevance": {
+      "not_relevant": 7,
+      "relevant": 45,
+      "unclear": 8
+    },
+    "image_quality": {
+      "blurred": 19,
+      "other": 6,
+      "clear": 27,
+      "misframed": 7,
+      "privacy_redacted": 1
+    }
+  },
+  "mean_confidence_1_to_5": 3.066666666666667,
+  "reviewed_rows": [
+    {
+      "review_id": "review-b22fd7c5f0e0",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "not_relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 4,
+      "blind_note": "The requested animal is absent; the photo shows a blurred paper and table."
+    },
+    {
+      "review_id": "review-e156ed921d7f",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "other",
+      "confidence_1_to_5": 3,
+      "blind_note": "A garment is visible; lighting and crop make the exact shade somewhat uncertain."
+    },
+    {
+      "review_id": "review-759ba8f1e206",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "The appliance display is too small and dim to read settings reliably."
+    },
+    {
+      "review_id": "review-833929978533",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "not_relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "No sandwich is visible."
+    },
+    {
+      "review_id": "review-e48bc508a6bf",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "not_relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 4,
+      "blind_note": "The image shows a seed package, not a map; package text is soft."
+    },
+    {
+      "review_id": "review-1b76784d7b48",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A container is visible, but its contents/type are not legible."
+    },
+    {
+      "review_id": "review-2e2e3bcec30a",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "The fragrance name is plainly printed on the bottle."
+    },
+    {
+      "review_id": "review-8fb57a04add3",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "Shoes are visible and appear black."
+    },
+    {
+      "review_id": "review-5717afe6a0b1",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 2,
+      "blind_note": "The crest is visible, but the question asks for an interpretation not specified by the image."
+    },
+    {
+      "review_id": "review-d0e76a6d6107",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "The image shows a leg; advice about helping it is not determined by the image alone."
+    },
+    {
+      "review_id": "review-f0c13a56afc9",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "unclear",
+      "image_quality": "other",
+      "confidence_1_to_5": 1,
+      "blind_note": "The wording is malformed and the overexposed patterned image does not resolve it."
+    },
+    {
+      "review_id": "review-78d8c5789ac0",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "The package and granola bars are visible; the product type is readable."
+    },
+    {
+      "review_id": "review-f1d045329c01",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "unclear",
+      "image_quality": "clear",
+      "confidence_1_to_5": 2,
+      "blind_note": "The image shows skin irritation, but does not identify a poison or its cause."
+    },
+    {
+      "review_id": "review-8b45e32879ff",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A printed label is shown, but the broad question lacks a clear referent and text is soft."
+    },
+    {
+      "review_id": "review-411857c8ee7a",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "The page number is legible."
+    },
+    {
+      "review_id": "review-e58d472e148d",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "misframed",
+      "confidence_1_to_5": 2,
+      "blind_note": "Only a narrow part of an appliance-like object is visible; the requested object is unclear."
+    },
+    {
+      "review_id": "review-bd6c6f586c31",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A bottle is visible but its label is too soft to identify reliably."
+    },
+    {
+      "review_id": "review-b8e5669d2d19",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "The phone screen shows a call indicator with a zero count."
+    },
+    {
+      "review_id": "review-699810a9c5ad",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "Cooking directions are present but much of the small package text is unreadable."
+    },
+    {
+      "review_id": "review-397a27b293e8",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "not_relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "The image shows a chair/sofa, not a box."
+    },
+    {
+      "review_id": "review-e806ffc1d56a",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "misframed",
+      "confidence_1_to_5": 4,
+      "blind_note": "A book is visible, but the photographed page number is not in frame."
+    },
+    {
+      "review_id": "review-1bb2ecd95cc7",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "unclear",
+      "image_quality": "other",
+      "confidence_1_to_5": 1,
+      "blind_note": "The image is almost entirely dark and the object cannot be identified."
+    },
+    {
+      "review_id": "review-9af944f2e5db",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "A beverage can is clearly visible; the question asks only for beverage identity."
+    },
+    {
+      "review_id": "review-e83a64b75ab4",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "Food is visible but the type/preparation cannot be determined reliably."
+    },
+    {
+      "review_id": "review-fce4466dbaaa",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 3,
+      "blind_note": "A pale fabric with pink accents is visible; the wording is incomplete."
+    },
+    {
+      "review_id": "review-4512d07695c3",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A small bottle is visible, but the fragrance text is unreadable."
+    },
+    {
+      "review_id": "review-126dc237eed9",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A personal-care bottle is visible; the label is not legible enough to identify it."
+    },
+    {
+      "review_id": "review-e54eb0f18b62",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "unclear",
+      "image_quality": "other",
+      "confidence_1_to_5": 1,
+      "blind_note": "The image is nearly black with no identifiable picture content."
+    },
+    {
+      "review_id": "review-858038a49076",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "other",
+      "confidence_1_to_5": 4,
+      "blind_note": "The frame is washed out and does not show enough texture/color evidence to verify a blanket."
+    },
+    {
+      "review_id": "review-3d0c2a788138",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 3,
+      "blind_note": "Red and white patterned material is visible, though the specific ornament is not clear."
+    },
+    {
+      "review_id": "review-21440c6ed010",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "misframed",
+      "confidence_1_to_5": 2,
+      "blind_note": "Only a rotated, partial printed cover is visible; the title is not readable."
+    },
+    {
+      "review_id": "review-ac178ba53651",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 3,
+      "blind_note": "The product label is visible, but the requested dosage information is not readable."
+    },
+    {
+      "review_id": "review-2a25be99d3d5",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "not_relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "The image shows a lit device display, not shoes."
+    },
+    {
+      "review_id": "review-c1ba3b48f047",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "misframed",
+      "confidence_1_to_5": 3,
+      "blind_note": "A magazine cover is present but upside down and partly cropped; title identification is uncertain."
+    },
+    {
+      "review_id": "review-a17cf813a566",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "The package brand and product type are readable."
+    },
+    {
+      "review_id": "review-9762d22cd4e3",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "The DVD title is plainly visible."
+    },
+    {
+      "review_id": "review-c351ab9b268b",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "privacy_redacted",
+      "confidence_1_to_5": 2,
+      "blind_note": "A large masked/blanked region obscures the central screen content."
+    },
+    {
+      "review_id": "review-92c60ecd3f78",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "The supplement name is partly visible on the bottle label."
+    },
+    {
+      "review_id": "review-e73892da982d",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A bottle/package is visible, but flash glare and blur obscure the label."
+    },
+    {
+      "review_id": "review-12cbded081cb",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "unclear",
+      "image_quality": "other",
+      "confidence_1_to_5": 1,
+      "blind_note": "Severe overexposure hides the object and any name."
+    },
+    {
+      "review_id": "review-c49473bce5e4",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 3,
+      "blind_note": "The sweater is visible; formality is subjective but can be judged from its appearance."
+    },
+    {
+      "review_id": "review-7e5ef12e7fa2",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "unclear",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 1,
+      "blind_note": "The frame shows a hand and an indistinct pale object, with no identifiable flavor cue."
+    },
+    {
+      "review_id": "review-a120cf390bb7",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "misframed",
+      "confidence_1_to_5": 5,
+      "blind_note": "The can is mostly outside the frame and the expiration date is not shown."
+    },
+    {
+      "review_id": "review-16108fbf2ef1",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "The perfume brand text is visible on the bottle."
+    },
+    {
+      "review_id": "review-6c9f896432ea",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 2,
+      "blind_note": "A contents page is visible, but “rate the contents” is ambiguous."
+    },
+    {
+      "review_id": "review-428a3d2b3fab",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "unclear",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 1,
+      "blind_note": "The target is partly covered and blurred; “kind of build” is not interpretable from the image."
+    },
+    {
+      "review_id": "review-e1fa5ea71f87",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "misframed",
+      "confidence_1_to_5": 3,
+      "blind_note": "A water bottle label is partially cropped; the brand cannot be confirmed."
+    },
+    {
+      "review_id": "review-77cccfb34146",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "The coffee brand and blend/flavor are legible."
+    },
+    {
+      "review_id": "review-9b46fa1f31a1",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A jar is visible but its label is not readable."
+    },
+    {
+      "review_id": "review-8a05306ee72e",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "The necklace beads are visibly purple/violet."
+    },
+    {
+      "review_id": "review-8fab536f29f2",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "The thermostat display reads approximately 68.5."
+    },
+    {
+      "review_id": "review-cc3be58c1f6e",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A dark garment is visible, but motion blur and lighting obscure its exact color."
+    },
+    {
+      "review_id": "review-7f6234e9de32",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A coffee object/package is visible but its make and flavor are unreadable."
+    },
+    {
+      "review_id": "review-8ef8c140872e",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "A beige/light-tan blanket is visible."
+    },
+    {
+      "review_id": "review-af047c185dbc",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 3,
+      "blind_note": "The dryer control and labels are visible; the statement/question is not explicit."
+    },
+    {
+      "review_id": "review-8b81b442339e",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "not_relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 5,
+      "blind_note": "The image shows a banknote on fabric, not a box."
+    },
+    {
+      "review_id": "review-3fd843273124",
+      "visual_answerability": "answerable",
+      "question_image_relevance": "relevant",
+      "image_quality": "clear",
+      "confidence_1_to_5": 4,
+      "blind_note": "A chewing-gum package/box is visible and identifiable."
+    },
+    {
+      "review_id": "review-472a0e37205f",
+      "visual_answerability": "unanswerable",
+      "question_image_relevance": "not_relevant",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 4,
+      "blind_note": "The image shows a blurred cylindrical package, not a stamp."
+    },
+    {
+      "review_id": "review-ddb5afb4ce0c",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "unclear",
+      "image_quality": "blurred",
+      "confidence_1_to_5": 2,
+      "blind_note": "A food tray/package is visible; the question is truncated and the relevant label is unclear."
+    },
+    {
+      "review_id": "review-00297b518e8f",
+      "visual_answerability": "unclear",
+      "question_image_relevance": "relevant",
+      "image_quality": "misframed",
+      "confidence_1_to_5": 2,
+      "blind_note": "A bottle is cut off; its contents and label cannot be confidently identified."
+    }
+  ],
+  "local_artifacts": {
+    "directory": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\vizwiz-assistant-observability-review-20261201-attempt-01",
+    "review_sha256": "2f20828a9dfa4e49c1089fef4bf9765a20866fa54065bda98d84414ee0c51364",
+    "contact_sheets": [
+      {
+        "file": "contact-sheet-01.png",
+        "sha256": "b1ba2880c6c66021c667dc9f700db011c013b9d47bbd7e9c57c885d8b8707441",
+        "bytes": 594983
+      },
+      {
+        "file": "contact-sheet-02.png",
+        "sha256": "44b9c3cb885bd4b14b3144359e9b04ecf2c745f2fd05c6a4748598b8dcb5ca98",
+        "bytes": 598809
+      },
+      {
+        "file": "contact-sheet-03.png",
+        "sha256": "5415b2c6122316b6584a0f7576cfd5e4bafca8fd3dee4cbbfbffcd08af4da539",
+        "bytes": 541425
+      },
+      {
+        "file": "contact-sheet-04.png",
+        "sha256": "c569574bc1d756a69d3bf394b1fc9055939a6d691061056cf56a12746f6c4256",
+        "bytes": 562976
+      },
+      {
+        "file": "contact-sheet-05.png",
+        "sha256": "7303606c866253bc8130148abc23db6370085791295dc9fb85b4f1dd40179008",
+        "bytes": 594861
+      },
+      {
+        "file": "contact-sheet-06.png",
+        "sha256": "a636d15aa4103a6632147b5e993f047efa4dcffdbedeb9b5e01e643662cf73a9",
+        "bytes": 613166
+      }
+    ]
+  }
+}

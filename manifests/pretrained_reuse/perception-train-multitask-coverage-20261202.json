@@ -1,0 +1,183 @@
+{
+  "analysis_code_sha256": "ad19a20cbb34fa2697df5f74235c00b74ff631a53f59dd48a7774da5484fa05e",
+  "limits": [
+    "Video IDs do not establish independent participant, capture-session, or script groups.",
+    "No media, validation, test, sealed-audit, model, feature, or prediction was read or evaluated by this script.",
+    "Annotation co-location does not prove any MCQA decision requires both audio and video.",
+    "The five template holdouts are feasibility splits, not pooled group-wise cross-validation; a video may be in another split's training side.",
+    "Previously exposed Perception Test cohorts remain excluded from new model selection."
+  ],
+  "schema_version": 1,
+  "source": {
+    "all_video_metadata_split_train": true,
+    "annotation_archive": "train_annotations.zip",
+    "annotation_archive_sha256": "9eaa6aad3fabdf4cde4955f333cfddf3b9e6839c5abcb271afa410870f640d78",
+    "annotation_metadata_fields": [
+      "audio_sample_rate",
+      "audio_samples",
+      "frame_rate",
+      "is_camera_moving",
+      "is_cup_game",
+      "num_frames",
+      "resolution",
+      "split",
+      "video_id"
+    ],
+    "annotation_video_count": 2184,
+    "name": "Google DeepMind Perception Test",
+    "revision": "3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf",
+    "split": "train only"
+  },
+  "status": "TRAIN_ANNOTATION_COVERAGE_ONLY_NOT_ADMITTED_FOR_FIT",
+  "task_coverage": {
+    "co_located_video_counts": {
+      "mc_action": 1906,
+      "mc_action_sound": 1883,
+      "mc_action_sound_grounded": 549,
+      "mc_sound": 1932
+    },
+    "items_per_video": {
+      "action_localisation": {
+        "max": 32,
+        "median": 6,
+        "min": 1,
+        "nonempty_videos": 2135,
+        "total_items": 13644
+      },
+      "grounded_question": {
+        "max": 6,
+        "median": 2.0,
+        "min": 1,
+        "nonempty_videos": 586,
+        "total_items": 1176
+      },
+      "mc_question": {
+        "max": 13,
+        "median": 3,
+        "min": 1,
+        "nonempty_videos": 1955,
+        "total_items": 7392
+      },
+      "object_tracking": {
+        "max": 50,
+        "median": 15.0,
+        "min": 5,
+        "nonempty_videos": 2184,
+        "total_items": 35373
+      },
+      "point_tracking": {
+        "max": 150,
+        "median": 55.5,
+        "min": 24,
+        "nonempty_videos": 28,
+        "total_items": 1758
+      },
+      "sound_localisation": {
+        "max": 37,
+        "median": 11,
+        "min": 1,
+        "nonempty_videos": 2149,
+        "total_items": 25757
+      }
+    },
+    "mcqa_answer_position_counts": {
+      "0": 2503,
+      "1": 2495,
+      "2": 2394
+    },
+    "mcqa_area_counts": {
+      "abstraction": 2167,
+      "memory": 309,
+      "physics": 2679,
+      "semantics": 2237
+    },
+    "mcqa_choice_count_distribution": {
+      "3": 7392
+    },
+    "mcqa_question_count": 7392,
+    "nonempty_video_counts": {
+      "action_localisation": 2135,
+      "grounded_question": 586,
+      "mc_question": 1955,
+      "object_tracking": 2184,
+      "point_tracking": 28,
+      "sound_localisation": 2149
+    }
+  },
+  "template_concentration": {
+    "distinct_video_count_per_template": {
+      "max": 688,
+      "median": 45,
+      "min": 6
+    },
+    "normalization": "lowercase ASCII alphanumeric tokens, whitespace collapsed",
+    "normalized_question_template_count": 132,
+    "template_folds": [
+      {
+        "fold": 0,
+        "held_template_count": 23,
+        "template_overlap": 0,
+        "train_question_count": 2385,
+        "train_templates": 64,
+        "train_video_count": 980,
+        "validation_question_count": 1479,
+        "validation_templates": 23,
+        "validation_video_count": 1204,
+        "video_overlap": 0
+      },
+      {
+        "fold": 1,
+        "held_template_count": 23,
+        "template_overlap": 0,
+        "train_question_count": 1812,
+        "train_templates": 48,
+        "train_video_count": 941,
+        "validation_question_count": 1477,
+        "validation_templates": 23,
+        "validation_video_count": 1243,
+        "video_overlap": 0
+      },
+      {
+        "fold": 2,
+        "held_template_count": 28,
+        "template_overlap": 0,
+        "train_question_count": 1528,
+        "train_templates": 34,
+        "train_video_count": 961,
+        "validation_question_count": 1478,
+        "validation_templates": 28,
+        "validation_video_count": 1223,
+        "video_overlap": 0
+      },
+      {
+        "fold": 3,
+        "held_template_count": 29,
+        "template_overlap": 0,
+        "train_question_count": 1974,
+        "train_templates": 41,
+        "train_video_count": 1074,
+        "validation_question_count": 1480,
+        "validation_templates": 29,
+        "validation_video_count": 1110,
+        "video_overlap": 0
+      },
+      {
+        "fold": 4,
+        "held_template_count": 29,
+        "template_overlap": 0,
+        "train_question_count": 2465,
+        "train_templates": 44,
+        "train_video_count": 1206,
+        "validation_question_count": 1478,
+        "validation_templates": 29,
+        "validation_video_count": 978,
+        "video_overlap": 0
+      }
+    ],
+    "templates_repeated_across_videos": 132,
+    "video_cooccurrence_component_count": 1,
+    "video_cooccurrence_component_sizes_descending": [
+      132
+    ]
+  }
+}

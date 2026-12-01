@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_PRODUCT_DIRECTED_FIT_NONCOMMERCIAL_LICENSE",
+  "source": "Charades",
+  "official_sources": {
+    "challenge_page": "https://vuchallenge.org/charades.html",
+    "paper": "https://arxiv.org/abs/1604.01753",
+    "official_license_url": "https://prior.allenai.org/projects/data/charades/license.txt",
+    "official_license_fetch_result": "redirected_to_ai2_landing_page",
+    "dataset_card_repository": "HuggingFaceM4/charades",
+    "dataset_card_revision": "a9a9e7a8a2dc35bdb905b3df9d7a44cd60dfa2de",
+    "dataset_card_url": "https://huggingface.co/datasets/HuggingFaceM4/charades/tree/a9a9e7a8a2dc35bdb905b3df9d7a44cd60dfa2de"
+  },
+  "task": {
+    "reported_videos": 9848,
+    "reported_subjects": 267,
+    "reported_action_classes": 157,
+    "task_types": ["multi-label video activity classification", "temporal activity localization"],
+    "audio_video_joint_target": false,
+    "independent_subject_split_verified": false,
+    "split_mapping_verified": false,
+    "data_character": "acted indoor activities"
+  },
+  "license_gate": {
+    "card_reproduced_license": "AI2 License for Non-Commercial Use",
+    "commercial_use_permitted_by_current_terms": false,
+    "commercial_use_requires": "contact The Allen Institute for Artificial Intelligence for permission",
+    "permission_requested": false,
+    "product_directed_fit_admitted": false
+  },
+  "access": {
+    "metadata_only": true,
+    "annotation_payload_downloaded": false,
+    "media_downloaded": false,
+    "evaluation_labels_accessed": false,
+    "model_loaded": false,
+    "gpu_used": false
+  },
+  "decision": "Do not download or use for product-directed model fitting unless written permission covering the intended model development is obtained; then re-audit split and group identity before payload access.",
+  "report": "docs/pretrained_reuse/R2_CHARADES_VIDEO_SOURCE_GATE_20261201.md"
+}

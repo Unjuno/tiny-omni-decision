@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "status": "PATH_A_TRAIN_ONLY_HEURISTIC_GROUPED_VALIDATION_COMPLETE",
+  "task_scope": "Japanese moral-permissibility sentence classification; not general or multimodal Decision quality",
+  "source": {
+    "repository": "https://github.com/Language-Media-Lab/commonsense-moral-ja",
+    "revision": "1d232e86b0448a2686939a5e7bc1a3731637fe37",
+    "license": "MIT (source repository); paper CC BY 4.0",
+    "train_sha256": "46c01bdb6e2f79c2bb2c553606813bc887bda3670949a188b764ccc70b96c828",
+    "train_rows": 13975,
+    "paper_annotation_protocol": {
+      "authors": 50,
+      "created_contrast_pairs": 10000,
+      "annotators_per_sentence": 3,
+      "released_label": "majority vote",
+      "reported_mean_fleiss_kappa": 0.74,
+      "official_dev_test_require_all_three_annotators_to_agree": true,
+      "item_level_votes_in_public_csv": false,
+      "internal_validation_is_sampled_from_train": true,
+      "internal_validation_unanimity_guaranteed": false,
+      "paper_url": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/D2-1.pdf"
+    },
+    "later_jethics_commonsense_is_independent": false,
+    "official_dev_used": false,
+    "official_test_downloaded_or_read": false,
+    "pair_ids_or_split_provenance": "not published / unknown"
+  },
+  "previous_attempt_correction": {
+    "attempt_01_split_and_model_result": "INVALIDATED_FOR_CLEAN_VALIDATION_INTERPRETATION",
+    "reason": "fixed even/odd row pairing missed odd-offset high-similarity opposite-label neighbors across folds",
+    "artifacts_preserved": true,
+    "attempt_01_artifacts_overwritten": false
+  },
+  "split": {
+    "script": "scripts/make_jcommonsense_train_group_split_v2.py",
+    "seed": 17,
+    "requested_validation_fraction": 0.2,
+    "assignment": "seeded group permutation without label stratification",
+    "grouping": {
+      "all_adjacent_similarity_ratio_at_least": 0.5,
+      "exact_normalized_text_duplicates": true,
+      "strict_repeated_adjacent_pair_template_skeletons": true,
+      "near_duplicate_character_bigram_jaccard_at_least": 0.18,
+      "near_duplicate_max_length_difference_fraction": 0.15,
+      "near_duplicate_sequence_matcher_ratio_at_least": 0.88,
+      "group_identity_status": "heuristic content groups, not verified source identities"
+    },
+    "group_count": 7070,
+    "max_group_rows": 26,
+    "train_rows": 11180,
+    "validation_rows": 2795,
+    "validation_group_count": 1422,
+    "train_label_counts": {"0": 6021, "1": 5159},
+    "validation_label_counts": {"0": 1494, "1": 1301},
+    "train_index_sha256": "978aec1a4fec7a3e8967db24d5029bf929cdb90de2ed8a4fde6ac00b89486b04",
+    "validation_index_sha256": "74115081fd2a8c5f2af44f200afc39773116e86c6b52a7de68069648d91b781f",
+    "external_split_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-grouped-split-seed17-v2-attempt-06\\split.json",
+    "external_split_sha256": "63819d8b36220a8c73e20dc1f23e2a48f06a4d7fe69045cb1c301eea85a5881e",
+    "independent_crossfold_audit": {
+      "candidate_pairs": 3441146,
+      "precise_comparisons": 6384,
+      "cross_split_pairs_at_or_above_declared_thresholds": 0,
+      "audit_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-grouped-split-seed17-v2-attempt-06\\independent-crossfold-near-duplicate-audit.json",
+      "audit_sha256": "01ee916d469e41cf04e004f7985e4a63a4e84142ec5525f45d1500f66e680efb"
+    },
+    "split_file_used_by_run_sha256": "cee82151a3014d0069543f7df7d71e1f93160590b25a3294bb1f9749b92269a7",
+    "canonical_split_file_note": "The post-run split JSON differs in explanatory summary fields only; train and validation index hashes exactly match the manifest recorded by the run."
+  },
+  "model": {
+    "id": "tohoku-nlp/bert-base-japanese-v3",
+    "revision": "65243d6e5629b969c77309f217bd7b1a79d43c7e",
+    "license": "Apache-2.0",
+    "weight_sha256": "e172862e0674054d65e0ba40d67df2a4687982f589db44aa27091c386e5450a4",
+    "weight_bytes": 447406217,
+    "encoder_parameters": 110616576,
+    "encoder_frozen": true,
+    "feature": "last_hidden_state CLS token; max length 128",
+    "truncated_rows": 0
+  },
+  "train_only_label_quality": {
+    "unique_normalized_sentences": 13975,
+    "exact_duplicate_texts": 0,
+    "exact_text_label_conflict_keys": 0,
+    "mixed_label_heuristic_groups": 5208,
+    "heuristic_group_count": 7070,
+    "interpretation": "mixed groups reflect contrast-like candidate grouping and are not an annotation-error estimate",
+    "rows_removed_or_relabeled": false,
+    "artifact_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-morality-data-quality-followup-20261201-attempt-01\\label-quality.json",
+    "artifact_sha256": "4e73d699a5528580e6e55c2547ea1d0b34de116d5fa06ae86859215fbc771435"
+  },
+  "readout": {
+    "type": "single linear layer, 768 -> 2",
+    "trainable_parameters": 1538,
+    "total_parameters_before_quantization": 110618114,
+    "seed": 17,
+    "optimizer": "full-batch LBFGS, strong_wolfe",
+    "max_iter": 100,
+    "closure_calls": 112,
+    "l2_weight": 0.0001,
+    "best_checkpoint_selection": "not applicable; deterministic single fitted probe"
+  },
+  "metrics": {
+    "validation_count": 2795,
+    "frozen_bert": {
+      "accuracy": 0.7012522361359571,
+      "macro_accuracy": 0.697413018715909,
+      "nll": 0.5951986810721982,
+      "brier": 0.4040089390252872,
+      "ece_15": 0.040751888180461465,
+      "mean_confidence": 0.7269871122935164,
+      "recall_label_0_permissible": 0.7530120481927711,
+      "recall_label_1_wrong": 0.6418139892390469
+    },
+    "majority_baseline_same_split": {
+      "accuracy": 0.534525939177102,
+      "nll": 0.6907937839072265,
+      "brier": 0.49764832101791734,
+      "ece_15": 0.00402504472272166,
+      "probabilities_class_0_then_1": [0.5385509838998211, 0.4614490161001789]
+    },
+    "group_bootstrap": {
+      "unit": "heuristic content group",
+      "seed": 17012026,
+      "replicates": 3000,
+      "frozen_bert_accuracy_ci95": [0.6857142857142857, 0.7166845301893533],
+      "frozen_bert_nll_ci95": [0.5761076724028701, 0.6134555375911518],
+      "frozen_bert_brier_ci95": [0.3893292828345716, 0.4181466284560344],
+      "frozen_bert_ece15_ci95": [0.029946415490621513, 0.05820899648433025],
+      "paired_accuracy_delta_vs_majority_ci95": [0.148068669527897, 0.18586293505561535],
+      "independence_limit": "groups are text-derived heuristics; source/annotator independence is unknown"
+    }
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.6.2",
+    "device": "cpu",
+    "cpu_threads": 8,
+    "cuda_used": false,
+    "feature_extraction_seconds": 272.1147792000047,
+    "readout_fit_seconds": 0.6276687999998103,
+    "total_seconds": 273.3879031000033
+  },
+  "artifacts": {
+    "run_metadata_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-bert-patha-seed17-20261201-attempt-02\\run-metadata.json",
+    "run_metadata_sha256": "1bc8628c239b57781dd927e8c4d6743edafd5ba0b4c7c17be00d276919ed5154",
+    "head_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-bert-patha-seed17-20261201-attempt-02\\decision_head.safetensors",
+    "head_sha256": "7f3974a0db6ba39fd2a3abd823e43593a555ef98aee263ba4c0106326e0d3756",
+    "features_sha256": "49dfc3eeadded23cef623354e5a5ddd302a84f9e302c58d355fc78a43db6ad24",
+    "validation_predictions_sha256": "92b776d667fe30b26eb817292c00ef640acbe3473d4e62f96caef1e06463ed18",
+    "group_bootstrap_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jcommonsense-bert-patha-seed17-20261201-attempt-02\\cluster-bootstrap.json",
+    "group_bootstrap_sha256": "008253202a5c8b8a70f3e788abccb875b8f258d56ab33a8f36cb8530e9a42569"
+  },
+  "interpretation": "Frozen Japanese-BERT features provide signal over a same-split prior baseline for this text-only task. Data provenance, labels, independent source holdout and all non-text/product gates remain open.",
+  "next_gate": "Recover/verify source-level pair or annotator group identities and independently review label construction before any larger-capacity fit or broader quality claim.",
+  "report": "docs/pretrained_reuse/R2_JCOMMONSENSE_MORALITY_PATH_A_20261201.md"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source": {
+    "name": "Multi-modal Dataset of Human Activities of Daily Living with Ambient Audio, Vibration and Environmental Data",
+    "zenodo_record": 7937591,
+    "doi": "10.5281/zenodo.7937591",
+    "record_snapshot_sha256": "7a84948e27d6193084973fde5743b591dc0e1b2eb8e633729e929d30684c356a",
+    "declared_license": "CC-BY-4.0",
+    "record_file_count": 29,
+    "record_total_bytes": 4572335434,
+    "activity_archive_count": 25,
+    "activity_archive_bytes": 4572316824
+  },
+  "integrity": {
+    "download_receipt_sha256": "e485cc5be38326529c038a6fcfade27f7fd18eaa2e9e8952cd9af15c1c3d621d",
+    "archive_hash_recheck_sha256": "6f829ed5dd0189346b6e1c1eccf121e271ad3f73f9286064c22720bb10c491ac",
+    "all_archive_md5_match_receipt": true,
+    "metadata_inventory_sha256": "ddd9b982fa0ad74d98638812a042c1daa0e2402a02c84023ef371eba8964ebcf",
+    "metadata_members": 125,
+    "waveform_arrays_read": false
+  },
+  "split": {
+    "protocol": "adl-participant-v1:17; SHA-256 first 8 bytes big-endian modulo 100; 0-69 train, 70-99 validation; participant 999 unassigned",
+    "canonical_lf_protocol_sha256": "9c301d4a3acc37711d25943e7165533410bb3297630eef19c7f6431d2daaf5f8",
+    "checked_out_crlf_protocol_sha256": "b1f5731e9be5b7174b192650e9a79da05be573051faa06f29cfe2b448d97115c",
+    "crlf_copy_normalizes_to_canonical_lf": true,
+    "train_participants": [1, 2, 4, 7, 8, 9, 10, 12, 14, 15, 16, 17],
+    "validation_participants": [0, 13],
+    "participant_overlap": 0,
+    "unique_events": 8615,
+    "train_events": 6412,
+    "validation_events": 1972,
+    "unassigned_events": 231,
+    "activities_with_both_splits": 24,
+    "activities_total": 25,
+    "same_participant_trial_sets_across_five_devices": true
+  },
+  "decision": {
+    "fit_admitted": false,
+    "reason": [
+      "only two independent validation participants",
+      "one activity has only unassigned participant-999 rows",
+      "single recording environment",
+      "no video",
+      "stored timestamps do not prove physical synchronization or session independence"
+    ],
+    "model_fit_or_scoring_performed": false,
+    "sealed_audit_accessed": false,
+    "gpu_used": false,
+    "disposition": "integrity verified; retain as narrow candidate only; not admitted for product-quality evaluation"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "status": "complete_development_evaluation",
+  "scope": "sub-SEVIR lightning presence in the next 5-minute frame from preceding eight 5-minute frames; task-specific development evidence only",
+  "source_commit": "384a2a90755bdbe3fa086f3b7afffcb2eb71f751",
+  "code_sha256": {
+    "scripts/pretrained_reuse/audit_subsevir_episode_overlap.py": "3db83bba46695037a6744e1e4b9ebe779b98b6d258594ee42ab6cf4467d779c4",
+    "scripts/pretrained_reuse/build_subsevir_source_group_split.py": "19c9fa54c3d7334e104392473376389e32679e7c6caac3997ff8e961a7888015",
+    "scripts/pretrained_reuse/fit_subsevir_source_grouped_patha.py": "cef6581781755e438561e6dc6e13ea13fef6f4e78fbce5b5269907e2b5289aaa",
+    "tests/test_audit_subsevir_episode_overlap.py": "088a45ee2d49f49e6819fce9d2102dc43fe15dee02b645b2e6824b6091252433",
+    "tests/test_build_subsevir_source_group_split.py": "4c5ede1a8a2533484ca2b26000c45afd135b22192eca80a1e9171c78e8c74db4",
+    "tests/test_fit_subsevir_source_grouped_patha.py": "016b74fa1a7ca892633b970d17556e26e1d0a805088ba7d15cd08ec02fbb58a0"
+  },
+  "source_catalog": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/sevir-catalog-split-overlap-20261201-attempt-01/CATALOG.csv",
+    "bytes": 33838047,
+    "sha256": "3209386cde96ffa80ccec3c1919090ffc601333cc651116f9fc48f224a5c2f57"
+  },
+  "prior_manifest": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-patha-manifest-seed17-v1.json",
+    "sha256": "3adcaf1713a562772ff44ba0bbf15533c411eb187699b96d0764139745e46b4b",
+    "original_window_ids_sha256": "b83115cac9c48d0e7002bb185e08a6f2bbd281ff34a779c3e038ce8a2a77f632"
+  },
+  "old_split_metadata_audit": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/sevir-catalog-split-overlap-20261201-attempt-01/catalog-overlap-result-attempt-04.json",
+    "sha256": "1b95597f15800f484aca104f740840eaeb531cc4dd7e77b7cd9993224663fc1e",
+    "matched_event_ids": 4967,
+    "cross_split_noaa_episode_ids": 13,
+    "train_events_in_cross_split_episodes": 15,
+    "validation_events_in_cross_split_episodes": 13,
+    "train_windows_in_cross_split_episodes": 60,
+    "validation_windows_in_cross_split_episodes": 52,
+    "labels_or_predictions_read": false,
+    "metric_impact_estimate": null
+  },
+  "frozen_source_group_split": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-active/sevir-catalog-split-overlap-20261201-attempt-01/source-group-split-attempt-02.json",
+    "sha256": "2efe68a530b9a1a1ef3b6bf6aef4edd913f0f36af9f1d34cf898ac414b9092a7",
+    "grouping_rule": "union nonempty NOAA episode_id; union overlapping original-catalog full-sequence time intervals whose vis 384-km lat/lon boxes intersect; exclude any component touching previous exposed validation; hash-assign remaining original-train components 80/20, seed 17",
+    "labels_or_predictions_read_at_freeze": false,
+    "prior_exposed_validation_used": false,
+    "train": {
+      "groups": 1675,
+      "events": 2265,
+      "windows": 9032,
+      "sample_ids_sha256_newline_delimited": "128ac54eece12711bdaaf71a7cb1ba148d93a2d8f09dad7f4d990a72cd8edc0b"
+    },
+    "validation": {
+      "groups": 423,
+      "events": 547,
+      "windows": 2184,
+      "sample_ids_sha256_newline_delimited": "9518de4db2249014392ba51eab36133b18e338d72b77d823853005d53bf63ba4"
+    },
+    "overlap": {
+      "groups": 0,
+      "events": 0,
+      "sample_ids": 0
+    }
+  },
+  "frozen_encoder": {
+    "model_id": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "parameters": 22056576,
+    "feature_cache_sha256": "93b13f70576153c77a019fb1d9583d13d8a419671c6dce1f66973dd465b3c82d",
+    "feature_metadata_sha256": "886944645d330316eb27290fd55d3455ff100c34fa7440b4f189af4d1c40931b"
+  },
+  "fit": {
+    "seed": 17,
+    "device": "cpu",
+    "gpu_used": false,
+    "torch": "2.6.0+cu124",
+    "python": "3.11.9",
+    "hardware": "Intel Core i7-12700H, 14 cores / 20 logical processors",
+    "wall_seconds": 47.24012330000187,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "max_epochs": 60,
+    "patience": 10,
+    "selector": "minimum fixed-validation NLL; min_delta=0.0001",
+    "calibration": "none",
+    "sealed_audit_accessed": false
+  },
+  "results": {
+    "result_file": "C:/CodexArtifacts/pretrained-reuse-r2-active/subsevir-patha-source-grouped-v1-attempt-01/results.json",
+    "result_file_sha256": "f659208e828c43d0721bc891606bac6c87b20288ac1932061fbdfce393c6a918",
+    "all_validation_prediction_ids_match_frozen_split": true,
+    "prediction_id_duplicates": 0,
+    "selected_checkpoint_reloaded_before_prediction": true,
+    "heads": {
+      "satellite": {
+        "trainable_parameters": 215650,
+        "best_epoch": 1,
+        "epochs_run": 11,
+        "accuracy": 0.8553113553113553,
+        "nll": 0.34618043899536133,
+        "brier": 0.2125505667394832,
+        "ece_15": 0.020016366800109105,
+        "mean_confidence": 0.8607990145683289,
+        "best_checkpoint_sha256": "5d7b34f707181768df3fc329785bf2fbc77463e4bac90e29b8ad2a83f933d98a",
+        "final_checkpoint_sha256": "aca26fe98d624cdc1ec26d491b7d0b352167ce9e9da58b0f6d536efb2309411d",
+        "prediction_sha256": "3252ceb36d8d2903ac0d681c3569068e1c654dad198f471db29c5b85cf0ca39d"
+      },
+      "radar": {
+        "trainable_parameters": 215650,
+        "best_epoch": 4,
+        "epochs_run": 14,
+        "accuracy": 0.9139194139194139,
+        "nll": 0.24626125395298004,
+        "brier": 0.139056541601129,
+        "ece_15": 0.01965683013637426,
+        "mean_confidence": 0.9163269400596619,
+        "best_checkpoint_sha256": "276658125dbc79ae545aaaededf7d4b6f16e5e58218f17d67de399c88976d619",
+        "final_checkpoint_sha256": "7bda1ddabc66479404db9528cb277201015312b7988d6507a3b88e52724b91fe",
+        "prediction_sha256": "bff4cb76ebcbb1755bb74d0e291e680dc4ed1c151e3c30f191d7de28c6ad1158"
+      },
+      "joint": {
+        "trainable_parameters": 431202,
+        "best_epoch": 1,
+        "epochs_run": 11,
+        "accuracy": 0.9125457875457875,
+        "nll": 0.23246978223323822,
+        "brier": 0.13405701710947845,
+        "ece_15": 0.013074378309014055,
+        "mean_confidence": 0.9067206382751465,
+        "best_checkpoint_sha256": "d1bffca33151cfb81b60bd8216d14e557f0507d52d11805a95fadffc406e6855",
+        "final_checkpoint_sha256": "dda204313994d21b2d6139bd0d35063ac4d08aa3fa28d6226db45d984a6e9d38",
+        "prediction_sha256": "543fca252eda068f0355acec932441d673c3f90f746b7c856c2fac6a29de67e0"
+      }
+    },
+    "paired_group_bootstrap": {
+      "replicates": 10000,
+      "seed": 17,
+      "interval": "percentile 95%",
+      "joint_minus_satellite_accuracy": [0.028408642816174362, 0.0866260574032439],
+      "joint_minus_radar_accuracy": [-0.016509519871342564, 0.012815310251901203],
+      "joint_minus_radar_nll": [-0.038352996279316987, 0.010101807468458235],
+      "joint_minus_radar_brier": [-0.0198901737476069, 0.010109367046713018]
+    }
+  },
+  "tests": {
+    "command": "python -m pytest tests/test_audit_subsevir_episode_overlap.py tests/test_build_subsevir_source_group_split.py tests/test_fit_subsevir_source_grouped_patha.py -q",
+    "result": "11 passed"
+  },
+  "claim_limits": [
+    "not blind; validation was used for checkpoint selection",
+    "proxy grouping does not prove storm independence for NOAA-episode-missing records",
+    "no estimate of old metric inflation from the 13 cross-split NOAA episodes",
+    "single weather task/source; not multimodal Omni Decision quality",
+    "not a product model and no 95-98% claim"
+  ]
+}

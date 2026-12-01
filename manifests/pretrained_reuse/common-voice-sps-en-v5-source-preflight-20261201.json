@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source_id": "common-voice-sps-en-v5-2026-09-11",
+  "status": "candidate_review_pending_archive_audit",
+  "metadata_only": true,
+  "archive_or_clip_payload_accessed": false,
+  "mdc_terms_accepted": false,
+  "sealed_test_accessed": false,
+  "source": {
+    "dataset_card": "https://mozilladatacollective.com/datasets/cmu5nqn1h00vwmi07b4dbk085",
+    "mdc_dataset_id": "cmu5nqn1h00vwmi07b4dbk085",
+    "license": "CC0-1.0",
+    "restrictions": [
+      "Do not attempt to determine speaker identities",
+      "Do not re-host or re-share the dataset"
+    ],
+    "release_date": "2026-09-17",
+    "corpus_version": "sps-corpus-5.0-2026-09-11",
+    "statistics_repo": "https://github.com/common-voice/cv-dataset",
+    "statistics_commit": "65ca2460d5e686ea03902a932bbca09b322dc4b0",
+    "statistics_path": "datasets/spontaneous-speech/sps-corpus-5.0-2026-09-11.json",
+    "publisher_checksum": "390b5a54c9afe0cc01da039ad206248f85682f247dd2b27d4cc0ab9a68e860b6",
+    "publisher_checksum_algorithm": "unspecified"
+  },
+  "english_counts": {
+    "total_clips": 5898,
+    "total_users": 642,
+    "validated_transcriptions": 2474,
+    "total_hours": 18.6,
+    "validated_hours": 8.39,
+    "train": {"clips": 1569, "users": 266, "hours": 4.96},
+    "dev": {"clips": 548, "users": 78, "hours": 1.84},
+    "test": {"clips": 357, "users": 62, "hours": 1.58},
+    "edited_transcriptions": 342
+  },
+  "candidate_task": {
+    "name": "spoken transcript selection from four supplied options",
+    "input": "audio clip and four text options",
+    "target": "publisher-validated transcript",
+    "scope": "narrow audio ASR-style Decision task",
+    "admitted_for_fit": false,
+    "open_gates": [
+      "actual split-group integrity in archive",
+      "normalized transcript overlap across splits",
+      "asset availability and reported-content filtering",
+      "same-prompt hard-negative yield",
+      "text-only and length-only baseline audit",
+      "MDC account owner must satisfy web access/terms gate"
+    ]
+  },
+  "report": "docs/pretrained_reuse/R2_COMMON_VOICE_SPONTANEOUS_EN_SOURCE_PREFLIGHT_20261201.md"
+}

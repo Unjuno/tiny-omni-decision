@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "complete_exploratory_path_a_fit",
+  "experiment_id": "fleurs-en-us-transcript-choice-patha-v0",
+  "source_commit_at_launch": "6c0521dcf0d6f32b2fd3f8b4c7b1ae9d422a33bd",
+  "fit_script_sha256_after_report_only_changes": "9f29a8b5f276c931ad6bce100d7da3a1e37a587aa7888124c95aef22c2efdf48",
+  "task_manifest": {
+    "path": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\fleurs-transcript-choice-preflight-20261201-attempt-07\\manifest.json",
+    "file_sha256": "9c1d215a6ea8c72dd34ed37340a209da430e5037fd911ba39f3c4551539ad68e",
+    "canonical_sha256": "f25659f37b2b1d8c79011a15cf1c5b7f201a1abaefa6f71a377617e1674ce1b0"
+  },
+  "run": {
+    "output_directory": "C:\\CodexArtifacts\\pretrained-reuse-r2-active\\fleurs-transcript-patha-v0-attempt-01",
+    "started_at_utc": "2026-11-30T19:44:01.263087+00:00",
+    "wall_seconds": 51.10066910000023,
+    "device": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "peak_process_vram_bytes": 377683968,
+    "cloud_cost_usd": 0,
+    "seed": 17,
+    "train_groups": 767,
+    "train_unique_audio_recordings": 1343,
+    "dev_groups": 68,
+    "dev_unique_audio_recordings": 182,
+    "sealed_audit_loaded": false,
+    "test_split_read_or_downloaded": false
+  },
+  "models": {
+    "audio": {
+      "name": "openai/whisper-tiny",
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "parameters": 37760640,
+      "weights_sha256": "7ebd0e69e78190ffe1438491fa05cc1f5c1aa3a4c4db3bc1723adbb551ea2395",
+      "frozen": true
+    },
+    "text": {
+      "name": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+      "revision": "4ca70771034acceecb2e72475f72050fcdde4ddc",
+      "parameters": 17389824,
+      "weights_sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433",
+      "frozen": true
+    },
+    "readout": {
+      "trainable_parameters": 344321,
+      "total_resident_parameters": 55494785,
+      "joint_best_epoch": 19,
+      "text_only_best_epoch": 7,
+      "joint_bundle_bytes_without_tokenizer_or_runtime": 222010464
+    }
+  },
+  "validation_metrics_by_sentence_group": {
+    "n_groups_per_condition": 68,
+    "joint": {
+      "random": {"accuracy": 0.6617647058823529, "nll": 0.8268388270485216, "brier": 0.4625158094152454, "ece_15": 0.150531823582509},
+      "phoneme_lexical_length_hard": {"accuracy": 0.6176470588235294, "nll": 0.9916026367791823, "brier": 0.5265431984766894, "ece_15": 0.13384842565831015}
+    },
+    "text_only": {
+      "random": {"accuracy": 0.35294117647058826, "nll": 1.3603835439862557, "brier": 0.7369665260082977, "ece_15": 0.10307529524845235},
+      "phoneme_lexical_length_hard": {"accuracy": 0.3088235294117647, "nll": 1.3510738292299018, "brier": 0.7318001645069262, "ece_15": 0.05190063706215692}
+    },
+    "joint_audio_interventions": {
+      "zero_audio_random": {"accuracy": 0.3088235294117647, "nll": 2.1174913090257927, "brier": 0.9487137368503835, "ece_15": 0.36268670681644893},
+      "zero_audio_hard": {"accuracy": 0.36764705882352944, "nll": 1.8862429977701634, "brier": 0.9030628912941063, "ece_15": 0.31428278237581253},
+      "shuffled_audio_random": {"accuracy": 0.22058823529411764, "nll": 2.8084122957640387, "brier": 1.1710604601561716, "ece_15": 0.5137399207143223},
+      "shuffled_audio_hard": {"accuracy": 0.2647058823529412, "nll": 2.535645660957262, "brier": 1.0172809772580873, "ece_15": 0.388588960556423}
+    }
+  },
+  "learning_curve": {
+    "joint": {
+      "epochs_completed": 27,
+      "row_exposures_full_run": 72522,
+      "row_exposures_selected_checkpoint": 51034,
+      "optimizer_updates_full_run": 1134,
+      "optimizer_updates_selected_checkpoint": 798,
+      "selected_checkpoint_train_ce": 0.02402416199800514,
+      "selected_checkpoint_dev_macro_group_nll": 0.9092207319138519,
+      "final_train_ce": 0.008547232297825672,
+      "final_dev_macro_group_nll": 0.9183858649100295,
+      "termination": "validation_patience_exhausted"
+    },
+    "text_only": {
+      "epochs_completed": 15,
+      "row_exposures_full_run": 40290,
+      "row_exposures_selected_checkpoint": 18802,
+      "optimizer_updates_full_run": 630,
+      "optimizer_updates_selected_checkpoint": 294,
+      "selected_checkpoint_train_ce": 1.3683609990846544,
+      "selected_checkpoint_dev_macro_group_nll": 1.3557286866080789,
+      "termination": "validation_patience_exhausted"
+    },
+    "overfitting_observed": true
+  },
+  "selection_and_uncertainty": {
+    "selected_by": "minimum mean dev sentence-group NLL across both distractor conditions",
+    "dev_is_exposed": true,
+    "paired_bootstrap_replicates": 2000,
+    "bootstrap_seed": 17,
+    "bootstrap_clusters": "target sentence groups; shared distractor transcript groups were not clustered",
+    "confidence_intervals_are_not_blind_audit_evidence": true
+  },
+  "artifact_hashes": {
+    "effective_config_sha256": "c09236a1992f6cd1714d3ad9ab7a3ed7bba28cb8eadbccf41c22a1c4c2fe4154",
+    "training_history_sha256": "b32c3fc60d80bfae587146a379d4eec9e519bdfe4bc02703451eb1a5e4632e50",
+    "run_report_sha256": "bfab4bac54977c13594753f72e471ef17a87edea943cc22ad9db1fc4eb00604c",
+    "predictions_sha256": "0abe1680eab282a7f39b642cb2e60f8371a118c4d41f466ac15b85df5d7184a5",
+    "audio_features_sha256": "15d9d0b948456fe2a26d55870ba70299563cbd6bf06aaa38ab263585b3d6616c",
+    "text_features_sha256": "a2d7406d1569b7c9c003a0b2ce871a19927ac2f4b5cb3dc845f469b54e184248",
+    "joint_checkpoint_sha256": "34670a31b5a204636b97b367b8c0c6fc5c4358925a5a34af6eeb24717853375f",
+    "text_only_checkpoint_sha256": "52e62a30a068879fb1f8a7722dd3ff18f8369af0d81615220e510bfed13c4acd"
+  },
+  "limitations": [
+    "Exposed validation has only 68 sentence groups and was used for checkpoint selection.",
+    "Transcript matching does not establish broad audio QA or multimodal generalization.",
+    "Speaker identity is unavailable in the source TSV.",
+    "Overfitting and weak calibration are observed.",
+    "Estimated joint encoder-plus-readout bytes exceed the provisional 200 MB target.",
+    "No 95–98% modality quality claim is supported."
+  ]
+}

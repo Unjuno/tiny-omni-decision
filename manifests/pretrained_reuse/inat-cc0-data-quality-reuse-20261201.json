@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "DATA_REVERIFIED_EXISTING_PATH_A_RESULT_REUSED",
+  "source": {
+    "dataset": "iNaturalist public API frozen metadata response",
+    "license": "CC0 required at both observation and selected-photo level",
+    "metadata_directory": "C:/CodexArtifacts/inat-birds-cc0-expansion-filtered-pages-11-30-20261029-attempt-02",
+    "train_sha256": "362a562568910676a15b71d42233fbeb8f6811116afcb6ef22f846bcf83e8618",
+    "validation_sha256": "c3f846c677516b5f08c82f6ea12a39146bf9a890be66306985f202622d6ddcc0",
+    "train_count": 921,
+    "validation_count": 446,
+    "class_count": 8,
+    "unique_observation_ids": 1367,
+    "unique_photo_ids": 1367,
+    "unique_observer_groups": 974,
+    "train_validation_observer_overlap": 0,
+    "train_validation_observation_overlap": 0,
+    "train_validation_photo_overlap": 0,
+    "sealed_audit_materialized": false,
+    "validation_overlap_with_prior_1145_430_cohort": 0
+  },
+  "media_acquisition": {
+    "directory": "C:/CodexArtifacts/inat-birds-cc0-expansion-media-20261201-attempt-01",
+    "downloaded": 1367,
+    "failed": 0,
+    "png_retry_attempted": 9,
+    "png_retry_succeeded": 9,
+    "bytes": 457096229,
+    "train_media_manifest_sha256": "479f610262ee37167032dac35e2d03cb361fa205f8bf3eeeaadab9f7f0440e6f",
+    "validation_media_manifest_sha256": "fcc438cab23a6cabb4a5711f6bac6d6cf098686045346726676accf3d26e6111",
+    "files_rehashed_and_verified": 1367,
+    "exact_cross_split_download_hash_overlap": 0,
+    "exact_cross_split_normalized_media_hash_overlap": 0,
+    "exact_cross_split_normalized_rgb_hash_overlap": 0,
+    "cross_split_phash_hamming_le_4_overlap": 0,
+    "matches_previous_feature_receipts": {
+      "media_sha256": 1367,
+      "normalized_rgb_sha256": 1367,
+      "perceptual_hash_64": 1367
+    },
+    "retained_outside_git": true
+  },
+  "existing_path_a": {
+    "feature_model": "google/videoprism-base-f16r288",
+    "revision": "be719a406d563b66f0ac969e7c94bab8e997c81a",
+    "checkpoint_sha256": "61fa62eedbe4f8d4ba76a99a8b79abd0137426a4931c48204ab70446b6411f29",
+    "feature_width": 768,
+    "feature_cache_sha256": "f198750082a71c92f939ddfc03f8df1f2fc362a59757d50e8dfb8f01ba065ecc",
+    "readout": "single affine 768-to-8 classifier",
+    "trainable_parameters": 6152,
+    "seed": 17,
+    "selected_epoch": 4,
+    "best_readout_sha256": "1d70389ccc50cf8208d88f1cd4b3b03565d2f5c28ee27417f65d6effb9ae31b1",
+    "validation_predictions_sha256": "0fc854c25a8d9887674c12fb1b6af50a97992baf886d9bbdfd2f3b89b490fbeb",
+    "validation_metrics": {
+      "accuracy": 0.7107623219490051,
+      "macro_accuracy": 0.6623864471912384,
+      "nll": 1.4022533893585205,
+      "brier": 0.4689442813396454,
+      "ece_15_bins": 0.1745089441537857,
+      "count": 446
+    },
+    "train_metrics_at_selected_checkpoint": {
+      "accuracy": 0.813246488571167,
+      "nll": 0.6793394684791565,
+      "count": 921
+    },
+    "epoch_29_validation": {
+      "accuracy": 0.6995515823364258,
+      "nll": 2.0876429080963135,
+      "brier": 0.5067231059074402,
+      "ece_15_bins": 0.2367589771747589,
+      "train_accuracy": 1.0
+    },
+    "new_fit_or_scoring_performed": false
+  },
+  "validation_note": "Development validation only; not blind, not sealed audit, not a multimodal product-quality result.",
+  "visual_spot_check": {
+    "sampling": "two validation images per taxon, deterministic seed 20261201",
+    "sample_count": 16,
+    "observation_ids": [
+      "156589321", "201034449", "132184957", "159571398",
+      "295453336", "293898797", "133838103", "143815104",
+      "125913405", "118784048", "201962216", "114269173",
+      "256130368", "177584386", "136533762", "206492470"
+    ],
+    "finding": "No obvious gross label mismatch in this label-visible sample; several birds were small, distant, or partly occluded.",
+    "contact_sheet_path": "C:/CodexArtifacts/inat-birds-cc0-validation-spotcheck-20261201.png",
+    "contact_sheet_sha256": "c69b2521fbe62c9904d4bc972ded2a2e772f49dee3ef2c10b9c00f0388f77f44",
+    "limitation": "Not a human annotation audit or estimate of dataset-wide label quality."
+  },
+  "gpu_used": false,
+  "paid_compute_used": false
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "protocol_id": "robocasa-target-human-one-shot-20261130",
+  "status": "frozen_before_target_payload_access",
+  "source_repository": "robocasa/robocasa",
+  "source_repository_revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+  "source_registry_path": "v1.0/target/atomic/PickPlaceCounterToCabinet/20250811",
+  "source_registry_blob": {
+    "path": "robocasa/utils/dataset_registry/box_links_ds.json",
+    "git_blob": "e5c149541121ec6cb1e3c9d4c6b5a99ee572156e"
+  },
+  "publisher_share": "https://utexas.box.com/s/ersnvqs6rcy6yge2fy5hmna7d954v9ty",
+  "publisher_file_id": "2142221788745",
+  "archive_name": "lerobot.tar",
+  "expected_archive_bytes": 561387520,
+  "expected_publisher_sha1": "6e6afc84af5880360476c55af9fdeb0955a20f40",
+  "computed_archive_sha256": null,
+  "expected_task": "PickPlaceCounterToCabinet",
+  "publisher_described_demo_count": 500,
+  "expected_target_scene_groups": 10,
+  "group_key": ["layout_id", "style_id"],
+  "sample_protocol": {
+    "source_sampling_function": "scripts.pretrained_reuse.prepare_robocasa_samples.sample_query_frames",
+    "video_key": "robot0_agentview_left",
+    "fps": 20,
+    "context_offsets_frames": [-60, -40, -20, 0],
+    "query_stride_frames": 20,
+    "action_target_frame_offset": 0,
+    "future_state_target_offset_frames": 20,
+    "evaluate_all_episodes": true,
+    "sampling_without_replacement": true,
+    "dropped_invalid_records": 0,
+    "actual_archive_episode_count": 502,
+    "actual_episode_ids": "0..501 contiguous; all included"
+  },
+  "model_comparison": [
+    {
+      "name": "cross_attention_multitask",
+      "checkpoint": "C:/CodexArtifacts/pretrained-reuse-r2/robocasa-multitask-shared-branches-20261130-attempt-01/cross_attention_multitask/best.pt",
+      "sha256": "790184eaf6191541f0630ac9bb3cf08bff71b82c10fea36c37d82f9f9ffeae24",
+      "source_validation_selected": true,
+      "target_selection_allowed": false
+    },
+    {
+      "name": "cross_attention_action_only",
+      "checkpoint": "C:/CodexArtifacts/pretrained-reuse-r2/robocasa-multitask-shared-branches-20261130-attempt-01/cross_attention_action_only/best.pt",
+      "sha256": "123b8ebdea101c5a2223c7758433342866bdfd38fe6b30a76dec829d4f96967f",
+      "source_validation_selected": true,
+      "target_selection_allowed": false
+    }
+  ],
+  "frozen_feature_encoders": {
+    "dino_v2_small_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "dino_v2_small_parameters": 22056576,
+    "minilm_l3_sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433",
+    "minilm_l3_parameters": 17389824
+  },
+  "normalization": "recompute from existing pretraining train rows only; target rows forbidden",
+  "predeclared_controls": ["zero_video", "zero_state", "zero_text"],
+  "primary_metrics": ["action_mae", "action_rmse", "action_normalized_mae"],
+  "secondary_metrics": ["future_state_mae", "future_state_rmse"],
+  "uncertainty": {
+    "unit": "target scene group",
+    "replicates": 10000,
+    "seed": 17,
+    "interval": "percentile_95_percent",
+    "interpretation": "descriptive_only_due_to_10_groups"
+  },
+  "forbidden_operations": [
+    "target_training",
+    "target_checkpoint_selection",
+    "target_calibration",
+    "target_derived_normalization",
+    "posthoc_episode_filtering",
+    "repeated_target_tuning",
+    "sealed_audit_claim"
+  ],
+  "archive_gate_status": "verified_size_publisher_sha1_and_local_sha256",
+  "publisher_count_deviation": 2,
+  "scene_overlap_gate_status": "metadata_checked_zero_overlap",
+  "target_predictions_generated": false
+}

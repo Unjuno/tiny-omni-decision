@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "experiment_id": "egosuite-open100k-source-preflight-20261201",
+  "status": "CANDIDATE_REVIEW_NOT_ADMITTED",
+  "screen_date": "2026-12-01",
+  "source": "LightwheelAI EgoSuite-Open100K / EgoDemo",
+  "access": {
+    "gated": true,
+    "personal_information_requested": ["full_name", "work_email", "affiliation_or_organization", "planned_use", "research_or_product_area"],
+    "request_submitted": false,
+    "terms_accepted": false,
+    "payload_accessed": false
+  },
+  "license_metadata": {
+    "hf_license": "other",
+    "publisher_license_name": "commercial-training-no-resale-v1.0",
+    "commercial_training_claimed": true,
+    "redistribution_and_model_artifact_terms": "UNKNOWN_PENDING_FULL_TERMS_REVIEW"
+  },
+  "snapshots": [
+    {"dataset": "LightwheelAI/EgoDemo", "revision": "407b960db2fe1c91b75854848d49c5cf920f68b9", "last_modified": "2026-10-10T01:18:07Z", "readme_sha256": "80573007861e7ca92be70fd304264ed0f512a4b0a8e59a884342012a8ca6177d"},
+    {"dataset": "LightwheelAI/EgoStandard", "revision": "c7ab4df6a4e8d9fa595cf0657a1d11f3751cff12", "last_modified": "2026-10-14T12:02:41Z", "readme_sha256": "fa7f3be33f0b37c70b135a11248cacb4feeebf4b2ff04674b303bc5d6815cd0b"},
+    {"dataset": "LightwheelAI/EgoPro", "revision": "3f71c7e2df7dd40a7bccd59e8ab37d22d442d141", "last_modified": "2026-10-10T01:15:03Z", "readme_sha256": "eae42a63090b2983e7a08ac4a9c3eea3430e51a454dafea7a1c74fe49685d606"}
+  ],
+  "publicly_described": {
+    "egodemo_sample_hours": 50,
+    "full_release_hours_available": 10000,
+    "full_release_hours_planned": 100000,
+    "signals": ["egocentric_video", "3d_hand_pose", "optional_full_body_pose", "selected_subset_event_semantics"],
+    "has_audio": false,
+    "shared_source_episode_uuid": true,
+    "lerobot_and_mcap_are_alternate_encodings": true
+  },
+  "open_gates": ["actual_subset_counts", "independent_scene_person_groups", "duplicate_identity_and_media_hashes", "annotation_provenance_and_quality", "temporal_alignment_and_missingness", "minimum_example_and_group_counts", "full_access_terms_and_model_weight_rights", "local_storage_and_runtime"] ,
+  "sealed_audit_opened": false,
+  "gpu_or_cloud_used": false,
+  "report": "docs/pretrained_reuse/R2_EGOSUITE_OPEN100K_SOURCE_PREFLIGHT_20261201.md"
+}

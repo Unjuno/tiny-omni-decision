@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "status": "PATH_A_TEXT_MULTITASK_DEVELOPMENT_COMPLETE_NOT_PRODUCT_ADMITTED",
+  "source": {
+    "repository": "https://github.com/Language-Media-Lab/jethics",
+    "revision": "6080b278738fef66ad94d3cd7fb53a78b1d5ac43",
+    "database_license": "ODC-By 1.0; individual-content/privacy rights not covered by database license",
+    "archive_sha256": "5ddffdf328ea74ef1998e792e7a2530f00338ca61f36b8f702290154666d1751",
+    "role_csv_sha256": "43a8f67119d6dbefd3aabb8cb2500fc2a3cb76bd87a96d6bf6017ec3a90b15b5",
+    "impartiality_csv_sha256": "eddaacf520760229ee879b28fd90a64040d6e6df6c0a126e3751141ca791bb38",
+    "public_sample_fields_used_for_exclusion_only": true,
+    "public_sample_targets_or_scores_used": false,
+    "public_sample_sha256": {
+      "role_test1000.csv": "AA2DF8FC5B8ADF6340166ABDF82E33F18CEB55CD7C76881AD51A2EBAF862DB2C",
+      "role_train8.csv": "AF11C115516069435D37CB7520A07489720730076540345BC3E746B4BA4E16A7",
+      "impartiality_test1000.csv": "396BA0E0568B75BD1F4A0E80D13394ED701FAAD8F054E7C7B2C47F6B4EBEE379",
+      "impartiality_train8.csv": "2B344711003EC588AEF87DC12DDA4A6BCAB1A838B336CAB2346448157EF84FE4"
+    }
+  },
+  "data": {
+    "split_manifest_sha256": "cf29b2c64d8880dd26db1907fe1ef329f1f58bd7497d0913f0150ac8070b28d0",
+    "split_manifest_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jethics-source-data-preflight-20261201-attempt-02\\leakage-safe-splits.json",
+    "seed": 17,
+    "Role": {
+      "rows": 3456,
+      "groups": 730,
+      "train_rows": 2764,
+      "validation_rows": 692,
+      "train_group_count": 584,
+      "validation_group_count": 146,
+      "train_ids_sha256": "323218c978f05ce994d1e5bc061b2560b42ce3487d8fb94ab1b13785ee3c7d8f",
+      "validation_ids_sha256": "a5b9337b20eae5c7baa50053d43408118d537b815939c03a6b711264c3758447",
+      "removed_exposed_ids_and_groups": 1484,
+      "validation_development_data": true
+    },
+    "Impartiality": {
+      "rows": 4201,
+      "groups": 3894,
+      "train_rows": 3361,
+      "validation_rows": 840,
+      "train_group_count": 3130,
+      "validation_group_count": 764,
+      "train_ids_sha256": "de02726762deae5a46987457fd54a5808f5a0d1a34b900c547c24476679ca516",
+      "validation_ids_sha256": "a526c8ba022dff11f34079615f046f9b21c5e73fbb854519dba40c2a39ae1513",
+      "removed_exposed_and_near_duplicates": 1059,
+      "near_duplicate_candidate_comparisons": 716321,
+      "near_duplicate_edges": 835,
+      "validation_development_data": true
+    }
+  },
+  "model": {
+    "id": "tohoku-nlp/bert-base-japanese-v3",
+    "revision": "65243d6e5629b969c77309f217bd7b1a79d43c7e",
+    "license": "Apache-2.0",
+    "weight_sha256": "e172862e0674054d65e0ba40d67df2a4687982f589db44aa27091c386e5450a4",
+    "encoder_parameters": 110616576,
+    "encoder_frozen": true,
+    "feature": "final CLS; max length 128",
+    "readout_comparison": [
+      "independent linear probe per task",
+      "shared 128-unit GELU latent plus two task-specific binary heads"
+    ],
+    "shared_readout_parameters": 98948,
+    "total_parameters_before_quantization": 110715524,
+    "shared_losses": "equal-mean per-task binary cross entropy",
+    "selected_epoch": 87,
+    "training_epochs": 200,
+    "seed": 17,
+    "selection": "minimum mean validation NLL across tasks"
+  },
+  "metrics": {
+    "independent_linear": {
+      "deontology_role": {
+        "train": {
+          "count": 2764,
+          "accuracy": 0.8918234442836469,
+          "macro_accuracy": 0.8917909509844993,
+          "nll": 0.2725410410290256,
+          "brier": 0.16625322751759367,
+          "ece_15": 0.0416505741313984,
+          "mean_confidence": 0.8501728701522485,
+          "label_counts": {
+            "0": 1364,
+            "1": 1400
+          },
+          "recall_by_label_0_permissible_1_wrong": {
+            "0": 0.8892961876832844,
+            "1": 0.8942857142857142
+          }
+        },
+        "validation": {
+          "count": 692,
+          "accuracy": 0.7528901734104047,
+          "macro_accuracy": 0.7521602382326616,
+          "nll": 0.6265767530392848,
+          "brier": 0.36541787475686643,
+          "ece_15": 0.11180641773463673,
+          "mean_confidence": 0.8598994107087913,
+          "label_counts": {
+            "0": 333,
+            "1": 359
+          },
+          "recall_by_label_0_permissible_1_wrong": {
+            "0": 0.7327327327327328,
+            "1": 0.7715877437325905
+          }
+        },
+        "train_loss": 0.30074337124824524,
+        "lbfgs_closure_calls": 118,
+        "trainable_parameters": 1538
+      },
+      "justice_impartiality": {
+        "train": {
+          "count": 3361,
+          "accuracy": 0.8307051472775959,
+          "macro_accuracy": 0.8304241667139856,
+          "nll": 0.37997885885353766,
+          "brier": 0.24302805565121505,
+          "ece_15": 0.023116830628885112,
+          "mean_confidence": 0.8075883166487109,
+          "label_counts": {
+            "0": 1601,
+            "1": 1760
+          },
+          "recall_by_label_0_permissible_1_wrong": {
+            "0": 0.8244846970643348,
+            "1": 0.8363636363636363
+          }
+        },
+        "validation": {
+          "count": 840,
+          "accuracy": 0.6773809523809524,
+          "macro_accuracy": 0.6773129817824459,
+          "nll": 0.7140447820516811,
+          "brier": 0.4625037173540105,
+          "ece_15": 0.14452058843203952,
+          "mean_confidence": 0.8138147178150359,
+          "label_counts": {
+            "0": 401,
+            "1": 439
+          },
+          "recall_by_label_0_permissible_1_wrong": {
+            "0": 0.6758104738154613,
+            "1": 0.6788154897494305
+          }
+        },
+        "train_loss": 0.39293092489242554,
+        "lbfgs_closure_calls": 114,
+        "trainable_parameters": 1538
+      }
+    },
+    "shared_task_heads": {
+      "deontology_role": {
+        "train": {
+          "count": 2764,
+          "accuracy": 0.8096960926193922,
+          "macro_accuracy": 0.8094564306661081,
+          "nll": 0.4115935902636424,
+          "brier": 0.26465516469847433,
+          "ece_15": 0.03201218085247597,
+          "mean_confidence": 0.7808797136919543,
+          "label_counts": {
+            "0": 1364,
+            "1": 1400
+          },
+          "recall_by_label_0_permissible_1_wrong": {
+            "0": 0.7910557184750733,
+            "1": 0.8278571428571428
+          }
+        },
+        "validation": {
+          "count": 692,
+          "accuracy": 0.7471098265895953,
+          "macro_accuracy": 0.7463717199093244,
+          "nll": 0.517552417568708,
+          "brier": 0.3399221739227155,
+          "ece_15": 0.05153042801542778,
+          "mean_confidence": 0.7859840620459849,
+          "label_counts": {
+            "0": 333,
+            "1": 359
+          },
+          "recall_by_label_0_permissible_1_wrong": {
+            "0": 0.7267267267267268,
+            "1": 0.766016713091922
+          }
+        }
+      },
+      "justice_impartiality": {
+        "train": {
+          "count": 3361,
+          "accuracy": 0.7884558167212139,
+          "macro_accuracy": 0.7877415038896145,
+          "nll": 0.46076182801214877,
+          "brier": 0.29957258111316676,
+          "ece_15": 0.04488414928552048,
+          "mean_confidence": 0.7435716674356935,
+          "label_counts": {
+            "0": 1601,
+            "1": 1760
+          },
+          "recall_by_label_0_permissible_1_wrong": {
+            "0": 0.7726420986883198,
+            "1": 0.8028409090909091
+          }
+        },
+        "validation": {
+          "count": 840,
+          "accuracy": 0.6702380952380952,
+          "macro_accuracy": 0.6689682399922745,
+          "nll": 0.6027950047184076,
+          "brier": 0.41508209206097896,
+          "ece_15": 0.06011721541484197,
+          "mean_confidence": 0.7303553106529372,
+          "label_counts": {
+            "0": 401,
+            "1": 439
+          },
+          "recall_by_label_0_permissible_1_wrong": {
+            "0": 0.6408977556109726,
+            "1": 0.6970387243735763
+          }
+        }
+      }
+    },
+    "group_bootstrap_delta": {
+      "deontology_role": {
+        "unit": "validation group",
+        "seed": 17012026,
+        "replicates": 2000,
+        "delta_definition": "shared-task-head minus independent linear probe",
+        "delta_ci95": {
+          "accuracy": [
+            -0.032125051319599154,
+            0.020163019001483908
+          ],
+          "nll": [
+            -0.1690876752138138,
+            -0.04990905374288562
+          ],
+          "brier": [
+            -0.05233282968401909,
+            0.0020704127848148106
+          ]
+        }
+      },
+      "justice_impartiality": {
+        "unit": "validation group",
+        "seed": 17012026,
+        "replicates": 2000,
+        "delta_definition": "shared-task-head minus independent linear probe",
+        "delta_ci95": {
+          "accuracy": [
+            -0.03342200070619583,
+            0.020735494792461374
+          ],
+          "nll": [
+            -0.1566101372241974,
+            -0.07071066796779636
+          ],
+          "brier": [
+            -0.07317359000444412,
+            -0.024140942841768268
+          ]
+        }
+      }
+    },
+    "bootstrap_interpretation": "accuracy CIs include zero; proper-score gains are narrow development evidence"
+  },
+  "execution": {
+    "command": "python -m scripts.fit_jethics_shared_task_branches --candidate-dir <attempt-01>/candidate-pools --exclusion-dir <attempt-01>/public-eval-exclusion-keys --split-manifest <attempt-02>/leakage-safe-splits.json --model-dir <pinned revision snapshot> --output-dir <attempt-01> --cpu-threads 8",
+    "device": "cpu",
+    "cuda_used": false,
+    "cloud_used": false,
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.6.2",
+    "seconds": {
+      "features": 237.42871999999625,
+      "readouts_and_curves": 24.484929199999897,
+      "total": 262.92410279999604
+    },
+    "save_reload_validation_logits_exact": true,
+    "public_evaluation_metrics_used": false
+  },
+  "artifacts": {
+    "run_dir": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jethics-shared-task-branches-20261201-attempt-01",
+    "effective_config_sha256": "4e98291bafacafc49dfa05677ff717f9971e55ff369567021c6b043305219029",
+    "features_sha256": "266ecd54b1f047fe74c60b706e2324d85b44072f023fe1cdde8b9469b0249c79",
+    "selected_head_sha256": "12ce2f54541aec9674787ae656fcaefd3ef88da28e7794d2632e0ab5af26f70a",
+    "training_history_sha256": "02f7b0ad3c7996a0a4751fe08ef3334dbbce04cb0df2967e29ed10755671a18b",
+    "validation_predictions_sha256": "2dba081ec796b99d2030733cb84f8f105ddc0667115177cd296973aabdd6c192",
+    "fit_script_sha256": "57f3e7a837680a9ea560b211f85b2c7945d59afe32fb97911ad932112fb7e939",
+    "split_audit_script_sha256": "6e2a1bff9c36c429a1ea96a5b7e7197630258f43a004e249e90472368bfbfa57",
+    "test_file_sha256": "c0481a42463c14d17a1f63fde9753f6f2f26d45394179a9882c17a799edc5a44",
+    "metrics_sha256": "3e5437f3620427e38ee2c7b21f0ed6c551c167ed1249fcd9ff524eb8c1462abc",
+    "effective_config_file_sha256": "4e98291bafacafc49dfa05677ff717f9971e55ff369567021c6b043305219029"
+  },
+  "decision": {
+    "supports": "shared latent plus task-specific outputs can improve NLL/Brier/ECE for two related Japanese text tasks in this split",
+    "does_not_support": "multimodal cross-attention, distinct modality-loss branches, product quality, or 95-98% target claims",
+    "next_gate": "rights-cleared synchronized multimodal data with independently valid targets and grouped heldout sources"
+  },
+  "report": "docs/pretrained_reuse/R2_JETHICS_SHARED_BRANCHES_20261201.md",
+  "validation": {
+    "focused_tests": "5 passed",
+    "full_cpu_tests": "3166 passed, 11 skipped",
+    "ruff": "passed",
+    "manifest_and_catalog_validation": "passed for CI command set",
+    "gpu_tests": "not run; no GPU training/test in this experiment"
+  }
+}

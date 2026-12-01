@@ -1,0 +1,260 @@
+{
+  "analysis_script_sha256": "82b549c7b128685e792eff6870d596e27a6beed105d748434c8e4dfc4fe27a34",
+  "analysis_source_parent_commit": "3a00890041064154badb99902743dd67776443db",
+  "bootstrap_warning": "Few connected source components remain, so percentile intervals are coarse. Speaker IDs are unavailable; exposed groups also selected the new checkpoint.",
+  "cluster_bootstrap": {
+    "lexical_length_hard": {
+      "joint_minus_old_reference": {
+        "bootstrap_mean_left_minus_right": {
+          "accuracy": 0.15512841881162223,
+          "brier": -0.17234665741075536,
+          "ece_15": -0.09748708697094612,
+          "nll": -0.4465473879136533
+        },
+        "observed_left_minus_right": {
+          "accuracy": 0.15596330275229353,
+          "brier": -0.17215945454969916,
+          "ece_15": -0.11970130807865376,
+          "nll": -0.44704020024197333
+        },
+        "percentile_95_ci": {
+          "accuracy": [
+            0.06818181818181823,
+            0.23478260869565215
+          ],
+          "brier": [
+            -0.2650327090548459,
+            -0.07160842656557302
+          ],
+          "ece_15": [
+            -0.1833139336972721,
+            0.0006254678312620616
+          ],
+          "nll": [
+            -0.6779045419975928,
+            -0.1970122009322521
+          ]
+        },
+        "replicates": 10000,
+        "seed": 17
+      },
+      "joint_minus_text_only": {
+        "bootstrap_mean_left_minus_right": {
+          "accuracy": 0.277921591338919,
+          "brier": -0.16605070547681833,
+          "ece_15": 0.13805180317834995,
+          "nll": -0.31053787802105476
+        },
+        "observed_left_minus_right": {
+          "accuracy": 0.2752293577981651,
+          "brier": -0.16542889289996454,
+          "ece_15": 0.11192162910231396,
+          "nll": -0.3100025202054779
+        },
+        "percentile_95_ci": {
+          "accuracy": [
+            0.1717099567099567,
+            0.3932584269662921
+          ],
+          "brier": [
+            -0.2656092880779986,
+            -0.0773361632833528
+          ],
+          "ece_15": [
+            0.04583272574340212,
+            0.23463397789132484
+          ],
+          "nll": [
+            -0.5056713334914552,
+            -0.1300976486654272
+          ]
+        },
+        "replicates": 10000,
+        "seed": 17
+      }
+    },
+    "random": {
+      "joint_minus_old_reference": {
+        "bootstrap_mean_left_minus_right": {
+          "accuracy": 0.07163364210307689,
+          "brier": -0.13622552340407318,
+          "ece_15": -0.0723403427072142,
+          "nll": -0.3782499073580014
+        },
+        "observed_left_minus_right": {
+          "accuracy": 0.07339449541284404,
+          "brier": -0.13664150607631798,
+          "ece_15": -0.08501480948550202,
+          "nll": -0.3758862037316948
+        },
+        "percentile_95_ci": {
+          "accuracy": [
+            0.009433962264150941,
+            0.1339285714285714
+          ],
+          "brier": [
+            -0.2226386467520792,
+            -0.048710222003784116
+          ],
+          "ece_15": [
+            -0.16966632920533148,
+            0.025902731158835745
+          ],
+          "nll": [
+            -0.5756013677045638,
+            -0.21415865085802957
+          ]
+        },
+        "replicates": 10000,
+        "seed": 17
+      },
+      "joint_minus_text_only": {
+        "bootstrap_mean_left_minus_right": {
+          "accuracy": 0.3220467967004857,
+          "brier": -0.16300975420966002,
+          "ece_15": 0.16519954262398287,
+          "nll": -0.3566796188677814
+        },
+        "observed_left_minus_right": {
+          "accuracy": 0.3211009174311927,
+          "brier": -0.16190801221188522,
+          "ece_15": 0.14393455748779518,
+          "nll": -0.35309671044704327
+        },
+        "percentile_95_ci": {
+          "accuracy": [
+            0.2391256252404771,
+            0.4078973684210526
+          ],
+          "brier": [
+            -0.26147729240721307,
+            -0.06166952522841115
+          ],
+          "ece_15": [
+            0.06999821982070402,
+            0.2624279120878691
+          ],
+          "nll": [
+            -0.5437927514035786,
+            -0.18001265733745733
+          ]
+        },
+        "replicates": 10000,
+        "seed": 17
+      }
+    }
+  },
+  "distractor_source_groups_by_condition": {
+    "lexical_length_hard": 120,
+    "random": 118
+  },
+  "fleurs_train_group_inventory": {
+    "attempt07_manifest_sha256": "9c1d215a6ea8c72dd34ed37340a209da430e5037fd911ba39f3c4551539ad68e",
+    "conclusion": "all pinned English train source groups are already assigned to prior fit or exposed dev candidate pools; no fresh train-sourced group remains",
+    "dataset": "google/fleurs en_us train",
+    "oov_manifest_sha256": "0271771f82cdcaf981d407b9eede505275129c9e8d0c59ef6174cb1a20d63529",
+    "pool_counts": {
+      "0:dev_negative_group_ids_held_out_from_fit": 210,
+      "0:train_fit_target_and_negative_group_ids": 853,
+      "1:dev_previously_unused_oov_group_ids": 197,
+      "1:train_previously_unused_oov_group_ids": 216,
+      "1:train_prior_fit_candidate_group_ids": 853
+    },
+    "pool_ids_outside_pinned_train_tsv": 0,
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "train_tsv_sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+    "unallocated_train_sentence_ids": 0,
+    "union_of_fit_and_dev_candidate_source_pools": 1476,
+    "unique_train_sentence_ids": 1476
+  },
+  "group_level_metrics": {
+    "joint": {
+      "lexical_length_hard": {
+        "accuracy": 0.5779816513761468,
+        "brier": 0.5837755950639246,
+        "ece_15": 0.15870124635938843,
+        "mean_confidence": 0.6881750251425699,
+        "n": 109,
+        "nll": 1.074711322587019
+      },
+      "random": {
+        "accuracy": 0.5504587155963303,
+        "brier": 0.5892940562611573,
+        "ece_15": 0.17093910538343668,
+        "mean_confidence": 0.7141357946183977,
+        "n": 109,
+        "nll": 1.0356156375464336
+      }
+    },
+    "old_patha_joint_reference": {
+      "lexical_length_hard": {
+        "accuracy": 0.42201834862385323,
+        "brier": 0.7559350496136238,
+        "ece_15": 0.2784025544380422,
+        "mean_confidence": 0.7004209030618953,
+        "n": 109,
+        "nll": 1.5217515228289924
+      },
+      "random": {
+        "accuracy": 0.47706422018348627,
+        "brier": 0.7259355623374752,
+        "ece_15": 0.2559539148689387,
+        "mean_confidence": 0.7048094063664043,
+        "n": 109,
+        "nll": 1.4115018412781284
+      }
+    },
+    "text_only": {
+      "lexical_length_hard": {
+        "accuracy": 0.30275229357798167,
+        "brier": 0.7492044879638892,
+        "ece_15": 0.04677961725707447,
+        "mean_confidence": 0.2559726763209072,
+        "n": 109,
+        "nll": 1.384713842792497
+      },
+      "random": {
+        "accuracy": 0.22935779816513763,
+        "brier": 0.7512020684730425,
+        "ece_15": 0.027004547895641495,
+        "mean_confidence": 0.2563623460607791,
+        "n": 109,
+        "nll": 1.3887123479934769
+      }
+    }
+  },
+  "input_sha256": {
+    "manifest": "0271771f82cdcaf981d407b9eede505275129c9e8d0c59ef6174cb1a20d63529",
+    "predictions": "a845451636b6a4d3e74f0a0cd654e40e8d895741dcbb9a375555eb1d101dad86",
+    "reference_predictions": "38d0f47f8a5e6c3674449de38a5cbedf1e75fdc9691ac1d3983051f016ae5c9b"
+  },
+  "model_loaded_or_fitted": false,
+  "official_fleurs_dev_or_test_accessed": false,
+  "scope": "exposed development predictions only; no refit or selection",
+  "sealed_audit_accessed": false,
+  "shared_distractor_connected_components": {
+    "count": 13,
+    "definition": "target groups linked when sharing any distractor source group across either condition",
+    "sizes": [
+      14,
+      13,
+      12,
+      11,
+      10,
+      8,
+      8,
+      7,
+      7,
+      6,
+      6,
+      4,
+      3
+    ]
+  },
+  "status": "saved_prediction_dependency_audit_complete",
+  "target_sentence_groups": 109,
+  "tests": {
+    "passed": 2,
+    "path": "tests/test_fleurs_oov_distractor_dependence.py"
+  }
+}

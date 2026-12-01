@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "screen_id": "motorsense-source-quality-gate-20261201",
+  "source": {
+    "project_page": "https://www.cs.umd.edu/~edessale/motorsense/",
+    "repository": "https://github.com/edess442/MotorSense",
+    "repository_revision": "536180c611834ae81a8dea14716896284057da77",
+    "dataset_repository": "https://huggingface.co/datasets/edessa/motorsense",
+    "dataset_revision": "3fec7844694f692a11d2818735aec535a001b7f7",
+    "paper": "https://arxiv.org/abs/2610.41127",
+    "dataset_license_metadata": "other",
+    "applicable_data_use_terms": "UNKNOWN"
+  },
+  "reported_data": {
+    "recordings": 370,
+    "video_hours": 70.4,
+    "frames": 5970000,
+    "approximate_total_bytes": 885000000000,
+    "modalities": ["video", "audio", "two-arm EMG", "two-arm IMU"],
+    "action_segments": 5209,
+    "action_annotated_recordings": 85,
+    "action_train_rows": 3584,
+    "action_validation_rows": 1625,
+    "contact_intervals": 4700,
+    "contact_annotated_recordings": 57,
+    "independent_participant_or_session_groups": "UNKNOWN"
+  },
+  "data_quality_and_leakage": {
+    "action_task_is_supplied_option_decision": false,
+    "audio_required_by_action_target": "UNKNOWN",
+    "grouped_split_integrity": "UNKNOWN",
+    "released_representation_checkpoint_trained_on_all_source_recordings": true,
+    "checkpoint_independent_for_source_evaluation": false
+  },
+  "access": {
+    "metadata_only": true,
+    "annotation_payload_opened": false,
+    "media_or_signal_opened": false,
+    "checkpoint_loaded": false,
+    "model_trained_or_evaluated": false,
+    "gpu_used": false,
+    "license_accepted": false
+  },
+  "decision": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT",
+  "blocking_reasons": [
+    "Dataset-specific use terms are not established; the Hub reports license=other.",
+    "Only 85 recordings carry action labels and 57 carry contact labels; rows are not independent groups.",
+    "Participant/session-disjoint split integrity is unknown.",
+    "The released targets do not establish a supplied-option Decision task or audio necessity.",
+    "The approximately 0.9 TB full release exceeds the current local storage plan.",
+    "The released MotorSense representation checkpoints were pretrained on all source recordings."
+  ],
+  "report": "docs/pretrained_reuse/R2_MOTORSENSE_SOURCE_QUALITY_GATE_20261201.md",
+  "reviewed_at": "2026-12-01"
+}

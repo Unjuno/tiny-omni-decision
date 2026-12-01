@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "protocol_id": "robocasa-target-task-transfer-oneshot-20261130",
+  "status": "protocol_frozen_before_target_acquisition",
+  "source_repository": "robocasa/robocasa",
+  "source_revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+  "license": "CC-BY-4.0; attribution required",
+  "download_endpoint_pattern": "https://utexas.box.com/shared/static/{share_id}.tar",
+  "publisher_checksum_available": false,
+  "targets": [
+    {
+      "task": "PrepareCoffee",
+      "registry_path": "v1.0/target/composite/PrepareCoffee/20250812",
+      "share_id": "6h5x8zxnzdd20h9kz7h85mz1bfo3u1lv",
+      "expected_bytes": 943380480,
+      "computed_sha1": null,
+      "computed_sha256": null,
+      "role": "same_task_target_kitchen_transfer"
+    },
+    {
+      "task": "LoadDishwasher",
+      "registry_path": "v1.0/target/composite/LoadDishwasher/20250811",
+      "share_id": "k1qxg8rgjs0le1cnv98xylysh9t0dd8z",
+      "expected_bytes": 1658961920,
+      "computed_sha1": null,
+      "computed_sha256": null,
+      "role": "unseen_related_task_transfer"
+    }
+  ],
+  "excluded_open_target": "PickPlaceCounterToCabinet target-human archive",
+  "source_model_run": "C:/CodexArtifacts/pretrained-reuse-r2/robocasa-multitask-shared-branches-20261130-attempt-01",
+  "checkpoint_policy": "fixed source-selected checkpoints; no target selection",
+  "normalization_policy": "frozen source-train statistics only",
+  "sampling": {
+    "fps": 20,
+    "context_offsets": [-60, -40, -20, 0],
+    "query_stride_frames": 20,
+    "future_state_offset_frames": 20,
+    "retain_all_valid_target_windows": true
+  },
+  "models": ["cross_attention_multitask", "cross_attention_action_only"],
+  "multitask_controls": ["full", "zero_video", "zero_state", "zero_text"],
+  "action_metrics": ["mae", "rmse", "source_normalized_mae"],
+  "uncertainty": {
+    "group": "layout_id,style_id scene group",
+    "replicates": 10000,
+    "seed": 17,
+    "interval": "percentile 95%",
+    "pool_tasks": false
+  },
+  "target_data_used_for_fit_or_normalization": false,
+  "option_probability_claim": false,
+  "target_outputs_generated": false
+}

@@ -1,0 +1,161 @@
+{
+  "checkpoint_selection_performed": false,
+  "checkpoint_sha256": "790184eaf6191541f0630ac9bb3cf08bff71b82c10fea36c37d82f9f9ffeae24",
+  "conditions": {
+    "not_tested": [
+      "predicted video or audio fed back",
+      "action output fed to an environment or back into model input",
+      "speech or drawing branches",
+      "autonomous closed-loop control"
+    ],
+    "state_feedback": "predicted future state is reinserted at matching later frame indices; observed video/instruction remain available",
+    "teacher_forced": "all four state inputs are observed; observed video/instruction"
+  },
+  "diagnostic_parent_commit": "cf3cdd5d06bd507c3ff94acc30614223ad408765",
+  "diagnostic_script_sha256": "f2b5da21251b0d01bc99adeef337d9c5f012ddaabee72f02a36eb65cf413ce2a",
+  "execution_wall_time_note": "Not instrumented in the authoritative attempt; no runtime claim is made.",
+  "execution_wall_time_seconds": null,
+  "feature_cache_sha256": "caaf2324a678452c9fc525503963591f0de1a418a0009b878e3e20f95246fd01",
+  "fit_config_sha256": "be5b4a7100443f0a30112f7ed3682b1d6b315fce96d570cea795f9d91be29dcb",
+  "fit_source_commit": "00de4c3987055bd88c52c851bcb28c7a43a0c87b",
+  "input_integrity": {
+    "feedback_history_replacements_total": 5180,
+    "feedback_rows_with_replaced_state_history": 1391,
+    "train_validation_scene_overlap": false,
+    "validation_episodes": 64,
+    "validation_rows": 1455,
+    "validation_scene_groups": 57
+  },
+  "paired_scene_bootstrap": {
+    "difference_direction": "state_feedback_minus_teacher_forced; lower error is better",
+    "macro_task_action_mae_delta_95_ci": [
+      0.043544264086272905,
+      0.06214499068977123
+    ],
+    "macro_task_future_state_mae_delta_95_ci": [
+      0.13207352749177576,
+      0.17263043071595155
+    ],
+    "method": "paired percentile bootstrap resampling scene_group with replacement",
+    "replicates": 10000,
+    "scene_groups": 57,
+    "seed": 17,
+    "validation_is_checkpoint_selection_data": true
+  },
+  "prediction_path": "D:\\CodexArchiveRelocated\\CodexArtifacts\\pretrained-reuse-r2\\robocasa-state-feedback-20261130-attempt-03\\state-feedback-predictions.npz",
+  "predictions_sha256": "07cf0d918bc5c90703744787540501d24a6962ae1289dee03ca09d77bab96e06",
+  "resources": {
+    "checkpoint_bytes": 2960894,
+    "cloud_compute": false,
+    "device": "cpu",
+    "gpu_used": false,
+    "model_parameters": 736320
+  },
+  "result_json_sha256_external": "bbe0520aef81f2266bc14b35d7d5bcca0a7c9351bcdc579f1a9f4d58546e449e",
+  "sample_config_sha256": "46b22fe9e249b13700f7c61302f46d6b4d9f471f1b8ff33748571ab17e51d1bf",
+  "sample_records_sha256": "23e0eab66898744ca3a1765f68c0813d0d24e0b30feabcafa7ee36673e8e063d",
+  "schema_version": 1,
+  "started_from_existing_checkpoint": true,
+  "state_feedback": {
+    "count": 1455,
+    "macro_task_action_mae": 0.13026481121778488,
+    "macro_task_future_state_mae": 0.2469139446814855,
+    "per_task": {
+      "PickPlaceCounterToCabinet": {
+        "action_mae": 0.13688284158706665,
+        "count": 192,
+        "future_state_mae": 0.1765144020318985
+      },
+      "PrepareCoffee": {
+        "action_mae": 0.10366364568471909,
+        "count": 876,
+        "future_state_mae": 0.33686429262161255
+      },
+      "PrepareDishwasher": {
+        "action_mae": 0.1502479463815689,
+        "count": 387,
+        "future_state_mae": 0.22736313939094543
+      }
+    },
+    "rollout_depth_seconds": {
+      "step_0": {
+        "action_mae": 0.0822301134467125,
+        "count": 64,
+        "future_state_mae": 0.10434915870428085
+      },
+      "steps_1_to_4": {
+        "action_mae": 0.08995034545660019,
+        "count": 256,
+        "future_state_mae": 0.1570863425731659
+      },
+      "steps_5_plus": {
+        "action_mae": 0.12946856021881104,
+        "count": 1135,
+        "future_state_mae": 0.32606253027915955
+      }
+    },
+    "stage": {
+      "accuracy": 0.5776255707762558,
+      "brier": 0.8190813092880582,
+      "count": 876,
+      "ece_15": 0.40574754645290984,
+      "nll": 4.577466011047363
+    }
+  },
+  "status": "ONE_SHOT_POSTHOC_STATE_FEEDBACK_DIAGNOSTIC",
+  "teacher_forced": {
+    "count": 1455,
+    "macro_task_action_mae": 0.07780068243543307,
+    "macro_task_future_state_mae": 0.09457603842020035,
+    "per_task": {
+      "PickPlaceCounterToCabinet": {
+        "action_mae": 0.08837125450372696,
+        "count": 192,
+        "future_state_mae": 0.10920938849449158
+      },
+      "PrepareCoffee": {
+        "action_mae": 0.04104342684149742,
+        "count": 876,
+        "future_state_mae": 0.08534963428974152
+      },
+      "PrepareDishwasher": {
+        "action_mae": 0.10398736596107483,
+        "count": 387,
+        "future_state_mae": 0.08916909247636795
+      }
+    },
+    "rollout_depth_seconds": {
+      "step_0": {
+        "action_mae": 0.0822301059961319,
+        "count": 64,
+        "future_state_mae": 0.10434915870428085
+      },
+      "steps_1_to_4": {
+        "action_mae": 0.06627145409584045,
+        "count": 256,
+        "future_state_mae": 0.09481305629014969
+      },
+      "steps_5_plus": {
+        "action_mae": 0.062498871237039566,
+        "count": 1135,
+        "future_state_mae": 0.08748231828212738
+      }
+    },
+    "stage": {
+      "accuracy": 0.976027397260274,
+      "brier": 0.03829324261810617,
+      "count": 876,
+      "ece_15": 0.019115241831296155,
+      "nll": 0.09791449457406998
+    }
+  },
+  "teacher_forced_reference_parity_max_abs_delta": 0.0015032291412353516,
+  "teacher_forced_reference_parity_tolerance": {
+    "atol": 0.002,
+    "reason": "CPU/CUDA parity tolerance fixed before interpreting authoritative attempt 03; selected from observed backend-only output deltas.",
+    "rtol": 0.001
+  },
+  "teacher_forced_reference_predictions_sha256": "6dac527cfce79f9d0114bd89b6156047cbd1efe8d57721649d4fc463bef5f218",
+  "training_performed": false,
+  "validation_is_checkpoint_selection_data": true
+}

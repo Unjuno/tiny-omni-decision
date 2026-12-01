@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "train_only_data_support_audit_complete",
+  "date": "2026-12-01",
+  "source_commit": "41cb111c2f8c816c446813fd2c0010d3e91d11da",
+  "dataset": "RoboCasa human-pretraining subset",
+  "dataset_revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+  "split_hash": "49335e3cd50a7a4fb24e525099e702f9e9e91934ce66bf1933ce5698ea27302d",
+  "sample_config_sha256": "7439580ea9f2d8d5f5eb00775538fcb936138f6160bfb7bfb81c12175c5854af",
+  "sample_records_sha256": "ab2f026862794c229b83d2d9459e20be27a1fdfaa0cb801db13838b80d67330a",
+  "feature_cache_sha256": "b6f1bbf6176bda0e8c0b9b7bc77f7eb4c3cc62cf27521d654f4c1259089445fd",
+  "feature_records_sha256": "ab2f026862794c229b83d2d9459e20be27a1fdfaa0cb801db13838b80d67330a",
+  "targets_and_inputs_npz_sha256": "8d9398d73c170869096b82cc56e3ac9b170fe8f58f76a4e6d23bcf9082334f9f",
+  "audit_script_sha256": "ea2d5db9bedd8800e80a4f444b1ef4062da75f46ad5a623bc9f3879abb28095f",
+  "test_file_sha256": "c2ace96238f4c81ddefb83c0391aea95ec735ae7be231bed23b5447f54ca9adf",
+  "output_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-temporal-horizon-support-audit-20261201-attempt-02\\support.json",
+  "output_sha256": "f94c376f061f17f49bf37d0126d3d9dbd2776a2d31408d36efd85d7215b627c0",
+  "train_sample_count": 9846,
+  "train_episode_count": 634,
+  "train_scene_group_count": 548,
+  "horizons_frames": {
+    "20": {
+      "seconds": 1,
+      "pairs": 9212,
+      "unique_scene_groups": 530,
+      "valid_stage_pairs": 6848,
+      "stage_transition_fraction": 0.11244158878504673,
+      "mean_current_future_video_cosine": 0.9294313788414001
+    },
+    "40": {
+      "seconds": 2,
+      "pairs": 8603,
+      "unique_scene_groups": 473,
+      "valid_stage_pairs": 6690,
+      "stage_transition_fraction": 0.2295964125560538,
+      "mean_current_future_video_cosine": 0.903881311416626
+    },
+    "80": {
+      "seconds": 4,
+      "pairs": 7600,
+      "unique_scene_groups": 364,
+      "valid_stage_pairs": 6374,
+      "stage_transition_fraction": 0.4736429243802949,
+      "mean_current_future_video_cosine": 0.8824701905250549
+    },
+    "160": {
+      "seconds": 8,
+      "pairs": 6267,
+      "unique_scene_groups": 239,
+      "valid_stage_pairs": 5742,
+      "stage_transition_fraction": 0.7311041448972484,
+      "mean_current_future_video_cosine": 0.871988832950592
+    }
+  },
+  "validation_rows_in_artifact_containers": true,
+  "validation_values_used_in_aggregate_or_selection": false,
+  "sealed_audit_accessed": false,
+  "model_fit_or_gpu_used": false,
+  "report": "docs/pretrained_reuse/R2_ROBOCASA_TEMPORAL_HORIZON_SUPPORT_20261201.md"
+}

@@ -1,0 +1,2906 @@
+{
+  "archive_receipts": [
+    {
+      "archive_name": "preparecoffee-pretrain-human.tar",
+      "bytes": 232806400,
+      "episodes": 102,
+      "fps": 20,
+      "frames": 81835,
+      "sha256": "d140b24618542291a2662269eb05ec2fc2919959ba3ea73fce51d1c867cdfd93",
+      "task": "PrepareCoffee",
+      "videos": 306
+    },
+    {
+      "archive_name": "pickplace-counter-to-cabinet-pretrain-human.tar",
+      "bytes": 101980160,
+      "episodes": 108,
+      "fps": 20,
+      "frames": 24225,
+      "sha256": "505319a18432c186f6f7d20b1e75771c84b2019a5efd7c2c5de6446f4c54fe78",
+      "task": "PickPlaceCounterToCabinet",
+      "videos": 324
+    },
+    {
+      "archive_name": "prepare-dishwasher-pretrain-human.tar",
+      "bytes": 242462720,
+      "episodes": 105,
+      "fps": 20,
+      "frames": 57284,
+      "sha256": "4d188f71d82c1b09a6e46cb8fa4458dbacb8c484ae1260b48d580b58d5fcfe54",
+      "task": "PrepareDishwasher",
+      "videos": 315
+    }
+  ],
+  "episodes": [
+    {
+      "episode_index": 0,
+      "layout_id": 34,
+      "parquet_path": "lerobot/data/chunk-000/episode_000000.parquet",
+      "scene_group": "layout=34;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 1,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000001.parquet",
+      "scene_group": "layout=28;style=14",
+      "split": "train",
+      "style_id": 14,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 2,
+      "layout_id": 54,
+      "parquet_path": "lerobot/data/chunk-000/episode_000002.parquet",
+      "scene_group": "layout=54;style=44",
+      "split": "train",
+      "style_id": 44,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 3,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000003.parquet",
+      "scene_group": "layout=51;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 4,
+      "layout_id": 36,
+      "parquet_path": "lerobot/data/chunk-000/episode_000004.parquet",
+      "scene_group": "layout=36;style=38",
+      "split": "train",
+      "style_id": 38,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 5,
+      "layout_id": 23,
+      "parquet_path": "lerobot/data/chunk-000/episode_000005.parquet",
+      "scene_group": "layout=23;style=60",
+      "split": "train",
+      "style_id": 60,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 6,
+      "layout_id": 36,
+      "parquet_path": "lerobot/data/chunk-000/episode_000006.parquet",
+      "scene_group": "layout=36;style=34",
+      "split": "validation",
+      "style_id": 34,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 7,
+      "layout_id": 55,
+      "parquet_path": "lerobot/data/chunk-000/episode_000007.parquet",
+      "scene_group": "layout=55;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 8,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000008.parquet",
+      "scene_group": "layout=18;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 9,
+      "layout_id": 59,
+      "parquet_path": "lerobot/data/chunk-000/episode_000009.parquet",
+      "scene_group": "layout=59;style=44",
+      "split": "train",
+      "style_id": 44,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 10,
+      "layout_id": 35,
+      "parquet_path": "lerobot/data/chunk-000/episode_000010.parquet",
+      "scene_group": "layout=35;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 11,
+      "layout_id": 15,
+      "parquet_path": "lerobot/data/chunk-000/episode_000011.parquet",
+      "scene_group": "layout=15;style=45",
+      "split": "train",
+      "style_id": 45,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 12,
+      "layout_id": 53,
+      "parquet_path": "lerobot/data/chunk-000/episode_000012.parquet",
+      "scene_group": "layout=53;style=12",
+      "split": "train",
+      "style_id": 12,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 13,
+      "layout_id": 45,
+      "parquet_path": "lerobot/data/chunk-000/episode_000013.parquet",
+      "scene_group": "layout=45;style=12",
+      "split": "validation",
+      "style_id": 12,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 14,
+      "layout_id": 39,
+      "parquet_path": "lerobot/data/chunk-000/episode_000014.parquet",
+      "scene_group": "layout=39;style=46",
+      "split": "train",
+      "style_id": 46,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 15,
+      "layout_id": 49,
+      "parquet_path": "lerobot/data/chunk-000/episode_000015.parquet",
+      "scene_group": "layout=49;style=34",
+      "split": "validation",
+      "style_id": 34,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 16,
+      "layout_id": 48,
+      "parquet_path": "lerobot/data/chunk-000/episode_000016.parquet",
+      "scene_group": "layout=48;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 17,
+      "layout_id": 50,
+      "parquet_path": "lerobot/data/chunk-000/episode_000017.parquet",
+      "scene_group": "layout=50;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 18,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000018.parquet",
+      "scene_group": "layout=11;style=45",
+      "split": "train",
+      "style_id": 45,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 19,
+      "layout_id": 19,
+      "parquet_path": "lerobot/data/chunk-000/episode_000019.parquet",
+      "scene_group": "layout=19;style=34",
+      "split": "train",
+      "style_id": 34,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 20,
+      "layout_id": 44,
+      "parquet_path": "lerobot/data/chunk-000/episode_000020.parquet",
+      "scene_group": "layout=44;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 21,
+      "layout_id": 55,
+      "parquet_path": "lerobot/data/chunk-000/episode_000021.parquet",
+      "scene_group": "layout=55;style=53",
+      "split": "validation",
+      "style_id": 53,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 22,
+      "layout_id": 12,
+      "parquet_path": "lerobot/data/chunk-000/episode_000022.parquet",
+      "scene_group": "layout=12;style=41",
+      "split": "train",
+      "style_id": 41,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 23,
+      "layout_id": 34,
+      "parquet_path": "lerobot/data/chunk-000/episode_000023.parquet",
+      "scene_group": "layout=34;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 24,
+      "layout_id": 49,
+      "parquet_path": "lerobot/data/chunk-000/episode_000024.parquet",
+      "scene_group": "layout=49;style=47",
+      "split": "validation",
+      "style_id": 47,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 25,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000025.parquet",
+      "scene_group": "layout=32;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 26,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000026.parquet",
+      "scene_group": "layout=40;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 27,
+      "layout_id": 27,
+      "parquet_path": "lerobot/data/chunk-000/episode_000027.parquet",
+      "scene_group": "layout=27;style=45",
+      "split": "train",
+      "style_id": 45,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 28,
+      "layout_id": 43,
+      "parquet_path": "lerobot/data/chunk-000/episode_000028.parquet",
+      "scene_group": "layout=43;style=24",
+      "split": "validation",
+      "style_id": 24,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 29,
+      "layout_id": 49,
+      "parquet_path": "lerobot/data/chunk-000/episode_000029.parquet",
+      "scene_group": "layout=49;style=16",
+      "split": "validation",
+      "style_id": 16,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 30,
+      "layout_id": 47,
+      "parquet_path": "lerobot/data/chunk-000/episode_000030.parquet",
+      "scene_group": "layout=47;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 31,
+      "layout_id": 37,
+      "parquet_path": "lerobot/data/chunk-000/episode_000031.parquet",
+      "scene_group": "layout=37;style=14",
+      "split": "train",
+      "style_id": 14,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 32,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000032.parquet",
+      "scene_group": "layout=11;style=41",
+      "split": "validation",
+      "style_id": 41,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 33,
+      "layout_id": 17,
+      "parquet_path": "lerobot/data/chunk-000/episode_000033.parquet",
+      "scene_group": "layout=17;style=39",
+      "split": "train",
+      "style_id": 39,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 34,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000034.parquet",
+      "scene_group": "layout=32;style=25",
+      "split": "train",
+      "style_id": 25,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 35,
+      "layout_id": 27,
+      "parquet_path": "lerobot/data/chunk-000/episode_000035.parquet",
+      "scene_group": "layout=27;style=25",
+      "split": "train",
+      "style_id": 25,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 36,
+      "layout_id": 49,
+      "parquet_path": "lerobot/data/chunk-000/episode_000036.parquet",
+      "scene_group": "layout=49;style=28",
+      "split": "train",
+      "style_id": 28,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 37,
+      "layout_id": 41,
+      "parquet_path": "lerobot/data/chunk-000/episode_000037.parquet",
+      "scene_group": "layout=41;style=24",
+      "split": "train",
+      "style_id": 24,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 38,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000038.parquet",
+      "scene_group": "layout=51;style=40",
+      "split": "train",
+      "style_id": 40,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 39,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000039.parquet",
+      "scene_group": "layout=32;style=15",
+      "split": "train",
+      "style_id": 15,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 40,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000040.parquet",
+      "scene_group": "layout=40;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 41,
+      "layout_id": 46,
+      "parquet_path": "lerobot/data/chunk-000/episode_000041.parquet",
+      "scene_group": "layout=46;style=30",
+      "split": "validation",
+      "style_id": 30,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 42,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000042.parquet",
+      "scene_group": "layout=28;style=35",
+      "split": "validation",
+      "style_id": 35,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 43,
+      "layout_id": 14,
+      "parquet_path": "lerobot/data/chunk-000/episode_000043.parquet",
+      "scene_group": "layout=14;style=56",
+      "split": "train",
+      "style_id": 56,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 44,
+      "layout_id": 56,
+      "parquet_path": "lerobot/data/chunk-000/episode_000044.parquet",
+      "scene_group": "layout=56;style=31",
+      "split": "train",
+      "style_id": 31,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 45,
+      "layout_id": 53,
+      "parquet_path": "lerobot/data/chunk-000/episode_000045.parquet",
+      "scene_group": "layout=53;style=40",
+      "split": "validation",
+      "style_id": 40,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 46,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000046.parquet",
+      "scene_group": "layout=29;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 47,
+      "layout_id": 52,
+      "parquet_path": "lerobot/data/chunk-000/episode_000047.parquet",
+      "scene_group": "layout=52;style=14",
+      "split": "train",
+      "style_id": 14,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 48,
+      "layout_id": 50,
+      "parquet_path": "lerobot/data/chunk-000/episode_000048.parquet",
+      "scene_group": "layout=50;style=51",
+      "split": "train",
+      "style_id": 51,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 49,
+      "layout_id": 59,
+      "parquet_path": "lerobot/data/chunk-000/episode_000049.parquet",
+      "scene_group": "layout=59;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 50,
+      "layout_id": 12,
+      "parquet_path": "lerobot/data/chunk-000/episode_000050.parquet",
+      "scene_group": "layout=12;style=56",
+      "split": "train",
+      "style_id": 56,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 51,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000051.parquet",
+      "scene_group": "layout=18;style=49",
+      "split": "validation",
+      "style_id": 49,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 52,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000052.parquet",
+      "scene_group": "layout=20;style=55",
+      "split": "validation",
+      "style_id": 55,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 53,
+      "layout_id": 36,
+      "parquet_path": "lerobot/data/chunk-000/episode_000053.parquet",
+      "scene_group": "layout=36;style=60",
+      "split": "validation",
+      "style_id": 60,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 54,
+      "layout_id": 16,
+      "parquet_path": "lerobot/data/chunk-000/episode_000054.parquet",
+      "scene_group": "layout=16;style=15",
+      "split": "train",
+      "style_id": 15,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 55,
+      "layout_id": 26,
+      "parquet_path": "lerobot/data/chunk-000/episode_000055.parquet",
+      "scene_group": "layout=26;style=21",
+      "split": "validation",
+      "style_id": 21,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 56,
+      "layout_id": 31,
+      "parquet_path": "lerobot/data/chunk-000/episode_000056.parquet",
+      "scene_group": "layout=31;style=20",
+      "split": "validation",
+      "style_id": 20,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 57,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000057.parquet",
+      "scene_group": "layout=20;style=29",
+      "split": "train",
+      "style_id": 29,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 58,
+      "layout_id": 59,
+      "parquet_path": "lerobot/data/chunk-000/episode_000058.parquet",
+      "scene_group": "layout=59;style=58",
+      "split": "train",
+      "style_id": 58,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 59,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000059.parquet",
+      "scene_group": "layout=29;style=58",
+      "split": "train",
+      "style_id": 58,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 60,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000060.parquet",
+      "scene_group": "layout=51;style=36",
+      "split": "validation",
+      "style_id": 36,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 61,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000061.parquet",
+      "scene_group": "layout=20;style=39",
+      "split": "train",
+      "style_id": 39,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 62,
+      "layout_id": 23,
+      "parquet_path": "lerobot/data/chunk-000/episode_000062.parquet",
+      "scene_group": "layout=23;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 63,
+      "layout_id": 24,
+      "parquet_path": "lerobot/data/chunk-000/episode_000063.parquet",
+      "scene_group": "layout=24;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 64,
+      "layout_id": 35,
+      "parquet_path": "lerobot/data/chunk-000/episode_000064.parquet",
+      "scene_group": "layout=35;style=23",
+      "split": "train",
+      "style_id": 23,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 65,
+      "layout_id": 14,
+      "parquet_path": "lerobot/data/chunk-000/episode_000065.parquet",
+      "scene_group": "layout=14;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 66,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000066.parquet",
+      "scene_group": "layout=51;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 67,
+      "layout_id": 24,
+      "parquet_path": "lerobot/data/chunk-000/episode_000067.parquet",
+      "scene_group": "layout=24;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 68,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000068.parquet",
+      "scene_group": "layout=11;style=59",
+      "split": "train",
+      "style_id": 59,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 69,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000069.parquet",
+      "scene_group": "layout=32;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 70,
+      "layout_id": 50,
+      "parquet_path": "lerobot/data/chunk-000/episode_000070.parquet",
+      "scene_group": "layout=50;style=25",
+      "split": "train",
+      "style_id": 25,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 71,
+      "layout_id": 24,
+      "parquet_path": "lerobot/data/chunk-000/episode_000071.parquet",
+      "scene_group": "layout=24;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 72,
+      "layout_id": 55,
+      "parquet_path": "lerobot/data/chunk-000/episode_000072.parquet",
+      "scene_group": "layout=55;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 73,
+      "layout_id": 59,
+      "parquet_path": "lerobot/data/chunk-000/episode_000073.parquet",
+      "scene_group": "layout=59;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 74,
+      "layout_id": 60,
+      "parquet_path": "lerobot/data/chunk-000/episode_000074.parquet",
+      "scene_group": "layout=60;style=60",
+      "split": "validation",
+      "style_id": 60,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 75,
+      "layout_id": 35,
+      "parquet_path": "lerobot/data/chunk-000/episode_000075.parquet",
+      "scene_group": "layout=35;style=43",
+      "split": "train",
+      "style_id": 43,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 76,
+      "layout_id": 54,
+      "parquet_path": "lerobot/data/chunk-000/episode_000076.parquet",
+      "scene_group": "layout=54;style=28",
+      "split": "train",
+      "style_id": 28,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 77,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000077.parquet",
+      "scene_group": "layout=40;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 78,
+      "layout_id": 38,
+      "parquet_path": "lerobot/data/chunk-000/episode_000078.parquet",
+      "scene_group": "layout=38;style=42",
+      "split": "train",
+      "style_id": 42,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 79,
+      "layout_id": 57,
+      "parquet_path": "lerobot/data/chunk-000/episode_000079.parquet",
+      "scene_group": "layout=57;style=25",
+      "split": "train",
+      "style_id": 25,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 80,
+      "layout_id": 39,
+      "parquet_path": "lerobot/data/chunk-000/episode_000080.parquet",
+      "scene_group": "layout=39;style=40",
+      "split": "train",
+      "style_id": 40,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 81,
+      "layout_id": 58,
+      "parquet_path": "lerobot/data/chunk-000/episode_000081.parquet",
+      "scene_group": "layout=58;style=15",
+      "split": "validation",
+      "style_id": 15,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 82,
+      "layout_id": 16,
+      "parquet_path": "lerobot/data/chunk-000/episode_000082.parquet",
+      "scene_group": "layout=16;style=53",
+      "split": "train",
+      "style_id": 53,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 83,
+      "layout_id": 55,
+      "parquet_path": "lerobot/data/chunk-000/episode_000083.parquet",
+      "scene_group": "layout=55;style=23",
+      "split": "validation",
+      "style_id": 23,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 84,
+      "layout_id": 42,
+      "parquet_path": "lerobot/data/chunk-000/episode_000084.parquet",
+      "scene_group": "layout=42;style=44",
+      "split": "validation",
+      "style_id": 44,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 85,
+      "layout_id": 41,
+      "parquet_path": "lerobot/data/chunk-000/episode_000085.parquet",
+      "scene_group": "layout=41;style=40",
+      "split": "train",
+      "style_id": 40,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 86,
+      "layout_id": 37,
+      "parquet_path": "lerobot/data/chunk-000/episode_000086.parquet",
+      "scene_group": "layout=37;style=12",
+      "split": "train",
+      "style_id": 12,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 87,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000087.parquet",
+      "scene_group": "layout=51;style=24",
+      "split": "validation",
+      "style_id": 24,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 88,
+      "layout_id": 53,
+      "parquet_path": "lerobot/data/chunk-000/episode_000088.parquet",
+      "scene_group": "layout=53;style=44",
+      "split": "train",
+      "style_id": 44,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 89,
+      "layout_id": 50,
+      "parquet_path": "lerobot/data/chunk-000/episode_000089.parquet",
+      "scene_group": "layout=50;style=55",
+      "split": "train",
+      "style_id": 55,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 90,
+      "layout_id": 45,
+      "parquet_path": "lerobot/data/chunk-000/episode_000090.parquet",
+      "scene_group": "layout=45;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 91,
+      "layout_id": 27,
+      "parquet_path": "lerobot/data/chunk-000/episode_000091.parquet",
+      "scene_group": "layout=27;style=27",
+      "split": "train",
+      "style_id": 27,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 92,
+      "layout_id": 47,
+      "parquet_path": "lerobot/data/chunk-000/episode_000092.parquet",
+      "scene_group": "layout=47;style=32",
+      "split": "validation",
+      "style_id": 32,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 93,
+      "layout_id": 15,
+      "parquet_path": "lerobot/data/chunk-000/episode_000093.parquet",
+      "scene_group": "layout=15;style=54",
+      "split": "train",
+      "style_id": 54,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 94,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000094.parquet",
+      "scene_group": "layout=11;style=38",
+      "split": "train",
+      "style_id": 38,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 95,
+      "layout_id": 27,
+      "parquet_path": "lerobot/data/chunk-000/episode_000095.parquet",
+      "scene_group": "layout=27;style=12",
+      "split": "train",
+      "style_id": 12,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 96,
+      "layout_id": 34,
+      "parquet_path": "lerobot/data/chunk-000/episode_000096.parquet",
+      "scene_group": "layout=34;style=56",
+      "split": "train",
+      "style_id": 56,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 97,
+      "layout_id": 22,
+      "parquet_path": "lerobot/data/chunk-000/episode_000097.parquet",
+      "scene_group": "layout=22;style=13",
+      "split": "validation",
+      "style_id": 13,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 98,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000098.parquet",
+      "scene_group": "layout=20;style=54",
+      "split": "train",
+      "style_id": 54,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 99,
+      "layout_id": 54,
+      "parquet_path": "lerobot/data/chunk-000/episode_000099.parquet",
+      "scene_group": "layout=54;style=44",
+      "split": "train",
+      "style_id": 44,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 100,
+      "layout_id": 22,
+      "parquet_path": "lerobot/data/chunk-000/episode_000100.parquet",
+      "scene_group": "layout=22;style=43",
+      "split": "validation",
+      "style_id": 43,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 101,
+      "layout_id": 56,
+      "parquet_path": "lerobot/data/chunk-000/episode_000101.parquet",
+      "scene_group": "layout=56;style=46",
+      "split": "train",
+      "style_id": 46,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 102,
+      "layout_id": 12,
+      "parquet_path": "lerobot/data/chunk-000/episode_000102.parquet",
+      "scene_group": "layout=12;style=44",
+      "split": "train",
+      "style_id": 44,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 103,
+      "layout_id": 25,
+      "parquet_path": "lerobot/data/chunk-000/episode_000103.parquet",
+      "scene_group": "layout=25;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 104,
+      "layout_id": 34,
+      "parquet_path": "lerobot/data/chunk-000/episode_000104.parquet",
+      "scene_group": "layout=34;style=24",
+      "split": "train",
+      "style_id": 24,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 105,
+      "layout_id": 34,
+      "parquet_path": "lerobot/data/chunk-000/episode_000105.parquet",
+      "scene_group": "layout=34;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 106,
+      "layout_id": 15,
+      "parquet_path": "lerobot/data/chunk-000/episode_000106.parquet",
+      "scene_group": "layout=15;style=52",
+      "split": "train",
+      "style_id": 52,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 107,
+      "layout_id": 23,
+      "parquet_path": "lerobot/data/chunk-000/episode_000107.parquet",
+      "scene_group": "layout=23;style=28",
+      "split": "train",
+      "style_id": 28,
+      "task": "PickPlaceCounterToCabinet"
+    },
+    {
+      "episode_index": 0,
+      "layout_id": 12,
+      "parquet_path": "lerobot/data/chunk-000/episode_000000.parquet",
+      "scene_group": "layout=12;style=39",
+      "split": "train",
+      "style_id": 39,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 1,
+      "layout_id": 39,
+      "parquet_path": "lerobot/data/chunk-000/episode_000001.parquet",
+      "scene_group": "layout=39;style=20",
+      "split": "train",
+      "style_id": 20,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 2,
+      "layout_id": 21,
+      "parquet_path": "lerobot/data/chunk-000/episode_000002.parquet",
+      "scene_group": "layout=21;style=54",
+      "split": "train",
+      "style_id": 54,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 3,
+      "layout_id": 22,
+      "parquet_path": "lerobot/data/chunk-000/episode_000003.parquet",
+      "scene_group": "layout=22;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 4,
+      "layout_id": 25,
+      "parquet_path": "lerobot/data/chunk-000/episode_000004.parquet",
+      "scene_group": "layout=25;style=29",
+      "split": "train",
+      "style_id": 29,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 5,
+      "layout_id": 50,
+      "parquet_path": "lerobot/data/chunk-000/episode_000005.parquet",
+      "scene_group": "layout=50;style=53",
+      "split": "train",
+      "style_id": 53,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 6,
+      "layout_id": 13,
+      "parquet_path": "lerobot/data/chunk-000/episode_000006.parquet",
+      "scene_group": "layout=13;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 7,
+      "layout_id": 12,
+      "parquet_path": "lerobot/data/chunk-000/episode_000007.parquet",
+      "scene_group": "layout=12;style=52",
+      "split": "train",
+      "style_id": 52,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 8,
+      "layout_id": 43,
+      "parquet_path": "lerobot/data/chunk-000/episode_000008.parquet",
+      "scene_group": "layout=43;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 9,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000009.parquet",
+      "scene_group": "layout=29;style=24",
+      "split": "validation",
+      "style_id": 24,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 10,
+      "layout_id": 41,
+      "parquet_path": "lerobot/data/chunk-000/episode_000010.parquet",
+      "scene_group": "layout=41;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 11,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000011.parquet",
+      "scene_group": "layout=18;style=33",
+      "split": "train",
+      "style_id": 33,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 12,
+      "layout_id": 34,
+      "parquet_path": "lerobot/data/chunk-000/episode_000012.parquet",
+      "scene_group": "layout=34;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 13,
+      "layout_id": 33,
+      "parquet_path": "lerobot/data/chunk-000/episode_000013.parquet",
+      "scene_group": "layout=33;style=22",
+      "split": "validation",
+      "style_id": 22,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 14,
+      "layout_id": 33,
+      "parquet_path": "lerobot/data/chunk-000/episode_000014.parquet",
+      "scene_group": "layout=33;style=33",
+      "split": "validation",
+      "style_id": 33,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 15,
+      "layout_id": 30,
+      "parquet_path": "lerobot/data/chunk-000/episode_000015.parquet",
+      "scene_group": "layout=30;style=31",
+      "split": "train",
+      "style_id": 31,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 16,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000016.parquet",
+      "scene_group": "layout=18;style=41",
+      "split": "train",
+      "style_id": 41,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 17,
+      "layout_id": 38,
+      "parquet_path": "lerobot/data/chunk-000/episode_000017.parquet",
+      "scene_group": "layout=38;style=28",
+      "split": "train",
+      "style_id": 28,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 18,
+      "layout_id": 17,
+      "parquet_path": "lerobot/data/chunk-000/episode_000018.parquet",
+      "scene_group": "layout=17;style=20",
+      "split": "train",
+      "style_id": 20,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 19,
+      "layout_id": 43,
+      "parquet_path": "lerobot/data/chunk-000/episode_000019.parquet",
+      "scene_group": "layout=43;style=16",
+      "split": "train",
+      "style_id": 16,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 20,
+      "layout_id": 49,
+      "parquet_path": "lerobot/data/chunk-000/episode_000020.parquet",
+      "scene_group": "layout=49;style=42",
+      "split": "train",
+      "style_id": 42,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 21,
+      "layout_id": 55,
+      "parquet_path": "lerobot/data/chunk-000/episode_000021.parquet",
+      "scene_group": "layout=55;style=14",
+      "split": "train",
+      "style_id": 14,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 22,
+      "layout_id": 58,
+      "parquet_path": "lerobot/data/chunk-000/episode_000022.parquet",
+      "scene_group": "layout=58;style=37",
+      "split": "train",
+      "style_id": 37,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 23,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000023.parquet",
+      "scene_group": "layout=51;style=33",
+      "split": "train",
+      "style_id": 33,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 24,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000024.parquet",
+      "scene_group": "layout=28;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 25,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000025.parquet",
+      "scene_group": "layout=29;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 26,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000026.parquet",
+      "scene_group": "layout=40;style=47",
+      "split": "train",
+      "style_id": 47,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 27,
+      "layout_id": 25,
+      "parquet_path": "lerobot/data/chunk-000/episode_000027.parquet",
+      "scene_group": "layout=25;style=37",
+      "split": "validation",
+      "style_id": 37,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 28,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000028.parquet",
+      "scene_group": "layout=18;style=42",
+      "split": "train",
+      "style_id": 42,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 29,
+      "layout_id": 33,
+      "parquet_path": "lerobot/data/chunk-000/episode_000029.parquet",
+      "scene_group": "layout=33;style=29",
+      "split": "train",
+      "style_id": 29,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 30,
+      "layout_id": 16,
+      "parquet_path": "lerobot/data/chunk-000/episode_000030.parquet",
+      "scene_group": "layout=16;style=58",
+      "split": "train",
+      "style_id": 58,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 31,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000031.parquet",
+      "scene_group": "layout=40;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 32,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000032.parquet",
+      "scene_group": "layout=51;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 33,
+      "layout_id": 19,
+      "parquet_path": "lerobot/data/chunk-000/episode_000033.parquet",
+      "scene_group": "layout=19;style=27",
+      "split": "validation",
+      "style_id": 27,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 34,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000034.parquet",
+      "scene_group": "layout=40;style=17",
+      "split": "train",
+      "style_id": 17,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 35,
+      "layout_id": 49,
+      "parquet_path": "lerobot/data/chunk-000/episode_000035.parquet",
+      "scene_group": "layout=49;style=17",
+      "split": "validation",
+      "style_id": 17,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 36,
+      "layout_id": 16,
+      "parquet_path": "lerobot/data/chunk-000/episode_000036.parquet",
+      "scene_group": "layout=16;style=60",
+      "split": "train",
+      "style_id": 60,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 37,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000037.parquet",
+      "scene_group": "layout=28;style=39",
+      "split": "train",
+      "style_id": 39,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 38,
+      "layout_id": 41,
+      "parquet_path": "lerobot/data/chunk-000/episode_000038.parquet",
+      "scene_group": "layout=41;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 39,
+      "layout_id": 54,
+      "parquet_path": "lerobot/data/chunk-000/episode_000039.parquet",
+      "scene_group": "layout=54;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 40,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000040.parquet",
+      "scene_group": "layout=32;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 41,
+      "layout_id": 44,
+      "parquet_path": "lerobot/data/chunk-000/episode_000041.parquet",
+      "scene_group": "layout=44;style=56",
+      "split": "train",
+      "style_id": 56,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 42,
+      "layout_id": 26,
+      "parquet_path": "lerobot/data/chunk-000/episode_000042.parquet",
+      "scene_group": "layout=26;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 43,
+      "layout_id": 14,
+      "parquet_path": "lerobot/data/chunk-000/episode_000043.parquet",
+      "scene_group": "layout=14;style=54",
+      "split": "train",
+      "style_id": 54,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 44,
+      "layout_id": 52,
+      "parquet_path": "lerobot/data/chunk-000/episode_000044.parquet",
+      "scene_group": "layout=52;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 45,
+      "layout_id": 58,
+      "parquet_path": "lerobot/data/chunk-000/episode_000045.parquet",
+      "scene_group": "layout=58;style=13",
+      "split": "train",
+      "style_id": 13,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 46,
+      "layout_id": 14,
+      "parquet_path": "lerobot/data/chunk-000/episode_000046.parquet",
+      "scene_group": "layout=14;style=43",
+      "split": "validation",
+      "style_id": 43,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 47,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000047.parquet",
+      "scene_group": "layout=28;style=34",
+      "split": "validation",
+      "style_id": 34,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 48,
+      "layout_id": 45,
+      "parquet_path": "lerobot/data/chunk-000/episode_000048.parquet",
+      "scene_group": "layout=45;style=60",
+      "split": "train",
+      "style_id": 60,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 49,
+      "layout_id": 26,
+      "parquet_path": "lerobot/data/chunk-000/episode_000049.parquet",
+      "scene_group": "layout=26;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 50,
+      "layout_id": 17,
+      "parquet_path": "lerobot/data/chunk-000/episode_000050.parquet",
+      "scene_group": "layout=17;style=52",
+      "split": "validation",
+      "style_id": 52,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 51,
+      "layout_id": 52,
+      "parquet_path": "lerobot/data/chunk-000/episode_000051.parquet",
+      "scene_group": "layout=52;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 52,
+      "layout_id": 17,
+      "parquet_path": "lerobot/data/chunk-000/episode_000052.parquet",
+      "scene_group": "layout=17;style=16",
+      "split": "train",
+      "style_id": 16,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 53,
+      "layout_id": 31,
+      "parquet_path": "lerobot/data/chunk-000/episode_000053.parquet",
+      "scene_group": "layout=31;style=21",
+      "split": "validation",
+      "style_id": 21,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 54,
+      "layout_id": 30,
+      "parquet_path": "lerobot/data/chunk-000/episode_000054.parquet",
+      "scene_group": "layout=30;style=33",
+      "split": "train",
+      "style_id": 33,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 55,
+      "layout_id": 31,
+      "parquet_path": "lerobot/data/chunk-000/episode_000055.parquet",
+      "scene_group": "layout=31;style=51",
+      "split": "train",
+      "style_id": 51,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 56,
+      "layout_id": 53,
+      "parquet_path": "lerobot/data/chunk-000/episode_000056.parquet",
+      "scene_group": "layout=53;style=16",
+      "split": "train",
+      "style_id": 16,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 57,
+      "layout_id": 26,
+      "parquet_path": "lerobot/data/chunk-000/episode_000057.parquet",
+      "scene_group": "layout=26;style=23",
+      "split": "train",
+      "style_id": 23,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 58,
+      "layout_id": 60,
+      "parquet_path": "lerobot/data/chunk-000/episode_000058.parquet",
+      "scene_group": "layout=60;style=56",
+      "split": "validation",
+      "style_id": 56,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 59,
+      "layout_id": 33,
+      "parquet_path": "lerobot/data/chunk-000/episode_000059.parquet",
+      "scene_group": "layout=33;style=11",
+      "split": "validation",
+      "style_id": 11,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 60,
+      "layout_id": 14,
+      "parquet_path": "lerobot/data/chunk-000/episode_000060.parquet",
+      "scene_group": "layout=14;style=31",
+      "split": "train",
+      "style_id": 31,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 61,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000061.parquet",
+      "scene_group": "layout=29;style=13",
+      "split": "train",
+      "style_id": 13,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 62,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000062.parquet",
+      "scene_group": "layout=28;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 63,
+      "layout_id": 42,
+      "parquet_path": "lerobot/data/chunk-000/episode_000063.parquet",
+      "scene_group": "layout=42;style=39",
+      "split": "validation",
+      "style_id": 39,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 64,
+      "layout_id": 59,
+      "parquet_path": "lerobot/data/chunk-000/episode_000064.parquet",
+      "scene_group": "layout=59;style=42",
+      "split": "train",
+      "style_id": 42,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 65,
+      "layout_id": 57,
+      "parquet_path": "lerobot/data/chunk-000/episode_000065.parquet",
+      "scene_group": "layout=57;style=16",
+      "split": "train",
+      "style_id": 16,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 66,
+      "layout_id": 19,
+      "parquet_path": "lerobot/data/chunk-000/episode_000066.parquet",
+      "scene_group": "layout=19;style=42",
+      "split": "train",
+      "style_id": 42,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 67,
+      "layout_id": 13,
+      "parquet_path": "lerobot/data/chunk-000/episode_000067.parquet",
+      "scene_group": "layout=13;style=55",
+      "split": "train",
+      "style_id": 55,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 68,
+      "layout_id": 38,
+      "parquet_path": "lerobot/data/chunk-000/episode_000068.parquet",
+      "scene_group": "layout=38;style=34",
+      "split": "train",
+      "style_id": 34,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 69,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000069.parquet",
+      "scene_group": "layout=18;style=13",
+      "split": "validation",
+      "style_id": 13,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 70,
+      "layout_id": 39,
+      "parquet_path": "lerobot/data/chunk-000/episode_000070.parquet",
+      "scene_group": "layout=39;style=35",
+      "split": "validation",
+      "style_id": 35,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 71,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000071.parquet",
+      "scene_group": "layout=11;style=51",
+      "split": "validation",
+      "style_id": 51,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 72,
+      "layout_id": 43,
+      "parquet_path": "lerobot/data/chunk-000/episode_000072.parquet",
+      "scene_group": "layout=43;style=60",
+      "split": "train",
+      "style_id": 60,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 73,
+      "layout_id": 52,
+      "parquet_path": "lerobot/data/chunk-000/episode_000073.parquet",
+      "scene_group": "layout=52;style=52",
+      "split": "train",
+      "style_id": 52,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 74,
+      "layout_id": 30,
+      "parquet_path": "lerobot/data/chunk-000/episode_000074.parquet",
+      "scene_group": "layout=30;style=59",
+      "split": "train",
+      "style_id": 59,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 75,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000075.parquet",
+      "scene_group": "layout=11;style=16",
+      "split": "train",
+      "style_id": 16,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 76,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000076.parquet",
+      "scene_group": "layout=18;style=17",
+      "split": "validation",
+      "style_id": 17,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 77,
+      "layout_id": 35,
+      "parquet_path": "lerobot/data/chunk-000/episode_000077.parquet",
+      "scene_group": "layout=35;style=34",
+      "split": "validation",
+      "style_id": 34,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 78,
+      "layout_id": 41,
+      "parquet_path": "lerobot/data/chunk-000/episode_000078.parquet",
+      "scene_group": "layout=41;style=46",
+      "split": "validation",
+      "style_id": 46,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 79,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000079.parquet",
+      "scene_group": "layout=20;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 80,
+      "layout_id": 39,
+      "parquet_path": "lerobot/data/chunk-000/episode_000080.parquet",
+      "scene_group": "layout=39;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 81,
+      "layout_id": 38,
+      "parquet_path": "lerobot/data/chunk-000/episode_000081.parquet",
+      "scene_group": "layout=38;style=39",
+      "split": "train",
+      "style_id": 39,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 82,
+      "layout_id": 33,
+      "parquet_path": "lerobot/data/chunk-000/episode_000082.parquet",
+      "scene_group": "layout=33;style=36",
+      "split": "train",
+      "style_id": 36,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 83,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000083.parquet",
+      "scene_group": "layout=29;style=14",
+      "split": "validation",
+      "style_id": 14,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 84,
+      "layout_id": 25,
+      "parquet_path": "lerobot/data/chunk-000/episode_000084.parquet",
+      "scene_group": "layout=25;style=45",
+      "split": "train",
+      "style_id": 45,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 85,
+      "layout_id": 50,
+      "parquet_path": "lerobot/data/chunk-000/episode_000085.parquet",
+      "scene_group": "layout=50;style=15",
+      "split": "train",
+      "style_id": 15,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 86,
+      "layout_id": 37,
+      "parquet_path": "lerobot/data/chunk-000/episode_000086.parquet",
+      "scene_group": "layout=37;style=47",
+      "split": "validation",
+      "style_id": 47,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 87,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000087.parquet",
+      "scene_group": "layout=29;style=40",
+      "split": "train",
+      "style_id": 40,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 88,
+      "layout_id": 56,
+      "parquet_path": "lerobot/data/chunk-000/episode_000088.parquet",
+      "scene_group": "layout=56;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 89,
+      "layout_id": 48,
+      "parquet_path": "lerobot/data/chunk-000/episode_000089.parquet",
+      "scene_group": "layout=48;style=52",
+      "split": "train",
+      "style_id": 52,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 90,
+      "layout_id": 56,
+      "parquet_path": "lerobot/data/chunk-000/episode_000090.parquet",
+      "scene_group": "layout=56;style=52",
+      "split": "train",
+      "style_id": 52,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 91,
+      "layout_id": 38,
+      "parquet_path": "lerobot/data/chunk-000/episode_000091.parquet",
+      "scene_group": "layout=38;style=43",
+      "split": "train",
+      "style_id": 43,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 92,
+      "layout_id": 44,
+      "parquet_path": "lerobot/data/chunk-000/episode_000092.parquet",
+      "scene_group": "layout=44;style=42",
+      "split": "train",
+      "style_id": 42,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 93,
+      "layout_id": 31,
+      "parquet_path": "lerobot/data/chunk-000/episode_000093.parquet",
+      "scene_group": "layout=31;style=25",
+      "split": "train",
+      "style_id": 25,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 94,
+      "layout_id": 48,
+      "parquet_path": "lerobot/data/chunk-000/episode_000094.parquet",
+      "scene_group": "layout=48;style=59",
+      "split": "train",
+      "style_id": 59,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 95,
+      "layout_id": 30,
+      "parquet_path": "lerobot/data/chunk-000/episode_000095.parquet",
+      "scene_group": "layout=30;style=37",
+      "split": "train",
+      "style_id": 37,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 96,
+      "layout_id": 33,
+      "parquet_path": "lerobot/data/chunk-000/episode_000096.parquet",
+      "scene_group": "layout=33;style=49",
+      "split": "validation",
+      "style_id": 49,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 97,
+      "layout_id": 24,
+      "parquet_path": "lerobot/data/chunk-000/episode_000097.parquet",
+      "scene_group": "layout=24;style=26",
+      "split": "train",
+      "style_id": 26,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 98,
+      "layout_id": 41,
+      "parquet_path": "lerobot/data/chunk-000/episode_000098.parquet",
+      "scene_group": "layout=41;style=24",
+      "split": "train",
+      "style_id": 24,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 99,
+      "layout_id": 36,
+      "parquet_path": "lerobot/data/chunk-000/episode_000099.parquet",
+      "scene_group": "layout=36;style=34",
+      "split": "validation",
+      "style_id": 34,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 100,
+      "layout_id": 44,
+      "parquet_path": "lerobot/data/chunk-000/episode_000100.parquet",
+      "scene_group": "layout=44;style=42",
+      "split": "train",
+      "style_id": 42,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 101,
+      "layout_id": 56,
+      "parquet_path": "lerobot/data/chunk-000/episode_000101.parquet",
+      "scene_group": "layout=56;style=26",
+      "split": "train",
+      "style_id": 26,
+      "task": "PrepareCoffee"
+    },
+    {
+      "episode_index": 0,
+      "layout_id": 49,
+      "parquet_path": "lerobot/data/chunk-000/episode_000000.parquet",
+      "scene_group": "layout=49;style=28",
+      "split": "train",
+      "style_id": 28,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 1,
+      "layout_id": 23,
+      "parquet_path": "lerobot/data/chunk-000/episode_000001.parquet",
+      "scene_group": "layout=23;style=45",
+      "split": "train",
+      "style_id": 45,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 2,
+      "layout_id": 41,
+      "parquet_path": "lerobot/data/chunk-000/episode_000002.parquet",
+      "scene_group": "layout=41;style=50",
+      "split": "train",
+      "style_id": 50,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 3,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000003.parquet",
+      "scene_group": "layout=20;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 4,
+      "layout_id": 13,
+      "parquet_path": "lerobot/data/chunk-000/episode_000004.parquet",
+      "scene_group": "layout=13;style=18",
+      "split": "train",
+      "style_id": 18,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 5,
+      "layout_id": 19,
+      "parquet_path": "lerobot/data/chunk-000/episode_000005.parquet",
+      "scene_group": "layout=19;style=16",
+      "split": "train",
+      "style_id": 16,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 6,
+      "layout_id": 15,
+      "parquet_path": "lerobot/data/chunk-000/episode_000006.parquet",
+      "scene_group": "layout=15;style=29",
+      "split": "train",
+      "style_id": 29,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 7,
+      "layout_id": 12,
+      "parquet_path": "lerobot/data/chunk-000/episode_000007.parquet",
+      "scene_group": "layout=12;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 8,
+      "layout_id": 60,
+      "parquet_path": "lerobot/data/chunk-000/episode_000008.parquet",
+      "scene_group": "layout=60;style=38",
+      "split": "train",
+      "style_id": 38,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 9,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000009.parquet",
+      "scene_group": "layout=51;style=30",
+      "split": "train",
+      "style_id": 30,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 10,
+      "layout_id": 13,
+      "parquet_path": "lerobot/data/chunk-000/episode_000010.parquet",
+      "scene_group": "layout=13;style=55",
+      "split": "train",
+      "style_id": 55,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 11,
+      "layout_id": 58,
+      "parquet_path": "lerobot/data/chunk-000/episode_000011.parquet",
+      "scene_group": "layout=58;style=37",
+      "split": "train",
+      "style_id": 37,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 12,
+      "layout_id": 49,
+      "parquet_path": "lerobot/data/chunk-000/episode_000012.parquet",
+      "scene_group": "layout=49;style=16",
+      "split": "validation",
+      "style_id": 16,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 13,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000013.parquet",
+      "scene_group": "layout=32;style=16",
+      "split": "validation",
+      "style_id": 16,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 14,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000014.parquet",
+      "scene_group": "layout=18;style=48",
+      "split": "train",
+      "style_id": 48,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 15,
+      "layout_id": 50,
+      "parquet_path": "lerobot/data/chunk-000/episode_000015.parquet",
+      "scene_group": "layout=50;style=24",
+      "split": "validation",
+      "style_id": 24,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 16,
+      "layout_id": 57,
+      "parquet_path": "lerobot/data/chunk-000/episode_000016.parquet",
+      "scene_group": "layout=57;style=43",
+      "split": "train",
+      "style_id": 43,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 17,
+      "layout_id": 43,
+      "parquet_path": "lerobot/data/chunk-000/episode_000017.parquet",
+      "scene_group": "layout=43;style=27",
+      "split": "train",
+      "style_id": 27,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 18,
+      "layout_id": 54,
+      "parquet_path": "lerobot/data/chunk-000/episode_000018.parquet",
+      "scene_group": "layout=54;style=54",
+      "split": "validation",
+      "style_id": 54,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 19,
+      "layout_id": 30,
+      "parquet_path": "lerobot/data/chunk-000/episode_000019.parquet",
+      "scene_group": "layout=30;style=31",
+      "split": "train",
+      "style_id": 31,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 20,
+      "layout_id": 35,
+      "parquet_path": "lerobot/data/chunk-000/episode_000020.parquet",
+      "scene_group": "layout=35;style=18",
+      "split": "train",
+      "style_id": 18,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 21,
+      "layout_id": 60,
+      "parquet_path": "lerobot/data/chunk-000/episode_000021.parquet",
+      "scene_group": "layout=60;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 22,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000022.parquet",
+      "scene_group": "layout=11;style=51",
+      "split": "validation",
+      "style_id": 51,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 23,
+      "layout_id": 15,
+      "parquet_path": "lerobot/data/chunk-000/episode_000023.parquet",
+      "scene_group": "layout=15;style=41",
+      "split": "train",
+      "style_id": 41,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 24,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000024.parquet",
+      "scene_group": "layout=40;style=28",
+      "split": "train",
+      "style_id": 28,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 25,
+      "layout_id": 12,
+      "parquet_path": "lerobot/data/chunk-000/episode_000025.parquet",
+      "scene_group": "layout=12;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 26,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000026.parquet",
+      "scene_group": "layout=40;style=45",
+      "split": "train",
+      "style_id": 45,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 27,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000027.parquet",
+      "scene_group": "layout=20;style=41",
+      "split": "train",
+      "style_id": 41,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 28,
+      "layout_id": 26,
+      "parquet_path": "lerobot/data/chunk-000/episode_000028.parquet",
+      "scene_group": "layout=26;style=36",
+      "split": "train",
+      "style_id": 36,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 29,
+      "layout_id": 35,
+      "parquet_path": "lerobot/data/chunk-000/episode_000029.parquet",
+      "scene_group": "layout=35;style=15",
+      "split": "train",
+      "style_id": 15,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 30,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000030.parquet",
+      "scene_group": "layout=18;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 31,
+      "layout_id": 17,
+      "parquet_path": "lerobot/data/chunk-000/episode_000031.parquet",
+      "scene_group": "layout=17;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 32,
+      "layout_id": 19,
+      "parquet_path": "lerobot/data/chunk-000/episode_000032.parquet",
+      "scene_group": "layout=19;style=37",
+      "split": "train",
+      "style_id": 37,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 33,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000033.parquet",
+      "scene_group": "layout=29;style=40",
+      "split": "train",
+      "style_id": 40,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 34,
+      "layout_id": 54,
+      "parquet_path": "lerobot/data/chunk-000/episode_000034.parquet",
+      "scene_group": "layout=54;style=33",
+      "split": "train",
+      "style_id": 33,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 35,
+      "layout_id": 22,
+      "parquet_path": "lerobot/data/chunk-000/episode_000035.parquet",
+      "scene_group": "layout=22;style=57",
+      "split": "train",
+      "style_id": 57,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 36,
+      "layout_id": 14,
+      "parquet_path": "lerobot/data/chunk-000/episode_000036.parquet",
+      "scene_group": "layout=14;style=32",
+      "split": "validation",
+      "style_id": 32,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 37,
+      "layout_id": 53,
+      "parquet_path": "lerobot/data/chunk-000/episode_000037.parquet",
+      "scene_group": "layout=53;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 38,
+      "layout_id": 25,
+      "parquet_path": "lerobot/data/chunk-000/episode_000038.parquet",
+      "scene_group": "layout=25;style=24",
+      "split": "train",
+      "style_id": 24,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 39,
+      "layout_id": 14,
+      "parquet_path": "lerobot/data/chunk-000/episode_000039.parquet",
+      "scene_group": "layout=14;style=37",
+      "split": "train",
+      "style_id": 37,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 40,
+      "layout_id": 54,
+      "parquet_path": "lerobot/data/chunk-000/episode_000040.parquet",
+      "scene_group": "layout=54;style=40",
+      "split": "train",
+      "style_id": 40,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 41,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000041.parquet",
+      "scene_group": "layout=32;style=45",
+      "split": "validation",
+      "style_id": 45,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 42,
+      "layout_id": 39,
+      "parquet_path": "lerobot/data/chunk-000/episode_000042.parquet",
+      "scene_group": "layout=39;style=19",
+      "split": "train",
+      "style_id": 19,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 43,
+      "layout_id": 41,
+      "parquet_path": "lerobot/data/chunk-000/episode_000043.parquet",
+      "scene_group": "layout=41;style=49",
+      "split": "train",
+      "style_id": 49,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 44,
+      "layout_id": 23,
+      "parquet_path": "lerobot/data/chunk-000/episode_000044.parquet",
+      "scene_group": "layout=23;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 45,
+      "layout_id": 15,
+      "parquet_path": "lerobot/data/chunk-000/episode_000045.parquet",
+      "scene_group": "layout=15;style=39",
+      "split": "train",
+      "style_id": 39,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 46,
+      "layout_id": 38,
+      "parquet_path": "lerobot/data/chunk-000/episode_000046.parquet",
+      "scene_group": "layout=38;style=53",
+      "split": "train",
+      "style_id": 53,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 47,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000047.parquet",
+      "scene_group": "layout=29;style=14",
+      "split": "validation",
+      "style_id": 14,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 48,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000048.parquet",
+      "scene_group": "layout=51;style=41",
+      "split": "train",
+      "style_id": 41,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 49,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000049.parquet",
+      "scene_group": "layout=29;style=24",
+      "split": "validation",
+      "style_id": 24,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 50,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000050.parquet",
+      "scene_group": "layout=51;style=28",
+      "split": "train",
+      "style_id": 28,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 51,
+      "layout_id": 47,
+      "parquet_path": "lerobot/data/chunk-000/episode_000051.parquet",
+      "scene_group": "layout=47;style=27",
+      "split": "train",
+      "style_id": 27,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 52,
+      "layout_id": 56,
+      "parquet_path": "lerobot/data/chunk-000/episode_000052.parquet",
+      "scene_group": "layout=56;style=29",
+      "split": "train",
+      "style_id": 29,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 53,
+      "layout_id": 17,
+      "parquet_path": "lerobot/data/chunk-000/episode_000053.parquet",
+      "scene_group": "layout=17;style=51",
+      "split": "train",
+      "style_id": 51,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 54,
+      "layout_id": 47,
+      "parquet_path": "lerobot/data/chunk-000/episode_000054.parquet",
+      "scene_group": "layout=47;style=11",
+      "split": "validation",
+      "style_id": 11,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 55,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000055.parquet",
+      "scene_group": "layout=11;style=45",
+      "split": "train",
+      "style_id": 45,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 56,
+      "layout_id": 22,
+      "parquet_path": "lerobot/data/chunk-000/episode_000056.parquet",
+      "scene_group": "layout=22;style=43",
+      "split": "validation",
+      "style_id": 43,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 57,
+      "layout_id": 42,
+      "parquet_path": "lerobot/data/chunk-000/episode_000057.parquet",
+      "scene_group": "layout=42;style=43",
+      "split": "train",
+      "style_id": 43,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 58,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000058.parquet",
+      "scene_group": "layout=28;style=36",
+      "split": "train",
+      "style_id": 36,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 59,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000059.parquet",
+      "scene_group": "layout=29;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 60,
+      "layout_id": 53,
+      "parquet_path": "lerobot/data/chunk-000/episode_000060.parquet",
+      "scene_group": "layout=53;style=45",
+      "split": "validation",
+      "style_id": 45,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 61,
+      "layout_id": 46,
+      "parquet_path": "lerobot/data/chunk-000/episode_000061.parquet",
+      "scene_group": "layout=46;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 62,
+      "layout_id": 13,
+      "parquet_path": "lerobot/data/chunk-000/episode_000062.parquet",
+      "scene_group": "layout=13;style=57",
+      "split": "train",
+      "style_id": 57,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 63,
+      "layout_id": 42,
+      "parquet_path": "lerobot/data/chunk-000/episode_000063.parquet",
+      "scene_group": "layout=42;style=12",
+      "split": "train",
+      "style_id": 12,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 64,
+      "layout_id": 42,
+      "parquet_path": "lerobot/data/chunk-000/episode_000064.parquet",
+      "scene_group": "layout=42;style=60",
+      "split": "train",
+      "style_id": 60,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 65,
+      "layout_id": 39,
+      "parquet_path": "lerobot/data/chunk-000/episode_000065.parquet",
+      "scene_group": "layout=39;style=51",
+      "split": "train",
+      "style_id": 51,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 66,
+      "layout_id": 54,
+      "parquet_path": "lerobot/data/chunk-000/episode_000066.parquet",
+      "scene_group": "layout=54;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 67,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000067.parquet",
+      "scene_group": "layout=20;style=22",
+      "split": "validation",
+      "style_id": 22,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 68,
+      "layout_id": 18,
+      "parquet_path": "lerobot/data/chunk-000/episode_000068.parquet",
+      "scene_group": "layout=18;style=29",
+      "split": "train",
+      "style_id": 29,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 69,
+      "layout_id": 15,
+      "parquet_path": "lerobot/data/chunk-000/episode_000069.parquet",
+      "scene_group": "layout=15;style=54",
+      "split": "train",
+      "style_id": 54,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 70,
+      "layout_id": 37,
+      "parquet_path": "lerobot/data/chunk-000/episode_000070.parquet",
+      "scene_group": "layout=37;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 71,
+      "layout_id": 30,
+      "parquet_path": "lerobot/data/chunk-000/episode_000071.parquet",
+      "scene_group": "layout=30;style=50",
+      "split": "train",
+      "style_id": 50,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 72,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000072.parquet",
+      "scene_group": "layout=28;style=56",
+      "split": "train",
+      "style_id": 56,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 73,
+      "layout_id": 29,
+      "parquet_path": "lerobot/data/chunk-000/episode_000073.parquet",
+      "scene_group": "layout=29;style=36",
+      "split": "train",
+      "style_id": 36,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 74,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000074.parquet",
+      "scene_group": "layout=32;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 75,
+      "layout_id": 57,
+      "parquet_path": "lerobot/data/chunk-000/episode_000075.parquet",
+      "scene_group": "layout=57;style=50",
+      "split": "train",
+      "style_id": 50,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 76,
+      "layout_id": 52,
+      "parquet_path": "lerobot/data/chunk-000/episode_000076.parquet",
+      "scene_group": "layout=52;style=32",
+      "split": "train",
+      "style_id": 32,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 77,
+      "layout_id": 53,
+      "parquet_path": "lerobot/data/chunk-000/episode_000077.parquet",
+      "scene_group": "layout=53;style=33",
+      "split": "train",
+      "style_id": 33,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 78,
+      "layout_id": 40,
+      "parquet_path": "lerobot/data/chunk-000/episode_000078.parquet",
+      "scene_group": "layout=40;style=53",
+      "split": "train",
+      "style_id": 53,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 79,
+      "layout_id": 47,
+      "parquet_path": "lerobot/data/chunk-000/episode_000079.parquet",
+      "scene_group": "layout=47;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 80,
+      "layout_id": 32,
+      "parquet_path": "lerobot/data/chunk-000/episode_000080.parquet",
+      "scene_group": "layout=32;style=51",
+      "split": "train",
+      "style_id": 51,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 81,
+      "layout_id": 51,
+      "parquet_path": "lerobot/data/chunk-000/episode_000081.parquet",
+      "scene_group": "layout=51;style=56",
+      "split": "validation",
+      "style_id": 56,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 82,
+      "layout_id": 16,
+      "parquet_path": "lerobot/data/chunk-000/episode_000082.parquet",
+      "scene_group": "layout=16;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 83,
+      "layout_id": 26,
+      "parquet_path": "lerobot/data/chunk-000/episode_000083.parquet",
+      "scene_group": "layout=26;style=18",
+      "split": "train",
+      "style_id": 18,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 84,
+      "layout_id": 35,
+      "parquet_path": "lerobot/data/chunk-000/episode_000084.parquet",
+      "scene_group": "layout=35;style=26",
+      "split": "train",
+      "style_id": 26,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 85,
+      "layout_id": 60,
+      "parquet_path": "lerobot/data/chunk-000/episode_000085.parquet",
+      "scene_group": "layout=60;style=58",
+      "split": "train",
+      "style_id": 58,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 86,
+      "layout_id": 20,
+      "parquet_path": "lerobot/data/chunk-000/episode_000086.parquet",
+      "scene_group": "layout=20;style=46",
+      "split": "train",
+      "style_id": 46,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 87,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000087.parquet",
+      "scene_group": "layout=11;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 88,
+      "layout_id": 15,
+      "parquet_path": "lerobot/data/chunk-000/episode_000088.parquet",
+      "scene_group": "layout=15;style=36",
+      "split": "validation",
+      "style_id": 36,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 89,
+      "layout_id": 57,
+      "parquet_path": "lerobot/data/chunk-000/episode_000089.parquet",
+      "scene_group": "layout=57;style=48",
+      "split": "train",
+      "style_id": 48,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 90,
+      "layout_id": 58,
+      "parquet_path": "lerobot/data/chunk-000/episode_000090.parquet",
+      "scene_group": "layout=58;style=29",
+      "split": "train",
+      "style_id": 29,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 91,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000091.parquet",
+      "scene_group": "layout=28;style=12",
+      "split": "train",
+      "style_id": 12,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 92,
+      "layout_id": 26,
+      "parquet_path": "lerobot/data/chunk-000/episode_000092.parquet",
+      "scene_group": "layout=26;style=16",
+      "split": "train",
+      "style_id": 16,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 93,
+      "layout_id": 47,
+      "parquet_path": "lerobot/data/chunk-000/episode_000093.parquet",
+      "scene_group": "layout=47;style=43",
+      "split": "train",
+      "style_id": 43,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 94,
+      "layout_id": 39,
+      "parquet_path": "lerobot/data/chunk-000/episode_000094.parquet",
+      "scene_group": "layout=39;style=50",
+      "split": "train",
+      "style_id": 50,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 95,
+      "layout_id": 30,
+      "parquet_path": "lerobot/data/chunk-000/episode_000095.parquet",
+      "scene_group": "layout=30;style=11",
+      "split": "train",
+      "style_id": 11,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 96,
+      "layout_id": 23,
+      "parquet_path": "lerobot/data/chunk-000/episode_000096.parquet",
+      "scene_group": "layout=23;style=33",
+      "split": "train",
+      "style_id": 33,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 97,
+      "layout_id": 12,
+      "parquet_path": "lerobot/data/chunk-000/episode_000097.parquet",
+      "scene_group": "layout=12;style=35",
+      "split": "train",
+      "style_id": 35,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 98,
+      "layout_id": 33,
+      "parquet_path": "lerobot/data/chunk-000/episode_000098.parquet",
+      "scene_group": "layout=33;style=29",
+      "split": "train",
+      "style_id": 29,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 99,
+      "layout_id": 28,
+      "parquet_path": "lerobot/data/chunk-000/episode_000099.parquet",
+      "scene_group": "layout=28;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 100,
+      "layout_id": 46,
+      "parquet_path": "lerobot/data/chunk-000/episode_000100.parquet",
+      "scene_group": "layout=46;style=30",
+      "split": "validation",
+      "style_id": 30,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 101,
+      "layout_id": 34,
+      "parquet_path": "lerobot/data/chunk-000/episode_000101.parquet",
+      "scene_group": "layout=34;style=22",
+      "split": "train",
+      "style_id": 22,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 102,
+      "layout_id": 36,
+      "parquet_path": "lerobot/data/chunk-000/episode_000102.parquet",
+      "scene_group": "layout=36;style=21",
+      "split": "train",
+      "style_id": 21,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 103,
+      "layout_id": 11,
+      "parquet_path": "lerobot/data/chunk-000/episode_000103.parquet",
+      "scene_group": "layout=11;style=24",
+      "split": "train",
+      "style_id": 24,
+      "task": "PrepareDishwasher"
+    },
+    {
+      "episode_index": 104,
+      "layout_id": 13,
+      "parquet_path": "lerobot/data/chunk-000/episode_000104.parquet",
+      "scene_group": "layout=13;style=37",
+      "split": "train",
+      "style_id": 37,
+      "task": "PrepareDishwasher"
+    }
+  ],
+  "group_key": [
+    "layout_id",
+    "style_id"
+  ],
+  "license": "CC-BY-4.0 (pinned upstream README; attribution required)",
+  "per_task": {
+    "PickPlaceCounterToCabinet": {
+      "episodes": 108,
+      "train_episodes": 83,
+      "unique_scene_groups": 106,
+      "validation_episodes": 25
+    },
+    "PrepareCoffee": {
+      "episodes": 102,
+      "train_episodes": 79,
+      "unique_scene_groups": 98,
+      "validation_episodes": 23
+    },
+    "PrepareDishwasher": {
+      "episodes": 105,
+      "train_episodes": 89,
+      "unique_scene_groups": 104,
+      "validation_episodes": 16
+    }
+  },
+  "scene_groups_shared_across_tasks": 22,
+  "schema_version": 1,
+  "seed": 17,
+  "source": "RoboCasa human pretraining demos",
+  "source_repository_revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+  "split_hash": "439eede7bc72f36dd08bdb81da30a50284f18cc535f152dafc82602127797228",
+  "train_scene_groups": 228,
+  "unique_scene_groups": 285,
+  "validation_fraction": 0.2,
+  "validation_scene_groups": 57
+}

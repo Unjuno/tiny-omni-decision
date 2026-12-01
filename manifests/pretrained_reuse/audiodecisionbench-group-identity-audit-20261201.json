@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "audit_id": "audiodecisionbench-group-identity-audit-20261201",
+  "dataset": "decagon-ai/AudioDecisionBench-v0",
+  "dataset_revision": "18925e0c3f3584ec6ce9dee33e42b7112bf2617e",
+  "audit_type": "provenance_metadata_only_source_identity_closure",
+  "accessed_answer_bearing_data": false,
+  "accessed_audio_payload": false,
+  "accessed_heldout_set": false,
+  "source_hashes": {
+    "decision_trace_sha256": "4b2c2fc262493e9405fb742c238a1a375a6b845f8c7d2b58e18c2023a7fd3366",
+    "audio_asset_trace_sha256": "6c6106241b432432ece28bb6816dacacb0cae55c0c71572722aa5133ee6f5fe0",
+    "recorded_license_registry_sha256": "651d859236a84e63e35c0d23c333898497b3c6b9b1570c15288e523585cf32ab",
+    "metadata_receipt_sha256": "785cfccd49af276228e148bf7a282a4ff6836701ac27aefdc9de51c4e8d12ec4",
+    "auditor_code_sha256": "d5f25e2b4cc59a1ab4c370ac2ed01685f5db184dd8444a1aea4c8fda9d17ef64",
+    "attempt_06_output_sha256": "3be241278096da0d36fdf659bf839f9f7737996c39b67ea26578fe71397c7897"
+  },
+  "public_release": {
+    "decision_count": 1989,
+    "contrast_group_count": 181,
+    "recording_group_identity_values_shared_across_contrast_groups": 8,
+    "contrast_groups_touched_by_recording_group_overlap": 16,
+    "source_connected_components_after_all_identity_closure": 171,
+    "largest_source_connected_component_groups": 4,
+    "shared_asset_id_values": 0,
+    "shared_original_recording_id_values": 0,
+    "shared_sha256_values": 0,
+    "shared_pcm_sha256_values": 0
+  },
+  "recorded_term_allowlist_candidate": {
+    "decision_count": 1416,
+    "contrast_group_count": 83,
+    "unique_asset_and_parent_count": 309,
+    "distinct_independent_evidence_ids": 309,
+    "creator_or_track_credit_present": 83,
+    "original_recording_id_present": 309,
+    "upstream_source_url_present": 259,
+    "source_revision_present_for_decisions": 0,
+    "source_connected_components_after_identity_closure": 83,
+    "largest_source_connected_component_groups": 1,
+    "cross_group_recording_group_identity_values": 0
+  },
+  "component_mapping": {
+    "independent_evidence_id_to_official_component_id_verified": false,
+    "reason": "The provenance-only decision trace has no official component_id field; metadata IDs are not assumed equivalent."
+  },
+  "rights_disposition": "REVIEW_NOT_ADMITTED",
+  "failed_attempts": [
+    {
+      "attempt": "05",
+      "problem": "The root source_licenses.json was passed instead of the recorded-license registry.",
+      "effect": "Fail-closed zero-candidate aggregate; preserved outside Git and not used for cohort conclusions."
+    }
+  ],
+  "corrected_attempt": {
+    "attempt": "06",
+    "license_registry": "provenance/recorded_licenses.json",
+    "result": "Reproduced the prior 83 allowlist groups and 1416 decisions, adding source-identity aggregate counts only."
+  },
+  "resampling_unit_warning": "The 171 source-connected components are metadata-derived candidate clusters, not the evaluator's official component_id.",
+  "evaluation_or_training_performed": false,
+  "disposition": "Do not load public audio, questions, options, targets, predictions, or held-out data; resolve attribution and official component mapping before any allowed one-shot evaluation."
+}

@@ -1,0 +1,106 @@
+{
+  "audio_payload_read": false,
+  "audit_type": "pinned_train_dev_metadata_only_quality_and_split_integrity",
+  "auditor_sha256": "67a94aabfc7c2060695b1b7e2e1093ec2dff4f874c47358b79cf5084ecac6833",
+  "cross_split_overlap": {
+    "audio_filenames": 0,
+    "normalized_transcriptions": 0,
+    "sentence_ids": 0
+  },
+  "dataset": "google/fleurs",
+  "dataset_card_uri": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "dev": {
+    "audio_rows": 394,
+    "duplicate_audio_filenames": 0,
+    "duration_seconds": {
+      "max": 31.74,
+      "median": 9.06,
+      "over_30_seconds": 1,
+      "over_40_seconds": 0,
+      "p95_nearest_rank": 15.48,
+      "sentence_groups_with_any_clip_over_30_seconds": 1,
+      "sentence_groups_with_only_clips_over_30_seconds": 1,
+      "total": 3765.18
+    },
+    "gender_counts": {
+      "female": 245,
+      "male": 149
+    },
+    "missing_integer_ids_within_observed_id_range": 0,
+    "recordings_per_sentence_histogram": {
+      "1": 5,
+      "2": 46,
+      "3": 99
+    },
+    "sentence_groups_with_grapheme_conflicts": 0,
+    "sentence_groups_with_raw_transcription_conflicts": 0,
+    "sentence_groups_with_transcription_conflicts": 0,
+    "sentence_id_max": 1659,
+    "sentence_id_min": 1510,
+    "unique_audio_filenames": 394,
+    "unique_normalized_transcriptions": 150,
+    "unique_sentence_groups": 150
+  },
+  "interpretation": "Sentence IDs recur across multiple recordings and are the conservative split group. Speaker-disjointness is reported by the publisher but cannot be verified from these TSV columns. This is read-speech transcription evidence only.",
+  "publisher_split_design": {
+    "sentence_counts_train_dev_test": [
+      1509,
+      150,
+      350
+    ],
+    "speaker_disjointness_claimed": true,
+    "speaker_disjointness_independently_verifiable_from_tsv": false
+  },
+  "receipt_sha256": "7673024a86c26d71203726708115e6ea8fc853a6727b714910d46465a2b12bf1",
+  "release_rights_evidence": {
+    "disposition": "development_candidate_with_attribution",
+    "fleurs_card_claim": "CC BY 4.0",
+    "fleurs_card_uri": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "flores_101_primary_paper_claim": "CC BY 4.0",
+    "flores_101_primary_paper_uri": "https://transacl.org/index.php/tacl/article/view/3377",
+    "note": "The FLEURS card and the primary FLORES-101 paper both state CC BY 4.0. Preserve attribution and citation; this records source evidence, not legal advice."
+  },
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "rows_have_speaker_identity": false,
+  "sample_rate_hz_from_official_schema": 16000,
+  "schema_version": 1,
+  "sentence_id_used_as_source_group": true,
+  "source_hashes": {
+    "dev_tsv_sha256": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec",
+    "train_tsv_sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852"
+  },
+  "test_split_read_or_downloaded": false,
+  "train": {
+    "audio_rows": 2602,
+    "duplicate_audio_filenames": 0,
+    "duration_seconds": {
+      "max": 42.36,
+      "median": 9.78,
+      "over_30_seconds": 6,
+      "over_40_seconds": 1,
+      "p95_nearest_rank": 17.16,
+      "sentence_groups_with_any_clip_over_30_seconds": 6,
+      "sentence_groups_with_only_clips_over_30_seconds": 2,
+      "total": 26966.9
+    },
+    "gender_counts": {
+      "female": 1570,
+      "male": 1032
+    },
+    "missing_integer_ids_within_observed_id_range": 33,
+    "recordings_per_sentence_histogram": {
+      "1": 396,
+      "2": 1034,
+      "3": 46
+    },
+    "sentence_groups_with_grapheme_conflicts": 0,
+    "sentence_groups_with_raw_transcription_conflicts": 0,
+    "sentence_groups_with_transcription_conflicts": 0,
+    "sentence_id_max": 1509,
+    "sentence_id_min": 1,
+    "unique_audio_filenames": 2602,
+    "unique_normalized_transcriptions": 1476,
+    "unique_sentence_groups": 1476
+  },
+  "upstream_text_source": "FLoRes-101 dev/devtest source sentences"
+}

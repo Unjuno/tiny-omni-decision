@@ -783,10 +783,41 @@
         "https://huggingface.co/line-corporation/line-distilbert-base-japanese/tree/c32d05753d0d4be0f60482291a9452ec7e6f7d68",
         "https://github.com/line/LINE-DistilBERT-Japanese"
       ]
+    },
+    {
+      "id": "light-splade-ja-28m",
+      "modality": [
+        "text-ja"
+      ],
+      "model_revision": "bizreach-inc/light-splade-japanese-28M@64d8f31a2196074dbd5de7707bbe6f14be3ab985",
+      "checkpoint": "https://huggingface.co/bizreach-inc/light-splade-japanese-28M/tree/64d8f31a2196074dbd5de7707bbe6f14be3ab985",
+      "checkpoint_sha256": "4354b4cf64ca2a18eb60b38165a913365e74704457b6ad3f28631cebd769d0e1",
+      "checkpoint_bytes": 111007808,
+      "parameters": 27747968,
+      "license": "Apache-2.0 declared by the pinned model card; the pinned mMARCO data card also declares Apache-2.0",
+      "license_allowed": true,
+      "license_status": "ALLOW",
+      "license_evidence": [
+        "https://huggingface.co/bizreach-inc/light-splade-japanese-28M/tree/64d8f31a2196074dbd5de7707bbe6f14be3ab985",
+        "https://huggingface.co/datasets/unicamp-dl/mmarco/tree/6d039c4638c0ba3e46a9cb7b498b145e7edc6230"
+      ],
+      "passed_load": true,
+      "has_real_weights": true,
+      "runtime_supported": true,
+      "runtime_evidence": "Pinned safetensors loaded through AutoModelForMaskedLM on CPU; BertJapaneseTokenizer loaded with existing fugashi/unidic-lite; finite hidden states [2,11,384] and logits [2,11,32768]. Python 3.11.9, torch 2.6.0+cu124, transformers 5.6.2; no dependency installation. Machine-readable record: C:/CodexArtifacts/pretrained-reuse-r1/light-splade-japanese-28m-20261130-attempt-01/audit.json (SHA-256 9a04073a7e861ed92872b7cc9a11547905ba9cc57ab773f8b6c75ac1f935c823).",
+      "task_quality_status": "NOT_MEASURED; model card targets Japanese mMARCO sparse retrieval. No Decision task was evaluated.",
+      "decision": "Keep as a compact Japanese text feature candidate, not a selected scorer. Replacing Ruri in the historical four-tower arithmetic saves 8,957,568 parameters (projected 169,731,584 encoders before Decision head), but task quality is unknown and the total is not a packaged-runtime measurement. Test only on a new rights-admitted, source-grouped Decision task.",
+      "parameter_tensor_bytes": 110991872,
+      "report": "docs/pretrained_reuse/R1_LIGHT_SPLADE_JAPANESE_28M_RUNTIME_20261130.md",
+      "audit_date": "2026-11-30",
+      "primary_citations": [
+        "https://huggingface.co/bizreach-inc/light-splade-japanese-28M/tree/64d8f31a2196074dbd5de7707bbe6f14be3ab985",
+        "https://huggingface.co/datasets/unicamp-dl/mmarco/tree/6d039c4638c0ba3e46a9cb7b498b145e7edc6230"
+      ]
     }
   ],
-  "incremental_update_date": "2026-11-23",
-  "incremental_update_scope": "append pinned LINE Japanese DistilBERT runtime audit, source-grouped task-specific derivative result, and one-time MASSIVE fixed-intent test result; preserve prior candidate records",
+  "incremental_update_date": "2026-11-30",
+  "incremental_update_scope": "append pinned Light-SPLADE Japanese 28M real-weight, tokenizer and CPU-forward audit; quality remains unmeasured; preserve prior candidate records",
   "additional_audit_updates": [
     {
       "date": "2026-11-02",
@@ -812,6 +843,11 @@
       "date": "2026-11-23",
       "scope": "one-time CPU evaluation of the frozen first-four-layer LINE DistilBERT plus fixed 60-way readout on pinned Japanese MASSIVE publisher test; 79.01% sample and 70.64% macro Accuracy; test now exposed",
       "report": "docs/pretrained_reuse/R2_LINE_DISTILBERT_MASSIVE_TEST_RESULT_20261123.md"
+    },
+    {
+      "date": "2026-11-30",
+      "scope": "append pinned Light-SPLADE Japanese 28M safetensors/tokenizer load and finite CPU forward; no Decision quality fit",
+      "report": "docs/pretrained_reuse/R1_LIGHT_SPLADE_JAPANESE_28M_RUNTIME_20261130.md"
     }
   ]
 }

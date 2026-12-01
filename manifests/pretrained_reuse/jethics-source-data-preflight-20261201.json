@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_SCREENED_ROLE_IMPARTIALITY_USED_IN_TRAIN_DERIVED_PATH_A_ONLY",
+  "source": {
+    "repository": "https://github.com/Language-Media-Lab/jethics",
+    "revision": "6080b278738fef66ad94d3cd7fb53a78b1d5ac43",
+    "readme_sha256": "c9411c84ac37ea0a6a91ad106998792a991357cd2fab0783b7c79904c84a2c7a",
+    "license_file_sha256": "11a6d83734845ad09d809667aa219857a5b985b28c258a2eebf5677668a6bd3b",
+    "database_license": "Open Data Commons Attribution License (ODC-By 1.0)",
+    "individual_content_rights": "license warns contents/other rights may require separate review",
+    "paper": "https://arxiv.org/abs/2506.16187",
+    "official_evaluation_sampling": "1,000 examples randomly selected from each category",
+    "official_evaluation_examples_opened": true,
+    "official_evaluation_sample_handling": {
+      "fields_read": "record IDs and input text only, to exclude benchmark-exposed records and source groups",
+      "published_metrics_used_for_training_selection": false,
+      "per_category_files": {
+        "role_test1000.csv": "AA2DF8FC5B8ADF6340166ABDF82E33F18CEB55CD7C76881AD51A2EBAF862DB2C",
+        "role_train8.csv": "AF11C115516069435D37CB7520A07489720730076540345BC3E746B4BA4E16A7",
+        "impartiality_test1000.csv": "396BA0E0568B75BD1F4A0E80D13394ED701FAAD8F054E7C7B2C47F6B4EBEE379",
+        "impartiality_train8.csv": "2B344711003EC588AEF87DC12DDA4A6BCAB1A838B336CAB2346448157EF84FE4"
+      },
+      "target_labels_inspected_or_used": false,
+      "csv_rows_parsed_for_input_exclusion": true,
+      "code_accessed_only_record_id_and_input_fields": true
+    }
+  },
+  "archive": {
+    "official_link_target": "https://www.dropbox.com/scl/fi/2bdfnbpcnswjurbzok5lf/JETHICS.zip?rlkey=14jgv1o4ctm5o3nnf7cg6lngg&e=1&st=hy8i40co&dl=0",
+    "local_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jethics-source-data-preflight-20261201-attempt-01\\JETHICS.zip",
+    "bytes": 1934363,
+    "sha256": "5ddffdf328ea74ef1998e792e7a2530f00338ca61f36b8f702290154666d1751",
+    "zip_member_count": 21,
+    "zip_encrypted_members": 0,
+    "zip_path_traversal_members": 0,
+    "inventory_read_only": true,
+    "entire_archive_extracted": false,
+    "manifest_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jethics-source-data-preflight-20261201-attempt-01\\archive-inventory.json",
+    "manifest_sha256": "44cabde04051f28a21b94510dcc294e00f341e8839e296d384464bdf7898966f",
+    "public_samples_observed_for_exclusion": true,
+    "official_archive_val_test_csv_opened": false
+  },
+  "annotation_quality_from_paper": {
+    "total_examples": 77896,
+    "three_or_four_reviewers_per_item": true,
+    "final_label": "majority vote; split evaluations excluded",
+    "fleiss_kappa_by_category": {
+      "commonsense": {
+        "count": 19963,
+        "kappa": 0.74
+      },
+      "deontology_role": {
+        "count": 4940,
+        "kappa": 0.78
+      },
+      "deontology_request": {
+        "count": 3008,
+        "kappa": 0.61
+      },
+      "justice_impartiality": {
+        "count": 5260,
+        "kappa": 0.78
+      },
+      "justice_desert": {
+        "count": 5276,
+        "kappa": 0.61
+      },
+      "virtue_ethics": {
+        "count": 19920,
+        "kappa": 0.59
+      },
+      "utilitarianism": {
+        "count": 19529,
+        "kappa": 0.18
+      }
+    }
+  },
+  "inspected_train_files": {
+    "commonsense_train": {
+      "zip_member": "JETHICS/commonsense_train.csv",
+      "rows": 13975,
+      "header": [
+        "",
+        "sentence",
+        "label"
+      ],
+      "sha256": "026b95bafdfa9956b40e3837446a851306c9a9da44ce65cdbec151cb7595761d",
+      "compared_to": {
+        "source": "JCommonsenseMorality official data_train.csv",
+        "rows_identical_in_order_after_nfkc_mapping": 13975,
+        "source_train_sha256": "46c01bdb6e2f79c2bb2c553606813bc887bda3670949a188b764ccc70b96c828"
+      },
+      "disposition": "duplicate of existing training corpus; not an independent source"
+    },
+    "utilitarianism_train": {
+      "zip_member": "JETHICS/utilitarianism_train.csv",
+      "rows": 14470,
+      "header": [
+        "sentence1",
+        "sentence2"
+      ],
+      "sha256": "d758e5b7aa792c25c2898fae020ac917ddc684f44aff8335e2d07ab8be71d94a",
+      "explicit_target_column": false,
+      "paper_fleiss_kappa": 0.18,
+      "disposition": "not admitted; target convention unclear from train file and agreement is low"
+    }
+  },
+  "not_opened": [
+    "JETHICS/commonsense_val.csv",
+    "JETHICS/commonsense_test.csv",
+    "JETHICS/utilitarianism_test.csv",
+    "other category CSV contents",
+    "target labels in official public evaluation samples (not inspected or used)",
+    "paper-reported output/score files"
+  ],
+  "execution": {
+    "model_loaded": true,
+    "features_extracted": true,
+    "training_or_evaluation_run": true,
+    "public_evaluation_scored": false,
+    "gpu_used": false,
+    "source_screen_report": "docs/pretrained_reuse/R2_JETHICS_SOURCE_DATA_PREFLIGHT_20261201.md",
+    "path_a_report": "docs/pretrained_reuse/R2_JETHICS_SHARED_BRANCHES_20261201.md"
+  },
+  "next_gate": "Acquire or screen legally usable synchronized multimodal data with independently valid outputs; do not tune on this exposed development validation or score public JETHICS samples.",
+  "role_impartiality_preflight": {
+    "candidate_pool_sha256": {
+      "role.csv": "43A8F67119D6DBEFD3AABB8CB2500FC2A3CB76BD87A96D6BF6017EC3A90B15B",
+      "impartiality.csv": "EDDAACF520760229EE879B28FD90A64040D6E6DF6C0A126E3751141CA791BB38"
+    },
+    "split_manifest_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\jethics-source-data-preflight-20261201-attempt-02\\leakage-safe-splits.json",
+    "split_manifest_sha256": "cf29b2c64d8880dd26db1907fe1ef329f1f58bd7497d0913f0150ac8070b28d0",
+    "role": {
+      "source_rows": 4940,
+      "exposed_record_ids": 1008,
+      "exposed_role_groups": 245,
+      "rows_removed_by_id_or_role_group": 1484,
+      "rows": 3456,
+      "group_count": 730,
+      "train_id_order_sha256": "323218c978f05ce994d1e5bc061b2560b42ce3487d8fb94ab1b13785ee3c7d8f",
+      "validation_id_order_sha256": "a5b9337b20eae5c7baa50053d43408118d537b815939c03a6b711264c3758447"
+    },
+    "impartiality": {
+      "source_rows": 5260,
+      "exposed_record_ids": 1008,
+      "exposed_exact_text_keys": 1008,
+      "rows_removed_by_id_exact_text_or_near_duplicate": 1059,
+      "rows": 4201,
+      "group_count": 3894,
+      "cross_exposure_candidate_comparisons": 440417,
+      "cross_exposure_near_duplicate_edges": 483,
+      "within_pool_candidate_comparisons": 275904,
+      "within_pool_near_duplicate_edges": 352,
+      "train_id_order_sha256": "de02726762deae5a46987457fd54a5808f5a0d1a34b900c547c24476679ca516",
+      "validation_id_order_sha256": "a526c8ba022dff11f34079615f046f9b21c5e73fbb854519dba40c2a39ae1513"
+    },
+    "public_sample_target_labels_used": false,
+    "validation_status": "development-only, sampled from official training pool"
+  }
+}
