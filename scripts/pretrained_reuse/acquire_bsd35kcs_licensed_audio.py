@@ -247,7 +247,7 @@ def _unpack_audio(info: zipfile.ZipInfo, compressed: bytes) -> bytes:
     return output
 
 
-def _validate_wav(data: bytes) -> dict[str, int | float]:
+def _validate_wav(data: bytes, *, allow_overlong: bool = False) -> dict[str, int | float]:
     with wave.open(io.BytesIO(data), "rb") as audio:
         channels = audio.getnchannels()
         sample_width = audio.getsampwidth()
@@ -255,7 +255,7 @@ def _validate_wav(data: bytes) -> dict[str, int | float]:
         frame_count = audio.getnframes()
         if channels != 1 or sample_width != 2 or sample_rate != 44_100 or frame_count <= 0:
             raise ValueError("audio is not nonempty mono 44.1 kHz 16-bit PCM WAV")
-        if frame_count > 30 * sample_rate + 1:
+        if frame_count > 30 * sample_rate + 1 and not allow_overlong:
             raise ValueError("audio duration exceeds the publisher's 30-second cap")
         samples = audio.readframes(frame_count)
         if len(samples) != frame_count * sample_width * channels:
@@ -275,10 +275,11 @@ def _verify_partial_resume(
     *,
     url: str,
     archive_size: int,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Validate a deterministic prefix without changing the source attempt."""
     run_path = partial_dir / "run-metadata.json"
     manifest_path = partial_dir / "media-manifest.jsonl"
+    exclusion_path = partial_dir / "duration-exclusions.jsonl"
     if not run_path.is_file() or not manifest_path.is_file():
         raise ValueError("resume source lacks run metadata or media manifest")
     run = json.loads(run_path.read_text(encoding="utf-8"))
@@ -303,20 +304,45 @@ def _verify_partial_resume(
     if raw_manifest and not raw_manifest.endswith(b"\n"):
         raise ValueError("resume manifest ends with an incomplete JSONL record")
     records = [json.loads(line) for line in raw_manifest.splitlines() if line.strip()]
-    if not records or len(records) >= len(selected_rows):
+    raw_exclusions = exclusion_path.read_bytes() if exclusion_path.is_file() else b""
+    if raw_exclusions and not raw_exclusions.endswith(b"\n"):
+        raise ValueError("resume exclusion manifest ends with an incomplete JSONL record")
+    exclusion_hash = hashlib.sha256(raw_exclusions).hexdigest()
+    if run.get("duration_exclusions_sha256") not in {None, exclusion_hash}:
+        raise ValueError("resume exclusion manifest SHA-256 differs from run metadata")
+    if run.get("media_manifest_sha256") not in {
+        None,
+        hashlib.sha256(raw_manifest).hexdigest(),
+    }:
+        raise ValueError("resume media manifest SHA-256 differs from run metadata")
+    exclusions = [json.loads(line) for line in raw_exclusions.splitlines() if line.strip()]
+    if exclusions and run.get("duration_exclusions_sha256") != exclusion_hash:
+        raise ValueError("resume exclusions are missing a matching manifest hash")
+    if not records and not exclusions:
         raise ValueError("resume source must contain a nonempty incomplete prefix")
-    expected_prefix = selected_rows[: len(records)]
-    by_id = {row["sound_id"]: row for row in expected_prefix}
-    if len(by_id) != len(records):
-        raise ValueError("resume manifest contains duplicate sound IDs")
-    actual_ids = [str(record.get("sound_id", "")) for record in records]
-    if actual_ids != [row["sound_id"] for row in expected_prefix]:
-        raise ValueError("resume manifest is not the deterministic selected-ID prefix")
+    processed = {str(record.get("sound_id", "")): ("audio", record) for record in records}
+    for record in exclusions:
+        sound_id = str(record.get("sound_id", ""))
+        if not sound_id or sound_id in processed:
+            raise ValueError("resume records contain a missing or duplicate sound ID")
+        processed[sound_id] = ("excluded", record)
+    selected_prefix = selected_rows[: len(processed)]
+    selected_order = {row["sound_id"]: index for index, row in enumerate(selected_rows)}
+    processed_ids = [
+        str(record.get("sound_id", ""))
+        for record in sorted(
+            [*records, *exclusions],
+            key=lambda item: selected_order.get(str(item.get("sound_id", "")), -1),
+        )
+    ]
+    if [row["sound_id"] for row in selected_prefix] != processed_ids:
+        raise ValueError("resume records are not a contiguous deterministic selected-ID prefix")
+    expected_by_id = {row["sound_id"]: row for row in selected_prefix}
 
     expected_paths: set[str] = set()
     for record in records:
         sound_id = str(record["sound_id"])
-        expected = by_id[sound_id]
+        expected = expected_by_id[sound_id]
         if (
             record.get("class") != expected["class"]
             or record.get("license") != expected["license_id"]
@@ -339,15 +365,31 @@ def _verify_partial_resume(
         if _validate_wav(data) != record.get("audio_shape"):
             raise ValueError(f"resume WAV metadata mismatch for sound ID {sound_id}")
 
+    for record in exclusions:
+        sound_id = str(record["sound_id"])
+        expected = expected_by_id.get(sound_id)
+        if expected is None or record.get("exclusion_reason") != "duration_exceeds_30_seconds":
+            raise ValueError(f"resume exclusion is not an allowed duration exclusion: {sound_id}")
+        for field, expected_field in (
+            ("class", "class"),
+            ("license", "license_id"),
+            ("uploader", "uploader"),
+        ):
+            if record.get(field) != expected.get(expected_field):
+                raise ValueError(f"resume exclusion {field} mismatch for sound ID {sound_id}")
+        shape = record.get("audio_shape", {})
+        if float(shape.get("duration_seconds", 0)) <= 30:
+            raise ValueError(f"resume exclusion duration is not over the cap: {sound_id}")
+        if int(record.get("file_bytes", 0)) <= 0 or len(str(record.get("file_sha256", ""))) != 64:
+            raise ValueError(f"resume exclusion lacks payload integrity metadata: {sound_id}")
+
     audio_dir = partial_dir / "audio"
     actual_paths = {
-        path.relative_to(partial_dir).as_posix()
-        for path in audio_dir.iterdir()
-        if path.is_file()
+        path.relative_to(partial_dir).as_posix() for path in audio_dir.iterdir() if path.is_file()
     }
     if actual_paths != expected_paths:
         raise ValueError("resume audio directory differs from the verified manifest prefix")
-    return records
+    return records, exclusions
 
 
 def _choose_rows(rows: list[dict[str, str]], limit: int | None) -> list[dict[str, str]]:
@@ -409,7 +451,7 @@ def acquire(
         raise ValueError("limit must be a positive integer")
     candidate_ids = {row["sound_id"] for row in selected_rows}
 
-    resume_records = (
+    resume_records, resume_exclusions = (
         _verify_partial_resume(
             resume_from,
             selected_rows,
@@ -417,8 +459,9 @@ def acquire(
             archive_size=archive_size,
         )
         if resume_from is not None
-        else []
+        else ([], [])
     )
+    resume_processed = len(resume_records) + len(resume_exclusions)
 
     if output_dir.exists():
         raise FileExistsError(f"refusing to overwrite existing output directory: {output_dir}")
@@ -464,6 +507,9 @@ def acquire(
                 relative = Path(record["relative_path"])
                 shutil.copy2(resume_from / relative, output_dir / relative)
             shutil.copy2(resume_from / "media-manifest.jsonl", output_dir / "media-manifest.jsonl")
+            previous_exclusions = resume_from / "duration-exclusions.jsonl"
+            if previous_exclusions.is_file():
+                shutil.copy2(previous_exclusions, output_dir / previous_exclusions.name)
         run_path = output_dir / "run-metadata.json"
         file_manifest = output_dir / "media-manifest.jsonl"
         run = {
@@ -484,6 +530,8 @@ def acquire(
             "range_request_count_before_payload": remote.requests,
             "range_bytes_before_payload": remote.bytes_received,
             "completed_examples": len(resume_records),
+            "excluded_examples": len(resume_exclusions),
+            "processed_examples": resume_processed,
             "resumed_from_output": str(resume_from) if resume_from is not None else None,
             "resumed_from_manifest_sha256": (
                 hashlib.sha256((resume_from / "media-manifest.jsonl").read_bytes()).hexdigest()
@@ -495,7 +543,7 @@ def acquire(
 
         header_ranges: list[tuple[int, int]] = []
         header_rows: list[tuple[dict[str, str], zipfile.ZipInfo]] = []
-        for row, info in selected[len(resume_records) :]:
+        for row, info in selected[resume_processed:]:
             expected_name = f"audio/{row['sound_id']}.wav"
             if info.filename != expected_name:
                 raise ValueError(f"unexpected archive path for selected sound {row['sound_id']}")
@@ -505,62 +553,109 @@ def acquire(
 
         audio_hashes: list[str] = [str(record["file_sha256"]) for record in resume_records]
         manifest_rows: list[dict[str, Any]] = list(resume_records)
+        exclusion_rows: list[dict[str, Any]] = list(resume_exclusions)
         manifest_mode = "a" if resume_records else "w"
+        exclusion_path = output_dir / "duration-exclusions.jsonl"
+        exclusion_mode = "a" if resume_exclusions else "w"
         with file_manifest.open(manifest_mode, encoding="utf-8", newline="\n") as manifest_output:
-            for batch_start in range(0, len(header_rows), batch_size):
-                header_batch = header_rows[batch_start : batch_start + batch_size]
-                range_batch = header_ranges[batch_start : batch_start + batch_size]
-                header_parts = fetch_ranges(url, range_batch, total_size=archive_size)
-                data_offsets: list[tuple[dict[str, str], zipfile.ZipInfo, int]] = []
-                for row, info in header_batch:
-                    header_and_name = header_parts[header_ranges[batch_start + len(data_offsets)]]
-                    data_offsets.append((row, info, _data_start(info, header_and_name)))
-                payload_ranges = [
-                    (data_offset, data_offset + info.compress_size - 1)
-                    for _row, info, data_offset in data_offsets
-                ]
-                payload_parts = fetch_ranges(url, payload_ranges, total_size=archive_size)
-                for row, info, data_offset in data_offsets:
-                    compressed = payload_parts[(data_offset, data_offset + info.compress_size - 1)]
-                    audio_bytes = _unpack_audio(info, compressed)
-                    audio_shape = _validate_wav(audio_bytes)
-                    destination = audio_dir / f"{row['sound_id']}.wav"
-                    destination.write_bytes(audio_bytes)
-                    file_hash = hashlib.sha256(audio_bytes).hexdigest()
-                    audio_hashes.append(file_hash)
-                    record = {
-                        "sound_id": row["sound_id"],
-                        "relative_path": f"audio/{row['sound_id']}.wav",
-                        "class": row["class"],
-                        "license": row["license_id"],
-                        "license_url": row["license"],
-                        "uploader": row["uploader"],
-                        "attribution": f"Freesound sound {row['sound_id']} by {row['uploader']}",
-                        "source_page": ATTRIBUTION_URL.format(sound_id=row["sound_id"]),
-                        "file_bytes": len(audio_bytes),
-                        "file_sha256": file_hash,
-                        "archive_crc32": f"{info.CRC:08x}",
-                        "audio_shape": audio_shape,
-                    }
-                    manifest_output.write(json.dumps(record, sort_keys=True) + "\n")
-                    manifest_output.flush()
-                    manifest_rows.append(record)
+            with exclusion_path.open(
+                exclusion_mode, encoding="utf-8", newline="\n"
+            ) as exclusion_output:
+                for batch_start in range(0, len(header_rows), batch_size):
+                    header_batch = header_rows[batch_start : batch_start + batch_size]
+                    range_batch = header_ranges[batch_start : batch_start + batch_size]
+                    header_parts = fetch_ranges(url, range_batch, total_size=archive_size)
+                    data_offsets: list[tuple[dict[str, str], zipfile.ZipInfo, int]] = []
+                    for row, info in header_batch:
+                        header_and_name = header_parts[
+                            header_ranges[batch_start + len(data_offsets)]
+                        ]
+                        data_offsets.append((row, info, _data_start(info, header_and_name)))
+                    payload_ranges = [
+                        (data_offset, data_offset + info.compress_size - 1)
+                        for _row, info, data_offset in data_offsets
+                    ]
+                    payload_parts = fetch_ranges(url, payload_ranges, total_size=archive_size)
+                    for row, info, data_offset in data_offsets:
+                        compressed = payload_parts[
+                            (data_offset, data_offset + info.compress_size - 1)
+                        ]
+                        audio_bytes = _unpack_audio(info, compressed)
+                        try:
+                            audio_shape = _validate_wav(audio_bytes)
+                        except ValueError as exc:
+                            if str(exc) != "audio duration exceeds the publisher's 30-second cap":
+                                raise
+                            audio_shape = _validate_wav(audio_bytes, allow_overlong=True)
+                            exclusion_rows.append(
+                                {
+                                    "sound_id": row["sound_id"],
+                                    "class": row["class"],
+                                    "license": row["license_id"],
+                                    "uploader": row["uploader"],
+                                    "exclusion_reason": "duration_exceeds_30_seconds",
+                                    "file_bytes": len(audio_bytes),
+                                    "file_sha256": hashlib.sha256(audio_bytes).hexdigest(),
+                                    "archive_crc32": f"{info.CRC:08x}",
+                                    "audio_shape": audio_shape,
+                                }
+                            )
+                            exclusion_output.write(
+                                json.dumps(exclusion_rows[-1], sort_keys=True) + "\n"
+                            )
+                            exclusion_output.flush()
+                            continue
+                        destination = audio_dir / f"{row['sound_id']}.wav"
+                        destination.write_bytes(audio_bytes)
+                        file_hash = hashlib.sha256(audio_bytes).hexdigest()
+                        audio_hashes.append(file_hash)
+                        record = {
+                            "sound_id": row["sound_id"],
+                            "relative_path": f"audio/{row['sound_id']}.wav",
+                            "class": row["class"],
+                            "license": row["license_id"],
+                            "license_url": row["license"],
+                            "uploader": row["uploader"],
+                            "attribution": (
+                                f"Freesound sound {row['sound_id']} by {row['uploader']}"
+                            ),
+                            "source_page": ATTRIBUTION_URL.format(sound_id=row["sound_id"]),
+                            "file_bytes": len(audio_bytes),
+                            "file_sha256": file_hash,
+                            "archive_crc32": f"{info.CRC:08x}",
+                            "audio_shape": audio_shape,
+                        }
+                        manifest_output.write(json.dumps(record, sort_keys=True) + "\n")
+                        manifest_output.flush()
+                        manifest_rows.append(record)
 
-                run["completed_examples"] = len(manifest_rows)
-                run["last_completed_sound_id"] = manifest_rows[-1]["sound_id"]
-                run["decoded_bytes_so_far"] = sum(
-                    int(item["file_bytes"]) for item in manifest_rows
-                )
-                temporary_run_path = run_path.with_suffix(".json.tmp")
-                temporary_run_path.write_text(
-                    json.dumps(run, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-                )
-                temporary_run_path.replace(run_path)
+                    run["completed_examples"] = len(manifest_rows)
+                    run["excluded_examples"] = len(exclusion_rows)
+                    run["processed_examples"] = len(manifest_rows) + len(exclusion_rows)
+                    run["last_processed_sound_id"] = selected[
+                        len(manifest_rows) + len(exclusion_rows) - 1
+                    ][0]["sound_id"]
+                    run["media_manifest_sha256"] = hashlib.sha256(
+                        file_manifest.read_bytes()
+                    ).hexdigest()
+                    run["duration_exclusions_sha256"] = hashlib.sha256(
+                        exclusion_path.read_bytes()
+                    ).hexdigest()
+                    run["decoded_bytes_so_far"] = sum(
+                        int(item["file_bytes"]) for item in manifest_rows
+                    ) + sum(int(item["file_bytes"]) for item in exclusion_rows)
+                    temporary_run_path = run_path.with_suffix(".json.tmp")
+                    temporary_run_path.write_text(
+                        json.dumps(run, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+                    )
+                    temporary_run_path.replace(run_path)
 
         run.update(
             {
                 "status": "COMPLETE",
                 "completed_examples": len(manifest_rows),
+                "excluded_examples": len(exclusion_rows),
+                "processed_examples": len(manifest_rows) + len(exclusion_rows),
                 "class_counts": dict(
                     sorted(Counter(row["class"] for row in manifest_rows).items())
                 ),
@@ -574,6 +669,12 @@ def acquire(
                 "range_request_count_total": remote.requests,
                 "range_payload_bytes_total": remote.bytes_received,
                 "media_manifest_sha256": hashlib.sha256(file_manifest.read_bytes()).hexdigest(),
+                "duration_exclusions_sha256": hashlib.sha256(
+                    exclusion_path.read_bytes()
+                ).hexdigest(),
+                "duration_exclusion_reason_counts": dict(
+                    sorted(Counter(row["exclusion_reason"] for row in exclusion_rows).items())
+                ),
                 "decode_checks": {
                     "mono": True,
                     "sample_rate_hz": 44_100,

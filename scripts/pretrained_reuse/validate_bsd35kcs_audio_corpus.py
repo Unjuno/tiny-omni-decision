@@ -71,9 +71,7 @@ def _file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _read_metadata(
-    bsd35k_metadata_zip: Path, bsd10k_metadata_zip: Path
-) -> list[dict[str, str]]:
+def _read_metadata(bsd35k_metadata_zip: Path, bsd10k_metadata_zip: Path) -> list[dict[str, str]]:
     rows35, _ = _read_pinned_csv(
         bsd35k_metadata_zip,
         BSD35K_METADATA_MEMBER,
@@ -100,6 +98,7 @@ def validate_corpus(
     """Verify completion, ID/metadata equality, file integrity, and split safety."""
     run_path = run_dir / "run-metadata.json"
     manifest_path = run_dir / "media-manifest.jsonl"
+    exclusion_path = run_dir / "duration-exclusions.jsonl"
     if not run_path.is_file() or not manifest_path.is_file():
         raise FileNotFoundError("run-metadata.json and media-manifest.jsonl are required")
     run = json.loads(run_path.read_text(encoding="utf-8"))
@@ -117,10 +116,24 @@ def validate_corpus(
     if run.get("media_manifest_sha256") != manifest_hash:
         raise ValueError("media manifest SHA-256 does not match run metadata")
     records = [json.loads(line) for line in raw_manifest.splitlines() if line.strip()]
-    if len(records) != expected_examples:
-        raise ValueError(f"expected {expected_examples} manifest rows, got {len(records)}")
-    if run.get("completed_examples") != expected_examples:
-        raise ValueError("run completed_examples does not match expected count")
+    raw_exclusions = exclusion_path.read_bytes() if exclusion_path.is_file() else b""
+    if raw_exclusions and not raw_exclusions.endswith(b"\n"):
+        raise ValueError("duration exclusion manifest ends with an incomplete JSONL record")
+    exclusions = [json.loads(line) for line in raw_exclusions.splitlines() if line.strip()]
+    exclusion_hash = _sha256(raw_exclusions)
+    if exclusions and run.get("duration_exclusions_sha256") != exclusion_hash:
+        raise ValueError("duration exclusion SHA-256 does not match run metadata")
+    if len(records) + len(exclusions) != expected_examples:
+        raise ValueError(
+            f"expected {expected_examples} processed rows, got {len(records) + len(exclusions)}"
+        )
+    if (
+        run.get("selected_examples") != expected_examples
+        or run.get("completed_examples") != len(records)
+        or run.get("excluded_examples", 0) != len(exclusions)
+        or run.get("processed_examples", expected_examples) != expected_examples
+    ):
+        raise ValueError("run processed/completed/excluded example counts do not match manifests")
 
     expected_by_id = {row["sound_id"]: row for row in expected_rows}
     if len(expected_by_id) != expected_examples:
@@ -131,22 +144,26 @@ def validate_corpus(
         if not sound_id or sound_id in rows_by_id:
             raise ValueError("manifest contains a missing or duplicate sound ID")
         rows_by_id[sound_id] = record
-    if rows_by_id.keys() != expected_by_id.keys():
-        missing = len(expected_by_id.keys() - rows_by_id.keys())
-        extra = len(rows_by_id.keys() - expected_by_id.keys())
+    exclusions_by_id: dict[str, dict[str, Any]] = {}
+    for record in exclusions:
+        sound_id = str(record.get("sound_id", ""))
+        if not sound_id or sound_id in rows_by_id or sound_id in exclusions_by_id:
+            raise ValueError("duration exclusion manifest contains a missing or duplicate ID")
+        exclusions_by_id[sound_id] = record
+    processed_ids = rows_by_id.keys() | exclusions_by_id.keys()
+    if processed_ids != expected_by_id.keys():
+        missing = len(expected_by_id.keys() - processed_ids)
+        extra = len(processed_ids - expected_by_id.keys())
         raise ValueError(f"manifest ID set mismatch: missing={missing}, extra={extra}")
     expected_ids_hash = _sha256("\n".join(sorted(expected_by_id)).encode())
     if run.get("selected_ids_sha256") != expected_ids_hash:
         raise ValueError("run selected_ids_sha256 differs from pinned metadata candidates")
-    expected_media_paths = {
-        f"audio/{sound_id}.wav" for sound_id in expected_by_id
-    }
+    expected_media_paths = {f"audio/{sound_id}.wav" for sound_id in rows_by_id}
     actual_media_paths = {
-        path.relative_to(run_dir).as_posix()
-        for path in (run_dir / "audio").glob("*.wav")
+        path.relative_to(run_dir).as_posix() for path in (run_dir / "audio").glob("*.wav")
     }
     if actual_media_paths != expected_media_paths:
-        raise ValueError("audio directory path set differs from the pinned candidate IDs")
+        raise ValueError("audio directory path set differs from the included media IDs")
 
     uploader_folds = uploader_presence_stratified_folds(expected_rows, seed=17)
     hash_folds: dict[str, set[int]] = defaultdict(set)
@@ -207,6 +224,34 @@ def validate_corpus(
         license_counts[expected_row["license_id"]] += 1
         source_groups.add(expected_row["uploader"])
 
+    exclusion_class_counts: Counter[str] = Counter()
+    for sound_id, record in exclusions_by_id.items():
+        expected = expected_by_id[sound_id]
+        if record.get("exclusion_reason") != "duration_exceeds_30_seconds":
+            raise ValueError(f"unsupported exclusion reason for sound ID {sound_id}")
+        for field, expected_field in (
+            ("class", "class"),
+            ("license", "license_id"),
+            ("uploader", "uploader"),
+        ):
+            if record.get(field) != expected.get(expected_field):
+                raise ValueError(f"excluded {field} mismatch for sound ID {sound_id}")
+        if record.get("license") not in LICENSE_ALLOWLIST:
+            raise ValueError(f"non-allowlisted excluded audio recorded: {sound_id}")
+        shape = record.get("audio_shape", {})
+        if (
+            shape.get("channels") != 1
+            or shape.get("sample_width_bytes") != 2
+            or shape.get("sample_rate") != 44_100
+            or float(shape.get("duration_seconds", 0)) <= 30
+            or int(record.get("file_bytes", 0)) <= 0
+            or len(str(record.get("file_sha256", ""))) != 64
+        ):
+            raise ValueError(f"invalid payload audit for duration-excluded sound ID {sound_id}")
+        if (run_dir / "audio" / f"{sound_id}.wav").exists():
+            raise ValueError(f"duration-excluded sound was also included as media: {sound_id}")
+        exclusion_class_counts[expected["class"]] += 1
+
     payload_hashes = sorted(record["file_sha256"] for record in records)
     payload_set_hash = _sha256("\n".join(payload_hashes).encode())
     if run.get("payload_sha256_set") != payload_set_hash:
@@ -224,18 +269,22 @@ def validate_corpus(
         raise ValueError(
             f"exact duplicate media crosses uploader folds: {len(cross_fold_duplicates)} hashes"
         )
-    if len(source_groups) != len({row["uploader"] for row in expected_rows}):
-        raise ValueError("source uploader group count differs from the pinned candidates")
+    expected_included_groups = {expected_by_id[sound_id]["uploader"] for sound_id in rows_by_id}
+    if source_groups != expected_included_groups:
+        raise ValueError("included source uploader groups differ from pinned media IDs")
 
     return {
         "status": "PASS",
         "examples": len(records),
+        "duration_excluded_examples": len(exclusions_by_id),
+        "duration_exclusions_sha256": exclusion_hash,
         "unique_sound_ids": len(rows_by_id),
         "unique_exact_media_hashes": len(hash_folds),
         "within_fold_exact_duplicate_hashes": len(duplicate_hashes),
         "cross_fold_exact_duplicate_hashes": 0,
         "unique_uploader_groups": len(source_groups),
         "class_counts": dict(sorted(class_counts.items())),
+        "duration_exclusion_class_counts": dict(sorted(exclusion_class_counts.items())),
         "license_counts": dict(sorted(license_counts.items())),
         "media_manifest_sha256": manifest_hash,
         "payload_sha256_set": payload_set_hash,

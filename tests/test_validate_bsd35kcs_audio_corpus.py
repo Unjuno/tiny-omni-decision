@@ -24,7 +24,9 @@ def _wav(path: Path, value: int) -> bytes:
     return data
 
 
-def _build_run(tmp_path: Path, *, duplicate: bool = False) -> tuple[Path, list[dict[str, str]]]:
+def _build_run(
+    tmp_path: Path, *, duplicate: bool = False, duration_exclusion: bool = False
+) -> tuple[Path, list[dict[str, str]]]:
     run_dir = tmp_path / "corpus"
     audio_dir = run_dir / "audio"
     audio_dir.mkdir(parents=True)
@@ -39,7 +41,27 @@ def _build_run(tmp_path: Path, *, duplicate: bool = False) -> tuple[Path, list[d
     ]
     records = []
     file_hashes = []
+    exclusions = []
     for index, row in enumerate(expected_rows):
+        if duration_exclusion and index == 4:
+            exclusions.append(
+                {
+                    "sound_id": row["sound_id"],
+                    "class": row["class"],
+                    "license": row["license_id"],
+                    "uploader": row["uploader"],
+                    "exclusion_reason": "duration_exceeds_30_seconds",
+                    "file_bytes": 2_734_444,
+                    "file_sha256": "a" * 64,
+                    "audio_shape": {
+                        "channels": 1,
+                        "sample_width_bytes": 2,
+                        "sample_rate": 44_100,
+                        "duration_seconds": 31.0,
+                    },
+                }
+            )
+            continue
         data = _wav(audio_dir / f"{row['sound_id']}.wav", 7 if duplicate else index + 1)
         file_hash = hashlib.sha256(data).hexdigest()
         file_hashes.append(file_hash)
@@ -62,18 +84,26 @@ def _build_run(tmp_path: Path, *, duplicate: bool = False) -> tuple[Path, list[d
         )
     manifest = "".join(json.dumps(record, sort_keys=True) + "\n" for record in records).encode()
     (run_dir / "media-manifest.jsonl").write_bytes(manifest)
+    exclusion_manifest = "".join(
+        json.dumps(record, sort_keys=True) + "\n" for record in exclusions
+    ).encode()
+    (run_dir / "duration-exclusions.jsonl").write_bytes(exclusion_manifest)
     run = {
         "status": "COMPLETE",
         "non_allowlisted_audio_payload_accessed": False,
         "dcase_evaluation_media_or_labels_accessed": False,
         "model_or_gpu_used": False,
         "media_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
-        "completed_examples": 5,
+        "selected_examples": 5,
+        "completed_examples": len(records),
+        "excluded_examples": len(exclusions),
+        "processed_examples": len(records) + len(exclusions),
         "selected_ids_sha256": hashlib.sha256(
             "\n".join(sorted(row["sound_id"] for row in expected_rows)).encode()
         ).hexdigest(),
         "payload_sha256_set": hashlib.sha256("\n".join(sorted(file_hashes)).encode()).hexdigest(),
         "decoded_bytes": sum(record["file_bytes"] for record in records),
+        "duration_exclusions_sha256": hashlib.sha256(exclusion_manifest).hexdigest(),
     }
     (run_dir / "run-metadata.json").write_text(json.dumps(run), encoding="utf-8")
     return run_dir, expected_rows
@@ -106,3 +136,16 @@ def test_exact_duplicate_media_crossing_uploader_folds_fails_closed(tmp_path: Pa
 
     with pytest.raises(ValueError, match="crosses uploader folds"):
         validate_corpus(run_dir, expected_rows, expected_examples=5)
+
+
+def test_duration_exclusions_are_explicit_and_remain_outside_training_media(
+    tmp_path: Path,
+) -> None:
+    run_dir, expected_rows = _build_run(tmp_path, duration_exclusion=True)
+
+    result = validate_corpus(run_dir, expected_rows, expected_examples=5)
+
+    assert result["status"] == "PASS"
+    assert result["examples"] == 4
+    assert result["duration_excluded_examples"] == 1
+    assert result["duration_exclusion_class_counts"] == {"fx-a": 1}

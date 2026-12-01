@@ -116,11 +116,78 @@ def test_partial_resume_requires_and_accepts_verified_selected_prefix(tmp_path) 
         encoding="utf-8",
     )
 
-    result = _verify_partial_resume(
+    records, exclusions = _verify_partial_resume(
         partial, rows, url="https://example.test/audio.zip", archive_size=1234
     )
 
-    assert [item["sound_id"] for item in result] == ["101"]
+    assert [item["sound_id"] for item in records] == ["101"]
+    assert exclusions == []
+
+
+def test_partial_resume_accepts_logged_overlong_exclusion(tmp_path) -> None:
+    rows = [
+        {"sound_id": "101", "class": "fx-a", "license_id": "CC0-1.0", "uploader": "u1"},
+        {"sound_id": "102", "class": "fx-b", "license_id": "CC-BY-4.0", "uploader": "u2"},
+    ]
+    partial = tmp_path / "partial"
+    audio_dir = partial / "audio"
+    audio_dir.mkdir(parents=True)
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(44_100)
+        output.writeframes(b"\0\0" * 441)
+    payload = buffer.getvalue()
+    (audio_dir / "101.wav").write_bytes(payload)
+    media_record = {
+        "sound_id": "101",
+        "relative_path": "audio/101.wav",
+        "class": "fx-a",
+        "license": "CC0-1.0",
+        "uploader": "u1",
+        "file_bytes": len(payload),
+        "file_sha256": hashlib.sha256(payload).hexdigest(),
+        "audio_shape": _validate_wav(payload),
+    }
+    (partial / "media-manifest.jsonl").write_text(json.dumps(media_record) + "\n", encoding="utf-8")
+    exclusion_record = {
+        "sound_id": "102",
+        "class": "fx-b",
+        "license": "CC-BY-4.0",
+        "uploader": "u2",
+        "exclusion_reason": "duration_exceeds_30_seconds",
+        "file_bytes": 2_646_000,
+        "file_sha256": "a" * 64,
+        "audio_shape": {"duration_seconds": 30.0 + 1 / 44_100},
+    }
+    exclusion_manifest = (json.dumps(exclusion_record) + "\n").encode()
+    (partial / "duration-exclusions.jsonl").write_bytes(exclusion_manifest)
+    (partial / "run-metadata.json").write_text(
+        json.dumps(
+            {
+                "status": "IN_PROGRESS",
+                "source_url": "https://example.test/audio.zip",
+                "archive_size_bytes": 1234,
+                "archive_md5_publisher_pin": BSD35K_AUDIO_MD5,
+                "selected_examples": 2,
+                "selected_ids_sha256": hashlib.sha256(b"101\n102").hexdigest(),
+                "duration_exclusions_sha256": hashlib.sha256(exclusion_manifest).hexdigest(),
+                "output_dir": str(partial),
+                "non_allowlisted_audio_payload_accessed": False,
+                "dcase_evaluation_media_or_labels_accessed": False,
+                "model_or_gpu_used": False,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    records, exclusions = _verify_partial_resume(
+        partial, rows, url="https://example.test/audio.zip", archive_size=1234
+    )
+
+    assert [item["sound_id"] for item in records] == ["101"]
+    assert [item["sound_id"] for item in exclusions] == ["102"]
 
 
 def test_partial_resume_rejects_modified_media(tmp_path) -> None:
@@ -216,3 +283,18 @@ def test_wave_validation_rejects_wrong_audio_contract() -> None:
         output.writeframes(b"\0\0\0\0" * 10)
     with pytest.raises(ValueError, match="mono 44.1 kHz 16-bit"):
         _validate_wav(buffer.getvalue())
+
+
+def test_overlong_wav_is_excluded_but_can_be_validated_and_hashed() -> None:
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(44_100)
+        output.writeframes(b"\0\0" * (30 * 44_100 + 2))
+    payload = buffer.getvalue()
+
+    with pytest.raises(ValueError, match="30-second cap"):
+        _validate_wav(payload)
+    shape = _validate_wav(payload, allow_overlong=True)
+    assert shape["duration_seconds"] > 30
