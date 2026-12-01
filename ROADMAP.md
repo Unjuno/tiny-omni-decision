@@ -4245,5 +4245,7 @@ until a manifest-only preflight passes. [Source screen](docs/pretrained_reuse/R2
 
 **2026-12-01 R2 FSD50K commercial-terms correction:** The official Zenodo record explicitly directs commercial users to contact curators and says the dataset-wide license interaction needs further investigation. The historic 31,566 CC0/CC-BY dev-train count remains a clip-license filter count, not product-use clearance. Keep new FSD50K fitting on hold until authorized written terms are obtained; preserve all prior data and results. No curator contact, eval access, media access, or fit occurred. [Follow-up](docs/pretrained_reuse/R2_FSD50K_COMMERCIAL_TERMS_FOLLOWUP_20261201.md) and [manifest](manifests/pretrained_reuse/fsd50k-commercial-terms-followup-20261201.json).
 
+**2026-12-01 R2 MotorSense source-quality gate:** The pinned release provides synchronized video/audio/EMG/IMU across 370 recordings, but action labels cover 85 recordings and contact labels cover 57; participant/session grouping is unverified, dataset-use terms are `other`/unknown, and the full corpus is about 0.9 TB. Its released representation checkpoint was pretrained on all source recordings, so it cannot provide independent evaluation on this corpus. Keep it out of fitting pending explicit data rights and a feasible grouped metadata audit. No annotations, media, signals, or checkpoints were opened. [Source/quality gate](docs/pretrained_reuse/R2_MOTORSENSE_SOURCE_QUALITY_GATE_20261201.md) and [receipt](manifests/pretrained_reuse/motorsense-source-quality-gate-20261201.json).
+
 
 \n
