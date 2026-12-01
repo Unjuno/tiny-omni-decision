@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import bisect
 import hashlib
 import importlib.metadata
 import importlib.util
 import io
 import json
 import platform
+import re
 import time
 import zipfile
 from pathlib import Path
@@ -30,6 +32,7 @@ DINO_REVISION = "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056"
 AST_SHA256 = "ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d"
 DINO_SHA256 = "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
 FRAME_TIMES_SECONDS = (0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5)
+CLIP_DURATION_SECONDS = 10.0
 REQUIRED_MEDIA_ARCHIVES = {
     "audio_train.zip",
     "audio_validate.zip",
@@ -117,20 +120,65 @@ def pool_ast_temporal_tokens(hidden: torch.Tensor, *, bins: int = 10) -> torch.T
     return pooled
 
 
-def decode_audio_16khz_mono(payload: bytes, *, expected_samples: int = 160_000) -> np.ndarray:
-    """Decode a MAVD audio payload with PyAV and resample to 10s/16kHz mono."""
+def mavd_source_and_offset(clip_id: str) -> tuple[str, float]:
+    """Map Urbansas' 10-second split ID to its original MAVD recording offset."""
+    match = re.fullmatch(r"(.+_[0-9]+)_([0-9]+)", clip_id)
+    if match is None:
+        raise ValueError(f"MAVD clip ID must end in a numeric split index: {clip_id!r}")
+    source_stem, split_index = match.groups()
+    return source_stem, int(split_index) * CLIP_DURATION_SECONDS
+
+
+def decode_audio_16khz_mono(
+    payload: bytes,
+    *,
+    expected_samples: int | None = 160_000,
+    start_time_seconds: float = 0.0,
+) -> np.ndarray:
+    """Decode a mono crop or full recording from a MAVD FLAC/WAV source."""
     container = av.open(io.BytesIO(payload))
     stream = next((item for item in container.streams if item.type == "audio"), None)
     if stream is None:
         raise ValueError("audio payload has no audio stream")
+    if start_time_seconds < 0:
+        raise ValueError("audio crop start must be nonnegative")
+    if start_time_seconds:
+        container.seek(
+            int(start_time_seconds / float(stream.time_base)),
+            stream=stream,
+            backward=True,
+        )
     resampler = av.AudioResampler(format="fltp", layout="mono", rate=16_000)
     chunks = []
+    crop_end = (
+        start_time_seconds + expected_samples / 16_000
+        if expected_samples is not None
+        else float("inf")
+    )
     for frame in container.decode(stream):
         converted = resampler.resample(frame)
         if converted is None:
             continue
         for output in converted if isinstance(converted, list) else [converted]:
-            chunks.append(output.to_ndarray().reshape(-1))
+            samples = output.to_ndarray().reshape(-1)
+            if expected_samples is None and start_time_seconds == 0:
+                chunks.append(samples)
+                continue
+            if output.pts is None or output.time_base is None:
+                raise ValueError("audio decoder returned a frame without a timestamp")
+            frame_start = float(output.pts * output.time_base)
+            left = max(0, int(np.ceil((start_time_seconds - frame_start) * 16_000)))
+            right = min(len(samples), int(np.ceil((crop_end - frame_start) * 16_000)))
+            if right > left:
+                chunks.append(samples[left:right])
+            if frame_start >= crop_end:
+                break
+        if (
+            expected_samples is not None
+            and chunks
+            and sum(len(chunk) for chunk in chunks) >= expected_samples
+        ):
+            break
     tail = resampler.resample(None)
     if tail is not None:
         for output in tail if isinstance(tail, list) else [tail]:
@@ -139,32 +187,44 @@ def decode_audio_16khz_mono(payload: bytes, *, expected_samples: int = 160_000) 
     if not chunks:
         raise ValueError("audio decoder returned no samples")
     waveform = np.concatenate(chunks).astype(np.float32, copy=False)
-    waveform = waveform[:expected_samples]
-    if len(waveform) < expected_samples:
-        waveform = np.pad(waveform, (0, expected_samples - len(waveform)))
+    if expected_samples is not None:
+        waveform = waveform[:expected_samples]
+        if len(waveform) < expected_samples:
+            waveform = np.pad(waveform, (0, expected_samples - len(waveform)))
     if not np.isfinite(waveform).all():
         raise ValueError("decoded audio contains non-finite samples")
     return waveform
 
 
-def decode_video_frames(payload: bytes) -> list[Image.Image]:
-    """Decode the frame nearest each fixed one-second bin center."""
+def decode_video_frames(
+    payload: bytes, *, start_time_seconds: float = 0.0
+) -> list[Image.Image]:
+    """Decode nearest frames at fixed centers within one 10-second MAVD crop."""
     container = av.open(io.BytesIO(payload))
     stream = next((item for item in container.streams if item.type == "video"), None)
     if stream is None:
         raise ValueError("video payload has no video stream")
+    if start_time_seconds < 0:
+        raise ValueError("video crop start must be nonnegative")
+    if start_time_seconds:
+        container.seek(
+            int(start_time_seconds / float(stream.time_base)),
+            stream=stream,
+            backward=True,
+        )
     selected: list[Image.Image | None] = [None] * len(FRAME_TIMES_SECONDS)
     best_delta = [float("inf")] * len(FRAME_TIMES_SECONDS)
+    target_times = [start_time_seconds + target for target in FRAME_TIMES_SECONDS]
     for frame in container.decode(stream):
         if frame.pts is None or stream.time_base is None:
             continue
         timestamp = float(frame.pts * stream.time_base)
-        for index, target in enumerate(FRAME_TIMES_SECONDS):
+        for index, target in enumerate(target_times):
             delta = abs(timestamp - target)
             if delta < best_delta[index]:
                 best_delta[index] = delta
                 selected[index] = frame.to_image().convert("RGB")
-        if timestamp > FRAME_TIMES_SECONDS[-1] + 1.0:
+        if timestamp > target_times[-1] + 1.0:
             break
     container.close()
     if any(frame is None for frame in selected):
@@ -172,19 +232,71 @@ def decode_video_frames(payload: bytes) -> list[Image.Image]:
     return [frame for frame in selected if frame is not None]
 
 
+def decode_video_clips(
+    payload: bytes, start_times_seconds: list[float]
+) -> dict[float, list[Image.Image]]:
+    """Decode one source once and select fixed-time frames for its 10-second clips."""
+    if not start_times_seconds or any(start < 0 for start in start_times_seconds):
+        raise ValueError("video clip starts must be a nonempty set of nonnegative times")
+    starts = sorted(set(float(value) for value in start_times_seconds))
+    targets = sorted(
+        (start + relative, start, index)
+        for start in starts
+        for index, relative in enumerate(FRAME_TIMES_SECONDS)
+    )
+    target_times = [row[0] for row in targets]
+    selected: list[Image.Image | None] = [None] * len(targets)
+    best_delta = [float("inf")] * len(targets)
+    container = av.open(io.BytesIO(payload))
+    stream = next((item for item in container.streams if item.type == "video"), None)
+    if stream is None:
+        raise ValueError("video payload has no stream")
+    for frame in container.decode(stream):
+        if frame.pts is None or stream.time_base is None:
+            continue
+        timestamp = float(frame.pts * stream.time_base)
+        insertion = bisect.bisect_left(target_times, timestamp)
+        candidate_indices = (insertion - 1, insertion)
+        image: Image.Image | None = None
+        for target_index in candidate_indices:
+            if not 0 <= target_index < len(targets):
+                continue
+            delta = abs(timestamp - target_times[target_index])
+            if delta < best_delta[target_index]:
+                if image is None:
+                    image = frame.to_image().convert("RGB")
+                best_delta[target_index] = delta
+                selected[target_index] = image
+        if timestamp > target_times[-1] + 1.0:
+            break
+    container.close()
+    if any(frame is None for frame in selected):
+        raise ValueError("video decoder could not provide all requested clip frames")
+    result = {start: [] for start in starts}
+    for (_, start, _), frame in zip(targets, selected, strict=True):
+        assert frame is not None
+        result[start].append(frame)
+    if any(len(frames) != len(FRAME_TIMES_SECONDS) for frames in result.values()):
+        raise ValueError("video crop did not produce ten frames")
+    return result
+
+
 def _archive_index(
-    paths: list[Path], suffix: str
+    paths: list[Path], suffixes: str | tuple[str, ...]
 ) -> tuple[dict[str, tuple[Path, str]], list[dict[str, Any]]]:
+    allowed_suffixes = {suffixes} if isinstance(suffixes, str) else set(suffixes)
     index: dict[str, tuple[Path, str]] = {}
     receipts = []
     for path in paths:
         with zipfile.ZipFile(path) as archive:
             for member in archive.namelist():
-                if member.endswith("/") or Path(member).suffix.lower() != suffix:
+                if member.endswith("/") or Path(member).suffix.lower() not in allowed_suffixes:
                     continue
                 key = Path(member).stem
                 if key in index:
-                    raise ValueError(f"duplicate {suffix} basename across archives: {key}")
+                    raise ValueError(
+                        f"duplicate {sorted(allowed_suffixes)} basename across archives: {key}"
+                    )
                 index[key] = (path, member)
         receipts.append(
             {"path": str(path), "bytes": path.stat().st_size, "sha256": sha256_file(path)}
@@ -208,11 +320,16 @@ def extract_features(
     archive_receipts = verify_download_manifest(
         audio_archives + video_archives, download_manifest_path
     )
-    audio_index, audio_receipts = _archive_index(audio_archives, ".wav")
-    video_index, video_receipts = _archive_index(video_archives, ".mp4")
+    audio_index, audio_receipts = _archive_index(audio_archives, (".flac", ".wav"))
+    video_index, video_receipts = _archive_index(video_archives, (".avi", ".mp4"))
+    clip_locations = {clip_id: mavd_source_and_offset(clip_id) for clip_id in clip_ids}
     missing = {
-        "audio": sorted(set(clip_ids) - audio_index.keys()),
-        "video": sorted(set(clip_ids) - video_index.keys()),
+        "audio": sorted(
+            clip_id for clip_id, (source, _) in clip_locations.items() if source not in audio_index
+        ),
+        "video": sorted(
+            clip_id for clip_id, (source, _) in clip_locations.items() if source not in video_index
+        ),
     }
     if missing["audio"] or missing["video"]:
         raise ValueError(f"media archive missing required clips: {missing}")
@@ -254,46 +371,71 @@ def extract_features(
             f"torchaudio {torchaudio_version} must match torch {torch.__version__}"
         )
     audio_processor = ASTFeatureExtractor.from_pretrained(ast_dir, local_files_only=True)
-    audio_out: dict[str, np.ndarray] = {}
-    for start in range(0, len(clip_ids), batch_size):
-        batch_ids = clip_ids[start : start + batch_size]
-        waveforms = []
-        for clip_id in batch_ids:
-            path, member = audio_index[clip_id]
-            with zipfile.ZipFile(path) as archive:
-                waveforms.append(decode_audio_16khz_mono(archive.read(member)))
-        inputs = audio_processor(
-            waveforms, sampling_rate=16_000, return_tensors="pt", padding=True
-        ).input_values.to(device)
-        with torch.inference_mode():
-            hidden = ast(inputs, output_hidden_states=True).hidden_states[-1]
-            pooled = pool_ast_temporal_tokens(hidden, bins=len(FRAME_TIMES_SECONDS))
-        for clip_id, feature in zip(batch_ids, pooled.float().cpu().numpy(), strict=True):
-            audio_out[clip_id] = feature
-
-    frames_by_clip = {}
-    flat_frames = []
+    clips_by_source: dict[str, list[str]] = {}
     for clip_id in clip_ids:
-        path, member = video_index[clip_id]
-        with zipfile.ZipFile(path) as archive:
-            frames = decode_video_frames(archive.read(member))
-        frames_by_clip[clip_id] = len(frames)
-        flat_frames.extend((clip_id, frame) for frame in frames)
-    video_out = {clip_id: [] for clip_id in clip_ids}
-    for start in range(0, len(flat_frames), batch_size * len(FRAME_TIMES_SECONDS)):
-        batch = flat_frames[start : start + batch_size * len(FRAME_TIMES_SECONDS)]
-        pixels = image_processor(
-            images=[frame for _, frame in batch], return_tensors="pt"
-        ).pixel_values.to(device)
-        with torch.inference_mode():
-            hidden = dino(pixel_values=pixels).last_hidden_state
-        features = hidden[:, 0, :].float().cpu().numpy()
-        for (clip_id, _), feature in zip(batch, features, strict=True):
-            video_out[clip_id].append(feature)
+        source, _ = clip_locations[clip_id]
+        clips_by_source.setdefault(source, []).append(clip_id)
+    audio_out: dict[str, np.ndarray] = {}
+    video_out: dict[str, np.ndarray] = {}
+    frames_by_clip: dict[str, int] = {}
+    for source, source_clip_ids in sorted(clips_by_source.items()):
+        audio_path, audio_member = audio_index[source]
+        with zipfile.ZipFile(audio_path) as archive:
+            audio_payload = archive.read(audio_member)
+        audio_recording = decode_audio_16khz_mono(
+            audio_payload, expected_samples=None
+        )
+        for start in range(0, len(source_clip_ids), batch_size):
+            batch_ids = source_clip_ids[start : start + batch_size]
+            waveforms = []
+            for clip_id in batch_ids:
+                offset = int(clip_locations[clip_id][1] * 16_000)
+                waveform = audio_recording[offset : offset + 160_000]
+                if len(waveform) < 160_000:
+                    waveform = np.pad(waveform, (0, 160_000 - len(waveform)))
+                waveforms.append(waveform)
+            inputs = audio_processor(
+                waveforms, sampling_rate=16_000, return_tensors="pt", padding=True
+            ).input_values.to(device)
+            with torch.inference_mode():
+                hidden = ast(inputs, output_hidden_states=True).hidden_states[-1]
+                pooled = pool_ast_temporal_tokens(hidden, bins=len(FRAME_TIMES_SECONDS))
+            for clip_id, feature in zip(batch_ids, pooled.float().cpu().numpy(), strict=True):
+                audio_out[clip_id] = feature
+        del audio_recording, audio_payload
+
+        video_path, video_member = video_index[source]
+        with zipfile.ZipFile(video_path) as archive:
+            video_payload = archive.read(video_member)
+        source_offsets = sorted({clip_locations[clip_id][1] for clip_id in source_clip_ids})
+        decoded_clips = decode_video_clips(video_payload, source_offsets)
+        for start in range(0, len(source_clip_ids), batch_size):
+            batch_ids = source_clip_ids[start : start + batch_size]
+            batch_frames = []
+            for clip_id in batch_ids:
+                frames = decoded_clips[clip_locations[clip_id][1]]
+                frames_by_clip[clip_id] = len(frames)
+                batch_frames.extend((clip_id, frame) for frame in frames)
+            pixels = image_processor(
+                images=[frame for _, frame in batch_frames], return_tensors="pt"
+            ).pixel_values.to(device)
+            with torch.inference_mode():
+                hidden = dino(pixel_values=pixels).last_hidden_state
+            features = hidden[:, 0, :].float().cpu().numpy()
+            grouped_features: dict[str, list[np.ndarray]] = {clip_id: [] for clip_id in batch_ids}
+            for (clip_id, _), feature in zip(batch_frames, features, strict=True):
+                grouped_features[clip_id].append(feature)
+            video_out.update(
+                {
+                    clip_id: np.asarray(values, dtype=np.float32)
+                    for clip_id, values in grouped_features.items()
+                }
+            )
+        del decoded_clips, video_payload
     packed = {
         clip_id: {
             "audio": audio_out[clip_id],
-            "video": np.asarray(video_out[clip_id], dtype=np.float32),
+            "video": video_out[clip_id],
         }
         for clip_id in clip_ids
     }
@@ -321,6 +463,10 @@ def extract_features(
             "AST 12x101 patch grid; mean over frequency then 10 equal temporal bins"
         ),
         "video_frame_pooling": "DINOv2 CLS token at nearest frame to each 1-second bin center",
+        "media_windowing": (
+            "MAVD clip_split_id selects a 10-second offset within original FLAC/AVI source; "
+            "each audio/video recording is decoded once"
+        ),
         "decoded_video_frame_counts": frames_by_clip,
         "device": str(device),
         "environment": {

@@ -4,7 +4,9 @@ import io
 import json
 import pathlib
 import wave
+import zipfile
 
+import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
@@ -17,6 +19,7 @@ feature_module = importlib.import_module(
     "scripts.pretrained_reuse.extract_mavd_av_frozen_features"
 )
 decode_audio_16khz_mono = feature_module.decode_audio_16khz_mono
+mavd_source_and_offset = feature_module.mavd_source_and_offset
 
 
 def test_ast_frequency_time_grid_pools_to_ten_finite_time_bins():
@@ -44,6 +47,45 @@ def test_audio_decode_resamples_stereo_wave_to_requested_mono_length():
     assert waveform.shape == (16_000,)
     assert waveform.dtype == "float32"
     assert torch.isfinite(torch.from_numpy(waveform)).all()
+
+
+def test_mavd_split_id_maps_to_source_recording_and_ten_second_offset():
+    assert mavd_source_and_offset("acevedo0103_00_0") == ("acevedo0103_00", 0.0)
+    assert mavd_source_and_offset("acevedo0103_00_39") == ("acevedo0103_00", 390.0)
+    with pytest.raises(ValueError, match="numeric split index"):
+        mavd_source_and_offset("acevedo0103_00")
+
+
+def test_audio_decode_selects_only_requested_ten_second_crop():
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as writer:
+        writer.setnchannels(1)
+        writer.setsampwidth(2)
+        writer.setframerate(16_000)
+        writer.writeframes(np.zeros(10 * 16_000, dtype="<i2").tobytes())
+        writer.writeframes(np.full(10 * 16_000, 16_384, dtype="<i2").tobytes())
+    waveform = decode_audio_16khz_mono(
+        buffer.getvalue(), expected_samples=16_000, start_time_seconds=10.0
+    )
+    assert waveform.shape == (16_000,)
+    assert torch.isfinite(torch.from_numpy(waveform)).all()
+    assert float(np.mean(waveform)) > 0.45
+    full = decode_audio_16khz_mono(buffer.getvalue(), expected_samples=None)
+    assert full.shape == (20 * 16_000,)
+    assert float(np.mean(full[10 * 16_000 :])) > 0.45
+
+
+def test_archive_index_accepts_official_mavd_flac_and_avi_members(tmp_path: pathlib.Path):
+    audio = tmp_path / "audio_train.zip"
+    video = tmp_path / "video_train.zip"
+    with zipfile.ZipFile(audio, "w") as archive:
+        archive.writestr("audio_train/acevedo0103_00.flac", b"audio")
+    with zipfile.ZipFile(video, "w") as archive:
+        archive.writestr("video_train/acevedo0103_00.avi", b"video")
+    audio_index, _ = feature_module._archive_index([audio], (".flac", ".wav"))
+    video_index, _ = feature_module._archive_index([video], (".avi", ".mp4"))
+    assert audio_index["acevedo0103_00"][1].endswith(".flac")
+    assert video_index["acevedo0103_00"][1].endswith(".avi")
 
 
 def test_archive_verification_requires_matching_pinned_hashes(tmp_path: pathlib.Path):
