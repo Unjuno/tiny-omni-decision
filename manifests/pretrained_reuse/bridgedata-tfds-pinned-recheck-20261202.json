@@ -1,7 +1,7 @@
 {
   "format": "bridgedata_tfds_pinned_recheck_v1",
   "recorded_at": "2026-12-02",
-  "status": "REVIEW_NOT_ADMITTED_METADATA_ONLY",
+  "status": "NOT_ADMITTED_FOR_GROUPED_EVALUATION_METADATA_AND_CODE_ONLY",
   "source": {
     "name": "BridgeData V2",
     "official_project_url": "https://rail-berkeley.github.io/bridgedata/",
@@ -11,6 +11,8 @@
     "builder_url": "https://github.com/kpertsch/bridge_rlds_builder/blob/f0d16c5a8384c1476aa1c274a9aef3a5f76cbada/bridge_dataset/bridge_dataset_dataset_builder.py",
     "builder_revision": "f0d16c5a8384c1476aa1c274a9aef3a5f76cbada",
     "builder_code_license": "MIT",
+    "raw_converter_revision": "bc60a35b701a12021c8c95e9d8601274d3acd928",
+    "raw_converter_sha256": "66b0320a8de7e2b1ee6121f6dd4e92438d50134bd2e3c9d070190c67d2610079",
     "tfds_release": "bridge_dataset/1.0.0"
   },
   "tfds_metadata": {
@@ -29,7 +31,8 @@
   },
   "quality_gates": {
     "episode_identity": "file_path plus episode_id; episode_id alone is not unique",
-    "published_split_mechanism": "builder assigns each conversion file path under /train/out.npy or /val/out.npy; broader collection/session group independence unverified",
+    "published_split_mechanism": "raw converter randomly shuffles trajectories within each dated collection attempt and partitions by train_ratio before writing train/out.npy and val/out.npy under the same parent; session-group leakage is confirmed by code",
+    "session_group_disjoint": false,
     "action_state_schema": "declared shape 7 conflicts with descriptions listing 10 scalar components",
     "reward_semantics": "1 only on final demonstration step; not independently adjudicated success",
     "media_overlap_audit": false,

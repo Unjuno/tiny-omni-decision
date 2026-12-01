@@ -3,12 +3,13 @@
 ## Decision
 
 BridgeData V2 is a plausible **video + robot-state + language + action** source
-for a task-specific shared-latent experiment, but it remains `REVIEW_NOT_ADMITTED`
-for fitting. The current TFDS release is much smaller than a prior ROADMAP
-estimate and fits the currently observed D: free space on paper. That does not
-clear data integrity: episode identity, split independence at the scene/session
-level, and the action/state schema still need reconciliation before downloading
-large shards or fitting.
+for a task-specific shared-latent experiment, but the published split is
+`NOT_ADMITTED_FOR_GROUPED_EVALUATION`. The current TFDS release is much smaller
+than a prior ROADMAP estimate and fits the currently observed D: free space on
+paper. However, the pinned raw converter confirms that trajectories from the
+same dated collection attempt are randomly split between train and validation.
+Episode identity and action/state schema also need reconciliation before
+downloading large shards or fitting.
 
 This source could support the user's proposed multiple-output architecture:
 aligned observation sequences and action targets can supervise separate action
@@ -31,6 +32,9 @@ independent task success.
   <https://github.com/kpertsch/bridge_rlds_builder/blob/f0d16c5a8384c1476aa1c274a9aef3a5f76cbada/bridge_dataset/bridge_dataset_dataset_builder.py>
   (builder code commit `f0d16c5a8384c1476aa1c274a9aef3a5f76cbada`; MIT code
   license). This is the TFDS builder source, not the dataset license.
+- Official raw converter inspected at
+  <https://github.com/rail-berkeley/bridge_data_v2/blob/bc60a35b701a12021c8c95e9d8601274d3acd928/data_processing/bridgedata_raw_to_numpy.py>
+  (SHA-256 `66b0320a8de7e2b1ee6121f6dd4e92438d50134bd2e3c9d070190c67d2610079`).
 - `dataset_info.json` SHA-256:
   `977f2efb2a4be1d839b0b67b9cae8f2007568a1da689ad170f1b72846dc54653`.
 - `features.json` SHA-256:
@@ -52,12 +56,18 @@ free. No TFRecord, image, annotation payload, or checkpoint was downloaded.
    “in file_path.” A public issue reports that `episode_id` alone is not unique.
    Any audit/split key must use a normalized `(file_path, episode_id)` pair;
    episode ID alone is unsafe.
-2. **The published conversion split is file-path based, but broader group
-   independence is unknown.** The inspected builder places paths containing
-   `/train/out.npy` in train and `/val/out.npy` in val. This keeps each listed
-   conversion file on one side. It does not prove that related collection
-   sessions, environments, duplicate scenes, or near-identical trajectories
-   never cross those paths. No cross-split media or scene hashes were checked.
+2. **The published conversion split leaks collection-attempt groups across
+   train and validation.** The raw converter's `process_dc` enumerates
+   trajectories under one dated collection-attempt directory, shuffles that
+   list, takes `int(num_traj * train_ratio)` for train, and sends the rest to
+   validation. It then writes both subsets to `train/out.npy` and `val/out.npy`
+   under the same dated folder. The TFDS builder preserves those two file paths.
+   Therefore file paths are disjoint, but the parent collection-attempt group
+   appears on both sides by construction for each nonempty converted attempt.
+   This split cannot be used as a session-disjoint validation. Rebuild the split
+   by normalized parent collection-attempt identity from source trajectories,
+   or conservatively discard overlapping parent groups. No media hashes were
+   checked, so scene and near-duplicate overlap remain unknown.
 3. **Action/state schema descriptions conflict with the declared tensors.**
    TFDS declares action and state vectors of shape `(7,)`, while their
    descriptions list 7 + 2 + 1 = 10 scalar components. The exact meaning and
@@ -75,7 +85,8 @@ free. No TFRecord, image, annotation payload, or checkpoint was downloaded.
 Public primary-source corroboration includes [issue #47 on episode ID
 uniqueness](https://github.com/rail-berkeley/bridge_data_v2/issues/47), [the
 project's dataset description and license](https://rail-berkeley.github.io/bridgedata/),
-and the [pinned builder source](https://github.com/kpertsch/bridge_rlds_builder/blob/f0d16c5a8384c1476aa1c274a9aef3a5f76cbada/bridge_dataset/bridge_dataset_dataset_builder.py).
+the [pinned TFDS builder](https://github.com/kpertsch/bridge_rlds_builder/blob/f0d16c5a8384c1476aa1c274a9aef3a5f76cbada/bridge_dataset/bridge_dataset_dataset_builder.py),
+and the [pinned official raw converter](https://github.com/rail-berkeley/bridge_data_v2/blob/bc60a35b701a12021c8c95e9d8601274d3acd928/data_processing/bridgedata_raw_to_numpy.py).
 
 ## Relationship to the requested shared-output architecture
 
@@ -104,19 +115,22 @@ trade-off.
 
 ## Gate and next action
 
-Status: `REVIEW_NOT_ADMITTED`; metadata only, no fit, no GPU, no paid compute.
+Status: `NOT_ADMITTED_FOR_GROUPED_EVALUATION`; metadata and source code only,
+no fit, no GPU, no paid compute.
 
 Before any acquisition beyond small metadata/schema probes:
 
 - establish the normalization and uniqueness contract for `file_path` and
   `(file_path, episode_id)`;
-- verify train/validation group separation by original collection/session and
-  duplicate/near-duplicate video identity;
+- reconstruct a new split grouped by the dated collection-attempt parent;
+- audit duplicate/near-duplicate video identity after obtaining an approved
+  bounded cohort;
 - reconcile declared state/action shapes against the raw-source schema;
 - predeclare a task that measures action or option quality, rather than using
   terminal demonstration reward as success;
 - preserve source/license attribution and exact TFDS file generations/hashes.
 
-Do not download the 123.4 GiB TFDS payload or start another model fit until
-these gates are met. Do not interpret the existing RoboCasa result as general
-multimodal quality.
+Do not use the published validation for checkpoint selection, do not download
+the 123.4 GiB TFDS payload, and do not start another model fit until these gates
+are met. Do not interpret the existing RoboCasa result as general multimodal
+quality.
