@@ -1,3 +1,17 @@
+**2026-12-02 R2 RoboCasa multi-output / fixed ensemble follow-up:** The
+existing frozen-feature RoboCasa comparison already includes separate action,
+future-state, future-video, and simulator-stage losses through a shared
+cross-attention latent. A fixed 50:50 ensemble of saved cross-attention and
+late-fusion multi-task predictions on the same exposed 3,001-row / 137-scene
+validation set improved macro normalized action MAE to 0.3210 and stage
+Accuracy/NLL/Brier/ECE-15 to 0.8865/0.5946/0.1924/0.0724. The matched
+action-only cross-attention control remained slightly better on action MAE
+(0.3189 vs 0.3249), so auxiliary losses have not established an action benefit.
+No training or GPU was used for the ensemble; this is exposed development
+evidence, not an independent quality result. Output-feedback remains untested
+and needs stronger independently grouped temporal labels. See
+[`R2_ROBOCASA_MULTITASK_ENSEMBLE_20261202.md`](docs/pretrained_reuse/R2_ROBOCASA_MULTITASK_ENSEMBLE_20261202.md).
+
 **2026-12-02 R1 AST/BSD35k-CS cutoff screen:** The exact pre-audited AST checkpoint (`MIT/ast-finetuned-audioset-10-10-0.4593@f826b80d28226b62986cc218e5cec390b1096902`) is described as AudioSet-trained; its Hub repository was created in 2022 and last modified in 2023, before DCASE 2026’s 2025-04-01 Freesound upload cutoff. No post-cutoff Freesound training use is identified. This is temporal/source-provenance compatibility only, not a content-level overlap proof or data-fit admission. The 744-file sorted prefix remains unfit for selection. No evaluation media/labels or GPU used. See [audit](docs/pretrained_reuse/R1_AST_BSD35KCS_CUTOFF_AUDIT_20261202.md) and [receipt](manifests/pretrained_reuse/ast-bsd35kcs-cutoff-audit-20261202.json).
 
 **2026-12-02 R2 BSD35k-CS acquisition resume correction:** The previous authorized audio acquisition stopped at a WAV exceeding the publisher’s 30-second cap. The pinned data acquirer now records such rows with exact decoded duration and payload hash as explicit exclusions, preserves contiguous-prefix resume validation, and the completed-corpus validator reconciles media plus exclusions against all 28,590 selected IDs. The old 744-file attempt still passes read-only revalidation and remains unchanged. CPU tests cover duration rejection/exclusion, resume integrity, and final accounting; no new media was acquired in this code change. See `docs/pretrained_reuse/R2_BSD35KCS_DURATION_EXCLUSION_RESUME_20261202.md`.

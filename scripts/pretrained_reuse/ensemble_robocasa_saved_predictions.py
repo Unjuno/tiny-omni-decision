@@ -222,6 +222,11 @@ def evaluate(
     rows_by_arm = {**arms, "equal_weight_ensemble": combined}
     results: dict[str, Any] = {}
     for name, rows in rows_by_arm.items():
+        stage_rows = [
+            row
+            for row in rows
+            if row["stage_target"] is not None and int(row["stage_target"]) >= 0
+        ]
         results[name] = {
             "count": len(rows),
             "normalized_action_mae_by_task": {
@@ -249,15 +254,30 @@ def evaluate(
                     {
                         **row,
                         "stage_probabilities": _softmax(row["stage_logits"])
-                        if "stage_logits" in row
+                        if row.get("stage_logits") is not None
                         else row["stage_probabilities"],
                     }
-                    for row in rows
-                    if row["stage_target"] is not None
-                    and int(row["stage_target"]) >= 0
-                    and task_by_id[row["sample_id"]] == "PrepareCoffee"
+                    for row in stage_rows
                 ]
-            ),
+            )
+            if stage_rows
+            else None,
+            "stage_metrics_by_task": {
+                task: _stage_metrics(
+                    [
+                        {
+                            **row,
+                            "stage_probabilities": _softmax(row["stage_logits"])
+                            if row.get("stage_logits") is not None
+                            else row["stage_probabilities"],
+                        }
+                        for row in stage_rows
+                        if task_by_id[row["sample_id"]] == task
+                    ]
+                )
+                for task in sorted(set(task_by_id.values()))
+                if any(task_by_id[row["sample_id"]] == task for row in stage_rows)
+            },
         }
     results["paired_scene_bootstrap"] = {
         arm: _scene_bootstrap(combined, arms[arm], scene_by_id)

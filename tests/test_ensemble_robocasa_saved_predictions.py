@@ -83,3 +83,28 @@ def test_fixed_ensemble_evaluation_uses_grouped_validation_records():
     assert (
         report["metrics"]["paired_scene_bootstrap"]["late_fusion_multitask"]["replicates"] == 10_000
     )
+
+
+def test_stage_ensemble_includes_supervised_rows_outside_legacy_coffee_task():
+    ids = ["task-a-1", "task-b-1"]
+    rows = [_row(sample_id, 0.2, index) for index, sample_id in enumerate(ids)]
+    records = [
+        {
+            "sample_id": sample_id,
+            "scene_group": f"scene-{index}",
+            "task": task,
+            "split": "validation",
+        }
+        for index, (sample_id, task) in enumerate(
+            zip(ids, ["NavigateKitchen", "StirVegetables"], strict=True)
+        )
+    ]
+
+    report = evaluate(
+        {"cross_attention_multitask": rows, "late_fusion_multitask": rows},
+        records,
+    )
+
+    ensemble = report["metrics"]["equal_weight_ensemble"]
+    assert ensemble["stage_metrics"]["count"] == 2
+    assert set(ensemble["stage_metrics_by_task"]) == {"NavigateKitchen", "StirVegetables"}
