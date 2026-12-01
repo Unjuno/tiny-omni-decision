@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "dataset": "IDMT-Traffic",
+  "record": "https://zenodo.org/records/7551553",
+  "doi": "10.5281/zenodo.7551553",
+  "version": "1.0.0",
+  "status": "REVIEW_NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT",
+  "screening_scope": "official public metadata only; no payload, labels, audio, or checkpoint accessed",
+  "publisher_license": "CC BY-NC-ND 4.0",
+  "license_disposition": "not admitted for product-directed training; non-commercial and no-derivatives terms conflict with this objective",
+  "reported_data": {
+    "audio_excerpt_count": 17506,
+    "excerpt_seconds": 2,
+    "channels": 2,
+    "vehicle_classes": ["bus", "car", "motorcycle", "truck"],
+    "recording_locations": 4,
+    "other_factors": ["three speed-limit areas", "dry/wet conditions", "movement direction"],
+    "archive_bytes": 9700000000,
+    "archive_md5": "7ca2311ca32203aec5074a5fe933e343"
+  },
+  "split_quality": "source-grouped train/validation split not established from screened metadata",
+  "paired_video": false,
+  "downloaded": false,
+  "fit_or_scoring": false,
+  "gpu_used": false,
+  "paid_compute_used": false,
+  "related_source_note": "Urbansas TAU media carries non-commercial terms; only its MAVD subset is admitted under CC BY 4.0."
+}
