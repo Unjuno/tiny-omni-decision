@@ -1,0 +1,81 @@
+{
+  "format": "droid_debug_sample_source_screen_v1",
+  "recorded_at": "2026-12-02",
+  "status": "SOURCE_LEAD_ONLY_DEBUG_SAMPLE_NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION",
+  "source": {
+    "name": "DROID (Distributed Robot Interaction Dataset)",
+    "official_url": "https://droid-dataset.github.io/",
+    "paper_url": "https://arxiv.org/abs/2403.12945",
+    "code_repository": "https://github.com/droid-dataset/droid",
+    "code_revision": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "license_claim": "CC BY 4.0 per the dataset authors' paper; preserve attribution and review product scope before fitting",
+    "reported_full_scale": {
+      "episodes": 76000,
+      "hours": 350,
+      "scenes": 564,
+      "tasks": 86,
+      "collectors": 50,
+      "buildings": 52,
+      "full_rlds_bytes_approx": 1700000000000
+    }
+  },
+  "screened_release": {
+    "bucket": "gresearch",
+    "prefix": "robotics/droid_100/1.0.0/",
+    "dataset_name": "r2d2_faceblur",
+    "version": "1.0.0",
+    "intended_use": "debugging sample per official documentation",
+    "split": "train",
+    "publisher_episode_count": 100,
+    "tfrecord_shards": 31,
+    "publisher_tfrecord_bytes": 2192594069,
+    "gcs_inventory_object_count": 33,
+    "gcs_inventory_total_bytes": 2192615094,
+    "reward_semantics": "1 on final step for demonstrations per official schema; not independently adjudicated success",
+    "fields": [
+      "language_instruction and two alternatives",
+      "three RGB camera views",
+      "gripper/cartesian/joint observations",
+      "commanded gripper/cartesian/joint actions",
+      "reward"
+    ],
+    "missing_for_target": [
+      "audio",
+      "drawing",
+      "calibrated supplied-option labels",
+      "independent success/outcome labels"
+    ]
+  },
+  "metadata_access": {
+    "payloads_downloaded": [
+      {
+        "object": "robotics/droid_100/1.0.0/dataset_info.json",
+        "generation": "1710527613369658",
+        "size_bytes": 760,
+        "gcs_md5_base64": "JOcTGdwePw+iymeLhrqavg==",
+        "local_sha256": "58646aa75fd054a0d8670edd676620267adb32550dc228545d70a3418abb1834"
+      },
+      {
+        "object": "robotics/droid_100/1.0.0/features.json",
+        "generation": "1710517501027287",
+        "size_bytes": 18665,
+        "gcs_md5_base64": "AUayWu2IHU/GMy61byaQpg==",
+        "local_sha256": "4c556e2e38e179e41089e07cf54273b1540d67d3c78a420898370329813c9a25"
+      }
+    ],
+    "inventory_sha256": "1924e809f3a0ffe9709c1c98b8d9fefe76731be7cda91129b7a6d7de815b3c2e",
+    "local_artifact_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/droid-source-metadata-audit-20261202-attempt-01",
+    "tfrecord_or_media_payload_accessed": false,
+    "sealed_evaluation_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute_used": false
+  },
+  "disposition": {
+    "fit_admitted": false,
+    "quality_selection_admitted": false,
+    "local_free_space_at_screen_bytes": 231606448128,
+    "reason": "100-episode sample is debug-only, unverified for group representativeness, and provides behavior-cloning signals rather than validated option outcomes; full RLDS corpus is too large for current local free space",
+    "next_gate": "Obtain a source-backed sufficiently large task/building/collector-grouped subset and freeze independent groups, action/state integrity, license attribution, and meaningful task targets before payload acquisition or fitting"
+  },
+  "report": "docs/pretrained_reuse/R2_DROID_DEBUG_SAMPLE_SOURCE_SCREEN_20261202.md"
+}
