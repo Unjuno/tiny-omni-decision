@@ -57,10 +57,34 @@ def test_archive_verification_requires_matching_pinned_hashes(tmp_path: pathlib.
         "sha256": hashlib.sha256(payload).hexdigest(),
     }
     manifest = tmp_path / "download-manifest.json"
-    manifest.write_text(json.dumps({"files": [expected]}), encoding="utf-8")
-    receipts = feature_module.verify_download_manifest([archive], manifest)
-    assert receipts[0]["sha256"] == expected["sha256"]
-    expected["expected_md5"] = "0" * 32
-    manifest.write_text(json.dumps({"files": [expected]}), encoding="utf-8")
+    all_files = [
+        expected if name == archive.name else {
+            "name": name,
+            "bytes": 0,
+            "expected_md5": hashlib.md5(b"", usedforsecurity=False).hexdigest(),
+            "sha256": hashlib.sha256(b"").hexdigest(),
+        }
+        for name in sorted(feature_module.REQUIRED_MEDIA_ARCHIVES)
+    ]
+    manifest_data = {
+        "source": "MAVD-traffic",
+        "doi": "10.5281/zenodo.4741232",
+        "version": "0.1.0",
+        "license": "CC BY 4.0",
+        "files": all_files,
+    }
+    manifest.write_text(json.dumps(manifest_data), encoding="utf-8")
+    paths = []
+    for row in all_files:
+        path = archive if row["name"] == archive.name else tmp_path / row["name"]
+        if path != archive:
+            path.write_bytes(b"")
+        paths.append(path)
+    receipts = feature_module.verify_download_manifest(paths, manifest)
+    verified = next(row for row in receipts if row["path"] == str(archive))
+    assert verified["sha256"] == expected["sha256"]
+    next(row for row in all_files if row["name"] == archive.name)["expected_md5"] = "0" * 32
+    manifest_data["files"] = all_files
+    manifest.write_text(json.dumps(manifest_data), encoding="utf-8")
     with pytest.raises(ValueError, match="official Zenodo MD5 mismatch"):
-        feature_module.verify_download_manifest([archive], manifest)
+        feature_module.verify_download_manifest(paths, manifest)

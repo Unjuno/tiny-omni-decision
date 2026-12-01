@@ -30,6 +30,14 @@ DINO_REVISION = "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056"
 AST_SHA256 = "ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d"
 DINO_SHA256 = "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
 FRAME_TIMES_SECONDS = (0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5)
+REQUIRED_MEDIA_ARCHIVES = {
+    "audio_train.zip",
+    "audio_validate.zip",
+    "audio_test.zip",
+    "video_train.zip",
+    "video_validate.zip",
+    "video_test.zip",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -52,9 +60,21 @@ def verify_download_manifest(
     archive_paths: list[Path], manifest_path: Path
 ) -> list[dict[str, Any]]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    if (
+        manifest.get("source") != "MAVD-traffic"
+        or manifest.get("doi") != "10.5281/zenodo.4741232"
+        or manifest.get("version") != "0.1.0"
+        or manifest.get("license") != "CC BY 4.0"
+    ):
+        raise ValueError("download manifest is not the pinned MAVD-traffic CC BY 4.0 record")
     expected_files = {
         str(row["name"]): row for row in manifest.get("files", [])
     }
+    actual_names = {path.name for path in archive_paths}
+    if actual_names != REQUIRED_MEDIA_ARCHIVES:
+        raise ValueError("feature extraction requires all six pinned MAVD media archives")
+    if set(expected_files) != REQUIRED_MEDIA_ARCHIVES:
+        raise ValueError("download manifest does not contain exactly the six MAVD media archives")
     receipts = []
     for path in archive_paths:
         expected = expected_files.get(path.name)
