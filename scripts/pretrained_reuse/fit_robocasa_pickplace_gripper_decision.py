@@ -80,6 +80,8 @@ def _design_matrices(
     if state.shape != (n, 4, 16):
         raise ValueError("expected four 16-dimensional state observations per sample")
     state_last = state[:, -1]
+    state_without_gripper = state[:, -1, :14]
+    gripper_position = state[:, -1, 14:16]
 
     video_bank = np.asarray(frozen["unique_video_features"], dtype=np.float32)
     video_ids = np.asarray(frozen["sample_video_feature_ids"], dtype=np.int64)
@@ -110,6 +112,8 @@ def _design_matrices(
     return {
         "task_only": task_one_hot,
         "task_text": join(text),
+        "task_gripper_position": join(gripper_position),
+        "task_state_without_gripper": join(state_without_gripper),
         "task_state": join(state_last),
         "task_single_frame": join(video[:, -1]),
         "task_temporal_video": join(video.reshape(n, -1)),
