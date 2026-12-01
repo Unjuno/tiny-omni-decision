@@ -53,7 +53,12 @@ The lists total 2,111 sessions, 110 fewer than the paper's 2,221 (paper
 counts: 1,545/213/463). The train/validation JSON contains 1,758 unique
 `video_name` records: 1,466 match train, 207 match validation, and 85 match
 none of the three split lists. Exclude those 85 labels until the publisher
-explains their status. Test labels were not requested.
+explains their status. A read-only HEAD check of the official data host found
+no `data-annotation-trainval-v1_2.json`, `.zip`, or `.7z` endpoint (all 404);
+the project page links only to the v1_1 train/validation JSON. This makes a
+stale annotation release plausible, but does not establish why the 85 sessions
+were dropped or whether another v1_2 file exists. Test labels were not
+requested.
 
 JSON fields are `batch`, `events`, `taskId`, `taskType`, `videoMetadata`, and
 `video_name`; none identifies a participant, pair, subject, performer or

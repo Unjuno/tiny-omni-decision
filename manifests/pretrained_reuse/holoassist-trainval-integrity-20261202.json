@@ -37,6 +37,8 @@
     "matched_train": 1466,
     "matched_validation": 207,
     "unmatched_all_splits": 85,
+    "v1_2_annotation_json_zip_7z_head_status": 404,
+    "project_page_links_v1_1_trainval_only": true,
     "participant_or_pair_id_field": false,
     "train_action_correctness": {
       "Correct Action": 118482,
