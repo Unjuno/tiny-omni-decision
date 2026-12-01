@@ -183,6 +183,24 @@ def audit_metadata(
     ]
     candidate = candidate_train_rows(bsd35k_rows, bsd10k_rows, seed=seed)
     candidate_uploaders = {row["uploader"] for row in candidate}
+    class_uploader_counts: dict[str, Counter[str]] = {}
+    for row in candidate:
+        class_uploader_counts.setdefault(row["class"], Counter())[row["uploader"]] += 1
+    candidate_fold_class_counts: dict[str, dict[str, int]] = {}
+    if len(candidate_uploaders) >= 5:
+        candidate_fold_assignment = _group_stratified_folds(candidate, seed=seed)
+        candidate_fold_class_counts = {
+            str(fold): dict(
+                sorted(
+                    Counter(
+                        row["class"]
+                        for row in candidate
+                        if candidate_fold_assignment[row["uploader"]] == fold
+                    ).items()
+                )
+            )
+            for fold in range(5)
+        }
     return {
         "source": {
             "record_id": RECORD_ID,
@@ -224,6 +242,30 @@ def audit_metadata(
             "sample_id_sha256": _sha256(
                 "\n".join(sorted(row["sound_id"] for row in candidate)).encode()
             ),
+        },
+        "candidate_uploader_concentration": {
+            label: {
+                "examples": sum(groups.values()),
+                "unique_uploaders": len(groups),
+                "largest_uploader_examples": max(groups.values()),
+                "largest_uploader_share": max(groups.values()) / sum(groups.values()),
+            }
+            for label, groups in sorted(class_uploader_counts.items())
+        },
+        "candidate_grouped_5fold_split_diagnostic": {
+            "seed": seed,
+            "group_key": "casefolded uploader",
+            "status": "AUDITED" if candidate_fold_class_counts else "INSUFFICIENT_GROUPS",
+            "fold_sizes": {
+                fold: sum(candidate_fold_class_counts[fold].values())
+                for fold in candidate_fold_class_counts
+            },
+            "fold_class_counts": candidate_fold_class_counts,
+            "class_folds_missing_support": {
+                label: sum(label not in counts for counts in candidate_fold_class_counts.values())
+                for label in sorted(class_uploader_counts)
+            } if candidate_fold_class_counts else {},
+            "purpose": "split quality diagnostic only; not an approved final split",
         },
         "metadata_shortcut_fields_present": ["title", "tags", "description"],
         "confidence_available": any(row.get("confidence", "").strip() for row in rows),

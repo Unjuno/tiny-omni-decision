@@ -1,7 +1,7 @@
 {
   "format": "bsd35kcs_audio_train_data_preflight_v1",
   "recorded_at": "2026-12-02",
-  "source_commit": "f1ef9fb5e5f55d058ebcb4702267fb6e47013bb5",
+  "source_commit": "7b33b1f35a9c35cb1f5fad613622b9411862d220",
   "status": "METADATA_AUDIT_AND_AUDIO_SMOKE_PASS_LARGE_TRAIN_CANDIDATE_NOT_ADMITTED_FOR_FIT",
   "source": {
     "record_id": "19187100",
@@ -99,6 +99,10 @@
       "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-03/audit.json",
       "sha256": "c65f01a7ace7dd804c5893e1d1e5ddcded943624be3200bdaF17e48ecba75b00"
     },
+    "uploader_skew_diagnostic": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-08-uploader-skew/audit.json",
+      "sha256": "b59d2022ff05999ed3586c9876f3320e9e533144c1524b122e5223acc2cbc324"
+    },
     "licensed_audio_smoke": {
       "unique_examples": 32,
       "license_counts": {
@@ -128,11 +132,11 @@
   },
   "implementation": {
     "script": "scripts/pretrained_reuse/audit_bsd35kcs_metadata.py",
-    "script_sha256": "78dce9904d610b07fb07824c1ea2d80a1ef78e2d0da5fe62dfcd1a68b705d2a3",
+    "script_sha256": "538e747334f1a1ca93cfccfa9a01668a672884bad405dc21b251dce3b451c272",
     "tests": "tests/test_audit_bsd35kcs_metadata.py",
-    "tests_sha256": "bf1d01e0e43f4bbdcf6dbceb6ba41e90af4a6d60b438f497fd55fc3f95c63a76",
+    "tests_sha256": "5f15b4e2ad7874bbdd22c26cc0e898d5609c8fa894f826a9f92673432d488f31",
     "report": "docs/pretrained_reuse/R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md",
-    "report_sha256": "c5102b0bafb3b940865d25f4f85f5dd890f1481292a387c5c3c206bf2009875b"
+    "report_sha256": "d840dec53ac19b4864bb50d4b3cf100de99bcfa92b0505e664ba7f62c7e1f8ff"
   },
   "remaining_gates": [
     "audit pinned audio encoder license, pretraining source cutoff, preprocessing, parameter count, and local runtime",

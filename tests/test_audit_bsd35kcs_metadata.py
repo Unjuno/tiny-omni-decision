@@ -108,3 +108,31 @@ def test_candidate_filter_casefolds_uploader_identity() -> None:
     dev_uploader = next(row["uploader"] for row in normalized if assignment[row["uploader"]] == 4)
     fresh = [_row("new-case-variant", dev_uploader.upper(), "fx-a", by4)]
     assert candidate_train_rows(fresh, legacy, seed=17) == []
+
+
+def test_candidate_audit_reports_uploader_concentration_and_grouped_fold_support() -> None:
+    by4 = "https://creativecommons.org/licenses/by/4.0/"
+    legacy = [
+        _row(f"old-{group}-{idx}", f"legacy-{group}", "fx-a" if idx % 2 else "ss-u", by4)
+        for group in range(25)
+        for idx in range(2)
+    ]
+    fresh = [
+        _row(f"new-{group}-{idx}", f"fresh-{group}", "fx-a", by4)
+        for group in range(10)
+        for idx in range(1 if group else 4)
+    ]
+
+    result = audit_metadata(fresh, legacy, seed=17)
+    concentration = result["candidate_uploader_concentration"]["fx-a"]
+    assert concentration == {
+        "examples": 13,
+        "unique_uploaders": 10,
+        "largest_uploader_examples": 4,
+        "largest_uploader_share": 4 / 13,
+    }
+    split = result["candidate_grouped_5fold_split_diagnostic"]
+    assert split["status"] == "AUDITED"
+    assert split["group_key"] == "casefolded uploader"
+    assert sum(split["fold_sizes"].values()) == 13
+    assert split["class_folds_missing_support"] == {"fx-a": 0}

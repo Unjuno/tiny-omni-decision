@@ -85,6 +85,17 @@ are creator-selected, not independently verified. The CSV also includes title,
 tags, and description; these fields are shortcut-prone and must not enter the
 audio-only input or distractor construction.
 
+Uploader concentration is also substantial within some labels. The largest
+single uploader contributes 2,503/4,302 `ss-n` examples (58.2%), 1,034/1,711
+`is-p` (60.4%), 1,018/1,822 `m-m` (55.9%), 404/801 `fx-ex` (50.4%), and
+446/929 `m-sp` (48.0%). In the deterministic 5-fold uploader-group diagnostic
+(seed 17), all 23 classes appear in every fold, but fold sizes range from
+4,955 to 6,640 and class balance is poor: one fold contains 2,519 `ss-n`
+examples while the others contain 251–457 each. Class presence in every fold
+therefore does not establish a representative validation estimate. Any fit
+must preregister group evaluation, report per-class and macro metrics, and
+expose fold sensitivity; do not select one fold because it scores better.
+
 ## Task fit and next data gates
 
 The available labels support only a 23-way broad sound taxonomy task. A
@@ -107,6 +118,8 @@ Before fitting, still required:
    exact/perceptual duplicates, and media/split identity. The 32-file smoke is
    transport/format evidence only, not sufficient task data. Do not acquire
    the mixed-license full archive as a shortcut to extraction.
+   The current deterministic uploader fold heuristic is a diagnostic, not a
+   final split policy, because large groups cause substantial label imbalance.
 3. Freeze the Decision task and distractor policy; run label-only, metadata-
    only, text-option, random, and sibling-hard-negative baselines.
 4. Preserve the current BSD10k results as the reference and report BSD35k-CS
@@ -118,6 +131,8 @@ Before fitting, still required:
 - Audit code: `scripts/pretrained_reuse/audit_bsd35kcs_metadata.py`.
 - Regression tests: `tests/test_audit_bsd35kcs_metadata.py`.
 - Machine receipt: `manifests/pretrained_reuse/bsd35kcs-audio-train-data-preflight-20261202.json`.
+- Refreshed uploader-skew diagnostic:
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-08-uploader-skew\audit.json`.
 - Input metadata and generated receipt are stored under
   `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-01\`
   and `...attempt-03\` respectively.
