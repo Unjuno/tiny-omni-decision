@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.metadata
+import importlib.util
 import io
 import json
 import platform
@@ -183,6 +184,16 @@ def extract_features(
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
     extraction_started = time.perf_counter()
+    if importlib.util.find_spec("torchaudio") is None:
+        raise RuntimeError(
+            "AST feature extraction requires the R1-audited matching torchaudio runtime; "
+            "the zero-filter fallback is not accepted"
+        )
+    torchaudio_version = importlib.metadata.version("torchaudio")
+    if torchaudio_version != str(torch.__version__):
+        raise RuntimeError(
+            f"torchaudio {torchaudio_version} must match torch {torch.__version__}"
+        )
     audio_processor = ASTFeatureExtractor.from_pretrained(ast_dir, local_files_only=True)
     audio_out: dict[str, np.ndarray] = {}
     for start in range(0, len(clip_ids), batch_size):
@@ -254,6 +265,7 @@ def extract_features(
         "environment": {
             "python": platform.python_version(),
             "torch": torch.__version__,
+            "torchaudio": torchaudio_version,
             "transformers": importlib.metadata.version("transformers"),
             "av": importlib.metadata.version("av"),
             "pillow": importlib.metadata.version("Pillow"),
