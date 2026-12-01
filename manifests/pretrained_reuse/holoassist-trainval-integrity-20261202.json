@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_NOT_ADMITTED_SPLIT_IDENTITY_AND_RELEASE_MISMATCH",
+  "source": "HoloAssist",
+  "license": "CDLA-Permissive-2.0",
+  "paper": {
+    "participants": 222,
+    "instructor_performer_pairs": 350,
+    "sessions": 2221,
+    "tasks": 20,
+    "train_validation_test_sessions": [1545, 213, 463]
+  },
+  "split_zip": {
+    "url": "https://holoassist.github.io/label_files/data-splits-v1_2.zip",
+    "bytes": 10554,
+    "sha256": "E10674E7AC32957386D5E88AFA60ACF3335251B92BA2F8CFB97A736DC85E1621",
+    "etag": "\"69f4b772-293a\"",
+    "last_modified": "2026-05-01T14:23:46Z"
+  },
+  "split_counts": {
+    "train": 1466,
+    "validation": 207,
+    "test_ids_only": 438,
+    "pairwise_overlap": 0,
+    "duplicate_ids": 0,
+    "total": 2111,
+    "delta_vs_paper": -110
+  },
+  "trainval_annotation_file": {
+    "url": "https://hl2data.z5.web.core.windows.net/holoassist-data-release/data-annotation-trainval-v1_1.json",
+    "bytes": 117011015,
+    "sha256": "CC7898B49958A62FE021AE2FFA53A709C3FD6F45FD3F893960B8AAC6D13DFE9C",
+    "etag": "\"0x8DC8C9D769BBF54\"",
+    "last_modified": "2024-06-14T18:11:50Z",
+    "records": 1758,
+    "unique_video_names": 1758,
+    "matched_train": 1466,
+    "matched_validation": 207,
+    "unmatched_all_splits": 85,
+    "participant_or_pair_id_field": false,
+    "train_action_correctness": {
+      "Correct Action": 118482,
+      "Wrong Action, corrected by student": 2593,
+      "Wrong Action, corrected by instructor verbally": 3328,
+      "Wrong Action, not corrected": 81,
+      "otherwise": 275
+    },
+    "validation_action_correctness": {
+      "Correct Action": 16966,
+      "Wrong Action, corrected by student": 359,
+      "Wrong Action, corrected by instructor verbally": 540,
+      "Wrong Action, not corrected": 11,
+      "otherwise": 29
+    },
+    "validation_exposed": true
+  },
+  "access": {
+    "train_validation_annotations_downloaded": true,
+    "test_annotations_downloaded": false,
+    "test_ids_read_for_split_accounting": true,
+    "video_audio_sensor_media_downloaded": false,
+    "features_or_model_used": false,
+    "training_or_evaluation": false,
+    "gpu_used": false,
+    "paid_compute_used": false,
+    "external_contact_sent": false
+  },
+  "external_data_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/holoassist-trainval-label-audit-20261202-attempt-01/",
+  "report": "docs/pretrained_reuse/R2_HOLOASSIST_TRAINVAL_INTEGRITY_20261202.md",
+  "sources": [
+    "https://holoassist.github.io/",
+    "https://holoassist.github.io/data_links/README.md",
+    "https://arxiv.org/abs/2309.17024",
+    "https://cdla.dev/permissive-2-0/"
+  ]
+}
