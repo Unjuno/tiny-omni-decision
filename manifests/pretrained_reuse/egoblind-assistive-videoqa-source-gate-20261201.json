@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment_id": "egoblind-assistive-videoqa-source-gate-20261201",
+  "screen_date": "2026-12-01",
+  "status": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT",
+  "source": {
+    "repository": "doc-doc/EgoBlind",
+    "revision": "14f8c828c7d0649eff7f2e51678f46ceebd44cab",
+    "license": "CC BY-NC 4.0",
+    "commercial_use": "prior_permission_required",
+    "source_video_redistribution": "restricted_by_upstream_video_terms"
+  },
+  "publisher_claims": {
+    "readme_video_count": 1392,
+    "paper_video_count": 1329,
+    "paper_question_count": 5311,
+    "paper_train_videos": 673,
+    "paper_train_questions": 2746,
+    "paper_test_videos": 656,
+    "paper_test_questions": 2565,
+    "question_style": "timestamped_open_form_assistance_qa",
+    "questions_posed_or_verified_by_blind_or_low_vision_users": true,
+    "answers_per_question": "1_to_4_about_3_average",
+    "reported_same_source_video_split_overlap": false,
+    "modalities": ["video", "text"]
+  },
+  "quality_limits": {
+    "readme_paper_video_count_mismatch": true,
+    "exact_archive_hashes_verified": false,
+    "source_user_group_counts_audited": false,
+    "test_labels_accessed": false,
+    "test_should_be_treated_as_exposed_if_accessed": true,
+    "provided_option_decision_target": false,
+    "audio_present": false,
+    "sensor_present": false
+  },
+  "access": {
+    "repository_readme_and_license_read": true,
+    "paper_read": true,
+    "data_csv_rows_or_answers_accessed": false,
+    "video_or_drive_contents_accessed": false,
+    "license_accepted_or_access_requested": false,
+    "model_fit_or_evaluation": false,
+    "gpu_or_cloud_used": false
+  },
+  "sources": [
+    "https://raw.githubusercontent.com/doc-doc/EgoBlind/14f8c828c7d0649eff7f2e51678f46ceebd44cab/README.md",
+    "https://raw.githubusercontent.com/doc-doc/EgoBlind/14f8c828c7d0649eff7f2e51678f46ceebd44cab/LICENSE",
+    "https://papers.neurips.cc/paper_files/paper/2025/file/25b9960c8a5bd887eb5476c951260403-Paper_Datasets_and_Benchmarks_Track.pdf"
+  ],
+  "report": "docs/pretrained_reuse/R2_EGOBLIND_ASSISTIVE_VIDEOQA_SOURCE_GATE_20261201.md"
+}
