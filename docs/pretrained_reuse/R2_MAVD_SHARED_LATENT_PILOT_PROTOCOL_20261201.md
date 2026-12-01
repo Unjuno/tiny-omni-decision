@@ -73,8 +73,9 @@ and target; these are sensitivity controls, not alternate test sets.
 Record per-candidate and per-site Accuracy, balanced Accuracy, positive
 recall, NLL, Brier, and top-label ECE; include macro candidate Accuracy/NLL,
 all held-out predictions, training loss histories, readout parameter counts,
-runtime, feature/checkpoint hashes, and modality-shuffle results. Do not
-select a model based on these four site folds or claim 95–98% general accuracy.
+train metrics and train/validation macro gaps, runtime, feature/checkpoint
+hashes, and per-example modality-shuffle predictions. Do not select a model
+based on these four site folds or claim 95–98% general accuracy.
 
 ## Implementation state
 

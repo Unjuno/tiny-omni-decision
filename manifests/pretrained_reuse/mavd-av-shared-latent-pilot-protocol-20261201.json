@@ -54,6 +54,7 @@
     "per-candidate top-label ECE",
     "per-site metrics",
     "macro candidate accuracy and NLL",
+    "training metrics and train-validation gaps",
     "audio/video held-out feature reassignment controls"
   ],
   "blind_evaluation": false,

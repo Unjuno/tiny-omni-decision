@@ -374,9 +374,11 @@ def run_pilot(
             )
             training_seconds = time.perf_counter() - train_started
             evaluation_started = time.perf_counter()
+            train_prediction = _predict(model, variant, train_tensors)["probability"]
             test_tensors_device = {key: value.to(device) for key, value in test_tensors.items()}
             prediction = _predict(model, variant, test_tensors_device)["probability"]
             evaluation_seconds = time.perf_counter() - evaluation_started
+            train_metric = _evaluate_predictions(train_rows, train_prediction, f"{variant}_train")
             metric = _evaluate_predictions(test_rows, prediction, variant)
             fold_result = {
                 "held_out_group": held_out,
@@ -389,6 +391,14 @@ def run_pilot(
                 "train_history": history,
                 "training_seconds": training_seconds,
                 "evaluation_seconds": evaluation_seconds,
+                "train_metrics": train_metric,
+                "train_validation_macro_accuracy_gap": (
+                    train_metric["macro_candidate_accuracy"]
+                    - metric["macro_candidate_accuracy"]
+                ),
+                "validation_minus_train_macro_nll": (
+                    metric["macro_candidate_nll"] - train_metric["macro_candidate_nll"]
+                ),
                 "metrics": metric,
                 "audio_normalization_mean_sha256": hashlib_sha_array(audio_mean),
                 "audio_normalization_scale_sha256": hashlib_sha_array(audio_scale),
