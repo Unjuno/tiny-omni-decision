@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "experiment_id": "xphi-ego-100-source-screen-20261201",
+  "status": "CANDIDATE_PENDING_ACCESS_APPROVAL_AND_GROUP_AUDIT",
+  "screen_date": "2026-12-01",
+  "source": {
+    "repo_id": "xphirobotics/xPhi-Ego-100",
+    "revision": "ad5f2bfb9e126c4bc451186ca701d11e7ddec353",
+    "revision_source": "Hugging Face dataset API metadata",
+    "license": "Apache-2.0",
+    "gated": "auto",
+    "access_form_requires_real_work_email_and_phone": true
+  },
+  "public_card_claims": {
+    "duration_hours": 100.1,
+    "clips": 2012,
+    "frames": 10815632,
+    "participants": 152,
+    "sites": 8,
+    "task_categories": 8,
+    "hours_per_task_category": 12.5,
+    "video_resolution": "1920x1080",
+    "video_fps": 30,
+    "video_codec": "HEVC/H.265",
+    "audio_present": false,
+    "sensor_modalities": [
+      "accelerometer",
+      "gyroscope"
+    ],
+    "sensor_rate_hz_approx": 29.4,
+    "total_size_reported": "195.5 GB",
+    "shards": 100,
+    "annotations_are_model_generated": true
+  },
+  "access_audit": {
+    "public_dataset_card_read": true,
+    "public_repository_api_metadata_read": true,
+    "clips_parquet_read": false,
+    "annotations_read": false,
+    "video_or_imu_opened_or_downloaded": false,
+    "access_form_submitted": false,
+    "test_or_sealed_data_accessed": false,
+    "model_fit_or_evaluation": false,
+    "gpu_or_cloud_used": false
+  },
+  "candidate_task": {
+    "primary": "video+head-IMU temporal task Decision",
+    "auxiliary_targets_to_audit": [
+      "future IMU prediction",
+      "temporal action localization or next-step selection",
+      "hand-motion prediction (model-generated target)"
+    ],
+    "group_key": "participant_id, with site_id and media identity audits",
+    "provisional_group_floor_met": false,
+    "per_task_independent_group_counts": "UNKNOWN until access is approved and metadata are audited",
+    "audio_gate": "not satisfied"
+  },
+  "local_resources": {
+    "c_free_bytes": 0,
+    "d_free_bytes": 235936747520,
+    "full_dataset_download_started": false
+  },
+  "next_gates": [
+    "account owner explicitly approves access-form submission",
+    "audit pinned metadata and per-task participant/site counts",
+    "audit model-generated label coverage and reliability",
+    "verify group, recording, content, and source overlap",
+    "check video/IMU alignment and missing sensor intervals",
+    "freeze contributor-disjoint splits before any fitting"
+  ],
+  "primary_sources": [
+    "https://huggingface.co/datasets/xphirobotics/xPhi-Ego-100/tree/ad5f2bfb9e126c4bc451186ca701d11e7ddec353",
+    "https://www.apache.org/licenses/LICENSE-2.0"
+  ],
+  "report": "docs/pretrained_reuse/R2_XPHI_EGO100_SOURCE_SCREEN_20261201.md"
+}

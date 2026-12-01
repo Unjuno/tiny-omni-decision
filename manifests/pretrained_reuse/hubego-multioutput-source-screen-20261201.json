@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "experiment_id": "hubego-multioutput-source-screen-20261201",
+  "status": "CANDIDATE_PENDING_ACCOUNT_OWNER_ACCESS_APPROVAL",
+  "screen_date": "2026-12-01",
+  "source": {
+    "repo_id": "HubLabs/HubEgo-100K",
+    "revision": "a92c91094e9b847047175817313692b7a62a9d61",
+    "revision_source": "Hugging Face dataset API metadata",
+    "license": "CC-BY-4.0",
+    "access_gate": "gated-auto; login and access form required",
+    "access_form_fields": [
+      "name",
+      "organization",
+      "country",
+      "intended_use"
+    ]
+  },
+  "public_release_claims": {
+    "release_2_date": "2026-11-23",
+    "hours": 20113,
+    "episodes": 124991,
+    "contributors": 21259,
+    "contributor_environments": 28104,
+    "task_types": 56,
+    "work_categories": 30,
+    "action_families": 35,
+    "modalities": [
+      "video",
+      "accelerometer",
+      "gyroscope",
+      "text"
+    ],
+    "audio_present": false,
+    "full_hub_size_reported": "83.9 TB (publisher page display)"
+  },
+  "access_audit": {
+    "public_dataset_card_read": true,
+    "public_paper_read": true,
+    "public_huggingface_repository_metadata_read": true,
+    "catalog_parquet_read": false,
+    "annotation_parquet_read": false,
+    "subtask_parquet_read": false,
+    "episode_flags_read": false,
+    "video_or_media_opened_or_downloaded": false,
+    "sensor_data_opened_or_downloaded": false,
+    "access_form_submitted": false,
+    "sealed_or_test_data_accessed": false,
+    "model_fit_or_evaluation": false,
+    "gpu_or_cloud_used": false
+  },
+  "candidate_task": {
+    "primary": "video+IMU supplied-option action-family or next-step Decision",
+    "auxiliary_targets_to_audit": [
+      "future IMU prediction",
+      "timed action-step localization or next-step selection"
+    ],
+    "annotation_quality": "action and language annotations are model-generated; human review coverage must be audited",
+    "group_key": "contributor_id, with recording_id, episode parts, and media identity deduplication",
+    "audio_gate": "not satisfied; publisher says audio was removed"
+  },
+  "local_resources": {
+    "c_free_bytes": 0,
+    "d_free_bytes": 236096909312,
+    "full_release_download_allowed": false,
+    "metadata_only_fetch_before_media": true
+  },
+  "next_gates": [
+    "account owner explicitly approves dataset access",
+    "audit exact pinned catalog and annotation metadata",
+    "verify per-task independent contributor counts and label support",
+    "audit task-label observability and human-review coverage",
+    "freeze and hash contributor-disjoint train/validation before model selection",
+    "check release, recording, media, pretraining, and prior-exposure overlap",
+    "measure bounded subset storage and video/IMU alignment before media access"
+  ],
+  "primary_sources": [
+    "https://huggingface.co/datasets/HubLabs/HubEgo-100K/tree/a92c91094e9b847047175817313692b7a62a9d61",
+    "https://arxiv.org/abs/2611.21938",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "report": "docs/pretrained_reuse/R2_HUBEGO_MULTIOUTPUT_SOURCE_SCREEN_20261201.md"
+}
