@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "screen_id": "av-skills-source-screen-20261201",
+  "source": {
+    "repository": "https://huggingface.co/datasets/nvidia/av-skills",
+    "revision": "4429e34ee80f4fe13de31b5c8def4d86c4f0daa2",
+    "owner": "NVIDIA Corporation",
+    "card_license": "NVIDIA OneWay Noncommercial License",
+    "paper": "https://arxiv.org/abs/2607.16107",
+    "paper_submitted": "2026-07-17"
+  },
+  "metadata_only": true,
+  "payload_or_labels_accessed": false,
+  "media_accessed": false,
+  "model_loaded_or_trained": false,
+  "gpu_used": false,
+  "reported_rows": {
+    "total": 2862653,
+    "av_skills": 2839035,
+    "av_think": 23618,
+    "original_task_labels": 29
+  },
+  "reported_relevant_tasks": [
+    "captioning",
+    "audio_visual_question_answering",
+    "temporal_reasoning",
+    "audio_video_alignment"
+  ],
+  "reported_normalized_splits": ["train"],
+  "independent_source_group_count": "UNKNOWN",
+  "held_out_split_integrity": "UNKNOWN",
+  "upstream_media_rights": "Per-source terms remain applicable and were not reconciled",
+  "decision": "REVIEW_NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT",
+  "blocking_reasons": [
+    "The dataset card explicitly applies a noncommercial license.",
+    "Media/source rights are heterogeneous and remain governed by upstream terms.",
+    "The card exposes only a train split; an independent held-out split is unverified.",
+    "The release does not establish the required typed-option Decision target or both-modality necessity."
+  ],
+  "report": "docs/pretrained_reuse/R2_AV_SKILLS_SOURCE_SCREEN_20261201.md",
+  "reviewed_at": "2026-12-01",
+  "dataset_card_url": "https://huggingface.co/datasets/nvidia/av-skills/tree/4429e34ee80f4fe13de31b5c8def4d86c4f0daa2"
+}
