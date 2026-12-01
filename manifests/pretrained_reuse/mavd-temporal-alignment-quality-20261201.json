@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "annotation_quality_audit_complete; narrow_development_pilot_only",
+  "source": "Urbansas MAVD subset",
+  "source_record_doi": "10.5281/zenodo.6658386",
+  "source_annotation_archive_sha256": "5d1266f040f0ed9379e2396ad185128007b4a178e000d54df1ef8fd427034c50",
+  "video_annotations_sha256": "e39d36b8c0772e7805180abb3c3efca0a14f23399cf41412700b6a635a1aa386",
+  "audio_annotations_sha256": "60ab6bca67c0eac019ae0306877b13fbd5e70e9814dd2f575391a5bfed1e1d36",
+  "mavd_video_clip_count": 540,
+  "selected_audio_class_rows": 663,
+  "selected_audio_non_identifiable_rows": 126,
+  "selected_audio_non_identifiable_fraction": 0.19004524886877827,
+  "co_present_clip_class_count": 524,
+  "observed_video_frame_inside_audio_interval_count": 520,
+  "no_observed_frame_inside_audio_interval_count": 4,
+  "no_observed_frame_cases": {
+    "car": 3,
+    "bus": 1,
+    "motorbike": 0,
+    "truck": 0
+  },
+  "physical_site_count": 4,
+  "same_instance_correspondence_claimed": false,
+  "interpretation": "narrow class-presence conjunction; development pilot only; no general AV or product-quality claim",
+  "script": "scripts/pretrained_reuse/audit_mavd_av_temporal_alignment.py",
+  "report": "docs/pretrained_reuse/R2_MAVD_TEMPORAL_ALIGNMENT_QUALITY_20261201.md",
+  "targeted_tests_passed": 2,
+  "ruff_passed": true,
+  "model_loaded": false,
+  "training_performed": false,
+  "sealed_audit_accessed": false
+}
