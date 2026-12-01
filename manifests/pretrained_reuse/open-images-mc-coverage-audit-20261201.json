@@ -1,0 +1,114 @@
+{
+  "counts": {
+    "conflicting_image_class_pairs_excluded": 0,
+    "eligible_images_with_selected_labels": 309783,
+    "human_label_rows_joined": 1720235,
+    "official_validation_authors": 17527,
+    "official_validation_image_id_overlaps": 0,
+    "official_validation_originalmd5_overlaps": 0,
+    "overlapping_authors_excluded": 16232,
+    "train_authors": 77023,
+    "train_images": 1743042
+  },
+  "dataset": "Open Images V7 selected human image-level class labels",
+  "four_choice_coverage": {
+    "train": {
+      "authors_contributing_four_choice_images": 122,
+      "eligible_images_with_any_selected_human_labels": 246825,
+      "images_supporting_one_positive_plus_three_explicit_negative_choices": 124,
+      "images_with_all_15_explicit_nonconflicting_labels": 0,
+      "possible_choice_set_count_by_answer_class": {
+        "bicycle": 2,
+        "bottle": 4,
+        "bus": 6,
+        "car": 23,
+        "cat": 3,
+        "chair": 9,
+        "dog": 4,
+        "person": 91,
+        "tree": 43,
+        "truck": 3
+      },
+      "possible_four_choice_sets_one_positive_three_verified_negatives": 188,
+      "supporting_image_count_by_answer_class": {
+        "bicycle": 2,
+        "bottle": 4,
+        "bus": 6,
+        "car": 11,
+        "cat": 3,
+        "chair": 6,
+        "dog": 4,
+        "person": 73,
+        "tree": 34,
+        "truck": 3
+      }
+    },
+    "validation": {
+      "authors_contributing_four_choice_images": 32,
+      "eligible_images_with_any_selected_human_labels": 62958,
+      "images_supporting_one_positive_plus_three_explicit_negative_choices": 34,
+      "images_with_all_15_explicit_nonconflicting_labels": 0,
+      "possible_choice_set_count_by_answer_class": {
+        "car": 6,
+        "chair": 3,
+        "dog": 2,
+        "person": 42,
+        "tree": 5,
+        "truck": 2
+      },
+      "possible_four_choice_sets_one_positive_three_verified_negatives": 60,
+      "supporting_image_count_by_answer_class": {
+        "car": 3,
+        "chair": 3,
+        "dog": 2,
+        "person": 24,
+        "tree": 5,
+        "truck": 2
+      }
+    }
+  },
+  "input_files": {
+    "class_descriptions": {
+      "bytes": 501178,
+      "sha256": "84A4373A0EFB7FD6D93FE19B0E7CEB6C1B855C233D13B9B78A9A33655C9FDCE3"
+    },
+    "human_labels": {
+      "bytes": 2735816020,
+      "sha256": "0237E1E4080291B959CEB99484A8F2D723AEEB7D15B2ADF60337F2C027174116"
+    },
+    "official_validation_metadata": {
+      "bytes": 15245485,
+      "sha256": "ED93A0E121FE345EFFDFC7359B848DBC64A1FF6778C8C73563157CB500B33A17"
+    },
+    "train_metadata": {
+      "bytes": 638407721,
+      "sha256": "05F3D68DBBB03728D1A37E51479F4F35C062B871E1A6CAE8C4CEFBE0E0C80ED0"
+    }
+  },
+  "limitations": [
+    "Metadata-only; no image pixels or publisher test labels were read.",
+    "A four-choice example requires explicit human labels for all selected classes on the same image; missing labels are not negatives.",
+    "An author-disjoint metadata split does not prove perceptual or underlying-source independence.",
+    "Publisher metadata license does not warrant per-image rights; no media is admitted for training."
+  ],
+  "schema_version": 1,
+  "seed": 17,
+  "selected_classes": [
+    "apple",
+    "banana",
+    "bicycle",
+    "bottle",
+    "bus",
+    "car",
+    "cat",
+    "chair",
+    "dog",
+    "laptop",
+    "mobile phone",
+    "person",
+    "traffic light",
+    "tree",
+    "truck"
+  ],
+  "split_policy": "SHA256(seed:AuthorProfileURL) mod 5; exclude all train authors found in official validation metadata"
+}
