@@ -79,7 +79,7 @@ except ModuleNotFoundError:  # Executed as a standalone script from this directo
 
 # Keep multipart Range requests small; larger batches stalled against the
 # official Zenodo endpoint during the full-corpus acquisition attempt.
-BATCH_SIZE = 16
+BATCH_SIZE = 8
 ATTRIBUTION_URL = "https://freesound.org/s/{sound_id}/"
 LICENSE_LABELS = ("CC0-1.0", "CC-BY-4.0")
 MINIMUM_FREE_SPACE_BYTES = 1_000_000_000
@@ -104,24 +104,35 @@ def parse_multipart_ranges(
             cursor += 2
         elif body[cursor : cursor + 1] == b"\n":
             cursor += 1
-        header_end = body.find(b"\r\n\r\n", cursor)
-        separator_length = 4
-        if header_end < 0:
-            header_end = body.find(b"\n\n", cursor)
-            separator_length = 2
-        if header_end < 0:
-            raise ValueError("multipart part has no header terminator")
-        headers = body[cursor:header_end].decode("ascii", errors="strict")
-        range_header = next(
-            (
-                line.split(":", 1)[1].strip()
-                for line in headers.splitlines()
-                if line.lower().startswith("content-range:")
-            ),
-            None,
-        )
+
+        # Zenodo's multipart response has used both the conventional blank
+        # line after Content-Range and a single line ending before binary data.
+        # Parse the ASCII header one line at a time so payload bytes can never
+        # be mistaken for part of a header when that empty line is absent.
+        range_header: str | None = None
+        header_limit = min(len(body), cursor + 8192)
+        while cursor < header_limit:
+            line_end = body.find(b"\n", cursor, header_limit)
+            if line_end < 0:
+                raise ValueError("multipart part has no complete header line")
+            line_bytes = body[cursor:line_end]
+            if line_bytes.endswith(b"\r"):
+                line_bytes = line_bytes[:-1]
+            line = line_bytes.decode("ascii", errors="strict")
+            cursor = line_end + 1
+            if line.lower().startswith("content-range:"):
+                range_header = line.split(":", 1)[1].strip()
+                break
+            if not line and range_header is None:
+                continue
         if range_header is None or not range_header.startswith("bytes "):
             raise ValueError("multipart part has no Content-Range header")
+        # Consume the optional empty line, if present. In the observed
+        # single-line variant, cursor already points at the first payload byte.
+        if body[cursor : cursor + 2] == b"\r\n":
+            cursor += 2
+        elif body[cursor : cursor + 1] == b"\n":
+            cursor += 1
         span, reported_total = range_header[6:].split("/", 1)
         start_text, end_text = span.split("-", 1)
         start, end = int(start_text), int(end_text)
@@ -129,7 +140,7 @@ def parse_multipart_ranges(
             raise ValueError("multipart part does not match a requested source range")
         if (start, end) in parts:
             raise ValueError("duplicate multipart source range")
-        data_start = header_end + separator_length
+        data_start = cursor
         data_end = data_start + end - start + 1
         if data_end > len(body):
             raise ValueError("multipart part is truncated")
@@ -258,6 +269,87 @@ def _validate_wav(data: bytes) -> dict[str, int | float]:
     }
 
 
+def _verify_partial_resume(
+    partial_dir: Path,
+    selected_rows: list[dict[str, str]],
+    *,
+    url: str,
+    archive_size: int,
+) -> list[dict[str, Any]]:
+    """Validate a deterministic prefix without changing the source attempt."""
+    run_path = partial_dir / "run-metadata.json"
+    manifest_path = partial_dir / "media-manifest.jsonl"
+    if not run_path.is_file() or not manifest_path.is_file():
+        raise ValueError("resume source lacks run metadata or media manifest")
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    selected_ids = [row["sound_id"] for row in selected_rows]
+    selected_ids_sha256 = hashlib.sha256("\n".join(sorted(selected_ids)).encode()).hexdigest()
+    if run.get("status") != "IN_PROGRESS":
+        raise ValueError("resume source must be an incomplete acquisition")
+    if (
+        run.get("source_url") != url
+        or run.get("archive_size_bytes") != archive_size
+        or run.get("archive_md5_publisher_pin") != BSD35K_AUDIO_MD5
+        or run.get("selected_examples") != len(selected_rows)
+        or run.get("selected_ids_sha256") != selected_ids_sha256
+        or Path(str(run.get("output_dir", ""))).resolve() != partial_dir.resolve()
+        or run.get("non_allowlisted_audio_payload_accessed") is not False
+        or run.get("dcase_evaluation_media_or_labels_accessed") is not False
+        or run.get("model_or_gpu_used") is not False
+    ):
+        raise ValueError("resume source does not match the pinned eligible acquisition")
+
+    raw_manifest = manifest_path.read_bytes()
+    if raw_manifest and not raw_manifest.endswith(b"\n"):
+        raise ValueError("resume manifest ends with an incomplete JSONL record")
+    records = [json.loads(line) for line in raw_manifest.splitlines() if line.strip()]
+    if not records or len(records) >= len(selected_rows):
+        raise ValueError("resume source must contain a nonempty incomplete prefix")
+    expected_prefix = selected_rows[: len(records)]
+    by_id = {row["sound_id"]: row for row in expected_prefix}
+    if len(by_id) != len(records):
+        raise ValueError("resume manifest contains duplicate sound IDs")
+    actual_ids = [str(record.get("sound_id", "")) for record in records]
+    if actual_ids != [row["sound_id"] for row in expected_prefix]:
+        raise ValueError("resume manifest is not the deterministic selected-ID prefix")
+
+    expected_paths: set[str] = set()
+    for record in records:
+        sound_id = str(record["sound_id"])
+        expected = by_id[sound_id]
+        if (
+            record.get("class") != expected["class"]
+            or record.get("license") != expected["license_id"]
+            or record.get("uploader") != expected["uploader"]
+            or record.get("license") not in LICENSE_LABELS
+        ):
+            raise ValueError(f"resume metadata mismatch for sound ID {sound_id}")
+        relative = Path(str(record.get("relative_path", "")))
+        if relative != Path("audio") / f"{sound_id}.wav":
+            raise ValueError(f"unexpected resume media path for sound ID {sound_id}")
+        expected_paths.add(relative.as_posix())
+        media_path = (partial_dir / relative).resolve()
+        if not media_path.is_relative_to(partial_dir.resolve()) or not media_path.is_file():
+            raise ValueError(f"missing or out-of-root resume media for sound ID {sound_id}")
+        data = media_path.read_bytes()
+        if len(data) != record.get("file_bytes"):
+            raise ValueError(f"resume file size mismatch for sound ID {sound_id}")
+        if hashlib.sha256(data).hexdigest() != record.get("file_sha256"):
+            raise ValueError(f"resume file SHA-256 mismatch for sound ID {sound_id}")
+        if _validate_wav(data) != record.get("audio_shape"):
+            raise ValueError(f"resume WAV metadata mismatch for sound ID {sound_id}")
+
+    audio_dir = partial_dir / "audio"
+    actual_paths = {
+        path.relative_to(partial_dir).as_posix()
+        for path in audio_dir.iterdir()
+        if path.is_file()
+    }
+    if actual_paths != expected_paths:
+        raise ValueError("resume audio directory differs from the verified manifest prefix")
+    return records
+
+
 def _choose_rows(rows: list[dict[str, str]], limit: int | None) -> list[dict[str, str]]:
     ordered = sorted(rows, key=lambda row: row["sound_id"])
     if limit is None or limit >= len(ordered):
@@ -292,9 +384,10 @@ def acquire(
     batch_size: int = BATCH_SIZE,
     url: str = BSD35K_AUDIO_URL,
     archive_size: int = BSD35K_AUDIO_BYTES,
+    resume_from: Path | None = None,
 ) -> dict[str, Any]:
-    if batch_size < 1 or batch_size > 32:
-        raise ValueError("batch size must be in 1..32")
+    if batch_size < 1 or batch_size > 8:
+        raise ValueError("batch size must be in 1..8")
     rows35, _ = _read_pinned_csv(
         bsd35k_metadata_zip,
         BSD35K_METADATA_MEMBER,
@@ -315,6 +408,17 @@ def acquire(
     if limit is not None and limit < 1:
         raise ValueError("limit must be a positive integer")
     candidate_ids = {row["sound_id"] for row in selected_rows}
+
+    resume_records = (
+        _verify_partial_resume(
+            resume_from,
+            selected_rows,
+            url=url,
+            archive_size=archive_size,
+        )
+        if resume_from is not None
+        else []
+    )
 
     if output_dir.exists():
         raise FileExistsError(f"refusing to overwrite existing output directory: {output_dir}")
@@ -355,6 +459,11 @@ def acquire(
         output_dir.mkdir(parents=True, exist_ok=False)
         audio_dir = output_dir / "audio"
         audio_dir.mkdir()
+        if resume_from is not None:
+            for record in resume_records:
+                relative = Path(record["relative_path"])
+                shutil.copy2(resume_from / relative, output_dir / relative)
+            shutil.copy2(resume_from / "media-manifest.jsonl", output_dir / "media-manifest.jsonl")
         run_path = output_dir / "run-metadata.json"
         file_manifest = output_dir / "media-manifest.jsonl"
         run = {
@@ -374,12 +483,19 @@ def acquire(
             "model_or_gpu_used": False,
             "range_request_count_before_payload": remote.requests,
             "range_bytes_before_payload": remote.bytes_received,
+            "completed_examples": len(resume_records),
+            "resumed_from_output": str(resume_from) if resume_from is not None else None,
+            "resumed_from_manifest_sha256": (
+                hashlib.sha256((resume_from / "media-manifest.jsonl").read_bytes()).hexdigest()
+                if resume_from is not None
+                else None
+            ),
         }
         run_path.write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")
 
         header_ranges: list[tuple[int, int]] = []
         header_rows: list[tuple[dict[str, str], zipfile.ZipInfo]] = []
-        for row, info in selected:
+        for row, info in selected[len(resume_records) :]:
             expected_name = f"audio/{row['sound_id']}.wav"
             if info.filename != expected_name:
                 raise ValueError(f"unexpected archive path for selected sound {row['sound_id']}")
@@ -387,9 +503,10 @@ def acquire(
             header_ranges.append((info.header_offset, info.header_offset + 30 + name_length - 1))
             header_rows.append((row, info))
 
-        audio_hashes: list[str] = []
-        manifest_rows: list[dict[str, Any]] = []
-        with file_manifest.open("w", encoding="utf-8", newline="\n") as manifest_output:
+        audio_hashes: list[str] = [str(record["file_sha256"]) for record in resume_records]
+        manifest_rows: list[dict[str, Any]] = list(resume_records)
+        manifest_mode = "a" if resume_records else "w"
+        with file_manifest.open(manifest_mode, encoding="utf-8", newline="\n") as manifest_output:
             for batch_start in range(0, len(header_rows), batch_size):
                 header_batch = header_rows[batch_start : batch_start + batch_size]
                 range_batch = header_ranges[batch_start : batch_start + batch_size]
@@ -429,6 +546,17 @@ def acquire(
                     manifest_output.flush()
                     manifest_rows.append(record)
 
+                run["completed_examples"] = len(manifest_rows)
+                run["last_completed_sound_id"] = manifest_rows[-1]["sound_id"]
+                run["decoded_bytes_so_far"] = sum(
+                    int(item["file_bytes"]) for item in manifest_rows
+                )
+                temporary_run_path = run_path.with_suffix(".json.tmp")
+                temporary_run_path.write_text(
+                    json.dumps(run, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+                )
+                temporary_run_path.replace(run_path)
+
         run.update(
             {
                 "status": "COMPLETE",
@@ -467,6 +595,11 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--limit", type=int, help="deterministic license-stratified smoke count")
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    parser.add_argument(
+        "--resume-from",
+        type=Path,
+        help="verify and copy an incomplete deterministic prefix into a new output directory",
+    )
     args = parser.parse_args()
     result = acquire(
         args.bsd35k_metadata_zip,
@@ -474,6 +607,7 @@ def main() -> None:
         args.output,
         limit=args.limit,
         batch_size=args.batch_size,
+        resume_from=args.resume_from,
     )
     print(json.dumps(result, indent=2, sort_keys=True))
 

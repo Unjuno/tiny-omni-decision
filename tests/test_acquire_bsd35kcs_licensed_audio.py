@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import io
+import json
 import wave
 import zipfile
 
@@ -10,8 +12,10 @@ from scripts.pretrained_reuse.acquire_bsd35kcs_licensed_audio import (
     _data_start,
     _unpack_audio,
     _validate_wav,
+    _verify_partial_resume,
     parse_multipart_ranges,
 )
+from scripts.pretrained_reuse.inspect_bsd35kcs_remote_audio_zip import BSD35K_AUDIO_MD5
 
 
 def test_multipart_parser_uses_declared_lengths_even_if_payload_has_boundary_bytes() -> None:
@@ -40,6 +44,136 @@ def test_multipart_parser_uses_declared_lengths_even_if_payload_has_boundary_byt
     )
     assert result[(10, 9 + len(payload1))] == payload1
     assert result[(50, 49 + len(payload2))] == payload2
+
+
+def test_multipart_parser_accepts_payload_after_single_content_range_line_ending() -> None:
+    boundary = b"--EOSMULTIPARTBOUNDARY"
+    payload1 = b"\xd4\xbc\x63\xb8" * 8
+    payload2 = b"\xf3\x8a\x11"
+    body = (
+        b"\n"
+        + boundary
+        + b"\nContent-Type: application/octet-stream\nContent-Range: bytes 10-41/1000\n"
+        + payload1
+        + b"\n"
+        + boundary
+        + b"\nContent-Type: application/octet-stream\nContent-Range: bytes 50-52/1000\n"
+        + payload2
+        + b"\n"
+        + boundary
+        + b"--\n"
+    )
+
+    result = parse_multipart_ranges(body, [(10, 41), (50, 52)], total_size=1000)
+
+    assert result[(10, 41)] == payload1
+    assert result[(50, 52)] == payload2
+
+
+def test_partial_resume_requires_and_accepts_verified_selected_prefix(tmp_path) -> None:
+    rows = [
+        {"sound_id": "101", "class": "fx-a", "license_id": "CC0-1.0", "uploader": "u1"},
+        {"sound_id": "102", "class": "fx-b", "license_id": "CC-BY-4.0", "uploader": "u2"},
+    ]
+    partial = tmp_path / "partial"
+    audio_dir = partial / "audio"
+    audio_dir.mkdir(parents=True)
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(44_100)
+        output.writeframes(b"\0\0" * 441)
+    payload = buffer.getvalue()
+    (audio_dir / "101.wav").write_bytes(payload)
+    record = {
+        "sound_id": "101",
+        "relative_path": "audio/101.wav",
+        "class": "fx-a",
+        "license": "CC0-1.0",
+        "uploader": "u1",
+        "file_bytes": len(payload),
+        "file_sha256": hashlib.sha256(payload).hexdigest(),
+        "audio_shape": _validate_wav(payload),
+    }
+    manifest = (json.dumps(record, sort_keys=True) + "\n").encode()
+    (partial / "media-manifest.jsonl").write_bytes(manifest)
+    (partial / "run-metadata.json").write_text(
+        json.dumps(
+            {
+                "status": "IN_PROGRESS",
+                "source_url": "https://example.test/audio.zip",
+                "archive_size_bytes": 1234,
+                "archive_md5_publisher_pin": BSD35K_AUDIO_MD5,
+                "selected_examples": 2,
+                "selected_ids_sha256": hashlib.sha256(b"101\n102").hexdigest(),
+                "output_dir": str(partial),
+                "non_allowlisted_audio_payload_accessed": False,
+                "dcase_evaluation_media_or_labels_accessed": False,
+                "model_or_gpu_used": False,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    result = _verify_partial_resume(
+        partial, rows, url="https://example.test/audio.zip", archive_size=1234
+    )
+
+    assert [item["sound_id"] for item in result] == ["101"]
+
+
+def test_partial_resume_rejects_modified_media(tmp_path) -> None:
+    rows = [
+        {"sound_id": "101", "class": "fx-a", "license_id": "CC0-1.0", "uploader": "u1"},
+        {"sound_id": "102", "class": "fx-b", "license_id": "CC-BY-4.0", "uploader": "u2"},
+    ]
+    partial = tmp_path / "partial"
+    audio_dir = partial / "audio"
+    audio_dir.mkdir(parents=True)
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(44_100)
+        output.writeframes(b"\0\0" * 441)
+    payload = buffer.getvalue()
+    media_path = audio_dir / "101.wav"
+    media_path.write_bytes(payload)
+    record = {
+        "sound_id": "101",
+        "relative_path": "audio/101.wav",
+        "class": "fx-a",
+        "license": "CC0-1.0",
+        "uploader": "u1",
+        "file_bytes": len(payload),
+        "file_sha256": hashlib.sha256(payload).hexdigest(),
+        "audio_shape": _validate_wav(payload),
+    }
+    (partial / "media-manifest.jsonl").write_text(json.dumps(record) + "\n", encoding="utf-8")
+    (partial / "run-metadata.json").write_text(
+        json.dumps(
+            {
+                "status": "IN_PROGRESS",
+                "source_url": "https://example.test/audio.zip",
+                "archive_size_bytes": 1234,
+                "archive_md5_publisher_pin": BSD35K_AUDIO_MD5,
+                "selected_examples": 2,
+                "selected_ids_sha256": hashlib.sha256(b"101\n102").hexdigest(),
+                "output_dir": str(partial),
+                "non_allowlisted_audio_payload_accessed": False,
+                "dcase_evaluation_media_or_labels_accessed": False,
+                "model_or_gpu_used": False,
+            }
+        ),
+        encoding="utf-8",
+    )
+    media_path.write_bytes(b"modified")
+
+    with pytest.raises(ValueError, match="file size mismatch|file SHA-256 mismatch"):
+        _verify_partial_resume(
+            partial, rows, url="https://example.test/audio.zip", archive_size=1234
+        )
 
 
 def test_zip_header_name_and_deflate_payload_are_checked() -> None:

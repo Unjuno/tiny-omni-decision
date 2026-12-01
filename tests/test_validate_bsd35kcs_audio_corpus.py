@@ -55,7 +55,7 @@ def _build_run(tmp_path: Path, *, duplicate: bool = False) -> tuple[Path, list[d
                 "audio_shape": {
                     "channels": 1,
                     "sample_width_bytes": 2,
-                    "sample_rate_hz": 44_100,
+                    "sample_rate": 44_100,
                     "duration_seconds": 1.0,
                 },
             }

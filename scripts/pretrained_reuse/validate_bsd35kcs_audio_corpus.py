@@ -195,7 +195,7 @@ def validate_corpus(
         if (
             expected_shape.get("channels") != 1
             or expected_shape.get("sample_width_bytes") != 2
-            or expected_shape.get("sample_rate_hz") != 44_100
+            or expected_shape.get("sample_rate") != 44_100
             or abs(expected_shape.get("duration_seconds", -1) - expected_duration) > 1e-6
         ):
             raise ValueError(f"manifest WAV metadata mismatch for sound ID {sound_id}")
