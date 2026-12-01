@@ -27,3 +27,39 @@ def test_binary_metrics_report_class_balance_and_calibration_metrics():
     assert result["nll"] > 0
     assert result["brier"] >= 0
     assert result["ece_15"] >= 0
+
+
+def test_task_rows_require_complete_candidates_and_correct_intersection_target():
+    rows = [
+        {
+            "sample_id": f"clip:{candidate}",
+            "clip_id": "clip",
+            "group_id": "site-a",
+            "candidate": candidate,
+            "audio_target": int(candidate == "car"),
+            "video_target": int(candidate == "car"),
+            "target": int(candidate == "car"),
+        }
+        for candidate in fit_module.CLASSES
+    ]
+    fit_module.validate_task_rows(rows)
+    rows[0]["target"] = 0
+    with pytest.raises(ValueError, match="not the audio/video label conjunction"):
+        fit_module.validate_task_rows(rows)
+
+
+def test_task_rows_reject_clip_group_crossing():
+    rows = [
+        {
+            "sample_id": f"clip:{candidate}",
+            "clip_id": "clip",
+            "group_id": "site-a" if index < 2 else "site-b",
+            "candidate": candidate,
+            "audio_target": 0,
+            "video_target": 0,
+            "target": 0,
+        }
+        for index, candidate in enumerate(fit_module.CLASSES)
+    ]
+    with pytest.raises(ValueError, match="crosses physical-site groups"):
+        fit_module.validate_task_rows(rows)

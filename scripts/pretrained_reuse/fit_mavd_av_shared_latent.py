@@ -230,6 +230,33 @@ def _evaluate_predictions(
     return result
 
 
+def validate_task_rows(rows: list[dict[str, Any]]) -> None:
+    sample_ids = [str(row["sample_id"]) for row in rows]
+    if not rows or len(sample_ids) != len(set(sample_ids)):
+        raise ValueError("task rows must have unique sample IDs")
+    by_clip: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    groups_by_clip: dict[str, set[str]] = defaultdict(set)
+    for row in rows:
+        clip_id = str(row["clip_id"])
+        candidate = str(row["candidate"])
+        if candidate not in CLASSES:
+            raise ValueError(f"unknown candidate class for {clip_id!r}: {candidate!r}")
+        if int(row["target"]) != int(bool(row["audio_target"]) and bool(row["video_target"])):
+            raise ValueError(
+                "AV target is not the audio/video label conjunction: "
+                f"{row['sample_id']}"
+            )
+        by_clip[clip_id].append(row)
+        groups_by_clip[clip_id].add(str(row["group_id"]))
+    for clip_id, clip_rows in by_clip.items():
+        if {str(row["candidate"]) for row in clip_rows} != set(CLASSES):
+            raise ValueError(f"clip does not have one decision for each candidate: {clip_id}")
+        if len(clip_rows) != len(CLASSES):
+            raise ValueError(f"clip has duplicate candidate decisions: {clip_id}")
+        if len(groups_by_clip[clip_id]) != 1:
+            raise ValueError(f"clip crosses physical-site groups: {clip_id}")
+
+
 def run_pilot(
     examples_path: Path,
     features_path: Path,
@@ -245,6 +272,7 @@ def run_pilot(
     torch.manual_seed(SEED)
     torch.set_num_threads(min(torch.get_num_threads(), 4))
     rows = [json.loads(line) for line in examples_path.read_text(encoding="utf-8").splitlines()]
+    validate_task_rows(rows)
     with np.load(features_path, allow_pickle=False) as archive:
         clip_ids = [str(value) for value in archive["clip_ids"].tolist()]
         audio_features = archive["audio"].astype(np.float32)
@@ -254,8 +282,11 @@ def run_pilot(
     if video_features.shape != (len(clip_ids), 10, 384):
         raise ValueError("video feature archive shape is invalid")
     clip_index = {clip_id: index for index, clip_id in enumerate(clip_ids)}
-    if any(row["clip_id"] not in clip_index for row in rows):
-        raise ValueError("example row references missing frozen features")
+    example_clips = {str(row["clip_id"]) for row in rows}
+    if set(clip_ids) != example_clips:
+        raise ValueError("frozen features and Decision examples do not have identical clip IDs")
+    if not np.isfinite(audio_features).all() or not np.isfinite(video_features).all():
+        raise ValueError("frozen feature archive contains non-finite values")
     clip_groups = defaultdict(set)
     for row in rows:
         clip_groups[str(row["clip_id"])].add(str(row["group_id"]))
