@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "task": "predict demonstrated binary gripper command one second after query frame",
+  "options": ["open", "close"],
+  "label_contract": "action dimension 11 sign at query_frame_index + 20 frames; negative=open, positive=close; zero rejected",
+  "data": {
+    "source": "robocasa/robocasa",
+    "source_revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+    "split_manifest_sha256": "476ffe8c58550b068b483642d018475e1d88248065f6627c26770709efb52858",
+    "split_policy": "seed-17 task/instruction stratification by layout/style scene group; same frozen IDs as same-time diagnostic",
+    "train_samples": 1841,
+    "validation_samples": 2117,
+    "train_scene_groups": 198,
+    "validation_scene_groups": 198,
+    "sample_records_sha256": "3989b484052990f43c67aad66ec28ef446de2f082fd8cd7449d10da53a8127e6",
+    "target_offset_frames": 20,
+    "train_target_counts": {"open": 908, "close": 933},
+    "validation_target_counts": {"open": 1035, "close": 1082},
+    "same_time_to_future_command_match": {"train": 0.7859858772, "validation": 0.7907416155},
+    "validation_exposed": true,
+    "sealed_audit_accessed": false
+  },
+  "frozen_encoders": {
+    "vision": {
+      "repo": "facebook/dinov2-small",
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "parameters": 22056576,
+      "feature_cache_sha256": "aceb8a2fae5ec5b4fd3afee2f0699006bd77d088cc34af8ecdb2f7c0ab43aa57"
+    },
+    "instruction": {
+      "repo": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+      "revision": "4ca70771034acceecb2e72475f72050fcdde4ddc",
+      "sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433",
+      "parameters": 17389824
+    }
+  },
+  "fit_policy": {
+    "seed": 17,
+    "readout": "torch.nn.Linear(input_dim, 2)",
+    "optimizer": "full-batch torch LBFGS, strong_wolfe",
+    "weight_decay": 0.001,
+    "early_stopping": false,
+    "validation_model_selection": false,
+    "primary_route_trainable_parameters": 6954,
+    "paired_group_bootstrap": {"unit": "layout_style_scene_group", "replicates": 2000, "seed": 17}
+  },
+  "fixed_development_results": {
+    "task_only": {"accuracy": 0.6089, "nll": 0.6645, "brier": 0.4718, "ece_15": 0.0228, "macro_accuracy": 0.5966},
+    "task_state": {"accuracy": 0.6911, "nll": 0.5705, "brier": 0.3884, "ece_15": 0.0260, "macro_accuracy": 0.6757},
+    "task_temporal_video": {"accuracy": 0.6934, "nll": 1.6667, "brier": 0.5350, "ece_15": 0.2482, "macro_accuracy": 0.6891},
+    "task_state_text_temporal_video": {"accuracy": 0.7256, "nll": 1.5616, "brier": 0.4901, "ece_15": 0.2251, "macro_accuracy": 0.7192},
+    "train_derived_persistence": {"accuracy": 0.7907, "nll": 0.5130, "brier": 0.3310, "ece_15": 0.0048, "confidence_estimated_on": "train only"}
+  },
+  "overfitting": {
+    "state_text_video_train_accuracy": 1.0,
+    "state_text_video_train_nll": 0.0120,
+    "validation_accuracy": 0.7256,
+    "validation_nll": 1.5616,
+    "validation_ece_15": 0.2251,
+    "trainable_parameters": 6954
+  },
+  "paired_group_bootstrap_differences": {
+    "state_text_video_minus_persistence": {
+      "accuracy_ci95": [-0.0851, -0.0450],
+      "nll_ci95": [0.8839, 1.2282]
+    },
+    "state_without_gripper_text_video_minus_persistence": {
+      "accuracy_ci95": [-0.1093, -0.0665],
+      "nll_ci95": [0.9758, 1.3327]
+    }
+  },
+  "conclusion": "On this exposed development cohort the learned readouts did not beat a train-derived command-persistence baseline; visual routes strongly overfit. This is a narrow data/task diagnostic, not a general model limitation or multimodal quality claim.",
+  "artifacts": {
+    "report": "docs/pretrained_reuse/R2_ROBOCASA_PICKPLACE_FUTURE_COMMAND_DATA_AUDIT_20261201.md",
+    "source_commit": "16870f4e4063159a4c677758388aab6975ff29e1",
+    "samples_config_sha256": "32a9934c167ccf5ac1ef883b9d3aba0ad047d3b30ce1f2a0dc321a038cb64e1f",
+    "targets_and_inputs_sha256": "9ca1aa9fc52e1755485409791dd2f4f1842c471d4de86cb97498be77917100ea",
+    "run_metadata_sha256": "d59b98d144a1783fbfb2cb1d6de31ed90b94e0192ca56c53f33c2580b85e63ed",
+    "validation_predictions_sha256": "f79c7476196127df932e2952c44a8c0b52a35da32fc1a812a22744efa4f22742",
+    "linear_readouts_sha256": "658c71d9fb3041f0b02d0c930d83d2f07ac0e67010a4a64e9572a521676bab97",
+    "train_metrics_sha256": "fa7f4b493f8639c7e4c6b8616881e96941e2e2fc56ae49da5e645b9b9d92ccac",
+    "persistence_baseline_sha256": "fc0ff4d86f49c7446bec4312b07a9353b564dfe7c21001d9c25934dad4f448cc"
+  },
+  "compute": {"fit_device": "CPU", "feature_cache_reused": true, "gpu_used_for_this_run": false, "cloud_cost_usd": 0}
+}
