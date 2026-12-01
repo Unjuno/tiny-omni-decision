@@ -60,7 +60,15 @@ never report it as natural video or multimodal quality.
 
 ## Reproduction record
 
-Read-only source checkout: `D:\\CodexArtifacts\\pretrained-reuse-r2\\cater-source-audit-20261201`.
+Read-only source checkout reused from the earlier attempt:
+`C:\\CodexArtifacts\\cater-source-audit-20261127-attempt-01` (same pinned
+revision, clean checkout). A duplicate 2026-12-01 source-only checkout was
+created before the earlier attempt was discovered. It has the same revision
+and README hash, contains no dataset payloads or experiment output, and remains
+at `D:\\CodexArtifacts\\pretrained-reuse-r2\\cater-source-audit-20261201`.
+An attempt to remove this verified duplicate was rejected by the environment's
+automatic review; no deletion occurred. Do not interpret it as a second data
+acquisition or experiment.
 SHA-256 of pinned source files:
 
 | File | SHA-256 |

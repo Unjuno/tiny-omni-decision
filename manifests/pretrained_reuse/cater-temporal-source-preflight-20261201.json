@@ -6,7 +6,10 @@
   "source_repository": "https://github.com/rohitgirdhar/CATER",
   "source_revision": "13a19643f1a2fb24e931df25abd74353e4f2fdcb",
   "publisher_license_claim": "Apache-2.0",
-  "local_checkout": "D:\\CodexArtifacts\\pretrained-reuse-r2\\cater-source-audit-20261201",
+  "local_checkout": "C:\\CodexArtifacts\\cater-source-audit-20261127-attempt-01",
+  "duplicate_recheck_checkout": "D:\\CodexArtifacts\\pretrained-reuse-r2\\cater-source-audit-20261201",
+  "duplicate_checkout_removed": false,
+  "duplicate_checkout_removal_attempt": "rejected_by_automatic_review; no deletion occurred",
   "source_file_sha256": {
     "README.md": "EC1924CAA09E9DB3A72A445D366B612CF300DA424A282124A559E80D589C3CB4",
     "generate/README.md": "41B16EF0ED6D8A1EF70424D3AA3638D475052E112D2EAB33FAB3C91E01005612",
