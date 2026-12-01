@@ -296,17 +296,14 @@ def fit_run(samples_dir: Path, feature_dir: Path, output_dir: Path) -> dict[str,
         parameter_arrays[f"{name}_mean"] = mean
         parameter_arrays[f"{name}_std"] = std
         task_metrics = {}
+        validation_records = [records[int(i)] for i in validation_indices]
         for task in TASKS:
             idx = np.asarray(
-                [
-                    j
-                    for j, row in enumerate(records)
-                    if row["split"] == "validation" and row["task"] == task
-                ],
+                [j for j, row in enumerate(validation_records) if row["task"] == task],
                 dtype=np.int64,
             )
             if len(idx):
-                task_metrics[task] = _metrics(target[idx], probabilities[idx])
+                task_metrics[task] = _metrics(y_validation[idx], probabilities[idx])
         route_metrics[name] = {
             "overall": _metrics(y_validation, probabilities),
             "macro_accuracy": float(
