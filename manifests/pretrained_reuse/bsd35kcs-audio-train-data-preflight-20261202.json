@@ -79,7 +79,19 @@
       "tags",
       "description"
     ],
-    "metadata_fields_used_as_audio_input": false
+    "metadata_fields_used_as_audio_input": false,
+    "metadata_shortcut_audit": {
+      "status": "COMPLETE_METADATA_ONLY_CONTROL_NOT_AUDIO_QUALITY_EVIDENCE",
+      "report": "docs/pretrained_reuse/R2_BSD35KCS_METADATA_SHORTCUT_AUDIT_20261202.md",
+      "receipt": "manifests/pretrained_reuse/bsd35kcs-metadata-shortcut-audit-20261202.json",
+      "result_sha256": "34bc1f49d2cd243665fb082d47422b137f29ca543855026aa73a30c70aada362",
+      "sample_weighted_accuracy": 0.4558586918502973,
+      "sample_weighted_macro_accuracy": 0.2675508090900019,
+      "class_uploader_macro_accuracy": 0.24601729500287187,
+      "uniform_23_way_chance_accuracy": 0.043478260869565216,
+      "audio_payload_accessed": false,
+      "fit_admitted": false
+    }
   },
   "encoder_candidates": {
     "preferred_first_task_matched_candidate": {
@@ -358,14 +370,14 @@
     "tests": "tests/test_audit_bsd35kcs_metadata.py",
     "tests_sha256": "824def64f74a409b16c990597e7d80f5bcf28ddd378ded5bf4f4d1a9402839e2",
     "report": "docs/pretrained_reuse/R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md",
-    "report_sha256": "339a9d52574621be2e4b273d5bb4818ca66ec46114dc5a9630037cd62785b63e",
-    "latest_source_commit": "dcdfa0cc8885512f0ec659d58fde60459a9c8ee6"
+    "report_sha256": "8ed555be0e337b6e0d6bc20814e2776f5737cd69fce2b3b49241a550ea71c26b",
+    "latest_source_commit": "789477198a950ada1840dd9e8a17c92b331bfd9d"
   },
   "remaining_gates": [
     "complete authorized acquisition and reconcile the media manifest; exact acquisition attempts and explicit over-duration exclusions are tracked in the duration/resume report",
     "validate exact and perceptual media duplicates across uploader-presence folds, decode integrity, durations, and split identity",
     "freeze supplied-option task and random/sibling-hard-negative controls",
-    "run the pre-registered blinded, audio-only label audit after acquisition; report per-class agreement and errors, then measure label-only and metadata-only shortcuts without feeding metadata fields to the audio model",
+    "complete the pre-registered blinded, audio-only label audit after acquisition; report per-class agreement and errors; the metadata-only shortcut and class-prior controls are already recorded, but are not evidence of acoustic label quality",
     "run the task-matched BSD35k-CS Decision comparison first with the 1.96M-parameter EfficientAT candidate; keep its audio-only result task-scoped and retain the 86.59M AST only as a larger diagnostic candidate",
     "document that EfficientAT is AudioSet-pretrained but has no released item-level training manifest or content-overlap proof; do not claim a blind cutoff or contamination-free result",
     "keep BSD10k public validation as development only; do not access DCASE evaluation labels or media",

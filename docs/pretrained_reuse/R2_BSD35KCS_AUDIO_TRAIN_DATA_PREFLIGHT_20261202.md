@@ -86,6 +86,13 @@ independently verified. All 28,590 rows have title, tags, and description;
 these fields are shortcut-prone and must not enter audio-only model inputs or
 distractor construction.
 
+A fixed metadata-only shortcut control on all 28,590 candidates predicts the
+creator label at 45.59% sample-weighted Accuracy / 26.76% macro Accuracy, with
+24.60% class-uploader macro Accuracy (23-way chance is 4.35%). Its high
+confidence is poorly calibrated. This proves the metadata fields carry strong
+label clues; it does not establish acoustic label correctness or audio-model
+quality. Keep these fields out of the audio path and see the [shortcut audit](R2_BSD35KCS_METADATA_SHORTCUT_AUDIT_20261202.md).
+
 Before any fit, perform a pre-registered label-quality screen on the acquired
 media: for each class, select up to 20 examples from distinct uploaders with
 seed 17 (review all available uploader groups when a class has fewer than 20).
