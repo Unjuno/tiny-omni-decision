@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "screen_id": "egocentric-source-access-screen-20261203",
+  "date": "2026-12-03",
+  "decision": "HUBEGO_REVIEW_ACCESS_PENDING_WAKE_NOT_ADMITTED_FOR_ACTION_TARGETS",
+  "sources": [
+    {
+      "repo_id": "HubLabs/HubEgo-100K",
+      "revision": "2cd099f4db2b36d26b9c01aca4784c17a30753f2",
+      "license": "CC-BY-4.0",
+      "gated_status": "auto",
+      "public_card_claims": {
+        "release": 3,
+        "hours": 30120,
+        "episodes": 216372,
+        "contributors": 24333,
+        "task_types": 57,
+        "action_families": 35,
+        "modalities": ["RGB video", "IMU", "text instructions", "timed action steps"]
+      },
+      "product_path_access_approved": false,
+      "files_accessed": false,
+      "media_accessed": false,
+      "fit_admitted": false,
+      "follow_up": [
+        "Wait for user approval of gated access",
+        "Audit contributor/environment group isolation on train and validation metadata",
+        "Audit task and class support plus prior-project overlap",
+        "Keep publisher test and held-out data unopened"
+      ]
+    },
+    {
+      "repo_id": "wake-inc/egocentric-100h",
+      "revision": "b4d2fe6bab57e83fce2edb3a1178f0660428057e",
+      "license": "Apache-2.0",
+      "gated_status": "auto",
+      "public_card_claims": {
+        "hours": 100.31,
+        "episodes": 926,
+        "contributors": 448,
+        "tasks": 160,
+        "modalities": ["RGB video", "IMU", "text task metadata"],
+        "audio_present": false,
+        "tracked_hand_state_or_action_present": false
+      },
+      "access_status_discrepancy": "Hub API reports gated auto while the public card says public/free download",
+      "files_accessed": false,
+      "media_accessed": false,
+      "fit_admitted": false,
+      "disposition": "Do not use zero-filled action/state fields as targets"
+    }
+  ],
+  "project_data_access": {
+    "split_lists_opened": false,
+    "annotation_payloads_opened": false,
+    "media_opened": false,
+    "test_or_sealed_audit_opened": false,
+    "personal_information_submitted": false,
+    "access_terms_accepted": false,
+    "training_or_evaluation_run": false
+  },
+  "resources": {
+    "gpu_used": false,
+    "cloud_compute_used": false,
+    "data_payload_downloaded": false
+  }
+}
