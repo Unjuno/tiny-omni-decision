@@ -2,7 +2,7 @@
 
 ## Decision
 
-`NO_NEW_SOURCE_ADMITTED; DROID_IS_A_NARROW_TASK_LEAD_ONLY`.
+`NO_NEW_SOURCE_ADMITTED; DROID_AND_LIBERO_ARE_NARROW_TASK_LEADS_ONLY`.
 
 This addendum compares four recent source leads against the data gates in
 [`R2_DATA_QUALITY_PRIORITY_20261202.md`](R2_DATA_QUALITY_PRIORITY_20261202.md).
@@ -16,6 +16,29 @@ materials; no new media, labels, or model outputs were opened in this review.
 | EgoAtlas-100h | Potential video + IMU task-description or action-context study. | Pinned card receipt reports 5,439 episodes, 422 workers, 109 sites, 330 canonical tasks, and a declared CC BY 4.0 grant. | Manual gated access has not been approved; no actual metadata payload or task labels were inspected. Publisher claims VLM-proposed task boundaries/descriptions corrected by annotators, not verified action outcomes. 1.41 TB; no audio. | Do not access or fit until user approval and independent access, task-label, group, and subset-size gates pass. |
 | SpeakingFaces | Potential audio + RGB + thermal speech/face task. | Publisher materials claim 142 participants and CC BY 4.0. | Published size claims conflict (7.5 / 3.8 / 2.15 TB); two expected train audio/video archives are absent; validation alignment metadata is malformed; inspected files do not supply answer labels. Joint-input necessity is unverified. | Not admitted; too many unresolved source and task-contract issues for the next experiment. |
 | PASTIS-R | Optical + radar temporal earth-observation tasks. | Official Zenodo record states CC BY 4.0; paired Sentinel-2/Sentinel-1 time series and crop/parcel labels are described by authors. | Official archive is 53.7 GB, target arrays and metadata member were not inspected, the five official folds mix all four geographic tiles, and the third-party mirror has incompatible ownership terms. Not ordinary AV or a supplied-option task. | Keep as a separate remote-sensing lead; no mirror substitution or full archive download. It cannot serve as evidence for the current Omni quality target. |
+| LIBERO-90 (pinned HF mirror) | Language-conditioned simulated manipulation: two RGB views and robot state to demonstrated action; sparse task-completion signal; future-state prediction is possible. | Pinned single task file has 50 demos / 10,662 aligned timesteps, finite actions and states, consistent 128x128 RGB views, and reward/done only at the final step. | Only one of 90 task files was inspected. Random demo splitting would leak the same task instruction across splits. Task-level independent group count is at most 90 for LIBERO-90, below the provisional 200-group screen. The official repo says dataset CC BY 4.0 while its linked HF mirror card says Apache-2.0; provenance/terms need reconciliation. No audio, speech, drawing, or supplied-option Decision labels. | `NOT_ADMITTED`; retain as a narrow action + future-state data lead only. No fit, validation, or quality claim. Require a pinned full task manifest, task-disjoint split plan, and resolved license/attribution before a task-specific study. |
+
+## LIBERO single-file data audit
+
+The pinned mirror object was downloaded to a separate local audit directory and
+verified against its expected SHA-256. Only HDF5 metadata and numeric action,
+state, reward, and done arrays were inspected; RGB payloads were not decoded or
+shown. The receipt records exact bytes, hash, source revision, and measurements.
+
+The file itself is a useful example of why data checks must precede an
+architecture experiment: it contains two synchronized camera streams,
+proprioceptive/state vectors, 7D action targets, and a sparse terminal success
+signal, but every demo belongs to the same natural-language task. The 50 demos
+are repeated trajectories, not 50 independent task groups. Splitting those
+demos across train and validation would answer only same-task trajectory
+generalization and would leak task identity. A group-safe split must hold out
+whole task files; the nominal LIBERO-90 suite has only 90 such groups.
+
+This data is relevant to a *robot action plus future-state* multi-objective
+pilot, not to the user's four-modality Decision objective. It supplies no audio,
+speech, drawing, or supplied-option Decision target, so it cannot validate the
+proposed branches or prove that multiple heads improve general multimodal
+decision quality. No fitting, evaluation, GPU, or sealed-audit access occurred.
 
 ## Why DROID is a lead, not yet a data-quality pass
 
@@ -69,6 +92,8 @@ groups, call it a low-power task-specific diagnostic.
 - [EgoAtlas-100h pinned source preflight](R2_EGOATLAS_100H_SOURCE_PREFLIGHT_20261202.md)
 - [SpeakingFaces pinned source preflight](R2_SPEAKINGFACES_SOURCE_PREFLIGHT_20261202.md)
 - [PASTIS-R pinned source gate](R2_PASTIS_R_SOURCE_GATE_20261202.md)
+- [LIBERO-90 one-file data audit](R2_LIBERO90_SINGLE_FILE_DATA_AUDIT_20261202.md)
+- [LIBERO-90 pinned sample receipt](../../manifests/pretrained_reuse/libero90-single-file-data-audit-20261202.json)
 
 No model, GPU, cloud, or paid compute was used. No existing run, checkpoint,
 dataset, user worktree, or sealed evaluation was modified or opened.
