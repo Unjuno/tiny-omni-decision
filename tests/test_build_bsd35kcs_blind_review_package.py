@@ -1,0 +1,179 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import wave
+from pathlib import Path
+
+import pytest
+
+from scripts.pretrained_reuse import build_bsd35kcs_blind_review_package as package
+
+
+def _wav(path: Path, value: int) -> str:
+    with wave.open(str(path), "wb") as audio:
+        audio.setnchannels(1)
+        audio.setsampwidth(2)
+        audio.setframerate(8_000)
+        audio.writeframes((value.to_bytes(2, "little", signed=True)) * 800)
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _fixture(tmp_path: Path, *, status: str = "COMPLETE") -> dict[str, Path | list[dict[str, str]]]:
+    run_dir = tmp_path / "corpus"
+    audio_dir = run_dir / "audio"
+    audio_dir.mkdir(parents=True)
+    selected = [
+        {"sound_id": "s1", "class": "fx-a", "uploader": "u1"},
+        {"sound_id": "s2", "class": "is-p", "uploader": "u2"},
+    ]
+    records = []
+    for index, row in enumerate(selected, start=1):
+        media_path = audio_dir / f"{row['sound_id']}.wav"
+        digest = _wav(media_path, index)
+        records.append(
+            {
+                "sound_id": row["sound_id"],
+                "relative_path": f"audio/{row['sound_id']}.wav",
+                "class": row["class"],
+                "uploader": row["uploader"],
+                "file_sha256": digest,
+            }
+        )
+    manifest_bytes = ("".join(json.dumps(row, sort_keys=True) + "\n" for row in records)).encode()
+    (run_dir / "media-manifest.jsonl").write_bytes(manifest_bytes)
+    (run_dir / "run-metadata.json").write_text(
+        json.dumps(
+            {
+                "status": status,
+                "media_manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+                "completed_examples": 2,
+            }
+        ),
+        encoding="utf-8",
+    )
+    validation_path = tmp_path / "validation.json"
+    validation_path.write_text(
+        json.dumps(
+            {
+                "status": "PASS",
+                "media_manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+                "unique_sound_ids": 2,
+            }
+        ),
+        encoding="utf-8",
+    )
+    selection_path = tmp_path / "selection.json"
+    selection_bytes = json.dumps(
+        {"selected_count": 2, "selected": selected}, sort_keys=True
+    ).encode()
+    selection_path.write_bytes(selection_bytes)
+    selection_id_hash = hashlib.sha256(b"s1\ns2\n").hexdigest()
+    metadata_zip = tmp_path / "unused-metadata.zip"
+    metadata_zip.write_bytes(b"fixture")
+    return {
+        "run_dir": run_dir,
+        "validation_path": validation_path,
+        "selection_path": selection_path,
+        "selection_sha": hashlib.sha256(selection_bytes).hexdigest(),
+        "selection_id_hash": selection_id_hash,
+        "metadata_zip": metadata_zip,
+        "selected": selected,
+    }
+
+
+def _build(tmp_path: Path, fixture: dict[str, object], **overrides: object) -> dict[str, object]:
+    reviewer_path = tmp_path / "review-package"
+    key_path = tmp_path / "restricted" / "key.json"
+    args: dict[str, object] = {
+        "run_dir": fixture["run_dir"],
+        "validation_report_path": fixture["validation_path"],
+        "selection_path": fixture["selection_path"],
+        "metadata_zip": fixture["metadata_zip"],
+        "reviewer_package_path": reviewer_path,
+        "restricted_key_path": key_path,
+        "expected_selection_sha256": fixture["selection_sha"],
+    }
+    args.update(overrides)
+    return package.build_review_package(**args)  # type: ignore[arg-type]
+
+
+def test_builds_separate_blind_reviewer_package_and_restricted_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fixture = _fixture(tmp_path)
+    monkeypatch.setattr(package, "SAMPLE_COUNT", 2)
+    monkeypatch.setattr(package, "SAMPLE_ID_ORDER_SHA256", fixture["selection_id_hash"])
+    monkeypatch.setattr(
+        package,
+        "_read_taxonomy",
+        lambda _path: [
+            {
+                "class_key": "fx-a",
+                "top_level": "Sound effects",
+                "second_level": "Animal",
+                "description": "An animal sound event.",
+                "examples": "",
+            },
+            {
+                "class_key": "is-p",
+                "top_level": "Instrument samples",
+                "second_level": "Percussion",
+                "description": "A percussive instrument sample.",
+                "examples": "",
+            },
+        ],
+    )
+
+    result = _build(tmp_path, fixture)
+
+    reviewer_dir = Path(result["reviewer_package"])
+    key_path = Path(result["restricted_key"])
+    assert result["status"] == "PASS"
+    assert len(list((reviewer_dir / "audio").glob("*.wav"))) == 2
+    assert (reviewer_dir / "reviewer-1.csv").is_file()
+    assert (reviewer_dir / "reviewer-2.csv").is_file()
+    public_files = [path for path in reviewer_dir.rglob("*") if path.is_file()]
+    for path in public_files:
+        if path.suffix.lower() != ".wav":
+            content = path.read_text(encoding="utf-8")
+            assert "s1" not in content and "s2" not in content
+            assert '"source_class"' not in content
+            assert "u1" not in content and "u2" not in content
+    key = json.loads(key_path.read_text(encoding="utf-8"))
+    assert {row["sound_id"] for row in key["rows"]} == {"s1", "s2"}
+    assert {row["source_class"] for row in key["rows"]} == {"fx-a", "is-p"}
+    assert key_path.parent != reviewer_dir
+
+
+def test_partial_acquisition_fails_before_creating_any_output(tmp_path: Path) -> None:
+    fixture = _fixture(tmp_path, status="IN_PROGRESS")
+
+    with pytest.raises(ValueError, match="not COMPLETE"):
+        _build(tmp_path, fixture)
+
+    assert not (tmp_path / "review-package").exists()
+    assert not (tmp_path / "restricted" / "key.json").exists()
+
+
+def test_validation_receipt_must_match_completed_corpus(tmp_path: Path) -> None:
+    fixture = _fixture(tmp_path)
+    Path(fixture["validation_path"]).write_text(
+        json.dumps({"status": "PASS", "media_manifest_sha256": "wrong", "unique_sound_ids": 2}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="different media manifest"):
+        _build(tmp_path, fixture)
+
+
+def test_existing_output_is_never_overwritten(tmp_path: Path) -> None:
+    fixture = _fixture(tmp_path)
+    output = tmp_path / "review-package"
+    output.mkdir()
+
+    with pytest.raises(FileExistsError, match="must be new"):
+        _build(tmp_path, fixture)
+
+    assert output.is_dir()
+

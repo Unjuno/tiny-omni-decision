@@ -35,3 +35,35 @@ select the sample. Selection uses only pinned metadata and a deterministic
 hash ranking. The separate attempt-07 media acquisition remains live. This
 sample is not considered reviewed until the independent judgments and
 adjudications have actually been recorded.
+
+## Blind package preparation
+
+[`build_bsd35kcs_blind_review_package.py`](../../scripts/pretrained_reuse/build_bsd35kcs_blind_review_package.py)
+prepares two independently ordered reviewer sheets and opaque audio filenames
+after acquisition is complete. It fails closed unless the run is `COMPLETE`,
+the full-corpus validator receipt is `PASS` for the same media-manifest hash,
+the frozen selection artifact and ordered IDs match their recorded hashes, and
+each selected audio file matches its manifest SHA-256. It also checks the
+pinned BST taxonomy archive member before including the class descriptions.
+
+The reviewer package contains no source IDs, source labels, uploader names, or
+per-file source hashes. The mapping and per-file hashes go to a separate
+restricted key path. Both destinations must be new; the utility never edits
+the acquisition or selection artifacts. It does not conduct the human review
+or admit the corpus for fitting. Example command after a future completed and
+validated acquisition:
+
+```powershell
+python scripts/pretrained_reuse/build_bsd35kcs_blind_review_package.py `
+  D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-audio-allowlisted-train-20261202-attempt-07 `
+  D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-corpus-validation\validation.json `
+  D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-blind-label-review-plan-20261202-attempt-02\selection.json `
+  D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-metadata-audit-20261202-attempt-01\metadata.zip `
+  --reviewer-package D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-blind-review-v1 `
+  --restricted-key D:\CodexArtifacts\pretrained-reuse-r2-local\restricted\bsd35kcs-review-key.json
+```
+
+The package builder has CPU-only tests for blinded outputs, partial-run
+rejection, mismatched validation receipts, and no-overwrite behavior. It has
+not been run against the active or partial acquisition; the review remains
+not run and no labels have been manually verified.
