@@ -85,6 +85,9 @@ SHA-256: audit script
 `d2c2c714ba05db002506f996abb8a7883357a37d04bdd5167cd8ebd387d46d7e`;
 external result JSON
 `ee4c975275b63f90cf4f7c585cd2e5a7b840914ad99a5222b8ac8e593c2bac9e`.
+An independent second invocation wrote to
+`D:\CodexArtifacts\pretrained-reuse-r2-local\avmit-train-metadata-audit-20261203-attempt-05\report.json`
+and produced byte-identical JSON with the same SHA-256.
 
 ## Reproduction
 
