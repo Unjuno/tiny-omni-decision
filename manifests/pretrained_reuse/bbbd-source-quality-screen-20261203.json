@@ -1,0 +1,35 @@
+{
+  "dataset": "Brain, Body, and Behavior Dataset (BBBD)",
+  "source_record": "https://zenodo.org/records/24024314",
+  "project_site": "https://bbbd.pythonanywhere.com/",
+  "screen_date": "2026-12-03",
+  "source_revision": "Zenodo version 1.2",
+  "license_declaration": {
+    "spdx": "CC-BY-4.0",
+    "scope": "Zenodo record declares CC BY 4.0 for dataset files; underlying YouTube stimulus rights are not established.",
+    "verified_from": "Official Zenodo record"
+  },
+  "reported_data": {
+    "participants": 178,
+    "experiments": 5,
+    "stimulus_video_groups": 11,
+    "reported_hours": 110,
+    "modalities": ["EEG", "EOG", "ECG", "respiration", "gaze", "pupil", "head motion", "video stimulus", "quiz responses"],
+    "reported_archive_total_bytes": 24200000000,
+    "version_notes": "Version 1.2 reports corrections to quiz/video labels."
+  },
+  "quality_gates": {
+    "underlying_stimulus_video_rights": "UNKNOWN; videos are YouTube sourced and rights are not demonstrated by the dataset CC BY declaration",
+    "task_scope": "NARROW: educational-video memory/learning quizzes, not generic video Decision",
+    "independent_content_groups": "11 stimulus groups; insufficient for broad content-generalization claims",
+    "participant_grouping": "178 participants reported; participant-disjoint evaluation would reuse the same small stimulus pool",
+    "public_answer_key_exposure": "FAIL for blind evaluation; public quiz tables put the answer in option1",
+    "presented_option_order_reconstruction": "UNKNOWN; experiment option order reportedly randomized",
+    "label_version_reconciliation": "REQUIRED; v1.2 notes corrections to quiz/video labels",
+    "sealed_audit": "NOT ACCESSED"
+  },
+  "accessed_payload": false,
+  "model_or_gpu_used": false,
+  "disposition": "NOT_ADMITTED_FOR_PATH_A_FIT",
+  "reason": "Third-party stimulus rights unresolved, answer keys exposed, presented option order needs reconstruction, and only 11 stimulus groups support a narrow task rather than broad video quality."
+}
