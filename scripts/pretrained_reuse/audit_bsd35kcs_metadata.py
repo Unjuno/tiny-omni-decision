@@ -209,6 +209,96 @@ def uploader_presence_stratified_folds(
     return assignment
 
 
+def media_identity_grouped_folds(
+    rows: list[dict[str, str]],
+    media_sha256_by_id: dict[str, str],
+    *,
+    seed: int = 17,
+    fold_count: int = 5,
+) -> dict[str, int]:
+    """Assign uploader groups to folds, joining groups linked by identical media."""
+    uploader_by_id = {
+        row["sound_id"].strip(): row["uploader"].strip().casefold() for row in rows
+    }
+    if len(uploader_by_id) != len(rows):
+        raise ValueError("split rows contain duplicate sound IDs")
+    if set(uploader_by_id) != set(media_sha256_by_id):
+        raise ValueError("media hash IDs must exactly match split rows")
+
+    parent = {uploader: uploader for uploader in set(uploader_by_id.values())}
+
+    def find(group: str) -> str:
+        while parent[group] != group:
+            parent[group] = parent[parent[group]]
+            group = parent[group]
+        return group
+
+    def union(left: str, right: str) -> None:
+        left_root = find(left)
+        right_root = find(right)
+        if left_root != right_root:
+            root, child = sorted((left_root, right_root))
+            parent[child] = root
+
+    uploader_by_hash: dict[str, str] = {}
+    for sound_id in sorted(uploader_by_id):
+        digest = media_sha256_by_id[sound_id].strip().casefold()
+        if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+            raise ValueError(f"invalid media SHA-256 for sound ID {sound_id}")
+        uploader = uploader_by_id[sound_id]
+        previous = uploader_by_hash.setdefault(digest, uploader)
+        union(previous, uploader)
+
+    group_labels: dict[str, set[str]] = {}
+    for row in rows:
+        root = find(row["uploader"].strip().casefold())
+        group_labels.setdefault(root, set()).add(row["class"].strip())
+    if len(group_labels) < fold_count:
+        raise ValueError("fewer media-identity source groups than requested folds")
+
+    total_groups = Counter(label for labels in group_labels.values() for label in labels)
+    targets = {label: count / fold_count for label, count in total_groups.items()}
+    group_targets = len(group_labels) / fold_count
+    order = sorted(
+        group_labels,
+        key=lambda group: (
+            -sum(1 / total_groups[label] for label in sorted(group_labels[group])),
+            _stable_group_key(seed, group),
+        ),
+    )
+    fold_labels = [Counter() for _ in range(fold_count)]
+    fold_group_counts = [0] * fold_count
+    component_assignment: dict[str, int] = {}
+    for group in order:
+        scores: list[tuple[float, bytes, int]] = []
+        for fold in range(fold_count):
+            class_delta = sum(
+                (
+                    (fold_labels[fold][label] + 1 - targets[label]) ** 2
+                    - (fold_labels[fold][label] - targets[label]) ** 2
+                )
+                / (targets[label] + 1)
+                for label in sorted(group_labels[group])
+            )
+            old_size_error = fold_group_counts[fold] - group_targets
+            new_size_error = old_size_error + 1
+            group_delta = 0.15 * (new_size_error**2 - old_size_error**2) / (group_targets + 1)
+            scores.append(
+                (
+                    class_delta + group_delta,
+                    _stable_group_key(seed, f"{group}|fold={fold}"),
+                    fold,
+                )
+            )
+        selected_fold = min(scores)[2]
+        component_assignment[group] = selected_fold
+        fold_labels[selected_fold].update(group_labels[group])
+        fold_group_counts[selected_fold] += 1
+    return {
+        uploader: component_assignment[find(uploader)] for uploader in sorted(parent)
+    }
+
+
 def audit_metadata(
     bsd35k_rows: list[dict[str, str]], bsd10k_rows: list[dict[str, str]], *, seed: int = 17
 ) -> dict[str, Any]:

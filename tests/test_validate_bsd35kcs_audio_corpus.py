@@ -37,13 +37,15 @@ def _build_run(
             "class": "fx-a",
             "license_id": "CC0-1.0" if index % 2 == 0 else "CC-BY-4.0",
         }
-        for index in range(5)
+        for index in range(6)
     ]
+    if duplicate:
+        expected_rows[1]["class"] = "ss-u"
     records = []
     file_hashes = []
     exclusions = []
     for index, row in enumerate(expected_rows):
-        if duration_exclusion and index == 4:
+        if duration_exclusion and index == 5:
             exclusions.append(
                 {
                     "sound_id": row["sound_id"],
@@ -62,7 +64,8 @@ def _build_run(
                 }
             )
             continue
-        data = _wav(audio_dir / f"{row['sound_id']}.wav", 7 if duplicate else index + 1)
+        shared_duplicate = duplicate and index in {0, 1}
+        data = _wav(audio_dir / f"{row['sound_id']}.wav", 7 if shared_duplicate else index + 1)
         file_hash = hashlib.sha256(data).hexdigest()
         file_hashes.append(file_hash)
         records.append(
@@ -94,7 +97,7 @@ def _build_run(
         "dcase_evaluation_media_or_labels_accessed": False,
         "model_or_gpu_used": False,
         "media_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
-        "selected_examples": 5,
+        "selected_examples": 6,
         "completed_examples": len(records),
         "excluded_examples": len(exclusions),
         "processed_examples": len(records) + len(exclusions),
@@ -112,11 +115,13 @@ def _build_run(
 def test_completed_corpus_passes_full_manifest_and_audio_integrity_checks(tmp_path: Path) -> None:
     run_dir, expected_rows = _build_run(tmp_path)
 
-    result = validate_corpus(run_dir, expected_rows, expected_examples=5)
+    result = validate_corpus(run_dir, expected_rows, expected_examples=6)
 
     assert result["status"] == "PASS"
-    assert result["unique_sound_ids"] == 5
-    assert result["unique_exact_media_hashes"] == 5
+    assert result["fit_admission_status"] == "NOT_ADMITTED"
+    assert result["unique_sound_ids"] == 6
+    assert result["unique_exact_media_hashes"] == 6
+    assert result["media_identity_nonempty_folds"] == 5
     assert result["cross_fold_exact_duplicate_hashes"] == 0
 
 
@@ -128,7 +133,7 @@ def test_partial_run_is_never_certified(tmp_path: Path) -> None:
     run_path.write_text(json.dumps(run), encoding="utf-8")
 
     with pytest.raises(ValueError, match="not COMPLETE"):
-        validate_corpus(run_dir, expected_rows, expected_examples=5)
+        validate_corpus(run_dir, expected_rows, expected_examples=6)
 
 
 def test_explicit_subset_validation_binds_the_exact_id_file_hash(tmp_path: Path) -> None:
@@ -142,7 +147,7 @@ def test_explicit_subset_validation_binds_the_exact_id_file_hash(tmp_path: Path)
     report = validate_corpus(
         run_dir,
         expected_rows,
-        expected_examples=5,
+        expected_examples=6,
         validation_scope="explicit_id_subset",
         expected_ids_file_sha256="expected-id-file-hash",
     )
@@ -153,17 +158,26 @@ def test_explicit_subset_validation_binds_the_exact_id_file_hash(tmp_path: Path)
         validate_corpus(
             run_dir,
             expected_rows,
-            expected_examples=5,
+            expected_examples=6,
             validation_scope="explicit_id_subset",
             expected_ids_file_sha256="wrong-id-file-hash",
         )
 
 
-def test_exact_duplicate_media_crossing_uploader_folds_fails_closed(tmp_path: Path) -> None:
+def test_exact_duplicate_media_from_different_uploaders_is_kept_in_one_split_group(
+    tmp_path: Path,
+) -> None:
     run_dir, expected_rows = _build_run(tmp_path, duplicate=True)
 
-    with pytest.raises(ValueError, match="crosses uploader folds"):
-        validate_corpus(run_dir, expected_rows, expected_examples=5)
+    result = validate_corpus(run_dir, expected_rows, expected_examples=6)
+
+    assert result["status"] == "PASS"
+    assert result["fit_admission_status"] == "NOT_ADMITTED"
+    assert result["unique_exact_media_hashes"] == 5
+    assert result["within_fold_exact_duplicate_hashes"] == 1
+    assert result["cross_class_duplicate_exact_media_groups"] == 1
+    assert result["cross_fold_exact_duplicate_hashes"] == 0
+    assert result["media_identity_nonempty_folds"] == 5
 
 
 def test_duration_exclusions_are_explicit_and_remain_outside_training_media(
@@ -171,9 +185,9 @@ def test_duration_exclusions_are_explicit_and_remain_outside_training_media(
 ) -> None:
     run_dir, expected_rows = _build_run(tmp_path, duration_exclusion=True)
 
-    result = validate_corpus(run_dir, expected_rows, expected_examples=5)
+    result = validate_corpus(run_dir, expected_rows, expected_examples=6)
 
     assert result["status"] == "PASS"
-    assert result["examples"] == 4
+    assert result["examples"] == 5
     assert result["duration_excluded_examples"] == 1
     assert result["duration_exclusion_class_counts"] == {"fx-a": 1}

@@ -29,7 +29,7 @@ try:
     from scripts.pretrained_reuse.audit_bsd35kcs_metadata import (
         _read_pinned_csv,
         candidate_train_rows,
-        uploader_presence_stratified_folds,
+        media_identity_grouped_folds,
     )
 except ModuleNotFoundError:  # Executed as a standalone script from this directory.
     from audit_bsd10k_metadata import (
@@ -50,7 +50,7 @@ except ModuleNotFoundError:  # Executed as a standalone script from this directo
     from audit_bsd35kcs_metadata import (
         _read_pinned_csv,
         candidate_train_rows,
-        uploader_presence_stratified_folds,
+        media_identity_grouped_folds,
     )
 
 LICENSE_ALLOWLIST = {"CC0-1.0", "CC-BY-4.0"}
@@ -178,8 +178,8 @@ def validate_corpus(
     if actual_media_paths != expected_media_paths:
         raise ValueError("audio directory path set differs from the included media IDs")
 
-    uploader_folds = uploader_presence_stratified_folds(expected_rows, seed=17)
-    hash_folds: dict[str, set[int]] = defaultdict(set)
+    split_rows = [expected_by_id[sound_id] for sound_id in rows_by_id]
+    media_hashes_by_id: dict[str, str] = {}
     class_counts: Counter[str] = Counter()
     license_counts: Counter[str] = Counter()
     source_groups: set[str] = set()
@@ -231,8 +231,7 @@ def validate_corpus(
             raise ValueError(f"manifest WAV metadata mismatch for sound ID {sound_id}")
 
         expected_row = expected_by_id[sound_id]
-        fold = uploader_folds[expected_row["uploader"]]
-        hash_folds[file_hash].add(fold)
+        media_hashes_by_id[sound_id] = file_hash
         class_counts[expected_row["class"]] += 1
         license_counts[expected_row["license_id"]] += 1
         source_groups.add(expected_row["uploader"])
@@ -265,6 +264,18 @@ def validate_corpus(
             raise ValueError(f"duration-excluded sound was also included as media: {sound_id}")
         exclusion_class_counts[expected["class"]] += 1
 
+    uploader_folds = media_identity_grouped_folds(
+        split_rows, media_hashes_by_id, seed=17
+    )
+    hash_folds: dict[str, set[int]] = defaultdict(set)
+    hash_classes: dict[str, set[str]] = defaultdict(set)
+    uploader_by_id = {
+        row["sound_id"].strip(): row["uploader"].strip().casefold() for row in split_rows
+    }
+    for sound_id, digest in media_hashes_by_id.items():
+        hash_folds[digest].add(uploader_folds[uploader_by_id[sound_id]])
+        hash_classes[digest].add(expected_by_id[sound_id]["class"])
+
     payload_hashes = sorted(record["file_sha256"] for record in records)
     payload_set_hash = _sha256("\n".join(payload_hashes).encode())
     if run.get("payload_sha256_set") != payload_set_hash:
@@ -275,19 +286,23 @@ def validate_corpus(
     duplicate_hashes = {
         digest: folds for digest, folds in hash_folds.items() if hash_counts[digest] > 1
     }
+    cross_class_duplicate_hashes = {
+        digest
+        for digest in duplicate_hashes
+        if len(hash_classes[digest]) > 1
+    }
     cross_fold_duplicates = {
         digest: sorted(folds) for digest, folds in duplicate_hashes.items() if len(folds) > 1
     }
     if cross_fold_duplicates:
-        raise ValueError(
-            f"exact duplicate media crosses uploader folds: {len(cross_fold_duplicates)} hashes"
-        )
+        raise ValueError("media-identity grouped split still crosses duplicate media folds")
     expected_included_groups = {expected_by_id[sound_id]["uploader"] for sound_id in rows_by_id}
     if source_groups != expected_included_groups:
         raise ValueError("included source uploader groups differ from pinned media IDs")
 
     return {
         "status": "PASS",
+        "fit_admission_status": "NOT_ADMITTED",
         "validation_scope": validation_scope,
         "examples": len(records),
         "duration_excluded_examples": len(exclusions_by_id),
@@ -295,8 +310,16 @@ def validate_corpus(
         "unique_sound_ids": len(rows_by_id),
         "unique_exact_media_hashes": len(hash_folds),
         "within_fold_exact_duplicate_hashes": len(duplicate_hashes),
+        "cross_class_duplicate_exact_media_groups": len(cross_class_duplicate_hashes),
         "cross_fold_exact_duplicate_hashes": 0,
         "unique_uploader_groups": len(source_groups),
+        "media_identity_nonempty_folds": len(set(uploader_folds.values())),
+        "media_identity_split_assignment_sha256": _sha256(
+            "\n".join(
+                f"{sound_id}\t{uploader_folds[uploader_by_id[sound_id]]}"
+                for sound_id in sorted(uploader_by_id)
+            ).encode()
+        ),
         "class_counts": dict(sorted(class_counts.items())),
         "duration_exclusion_class_counts": dict(sorted(exclusion_class_counts.items())),
         "license_counts": dict(sorted(license_counts.items())),

@@ -7,9 +7,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from scripts.pretrained_reuse.audit_bsd35kcs_metadata import (
     audit_metadata,
     candidate_train_rows,
+    media_identity_grouped_folds,
 )
 
 
@@ -114,6 +117,63 @@ def test_uploader_presence_folds_are_stable_across_python_hash_seeds() -> None:
         hashes.append(result.stdout.strip())
 
     assert len(set(hashes)) == 1
+
+
+def test_media_identity_folds_join_cross_uploader_duplicate_assets_deterministically() -> None:
+    rows = [
+        {"sound_id": f"id-{index}", "uploader": f"uploader-{index}", "class": "fx-a"}
+        for index in range(6)
+    ]
+    hashes = {row["sound_id"]: f"{index + 1:064x}" for index, row in enumerate(rows)}
+    hashes["id-1"] = hashes["id-0"]
+
+    assignment = media_identity_grouped_folds(rows, hashes, seed=17, fold_count=5)
+    shuffled = media_identity_grouped_folds(list(reversed(rows)), hashes, seed=17, fold_count=5)
+
+    assert assignment == shuffled
+    assert assignment["uploader-0"] == assignment["uploader-1"]
+    assert set(assignment.values()) == set(range(5))
+
+    child = (
+        "import hashlib, json, sys\n"
+        "from scripts.pretrained_reuse.audit_bsd35kcs_metadata import "
+        "media_identity_grouped_folds\n"
+        "payload = json.load(sys.stdin)\n"
+        "assignment = media_identity_grouped_folds(\n"
+        "    payload['rows'], payload['hashes'], seed=17, fold_count=5\n"
+        ")\n"
+        "encoded = '\\n'.join(f'{group}\\t{fold}' for group, fold in sorted(assignment.items()))\n"
+        "print(hashlib.sha256(encoded.encode()).hexdigest())\n"
+    )
+    repo_root = Path(__file__).parents[1]
+    hashes_by_seed = []
+    for hash_seed in ("1", "17", "999"):
+        environment = os.environ.copy()
+        environment["PYTHONHASHSEED"] = hash_seed
+        result = subprocess.run(
+            [sys.executable, "-c", child],
+            cwd=repo_root,
+            env=environment,
+            input=json.dumps({"rows": rows, "hashes": hashes}),
+            capture_output=True,
+            check=True,
+            text=True,
+        )
+        hashes_by_seed.append(result.stdout.strip())
+    assert len(set(hashes_by_seed)) == 1
+
+
+def test_media_identity_folds_require_exact_valid_hash_coverage() -> None:
+    rows = [
+        {"sound_id": f"id-{index}", "uploader": f"uploader-{index}", "class": "fx-a"}
+        for index in range(5)
+    ]
+    with pytest.raises(ValueError, match="exactly match"):
+        media_identity_grouped_folds(rows, {"id-0": "0" * 64})
+    hashes = {row["sound_id"]: f"{index + 1:064x}" for index, row in enumerate(rows)}
+    hashes["id-0"] = "bad"
+    with pytest.raises(ValueError, match="invalid media SHA-256"):
+        media_identity_grouped_folds(rows, hashes)
 
 
 def test_unknown_license_and_non_bst_labels_are_not_candidates() -> None:
