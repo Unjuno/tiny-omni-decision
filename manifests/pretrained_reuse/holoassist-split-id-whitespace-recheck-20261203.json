@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source": "HoloAssist",
+  "split_archive_sha256": "E10674E7AC32957386D5E88AFA60ACF3335251B92BA2F8CFB97A736DC85E1621",
+  "trainval_annotation_sha256": "CC7898B49958A62FE021AE2FFA53A709C3FD6F45FD3F893960B8AAC6D13DFE9C",
+  "split_ids_are_line_delimited": true,
+  "split_ids_with_embedded_spaces": {
+    "train": 1,
+    "validation": 0,
+    "test_ids_only": 1
+  },
+  "split_counts": {
+    "train": 1466,
+    "validation": 207,
+    "test_ids_only": 438
+  },
+  "trainval_annotation_records": 1758,
+  "matched_train": 1466,
+  "matched_validation": 207,
+  "unmatched_trainval_annotations": 85,
+  "participant_pair_id_fields": [],
+  "test_labels_accessed": false,
+  "media_accessed": false,
+  "model_or_gpu_used": false,
+  "training_or_evaluation": false,
+  "decision": "keep the existing line-based split parser; retain HoloAssist as not admitted pending the unresolved release mismatch and missing participant/pair grouping key"
+}

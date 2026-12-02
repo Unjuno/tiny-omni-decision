@@ -101,3 +101,20 @@ def test_rejects_duplicate_id_within_official_split(tmp_path: Path) -> None:
         archive.writestr("test-v1_2.txt", "test-1\n")
     with pytest.raises(ValueError, match="duplicate IDs"):
         summarize_trainval(split_path, annotation_path)
+
+
+def test_preserves_spaces_inside_official_session_id(tmp_path: Path) -> None:
+    split_path, annotation_path = _make_inputs(tmp_path)
+    with zipfile.ZipFile(split_path, "w") as archive:
+        archive.writestr("train-v1_2.txt", "train session-1\n")
+        archive.writestr("val-v1_2.txt", "val-1\n")
+        archive.writestr("test-v1_2.txt", "test-1\n")
+    rows = json.loads(annotation_path.read_text(encoding="utf-8"))
+    rows[0]["video_name"] = "train session-1"
+    annotation_path.write_text(json.dumps(rows), encoding="utf-8")
+
+    result = summarize_trainval(split_path, annotation_path)
+
+    assert result["split_ids"]["train"] == 1
+    assert result["rows_by_split"] == {"train": 1, "validation": 1}
+    assert result["unassigned_trainval_rows"] == 0
