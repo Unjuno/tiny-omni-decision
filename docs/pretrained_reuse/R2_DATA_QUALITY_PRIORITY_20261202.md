@@ -1,0 +1,69 @@
+# R2 data-quality priority — 2026-12-02
+
+## Decision
+
+`NO_NEW_DATASET_ADMITTED_FOR_A_BROAD_MULTIMODAL_QUALITY_CLAIM`.
+
+The limiting evidence is the number and quality of independent labeled sources,
+not a shortage of fusion branches. The existing results support narrow,
+task-specific development conclusions. They do not support the project-wide
+95–98% target or a general four-modality claim. Do not start another model fit
+until a dataset passes the source, group, label, and task-necessity gates below.
+
+This is a read-only synthesis of existing repository reports. It opened no new
+media, annotation, model, feature cache, public test, or sealed-audit payload;
+it ran no model or GPU job and changed no existing dataset, run, checkpoint, or
+user worktree.
+
+## Evidence that changes the next action
+
+| Source/task | Rows or clips | Independent support currently established | Label/task evidence | Disposition |
+|---|---:|---|---|---|
+| MAVD traffic AV Decision | 540 clips | 19 parent recordings across four sites; truck-positive labels occur in nine parent recordings | Joint fusion exceeds audio-only by +3.56 pp Accuracy in a paired parent-recording bootstrap (95% interval +1.88 to +5.19 pp); this is exposed development CV and rare-class support is weak | Preserve as a narrow positive fusion result. No more tuning on its exposed validation; obtain new independently recorded positives before broad claims. |
+| Greatest Hits material/action/reaction | 32,582 questions over 409 development parents; fixed partition has 308 train parents and 101 validation parents | 21 train and five validation date groups; actor/site identity across dates and near-duplicate independence are unknown | Three native targets and synchronized inputs exist, but only 21 visually reviewed examples; source labels and physical AV contact timing are not independently certified. Scoped exploratory use only. | Keep current split and artifacts. Do not call it a certified both-required or unseen-actor/site benchmark. |
+| Perception Test train annotations | 7,392 MCQA questions over 2,184 train videos; 1,883 videos co-locate MCQA, action and sound labels | Participant/session/script IDs are absent from the training metadata; identical wording collapses to 132 templates | Co-location is promising for auxiliary losses, but does not prove MCQA requires both AV inputs. Earlier cohorts are exposed. | No new fit/selection on these cohorts. Seek stronger group identity and an unexposed task. |
+| AVMIT train annotations | 54,559 eligible rows; 10,111 development proxy groups | Groups inferred from YouTube IDs or filename stems, not certified source identities | Three human ratings per clip; the annotation audit included the prior sealed split, the advertised feature archive returned 403, and rights to underlying videos remain separate | Do not reuse the exposed partition as blind evaluation. No feature fit until retrieval, rights, split, and exposure gates are resolved. |
+| ADL audio/vibration | 8,615 trials in the complete source | 14 human participants, one room; five sensor devices repeat each underlying trial | One activity label per event; no video or independent multi-output targets | Not enough independent participants for product-quality selection. Do not reacquire: the complete verified acquisition already exists. |
+
+Evidence sources: [MAVD parent support](R2_MAVD_PARENT_TARGET_COVERAGE_20261201.md), [MAVD paired uncertainty](R2_MAVD_PARENT_RECORDING_BOOTSTRAP_20261202.md), [Greatest Hits review](R2_GREATEST_HITS_SOURCE_REVIEW_RESULTS_20261017.md), [Perception Test coverage](R2_PERCEPTION_TRAIN_MULTITASK_COVERAGE_20261202.md), [AVMIT exposure correction](R2_AVMIT_SEALED_LABEL_EXPOSURE_CORRIGENDUM_20261201.md), and [ADL full reconciliation](R2_ADL_FULL_SOURCE_RECONCILIATION_20261201.md).
+
+## Required admission gates for the next source
+
+1. Pin the publisher revision, data terms, and exact archive/file hashes before
+   acquisition. The grant must cover the intended model-training use; repository
+   code licenses do not grant rights to embedded media.
+2. Establish the true independent unit (person, recording session, source
+   video, scene, or site) from publisher metadata. Row, clip, device, question,
+   and filename counts are not substitutes for that unit.
+3. Show train and validation support per target/class after grouping, report
+   rare-positive group counts, and check exact plus normalized/perceptual
+   overlap against prior project use. Keep all difficult examples and classes.
+4. Audit how the labels were produced, their ambiguity, and their relationship
+   to the input. For an AV claim, define the target before evaluation and use
+   matched query-only, audio-only, video-only, and fused controls. Input
+   co-location alone is not proof of complementary information.
+5. Keep public-test and sealed-audit labels out of source selection, split
+   design, model selection, and repeated inspection. Do not convert a previously
+   exposed split into a new blind set by renaming it.
+6. Only after these gates pass, create a small frozen-feature Path A run with
+   source-grouped validation. Save sample IDs, group IDs, split and content
+   hashes, label counts, and per-class metrics before model fitting.
+
+The provisional 200-independent-group floor remains a screening threshold,
+not proof that a task is easy or that labels are reliable. The minimum support
+must also be judged per class and per target. If no source clears these gates,
+continue R1/runtime and data-source work; do not compensate with more capacity,
+more epochs, repeated data, or synthetic labels.
+
+## Next action
+
+Prioritize a **new, rights-cleared source with auditable independent groups and
+human-verified task labels**, after checking the source inventory for prior
+downloads and exposure. Prefer sources that provide task-relevant recordings
+from multiple independent people/sites and meaningful target support. Preserve
+the existing MAVD and Greatest Hits results as bounded development references;
+do not refit their exposed splits. A new source is admitted only after the
+gates above are demonstrated from pinned source metadata and split-level counts.
+
+No new source passed that gate in this update. The overall Omni objective and
+the four-modality quality target remain open.
