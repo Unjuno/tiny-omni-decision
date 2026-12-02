@@ -120,10 +120,23 @@ construct distractors, inspect labels, tune, or claim a blind result.
 
 Before fitting, still required:
 
-1. Select and pin an audio encoder whose license, training-data provenance,
-   cutoff compliance, preprocessing, parameter count, and local runtime pass
-   R1. The repository's compact AST candidate is a lead, not yet admitted for
-   this task.
+1. **Use EfficientAT DyMN-0.4 AudioSet as the first compact encoder candidate
+   for a task-matched comparison, not as an already admitted solution.** The
+   pinned checkpoint is 1,961,239 parameters / 8,086,973 bytes, SHA-256
+   `49b0e63577021994257b3de2ac5f1686d71554b93c8149f9d2568ad5760b904e`; its
+   MIT source, checkpoint-specific upstream commercial-use permission, strict
+   local load, and finite forward are recorded in
+   `R1_RELEASE_LICENSE_FOLLOWUP_20261011.md` and
+   `R1_CANDIDATE_INVENTORY.json`. Its reported pretraining source is AudioSet,
+   not Freesound; however, a row-level model-training manifest and content-
+   overlap proof are unavailable, so record the DCASE cutoff qualification
+   rather than claiming zero overlap. It has STARSS23 task-specific evidence,
+   but BSD35k-CS 23-class Decision quality is unmeasured. AST
+   `MIT/ast-finetuned-audioset-10-10-0.4593` remains a larger alternative
+   (86,594,063 parameters / 346,404,948 bytes); its narrow cutoff screen is in
+   `R1_AST_BSD35KCS_CUTOFF_AUDIT_20261202.md`. Do not load both as resident
+   product towers by default: the smaller encoder better preserves the shared
+   100–200M total budget for VideoPrism and text.
 2. Design and pin a class- and uploader-group-aware subset/split before further
    acquisition. Acquire only allowlisted CC0/CC BY files through the ordinary
    authorized route; validate archive/file count, decoding,
