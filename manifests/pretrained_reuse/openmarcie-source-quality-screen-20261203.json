@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "screen_id": "openmarcie-source-quality-screen-20261203",
+  "reviewed_at": "2026-12-03",
+  "source": {
+    "project_page": "https://hymalaidfki.github.io/OpenMarcieCVPR/",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/papers/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_paper.pdf",
+    "repository": "https://github.com/HymalaiDFKI/OpenMarcie",
+    "repository_revision": "fd72cf1ff11961520aafebc1f52587fd5bc2e74f",
+    "repository_code_license": "Apache-2.0",
+    "dataset_parts": [
+      {
+        "name": "OpenMarcieA_Main",
+        "kaggle_id": "4942046dbb2608f5a0c3e76c9bd53c6b9b2784d738da7db37f7739b89c2c7f95",
+        "dataset_identifier": "7391133",
+        "version": 14,
+        "declared_size_bytes": 139274818467,
+        "declared_license": "CC BY-SA 4.0"
+      },
+      {
+        "name": "OpenMarcieB1",
+        "kaggle_id": "9707fa8bcc1441bc7794afd43c64af8462487db326448e24a015740e218af2cb",
+        "dataset_identifier": "7387960",
+        "version": 15,
+        "declared_size_bytes": 131915306620,
+        "declared_license": "CC BY-SA 4.0"
+      },
+      {
+        "name": "OpenMarcieB2",
+        "kaggle_id": "106440bd5392b49fc4b732a8205f768af76db808cd70a94f4aa1b7ded115eb21",
+        "dataset_identifier": "7389510",
+        "version": 14,
+        "declared_size_bytes": 171538118613,
+        "declared_license": "CC BY-SA 4.0"
+      },
+      {
+        "name": "OpenMarcieB3",
+        "kaggle_id": "4a3e662eeea0e2fbeec209f9c617da36aa057186221b017ec39564ba74d781bf",
+        "dataset_identifier": "7389984",
+        "version": 11,
+        "declared_size_bytes": 148562565029,
+        "declared_license": "CC BY-SA 4.0"
+      }
+    ],
+    "total_declared_size_bytes": 591290808729,
+    "total_declared_size_gib": 550.688,
+    "dataset_license_scope_for_model_weights": "REQUIRES_REVIEW",
+    "source_authority_for_kaggle_data_license": "NOT_INDEPENDENTLY_VERIFIED",
+    "archive_hashes": "NOT_ACQUIRED"
+  },
+  "reported_data": {
+    "participants_total": 36,
+    "bicycle_scenario_participants": 12,
+    "printer_scenario_valid_participants": 24,
+    "reported_duration_hours": 37,
+    "modalities": [
+      "egocentric video",
+      "exocentric video",
+      "instrumental audio after voice removal",
+      "IMU and other wearable sensors",
+      "text narration/transcripts"
+    ],
+    "task_types": [
+      "human activity recognition",
+      "open-vocabulary captioning",
+      "cross-modal alignment"
+    ],
+    "subject_disjoint_split_reported": true,
+    "split_membership_independently_audited": false,
+    "cross_scenario_participant_overlap_known": false,
+    "human_annotation_and_llm_assisted_label_translation_reported": true,
+    "independent_label_agreement_audit": "NOT_ESTABLISHED",
+    "decision_option_probability_task_frozen": false,
+    "published_benchmarks_exposed": true
+  },
+  "published_har_macro_f1": {
+    "bicycle_excluding_null": {
+      "imu_video": 0.882,
+      "imu_audio_video": 0.859
+    },
+    "bicycle_including_null": {
+      "imu_video": 0.851,
+      "imu_audio_video": 0.831
+    },
+    "printer_excluding_null": {
+      "imu_video": 0.773,
+      "imu_audio_video": 0.763
+    },
+    "printer_including_null": {
+      "imu_video": 0.685,
+      "imu_audio_video": 0.676
+    },
+    "calibration_metrics_reported_for_these_results": false,
+    "source": "CVPR 2026 paper Table 3; not reproduced by this project"
+  },
+  "access": {
+    "metadata_only": true,
+    "dataset_archives_downloaded": false,
+    "annotations_or_labels_opened": false,
+    "media_or_sensor_payload_opened": false,
+    "model_checkpoint_loaded": false,
+    "model_trained_or_evaluated": false,
+    "gpu_used": false,
+    "terms_accepted": false
+  },
+  "decision": "REVIEW_NOT_ADMITTED_FOR_FIT",
+  "blocking_reasons": [
+    "Only 36 participants are reported, below the provisional 200-independent-group screening floor.",
+    "The four listed archive parts total about 591 GB.",
+    "Kaggle declares CC BY-SA 4.0, but source authority and resulting model-weight scope have not been reviewed.",
+    "Subject-disjoint split membership, class support per independent group, and cross-scenario participant overlap were not independently audited.",
+    "The paper's printer-scenario label pipeline includes LLM-assisted conversion; independent label agreement was not established.",
+    "Published HAR metrics show three-way IMU+audio+video below IMU+video in both scenarios; audio is instrumental-only, not speech.",
+    "No project-specific fixed-option calibrated Decision task is defined; published benchmarks are already exposed."
+  ],
+  "report": "docs/pretrained_reuse/R2_OPENMARCIE_SOURCE_QUALITY_SCREEN_20261203.md"
+}
