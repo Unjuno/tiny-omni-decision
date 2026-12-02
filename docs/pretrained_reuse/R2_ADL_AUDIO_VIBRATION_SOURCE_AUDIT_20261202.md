@@ -4,7 +4,7 @@
 
 `CANDIDATE_NOT_ADMITTED_FOR_MODEL_FIT_OR_QUALITY_SELECTION`.
 
-This is an interim source and data-quality audit. Eight of the source's 25
+This is an interim source and data-quality audit. Nine of the source's 25
 activity archives have been acquired and checked against Zenodo's recorded
 byte counts and MD5 checksums. No model was fitted or evaluated, no sealed
 data was accessed, and no GPU was used. The 17 unacquired activity classes
@@ -39,21 +39,26 @@ The external audit attempt is
 The official record JSON, per-archive MD5 and SHA-256 receipts, and extracted
 metadata summaries are outside Git. At this point:
 
-- 8/25 ZIP archives are verified; total verified compressed bytes:
-  `2,260,134,881`.
-- The partial machine audit contains 3,366 activity instances: 231 `No
-  activity` windows plus 3,135 labeled action instances in seven action
+- 9/25 ZIP archives are verified; total verified compressed bytes:
+  `2,503,068,078`.
+- The partial machine audit contains 3,826 activity instances: 231 `No
+  activity` windows plus 3,595 labeled action instances in eight action
   classes.
 - Every inspected archive contains five HDF5 files. Across all five devices,
   row count, participant order and trial order agree exactly. Maximum observed
   device timestamp offset is approximately 0.301 seconds. The same trial is
   therefore five sensor observations of one activity instance, not five
   independent examples.
-- The seven inspected action classes contain between 373 and 466 instances
-  each. Six have 11 participants; `Walk to room` has nine. The observed
+- The eight inspected action classes contain between 373 and 466 instances
+  each. Seven have 11 participants; `Walk to room` has nine. The observed
   participants collectively number 14, but IDs 1, 8 and 17 occur in only one
-  of the seven action classes inspected so far. Split and uncertainty units
+  of the eight action classes inspected so far. Split and uncertainty units
   must be participant and trial, never row or device.
+- `Stand up` contributes 460 trials from 11 participants. Five-device row and
+  trial order agrees; maximum observed device timestamp offset is 0.244 s.
+  Its vibration rates vary by device (median range 1080.0–1088.7 Hz). The six
+  slow environmental scalar channels are missing in 40/460 trials on every
+  device, while audio and vibration are present.
 - In the `Walk` class, 40/464 rows lack each of six slow environmental
   readings. The audio and three vibration axes are present. These slow
   environment channels should not be required inputs for an audio/vibration
@@ -64,13 +69,15 @@ metadata summaries are outside Git. At this point:
   15th participant.
 
 Verified archive hashes are recorded in the external `download-history.jsonl`.
-Partial machine audit SHA-256:
+Current partial machine audit (9/25) SHA-256:
+`a1f4e47841dbb05d7e9ffc1255f51f426a9a78ce2233c5971c0105b5c867c917`.
+The 8/25 interim audit SHA-256 was
 `8cae6a9489603a28e2baaa51dbe0de53d7dff759ff2b8c54d8819b0f2c8090279`.
 
 ## Data-quality implications
 
 This source has only 14 human participant groups and one room layout. The
-current seven action classes cover nine to eleven people each; this is far
+current eight action classes cover nine to eleven people each; this is far
 below the roadmap's provisional 200-independent-group target for an optional
 sensor task. It cannot support a general sensor-quality claim or the
 project-wide 95–98% target. A low-power, task-specific exploration would need
