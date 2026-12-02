@@ -37,6 +37,25 @@ hard-distractor results on this task. It does **not** rule out ambiguity from
 actual speaker realization, accents, reductions, recording quality, or
 near-homophones; dictionary entries are not acoustic annotations.
 
+## Train-only option-shortcut check
+
+A separate structural audit of the same pinned TRAIN JSONL found balanced
+correct-option positions (3,499 / 3,500 / 3,406 / 3,497), no duplicate options
+within any question, and no mismatch between `target_text` and its indexed
+correct option. A rule that chooses the option whose **word count is closest
+to the median of the four choices**, breaking ties uniformly at random, attains
+32.07% expected accuracy on hard TRAIN choices versus 25% four-way chance.
+The same rule is 25.07% on random TRAIN choices. This identifies a measurable
+length cue in the hard-choice construction; it does not estimate held-out
+performance or prove that the prior validation text-only model used this cue.
+The hard-choice result should therefore not be interpreted as a pure measure
+of phonetic discrimination without a matched length-only baseline.
+
+The longest-character-count heuristic reaches 29.13% and median-character-count
+reaches 26.90% on hard TRAIN choices; all tested simple length heuristics stay
+near 25% on random TRAIN choices. These are descriptive train-set diagnostics
+only and were not used to fit, select, calibrate, or revise a model or task.
+
 ## Data-quality interpretation
 
 The existing hard condition remains a synthetic, source-grounded exact
@@ -52,10 +71,17 @@ validity remains necessary before making broader quality claims.
 Run the CPU audit with `scripts/pretrained_reuse/audit_librispeech_train_homophones.py`;
 it rejects any input whose SHA-256 differs from the pins above. Regression
 tests cover alternate pronunciations, exclusion of the correct choice, and
-counting matching distractor pairs. The saved JSON result is
+counting matching distractor pairs. Option-position and length heuristics are
+reproduced with `scripts/pretrained_reuse/audit_librispeech_train_choice_bias.py`;
+tests cover tie handling, answer identity, balanced positions, and duplicate
+IDs. The saved homophone JSON result is
 `D:\CodexArtifacts\pretrained-reuse-r2-local\librispeech-train-homophone-audit-20261203-attempt-01\report.json`
 with SHA-256
 `06bb0042b986b2fd8f1f27a56188644f9f784fcee7a80dd6cd5b9fe81e981453`.
+The choice-bias result is
+`D:\CodexArtifacts\pretrained-reuse-r2-local\librispeech-train-homophone-audit-20261203-attempt-02\choice-bias.json`
+with SHA-256
+`b2732d9e17ec27687a97ae9332b2d1133a0143467c89c0056e120bd6f689396d`.
 
 An initial throwaway calculation mistakenly included the target option and
 returned a tautological all-match result. It was discarded. The committed

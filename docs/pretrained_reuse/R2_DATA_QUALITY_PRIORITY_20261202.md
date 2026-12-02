@@ -2,6 +2,17 @@
 
 ## 2026-12-03 evidence update
 
+The frozen LibriSpeech train-clean-100 transcript-choice task has no
+dictionary-exact homophone distractors in 13,902 TRAIN rows, but a length-only
+word-count-median heuristic reaches 32.07% expected Accuracy on the hard
+condition (25% four-choice chance); random-condition length heuristics remain
+near chance. Correct option positions are balanced and no within-question
+option duplicates were found. This raises a task-validity concern: the prior
+validation text-only result cannot be called phonetic skill without a matched
+length-only control. The audit only read the pinned TRAIN JSONL and CMUdict; it
+did not read validation, sealed data, media, predictions, or model weights.
+See [`R2_LIBRISPEECH_TRAIN_HOMOPHONE_AUDIT_20261203.md`](R2_LIBRISPEECH_TRAIN_HOMOPHONE_AUDIT_20261203.md).
+
 The no-admission decision below remains in force. A read-only screen of CUHK-X,
 MMCSG, and an ambient ADL corpus found no source that clears the current
 product-directed multimodal data gate: CUHK-X's reusable license is unresolved,
