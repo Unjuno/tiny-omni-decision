@@ -4,10 +4,10 @@
 
 `CANDIDATE_NOT_ADMITTED_FOR_MODEL_FIT_OR_QUALITY_SELECTION`.
 
-This is an interim source and data-quality audit. Fourteen of the source's 25
+This is an interim source and data-quality audit. Fifteen of the source's 25
 activity archives have been acquired and checked against Zenodo's recorded
 byte counts and MD5 checksums. No model was fitted or evaluated, no sealed
-data was accessed, and no GPU was used. The 11 unacquired activity classes
+data was accessed, and no GPU was used. The 10 unacquired activity classes
 remain unknown in this report.
 
 ## Source and rights
@@ -39,19 +39,19 @@ The external audit attempt is
 The official record JSON, per-archive MD5 and SHA-256 receipts, and extracted
 metadata summaries are outside Git. At this point:
 
-- 14/25 ZIP archives are verified; total verified compressed bytes:
-  `3,128,745,847`.
-- The partial machine audit contains 5,035 activity instances: 231 `No
-  activity` windows plus 4,804 labeled action instances in 13 action
+- 15/25 ZIP archives are verified; total verified compressed bytes:
+  `3,255,775,660`.
+- The partial machine audit contains 5,044 activity instances: 231 `No
+  activity` windows plus 4,813 labeled action instances in 14 action
   classes.
 - Every inspected archive contains five HDF5 files. Across all five devices,
   row count, participant order and trial order agree exactly. Maximum observed
   device timestamp offset is approximately 0.301 seconds. The same trial is
   therefore five sensor observations of one activity instance, not five
   independent examples.
-- Per-class support is uneven. The 13 observed human activity classes have
-  9–11 participants each, but `Typing` has only 14 trial groups and `Make
-  coffee` only 72:
+- Per-class support is uneven. The 14 observed human activity classes have
+  7–11 participants each, but `Typing` has only 14 trial groups, `Make
+  coffee` 72, and `Sweep` nine:
 
   | Class | Trial groups | Human participants |
   |---|---:|---:|
@@ -68,12 +68,13 @@ metadata summaries are outside Git. At this point:
   | Typing | 14 | 9 |
   | Make coffee | 72 | 9 |
   | Place plate | 370 | 9 |
+  | Sweep | 9 | 7 |
 
-  The observed participants collectively number 14. `Typing` and `Make
-  coffee` have too few trials for reliable participant-held-out estimates as
-  part of a 25-way target. IDs 1, 8, and 17 appear in at most five of these
-  13 classes. Split and uncertainty units must be participant and trial,
-  never row or device.
+  The observed participants collectively number 14. `Typing`, `Make coffee`,
+  and `Sweep` have too few trials for reliable participant-held-out estimates
+  as part of a 25-way target. IDs 1, 8, and 17 appear in at most six of these
+  14 classes. Split and uncertainty units must be participant and trial, never
+  row or device.
 - `Stand up` contributes 460 trials from 11 participants. Five-device row and
   trial order agrees; maximum observed device timestamp offset is 0.244 s.
   Its vibration rates vary by device (median range 1080.0–1088.7 Hz). The six
@@ -88,6 +89,8 @@ metadata summaries are outside Git. At this point:
   and trial order agrees; maximum observed timestamp offset is 0.237 s.
 - `Place plate` contributes 370 trials from nine participants. Five-device row
   and trial order agrees; maximum observed timestamp offset is 0.245 s.
+- `Sweep` contributes nine trials from seven participants. Five-device row
+  and trial order agrees; maximum observed timestamp offset is 0.176 s.
 - In the `Walk` class, 40/464 rows lack each of six slow environmental
   readings. The audio and three vibration axes are present. These slow
   environment channels should not be required inputs for an audio/vibration
@@ -98,7 +101,10 @@ metadata summaries are outside Git. At this point:
   15th participant.
 
 Verified archive hashes are recorded in the external `download-history.jsonl`.
-Current partial machine audit (14/25) SHA-256:
+Current partial machine audit (15/25) SHA-256:
+`2f78819368df2517ae92e131174e4520a1597f3195e194f501672391772e9b9e`.
+The 14/25 interim audit had 5,035 rows / 13 action classes, 3,128,745,847
+verified archive bytes, and SHA-256
 `fa17c01da99b3f653f0cef269bb425464aae77255dd7218ea3b6097ca568a409`.
 The 13/25 interim audit had 4,665 rows / 12 action classes, 3,043,428,406
 verified archive bytes, and SHA-256
@@ -113,10 +119,24 @@ The 8/25 interim audit had 3,366 rows / 7 action classes, 2,260,134,881
 verified archive bytes, and SHA-256
 `8cae6a9489603a28e2baaa51dbe0de53d7dff759ff2b8c54d8819b0f2c8090279`.
 
+### Interrupted archive and safe continuation
+
+The initial PowerShell acquisition ended while downloading `14_sweep.zip`
+after 70,009,516 bytes with `ResponseEnded`; that `.part` was never treated as
+verified. A 1 KiB official Range probe returned HTTP 206 and the expected
+`Content-Range` against the pinned 127,029,813-byte file. The new resumable
+downloader appended only validated ranges to the existing partial, then
+verified the completed archive against the official MD5 before promotion.
+Its SHA-256 is
+`89eedd1cb62f6117f0a6cb9e01f0f7863d1997dbdf0118b78817c85ac6811fe0`.
+The JSONL retains the failed attempt and the later successful receipt; the
+audit resolves repeated keys by the latest receipt. Five CPU tests cover range
+continuation, ignored/mismatched ranges, interrupted bodies, and bad checksums.
+
 ## Data-quality implications
 
 This source has only 14 human participant groups and one room layout. The
-current 13 action classes cover nine to eleven people each; this is far
+current 14 action classes cover seven to eleven people each; this is far
 below the roadmap's provisional 200-independent-group target for an optional
 sensor task. It cannot support a general sensor-quality claim or the
 project-wide 95–98% target. A low-power, task-specific exploration would need
