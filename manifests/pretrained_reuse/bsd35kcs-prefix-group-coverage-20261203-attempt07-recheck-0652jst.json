@@ -1,0 +1,71 @@
+{
+  "snapshot_id": "bsd35kcs-prefix-attempt07-20261203-0652jst",
+  "snapshot_time_jst": "2026-12-03T06:52:15+09:00",
+  "source": {
+    "record": "https://zenodo.org/records/19187100/files/audio.zip?download=1",
+    "publisher_archive_md5": "d47968c99ad4e93a081f380b2d273acd",
+    "selected_examples": 28590,
+    "selected_ids_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf"
+  },
+  "acquisition": {
+    "attempt": 7,
+    "pid_observed_alive": 1644,
+    "status": "IN_PROGRESS",
+    "completed_examples": 8509,
+    "duration_exclusions": 15,
+    "processed_examples": 8524,
+    "process_started_jst": "2026-12-02T22:32:36+09:00"
+  },
+  "input_manifest": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-07/media-manifest.jsonl",
+    "sha256": "a6de71d9bb8774c3cc8739ec18899392e41292ce01349b943f0bf11141fdf32e",
+    "stable_before_after_aggregation_and_hash": true,
+    "media_audio_files_hashed_or_decoded_by_this_audit": false
+  },
+  "run_metadata_sha256": "526f0f25fff8e2f7f9e3958afc6532a261012d914f5c48d90e2f96a16ff4c718",
+  "aggregate": {
+    "manifest_rows": 8509,
+    "unique_sound_ids": 8509,
+    "classes": 23,
+    "class_rows_min_median_max": [10, 333, 1816],
+    "unique_uploaders": 616,
+    "largest_uploader_rows": 2930,
+    "top_10_uploader_rows": 5899,
+    "top_10_uploader_share": 0.693266,
+    "unique_uploaders_per_class_min_median_max": [6, 37, 129],
+    "declared_duplicate_hash_groups": 5,
+    "declared_duplicate_excess_rows": 5,
+    "declared_cross_class_duplicate_groups": 2,
+    "declared_cross_uploader_duplicate_groups": 1
+  },
+  "blind_label_review": {
+    "snapshot_time_jst": "2026-12-03T06:52+09:00",
+    "main_review": {
+      "reviewers": 2,
+      "rows_per_sheet": 453,
+      "judgments_per_sheet": 0,
+      "confidence_entries_per_sheet": 0,
+      "sheet_sha256": [
+        "b3b0bd463f64999d57f0abf9bade74ff054f22d42fa4d43a98882cf9055b0a43",
+        "cc5e8881ad1b6935304495a985da246293e36a3e596bf1880cb0a47cf188e393"
+      ]
+    },
+    "duplicate_adjudication": {
+      "reviewers": 2,
+      "rows_per_sheet": 8,
+      "judgments_per_sheet": 0,
+      "confidence_entries_per_sheet": 0,
+      "sheet_sha256": [
+        "17a3930dd4a5d9b94e2471fc50ded93f4b3f950d6f9d9cc77ed1e8ee94ff7b7b",
+        "10e6468c9b3a4b81ca18e293bc76f43cf6b47ea33ab3089e187882d2bc47e782"
+      ]
+    }
+  },
+  "disposition": "NOT_ADMITTED_FOR_FITTING",
+  "access_scope": {
+    "this_snapshot_opened_or_decoded_audio": false,
+    "this_snapshot_used_model_or_gpu": false,
+    "this_snapshot_accessed_validation_test_or_sealed_audit": false,
+    "live_acquisition_stopped_or_modified": false
+  }
+}
