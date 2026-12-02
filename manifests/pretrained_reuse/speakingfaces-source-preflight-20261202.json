@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "audit_id": "speakingfaces-source-preflight-20261202",
+  "source": "issai/Speaking_Faces",
+  "revision": "a0721edd353d5fe630c80a573cfbf23ea001c33d",
+  "status": "CANDIDATE_NOT_ADMITTED_SIZE_SPLIT_AND_TASK_PENDING",
+  "access_state": {
+    "gated": false,
+    "private": false,
+    "request_submitted": false,
+    "media_payload_accessed": false,
+    "test_payload_accessed": false,
+    "sealed_audit_accessed": false
+  },
+  "license": {
+    "publisher_declared": "CC BY 4.0",
+    "mirror_license_field_present": false,
+    "independently_verified_for_all_assets": false
+  },
+  "pinned_public_card": {
+    "url": "https://huggingface.co/datasets/issai/Speaking_Faces/blob/a0721edd353d5fe630c80a573cfbf23ea001c33d/README.md",
+    "bytes": 1590,
+    "sha256": "524384c65c1532a4452c79ccd09608148e0b2b566e51006e6b64d59d52be4214"
+  },
+  "publisher_sources": {
+    "download_page": "https://issai.nu.edu.kz/download-speaking-faces/",
+    "overview": "https://issai.nu.edu.kz/speaking-faces/",
+    "paper": "https://www.mdpi.com/1424-8220/21/10/3465",
+    "publisher_claims": {
+      "participants": 142,
+      "modalities": ["audio", "rgb_video", "thermal_video"],
+      "license": "CC BY 4.0",
+      "public_participant_consent_claimed": true,
+      "institutional_ethics_review_claimed": true
+    },
+    "reported_total_size_claims": {
+      "publisher_page_tb": 7.5,
+      "paper_abstract_tb": 3.8,
+      "huggingface_api_tb_approx": 2.15,
+      "reconciled": false
+    }
+  },
+  "metadata_repository": {
+    "url": "https://github.com/IS2AI/SpeakingFaces",
+    "revision": "a71a259eac392d4f9e3e039b43593577e6d0ffd7",
+    "train_alignment_csv": {
+      "path": "metadata/session_2/train.csv",
+      "bytes": 211010,
+      "sha256": "2200d863cb2e182e6635300a54250f63b9a6fda263b6dc7e4a6732a308d08d4e",
+      "rows": 200,
+      "contains_answer_labels": false
+    },
+    "validation_alignment_csv": {
+      "path": "metadata/session_2/valid.csv",
+      "bytes": 46777,
+      "sha256": "277a5f1516bfa68da688e7d727a8d68ca18667f3b1f12f5af085ae6836353199",
+      "rows": 41,
+      "expected_rows_under_apparent_convention": 40,
+      "has_extra_empty_header_column": true,
+      "contains_answer_labels": false
+    },
+    "separate_command_label_csv_verified": false
+  },
+  "archive_listing": {
+    "huggingface_api_url": "https://huggingface.co/api/datasets/issai/Speaking_Faces?blobs=true",
+    "revision": "a0721edd353d5fe630c80a573cfbf23ea001c33d",
+    "all_files": 287,
+    "all_files_bytes": 2150077434290,
+    "image_audio_archives": 140,
+    "image_audio_bytes": 922929538095,
+    "image_only_archives": 142,
+    "image_only_bytes": 1226430901643,
+    "paper_split_expected_train_audio_video_archives": 100,
+    "listed_train_audio_video_archives": 98,
+    "missing_train_subject_ids": [16, 28],
+    "listed_validation_audio_video_archives": 20,
+    "train_plus_validation_audio_video_bytes": 769859582519,
+    "test_archives_opened": false
+  },
+  "decision_task": {
+    "option_contract_defined": false,
+    "answer_labels_verified": false,
+    "audio_video_joint_necessity_verified": false,
+    "shortcut_audit_complete": false,
+    "group_disjoint_split_verified": false
+  },
+  "local_capacity_at_audit": {
+    "C_free_gib_approx": 0.23,
+    "D_free_gib_approx": 214.50,
+    "train_validation_audio_video_subset_fits": false
+  },
+  "compute": {
+    "training": false,
+    "evaluation": false,
+    "gpu_used": false,
+    "cloud_used": false,
+    "paid_compute": false
+  },
+  "report": "docs/pretrained_reuse/R2_SPEAKINGFACES_SOURCE_PREFLIGHT_20261202.md"
+}
