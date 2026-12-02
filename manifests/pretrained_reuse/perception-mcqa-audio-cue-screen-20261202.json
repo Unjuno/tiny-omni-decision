@@ -1,0 +1,1460 @@
+{
+  "schema_version": 1,
+  "source": {
+    "name": "Google DeepMind Perception Test",
+    "revision": "3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf",
+    "split": "train only",
+    "archive": "train_annotations",
+    "archive_sha256": "e28bfb68f2b5de827bb76053f9415261e057b29f33cf18174f234535e4dcf073",
+    "member": "mc_question_train.json",
+    "video_count": 1955,
+    "question_count": 7392
+  },
+  "lexical_screen": {
+    "matched_question_count": 75,
+    "matched_video_count": 37,
+    "cue_counts_by_question": {
+      "clap": 72,
+      "music": 3
+    },
+    "matched_rows": [
+      {
+        "video_id": "video_6249",
+        "question_id": 2,
+        "matched_terms": [
+          "music"
+        ],
+        "question": "Which statement contains a reference to the first object shown by the person in the video?",
+        "options": [
+          "The colour of that pen matches the colour of the 3rd volume of the music book you showed me.",
+          "You won't be able to write on the tissue with the yellow pen.",
+          "Please hand me the black pen, not the blue one."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "sequencing",
+          "language",
+          "general knowledge"
+        ]
+      },
+      {
+        "video_id": "video_6249",
+        "question_id": 3,
+        "matched_terms": [
+          "music"
+        ],
+        "question": "Which statement contains a reference to the second distinct object shown by the person in the video?",
+        "options": [
+          "The colour of that pen matches the colour of the 3rd volume of the music book you showed me.",
+          "You won't be able to write on the tissue with the yellow pen.",
+          "Please hand me the black pen, not the blue one."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "sequencing",
+          "language",
+          "visual discrimination",
+          "general knowledge"
+        ]
+      },
+      {
+        "video_id": "video_6249",
+        "question_id": 4,
+        "matched_terms": [
+          "music"
+        ],
+        "question": "Which statement contains a reference to the third distinct object shown by the person in the video?",
+        "options": [
+          "You won't be able to write on the tissue with the yellow pen.",
+          "Please hand me the black pen, not the blue one.",
+          "The colour of that pen matches the colour of the 3rd volume of the music book you showed me."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "sequencing",
+          "language",
+          "visual discrimination",
+          "general knowledge"
+        ]
+      },
+      {
+        "video_id": "video_474",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_474",
+        "question_id": 2,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might clap four times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_7922",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_7922",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_1934",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_1934",
+        "question_id": 2,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might clap four times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_4629",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_4629",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_11101",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_11101",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_9616",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_9616",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_10587",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_10587",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might clap four times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_3396",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_3396",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_5728",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_5728",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_9469",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_9469",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_3846",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_3846",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_2408",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_2408",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_3490",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_3490",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_7813",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_7813",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_3570",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_3570",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might clap four times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_9937",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_9937",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_5285",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_5285",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_10099",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_10099",
+        "question_id": 2,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might clap four times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_1472",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_1472",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_5142",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_5142",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_7898",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_7898",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_3430",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_3430",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_2897",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_2897",
+        "question_id": 2,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_1403",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 1,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_1403",
+        "question_id": 2,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_9601",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_9601",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_6011",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_6011",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might clap four times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_964",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_964",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_6264",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_6264",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_4205",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_4205",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might pretend to clap four times.",
+          "The person might clap four times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_3624",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_3624",
+        "question_id": 2,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_9822",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_9822",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_10173",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_10173",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_7662",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_7662",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might clap four times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_5112",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_5112",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap three times.",
+          "The person might clap four times.",
+          "The person might pretend to clap four times."
+        ],
+        "answer_id": 1,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_5694",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times.",
+          "The person claps once, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_5694",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might pretend to clap four times.",
+          "The person might clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 0,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      },
+      {
+        "video_id": "video_7962",
+        "question_id": 0,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "Which statement describes better the actions done by the person?",
+        "options": [
+          "The person claps once, pretends to clap twice, claps three times.",
+          "The person claps once, claps twice, claps three times.",
+          "The person claps once, pretends to clap once, claps twice, pretends to clap twice, claps three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "descriptive",
+        "tags": [
+          "action recognition",
+          "adversarial action"
+        ]
+      },
+      {
+        "video_id": "video_7962",
+        "question_id": 1,
+        "matched_terms": [
+          "clap"
+        ],
+        "question": "What might the person do next?",
+        "options": [
+          "The person might clap four times.",
+          "The person might pretend to clap four times.",
+          "The person might pretend to clap three times."
+        ],
+        "answer_id": 2,
+        "reasoning": "predictive",
+        "tags": [
+          "pattern discovery",
+          "action recognition"
+        ]
+      }
+    ],
+    "semantic_audio_requirement_verified": false
+  },
+  "limits": [
+    "Lexical matching is only a candidate screen; it cannot prove which media are needed.",
+    "All matched rows require contextual review; a cue may refer to an object or visible action.",
+    "No media, validation, test, sealed-audit, model, feature, or prediction was accessed.",
+    "No result from this lexical screen admits the dataset for fitting or model selection."
+  ]
+}
