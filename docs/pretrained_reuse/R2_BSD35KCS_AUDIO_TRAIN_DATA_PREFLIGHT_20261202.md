@@ -96,6 +96,9 @@ tag, description, and uploader fields from reviewers. This small screen can
 find gross label problems; it cannot certify 95% label accuracy. Any larger
 accuracy claim requires a correspondingly powered audit. Do not train on this
 audit sample unless a later, separately recorded policy explicitly allows it.
+The metadata audit finds 17 independent uploaders for `is-w` and at least 20
+for every other class, so all available `is-w` uploader groups must be included
+in that screen. The per-class uploader counts are in the machine receipt.
 
 Uploader concentration is also substantial within some labels. The largest
 single uploader contributes 2,503/4,302 `ss-n` examples (58.2%), 1,034/1,711
