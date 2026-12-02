@@ -78,3 +78,21 @@ one of the 23 classes. This confirms the code is reusable and the amplitude
 tails are stable for those clips, but the prefix cannot establish global data
 quality or class/group balance. At 22:55 JST the run was at 1,515 verified
 media plus one explicit duration exclusion (1,516 processed); it remains live.
+
+## Data-integrity follow-up (2026-12-02 23:14 JST)
+
+The content-audit tool previously trusted each manifest's declared media SHA
+while checking file size and decoding the WAV. It now hashes each actual WAV
+and fails closed if the payload differs from the manifest; its receipt reports
+the count of payload hashes verified. A regression test covers same-size
+payload corruption. The four focused BSD35k-CS acquisition, metadata, content,
+and completed-corpus validator test modules pass (23 tests), and Ruff passes.
+This code-only check was not run on the active acquisition directory because
+that media manifest is still changing. At 23:14 JST, attempt-07 was live at
+1,923 completed media plus one explicit duration exclusion (1,924 processed
+of 28,590); its manifest SHA-256 was
+`e9f555e4fca105aca5332853e605d0221aae7b2dd301929e632ae587edf7d5e7`.
+
+Payload hash integrity is not perceptual deduplication or semantic label
+validation. Those remain full-corpus gates after acquisition; the current
+sorted prefix is still not representative and is not admitted for fitting.

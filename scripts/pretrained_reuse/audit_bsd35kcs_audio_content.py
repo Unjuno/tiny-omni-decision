@@ -28,6 +28,14 @@ def _quantile(values: list[float], q: float) -> float:
     return ordered[low] * (high - position) + ordered[high] * (position - low)
 
 
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def audit_audio_content(run_dir: Path) -> dict[str, Any]:
     """Summarize declared-format WAV integrity and signal levels for a manifest snapshot.
 
@@ -60,6 +68,9 @@ def audit_audio_content(run_dir: Path) -> dict[str, Any]:
             raise ValueError(f"media path escapes run directory for {sound_id}")
         if path.stat().st_size != int(row["file_bytes"]):
             raise ValueError(f"file size differs from manifest for {sound_id}")
+        actual_sha256 = _sha256_file(path)
+        if actual_sha256 != row.get("file_sha256"):
+            raise ValueError(f"file SHA-256 differs from manifest for {sound_id}")
 
         with wave.open(str(path), "rb") as source:
             if (source.getnchannels(), source.getframerate(), source.getsampwidth()) != (
@@ -135,6 +146,7 @@ def audit_audio_content(run_dir: Path) -> dict[str, Any]:
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
         "manifest_rows": len(rows),
         "analyzed_rows": len(per_file),
+        "verified_file_sha256_count": len(per_file),
         "class_count": len(classes),
         "uploader_count": len(uploaders),
         "exact_duplicate_declared_hash_excess": sum(

@@ -59,6 +59,7 @@ def test_content_audit_reports_signal_statistics_without_filtering(tmp_path: Pat
     result = audit_audio_content(run_dir)
 
     assert result["manifest_rows"] == result["analyzed_rows"] == 2
+    assert result["verified_file_sha256_count"] == 2
     assert result["class_count"] == 1
     assert result["uploader_count"] == 1
     assert result["exact_duplicate_declared_hash_excess"] == 0
@@ -76,6 +77,20 @@ def test_content_audit_fails_closed_on_manifest_size_mismatch(tmp_path: Path) ->
     (run_dir / "media-manifest.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
 
     with pytest.raises(ValueError, match="file size differs from manifest"):
+        audit_audio_content(run_dir)
+
+
+def test_content_audit_fails_closed_on_media_hash_mismatch(tmp_path: Path) -> None:
+    run_dir = tmp_path / "run"
+    audio_dir = run_dir / "audio"
+    audio_dir.mkdir(parents=True)
+    row = _record(audio_dir / "bad-hash.wav", "bad-hash", [1, 2, 3])
+    (audio_dir / "bad-hash.wav").write_bytes(b"x" * int(row["file_bytes"]))
+    (run_dir / "media-manifest.jsonl").write_text(
+        json.dumps(row) + "\n", encoding="utf-8"
+    )
+
+    with pytest.raises(ValueError, match="file SHA-256 differs from manifest"):
         audit_audio_content(run_dir)
 
 
