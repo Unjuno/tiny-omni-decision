@@ -49,12 +49,26 @@ metadata summaries are outside Git. At this point:
   device timestamp offset is approximately 0.301 seconds. The same trial is
   therefore five sensor observations of one activity instance, not five
   independent examples.
-- The ten inspected action classes contain between 14 and 466 instances.
-  Seven have 11 participants; `Walk to room`, `Light on`, and `Typing` have
-  nine. The observed participants collectively number 14. `Typing` has only
-  14 trial groups total, so its participant-held-out performance cannot be
-  estimated reliably as a 25-way target without a much larger source. IDs 1,
-  8, and 17 appear in at most four of the ten action classes. Split and
+- Per-class support is uneven. The ten observed human activity classes have
+  9–11 participants each, but `Typing` has only 14 trial groups:
+
+  | Class | Trial groups | Human participants |
+  |---|---:|---:|
+  | Walk | 464 | 11 |
+  | Walk to room | 373 | 9 |
+  | Open door | 448 | 11 |
+  | Close door | 454 | 11 |
+  | Open window | 465 | 11 |
+  | Close window | 465 | 11 |
+  | Sit down | 466 | 11 |
+  | Stand up | 460 | 11 |
+  | Light on | 384 | 9 |
+  | Light off | 369 | 9 |
+  | Typing | 14 | 9 |
+
+  The observed participants collectively number 14. `Typing`'s 14 trials do
+  not support a reliable participant-held-out estimate as a 25-way target.
+  IDs 1, 8, and 17 appear in at most four of these ten classes. Split and
   uncertainty units must be participant and trial, never row or device.
 - `Stand up` contributes 460 trials from 11 participants. Five-device row and
   trial order agrees; maximum observed device timestamp offset is 0.244 s.
