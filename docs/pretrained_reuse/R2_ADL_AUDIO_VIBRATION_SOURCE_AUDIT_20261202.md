@@ -1,0 +1,106 @@
+# ADL audio/vibration source audit — interim, 2026-12-02
+
+## Status
+
+`CANDIDATE_NOT_ADMITTED_FOR_MODEL_FIT_OR_QUALITY_SELECTION`.
+
+This is an interim source and data-quality audit. Eight of the source's 25
+activity archives have been acquired and checked against Zenodo's recorded
+byte counts and MD5 checksums. No model was fitted or evaluated, no sealed
+data was accessed, and no GPU was used. The 17 unacquired activity classes
+remain unknown in this report.
+
+## Source and rights
+
+- Zenodo record `7937591`, version `1.0`, DOI
+  [`10.5281/zenodo.7937591`](https://doi.org/10.5281/zenodo.7937591).
+- The pinned record metadata declares `CC-BY-4.0`; attribution is required.
+- The paper describes 8,615 labeled activity instances from 14 healthy
+  volunteers, recorded in supervised sessions with five fixed multisensor
+  devices in one kitchen/dining-room environment. Audio is 16 kHz; vibration
+  is approximately 1.085 kHz with per-record sample rates. Audio has no native
+  timestamps; the publisher synchronized it to vibration using
+  cross-correlation. The paper reports that video was used only for observer
+  verification and was not released.
+- The participants were 13 men and one woman. The publisher identifies
+  participant ID `999` as the `No activity` background recordings, where no
+  participant was present. This ID is not a human subject group.
+- The official README gives an underscore in the example filename, while the
+  actual ZIP central directory and bundled reader use `multisensor-1.hdf5`.
+  The implementation matches the actual archive; the README example is a
+  documentation inconsistency.
+
+Primary source: [publisher's data descriptor](https://www.mdpi.com/2306-7490/9/12/144).
+
+## Verified payload and actual metadata
+
+The external audit attempt is
+`D:\CodexArtifacts\pretrained-reuse-r2-local\adl-audio-vibration-source-audit-20261202-attempt-01`.
+The official record JSON, per-archive MD5 and SHA-256 receipts, and extracted
+metadata summaries are outside Git. At this point:
+
+- 8/25 ZIP archives are verified; total verified compressed bytes:
+  `2,260,134,881`.
+- The partial machine audit contains 3,366 activity instances: 231 `No
+  activity` windows plus 3,135 labeled action instances in seven action
+  classes.
+- Every inspected archive contains five HDF5 files. Across all five devices,
+  row count, participant order and trial order agree exactly. Maximum observed
+  device timestamp offset is approximately 0.301 seconds. The same trial is
+  therefore five sensor observations of one activity instance, not five
+  independent examples.
+- The seven inspected action classes contain between 373 and 466 instances
+  each. Six have 11 participants; `Walk to room` has nine. The observed
+  participants collectively number 14, but IDs 1, 8 and 17 occur in only one
+  of the seven action classes inspected so far. Split and uncertainty units
+  must be participant and trial, never row or device.
+- In the `Walk` class, 40/464 rows lack each of six slow environmental
+  readings. The audio and three vibration axes are present. These slow
+  environment channels should not be required inputs for an audio/vibration
+  pilot; missingness masks must be retained if those channels are later used.
+- `No activity` contains 231 60-second records with participant ID 999 and
+  widely separated timestamps. It must be treated as a background/time-block
+  control, not mixed into a human participant split as though it came from a
+  15th participant.
+
+Verified archive hashes are recorded in the external `download-history.jsonl`.
+Partial machine audit SHA-256:
+`8cae6a9489603a28e2baaa51dbe0de53d7dff759ff2b8c54d8819b0f2c8090279`.
+
+## Data-quality implications
+
+This source has only 14 human participant groups and one room layout. The
+current seven action classes cover nine to eleven people each; this is far
+below the roadmap's provisional 200-independent-group target for an optional
+sensor task. It cannot support a general sensor-quality claim or the
+project-wide 95–98% target. A low-power, task-specific exploration would need
+to stay explicitly exploratory and use participant-held-out evaluation.
+
+The source has one activity-class label per record. It can support an
+audio-only, vibration-only, and joint-input comparison for this narrow activity
+classification task. It does not provide independent speech, drawing, motion,
+or future-state output labels, so it does not justify adding separate output
+branches or their losses. Before any fit, duration-only, device-only, and
+recording-order controls are required: the publisher reports large class
+duration differences, repeated supervised sessions, and prompted activity
+starts. Model inputs must exclude archive names, filenames, trial IDs,
+participant IDs, timestamps, and sensor IDs.
+
+The input-fusion hypothesis should only proceed if the completed audit confirms
+participant coverage and event alignment, and if modality-ablation results
+show that the second input contributes beyond duration, device, and protocol
+controls. The evaluation must preserve all activity classes and report macro
+and per-class calibrated metrics; no class may be removed to improve Accuracy.
+
+## Reproduction and next gate
+
+The audit code is `scripts/pretrained_reuse/audit_adl_audio_vibration_source.py`.
+Its four CPU tests cover five-device row/group integrity, cross-device
+timestamp offsets, duplicate groups, and non-finite timestamps. The full source
+audit must be run without `--allow-incomplete` after all 25 archives pass
+official size/MD5 verification. Raw media and model weights remain outside Git.
+
+Next gate: finish all 25 archive hashes, produce the complete class-by-
+participant and missingness tables, then decide whether the 14-group source
+merits an explicitly low-power Path A sensor experiment. No model fitting or
+quality selection is authorized by this interim report.
