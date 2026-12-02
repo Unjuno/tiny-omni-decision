@@ -65,3 +65,16 @@ The reusable CPU-only content audit is `scripts/pretrained_reuse/audit_bsd35kcs_
 Snapshot receipt: `D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bsd35kcs-audio-content-qc-attempt-07-snapshot-01.json`, SHA-256 `19968a40f1c9e503a183b061eaf029b0543d2651f1ed1980385773d2f59f3d07`. The snapshot covers manifest SHA-256 `aa12c3987ff89d2a868d4018e5068c12bbc8881efef5795cd808ec564e5eb8cd` and 1,283 acquired rows: all WAVs decoded in mono/44.1 kHz/16-bit format; exact declared-hash duplicate excess was zero; duration median 4.89s (p05 0.41s; p95 30s); normalized-RMS median 0.0591; five files exceeded 10% near-full-scale samples. The five strongest are short `is-e` kick samples whose pinned metadata titles/tags describe bass/kick drums and synthesized/electronic samples, so the waveform amplitude alone is not grounds for exclusion. The lowest-RMS examples are described as quiet bees/rain ambience, also consistent with their broad environmental labels.
 
 The snapshot contains 22 classes and 132 uploaders; the largest uploader contributes 683 rows. Because this is an acquisition-order prefix, these counts are not representative of the complete corpus and cannot be used to set training weights or exclusions. At 22:51 JST the live run had advanced to 1,379 verified media plus one explicit duration exclusion (1,380 processed); the snapshot intentionally retains its earlier manifest hash. The full corpus still needs exact/near-duplicate and uploader-fold validation, followed by a blinded-to-train-fields label-quality audit before any model fit.
+
+The shape-consistent, portable content-audit implementation was then applied
+to a second live snapshot. Receipt:
+`D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bsd35kcs-audio-content-qc-attempt-07-snapshot-02.json`, SHA-256 `9ec195555c95071580a16f9bd63591bc85e3081b3b70f2bbc567d893ee6eff33`.
+It covers 1,467 manifest rows (manifest SHA-256
+`cf307820f66fe0ba2160624bba29c74f3ab5ed2f0d97d9cb1c4cb2211b7c81ec`): all
+decoded, 22 classes, 132 uploaders, largest prefix uploader group 867, and
+zero duplicate declared-hash excess. The same five `is-e` kick samples account
+for the >10% near-full-scale flag; the acquisition-order prefix still omits
+one of the 23 classes. This confirms the code is reusable and the amplitude
+tails are stable for those clips, but the prefix cannot establish global data
+quality or class/group balance. At 22:55 JST the run was at 1,515 verified
+media plus one explicit duration exclusion (1,516 processed); it remains live.

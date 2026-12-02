@@ -36,6 +36,12 @@ def _record(path: Path, sound_id: str, samples: list[int]) -> dict[str, object]:
         "file_sha256": hashlib.sha256(payload).hexdigest(),
         "class": "is-e",
         "uploader": "public-uploader-id",
+        "audio_shape": {
+            "channels": 1,
+            "sample_rate": 44_100,
+            "sample_width_bytes": 2,
+            "duration_seconds": len(samples) / 44_100,
+        },
     }
 
 
@@ -70,4 +76,16 @@ def test_content_audit_fails_closed_on_manifest_size_mismatch(tmp_path: Path) ->
     (run_dir / "media-manifest.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
 
     with pytest.raises(ValueError, match="file size differs from manifest"):
+        audit_audio_content(run_dir)
+
+
+def test_content_audit_fails_closed_on_manifest_shape_mismatch(tmp_path: Path) -> None:
+    run_dir = tmp_path / "run"
+    audio_dir = run_dir / "audio"
+    audio_dir.mkdir(parents=True)
+    row = _record(audio_dir / "bad-shape.wav", "bad-shape", [1, 2, 3])
+    row["audio_shape"]["duration_seconds"] = 1.0
+    (run_dir / "media-manifest.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="audio shape differs from manifest"):
         audit_audio_content(run_dir)

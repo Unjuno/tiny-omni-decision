@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import statistics
+import sys
 import wave
 from collections import Counter
 from datetime import UTC, datetime
@@ -75,6 +76,8 @@ def audit_audio_content(run_dir: Path) -> dict[str, Any]:
                     break
                 samples = array.array("h")
                 samples.frombytes(payload)
+                if sys.byteorder != "little":
+                    samples.byteswap()
                 sample_count += len(samples)
                 zero_count += sum(sample == 0 for sample in samples)
                 near_full_scale_count += sum(abs(sample) >= 32_760 for sample in samples)
@@ -83,6 +86,19 @@ def audit_audio_content(run_dir: Path) -> dict[str, Any]:
                 raise ValueError(f"decoded sample count mismatch for {sound_id}")
 
         duration = frame_count / 44_100
+        declared_shape = row.get("audio_shape")
+        if not isinstance(declared_shape, dict) or (
+            declared_shape.get("channels") != 1
+            or declared_shape.get("sample_rate") != 44_100
+            or declared_shape.get("sample_width_bytes") != 2
+            or not math.isclose(
+                float(declared_shape.get("duration_seconds", -1)),
+                duration,
+                rel_tol=0,
+                abs_tol=1e-9,
+            )
+        ):
+            raise ValueError(f"audio shape differs from manifest for {sound_id}")
         rms = math.sqrt(square_sum / sample_count) / 32_768
         zero_fraction = zero_count / sample_count
         near_full_scale_fraction = near_full_scale_count / sample_count
