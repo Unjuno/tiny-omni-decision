@@ -1,5 +1,26 @@
 # R2 data-quality priority — 2026-12-02
 
+## 2026-12-03 evidence update
+
+The no-admission decision below remains in force. A read-only screen of CUHK-X,
+MMCSG, and an ambient ADL corpus found no source that clears the current
+product-directed multimodal data gate: CUHK-X's reusable license is unresolved,
+MMCSG is stated for research under a separate Data License, and the CC BY ADL
+source has only 14 participants and no ordinary video task. See
+[`R2_MULTIMODAL_DATA_CANDIDATE_RECHECK_20261203.md`](R2_MULTIMODAL_DATA_CANDIDATE_RECHECK_20261203.md).
+
+BSD35k-CS attempt 07 is still live. At 2026-12-03 08:00 JST, 9,275 of 28,590
+selected training records had completed, with 17 duration exclusions. A
+seed-17 sample of 69 acquired WAVs (three distinct uploader groups per class)
+passed independent file-size, SHA-256, and full WAV-decode checks. The
+acquisition manifest also shows exact duplicate media identities; the current
+frozen prefix diagnostic finds one additional same-class group beyond the
+older duplicate-review package. The sample is technical integrity evidence,
+not label validation. Both independent audio-label review sheets remain blank,
+so BSD35k-CS is not admitted for fitting. Details: [integrity sample](R2_BSD35KCS_ACQUIRED_AUDIO_INTEGRITY_SAMPLE_20261203.md),
+[duplicate prefix](R2_BSD35KCS_DUPLICATE_PREFIX_RECHECK_20261203_ATTEMPT03.md),
+and [source preflight](R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md).
+
 ## Decision
 
 `NO_NEW_DATASET_ADMITTED_FOR_A_BROAD_MULTIMODAL_QUALITY_CLAIM`.
@@ -10,10 +31,11 @@ task-specific development conclusions. They do not support the project-wide
 95–98% target or a general four-modality claim. Do not start another model fit
 until a dataset passes the source, group, label, and task-necessity gates below.
 
-This is a read-only synthesis of existing repository reports. It opened no new
-media, annotation, model, feature cache, public test, or sealed-audit payload;
-it ran no model or GPU job and changed no existing dataset, run, checkpoint, or
-user worktree.
+The original 2026-12-02 synthesis below was read-only: it opened no new media,
+annotation, model, feature cache, public test, or sealed-audit payload; it ran
+no model or GPU job and changed no existing dataset, run, checkpoint, or user
+worktree. The separately labeled 2026-12-03 update above records a 69-file
+audio integrity sample and identifies its scope explicitly.
 
 ## Evidence that changes the next action
 
