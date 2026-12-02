@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_NONCOMMERCIAL_AND_GROUP_SUPPORT_LIMITS",
+  "screen_date": "2026-12-03",
+  "sources": {
+    "ActionSense": {
+      "official_license": "CC-BY-NC-SA-4.0",
+      "official_subject_count_claim": 10,
+      "official_activity_label_count_claim": 20,
+      "official_labeled_activity_time_fraction_claim": 0.649,
+      "source_urls": [
+        "https://action-sense.csail.mit.edu/",
+        "https://action-sense.csail.mit.edu/dataset_info.html",
+        "https://action-sense.csail.mit.edu/data.html"
+      ],
+      "payload_or_annotations_accessed": false,
+      "admitted_for_product_fit": false
+    },
+    "CASTLE-2024": {
+      "official_license": "CC-BY-NC-SA-4.0",
+      "official_participant_count_claim": 10,
+      "official_collection_days_claim": 4,
+      "official_video_stream_count_claim": 15,
+      "official_corpus_size_tb_claim": 8.22,
+      "modalities_claimed": ["video", "audio", "IMU", "GPS", "biometrics"],
+      "source_urls": [
+        "https://castle-dataset.github.io/",
+        "https://castle-dataset.github.io/challenges/mm25/"
+      ],
+      "payload_or_annotations_accessed": false,
+      "admitted_for_product_fit": false
+    }
+  },
+  "access_requests_submitted": false,
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false
+}
