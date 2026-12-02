@@ -14,6 +14,8 @@
 
 **2026-12-02 R2 data-source candidate comparison:** Compared DROID, EgoAtlas-100h, SpeakingFaces, and PASTIS-R against independent-group, label-provenance, rights, and task-contract gates. DROID is the strongest *narrow* lead for paired video/robot-state action targets, but its 100-episode release is debug-only and the full-source group/label distribution has not been audited; it is not admitted. No new dataset is admitted for Omni quality selection. See [candidate comparison](docs/pretrained_reuse/R2_DATA_SOURCE_CANDIDATE_COMPARISON_20261202.md).
 
+**2026-12-02 R2 DROID full RLDS object inventory:** A complete metadata-only GCS listing found 2,048 TFRecord shards totaling 1.835 TB and three release-level files; it contains no episode-level group/outcome index. Full RLDS cannot fit the currently available 204.70 GiB on D:, and the separate 100-episode release is debug-only. DROID remains unadmitted pending a metadata-only way to establish a storage-feasible group-disjoint cohort and label coverage. No shard, media, episode, label, model, GPU, or paid compute was accessed. [Inventory audit](docs/pretrained_reuse/R2_DROID_FULL_RLDS_OBJECT_INVENTORY_20261202.md); [receipt](manifests/pretrained_reuse/droid-full-rlds-object-inventory-20261202.json).
+
 **2026-12-02 R2 RoboCasa multi-output / fixed ensemble follow-up:** The
 existing frozen-feature RoboCasa comparison already includes separate action,
 future-state, future-video, and simulator-stage losses through a shared

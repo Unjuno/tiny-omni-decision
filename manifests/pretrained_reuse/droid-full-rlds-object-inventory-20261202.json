@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "audit_id": "droid-full-rlds-object-inventory-20261202",
+  "source": {
+    "bucket": "gresearch",
+    "prefix": "robotics/droid/1.0.0/",
+    "official_schema_repository_revision": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "official_schema_url": "https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/docs/the-droid-dataset.md"
+  },
+  "inventory": {
+    "captured_utc": "2026-12-02T11:40:45Z",
+    "method": "Public Google Cloud Storage JSON API objects.list; paginated to completion; metadata fields only",
+    "page_count": 3,
+    "object_count": 2051,
+    "tfrecord_shard_count": 2048,
+    "tfrecord_shard_bytes": 1834750493757,
+    "total_object_bytes": 1834750560103,
+    "non_tfrecord_objects": [
+      "robotics/droid/1.0.0/CC-BY-4.0",
+      "robotics/droid/1.0.0/dataset_info.json",
+      "robotics/droid/1.0.0/features.json"
+    ],
+    "inventory_file_bytes": 538081,
+    "inventory_file_sha256": "BB57774A2C6F53E732DA80D01EA055018748441E147393ECE88AF7024692FE2D",
+    "inventory_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/droid-full-rlds-inventory-20261202-attempt-01/inventory.json"
+  },
+  "group_and_task_quality": {
+    "full_episode_group_inventory_present_in_object_listing": false,
+    "collector_building_scene_counts_verified_from_episode_rows": false,
+    "episode_level_outcome_distribution_verified": false,
+    "publisher_schema_has_row_level_group_ids": false,
+    "fit_admitted": false,
+    "quality_selection_admitted": false,
+    "reason": "The official object listing exposes 2048 large TFRecord shards and three small release-level files, not an episode-level group/outcome index. The full data payload is about 1.835 TB decimal, above available local storage. The separate droid_100 release is documented as debug-only and is not a representative substitute."
+  },
+  "local_storage_at_audit": {
+    "C_free_gib": 0.13,
+    "D_free_gib": 204.7,
+    "full_rlds_fits_local_storage": false
+  },
+  "access_and_compute": {
+    "tfrecord_or_media_payload_accessed": false,
+    "labels_or_episode_rows_accessed": false,
+    "gpu_used": false,
+    "training": false,
+    "evaluation": false,
+    "cloud_compute_or_paid_compute": false
+  },
+  "next_gate": "Determine from official metadata only whether a complete per-episode sidecar inventory with collector/building/scene/outcome fields can be obtained without reading the RLDS shards; if not, keep DROID unadmitted. Any proposed cohort must be storage-feasible and frozen by the intended generalization group before media or model fitting."
+}
