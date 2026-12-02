@@ -96,3 +96,27 @@ of 28,590); its manifest SHA-256 was
 Payload hash integrity is not perceptual deduplication or semantic label
 validation. Those remain full-corpus gates after acquisition; the current
 sorted prefix is still not representative and is not admitted for fitting.
+
+## Blinded label-review sample frozen (2026-12-02)
+
+Before any fit, a deterministic seed-17 selector now reserves 457 clips from
+the pinned metadata-filtered candidate: 20 per class for 22 classes and all
+17 uploader groups for `is-w`. It selects one clip per uploader within each
+class and excludes the BSD10k development-validation uploader identities.
+The selected records are reserved from fitting. This is a preregistered
+sampling design only; the audio has not been independently reviewed. The
+selection rule, sample hash, tests and reviewer blinding protocol are in
+`docs/pretrained_reuse/R2_BSD35KCS_LABEL_AUDIT_SAMPLING_20261202.md`.
+
+## Latest live acquisition sample (2026-12-02 23:56 JST)
+
+PID 1644 remained live in attempt-07. At 23:56:51 it had completed 2,723
+media records and recorded one explicit duration exclusion (2,724 processed
+IDs total); decoded bytes were 2,527,282,768 and status was `IN_PROGRESS`.
+Four observations 20 seconds apart measured completed-record increments of
+8, 8, and 0, averaging about 0.266 records/second over the 60-second span.
+That short, bursty sample implies roughly 27 hours for the remaining selected
+IDs at a constant row rate, but this is only a rough estimate: file sizes,
+network stalls and retries vary. The process was left running. No checkpoint,
+model, feature extraction, or paid compute was used. The full-corpus
+duplicate, group-split, and audio-only label gates remain open.
