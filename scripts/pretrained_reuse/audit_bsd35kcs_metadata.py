@@ -174,7 +174,7 @@ def uploader_presence_stratified_folds(
     order = sorted(
         group_labels,
         key=lambda group: (
-            -sum(1 / total_groups[label] for label in group_labels[group]),
+            -sum(1 / total_groups[label] for label in sorted(group_labels[group])),
             _stable_group_key(seed, group),
         ),
     )
@@ -190,7 +190,7 @@ def uploader_presence_stratified_folds(
                     - (fold_labels[fold][label] - targets[label]) ** 2
                 )
                 / (targets[label] + 1)
-                for label in group_labels[group]
+                for label in sorted(group_labels[group])
             )
             old_size_error = fold_group_counts[fold] - group_targets
             new_size_error = old_size_error + 1

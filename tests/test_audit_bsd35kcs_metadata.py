@@ -1,6 +1,16 @@
 from __future__ import annotations
 
-from scripts.pretrained_reuse.audit_bsd35kcs_metadata import audit_metadata, candidate_train_rows
+import json
+import os
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+from scripts.pretrained_reuse.audit_bsd35kcs_metadata import (
+    audit_metadata,
+    candidate_train_rows,
+)
 
 
 def _row(sound_id: str, uploader: str, label: str, license_url: str) -> dict[str, str]:
@@ -66,6 +76,44 @@ def test_candidate_hash_and_counts_are_deterministic() -> None:
     first = audit_metadata(fresh, legacy, seed=17)
     second = audit_metadata(fresh, legacy, seed=17)
     assert first == second
+
+
+def test_uploader_presence_folds_are_stable_across_python_hash_seeds() -> None:
+    rng = random.Random(6)
+    labels = [f"c{index}" for index in range(11)]
+    probabilities = [0.03 + 0.09 * ((index * 7 + 18) % 10) for index in range(11)]
+    rows = [
+        {"uploader": f"uploader-{group:03d}", "class": label}
+        for group in range(80)
+        for label, probability in zip(labels, probabilities, strict=True)
+        if rng.random() < probability
+    ]
+    child = (
+        "import hashlib, json, sys\n"
+        "from scripts.pretrained_reuse.audit_bsd35kcs_metadata import "
+        "uploader_presence_stratified_folds\n"
+        "rows = json.load(sys.stdin)\n"
+        "assignment = uploader_presence_stratified_folds(rows, seed=17)\n"
+        "payload = '\\n'.join(f'{group}\\t{fold}' for group, fold in sorted(assignment.items()))\n"
+        "print(hashlib.sha256(payload.encode()).hexdigest())\n"
+    )
+    repo_root = Path(__file__).parents[1]
+    hashes = []
+    for hash_seed in ("1", "17", "999"):
+        environment = os.environ.copy()
+        environment["PYTHONHASHSEED"] = hash_seed
+        result = subprocess.run(
+            [sys.executable, "-c", child],
+            cwd=repo_root,
+            env=environment,
+            input=json.dumps(rows),
+            capture_output=True,
+            check=True,
+            text=True,
+        )
+        hashes.append(result.stdout.strip())
+
+    assert len(set(hashes)) == 1
 
 
 def test_unknown_license_and_non_bst_labels_are_not_candidates() -> None:
