@@ -16,6 +16,8 @@
 
 **2026-12-02 R2 DROID full RLDS object inventory:** A complete metadata-only GCS listing found 2,048 TFRecord shards totaling 1.835 TB and three release-level files; it contains no episode-level group/outcome index. Full RLDS cannot fit the currently available 204.70 GiB on D:, and the separate 100-episode release is debug-only. DROID remains unadmitted pending a metadata-only way to establish a storage-feasible group-disjoint cohort and label coverage. No shard, media, episode, label, model, GPU, or paid compute was accessed. [Inventory audit](docs/pretrained_reuse/R2_DROID_FULL_RLDS_OBJECT_INVENTORY_20261202.md); [receipt](manifests/pretrained_reuse/droid-full-rlds-object-inventory-20261202.json).
 
+**2026-12-02 R2 DROID raw metadata sidecar discrepancy:** The pinned official schema says raw episode folders contain `metadata_*.json`, but the complete current public GCS JSON-glob listing returned only `svo_names.json`; no episode sidecars were listed. This is a release/documentation discrepancy, not proof the files never existed. Do not acquire DROID media or fit until a compact current-release group/outcome index is published. [Audit](docs/pretrained_reuse/R2_DROID_RAW_METADATA_SIDECAR_AUDIT_20261202.md); [receipt](manifests/pretrained_reuse/droid-raw-metadata-sidecar-listing-20261202.json).
+
 **2026-12-02 R2 RoboCasa multi-output / fixed ensemble follow-up:** The
 existing frozen-feature RoboCasa comparison already includes separate action,
 future-state, future-video, and simulator-stage losses through a shared
