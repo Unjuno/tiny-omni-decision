@@ -1,134 +1,154 @@
 from __future__ import annotations
 
-import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
 
 import pytest
 
-from scripts.pretrained_reuse.audit_avmit_annotations import audit_annotations
+from scripts.pretrained_reuse import audit_avmit_annotations as audit
 
 
-def _write_csv(path, fieldnames, rows):
-    with path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
+def _rows() -> list[dict[str, str]]:
+    return [
+        {
+            "asset_id_sha256": "a" * 64,
+            "feature_record": "barking/yt-yFToPGxsSgw_5.tfrecord",
+            "split": "train",
+            "target_label": "barking",
+        },
+        {
+            "asset_id_sha256": "b" * 64,
+            "feature_record": "sneezing/yt-yFToPGxsSgw_8.tfrecord",
+            "split": "train",
+            "target_label": "sneezing",
+        },
+        {
+            "asset_id_sha256": "c" * 64,
+            "feature_record": "barking/abcdefghijk_3.tfrecord",
+            "split": "train",
+            "target_label": "barking",
+        },
+    ]
 
 
-def _ratings_row(filename, *, location="training", votes=(0, 0, 3), label="barking"):
-    return {
-        "filename": filename,
-        "r1": str(votes[0]),
-        "r2": str(votes[1]),
-        "r3": str(votes[2]),
-        "AVMIT_label": label,
-        "MIT_label": "dog",
-        "video_location": location,
-        "tfrecord_filename": "ignored.tfrecord",
-    }
-
-
-def test_audit_excludes_public_test_and_source_validation_before_labels(tmp_path):
-    ratings = tmp_path / "ratings.csv"
-    test_manifest = tmp_path / "test.csv"
-    _write_csv(
-        test_manifest,
-        ["filename", "AVMIT_label", "MIT_label", "video_location"],
-        [{"filename": "test/test-1.mp4", "AVMIT_label": "SECRET", "MIT_label": "SECRET"}],
+def _raw(rows: list[dict[str, str]] | None = None) -> bytes:
+    records = _rows() if rows is None else rows
+    return b"".join(
+        json.dumps(record, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+        for record in records
     )
-    _write_csv(
-        ratings,
-        ["filename", "r1", "r2", "r3", "AVMIT_label", "MIT_label", "video_location"],
+
+
+def _pin_fixture(monkeypatch: pytest.MonkeyPatch, raw: bytes) -> None:
+    monkeypatch.setattr(audit, "APPROVED_TRAIN_BYTES", len(raw))
+    monkeypatch.setattr(audit, "APPROVED_TRAIN_SHA256", hashlib.sha256(raw).hexdigest())
+    monkeypatch.setattr(audit, "APPROVED_TRAIN_ROWS", len(raw.splitlines()))
+
+
+def test_pinned_train_metadata_reports_source_groups_and_label_counts(monkeypatch):
+    raw = _raw()
+    _pin_fixture(monkeypatch, raw)
+
+    result = audit.audit_train_bytes(raw)
+
+    assert result["source_artifact"]["rows"] == 3
+    assert result["data_quality"]["unique_feature_records"] == 3
+    assert result["data_quality"]["parsed_source_video_id_groups"] == 1
+    assert result["data_quality"]["records_with_parsed_source_video_id"] == 2
+    assert result["data_quality"]["records_without_parsed_source_video_id"] == 1
+    assert result["data_quality"]["source_video_groups_with_multiple_records"] == 1
+    assert result["data_quality"]["source_video_groups_with_multiple_target_labels"] == 1
+    assert result["data_quality"]["target_label_counts"] == {"barking": 2, "sneezing": 1}
+    assert "unavailable" in result["data_quality"]["vote_counts_or_rater_agreement"]
+    assert result["fit_admission_status"] == "NOT_ADMITTED"
+    assert result["isolation"]["prior_sealed_ids_or_labels_opened"] is False
+
+
+def test_wrong_artifact_hash_is_rejected_before_json_decoding(monkeypatch):
+    raw = b"this is deliberately not JSON\n"
+    monkeypatch.setattr(audit, "APPROVED_TRAIN_BYTES", len(raw))
+    monkeypatch.setattr(audit, "APPROVED_TRAIN_SHA256", "0" * 64)
+    monkeypatch.setattr(audit.json, "loads", lambda *_args, **_kwargs: pytest.fail("decoded"))
+
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        audit.audit_train_bytes(raw)
+
+
+def test_wrong_byte_count_is_rejected_before_hash_or_json(monkeypatch):
+    raw = b"{}\n"
+    monkeypatch.setattr(audit, "APPROVED_TRAIN_BYTES", len(raw) + 1)
+    monkeypatch.setattr(audit.json, "loads", lambda *_args, **_kwargs: pytest.fail("decoded"))
+
+    with pytest.raises(ValueError, match="byte count mismatch"):
+        audit.audit_train_bytes(raw)
+
+
+@pytest.mark.parametrize(
+    ("mutate", "message"),
+    [
+        (lambda row: row.update(split="validation"), "non-TRAIN"),
+        (lambda row: row.update(asset_id_sha256="bad"), "invalid asset hash"),
+        (lambda row: row.update(feature_record="../sealed/file.tfrecord"), "unsafe feature"),
+        (lambda row: row.update(target_label=""), "missing target label"),
+    ],
+)
+def test_invalid_train_records_fail_closed(monkeypatch, mutate, message):
+    rows = _rows()
+    mutate(rows[0])
+    raw = _raw(rows)
+    _pin_fixture(monkeypatch, raw)
+
+    with pytest.raises(ValueError, match=message):
+        audit.audit_train_bytes(raw)
+
+
+def test_duplicate_feature_records_fail_closed(monkeypatch):
+    rows = _rows()
+    rows[1]["feature_record"] = rows[0]["feature_record"]
+    raw = _raw(rows)
+    _pin_fixture(monkeypatch, raw)
+
+    with pytest.raises(ValueError, match="duplicate feature_record"):
+        audit.audit_train_bytes(raw)
+
+
+def test_only_fixed_train_artifact_path_can_be_opened(monkeypatch, tmp_path: Path):
+    opened: list[Path] = []
+    monkeypatch.setattr(Path, "read_bytes", lambda path: opened.append(path) or b"")
+
+    with pytest.raises(ValueError, match="fixed non-sealed TRAIN"):
+        audit.audit_approved_train(tmp_path / "sealed.jsonl")
+
+    assert opened == []
+
+
+def test_legacy_mixed_csv_cli_is_rejected_before_any_input_is_opened(
+    monkeypatch, tmp_path: Path
+):
+    opened: list[Path] = []
+
+    def forbidden_open(path: Path, *args, **kwargs):
+        opened.append(path)
+        raise AssertionError("legacy CSV path must not be opened")
+
+    monkeypatch.setattr(Path, "open", forbidden_open)
+    monkeypatch.setattr(
+        sys,
+        "argv",
         [
-            _ratings_row("test/test-1.mp4", votes=("bad", "bad", "bad"), label="SECRET"),
-            _ratings_row(
-                "validation/val-1.mp4", location="validation", votes=("bad", "bad", "bad")
-            ),
-            _ratings_row("class/train-1.mp4"),
+            "audit_avmit_annotations",
+            "--ratings",
+            str(tmp_path / "ratings.csv"),
+            "--test-manifest",
+            str(tmp_path / "test.csv"),
+            "--output",
+            str(tmp_path / "out.json"),
         ],
     )
 
-    result = audit_annotations(ratings, test_manifest, seed=17)
+    with pytest.raises(SystemExit):
+        audit.main()
 
-    assert result["source_rows"]["test_rows_excluded_before_vote_or_label_access"] == 1
-    assert result["source_rows"]["source_validation_rows_skipped_before_labels"] == 1
-    assert result["isolation"]["test_ratings_loaded_or_aggregated"] is False
-    assert "SECRET" not in str(result)
-    assert result["source_rows"]["source_training_rows_audited"] == 1
-
-
-def test_candidate_split_is_deterministic_and_groups_filename_stems(tmp_path):
-    ratings = tmp_path / "ratings.csv"
-    test_manifest = tmp_path / "test.csv"
-    _write_csv(test_manifest, ["filename"], [{"filename": "test/test.mp4"}])
-    rows = [
-        _ratings_row("class_a/shared-id.mp4", label="barking"),
-        _ratings_row("class_b/shared-id.webm", label="barking"),
-        *[_ratings_row(f"class/item-{index}.mp4", label="frying") for index in range(40)],
-        _ratings_row("test/test.mp4", votes=("invalid", "invalid", "invalid")),
-    ]
-    _write_csv(
-        ratings,
-        ["filename", "r1", "r2", "r3", "AVMIT_label", "MIT_label", "video_location"],
-        rows,
-    )
-
-    first = audit_annotations(ratings, test_manifest, seed=17)
-    second = audit_annotations(ratings, test_manifest, seed=17)
-
-    assert first == second
-    assert first["video_identity"]["filename_stem_groups"] == 41
-    assert first["video_identity"]["cross_directory_basename_collision_groups"] == 1
-    assert first["candidate_split_preview"]["identity_group_overlap"] == 0
-
-
-def test_moments_youtube_offsets_share_one_source_group(tmp_path):
-    ratings = tmp_path / "ratings.csv"
-    test_manifest = tmp_path / "test.csv"
-    _write_csv(test_manifest, ["filename"], [{"filename": "test/test.mp4"}])
-    rows = [
-        _ratings_row("barking/yt-zxQfALnTdfc_35.mp4"),
-        _ratings_row("giggling/yt-zxQfALnTdfc_56.mp4", label="giggling"),
-        *[_ratings_row(f"class/other-{index}.mp4") for index in range(20)],
-        _ratings_row("test/test.mp4", votes=("invalid", "invalid", "invalid")),
-    ]
-    _write_csv(
-        ratings,
-        ["filename", "r1", "r2", "r3", "AVMIT_label", "MIT_label", "video_location"],
-        rows,
-    )
-
-    result = audit_annotations(ratings, test_manifest, seed=17)
-
-    assert result["video_identity"]["source_group_proxy_groups"] == 21
-    assert result["video_identity"]["youtube_source_ids_detected"] == 1
-    assert result["video_identity"]["rows_with_parsed_youtube_source_id"] == 2
-    assert result["candidate_split_preview"]["identity_group_overlap"] == 0
-
-
-@pytest.mark.parametrize("votes", [(0, 0, 0), (-1, 1, 3), (2, 2, 2)])
-def test_invalid_vote_counts_fail_closed(tmp_path, votes):
-    ratings = tmp_path / "ratings.csv"
-    test_manifest = tmp_path / "test.csv"
-    _write_csv(test_manifest, ["filename"], [{"filename": "test/test.mp4"}])
-    _write_csv(
-        ratings,
-        ["filename", "r1", "r2", "r3", "AVMIT_label", "MIT_label", "video_location"],
-        [_ratings_row("class/train.mp4", votes=votes), _ratings_row("test/test.mp4")],
-    )
-
-    with pytest.raises(ValueError, match="sum to 3"):
-        audit_annotations(ratings, test_manifest)
-
-
-def test_missing_public_test_id_fails_closed(tmp_path):
-    ratings = tmp_path / "ratings.csv"
-    test_manifest = tmp_path / "test.csv"
-    _write_csv(test_manifest, ["filename"], [{"filename": "test/missing.mp4"}])
-    _write_csv(
-        ratings,
-        ["filename", "r1", "r2", "r3", "AVMIT_label", "MIT_label", "video_location"],
-        [_ratings_row("class/train.mp4")],
-    )
-
-    with pytest.raises(ValueError, match="test manifest IDs missing"):
-        audit_annotations(ratings, test_manifest)
+    assert opened == []
