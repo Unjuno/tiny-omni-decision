@@ -11,6 +11,7 @@ import pytest
 
 from scripts.pretrained_reuse.acquire_bsd35kcs_licensed_audio import (
     _data_start,
+    _select_rows,
     _unpack_audio,
     _validate_wav,
     _verify_partial_resume,
@@ -18,6 +19,19 @@ from scripts.pretrained_reuse.acquire_bsd35kcs_licensed_audio import (
     parse_multipart_ranges,
 )
 from scripts.pretrained_reuse.inspect_bsd35kcs_remote_audio_zip import BSD35K_AUDIO_MD5
+
+
+def test_explicit_acquisition_ids_are_sorted_and_must_be_eligible() -> None:
+    rows = [
+        {"sound_id": "102", "license_id": "CC0-1.0"},
+        {"sound_id": "101", "license_id": "CC-BY-4.0"},
+    ]
+    selected = _select_rows(rows, limit=None, include_ids={"102", "101"})
+    assert [row["sound_id"] for row in selected] == ["101", "102"]
+    with pytest.raises(ValueError, match="absent from the pinned eligible corpus"):
+        _select_rows(rows, limit=None, include_ids={"999"})
+    with pytest.raises(ValueError, match="cannot be combined"):
+        _select_rows(rows, limit=1, include_ids={"101"})
 
 
 def test_multipart_parser_uses_declared_lengths_even_if_payload_has_boundary_bytes() -> None:

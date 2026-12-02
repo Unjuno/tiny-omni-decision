@@ -94,8 +94,12 @@ def validate_corpus(
     expected_rows: list[dict[str, str]],
     *,
     expected_examples: int = EXPECTED_CANDIDATE_ROWS,
+    validation_scope: str = "full_candidate_corpus",
+    expected_ids_file_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Verify completion, ID/metadata equality, file integrity, and split safety."""
+    if validation_scope not in {"full_candidate_corpus", "explicit_id_subset"}:
+        raise ValueError("unsupported validation scope")
     run_path = run_dir / "run-metadata.json"
     manifest_path = run_dir / "media-manifest.jsonl"
     exclusion_path = run_dir / "duration-exclusions.jsonl"
@@ -110,6 +114,15 @@ def validate_corpus(
         raise ValueError("run metadata does not rule out DCASE evaluation access")
     if run.get("model_or_gpu_used") is not False:
         raise ValueError("unexpected model or GPU use in this acquisition run")
+    if validation_scope == "explicit_id_subset":
+        if (
+            not expected_ids_file_sha256
+            or run.get("selection_policy") != "explicit_ids"
+            or run.get("requested_ids_file_sha256") != expected_ids_file_sha256
+        ):
+            raise ValueError("explicit ID file does not match the acquisition input")
+    elif expected_ids_file_sha256 is not None:
+        raise ValueError("an explicit ID file hash requires explicit subset validation scope")
 
     raw_manifest = manifest_path.read_bytes()
     manifest_hash = _sha256(raw_manifest)
@@ -275,6 +288,7 @@ def validate_corpus(
 
     return {
         "status": "PASS",
+        "validation_scope": validation_scope,
         "examples": len(records),
         "duration_excluded_examples": len(exclusions_by_id),
         "duration_exclusions_sha256": exclusion_hash,
@@ -297,10 +311,41 @@ def main() -> None:
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("bsd35k_metadata_zip", type=Path)
     parser.add_argument("bsd10k_metadata_zip", type=Path)
+    parser.add_argument(
+        "--ids-file",
+        type=Path,
+        help="newline-delimited expected IDs for validating an explicit subset acquisition",
+    )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     candidates = _read_metadata(args.bsd35k_metadata_zip, args.bsd10k_metadata_zip)
-    report = validate_corpus(args.run_dir, candidates)
+    expected_examples = EXPECTED_CANDIDATE_ROWS
+    validation_scope = "full_candidate_corpus"
+    expected_ids_file_sha256: str | None = None
+    if args.ids_file is not None:
+        ids_bytes = args.ids_file.read_bytes()
+        expected_ids_file_sha256 = _sha256(ids_bytes)
+        ids = [
+            line.strip()
+            for line in ids_bytes.decode("utf-8").splitlines()
+            if line.strip()
+        ]
+        if not ids or len(ids) != len(set(ids)):
+            raise ValueError("expected ID file must be nonempty and contain no duplicates")
+        expected_ids = set(ids)
+        candidates_by_id = {row["sound_id"]: row for row in candidates}
+        if expected_ids - candidates_by_id.keys():
+            raise ValueError("expected ID file contains IDs outside the pinned eligible corpus")
+        candidates = [candidates_by_id[sound_id] for sound_id in ids]
+        expected_examples = len(ids)
+        validation_scope = "explicit_id_subset"
+    report = validate_corpus(
+        args.run_dir,
+        candidates,
+        expected_examples=expected_examples,
+        validation_scope=validation_scope,
+        expected_ids_file_sha256=expected_ids_file_sha256,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))

@@ -131,6 +131,34 @@ def test_partial_run_is_never_certified(tmp_path: Path) -> None:
         validate_corpus(run_dir, expected_rows, expected_examples=5)
 
 
+def test_explicit_subset_validation_binds_the_exact_id_file_hash(tmp_path: Path) -> None:
+    run_dir, expected_rows = _build_run(tmp_path)
+    run_path = run_dir / "run-metadata.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    run["selection_policy"] = "explicit_ids"
+    run["requested_ids_file_sha256"] = "expected-id-file-hash"
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+
+    report = validate_corpus(
+        run_dir,
+        expected_rows,
+        expected_examples=5,
+        validation_scope="explicit_id_subset",
+        expected_ids_file_sha256="expected-id-file-hash",
+    )
+
+    assert report["status"] == "PASS"
+    assert report["validation_scope"] == "explicit_id_subset"
+    with pytest.raises(ValueError, match="does not match the acquisition input"):
+        validate_corpus(
+            run_dir,
+            expected_rows,
+            expected_examples=5,
+            validation_scope="explicit_id_subset",
+            expected_ids_file_sha256="wrong-id-file-hash",
+        )
+
+
 def test_exact_duplicate_media_crossing_uploader_folds_fails_closed(tmp_path: Path) -> None:
     run_dir, expected_rows = _build_run(tmp_path, duplicate=True)
 

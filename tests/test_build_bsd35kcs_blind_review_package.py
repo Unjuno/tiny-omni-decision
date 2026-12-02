@@ -69,6 +69,7 @@ def _fixture(tmp_path: Path, *, status: str = "COMPLETE") -> dict[str, Path | li
     ).encode()
     selection_path.write_bytes(selection_bytes)
     selection_id_hash = hashlib.sha256(b"s1\ns2\n").hexdigest()
+    selection_set_hash = hashlib.sha256(b"s1\ns2").hexdigest()
     metadata_zip = tmp_path / "unused-metadata.zip"
     metadata_zip.write_bytes(b"fixture")
     return {
@@ -77,6 +78,7 @@ def _fixture(tmp_path: Path, *, status: str = "COMPLETE") -> dict[str, Path | li
         "selection_path": selection_path,
         "selection_sha": hashlib.sha256(selection_bytes).hexdigest(),
         "selection_id_hash": selection_id_hash,
+        "selection_set_hash": selection_set_hash,
         "metadata_zip": metadata_zip,
         "selected": selected,
     }
@@ -98,10 +100,23 @@ def _build(tmp_path: Path, fixture: dict[str, object], **overrides: object) -> d
     return package.build_review_package(**args)  # type: ignore[arg-type]
 
 
+@pytest.mark.parametrize("validation_scope", ["full_candidate_corpus", "explicit_id_subset"])
 def test_builds_separate_blind_reviewer_package_and_restricted_key(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    validation_scope: str,
 ) -> None:
     fixture = _fixture(tmp_path)
+    if validation_scope == "explicit_id_subset":
+        validation_path = Path(fixture["validation_path"])
+        validation = json.loads(validation_path.read_text(encoding="utf-8"))
+        validation["validation_scope"] = validation_scope
+        validation_path.write_text(json.dumps(validation), encoding="utf-8")
+        run_path = Path(fixture["run_dir"]) / "run-metadata.json"
+        run = json.loads(run_path.read_text(encoding="utf-8"))
+        run["selection_policy"] = "explicit_ids"
+        run["selected_ids_sha256"] = fixture["selection_set_hash"]
+        run_path.write_text(json.dumps(run), encoding="utf-8")
     monkeypatch.setattr(package, "SAMPLE_COUNT", 2)
     monkeypatch.setattr(package, "SAMPLE_ID_ORDER_SHA256", fixture["selection_id_hash"])
     monkeypatch.setattr(
@@ -144,6 +159,26 @@ def test_builds_separate_blind_reviewer_package_and_restricted_key(
     assert {row["sound_id"] for row in key["rows"]} == {"s1", "s2"}
     assert {row["source_class"] for row in key["rows"]} == {"fx-a", "is-p"}
     assert key_path.parent != reviewer_dir
+
+
+def test_explicit_subset_receipt_must_bind_exact_review_ids(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fixture = _fixture(tmp_path)
+    monkeypatch.setattr(package, "SAMPLE_COUNT", 2)
+    monkeypatch.setattr(package, "SAMPLE_ID_ORDER_SHA256", fixture["selection_id_hash"])
+    validation_path = Path(fixture["validation_path"])
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    validation["validation_scope"] = "explicit_id_subset"
+    validation_path.write_text(json.dumps(validation), encoding="utf-8")
+    run_path = Path(fixture["run_dir"]) / "run-metadata.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    run["selection_policy"] = "explicit_ids"
+    run["selected_ids_sha256"] = "wrong"
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="does not match the complete frozen review sample"):
+        _build(tmp_path, fixture)
 
 
 def test_partial_acquisition_fails_before_creating_any_output(tmp_path: Path) -> None:

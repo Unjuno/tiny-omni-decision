@@ -72,7 +72,8 @@ def build_review_package(
 ) -> dict[str, Any]:
     """Create anonymized audio/review sheets and a separate restricted mapping key.
 
-    The input corpus must be COMPLETE and have a matching PASS validation receipt.
+    The input may be a COMPLETE full corpus or an explicit-ID subset containing
+    every frozen review item. A matching PASS validation receipt is mandatory.
     Outputs are created only when both destinations are new; source files are read
     and copied, never rewritten. Review items remain reserved from model fitting.
     """
@@ -95,7 +96,10 @@ def build_review_package(
 
     validation = json.loads(validation_report_path.read_text(encoding="utf-8"))
     if validation.get("status") != "PASS":
-        raise ValueError("a PASS full-corpus validation report is required")
+        raise ValueError("a PASS corpus validation report is required")
+    validation_scope = validation.get("validation_scope", "full_candidate_corpus")
+    if validation_scope not in {"full_candidate_corpus", "explicit_id_subset"}:
+        raise ValueError("validation report has an unsupported scope")
     if validation.get("media_manifest_sha256") != manifest_sha256:
         raise ValueError("validation report is for a different media manifest")
     if validation.get("unique_sound_ids") != run_metadata.get("completed_examples"):
@@ -114,6 +118,13 @@ def build_review_package(
     sample_order_hash = _sha256_bytes(("\n".join(sample_ids) + "\n").encode("utf-8"))
     if sample_order_hash != SAMPLE_ID_ORDER_SHA256 or len(set(sample_ids)) != SAMPLE_COUNT:
         raise ValueError("frozen sample ID order/hash mismatch")
+    if validation_scope == "explicit_id_subset":
+        expected_subset_hash = _sha256_bytes("\n".join(sorted(sample_ids)).encode("utf-8"))
+        if (
+            run_metadata.get("selection_policy") != "explicit_ids"
+            or run_metadata.get("selected_ids_sha256") != expected_subset_hash
+        ):
+            raise ValueError("subset acquisition does not match the complete frozen review sample")
 
     taxonomy = _read_taxonomy(metadata_zip)
     taxonomy_by_label = {row["class_key"]: row for row in taxonomy}
