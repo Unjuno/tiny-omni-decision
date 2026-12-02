@@ -181,6 +181,96 @@ def test_explicit_subset_receipt_must_bind_exact_review_ids(
         _build(tmp_path, fixture)
 
 
+def test_keeps_duration_exclusion_explicit_without_replacing_frozen_sample(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fixture = _fixture(tmp_path)
+    monkeypatch.setattr(package, "SAMPLE_COUNT", 2)
+    monkeypatch.setattr(package, "SAMPLE_ID_ORDER_SHA256", fixture["selection_id_hash"])
+    monkeypatch.setattr(
+        package,
+        "_read_taxonomy",
+        lambda _path: [
+            {
+                "class_key": "fx-a",
+                "top_level": "Sound effects",
+                "second_level": "Animal",
+                "description": "An animal sound event.",
+                "examples": "",
+            },
+            {
+                "class_key": "is-p",
+                "top_level": "Instrument samples",
+                "second_level": "Percussion",
+                "description": "A percussive instrument sample.",
+                "examples": "",
+            },
+        ],
+    )
+    run_dir = Path(fixture["run_dir"])
+    (run_dir / "audio" / "s2.wav").unlink()
+    media = [
+        {
+            "sound_id": "s1",
+            "relative_path": "audio/s1.wav",
+            "class": "fx-a",
+            "uploader": "u1",
+            "file_sha256": hashlib.sha256((run_dir / "audio" / "s1.wav").read_bytes()).hexdigest(),
+        }
+    ]
+    manifest = (json.dumps(media[0], sort_keys=True) + "\n").encode()
+    (run_dir / "media-manifest.jsonl").write_bytes(manifest)
+    exclusion = {
+        "sound_id": "s2",
+        "class": "is-p",
+        "uploader": "u2",
+        "exclusion_reason": "duration_exceeds_30_seconds",
+    }
+    exclusion_bytes = (json.dumps(exclusion, sort_keys=True) + "\n").encode()
+    (run_dir / "duration-exclusions.jsonl").write_bytes(exclusion_bytes)
+    run_path = run_dir / "run-metadata.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    run.update(
+        {
+            "media_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+            "completed_examples": 1,
+            "excluded_examples": 1,
+            "duration_exclusions_sha256": hashlib.sha256(exclusion_bytes).hexdigest(),
+            "selection_policy": "explicit_ids",
+            "selected_ids_sha256": fixture["selection_set_hash"],
+        }
+    )
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+    validation_path = Path(fixture["validation_path"])
+    validation_path.write_text(
+        json.dumps(
+            {
+                "status": "PASS",
+                "validation_scope": "explicit_id_subset",
+                "media_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+                "unique_sound_ids": 1,
+                "duration_excluded_examples": 1,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    result = _build(tmp_path, fixture)
+
+    assert result["sample_count"] == 2
+    assert result["reviewable_count"] == 1
+    assert result["duration_excluded_count"] == 1
+    package_dir = Path(result["reviewer_package"])
+    manifest = json.loads((package_dir / "package-manifest.json").read_text(encoding="utf-8"))
+    assert manifest["reviewable_count"] == 1
+    assert manifest["duration_excluded_count"] == 1
+    assert len(list((package_dir / "audio").glob("*.wav"))) == 1
+    key = json.loads(Path(result["restricted_key"]).read_text(encoding="utf-8"))
+    excluded_row = next(row for row in key["rows"] if row["sound_id"] == "s2")
+    assert excluded_row["review_status"] == "excluded_duration"
+    assert "blind_id" not in excluded_row
+
+
 def test_partial_acquisition_fails_before_creating_any_output(tmp_path: Path) -> None:
     fixture = _fixture(tmp_path, status="IN_PROGRESS")
 

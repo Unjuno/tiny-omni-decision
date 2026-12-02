@@ -122,3 +122,46 @@ nominal Cohen's kappa, and IDs requiring adjudication. Agreement with creator
 labels is descriptive audit evidence, not accuracy against verified ground
 truth; the report does not admit data for fitting. Four tests cover counts,
 agreement, ambiguity and fail-closed inputs.
+
+### 2026-12-03 execution result
+
+The separate frozen-ID acquisition completed and was validated against the
+pinned metadata. The frozen selection remains all 457 IDs with the original
+seed, ordering, and hashes. Four selected WAVs exceed the acquisition's strict
+30-second cap by a small amount; they are recorded as duration exclusions, not
+replaced. The validator passed for 453 actual media files, with 453 unique
+media hashes and zero duplicate hashes across its uploader-group folds. The
+class-level count loss is explicit, and a full 457-record audio review is not
+yet possible.
+
+The review-package builder retains every frozen ID in the restricted key,
+marks the four unavailable items with their validated duration-exclusion
+reason, and creates reviewer sheets for the 453 available recordings. The
+public package contains 453 audio files and no source IDs, labels, or uploader
+names. Its manifest records `sample_count: 457`, `reviewable_count: 453`, and
+`duration_excluded_count: 4`. This is a partial blind label audit; it must not
+be reported as a completed 457-record review. The package has not been
+reviewed: both reviewer sheets remain blank, and no training or model
+evaluation has used these reserved items.
+
+External artifacts (D:):
+
+- Acquisition: `bsd35kcs-blind-review-audio-20261203-attempt-01`; media
+  manifest SHA-256
+  `170e2bb40d065a49fcb6faf753c299e0a608cd0a34d02f91274204b4aff93ac1`.
+- Validation: `bsd35kcs-blind-review-acquisition-20261203-attempt-01/validation-explicit-subset.json`;
+  SHA-256
+  `2acd6f7a7cc95999a76ad9130130d826662525c8e3da483b3a0069cb54dbaac2`;
+  status PASS; 453 examples; 4 duration exclusions.
+- Reviewer package: `bsd35kcs-blind-review-package-20261203-attempt-01`;
+  package manifest SHA-256
+  `5ac0dc61a430f750402eeefd2ac034d411f064cc514f1130d2f53a07b4295bb41`;
+  audio SHA-256 set `a9610c285a23b338a2c200d4310fa012546741870c8f25c59f33a576d64a5350`.
+- Restricted mapping key is stored separately at
+  `bsd35kcs-blind-review-restricted-20261203-attempt-01/restricted-key.json`;
+  SHA-256 `3f7f33283856b44a39dd4783b1d69308efd0c886783424a65e65f275ade5f701`.
+- Ordered frozen sample ID hash remains
+  `068fff000e8495e41408baefe9fdb6a36d193b0a007204df15e355130c5c778e`.
+
+The separate full-corpus acquisition is an independent process and was not
+modified. No sealed evaluation data, model, checkpoint, or GPU was used.

@@ -26,23 +26,44 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _load_key(path: Path) -> tuple[dict[str, dict[str, str]], str]:
+def _load_key(
+    path: Path,
+) -> tuple[dict[str, dict[str, str]], str, list[dict[str, str]], set[str]]:
     key = json.loads(path.read_text(encoding="utf-8"))
     if key.get("status") != "RESTRICTED_KEY_KEEP_SEPARATE_FROM_REVIEWERS":
         raise ValueError("restricted review key has an unexpected status")
     rows = key.get("rows")
     if not isinstance(rows, list) or len(rows) != SAMPLE_COUNT:
         raise ValueError("restricted key must contain the frozen 457 review rows")
-    by_blind_id = {str(row.get("blind_id", "")): row for row in rows}
-    if len(by_blind_id) != SAMPLE_COUNT or "" in by_blind_id:
-        raise ValueError("restricted key contains missing or duplicate blind IDs")
     ordered_ids = [str(row.get("sound_id", "")) for row in rows]
-    if any(not sound_id for sound_id in ordered_ids):
-        raise ValueError("restricted key contains a missing source ID")
+    if any(not sound_id for sound_id in ordered_ids) or len(set(ordered_ids)) != SAMPLE_COUNT:
+        raise ValueError("restricted key contains missing or duplicate source IDs")
     id_hash = _sha256(("\n".join(ordered_ids) + "\n").encode("utf-8"))
     if id_hash != SAMPLE_ID_ORDER_SHA256:
         raise ValueError("restricted key does not match the frozen sample ID order")
-    return by_blind_id, id_hash
+    by_blind_id: dict[str, dict[str, str]] = {}
+    excluded: list[dict[str, str]] = []
+    classes: set[str] = set()
+    for row in rows:
+        class_name = str(row.get("source_class", ""))
+        if not class_name:
+            raise ValueError("restricted key contains a missing source class")
+        classes.add(class_name)
+        review_status = row.get("review_status", "reviewable")
+        if review_status == "reviewable":
+            blind_id = str(row.get("blind_id", ""))
+            if not blind_id or blind_id in by_blind_id:
+                raise ValueError("restricted key contains missing or duplicate blind IDs")
+            by_blind_id[blind_id] = row
+        elif review_status == "excluded_duration":
+            if row.get("exclusion_reason") != "duration_exceeds_30_seconds":
+                raise ValueError("restricted key has an unsupported exclusion reason")
+            excluded.append(row)
+        else:
+            raise ValueError("restricted key has an unsupported review status")
+    if not by_blind_id:
+        raise ValueError("restricted key has no reviewable audio")
+    return by_blind_id, id_hash, excluded, classes
 
 
 def _load_responses(
@@ -130,9 +151,9 @@ def _reviewer_summary(
         "ambiguous_n": ambiguous,
         "ambiguous_rate": ambiguous / len(responses),
         "macro_publisher_label_agreement_rate_all": sum(
-            by_class[label]["publisher_label_agreement_rate_all"] for label in classes
+            row["publisher_label_agreement_rate_all"] for row in by_class.values()
         )
-        / len(classes),
+        / len(by_class),
         "per_source_class": dict(sorted(by_class.items())),
         "confusion_counts_by_source_class": {
             label: dict(sorted(confusion[label].items())) for label in sorted(confusion)
@@ -167,8 +188,8 @@ def score_reviews(
     *, key_path: Path, reviewer_one_path: Path, reviewer_two_path: Path
 ) -> dict[str, Any]:
     """Validate complete reviewer sheets and report source-label agreement and reliability."""
-    key_by_id, id_hash = _load_key(key_path)
-    classes = sorted({str(row.get("source_class", "")) for row in key_by_id.values()})
+    key_by_id, id_hash, excluded, class_set = _load_key(key_path)
+    classes = sorted(class_set)
     if len(classes) != 23 or "" in classes:
         raise ValueError("restricted key must represent all 23 frozen source classes")
     expected_ids = set(key_by_id)
@@ -192,7 +213,13 @@ def score_reviews(
             "model accuracy "
             "or proof that the publisher labels are ground truth."
         ),
-        "sample_count": len(expected_ids),
+        "sample_count": SAMPLE_COUNT,
+        "reviewable_sample_count": len(expected_ids),
+        "duration_excluded_count": len(excluded),
+        "duration_exclusion_reason_counts": {
+            reason: sum(row.get("exclusion_reason") == reason for row in excluded)
+            for reason in sorted({row.get("exclusion_reason", "") for row in excluded})
+        },
         "sample_id_order_sha256": id_hash,
         "reviewer_one": _reviewer_summary(key_by_id, reviewer_one, classes),
         "reviewer_two": _reviewer_summary(key_by_id, reviewer_two, classes),

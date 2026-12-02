@@ -91,6 +91,46 @@ def test_scores_publisher_label_agreement_and_interrater_without_claiming_truth(
     assert "not model accuracy" in report["interpretation"]
 
 
+def test_reports_explicit_duration_attrition_without_scoring_missing_audio(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    key, first, second, rows = _inputs(tmp_path, monkeypatch)
+    payload = json.loads(key.read_text(encoding="utf-8"))
+    excluded_blind_id = rows[0]["blind_id"]
+    excluded_row = next(row for row in payload["rows"] if row["blind_id"] == excluded_blind_id)
+    excluded_row["review_status"] = "excluded_duration"
+    excluded_row["exclusion_reason"] = "duration_exceeds_30_seconds"
+    del excluded_row["blind_id"]
+    key.write_text(json.dumps(payload), encoding="utf-8")
+    for sheet in (first, second):
+        with sheet.open(newline="", encoding="utf-8") as stream:
+            sheet_rows = [
+                row for row in csv.DictReader(stream) if row["blind_id"] != excluded_blind_id
+            ]
+            fieldnames = [
+                "blind_id",
+                "audio_file",
+                "judgment",
+                "confidence_1_to_5",
+                "ambiguous_reason",
+                "notes",
+            ]
+        with sheet.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(sheet_rows)
+
+    report = scoring.score_reviews(
+        key_path=key, reviewer_one_path=first, reviewer_two_path=second
+    )
+
+    assert report["sample_count"] == 23
+    assert report["reviewable_sample_count"] == 22
+    assert report["duration_excluded_count"] == 1
+    assert report["duration_exclusion_reason_counts"] == {"duration_exceeds_30_seconds": 1}
+    assert report["reviewer_one"]["n"] == 22
+
+
 def test_missing_response_row_fails_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

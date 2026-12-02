@@ -72,8 +72,10 @@ def build_review_package(
 ) -> dict[str, Any]:
     """Create anonymized audio/review sheets and a separate restricted mapping key.
 
-    The input may be a COMPLETE full corpus or an explicit-ID subset containing
-    every frozen review item. A matching PASS validation receipt is mandatory.
+    The input may be a COMPLETE full corpus or an explicit-ID subset covering
+    the frozen review items. Validated duration exclusions remain in the
+    restricted key and are never replaced; reviewer sheets contain available
+    clips only. A matching PASS validation receipt is mandatory.
     Outputs are created only when both destinations are new; source files are read
     and copied, never rewritten. Review items remain reserved from model fitting.
     """
@@ -133,14 +135,55 @@ def build_review_package(
 
     records = _read_jsonl(media_manifest_path)
     by_id = {str(row.get("sound_id", "")): row for row in records}
-    if len(by_id) != len(records) or any(sound_id not in by_id for sound_id in sample_ids):
-        raise ValueError("review sample is missing or duplicated in the completed corpus")
+    if len(by_id) != len(records):
+        raise ValueError("completed corpus contains duplicate sound IDs")
+    exclusion_path = run_dir / "duration-exclusions.jsonl"
+    exclusion_bytes = exclusion_path.read_bytes() if exclusion_path.is_file() else b""
+    if exclusion_bytes and not exclusion_bytes.endswith(b"\n"):
+        raise ValueError("duration exclusion manifest ends with an incomplete JSONL record")
+    exclusions = _read_jsonl(exclusion_path) if exclusion_bytes else []
+    exclusion_hash = _sha256_bytes(exclusion_bytes)
+    if exclusions and run_metadata.get("duration_exclusions_sha256") != exclusion_hash:
+        raise ValueError("duration exclusion hash differs from completed run metadata")
+    exclusions_by_id = {str(row.get("sound_id", "")): row for row in exclusions}
+    if len(exclusions_by_id) != len(exclusions) or "" in exclusions_by_id:
+        raise ValueError("duration exclusion manifest contains duplicate or missing IDs")
+    if by_id.keys() & exclusions_by_id.keys():
+        raise ValueError("a sound ID appears in both the media and exclusion manifests")
+    if (
+        run_metadata.get("completed_examples") != len(records)
+        or run_metadata.get("excluded_examples", 0) != len(exclusions)
+        or validation.get("duration_excluded_examples", 0) != len(exclusions)
+    ):
+        raise ValueError("duration exclusions differ between acquisition and validation")
+    missing_ids = set(sample_ids) - by_id.keys()
+    if missing_ids - exclusions_by_id.keys():
+        raise ValueError("review sample is missing records without a validated duration exclusion")
 
     secret = secrets.token_bytes(32)
     key_rows: list[dict[str, str]] = []
     item_rows: list[dict[str, str]] = []
     for selected_row in selected:
         sound_id = str(selected_row["sound_id"])
+        if sound_id in missing_ids:
+            exclusion = exclusions_by_id[sound_id]
+            if (
+                exclusion.get("exclusion_reason") != "duration_exceeds_30_seconds"
+                or exclusion.get("class") != selected_row.get("class")
+                or str(exclusion.get("uploader", "")).casefold()
+                != str(selected_row.get("uploader", "")).casefold()
+            ):
+                raise ValueError(f"duration exclusion does not match frozen sample row {sound_id}")
+            key_rows.append(
+                {
+                    "sound_id": sound_id,
+                    "source_class": str(selected_row["class"]),
+                    "uploader": str(selected_row["uploader"]),
+                    "review_status": "excluded_duration",
+                    "exclusion_reason": "duration_exceeds_30_seconds",
+                }
+            )
+            continue
         source_record = by_id[sound_id]
         if (
             source_record.get("class") != selected_row.get("class")
@@ -166,13 +209,16 @@ def build_review_package(
                 "uploader": str(selected_row["uploader"]),
                 "relative_path": relative_path.as_posix(),
                 "file_sha256": source_hash,
+                "review_status": "reviewable",
             }
         )
         item_rows.append(
             {"blind_id": blind_id, "source_path": str(source_path), "file_sha256": source_hash}
         )
 
-    if len({row["blind_id"] for row in item_rows}) != SAMPLE_COUNT:
+    reviewable_count = len(item_rows)
+    excluded_count = SAMPLE_COUNT - reviewable_count
+    if len({row["blind_id"] for row in item_rows}) != reviewable_count:
         raise ValueError("opaque review IDs collided")
 
     reviewer_package_path.parent.mkdir(parents=True, exist_ok=True)
@@ -264,9 +310,14 @@ def build_review_package(
             "study_id": "bsd35kcs-blind-label-review-v1",
             "status": "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED",
             "sample_count": SAMPLE_COUNT,
+            "reviewable_count": reviewable_count,
+            "duration_excluded_count": excluded_count,
             "sample_id_order_sha256": sample_order_hash,
             "source_media_manifest_sha256": manifest_sha256,
-            "full_corpus_validation": "PASS",
+            "validation_scope": validation_scope,
+            "corpus_validation": "PASS_WITH_EXPLICIT_DURATION_EXCLUSIONS"
+            if excluded_count
+            else "PASS",
             "reviewer_order_sha256": reviewer_order_hashes,
             "audio_sha256_set": _sha256_bytes(
                 "\n".join(sorted(row["file_sha256"] for row in item_rows)).encode("utf-8")
@@ -296,6 +347,8 @@ def build_review_package(
         return {
             "status": "PASS",
             "sample_count": SAMPLE_COUNT,
+            "reviewable_count": reviewable_count,
+            "duration_excluded_count": excluded_count,
             "reviewer_package": str(reviewer_package_path),
             "restricted_key": str(restricted_key_path),
             "media_manifest_sha256": manifest_sha256,
