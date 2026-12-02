@@ -57,3 +57,11 @@ progress intervals (94s, 70s, 130s) measured decoded-payload rates of 0.116,
 selected uncompressed-byte estimate, the rough projection is 45.5 hours.
 This estimate remains noisy and will be recalculated from later progress.
 The GPU was idle (0 MiB used); no paid compute is involved.
+
+## Partial signal-quality audit
+
+The reusable CPU-only content audit is `scripts/pretrained_reuse/audit_bsd35kcs_audio_content.py`; two tests cover signal statistics and a fail-closed manifest-size mismatch. It reports, but does not remove or relabel, quiet, zero-heavy, or near-full-scale examples. Ruff and the focused acquisition/content tests pass (12 total).
+
+Snapshot receipt: `D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bsd35kcs-audio-content-qc-attempt-07-snapshot-01.json`, SHA-256 `19968a40f1c9e503a183b061eaf029b0543d2651f1ed1980385773d2f59f3d07`. The snapshot covers manifest SHA-256 `aa12c3987ff89d2a868d4018e5068c12bbc8881efef5795cd808ec564e5eb8cd` and 1,283 acquired rows: all WAVs decoded in mono/44.1 kHz/16-bit format; exact declared-hash duplicate excess was zero; duration median 4.89s (p05 0.41s; p95 30s); normalized-RMS median 0.0591; five files exceeded 10% near-full-scale samples. The five strongest are short `is-e` kick samples whose pinned metadata titles/tags describe bass/kick drums and synthesized/electronic samples, so the waveform amplitude alone is not grounds for exclusion. The lowest-RMS examples are described as quiet bees/rain ambience, also consistent with their broad environmental labels.
+
+The snapshot contains 22 classes and 132 uploaders; the largest uploader contributes 683 rows. Because this is an acquisition-order prefix, these counts are not representative of the complete corpus and cannot be used to set training weights or exclusions. At 22:51 JST the live run had advanced to 1,379 verified media plus one explicit duration exclusion (1,380 processed); the snapshot intentionally retains its earlier manifest hash. The full corpus still needs exact/near-duplicate and uploader-fold validation, followed by a blinded-to-train-fields label-quality audit before any model fit.
