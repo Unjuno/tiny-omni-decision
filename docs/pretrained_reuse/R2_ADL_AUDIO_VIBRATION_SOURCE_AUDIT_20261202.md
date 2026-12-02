@@ -2,13 +2,16 @@
 
 ## Status
 
-`CANDIDATE_NOT_ADMITTED_FOR_MODEL_FIT_OR_QUALITY_SELECTION`.
+`DUPLICATE_PARTIAL_AUDIT_SUPERSEDED_BY_FULL_RECONCILIATION`.
 
-This is an interim source and data-quality audit. Fifteen of the source's 25
-activity archives have been acquired and checked against Zenodo's recorded
-byte counts and MD5 checksums. No model was fitted or evaluated, no sealed
-data was accessed, and no GPU was used. The 10 unacquired activity classes
-remain unknown in this report.
+The 2026-12-01 [full-source reconciliation](R2_ADL_FULL_SOURCE_RECONCILIATION_20261201.md)
+already verified all 25 source archives and established that the source is
+not admitted for model-quality work. This report records a redundant second
+acquisition attempt that was stopped after 16/25 files; its artifacts remain
+outside Git and were not deleted. The partial audit confirms no new source
+data or independent participants, and is superseded for source coverage and
+quality decisions by the full reconciliation. No model was fitted or
+evaluated, no sealed data was accessed, and no GPU was used.
 
 ## Source and rights
 
@@ -34,26 +37,31 @@ Primary source: [publisher's data descriptor](https://www.mdpi.com/2306-7490/9/1
 
 ## Verified payload and actual metadata
 
-The external audit attempt is
+The redundant external audit attempt is
 `D:\CodexArtifacts\pretrained-reuse-r2-local\adl-audio-vibration-source-audit-20261202-attempt-01`.
 Media archives, the pinned Zenodo record JSON, and per-transfer MD5/SHA-256
 history remain outside Git. The aggregate metadata audit is committed as the
 [partial machine-readable receipt](../../manifests/pretrained_reuse/adl-audio-vibration-source-audit-20261202-partial.json).
-At this point:
+The already-existing full acquisition and reconciliation are canonical. The
+second attempt reached 16/25 files (3,607,176,942 compressed bytes) before it
+was stopped. Its partial machine audit contains 5,058 instances: 231 `No
+activity` windows plus 4,827 action instances across 15 classes. This is a
+subset of the same pinned source, not additional training coverage. At this
+point in the redundant attempt:
 
-- 15/25 ZIP archives are verified; total verified compressed bytes:
-  `3,255,775,660`.
-- The partial machine audit contains 5,044 activity instances: 231 `No
-  activity` windows plus 4,813 labeled action instances in 14 action
+- 16/25 ZIP archives are verified; total verified compressed bytes:
+  `3,607,176,942`.
+- The partial machine audit contains 5,058 activity instances: 231 `No
+  activity` windows plus 4,827 labeled action instances in 15 action
   classes.
 - Every inspected archive contains five HDF5 files. Across all five devices,
   row count, participant order and trial order agree exactly. Maximum observed
   device timestamp offset is approximately 0.301 seconds. The same trial is
   therefore five sensor observations of one activity instance, not five
   independent examples.
-- Per-class support is uneven. The 14 observed human activity classes have
-  7–11 participants each, but `Typing` has only 14 trial groups, `Make
-  coffee` 72, and `Sweep` nine:
+- Per-class support is uneven. The 15 observed human activity classes have
+  7–11 participants each, but `Typing` and `Vacuum cleaning` have only 14
+  trial groups each, `Sweep` nine, and `Make coffee` 72:
 
   | Class | Trial groups | Human participants |
   |---|---:|---:|
@@ -71,12 +79,13 @@ At this point:
   | Make coffee | 72 | 9 |
   | Place plate | 370 | 9 |
   | Sweep | 9 | 7 |
+  | Vacuum cleaning | 14 | 8 |
 
-  The observed participants collectively number 14. `Typing`, `Make coffee`,
-  and `Sweep` have too few trials for reliable participant-held-out estimates
-  as part of a 25-way target. IDs 1, 8, and 17 appear in at most six of these
-  14 classes. Split and uncertainty units must be participant and trial, never
-  row or device.
+  The observed participants collectively number 14. `Typing`, `Vacuum
+  cleaning`, `Make coffee`, and `Sweep` have too few trials for reliable
+  participant-held-out estimates as part of a 25-way target. IDs 1, 8, and 17
+  appear in at most seven of these 15 classes. Split and uncertainty units
+  must be participant and trial, never row or device.
 - `Stand up` contributes 460 trials from 11 participants. Five-device row and
   trial order agrees; maximum observed device timestamp offset is 0.244 s.
   Its vibration rates vary by device (median range 1080.0–1088.7 Hz). The six
@@ -93,6 +102,8 @@ At this point:
   and trial order agrees; maximum observed timestamp offset is 0.245 s.
 - `Sweep` contributes nine trials from seven participants. Five-device row
   and trial order agrees; maximum observed timestamp offset is 0.176 s.
+- `Vacuum cleaning` contributes 14 trials from eight participants. Five-device
+  row and trial order agrees; maximum observed timestamp offset is 0.180 s.
 - In the `Walk` class, 40/464 rows lack each of six slow environmental
   readings. The audio and three vibration axes are present. These slow
   environment channels should not be required inputs for an audio/vibration
@@ -103,7 +114,10 @@ At this point:
   15th participant.
 
 Verified archive hashes are recorded in the external `download-history.jsonl`.
-Current partial machine audit (15/25) SHA-256:
+Current partial machine audit (16/25) SHA-256:
+`3c7eae45baa0f63ef01a2f2d3dfd98343e0925036d51cceb81b9039140109d4b`.
+The 15/25 interim audit had 5,044 rows / 14 action classes, 3,255,775,660
+verified archive bytes, and SHA-256
 `2f78819368df2517ae92e131174e4520a1597f3195e194f501672391772e9b9e`.
 The 14/25 interim audit had 5,035 rows / 13 action classes, 3,128,745,847
 verified archive bytes, and SHA-256
@@ -134,12 +148,14 @@ Its SHA-256 is
 The JSONL retains the failed attempt and the later successful receipt; the
 audit resolves repeated keys by the latest receipt. Six CPU tests cover range
 continuation, bounded retries, ignored/mismatched ranges, interrupted bodies,
-and bad checksums.
+and bad checksums. The first `Vacuum cleaning` resume also encountered a
+truncated body at byte 134,186,024; the bounded-retry implementation was
+tested before the run was resumed again.
 
 ## Data-quality implications
 
 This source has only 14 human participant groups and one room layout. The
-current 14 action classes cover seven to eleven people each; this is far
+current 15 action classes cover seven to eleven people each; this is far
 below the roadmap's provisional 200-independent-group target for an optional
 sensor task. It cannot support a general sensor-quality claim or the
 project-wide 95–98% target. A low-power, task-specific exploration would need
@@ -169,7 +185,10 @@ timestamp offsets, duplicate groups, and non-finite timestamps. The full source
 audit must be run without `--allow-incomplete` after all 25 archives pass
 official size/MD5 verification. Raw media and model weights remain outside Git.
 
-Next gate: finish all 25 archive hashes, produce the complete class-by-
-participant and missingness tables, then decide whether the 14-group source
-merits an explicitly low-power Path A sensor experiment. No model fitting or
-quality selection is authorized by this interim report.
+The redundant transfer was stopped after discovering the full verified
+acquisition in the prior reconciliation. Its remaining `.part` file was
+preserved; no attempt was made to complete or delete it. Do not repeat this
+acquisition. The prior full reconciliation is the source-of-truth for the
+complete class-by-participant inventory and the decision not to fit this
+source. Next data work should focus on a different, rights-cleared source with
+enough independent groups and labels that require the input modalities.
