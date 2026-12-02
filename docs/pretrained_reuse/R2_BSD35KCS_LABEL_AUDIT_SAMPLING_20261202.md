@@ -67,3 +67,14 @@ The package builder has CPU-only tests for blinded outputs, partial-run
 rejection, mismatched validation receipts, and no-overwrite behavior. It has
 not been run against the active or partial acquisition; the review remains
 not run and no labels have been manually verified.
+
+When both reviewers return complete sheets, use
+[`score_bsd35kcs_blind_label_review.py`](../../scripts/pretrained_reuse/score_bsd35kcs_blind_label_review.py)
+with the restricted key. It fails on missing/duplicate/unknown IDs, invalid
+class codes, missing confidence, or unexplained ambiguous responses. Its
+restricted report includes per-reviewer agreement with the publisher label by
+source class, ambiguous rates, a confusion table, inter-rater raw agreement,
+nominal Cohen's kappa, and IDs requiring adjudication. Agreement with creator
+labels is descriptive audit evidence, not accuracy against verified ground
+truth; the report does not admit data for fitting. Four tests cover counts,
+agreement, ambiguity and fail-closed inputs.
