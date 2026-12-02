@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "IN_PROGRESS_PREFIX_METADATA_COVERAGE_ONLY",
+  "acquisition_attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+  "processed_examples": 5468,
+  "completed_media_rows": 5456,
+  "duration_exclusions": 12,
+  "selected_examples": 28590,
+  "media_manifest_sha256": "a049d2884bcd8edf978c1cc3afa8f42a12bdf6ed52f587a421c1545c75f6a1d4",
+  "stable_snapshot": true,
+  "observed_class_count": 23,
+  "class_rows_min_median_max": [8, 143, 1108],
+  "unique_uploaders": 410,
+  "largest_uploader_rows": 2089,
+  "top_10_uploader_rows": 3866,
+  "top_10_uploader_share": 0.708578,
+  "unique_uploaders_per_class_min_median_max": [5, 23, 95],
+  "audio_payload_opened": false,
+  "labels_human_verified": false,
+  "fit_admission": false,
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false
+}
