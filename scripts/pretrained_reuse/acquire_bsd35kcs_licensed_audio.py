@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import io
 import json
 import shutil
@@ -80,6 +81,7 @@ except ModuleNotFoundError:  # Executed as a standalone script from this directo
 # Keep multipart Range requests small; larger batches stalled against the
 # official Zenodo endpoint during the full-corpus acquisition attempt.
 BATCH_SIZE = 8
+RANGE_RETRY_DELAY_SECONDS = 5
 ATTRIBUTION_URL = "https://freesound.org/s/{sound_id}/"
 LICENSE_LABELS = ("CC0-1.0", "CC-BY-4.0")
 MINIMUM_FREE_SPACE_BYTES = 1_000_000_000
@@ -190,6 +192,15 @@ def fetch_ranges(
             except ValueError:
                 delay = 5
             time.sleep(delay)
+        except (
+            http.client.HTTPException,
+            TimeoutError,
+            ConnectionError,
+            urllib.error.URLError,
+        ):
+            if attempt + 1 == attempts:
+                raise
+            time.sleep(min(RANGE_RETRY_DELAY_SECONDS * (2**attempt), 60))
     raise AssertionError("unreachable retry loop")
 
 
