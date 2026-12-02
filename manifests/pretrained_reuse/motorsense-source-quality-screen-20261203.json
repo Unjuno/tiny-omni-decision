@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "dataset": "MotorSense",
+  "status": "REVIEW_NOT_ADMITTED_FOR_PATH_A_FIT",
+  "pinned_source": {
+    "hub_repo": "edessa/motorsense",
+    "hub_revision": "3fec7844694f692a11d2818735aec535a001b7f7",
+    "last_modified_utc": "2026-10-28T21:14:37Z",
+    "card_license": "other",
+    "full_repository_bytes": 883506309985,
+    "readme_sha256": "c91d2cd304d6861576bb688f567c84820951857fd278fa3d8df005e099425f2e",
+    "compact_source_receipt_sha256": "610b0b7ccd982a0fd9d02525265687df51d626f209c387ef53e404025f983e2a"
+  },
+  "publisher_reported": {
+    "recordings": 370,
+    "video_hours": 70.4,
+    "frames": 5970000,
+    "action_segments": 5209,
+    "action_annotated_recordings": 85,
+    "verbs": 57,
+    "nouns": 180,
+    "contact_intervals": 4700,
+    "contact_annotated_recordings": 57,
+    "smartphone_recordings_without_participant_attribution": 333
+  },
+  "hub_file_inventory_has_audio_paths": false,
+  "project_code_license_applies_to_dataset": false,
+  "data_training_rights": "UNKNOWN",
+  "d_free_gb_at_screen": 188.98,
+  "payload_downloaded": false,
+  "model_or_gpu_used": false,
+  "fit_admission": false,
+  "report": "docs/pretrained_reuse/R2_MOTORSENSE_SOURCE_QUALITY_SCREEN_20261203.md",
+  "primary_sources": [
+    "https://www.cs.umd.edu/~edessale/motorsense/",
+    "https://huggingface.co/datasets/edessa/motorsense/tree/3fec7844694f692a11d2818735aec535a001b7f7",
+    "https://huggingface.co/datasets/edessa/motorsense/raw/3fec7844694f692a11d2818735aec535a001b7f7/README.md"
+  ]
+}
