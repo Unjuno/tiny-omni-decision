@@ -44,15 +44,16 @@ The probes read ranges into memory and discarded them; no media was extracted.
 
 The full selected allowlist remains 28,590 IDs and about 39.8 GB uncompressed before duration exclusions. A new attempt must use a new D: output directory and `--resume-from` the stopped attempt. It will retain the CC0/CC-BY-only selection, 1 GiB free-space reserve, hash/CRC/decode checks, and no-evaluation-data gate. After acquisition, exact and perceptual duplicate checks, uploader-fold validation, label-quality controls and encoder provenance remain prerequisites to any fit.
 
-## Live acquisition status (2026-12-02 22:37 JST)
+## Live acquisition status (2026-12-02 22:39 JST)
 
 Attempt-06 resumed the exact verified prefix and was stopped after a short
 throughput check at 851 verified media plus one exclusion. Its output is
 retained. Attempt-07 resumed from its verified manifest in a separate
 directory and uses the original batch size of 8. At the timestamp above it
-was live at 875 verified media plus one exclusion (876 processed), decoded
-bytes `1214264704`, last ID `799517`, status `IN_PROGRESS`. Two approximately
-one-minute observations measured about 0.116 and 0.171 MiB/s; their mean is
-about 0.144 MiB/s, projecting roughly 75 hours for the remaining selected
-payload. This estimate is noisy and will be recalculated from later progress.
-Attempt-07 is continuing; no GPU or paid compute is involved.
+was live at 907 verified media plus one exclusion (908 processed), decoded
+bytes `1266453266`, last ID `799557`, status `IN_PROGRESS`. Three consecutive
+progress intervals (94s, 70s, 130s) measured decoded-payload rates of 0.116,
+0.171, and 0.384 MiB/s (mean 0.224 MiB/s). With 38.49 GB remaining by the
+selected uncompressed-byte estimate, the rough projection is 45.5 hours.
+This estimate remains noisy and will be recalculated from later progress.
+The GPU was idle (0 MiB used); no paid compute is involved.
