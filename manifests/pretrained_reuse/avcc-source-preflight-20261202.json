@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "audit_id": "avcc-source-preflight-20261202",
+  "date": "2026-12-02",
+  "decision": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_PATH",
+  "dataset": {
+    "repository": "Haotian-Qi/AVCC",
+    "revision": "2406cae40c0e158914d63419e2765f665e53e1a7",
+    "provider_card_license": "CC-BY-NC-4.0",
+    "gated": true,
+    "access_condition": "non-commercial use only; provider requests identity and intended-use information",
+    "source_media": ["YouTube", "Twitch"],
+    "source_media_rights_resolved": false
+  },
+  "author_code": {
+    "repository": "Haotian-Qi/MuVAP",
+    "revision": "1cfe2fdd04eace34557a08980a5d5c22f5089810",
+    "license_scope": "code only; not dataset or source-media rights"
+  },
+  "publisher_reported_counts": {
+    "videos": 29,
+    "segments": 408,
+    "hours": 31.0,
+    "split_by_whole_video": true,
+    "train_videos": 17,
+    "validation_videos": 5,
+    "test_videos": 7,
+    "human_raters": 154,
+    "human_responses": 4290,
+    "test_events": 1730,
+    "independently_verified": false
+  },
+  "research_task": {
+    "description": "audiovisual turn-taking: hold/shift and next-speaker prediction",
+    "relevant_to_decision_model": true,
+    "broad_omni_quality_evidence": false,
+    "modalities": ["audio", "video", "transcript metadata", "face boxes"]
+  },
+  "access_boundary": {
+    "metadata_only": true,
+    "payload_opened": false,
+    "split_file_opened": false,
+    "turn_events_opened": false,
+    "human_answers_opened": false,
+    "personal_information_submitted": false,
+    "access_request_made": false,
+    "gpu_used": false,
+    "training_or_evaluation": false,
+    "sealed_audit_accessed": false
+  },
+  "gates": {
+    "provisional_validation_group_floor": 200,
+    "publisher_reported_validation_video_groups": 5,
+    "validation_group_floor_met": false,
+    "commercial_or_product_rights_clear": false,
+    "source_media_rights_clear": false,
+    "fit_admitted": false
+  }
+}
