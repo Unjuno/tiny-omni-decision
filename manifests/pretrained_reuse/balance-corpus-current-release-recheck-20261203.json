@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_id": 19853626,
+  "doi": "10.5281/zenodo.19853626",
+  "concept_doi": "10.5281/zenodo.19853625",
+  "record_api": "https://zenodo.org/api/records/19853626",
+  "record_revision": 26,
+  "record_version": "V1",
+  "record_updated": "2026-06-10T21:01:27.451388+09:00",
+  "license": "CC BY 4.0",
+  "record_files": 8,
+  "record_total_bytes": 129558255654,
+  "record_json_sha256": "0382b5f91f2fd99ea136dcf5513b870bf532c8c4dbcdfab27cb97276a03d0831",
+  "metadata_file": "metadata.csv",
+  "metadata_bytes": 530030,
+  "metadata_md5": "982190e564ffa0cf7935b65a314c3778",
+  "metadata_sha256": "cd502d1a5f9dd84c7aa48ed8ce586819549e15c442196554b48c567f7e01b988",
+  "metadata_target_fields_read": true,
+  "other_dataset_payloads_read": false,
+  "audit_script": "scripts/audit_balance_corpus_option_shortcuts.py",
+  "audit_summary": {
+    "rows": 1200,
+    "pair_groups": 30,
+    "trials_per_pair": 40,
+    "conditions": {
+      "board": 600,
+      "ground": 600
+    },
+    "unique_target_words": 40,
+    "unique_unordered_option_sets": 40,
+    "option_sets_shared_across_pair_groups": 40,
+    "deterministic_option_sets_shared_across_pair_groups": 40,
+    "rows_with_duplicate_options": 0,
+    "pair_group_split_has_exact_option_set_shortcut": true
+  },
+  "audit_summary_sha256": "cad50497fd2c5a052d76fb07ad5feb1b7947eb056b404c07e4b01b26b22c589f",
+  "decision": "not admitted: exact options deterministically reveal the target across all dyad groups; media not downloaded"
+}
