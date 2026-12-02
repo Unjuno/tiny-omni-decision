@@ -1,0 +1,3393 @@
+{
+  "activity_classes_per_participant": {
+    "0": 14,
+    "1": 3,
+    "10": 8,
+    "12": 7,
+    "13": 14,
+    "14": 14,
+    "15": 7,
+    "16": 7,
+    "17": 6,
+    "2": 14,
+    "4": 14,
+    "7": 10,
+    "8": 6,
+    "9": 14
+  },
+  "activity_instances_by_class": {
+    "00_no-activity.zip": 231,
+    "01_walk.zip": 464,
+    "02_walk-to-room.zip": 373,
+    "03_open-door.zip": 448,
+    "04_close-door.zip": 454,
+    "05_open-window.zip": 465,
+    "06_close-window.zip": 465,
+    "07_sit-down.zip": 466,
+    "08_stand-up.zip": 460,
+    "09_light-on.zip": 384,
+    "10_light-off.zip": 369,
+    "11_typing.zip": 14,
+    "12_make-coffee.zip": 72,
+    "13_place-plate.zip": 370,
+    "14_sweep.zip": 9
+  },
+  "archives": [
+    {
+      "activity_instances": 231,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "999": 231
+        },
+        "participant_trial_groups": 231,
+        "rows_per_device": [
+          231,
+          231,
+          231,
+          231,
+          231
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.1400001049041748,
+          "median_abs": 0.02635645866394043
+        },
+        "unique_trials": 231
+      },
+      "archive": "00_no-activity.zip",
+      "archive_bytes": 794471071,
+      "archive_official_md5": "346553bbb3c67ef32613646a7776227a",
+      "archive_sha256": "031e8486df70f36bb4d6d293704d46bef5deca9591003060d95b1296e78a8dd2",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 231
+            }
+          },
+          "device_id": 1,
+          "file": "00_no-activity_multisensor-1.hdf5",
+          "hdf5_crc32": "3fd79fd0",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 540658050,
+          "vibration_sample_rate_hz": {
+            "max": 2194.704345703125,
+            "median": 1078.7176513671875,
+            "min": 1060.0750732421875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 231
+            }
+          },
+          "device_id": 2,
+          "file": "00_no-activity_multisensor-2.hdf5",
+          "hdf5_crc32": "60b4b94d",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 541077066,
+          "vibration_sample_rate_hz": {
+            "max": 2201.84814453125,
+            "median": 1082.4942626953125,
+            "min": 1079.832763671875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 231
+            }
+          },
+          "device_id": 3,
+          "file": "00_no-activity_multisensor-3.hdf5",
+          "hdf5_crc32": "2e20765f",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 540714826,
+          "vibration_sample_rate_hz": {
+            "max": 2202.484619140625,
+            "median": 1082.7437744140625,
+            "min": 1080.712646484375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 231
+            }
+          },
+          "device_id": 4,
+          "file": "00_no-activity_multisensor-4.hdf5",
+          "hdf5_crc32": "31f9c4a6",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 540217290,
+          "vibration_sample_rate_hz": {
+            "max": 2214.896240234375,
+            "median": 1087.96875,
+            "min": 1084.574951171875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 231
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 231
+            }
+          },
+          "device_id": 5,
+          "file": "00_no-activity_multisensor-5.hdf5",
+          "hdf5_crc32": "b2484bce",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 541704146,
+          "vibration_sample_rate_hz": {
+            "max": 2211.724853515625,
+            "median": 1087.6265869140625,
+            "min": 1084.989013671875
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 464,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 40,
+          "10": 42,
+          "12": 40,
+          "13": 60,
+          "14": 19,
+          "15": 38,
+          "16": 39,
+          "2": 58,
+          "4": 69,
+          "7": 39,
+          "9": 20
+        },
+        "participant_trial_groups": 464,
+        "rows_per_device": [
+          464,
+          464,
+          464,
+          464,
+          464
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.27700018882751465,
+          "median_abs": 0.0410001277923584
+        },
+        "unique_trials": 464
+      },
+      "archive": "01_walk.zip",
+      "archive_bytes": 307054238,
+      "archive_official_md5": "4de9c773ca20c6da072d744ab65a553e",
+      "archive_sha256": "667eccd871abadee6bc8d8ebe348d422567300b056cb817165ac7971537b875b",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 464
+            }
+          },
+          "device_id": 1,
+          "file": "01_walk_multisensor-1.hdf5",
+          "hdf5_crc32": "d9972f7f",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 170086272,
+          "vibration_sample_rate_hz": {
+            "max": 1082.7115478515625,
+            "median": 1079.83740234375,
+            "min": 1076.6171875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 464
+            }
+          },
+          "device_id": 2,
+          "file": "01_walk_multisensor-2.hdf5",
+          "hdf5_crc32": "4aa41b51",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 170416056,
+          "vibration_sample_rate_hz": {
+            "max": 1087.209228515625,
+            "median": 1084.02490234375,
+            "min": 1080.6424560546875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 464
+            }
+          },
+          "device_id": 3,
+          "file": "01_walk_multisensor-3.hdf5",
+          "hdf5_crc32": "98d76784",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 170198224,
+          "vibration_sample_rate_hz": {
+            "max": 1086.5474853515625,
+            "median": 1083.58203125,
+            "min": 1079.2872314453125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 464
+            }
+          },
+          "device_id": 4,
+          "file": "01_walk_multisensor-4.hdf5",
+          "hdf5_crc32": "4acf8eea",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 170019984,
+          "vibration_sample_rate_hz": {
+            "max": 1092.27880859375,
+            "median": 1088.6597900390625,
+            "min": 1084.2703857421875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 464
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 464
+            }
+          },
+          "device_id": 5,
+          "file": "01_walk_multisensor-5.hdf5",
+          "hdf5_crc32": "31bb0778",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 170576792,
+          "vibration_sample_rate_hz": {
+            "max": 1091.9117431640625,
+            "median": 1088.83251953125,
+            "min": 1081.7108154296875
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 373,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 20,
+          "1": 33,
+          "13": 64,
+          "14": 20,
+          "17": 37,
+          "2": 18,
+          "4": 125,
+          "8": 39,
+          "9": 17
+        },
+        "participant_trial_groups": 373,
+        "rows_per_device": [
+          373,
+          373,
+          373,
+          373,
+          373
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.28999996185302734,
+          "median_abs": 0.039999961853027344
+        },
+        "unique_trials": 373
+      },
+      "archive": "02_walk-to-room.zip",
+      "archive_bytes": 278113412,
+      "archive_official_md5": "9ed1f500bff7d9f7edb80f2a3f7b64f0",
+      "archive_sha256": "db60f2f36b16d009fb65d17f183a66265dfe8a0e76f0c9eaeab9d66e5c2ed286",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 373
+            }
+          },
+          "device_id": 1,
+          "file": "02_walk-to-room_multisensor-1.hdf5",
+          "hdf5_crc32": "86212622",
+          "missing_scalars": {
+            "air_quality_index": 18,
+            "co2_equivalent": 18,
+            "humidity": 18,
+            "pressure": 18,
+            "temperature": 18,
+            "volatile_organic_compounds": 18
+          },
+          "uncompressed_bytes": 154110206,
+          "vibration_sample_rate_hz": {
+            "max": 1082.5396728515625,
+            "median": 1079.754638671875,
+            "min": 1077.4031982421875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 373
+            }
+          },
+          "device_id": 2,
+          "file": "02_walk-to-room_multisensor-2.hdf5",
+          "hdf5_crc32": "bf9d5a01",
+          "missing_scalars": {
+            "air_quality_index": 18,
+            "co2_equivalent": 18,
+            "humidity": 18,
+            "pressure": 18,
+            "temperature": 18,
+            "volatile_organic_compounds": 18
+          },
+          "uncompressed_bytes": 154399126,
+          "vibration_sample_rate_hz": {
+            "max": 1086.4197998046875,
+            "median": 1083.9031982421875,
+            "min": 1079.6766357421875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 373
+            }
+          },
+          "device_id": 3,
+          "file": "02_walk-to-room_multisensor-3.hdf5",
+          "hdf5_crc32": "b25e6eac",
+          "missing_scalars": {
+            "air_quality_index": 18,
+            "co2_equivalent": 18,
+            "humidity": 18,
+            "pressure": 18,
+            "temperature": 18,
+            "volatile_organic_compounds": 18
+          },
+          "uncompressed_bytes": 154365790,
+          "vibration_sample_rate_hz": {
+            "max": 1086.6260986328125,
+            "median": 1083.4725341796875,
+            "min": 1081.0426025390625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 373
+            }
+          },
+          "device_id": 4,
+          "file": "02_walk-to-room_multisensor-4.hdf5",
+          "hdf5_crc32": "9292f357",
+          "missing_scalars": {
+            "air_quality_index": 18,
+            "co2_equivalent": 18,
+            "humidity": 18,
+            "pressure": 18,
+            "temperature": 18,
+            "volatile_organic_compounds": 18
+          },
+          "uncompressed_bytes": 154234902,
+          "vibration_sample_rate_hz": {
+            "max": 1090.9090576171875,
+            "median": 1088.7371826171875,
+            "min": 1086.278564453125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 373
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 373
+            }
+          },
+          "device_id": 5,
+          "file": "02_walk-to-room_multisensor-5.hdf5",
+          "hdf5_crc32": "ff72a02c",
+          "missing_scalars": {
+            "air_quality_index": 18,
+            "co2_equivalent": 18,
+            "humidity": 18,
+            "pressure": 18,
+            "temperature": 18,
+            "volatile_organic_compounds": 18
+          },
+          "uncompressed_bytes": 154649270,
+          "vibration_sample_rate_hz": {
+            "max": 1092.592529296875,
+            "median": 1088.655029296875,
+            "min": 1086.2069091796875
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 448,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 39,
+          "10": 40,
+          "12": 40,
+          "13": 59,
+          "14": 20,
+          "15": 40,
+          "16": 40,
+          "2": 43,
+          "4": 69,
+          "7": 39,
+          "9": 19
+        },
+        "participant_trial_groups": 448,
+        "rows_per_device": [
+          448,
+          448,
+          448,
+          448,
+          448
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.25800013542175293,
+          "median_abs": 0.04400002956390381
+        },
+        "unique_trials": 448
+      },
+      "archive": "03_open-door.zip",
+      "archive_bytes": 154614674,
+      "archive_official_md5": "8ed9f298a8cc5f21d62953f8865a204f",
+      "archive_sha256": "831c924c54e49a0db91a98efde2a4d8872784cada70b16fae906334b83bb680f",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 448
+            }
+          },
+          "device_id": 1,
+          "file": "03_open-door_multisensor-1.hdf5",
+          "hdf5_crc32": "3d814c13",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 73651456,
+          "vibration_sample_rate_hz": {
+            "max": 1085.033935546875,
+            "median": 1079.82958984375,
+            "min": 1075.50244140625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 448
+            }
+          },
+          "device_id": 2,
+          "file": "03_open-door_multisensor-2.hdf5",
+          "hdf5_crc32": "e5e13c06",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 73879664,
+          "vibration_sample_rate_hz": {
+            "max": 1089.385498046875,
+            "median": 1084.0579833984375,
+            "min": 1078.9473876953125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 448
+            }
+          },
+          "device_id": 3,
+          "file": "03_open-door_multisensor-3.hdf5",
+          "hdf5_crc32": "01136510",
+          "missing_scalars": {
+            "air_quality_index": 39,
+            "co2_equivalent": 39,
+            "humidity": 39,
+            "pressure": 39,
+            "temperature": 39,
+            "volatile_organic_compounds": 39
+          },
+          "uncompressed_bytes": 73572232,
+          "vibration_sample_rate_hz": {
+            "max": 1088.83251953125,
+            "median": 1083.3333740234375,
+            "min": 1077.70263671875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 448
+            }
+          },
+          "device_id": 4,
+          "file": "03_open-door_multisensor-4.hdf5",
+          "hdf5_crc32": "18f18aa4",
+          "missing_scalars": {
+            "air_quality_index": 42,
+            "co2_equivalent": 42,
+            "humidity": 42,
+            "pressure": 42,
+            "temperature": 42,
+            "volatile_organic_compounds": 42
+          },
+          "uncompressed_bytes": 73890728,
+          "vibration_sample_rate_hz": {
+            "max": 1093.9227294921875,
+            "median": 1088.5416259765625,
+            "min": 1076.0869140625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 448
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 448
+            }
+          },
+          "device_id": 5,
+          "file": "03_open-door_multisensor-5.hdf5",
+          "hdf5_crc32": "cf9a13f0",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 72910816,
+          "vibration_sample_rate_hz": {
+            "max": 1094.3802490234375,
+            "median": 1088.7371826171875,
+            "min": 1083.3333740234375
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 454,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 40,
+          "10": 40,
+          "12": 40,
+          "13": 59,
+          "14": 20,
+          "15": 39,
+          "16": 40,
+          "2": 47,
+          "4": 70,
+          "7": 40,
+          "9": 19
+        },
+        "participant_trial_groups": 454,
+        "rows_per_device": [
+          454,
+          454,
+          454,
+          454,
+          454
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.30099987983703613,
+          "median_abs": 0.042999982833862305
+        },
+        "unique_trials": 454
+      },
+      "archive": "04_close-door.zip",
+      "archive_bytes": 182401481,
+      "archive_official_md5": "05a9ed2281c3570c81ba053c0118d552",
+      "archive_sha256": "1451b0738514a77652c076c5a3cfddf3bc23c815a101488e468c38cbb2ffae26",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 454
+            }
+          },
+          "device_id": 1,
+          "file": "04_close-door_multisensor-1.hdf5",
+          "hdf5_crc32": "be8a6741",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 81533236,
+          "vibration_sample_rate_hz": {
+            "max": 1084.507080078125,
+            "median": 1079.8013916015625,
+            "min": 1075.2490234375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 454
+            }
+          },
+          "device_id": 2,
+          "file": "04_close-door_multisensor-2.hdf5",
+          "hdf5_crc32": "4189c09b",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 81792764,
+          "vibration_sample_rate_hz": {
+            "max": 1088.8251953125,
+            "median": 1083.941650390625,
+            "min": 1079.439208984375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 454
+            }
+          },
+          "device_id": 3,
+          "file": "04_close-door_multisensor-3.hdf5",
+          "hdf5_crc32": "74cecb10",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 81186980,
+          "vibration_sample_rate_hz": {
+            "max": 1088.83251953125,
+            "median": 1083.53857421875,
+            "min": 1078.69580078125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 454
+            }
+          },
+          "device_id": 4,
+          "file": "04_close-door_multisensor-4.hdf5",
+          "hdf5_crc32": "e6bec284",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 81487748,
+          "vibration_sample_rate_hz": {
+            "max": 1093.922607421875,
+            "median": 1088.730712890625,
+            "min": 1083.8740234375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 454
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 454
+            }
+          },
+          "device_id": 5,
+          "file": "04_close-door_multisensor-5.hdf5",
+          "hdf5_crc32": "3fb8c478",
+          "missing_scalars": {
+            "air_quality_index": 43,
+            "co2_equivalent": 43,
+            "humidity": 43,
+            "pressure": 43,
+            "temperature": 43,
+            "volatile_organic_compounds": 43
+          },
+          "uncompressed_bytes": 82266628,
+          "vibration_sample_rate_hz": {
+            "max": 1093.75,
+            "median": 1088.83251953125,
+            "min": 1077.654541015625
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 465,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 39,
+          "10": 38,
+          "12": 40,
+          "13": 59,
+          "14": 20,
+          "15": 39,
+          "16": 40,
+          "2": 60,
+          "4": 67,
+          "7": 43,
+          "9": 20
+        },
+        "participant_trial_groups": 465,
+        "rows_per_device": [
+          465,
+          465,
+          465,
+          465,
+          465
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.26999998092651367,
+          "median_abs": 0.0409998893737793
+        },
+        "unique_trials": 465
+      },
+      "archive": "05_open-window.zip",
+      "archive_bytes": 163116725,
+      "archive_official_md5": "17ede0c3a5d4de25b99dd85e4cc2b0d0",
+      "archive_sha256": "72f2e3f9b870abfe099527b132ef8652c58d36b9171da6534bfb85a95faa1a2b",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 1,
+          "file": "05_open-window_multisensor-1.hdf5",
+          "hdf5_crc32": "25d6e695",
+          "missing_scalars": {
+            "air_quality_index": 44,
+            "co2_equivalent": 44,
+            "humidity": 44,
+            "pressure": 44,
+            "temperature": 44,
+            "volatile_organic_compounds": 44
+          },
+          "uncompressed_bytes": 78741246,
+          "vibration_sample_rate_hz": {
+            "max": 1084.507080078125,
+            "median": 1079.629638671875,
+            "min": 1075.244384765625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 2,
+          "file": "05_open-window_multisensor-2.hdf5",
+          "hdf5_crc32": "2a38bec6",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 78727230,
+          "vibration_sample_rate_hz": {
+            "max": 1088.83251953125,
+            "median": 1083.743896484375,
+            "min": 1078.84619140625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 3,
+          "file": "05_open-window_multisensor-3.hdf5",
+          "hdf5_crc32": "9c2839ef",
+          "missing_scalars": {
+            "air_quality_index": 42,
+            "co2_equivalent": 42,
+            "humidity": 42,
+            "pressure": 42,
+            "temperature": 42,
+            "volatile_organic_compounds": 42
+          },
+          "uncompressed_bytes": 78709054,
+          "vibration_sample_rate_hz": {
+            "max": 1088.8251953125,
+            "median": 1083.3333740234375,
+            "min": 1075.575439453125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 4,
+          "file": "05_open-window_multisensor-4.hdf5",
+          "hdf5_crc32": "cea3d853",
+          "missing_scalars": {
+            "air_quality_index": 43,
+            "co2_equivalent": 43,
+            "humidity": 43,
+            "pressure": 43,
+            "temperature": 43,
+            "volatile_organic_compounds": 43
+          },
+          "uncompressed_bytes": 78697878,
+          "vibration_sample_rate_hz": {
+            "max": 1094.2408447265625,
+            "median": 1088.5416259765625,
+            "min": 1083.18212890625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 5,
+          "file": "05_open-window_multisensor-5.hdf5",
+          "hdf5_crc32": "3b70ef7d",
+          "missing_scalars": {
+            "air_quality_index": 42,
+            "co2_equivalent": 42,
+            "humidity": 42,
+            "pressure": 42,
+            "temperature": 42,
+            "volatile_organic_compounds": 42
+          },
+          "uncompressed_bytes": 79280006,
+          "vibration_sample_rate_hz": {
+            "max": 1094.0860595703125,
+            "median": 1088.7371826171875,
+            "min": 1082.4404296875
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 465,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 40,
+          "10": 38,
+          "12": 40,
+          "13": 59,
+          "14": 20,
+          "15": 40,
+          "16": 39,
+          "2": 60,
+          "4": 69,
+          "7": 40,
+          "9": 20
+        },
+        "participant_trial_groups": 465,
+        "rows_per_device": [
+          465,
+          465,
+          465,
+          465,
+          465
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.2610001564025879,
+          "median_abs": 0.040000200271606445
+        },
+        "unique_trials": 465
+      },
+      "archive": "06_close-window.zip",
+      "archive_bytes": 160671825,
+      "archive_official_md5": "87e1e4957ba985cf1b469d9dc88c0b85",
+      "archive_sha256": "2e6b9af680c4ffb47d8ada63c52df808c7a650d49feaa7116e3a5208c5a8f702",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 1,
+          "file": "06_close-window_multisensor-1.hdf5",
+          "hdf5_crc32": "8eedc6b0",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 75588382,
+          "vibration_sample_rate_hz": {
+            "max": 1084.8623046875,
+            "median": 1079.94384765625,
+            "min": 1075.5555419921875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 2,
+          "file": "06_close-window_multisensor-2.hdf5",
+          "hdf5_crc32": "be6d7ea7",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 74893206,
+          "vibration_sample_rate_hz": {
+            "max": 1089.10888671875,
+            "median": 1083.941650390625,
+            "min": 1077.965087890625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 3,
+          "file": "06_close-window_multisensor-3.hdf5",
+          "hdf5_crc32": "a35ac314",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 75019894,
+          "vibration_sample_rate_hz": {
+            "max": 1088.5416259765625,
+            "median": 1083.3333740234375,
+            "min": 1079.439208984375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 4,
+          "file": "06_close-window_multisensor-4.hdf5",
+          "hdf5_crc32": "002e1b31",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 76004798,
+          "vibration_sample_rate_hz": {
+            "max": 1093.75,
+            "median": 1088.7371826171875,
+            "min": 1079.90869140625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 465
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 465
+            }
+          },
+          "device_id": 5,
+          "file": "06_close-window_multisensor-5.hdf5",
+          "hdf5_crc32": "dab270b6",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 76550334,
+          "vibration_sample_rate_hz": {
+            "max": 1094.39453125,
+            "median": 1088.6075439453125,
+            "min": 1083.3333740234375
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 466,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 41,
+          "10": 40,
+          "12": 39,
+          "13": 60,
+          "14": 20,
+          "15": 40,
+          "16": 40,
+          "2": 59,
+          "4": 69,
+          "7": 38,
+          "9": 20
+        },
+        "participant_trial_groups": 466,
+        "rows_per_device": [
+          466,
+          466,
+          466,
+          466,
+          466
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.33499979972839355,
+          "median_abs": 0.0409998893737793
+        },
+        "unique_trials": 466
+      },
+      "archive": "07_sit-down.zip",
+      "archive_bytes": 219691455,
+      "archive_official_md5": "0fdb8f074f85ffd88cd8fda7808e0b15",
+      "archive_sha256": "6e434db5191bfffd53403bec8ab19821dbaf82364c2706bcbb5e12062572cd6b",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 466
+            }
+          },
+          "device_id": 1,
+          "file": "07_sit-down_multisensor-1.hdf5",
+          "hdf5_crc32": "f85f8514",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 103720092,
+          "vibration_sample_rate_hz": {
+            "max": 1083.743896484375,
+            "median": 1080.0,
+            "min": 1076.45263671875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 466
+            }
+          },
+          "device_id": 2,
+          "file": "07_sit-down_multisensor-2.hdf5",
+          "hdf5_crc32": "129f8005",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 103965332,
+          "vibration_sample_rate_hz": {
+            "max": 1088.5699462890625,
+            "median": 1084.04052734375,
+            "min": 1075.5555419921875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 466
+            }
+          },
+          "device_id": 3,
+          "file": "07_sit-down_multisensor-3.hdf5",
+          "hdf5_crc32": "fc90d094",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 103991124,
+          "vibration_sample_rate_hz": {
+            "max": 1087.9444580078125,
+            "median": 1083.58203125,
+            "min": 1078.9473876953125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 466
+            }
+          },
+          "device_id": 4,
+          "file": "07_sit-down_multisensor-4.hdf5",
+          "hdf5_crc32": "0906c406",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 104224020,
+          "vibration_sample_rate_hz": {
+            "max": 1094.2408447265625,
+            "median": 1088.5416259765625,
+            "min": 1082.5037841796875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 466
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 466
+            }
+          },
+          "device_id": 5,
+          "file": "07_sit-down_multisensor-5.hdf5",
+          "hdf5_crc32": "39f84b21",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 104771948,
+          "vibration_sample_rate_hz": {
+            "max": 1094.3878173828125,
+            "median": 1088.919677734375,
+            "min": 1083.8680419921875
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 460,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 40,
+          "10": 38,
+          "12": 39,
+          "13": 60,
+          "14": 20,
+          "15": 39,
+          "16": 39,
+          "2": 59,
+          "4": 69,
+          "7": 39,
+          "9": 18
+        },
+        "participant_trial_groups": 460,
+        "rows_per_device": [
+          460,
+          460,
+          460,
+          460,
+          460
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.24399995803833008,
+          "median_abs": 0.039999961853027344
+        },
+        "unique_trials": 460
+      },
+      "archive": "08_stand-up.zip",
+      "archive_bytes": 242933197,
+      "archive_official_md5": "2df37a1578abb5c4bc2c56d62fbc3f88",
+      "archive_sha256": "535b375e4d740f6697c4a3c1877d7b4b0b25ff1763a22f5c24ecf92537e51c45",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 460
+            }
+          },
+          "device_id": 1,
+          "file": "08_stand-up_multisensor-1.hdf5",
+          "hdf5_crc32": "64a62e03",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 109803856,
+          "vibration_sample_rate_hz": {
+            "max": 1084.1346435546875,
+            "median": 1080.031982421875,
+            "min": 1076.0870361328125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 460
+            }
+          },
+          "device_id": 2,
+          "file": "08_stand-up_multisensor-2.hdf5",
+          "hdf5_crc32": "00b5023f",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 110166232,
+          "vibration_sample_rate_hz": {
+            "max": 1088.83251953125,
+            "median": 1084.0579833984375,
+            "min": 1079.90869140625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 460
+            }
+          },
+          "device_id": 3,
+          "file": "08_stand-up_multisensor-3.hdf5",
+          "hdf5_crc32": "f32e416f",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 109946544,
+          "vibration_sample_rate_hz": {
+            "max": 1087.6591796875,
+            "median": 1083.5411376953125,
+            "min": 1079.439208984375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 460
+            }
+          },
+          "device_id": 4,
+          "file": "08_stand-up_multisensor-4.hdf5",
+          "hdf5_crc32": "f2dd423c",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 110115568,
+          "vibration_sample_rate_hz": {
+            "max": 1092.0050048828125,
+            "median": 1088.68896484375,
+            "min": 1083.743896484375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 460
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 460
+            }
+          },
+          "device_id": 5,
+          "file": "08_stand-up_multisensor-5.hdf5",
+          "hdf5_crc32": "8ecda618",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 110466800,
+          "vibration_sample_rate_hz": {
+            "max": 1094.2408447265625,
+            "median": 1088.730712890625,
+            "min": 1081.460693359375
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 384,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 20,
+          "1": 40,
+          "13": 57,
+          "14": 20,
+          "17": 37,
+          "2": 20,
+          "4": 127,
+          "8": 40,
+          "9": 23
+        },
+        "participant_trial_groups": 384,
+        "rows_per_device": [
+          384,
+          384,
+          384,
+          384,
+          384
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.34200000762939453,
+          "median_abs": 0.037999868392944336
+        },
+        "unique_trials": 384
+      },
+      "archive": "09_light-on.zip",
+      "archive_bytes": 91486810,
+      "archive_official_md5": "32f32464334fbb11b5b680bd5a26d38f",
+      "archive_sha256": "b2a03b0bdf93265e9888f4d102749574ea8fd21bfd7ef691ef3f8cebcf1fef9f",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 384
+            }
+          },
+          "device_id": 1,
+          "file": "09_light-on_multisensor-1.hdf5",
+          "hdf5_crc32": "9a557faa",
+          "missing_scalars": {
+            "air_quality_index": 22,
+            "co2_equivalent": 22,
+            "humidity": 22,
+            "pressure": 22,
+            "temperature": 22,
+            "volatile_organic_compounds": 22
+          },
+          "uncompressed_bytes": 54865704,
+          "vibration_sample_rate_hz": {
+            "max": 1085.016357421875,
+            "median": 1079.9439697265625,
+            "min": 1075.4189453125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 384
+            }
+          },
+          "device_id": 2,
+          "file": "09_light-on_multisensor-2.hdf5",
+          "hdf5_crc32": "48908751",
+          "missing_scalars": {
+            "air_quality_index": 23,
+            "co2_equivalent": 23,
+            "humidity": 23,
+            "pressure": 23,
+            "temperature": 23,
+            "volatile_organic_compounds": 23
+          },
+          "uncompressed_bytes": 54892176,
+          "vibration_sample_rate_hz": {
+            "max": 1089.400390625,
+            "median": 1084.0108642578125,
+            "min": 1076.3209228515625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 384
+            }
+          },
+          "device_id": 3,
+          "file": "09_light-on_multisensor-3.hdf5",
+          "hdf5_crc32": "8cdd5774",
+          "missing_scalars": {
+            "air_quality_index": 22,
+            "co2_equivalent": 22,
+            "humidity": 22,
+            "pressure": 22,
+            "temperature": 22,
+            "volatile_organic_compounds": 22
+          },
+          "uncompressed_bytes": 54947848,
+          "vibration_sample_rate_hz": {
+            "max": 1088.541748046875,
+            "median": 1083.743896484375,
+            "min": 1077.889404296875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 384
+            }
+          },
+          "device_id": 4,
+          "file": "09_light-on_multisensor-4.hdf5",
+          "hdf5_crc32": "b24efdc4",
+          "missing_scalars": {
+            "air_quality_index": 25,
+            "co2_equivalent": 25,
+            "humidity": 25,
+            "pressure": 25,
+            "temperature": 25,
+            "volatile_organic_compounds": 25
+          },
+          "uncompressed_bytes": 54965896,
+          "vibration_sample_rate_hz": {
+            "max": 1094.52734375,
+            "median": 1088.8251953125,
+            "min": 1083.3333740234375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 384
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 384
+            }
+          },
+          "device_id": 5,
+          "file": "09_light-on_multisensor-5.hdf5",
+          "hdf5_crc32": "b8a21106",
+          "missing_scalars": {
+            "air_quality_index": 23,
+            "co2_equivalent": 23,
+            "humidity": 23,
+            "pressure": 23,
+            "temperature": 23,
+            "volatile_organic_compounds": 23
+          },
+          "uncompressed_bytes": 54990960,
+          "vibration_sample_rate_hz": {
+            "max": 1094.2249755859375,
+            "median": 1088.92919921875,
+            "min": 1083.6136474609375
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 369,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 20,
+          "1": 36,
+          "13": 59,
+          "14": 19,
+          "17": 36,
+          "2": 18,
+          "4": 124,
+          "8": 38,
+          "9": 19
+        },
+        "participant_trial_groups": 369,
+        "rows_per_device": [
+          369,
+          369,
+          369,
+          369,
+          369
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.3209998607635498,
+          "median_abs": 0.04200005531311035
+        },
+        "unique_trials": 369
+      },
+      "archive": "10_light-off.zip",
+      "archive_bytes": 69650916,
+      "archive_official_md5": "c554e01e9136100a623791fda4be0b0d",
+      "archive_sha256": "3664af53b9b4fccc9abf06d9922f66d24ee81967022d9036bd355a01462ec8e0",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 369
+            }
+          },
+          "device_id": 1,
+          "file": "10_light-off_multisensor-1.hdf5",
+          "hdf5_crc32": "44d0546b",
+          "missing_scalars": {
+            "air_quality_index": 53,
+            "co2_equivalent": 53,
+            "humidity": 53,
+            "pressure": 53,
+            "temperature": 53,
+            "volatile_organic_compounds": 53
+          },
+          "uncompressed_bytes": 40630318,
+          "vibration_sample_rate_hz": {
+            "max": 1087.209228515625,
+            "median": 1080.3570556640625,
+            "min": 1075.18798828125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 369
+            }
+          },
+          "device_id": 2,
+          "file": "10_light-off_multisensor-2.hdf5",
+          "hdf5_crc32": "1a509352",
+          "missing_scalars": {
+            "air_quality_index": 68,
+            "co2_equivalent": 68,
+            "humidity": 68,
+            "pressure": 68,
+            "temperature": 68,
+            "volatile_organic_compounds": 68
+          },
+          "uncompressed_bytes": 40727150,
+          "vibration_sample_rate_hz": {
+            "max": 1091.703125,
+            "median": 1083.743896484375,
+            "min": 1076.8673095703125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 369
+            }
+          },
+          "device_id": 3,
+          "file": "10_light-off_multisensor-3.hdf5",
+          "hdf5_crc32": "c64003f1",
+          "missing_scalars": {
+            "air_quality_index": 60,
+            "co2_equivalent": 60,
+            "humidity": 60,
+            "pressure": 60,
+            "temperature": 60,
+            "volatile_organic_compounds": 60
+          },
+          "uncompressed_bytes": 40719334,
+          "vibration_sample_rate_hz": {
+            "max": 1091.7030029296875,
+            "median": 1083.3333740234375,
+            "min": 1075.5924072265625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 369
+            }
+          },
+          "device_id": 4,
+          "file": "10_light-off_multisensor-4.hdf5",
+          "hdf5_crc32": "e2a2e16b",
+          "missing_scalars": {
+            "air_quality_index": 49,
+            "co2_equivalent": 49,
+            "humidity": 49,
+            "pressure": 49,
+            "temperature": 49,
+            "volatile_organic_compounds": 49
+          },
+          "uncompressed_bytes": 40730822,
+          "vibration_sample_rate_hz": {
+            "max": 1094.339599609375,
+            "median": 1088.2353515625,
+            "min": 1082.6771240234375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 369
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 369
+            }
+          },
+          "device_id": 5,
+          "file": "10_light-off_multisensor-5.hdf5",
+          "hdf5_crc32": "e87ba09e",
+          "missing_scalars": {
+            "air_quality_index": 48,
+            "co2_equivalent": 48,
+            "humidity": 48,
+            "pressure": 48,
+            "temperature": 48,
+            "volatile_organic_compounds": 48
+          },
+          "uncompressed_bytes": 40829382,
+          "vibration_sample_rate_hz": {
+            "max": 1094.380126953125,
+            "median": 1088.2110595703125,
+            "min": 1080.623291015625
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 14,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 2,
+          "13": 2,
+          "14": 1,
+          "17": 1,
+          "2": 1,
+          "4": 4,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "participant_trial_groups": 14,
+        "rows_per_device": [
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.13200020790100098,
+          "median_abs": 0.037000060081481934
+        },
+        "unique_trials": 14
+      },
+      "archive": "11_typing.zip",
+      "archive_bytes": 188096739,
+      "archive_official_md5": "59bd5da2d33f2c9efb3299c0609dd387",
+      "archive_sha256": "4cc9351235e08d74ceb728bbf8f206020dca4a7a017fa569f0970be401a9de95",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 14
+            }
+          },
+          "device_id": 1,
+          "file": "11_typing_multisensor-1.hdf5",
+          "hdf5_crc32": "4df8934a",
+          "missing_scalars": {
+            "air_quality_index": 1,
+            "co2_equivalent": 1,
+            "humidity": 1,
+            "pressure": 1,
+            "temperature": 1,
+            "volatile_organic_compounds": 1
+          },
+          "uncompressed_bytes": 108245748,
+          "vibration_sample_rate_hz": {
+            "max": 1080.0501708984375,
+            "median": 1079.7840576171875,
+            "min": 1079.2413330078125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 14
+            }
+          },
+          "device_id": 2,
+          "file": "11_typing_multisensor-2.hdf5",
+          "hdf5_crc32": "491f39b2",
+          "missing_scalars": {
+            "air_quality_index": 1,
+            "co2_equivalent": 1,
+            "humidity": 1,
+            "pressure": 1,
+            "temperature": 1,
+            "volatile_organic_compounds": 1
+          },
+          "uncompressed_bytes": 108346532,
+          "vibration_sample_rate_hz": {
+            "max": 1084.0595703125,
+            "median": 1083.8038330078125,
+            "min": 1083.265869140625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 14
+            }
+          },
+          "device_id": 3,
+          "file": "11_typing_multisensor-3.hdf5",
+          "hdf5_crc32": "6b143fbb",
+          "missing_scalars": {
+            "air_quality_index": 1,
+            "co2_equivalent": 1,
+            "humidity": 1,
+            "pressure": 1,
+            "temperature": 1,
+            "volatile_organic_compounds": 1
+          },
+          "uncompressed_bytes": 108343260,
+          "vibration_sample_rate_hz": {
+            "max": 1083.9337158203125,
+            "median": 1083.439208984375,
+            "min": 1082.8125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 14
+            }
+          },
+          "device_id": 4,
+          "file": "11_typing_multisensor-4.hdf5",
+          "hdf5_crc32": "4eaafbf0",
+          "missing_scalars": {
+            "air_quality_index": 1,
+            "co2_equivalent": 1,
+            "humidity": 1,
+            "pressure": 1,
+            "temperature": 1,
+            "volatile_organic_compounds": 1
+          },
+          "uncompressed_bytes": 108425708,
+          "vibration_sample_rate_hz": {
+            "max": 1088.816162109375,
+            "median": 1088.59033203125,
+            "min": 1087.619140625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 14
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 14
+            }
+          },
+          "device_id": 5,
+          "file": "11_typing_multisensor-5.hdf5",
+          "hdf5_crc32": "795dc197",
+          "missing_scalars": {
+            "air_quality_index": 1,
+            "co2_equivalent": 1,
+            "humidity": 1,
+            "pressure": 1,
+            "temperature": 1,
+            "volatile_organic_compounds": 1
+          },
+          "uncompressed_bytes": 108452980,
+          "vibration_sample_rate_hz": {
+            "max": 1089.3961181640625,
+            "median": 1088.6094970703125,
+            "min": 1088.147216796875
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 72,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 9,
+          "13": 12,
+          "14": 5,
+          "17": 5,
+          "2": 6,
+          "4": 20,
+          "7": 5,
+          "8": 5,
+          "9": 5
+        },
+        "participant_trial_groups": 72,
+        "rows_per_device": [
+          72,
+          72,
+          72,
+          72,
+          72
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.2369999885559082,
+          "median_abs": 0.03949999809265137
+        },
+        "unique_trials": 72
+      },
+      "archive": "12_make-coffee.zip",
+      "archive_bytes": 191125863,
+      "archive_official_md5": "d21236a967ec81756af983b7ba7990d8",
+      "archive_sha256": "b30d270c91b4c64197e356603dcba8d7295779000fee2cddc447f4ac1339b614",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 72
+            }
+          },
+          "device_id": 1,
+          "file": "12_make-coffee_multisensor-1.hdf5",
+          "hdf5_crc32": "b9529f22",
+          "missing_scalars": {
+            "air_quality_index": 6,
+            "co2_equivalent": 6,
+            "humidity": 6,
+            "pressure": 6,
+            "temperature": 6,
+            "volatile_organic_compounds": 6
+          },
+          "uncompressed_bytes": 95144200,
+          "vibration_sample_rate_hz": {
+            "max": 1080.5347900390625,
+            "median": 1079.8046875,
+            "min": 1077.4193115234375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 72
+            }
+          },
+          "device_id": 2,
+          "file": "12_make-coffee_multisensor-2.hdf5",
+          "hdf5_crc32": "4b168c4e",
+          "missing_scalars": {
+            "air_quality_index": 6,
+            "co2_equivalent": 6,
+            "humidity": 6,
+            "pressure": 6,
+            "temperature": 6,
+            "volatile_organic_compounds": 6
+          },
+          "uncompressed_bytes": 95174584,
+          "vibration_sample_rate_hz": {
+            "max": 1084.48974609375,
+            "median": 1083.847900390625,
+            "min": 1082.90966796875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 72
+            }
+          },
+          "device_id": 3,
+          "file": "12_make-coffee_multisensor-3.hdf5",
+          "hdf5_crc32": "3161ed43",
+          "missing_scalars": {
+            "air_quality_index": 6,
+            "co2_equivalent": 6,
+            "humidity": 6,
+            "pressure": 6,
+            "temperature": 6,
+            "volatile_organic_compounds": 6
+          },
+          "uncompressed_bytes": 95178448,
+          "vibration_sample_rate_hz": {
+            "max": 1086.90478515625,
+            "median": 1083.4422607421875,
+            "min": 1082.614990234375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 72
+            }
+          },
+          "device_id": 4,
+          "file": "12_make-coffee_multisensor-4.hdf5",
+          "hdf5_crc32": "e5ff9de1",
+          "missing_scalars": {
+            "air_quality_index": 6,
+            "co2_equivalent": 6,
+            "humidity": 6,
+            "pressure": 6,
+            "temperature": 6,
+            "volatile_organic_compounds": 6
+          },
+          "uncompressed_bytes": 95296168,
+          "vibration_sample_rate_hz": {
+            "max": 1089.3917236328125,
+            "median": 1088.5101318359375,
+            "min": 1087.5499267578125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 72
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 72
+            }
+          },
+          "device_id": 5,
+          "file": "12_make-coffee_multisensor-5.hdf5",
+          "hdf5_crc32": "017ada82",
+          "missing_scalars": {
+            "air_quality_index": 6,
+            "co2_equivalent": 6,
+            "humidity": 6,
+            "pressure": 6,
+            "temperature": 6,
+            "volatile_organic_compounds": 6
+          },
+          "uncompressed_bytes": 95324840,
+          "vibration_sample_rate_hz": {
+            "max": 1089.8544921875,
+            "median": 1088.6351318359375,
+            "min": 1087.7281494140625
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 370,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 56,
+          "13": 59,
+          "14": 20,
+          "17": 37,
+          "2": 20,
+          "4": 87,
+          "7": 37,
+          "8": 35,
+          "9": 19
+        },
+        "participant_trial_groups": 370,
+        "rows_per_device": [
+          370,
+          370,
+          370,
+          370,
+          370
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.24499988555908203,
+          "median_abs": 0.0409998893737793
+        },
+        "unique_trials": 370
+      },
+      "archive": "13_place-plate.zip",
+      "archive_bytes": 85317441,
+      "archive_official_md5": "0282a3b556dd8bede697e5071ed07e88",
+      "archive_sha256": "394eceb8615ac5949ffa1df7a04ebb9c8e5b548fe1fe18e64d5d1c266b1236e7",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 370
+            }
+          },
+          "device_id": 1,
+          "file": "13_place-plate_multisensor-1.hdf5",
+          "hdf5_crc32": "03bdabfd",
+          "missing_scalars": {
+            "air_quality_index": 50,
+            "co2_equivalent": 50,
+            "humidity": 50,
+            "pressure": 50,
+            "temperature": 50,
+            "volatile_organic_compounds": 50
+          },
+          "uncompressed_bytes": 42752172,
+          "vibration_sample_rate_hz": {
+            "max": 1085.9873046875,
+            "median": 1079.90869140625,
+            "min": 1075.4189453125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 370
+            }
+          },
+          "device_id": 2,
+          "file": "13_place-plate_multisensor-2.hdf5",
+          "hdf5_crc32": "c4c15132",
+          "missing_scalars": {
+            "air_quality_index": 45,
+            "co2_equivalent": 45,
+            "humidity": 45,
+            "pressure": 45,
+            "temperature": 45,
+            "volatile_organic_compounds": 45
+          },
+          "uncompressed_bytes": 42811908,
+          "vibration_sample_rate_hz": {
+            "max": 1090.00830078125,
+            "median": 1083.743896484375,
+            "min": 1077.70263671875
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 370
+            }
+          },
+          "device_id": 3,
+          "file": "13_place-plate_multisensor-3.hdf5",
+          "hdf5_crc32": "3ee58be0",
+          "missing_scalars": {
+            "air_quality_index": 45,
+            "co2_equivalent": 45,
+            "humidity": 45,
+            "pressure": 45,
+            "temperature": 45,
+            "volatile_organic_compounds": 45
+          },
+          "uncompressed_bytes": 42920964,
+          "vibration_sample_rate_hz": {
+            "max": 1092.1365966796875,
+            "median": 1083.47705078125,
+            "min": 1077.06884765625
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 370
+            }
+          },
+          "device_id": 4,
+          "file": "13_place-plate_multisensor-4.hdf5",
+          "hdf5_crc32": "82be97a2",
+          "missing_scalars": {
+            "air_quality_index": 40,
+            "co2_equivalent": 40,
+            "humidity": 40,
+            "pressure": 40,
+            "temperature": 40,
+            "volatile_organic_compounds": 40
+          },
+          "uncompressed_bytes": 42977372,
+          "vibration_sample_rate_hz": {
+            "max": 1094.52734375,
+            "median": 1088.541748046875,
+            "min": 1081.1966552734375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 370
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 370
+            }
+          },
+          "device_id": 5,
+          "file": "13_place-plate_multisensor-5.hdf5",
+          "hdf5_crc32": "76a656aa",
+          "missing_scalars": {
+            "air_quality_index": 41,
+            "co2_equivalent": 41,
+            "humidity": 41,
+            "pressure": 41,
+            "temperature": 41,
+            "volatile_organic_compounds": 41
+          },
+          "uncompressed_bytes": 43529076,
+          "vibration_sample_rate_hz": {
+            "max": 1094.2408447265625,
+            "median": 1088.5416259765625,
+            "min": 1081.1966552734375
+          }
+        }
+      ]
+    },
+    {
+      "activity_instances": 9,
+      "activity_label_source": "official activity ID/name from archive path; not a signal feature",
+      "alignment": {
+        "participant_counts": {
+          "0": 2,
+          "10": 1,
+          "13": 1,
+          "14": 1,
+          "2": 1,
+          "4": 2,
+          "9": 1
+        },
+        "participant_trial_groups": 9,
+        "rows_per_device": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "timestamp_offset_seconds": {
+          "max_abs": 0.17600011825561523,
+          "median_abs": 0.047500014305114746
+        },
+        "unique_trials": 9
+      },
+      "archive": "14_sweep.zip",
+      "archive_bytes": 127029813,
+      "archive_official_md5": "6d2a7fb7dc1f2077c85744ee78d1f18f",
+      "archive_sha256": "89eedd1cb62f6117f0a6cb9e01f0f7863d1997dbdf0118b78817c85ac6811fe0",
+      "devices": [
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 9
+            }
+          },
+          "device_id": 1,
+          "file": "14_sweep_multisensor-1.hdf5",
+          "hdf5_crc32": "280ee6f7",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 71231934,
+          "vibration_sample_rate_hz": {
+            "max": 1080.0,
+            "median": 1079.864990234375,
+            "min": 1079.685302734375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 9
+            }
+          },
+          "device_id": 2,
+          "file": "14_sweep_multisensor-2.hdf5",
+          "hdf5_crc32": "2ed43f04",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 71281806,
+          "vibration_sample_rate_hz": {
+            "max": 1084.0457763671875,
+            "median": 1083.933837890625,
+            "min": 1083.3419189453125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 9
+            }
+          },
+          "device_id": 3,
+          "file": "14_sweep_multisensor-3.hdf5",
+          "hdf5_crc32": "9f97972f",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 71275702,
+          "vibration_sample_rate_hz": {
+            "max": 1083.7650146484375,
+            "median": 1083.298095703125,
+            "min": 1082.7735595703125
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 9
+            }
+          },
+          "device_id": 4,
+          "file": "14_sweep_multisensor-4.hdf5",
+          "hdf5_crc32": "2d37f13a",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 71334438,
+          "vibration_sample_rate_hz": {
+            "max": 1089.14111328125,
+            "median": 1088.4404296875,
+            "min": 1087.9554443359375
+          }
+        },
+        {
+          "datasets": {
+            "audio": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-x": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-y": {
+              "dtype": "object",
+              "rows": 9
+            },
+            "vibration-z": {
+              "dtype": "object",
+              "rows": 9
+            }
+          },
+          "device_id": 5,
+          "file": "14_sweep_multisensor-5.hdf5",
+          "hdf5_crc32": "2e9f635d",
+          "missing_scalars": {
+            "air_quality_index": 0,
+            "co2_equivalent": 0,
+            "humidity": 0,
+            "pressure": 0,
+            "temperature": 0,
+            "volatile_organic_compounds": 0
+          },
+          "uncompressed_bytes": 71359950,
+          "vibration_sample_rate_hz": {
+            "max": 1089.5579833984375,
+            "median": 1088.496826171875,
+            "min": 1088.2154541015625
+          }
+        }
+      ]
+    }
+  ],
+  "audit_script_sha256": "6bb532bde7e7228eb0fffd38b2150ec9dd74397b62222af2d3efa7ad944c8911",
+  "license": "CC-BY-4.0",
+  "missing_class_archives": [
+    "15_vacuum-cleaning.zip",
+    "16_start-toaster.zip",
+    "17_stop-toaster.zip",
+    "18_open-fridge.zip",
+    "19_close-fridge.zip",
+    "20_open-dishwasher.zip",
+    "21_close-dishwasher.zip",
+    "22_place-on-stove.zip",
+    "23_take-from-stove.zip",
+    "24_wipe-stove.zip"
+  ],
+  "purpose": "Pinned source/data-quality audit only; not model quality or fit admission",
+  "record_metadata_sha256": "10394d455ab3321307ea98f6630e3a7fc1a666286b55c841ab2a4b99e089b6bf",
+  "schema_version": 1,
+  "total_activity_instances_in_audited_archives": 5044,
+  "unique_human_participants": [
+    "0",
+    "1",
+    "10",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "2",
+    "4",
+    "7",
+    "8",
+    "9"
+  ],
+  "verified_class_archives": 15,
+  "zenodo_record_id": 7937591,
+  "zenodo_version": "1.0"
+}

@@ -36,8 +36,10 @@ Primary source: [publisher's data descriptor](https://www.mdpi.com/2306-7490/9/1
 
 The external audit attempt is
 `D:\CodexArtifacts\pretrained-reuse-r2-local\adl-audio-vibration-source-audit-20261202-attempt-01`.
-The official record JSON, per-archive MD5 and SHA-256 receipts, and extracted
-metadata summaries are outside Git. At this point:
+Media archives, the pinned Zenodo record JSON, and per-transfer MD5/SHA-256
+history remain outside Git. The aggregate metadata audit is committed as the
+[partial machine-readable receipt](../../manifests/pretrained_reuse/adl-audio-vibration-source-audit-20261202-partial.json).
+At this point:
 
 - 15/25 ZIP archives are verified; total verified compressed bytes:
   `3,255,775,660`.
