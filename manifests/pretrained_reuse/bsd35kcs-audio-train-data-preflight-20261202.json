@@ -76,6 +76,17 @@
       "reason_not_preferred": "Much larger resident budget; keep as a comparison only if the compact first candidate has an evidenced task-specific deficiency."
     }
   },
+  "preliminary_architecture_a_parameter_arithmetic": {
+    "status": "ARITHMETIC_ONLY_NOT_SELECTED",
+    "shared_image_video_backbone_assumption": "one VideoPrism-B checkpoint processes static image and video inputs; task quality remains separate",
+    "compact_audio_candidate_total_parameters_before_heads": 133716247,
+    "compact_audio_candidate_total_checkpoint_bytes": 535131757,
+    "compact_audio_candidate_headroom_below_200m_parameters": 66283753,
+    "ast_audio_variant_total_parameters_before_heads": 218349071,
+    "ast_audio_variant_total_checkpoint_bytes": 873449732,
+    "package_target_met": false,
+    "quantization_tested": false
+  },
   "identity_gate": {
     "reference_dataset": "BSD10k v1.2 record 19868804",
     "reference_metadata_sha256": "c090b97e5cdac221f867d5a970b0a8326833e57cfe586c5886494170b25413f1",
@@ -196,24 +207,24 @@
       "status": "INCOMPLETE_NO_WAV_WRITTEN"
     },
   "current_resumed_attempt_snapshot": {
-    "observed_at_local": "2026-12-02T23:04:33+09:00",
+    "observed_at_local": "2026-12-02T23:09:08+09:00",
     "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
     "status": "IN_PROGRESS",
     "acquisition_code_commit": "dd65d8a07da016545aac99d4f3643dcd02191ad9",
     "selected_examples": 28590,
     "selected_ids_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf",
-    "processed_examples": 1644,
-    "completed_examples": 1643,
+    "processed_examples": 1756,
+    "completed_examples": 1755,
     "explicit_duration_exclusions": 1,
-    "last_processed_sound_id": "800555",
-    "decoded_bytes_so_far": 1635592160,
-    "media_manifest_sha256": "eb7024ddf310e9caa30aa4522327b9bbd90fb78467018c3ba9fdfba45fda1406",
+    "last_processed_sound_id": "800723",
+    "decoded_bytes_so_far": 1724223490,
+    "media_manifest_sha256": "e7b7c87a8b09ab936e1a686ec127f58a6be5cb7330ca20ae9e9779bb0d1f8e0e",
     "resumed_verified_prefix_from": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-06",
     "resumed_prefix_manifest_sha256": "fb6540fef3f292036fb2ab58fbc0bdccf3996f263524872d6db3ae8623742870",
     "batch_size": 8,
     "gpu_or_paid_compute_used": false,
     "dcase_evaluation_media_or_labels_accessed": false,
-    "note": "Point-in-time snapshot only. The old attempt-01 status above is historical; attempt-07 is the current resumed transfer."
+    "note": "Point-in-time snapshot only. The old attempt-01 status above is historical; attempt-07 was confirmed live at observation."
   },
     "attempt_02_parser_failure_partial_diagnostic": {
       "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02/partial-diagnostic-528.json",

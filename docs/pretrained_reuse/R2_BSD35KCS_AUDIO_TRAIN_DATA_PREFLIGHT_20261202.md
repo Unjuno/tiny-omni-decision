@@ -137,6 +137,22 @@ Before fitting, still required:
    `R1_AST_BSD35KCS_CUTOFF_AUDIT_20261202.md`. Do not load both as resident
    product towers by default: the smaller encoder better preserves the shared
    100–200M total budget for VideoPrism and text.
+
+### Parameter-budget consequence (arithmetic only)
+
+The pinned inventory gives VideoPrism-B at 114,365,184 parameters / 457,475,296
+checkpoint bytes, MiniLM-L3 at 17,389,824 / 69,569,488, and EfficientAT at
+1,961,239 / 8,086,973. If the same VideoPrism weights handle both static
+image inputs and video inputs, that three-encoder Path A candidate totals
+**133,716,247 parameters** before any readout/fusion parameters, leaving
+66,283,753 below the provisional 200M ceiling. Its raw checkpoint payload is
+535,131,757 bytes, so it does not meet the separate 200MB package aspiration
+without later precision reduction. Substituting AST for EfficientAT would
+make the resident total **218,349,071 parameters before heads** and the raw
+checkpoint total 873,449,732 bytes. This arithmetic explains the compact
+candidate order; it is not a quality result, architecture selection, or
+quantization decision. The prior CLEVR-4 image probe is synthetic and the
+remaining modality-specific quality gates still apply.
 2. Design and pin a class- and uploader-group-aware subset/split before further
    acquisition. Acquire only allowlisted CC0/CC BY files through the ordinary
    authorized route; validate archive/file count, decoding,
