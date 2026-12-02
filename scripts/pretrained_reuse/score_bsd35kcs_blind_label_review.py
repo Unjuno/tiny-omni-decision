@@ -13,8 +13,18 @@ from typing import Any
 AMBIGUOUS = "AMBIGUOUS_OR_OTHER"
 SAMPLE_COUNT = 457
 SAMPLE_ID_ORDER_SHA256 = "068fff000e8495e41408baefe9fdb6a36d193b0a007204df15e355130c5c778e"
+EXPECTED_RESTRICTED_KEY_SHA256 = (
+    "3f7f33283856b44a39dd4783b1d69308efd0c886783424a65e65f275ade5f701"
+)
+EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256 = (
+    "5ac0dc61a430f750402eefd2ac034d411f064cc514f1130d2f53a07b4295bb41"
+)
+EXPECTED_REVIEW_INSTRUCTIONS_SHA256 = (
+    "a6a3269af695175b0f3701823e8827940331992682a117054a65c22a6b9a17e8"
+)
 REQUIRED_RESPONSE_FIELDS = {
     "blind_id",
+    "audio_file",
     "judgment",
     "confidence_1_to_5",
     "ambiguous_reason",
@@ -26,10 +36,17 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def _load_key(
-    path: Path,
+    key: dict[str, Any],
 ) -> tuple[dict[str, dict[str, str]], str, list[dict[str, str]], set[str]]:
-    key = json.loads(path.read_text(encoding="utf-8"))
     if key.get("status") != "RESTRICTED_KEY_KEEP_SEPARATE_FROM_REVIEWERS":
         raise ValueError("restricted review key has an unexpected status")
     rows = key.get("rows")
@@ -67,13 +84,17 @@ def _load_key(
 
 
 def _load_responses(
-    path: Path, expected_ids: set[str], valid_labels: set[str]
+    path: Path,
+    expected_ids: set[str],
+    valid_labels: set[str],
+    expected_order_sha256: str,
 ) -> dict[str, dict[str, str]]:
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames is None or not REQUIRED_RESPONSE_FIELDS.issubset(reader.fieldnames):
             raise ValueError(f"{path.name} is missing required response columns")
         rows: dict[str, dict[str, str]] = {}
+        response_order: list[str] = []
         for raw in reader:
             blind_id = str(raw.get("blind_id", "")).strip()
             judgment = str(raw.get("judgment", "")).strip().upper()
@@ -81,6 +102,9 @@ def _load_responses(
                 raise ValueError(f"{path.name} contains a missing or duplicate blind ID")
             if blind_id not in expected_ids:
                 raise ValueError(f"{path.name} contains an unknown blind ID")
+            if str(raw.get("audio_file", "")).strip() != f"audio/{blind_id}.wav":
+                raise ValueError(f"{path.name} audio path differs from its blind ID")
+            response_order.append(blind_id)
             if judgment != AMBIGUOUS:
                 judgment = judgment.casefold()
                 if judgment not in valid_labels:
@@ -104,7 +128,72 @@ def _load_responses(
     if set(rows) != expected_ids:
         missing = len(expected_ids - rows.keys())
         raise ValueError(f"{path.name} is incomplete: missing {missing} review rows")
+    if _sha256("\n".join(response_order).encode("utf-8")) != expected_order_sha256:
+        raise ValueError(f"{path.name} row order differs from the frozen reviewer package")
     return rows
+
+
+def _verify_review_package(
+    package_dir: Path,
+    key: dict[str, Any],
+    key_by_id: dict[str, dict[str, str]],
+    excluded: list[dict[str, str]],
+    sample_id_order_sha256: str,
+) -> tuple[dict[str, str], str, str]:
+    manifest_bytes = (package_dir / "package-manifest.json").read_bytes()
+    manifest_sha256 = _sha256(manifest_bytes)
+    if manifest_sha256 != EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256:
+        raise ValueError("review package manifest differs from the pinned sample package")
+    instructions_sha256 = _sha256((package_dir / "instructions.txt").read_bytes())
+    if instructions_sha256 != EXPECTED_REVIEW_INSTRUCTIONS_SHA256:
+        raise ValueError("review instructions differ from the pinned sample package")
+    manifest = json.loads(manifest_bytes)
+    if manifest.get("status") != "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED":
+        raise ValueError("review package has an unexpected status")
+    if manifest.get("reviewed_examples_reserved_from_fitting") is not True:
+        raise ValueError("review package is not reserved from model fitting")
+    if manifest.get("sealed_evaluation_accessed") is not False:
+        raise ValueError("review package reports sealed evaluation access")
+    if manifest.get("source_labels_or_ids_included") is not False:
+        raise ValueError("review-facing package is not blinded")
+    if manifest.get("source_media_manifest_sha256") != key.get(
+        "source_media_manifest_sha256"
+    ):
+        raise ValueError("review package and restricted key bind different media manifests")
+    if manifest.get("sample_id_order_sha256") != sample_id_order_sha256:
+        raise ValueError("review package and restricted key bind different frozen sample orders")
+    if (
+        manifest.get("sample_count") != SAMPLE_COUNT
+        or manifest.get("reviewable_count") != len(key_by_id)
+        or manifest.get("duration_excluded_count") != len(excluded)
+    ):
+        raise ValueError("review package counts differ from the restricted key")
+
+    audio_root = package_dir / "audio"
+    expected_paths: set[str] = set()
+    audio_hashes: list[str] = []
+    for blind_id, row in key_by_id.items():
+        relative = Path("audio") / f"{blind_id}.wav"
+        media_path = (package_dir / relative).resolve()
+        if not media_path.is_relative_to(package_dir.resolve()) or not media_path.is_file():
+            raise ValueError("review package has a missing or out-of-root audio file")
+        digest = _file_sha256(media_path)
+        if digest != row.get("file_sha256"):
+            raise ValueError("review package audio differs from the restricted key")
+        expected_paths.add(relative.as_posix())
+        audio_hashes.append(digest)
+    if any(not path.is_file() for path in audio_root.iterdir()):
+        raise ValueError("review package audio directory contains a non-file entry")
+    actual_paths = {path.relative_to(package_dir).as_posix() for path in audio_root.iterdir()}
+    if actual_paths != expected_paths:
+        raise ValueError("review package audio file set differs from the restricted key")
+    audio_set_sha256 = _sha256("\n".join(sorted(audio_hashes)).encode("utf-8"))
+    if manifest.get("audio_sha256_set") != audio_set_sha256:
+        raise ValueError("review package audio hash set differs from its manifest")
+    reviewer_orders = manifest.get("reviewer_order_sha256", {})
+    if not all(reviewer_orders.get(str(index)) for index in (1, 2)):
+        raise ValueError("review package lacks frozen reviewer order hashes")
+    return reviewer_orders, manifest_sha256, audio_set_sha256
 
 
 def _reviewer_summary(
@@ -185,17 +274,33 @@ def _interrater_summary(
 
 
 def score_reviews(
-    *, key_path: Path, reviewer_one_path: Path, reviewer_two_path: Path
+    *,
+    key_path: Path,
+    review_package_dir: Path,
+    reviewer_one_path: Path,
+    reviewer_two_path: Path,
 ) -> dict[str, Any]:
     """Validate complete reviewer sheets and report source-label agreement and reliability."""
-    key_by_id, id_hash, excluded, class_set = _load_key(key_path)
+    key_bytes = key_path.read_bytes()
+    key_sha256 = _sha256(key_bytes)
+    if key_sha256 != EXPECTED_RESTRICTED_KEY_SHA256:
+        raise ValueError("restricted key differs from the pinned frozen review sample")
+    key = json.loads(key_bytes)
+    key_by_id, id_hash, excluded, class_set = _load_key(key)
     classes = sorted(class_set)
     if len(classes) != 23 or "" in classes:
         raise ValueError("restricted key must represent all 23 frozen source classes")
+    reviewer_orders, package_manifest_sha256, audio_set_sha256 = _verify_review_package(
+        review_package_dir, key, key_by_id, excluded, id_hash
+    )
     expected_ids = set(key_by_id)
     valid_labels = set(classes)
-    reviewer_one = _load_responses(reviewer_one_path, expected_ids, valid_labels)
-    reviewer_two = _load_responses(reviewer_two_path, expected_ids, valid_labels)
+    reviewer_one = _load_responses(
+        reviewer_one_path, expected_ids, valid_labels, reviewer_orders["1"]
+    )
+    reviewer_two = _load_responses(
+        reviewer_two_path, expected_ids, valid_labels, reviewer_orders["2"]
+    )
     disagreements = sorted(
         blind_id
         for blind_id in expected_ids
@@ -221,6 +326,11 @@ def score_reviews(
             for reason in sorted({row.get("exclusion_reason", "") for row in excluded})
         },
         "sample_id_order_sha256": id_hash,
+        "restricted_key_sha256": key_sha256,
+        "review_package_manifest_sha256": package_manifest_sha256,
+        "review_package_audio_sha256_set": audio_set_sha256,
+        "reviewer_one_sheet_sha256": _file_sha256(reviewer_one_path),
+        "reviewer_two_sheet_sha256": _file_sha256(reviewer_two_path),
         "reviewer_one": _reviewer_summary(key_by_id, reviewer_one, classes),
         "reviewer_two": _reviewer_summary(key_by_id, reviewer_two, classes),
         "interrater": _interrater_summary(reviewer_one, reviewer_two),
@@ -235,12 +345,14 @@ def main() -> None:
     parser.add_argument("restricted_key", type=Path)
     parser.add_argument("reviewer_one_csv", type=Path)
     parser.add_argument("reviewer_two_csv", type=Path)
+    parser.add_argument("--review-package", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError("review scoring output must be new")
     report = score_reviews(
         key_path=args.restricted_key,
+        review_package_dir=args.review_package,
         reviewer_one_path=args.reviewer_one_csv,
         reviewer_two_path=args.reviewer_two_csv,
     )

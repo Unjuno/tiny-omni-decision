@@ -12,20 +12,29 @@ from scripts.pretrained_reuse import score_bsd35kcs_blind_label_review as scorin
 
 def _inputs(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> tuple[Path, Path, Path, list[dict[str, str]]]:
+) -> tuple[Path, Path, Path, Path, list[dict[str, str]]]:
+    package = tmp_path / "review-package"
+    audio_dir = package / "audio"
+    audio_dir.mkdir(parents=True)
+    source_media_manifest_sha256 = "a" * 64
     rows = [
         {
             "blind_id": f"clip-{index:02d}",
             "sound_id": f"sound-{index:02d}",
             "source_class": f"class-{index:02d}",
+            "review_status": "reviewable",
+            "file_sha256": hashlib.sha256(f"wav-{index}".encode()).hexdigest(),
         }
         for index in range(23)
     ]
+    for index, row in enumerate(rows):
+        (audio_dir / f"{row['blind_id']}.wav").write_bytes(f"wav-{index}".encode())
     key_path = tmp_path / "restricted-key.json"
     key_path.write_text(
         json.dumps(
             {
                 "status": "RESTRICTED_KEY_KEEP_SEPARATE_FROM_REVIEWERS",
+                "source_media_manifest_sha256": source_media_manifest_sha256,
                 "rows": rows,
             }
         ),
@@ -67,18 +76,65 @@ def _inputs(
                         "notes": "",
                     }
                 )
+    instructions = b"Pinned independent audio-only taxonomy review instructions."
+    (package / "instructions.txt").write_bytes(instructions)
+
+    def write_package_manifest(key_payload: dict[str, object]) -> None:
+        reviewable = [
+            row for row in key_payload["rows"] if row.get("review_status") == "reviewable"
+        ]
+        manifest = {
+            "status": "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED",
+            "reviewed_examples_reserved_from_fitting": True,
+            "sealed_evaluation_accessed": False,
+            "source_labels_or_ids_included": False,
+            "source_media_manifest_sha256": source_media_manifest_sha256,
+            "sample_id_order_sha256": ids_hash,
+            "sample_count": 23,
+            "reviewable_count": len(reviewable),
+            "duration_excluded_count": 23 - len(reviewable),
+            "audio_sha256_set": hashlib.sha256(
+                "\n".join(sorted(row["file_sha256"] for row in reviewable)).encode()
+            ).hexdigest(),
+            "reviewer_order_sha256": {
+                str(index + 1): hashlib.sha256(
+                    "\n".join(row["blind_id"] for row in rows).encode()
+                ).hexdigest()
+                for index in range(2)
+            },
+        }
+        (package / "package-manifest.json").write_text(
+            json.dumps(manifest, sort_keys=True), encoding="utf-8"
+        )
+
+    key_payload = json.loads(key_path.read_text(encoding="utf-8"))
+    write_package_manifest(key_payload)
     monkeypatch.setattr(scoring, "SAMPLE_COUNT", 23)
     monkeypatch.setattr(scoring, "SAMPLE_ID_ORDER_SHA256", ids_hash)
-    return key_path, reviewer_paths[0], reviewer_paths[1], rows
+    monkeypatch.setattr(
+        scoring, "EXPECTED_RESTRICTED_KEY_SHA256", scoring._sha256(key_path.read_bytes())
+    )
+    monkeypatch.setattr(
+        scoring,
+        "EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256",
+        scoring._sha256((package / "package-manifest.json").read_bytes()),
+    )
+    monkeypatch.setattr(
+        scoring, "EXPECTED_REVIEW_INSTRUCTIONS_SHA256", scoring._sha256(instructions)
+    )
+    return key_path, package, reviewer_paths[0], reviewer_paths[1], rows
 
 
 def test_scores_publisher_label_agreement_and_interrater_without_claiming_truth(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    key, first, second, _rows = _inputs(tmp_path, monkeypatch)
+    key, package, first, second, _rows = _inputs(tmp_path, monkeypatch)
 
     report = scoring.score_reviews(
-        key_path=key, reviewer_one_path=first, reviewer_two_path=second
+        key_path=key,
+        review_package_dir=package,
+        reviewer_one_path=first,
+        reviewer_two_path=second,
     )
 
     assert report["status"] == "BLIND_REVIEW_SCORED_ADJUDICATION_REQUIRED"
@@ -94,13 +150,14 @@ def test_scores_publisher_label_agreement_and_interrater_without_claiming_truth(
 def test_reports_explicit_duration_attrition_without_scoring_missing_audio(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    key, first, second, rows = _inputs(tmp_path, monkeypatch)
+    key, package, first, second, rows = _inputs(tmp_path, monkeypatch)
     payload = json.loads(key.read_text(encoding="utf-8"))
     excluded_blind_id = rows[0]["blind_id"]
     excluded_row = next(row for row in payload["rows"] if row["blind_id"] == excluded_blind_id)
     excluded_row["review_status"] = "excluded_duration"
     excluded_row["exclusion_reason"] = "duration_exceeds_30_seconds"
     del excluded_row["blind_id"]
+    (package / "audio" / f"{excluded_blind_id}.wav").unlink()
     key.write_text(json.dumps(payload), encoding="utf-8")
     for sheet in (first, second):
         with sheet.open(newline="", encoding="utf-8") as stream:
@@ -120,8 +177,33 @@ def test_reports_explicit_duration_attrition_without_scoring_missing_audio(
             writer.writeheader()
             writer.writerows(sheet_rows)
 
+    key.write_text(json.dumps(payload), encoding="utf-8")
+    key_sha256 = scoring._sha256(key.read_bytes())
+    monkeypatch.setattr(scoring, "EXPECTED_RESTRICTED_KEY_SHA256", key_sha256)
+    package_manifest_path = package / "package-manifest.json"
+    package_manifest = json.loads(package_manifest_path.read_text(encoding="utf-8"))
+    reviewable = [row for row in payload["rows"] if row.get("review_status") == "reviewable"]
+    package_manifest["reviewable_count"] = len(reviewable)
+    package_manifest["duration_excluded_count"] = 1
+    package_manifest["audio_sha256_set"] = hashlib.sha256(
+        "\n".join(sorted(row["file_sha256"] for row in reviewable)).encode()
+    ).hexdigest()
+    order_hash = hashlib.sha256(
+        "\n".join(row["blind_id"] for row in reviewable).encode()
+    ).hexdigest()
+    package_manifest["reviewer_order_sha256"] = {"1": order_hash, "2": order_hash}
+    package_manifest_path.write_text(json.dumps(package_manifest, sort_keys=True), encoding="utf-8")
+    monkeypatch.setattr(
+        scoring,
+        "EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256",
+        scoring._sha256(package_manifest_path.read_bytes()),
+    )
+
     report = scoring.score_reviews(
-        key_path=key, reviewer_one_path=first, reviewer_two_path=second
+        key_path=key,
+        review_package_dir=package,
+        reviewer_one_path=first,
+        reviewer_two_path=second,
     )
 
     assert report["sample_count"] == 23
@@ -134,18 +216,23 @@ def test_reports_explicit_duration_attrition_without_scoring_missing_audio(
 def test_missing_response_row_fails_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    key, first, second, _rows = _inputs(tmp_path, monkeypatch)
+    key, package, first, second, _rows = _inputs(tmp_path, monkeypatch)
     lines = first.read_text(encoding="utf-8").splitlines()
     first.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
 
     with pytest.raises(ValueError, match="incomplete"):
-        scoring.score_reviews(key_path=key, reviewer_one_path=first, reviewer_two_path=second)
+        scoring.score_reviews(
+            key_path=key,
+            review_package_dir=package,
+            reviewer_one_path=first,
+            reviewer_two_path=second,
+        )
 
 
 def test_invalid_or_unexplained_ambiguous_response_fails_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    key, first, second, _rows = _inputs(tmp_path, monkeypatch)
+    key, package, first, second, _rows = _inputs(tmp_path, monkeypatch)
     with first.open(newline="", encoding="utf-8") as stream:
         records = list(csv.DictReader(stream))
     records[0]["judgment"] = scoring.AMBIGUOUS
@@ -156,13 +243,18 @@ def test_invalid_or_unexplained_ambiguous_response_fails_closed(
         writer.writerows(records)
 
     with pytest.raises(ValueError, match="must explain"):
-        scoring.score_reviews(key_path=key, reviewer_one_path=first, reviewer_two_path=second)
+        scoring.score_reviews(
+            key_path=key,
+            review_package_dir=package,
+            reviewer_one_path=first,
+            reviewer_two_path=second,
+        )
 
 
 def test_unknown_blind_id_is_rejected(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    key, first, second, _rows = _inputs(tmp_path, monkeypatch)
+    key, package, first, second, _rows = _inputs(tmp_path, monkeypatch)
     with first.open(newline="", encoding="utf-8") as stream:
         records = list(csv.DictReader(stream))
     records[0]["blind_id"] = "unknown"
@@ -172,4 +264,48 @@ def test_unknown_blind_id_is_rejected(
         writer.writerows(records)
 
     with pytest.raises(ValueError, match="unknown blind ID"):
-        scoring.score_reviews(key_path=key, reviewer_one_path=first, reviewer_two_path=second)
+        scoring.score_reviews(
+            key_path=key,
+            review_package_dir=package,
+            reviewer_one_path=first,
+            reviewer_two_path=second,
+        )
+
+
+def test_changed_review_audio_is_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    key, package, first, second, rows = _inputs(tmp_path, monkeypatch)
+    audio_path = package / "audio" / f"{rows[0]['blind_id']}.wav"
+    audio_path.write_bytes(b"changed audio")
+
+    with pytest.raises(ValueError, match="differs from the restricted key"):
+        scoring.score_reviews(
+            key_path=key,
+            review_package_dir=package,
+            reviewer_one_path=first,
+            reviewer_two_path=second,
+        )
+
+
+def test_reordered_reviewer_rows_are_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    key, package, first, second, _rows = _inputs(tmp_path, monkeypatch)
+    with first.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        fields = reader.fieldnames
+        records = list(reader)
+    records[0], records[1] = records[1], records[0]
+    with first.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(records)
+
+    with pytest.raises(ValueError, match="row order differs"):
+        scoring.score_reviews(
+            key_path=key,
+            review_package_dir=package,
+            reviewer_one_path=first,
+            reviewer_two_path=second,
+        )
