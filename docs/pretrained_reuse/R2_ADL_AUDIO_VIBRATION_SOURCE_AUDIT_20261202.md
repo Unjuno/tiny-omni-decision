@@ -130,8 +130,9 @@ verified the completed archive against the official MD5 before promotion.
 Its SHA-256 is
 `89eedd1cb62f6117f0a6cb9e01f0f7863d1997dbdf0118b78817c85ac6811fe0`.
 The JSONL retains the failed attempt and the later successful receipt; the
-audit resolves repeated keys by the latest receipt. Five CPU tests cover range
-continuation, ignored/mismatched ranges, interrupted bodies, and bad checksums.
+audit resolves repeated keys by the latest receipt. Six CPU tests cover range
+continuation, bounded retries, ignored/mismatched ranges, interrupted bodies,
+and bad checksums.
 
 ## Data-quality implications
 

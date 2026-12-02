@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 from pathlib import Path
 from typing import Any
 
@@ -101,28 +102,74 @@ def test_refuses_mismatched_content_range_without_appending(tmp_path: Path) -> N
     assert not (tmp_path / "14_sweep.zip").exists()
 
 
-def test_interrupted_range_preserves_received_bytes_for_next_resume(tmp_path: Path) -> None:
+def test_interrupted_range_retries_from_last_written_byte(tmp_path: Path) -> None:
     data = b"0123456789abcdef"
     partial = tmp_path / "14_sweep.zip.part"
     partial.write_bytes(data[:5])
+    calls: list[tuple[int, int]] = []
 
     def interrupted(request, timeout=120):
+        value = request.get_header("Range")
+        start, end = map(int, value.removeprefix("bytes=").split("-"))
+        calls.append((start, end))
+        if len(calls) == 1:
+            return FakeResponse(
+                data[start : start + 3],
+                206,
+                {
+                    "Content-Range": f"bytes {start}-{end}/{len(data)}",
+                    "Content-Length": str(end - start + 1),
+                },
+            )
+        return range_opener(data)(request, timeout)
+
+    history = tmp_path / "history.jsonl"
+    receipt = resume_archive(
+        make_record_file(data), tmp_path, history, opener=interrupted
+    )
+
+    assert (tmp_path / "14_sweep.zip").read_bytes() == data
+    assert not partial.exists()
+    assert calls[0][0] == 5
+    assert calls[1][0] == 8
+    assert receipt["status"] == "verified"
+    entries = [json.loads(line) for line in history.read_text().splitlines()]
+    assert entries[-2]["status"] == "retry"
+    assert entries[-1]["status"] == "verified"
+
+
+def test_retry_exhaustion_preserves_partial_without_promoting(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = bytes(range(64))
+    partial = tmp_path / "14_sweep.zip.part"
+    record_file = make_record_file(data)
+    record_file["size"] = len(data)
+
+    def short_response(request, timeout=120):
+        value = request.get_header("Range")
+        start, end = map(int, value.removeprefix("bytes=").split("-"))
         return FakeResponse(
-            data[5:8],
+            data[start : start + 1],
             206,
-            {"Content-Range": f"bytes 5-15/{len(data)}", "Content-Length": "11"},
+            {
+                "Content-Range": f"bytes {start}-{end}/{len(data)}",
+                "Content-Length": str(end - start + 1),
+            },
         )
 
-    with pytest.raises(RuntimeError, match="Interrupted range body"):
-        resume_archive(
-            make_record_file(data),
-            tmp_path,
-            tmp_path / "history.jsonl",
-            opener=interrupted,
-        )
+    monkeypatch.setattr(
+        "scripts.pretrained_reuse.resume_zenodo_adl_download.time.sleep",
+        lambda _seconds: None,
+    )
+    history = tmp_path / "history.jsonl"
+    with pytest.raises(ConnectionError, match="Interrupted range body"):
+        resume_archive(record_file, tmp_path, history, opener=short_response)
 
-    assert partial.read_bytes() == data[:8]
+    assert partial.read_bytes() == data[:5]
     assert not (tmp_path / "14_sweep.zip").exists()
+    entries = [json.loads(line) for line in history.read_text().splitlines()]
+    assert [entry["status"] for entry in entries] == ["retry"] * 4 + ["failed"]
 
 
 def test_rejects_bad_source_checksum_without_promoting_partial(tmp_path: Path) -> None:

@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from pathlib import Path
@@ -13,7 +16,13 @@ from typing import Any
 
 RECORD_ID = 7937591
 CHUNK_BYTES = 8 * 1024 * 1024
+MAX_RANGE_RETRIES = 4
+RETRY_DELAY_SECONDS = 1.0
 CONTENT_RANGE = re.compile(r"^bytes (\d+)-(\d+)/(\d+)$")
+
+
+class InterruptedRangeBody(ConnectionError):
+    """A validated range ended before its declared byte count arrived."""
 
 
 def _sha256(path: Path) -> str:
@@ -113,27 +122,58 @@ def resume_archive(
 
     try:
         with partial_path.open("ab") as destination:
+            range_retries = 0
             while destination.tell() < total:
                 start = destination.tell()
                 end = min(start + CHUNK_BYTES - 1, total - 1)
-                response = _request_range(
-                    str(record_file["links"]["self"]), start, end, total, opener
-                )
+                retryable_error: Exception | None = None
                 try:
-                    remaining = end - start + 1
-                    while remaining:
-                        block = response.read(min(1024 * 1024, remaining))
-                        if not block:
-                            raise RuntimeError(
-                                f"Interrupted range body for {key} at byte {destination.tell()}"
-                            )
-                        destination.write(block)
-                        destination.flush()
-                        remaining -= len(block)
-                    if response.read(1):
-                        raise RuntimeError(f"Range body exceeded requested length for {key}")
-                finally:
-                    response.close()
+                    response = _request_range(
+                        str(record_file["links"]["self"]), start, end, total, opener
+                    )
+                    try:
+                        remaining = end - start + 1
+                        while remaining:
+                            block = response.read(min(1024 * 1024, remaining))
+                            if not block:
+                                raise InterruptedRangeBody(
+                                    f"Interrupted range body for {key} at byte {destination.tell()}"
+                                )
+                            destination.write(block)
+                            destination.flush()
+                            remaining -= len(block)
+                        if response.read(1):
+                            raise RuntimeError(f"Range body exceeded requested length for {key}")
+                    finally:
+                        response.close()
+                    range_retries = 0
+                except urllib.error.HTTPError as error:
+                    if error.code not in {408, 425, 429} and not 500 <= error.code < 600:
+                        raise
+                    retryable_error: Exception = error
+                except (
+                    urllib.error.URLError,
+                    TimeoutError,
+                    ConnectionError,
+                    http.client.HTTPException,
+                ) as error:
+                    retryable_error = error
+
+                if retryable_error is not None:
+                    range_retries += 1
+                    if range_retries > MAX_RANGE_RETRIES:
+                        raise retryable_error
+                    _append_history(
+                        history_path,
+                        {
+                            "key": key,
+                            "status": "retry",
+                            "attempt": range_retries,
+                            "byte_offset": destination.tell(),
+                            "error": str(retryable_error),
+                        },
+                    )
+                    time.sleep(RETRY_DELAY_SECONDS * range_retries)
         receipt = _verified_entry(key, partial_path, record_file)
         partial_path.rename(final_path)
         _append_history(history_path, receipt)
