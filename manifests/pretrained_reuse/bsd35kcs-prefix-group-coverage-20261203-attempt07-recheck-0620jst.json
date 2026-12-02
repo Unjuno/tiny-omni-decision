@@ -1,0 +1,49 @@
+{
+  "snapshot_id": "bsd35kcs-prefix-attempt07-20261203-0620jst",
+  "snapshot_time_jst": "2026-12-03T06:20:14+09:00",
+  "source": {
+    "record": "https://zenodo.org/records/19187100/files/audio.zip?download=1",
+    "publisher_archive_md5": "d47968c99ad4e93a081f380b2d273acd",
+    "selected_examples": 28590,
+    "selected_ids_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf"
+  },
+  "acquisition": {
+    "attempt": 7,
+    "pid_observed_alive": 1644,
+    "status": "IN_PROGRESS",
+    "completed_examples": 7997,
+    "duration_exclusions": 15,
+    "processed_examples": 8012,
+    "process_started_jst": "2026-12-02T22:32:36+09:00"
+  },
+  "input_manifest": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-07/media-manifest.jsonl",
+    "bytes": 4517400,
+    "sha256": "db55e83e8edd43f836440cee6c68723b7570098e1a4b5dfd78fbe985e054152a",
+    "stable_before_after_aggregation_and_hash": true
+  },
+  "aggregate": {
+    "manifest_rows": 7997,
+    "unique_sound_ids": 7997,
+    "classes": 23,
+    "unique_uploaders": 583,
+    "top_10_uploader_share": 0.6973,
+    "duplicate_audio_hash_groups": 5,
+    "cross_class_duplicate_groups": 2,
+    "minimum_class_rows": 10,
+    "minimum_class_uploaders": 6
+  },
+  "blind_label_review": {
+    "reviewable_examples_per_sheet": 453,
+    "reviewers": 2,
+    "judgments_per_sheet": 0,
+    "confidence_entries_per_sheet": 0
+  },
+  "disposition": "NOT_ADMITTED_FOR_FITTING",
+  "access_scope": {
+    "this_snapshot_opened_audio_payload": false,
+    "this_snapshot_used_model_or_gpu": false,
+    "this_snapshot_accessed_validation_test_or_sealed_audit": false,
+    "live_acquisition_stopped_or_modified": false
+  }
+}
