@@ -9,6 +9,15 @@ MMCSG is stated for research under a separate Data License, and the CC BY ADL
 source has only 14 participants and no ordinary video task. See
 [`R2_MULTIMODAL_DATA_CANDIDATE_RECHECK_20261203.md`](R2_MULTIMODAL_DATA_CANDIDATE_RECHECK_20261203.md).
 
+Common Voice Spontaneous Speech English 5.0 is a more relevant next audio
+candidate: the current official card lists CC0, 2,474 validated transcripts,
+and speaker-disjoint train/dev/test partitions. Train+dev contain 344 speaker
+groups, so this supports only a low-power, task-specific transcript-choice
+study. Download still requires the account owner to accept Mozilla Data
+Collective terms in its web UI; that step is pending. No dataset payload or
+publisher test was accessed. See
+[`R2_COMMON_VOICE_SPONTANEOUS_EN_ACCESS_RECHECK_20261203.md`](R2_COMMON_VOICE_SPONTANEOUS_EN_ACCESS_RECHECK_20261203.md).
+
 BSD35k-CS attempt 07 is still live. At 2026-12-03 08:00 JST, 9,275 of 28,590
 selected training records had completed, with 17 duration exclusions. A
 seed-17 sample of 69 acquired WAVs (three distinct uploader groups per class)
