@@ -38,7 +38,17 @@
     "target": "23 BST second-level sound taxonomy labels",
     "excluded_other_label_count_after_license_filter": 2165,
     "eligible_23_class_rows_before_identity_exclusion": 29681,
-    "noise_note": "Creator-selected labels; publisher warns labels can be inconsistent; no independent adjudication or confidence field",
+    "noise_note": "Creator-selected labels; publisher warns labels can be inconsistent; confidence column exists but is empty in all 28,590 train candidates; no independent adjudication",
+    "label_quality_audit_plan": {
+      "status": "PRE_REGISTERED_SCREEN_PENDING_COMPLETE_AUDIO_ACQUISITION",
+      "seed": 17,
+      "maximum_examples_per_class": 20,
+      "grouping": "one example per uploader within each class",
+      "small_class_rule": "review all available uploader groups when fewer than 20 exist",
+      "review_protocol": "two independent reviewers classify audio only; source labels and title/tags/description/uploader are hidden; allow ambiguous/other and adjudicate disagreements",
+      "claim_limit": "gross-error screen only; this sample does not certify 95% label accuracy",
+      "training_use": "audit sample excluded from fitting unless a separately recorded policy later allows it"
+    },
     "metadata_shortcut_fields_present": [
       "title",
       "tags",
@@ -323,14 +333,14 @@
     "tests": "tests/test_audit_bsd35kcs_metadata.py",
     "tests_sha256": "824def64f74a409b16c990597e7d80f5bcf28ddd378ded5bf4f4d1a9402839e2",
     "report": "docs/pretrained_reuse/R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md",
-    "report_sha256": "ff4b830b4c5c590081db51698e1aedbc363b205377637a4ee7915108a70bc19a",
-    "latest_source_commit": "6383eb6"
+    "report_sha256": "37202be486e226400d2bf46ab5c23afc078b16012ae21c547093587d25bf30b3",
+    "latest_source_commit": "dcdfa0cc8885512f0ec659d58fde60459a9c8ee6"
   },
   "remaining_gates": [
     "complete authorized acquisition and reconcile the media manifest; exact acquisition attempts and explicit over-duration exclusions are tracked in the duration/resume report",
     "validate exact and perceptual media duplicates across uploader-presence folds, decode integrity, durations, and split identity",
     "freeze supplied-option task and random/sibling-hard-negative controls",
-    "measure label-only and metadata-only shortcuts",
+    "run the pre-registered blinded, audio-only label audit after acquisition; report per-class agreement and errors, then measure label-only and metadata-only shortcuts without feeding metadata fields to the audio model",
     "run the task-matched BSD35k-CS Decision comparison first with the 1.96M-parameter EfficientAT candidate; keep its audio-only result task-scoped and retain the 86.59M AST only as a larger diagnostic candidate",
     "document that EfficientAT is AudioSet-pretrained but has no released item-level training manifest or content-overlap proof; do not claim a blind cutoff or contamination-free result",
     "keep BSD10k public validation as development only; do not access DCASE evaluation labels or media",

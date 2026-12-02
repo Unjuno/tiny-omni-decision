@@ -80,10 +80,22 @@ duplicates.
 Class counts after all gates are recorded in the machine receipt. The smallest
 retained classes remain weakly supported: `is-w` 33, `is-k` 38, `sp-c` 41,
 `sp-p` 57, and `is-s` 289. Do not claim balanced support or repair this by
-moving examples across source groups. All confidence fields are empty. Labels
-are creator-selected, not independently verified. The CSV also includes title,
-tags, and description; these fields are shortcut-prone and must not enter the
-audio-only input or distractor construction.
+moving examples across source groups. The CSV has a `confidence` column, but it
+is empty for all 28,590 retained candidates. Labels are creator-selected, not
+independently verified. All 28,590 rows have title, tags, and description;
+these fields are shortcut-prone and must not enter audio-only model inputs or
+distractor construction.
+
+Before any fit, perform a pre-registered label-quality screen on the acquired
+media: for each class, select up to 20 examples from distinct uploaders with
+seed 17 (review all available uploader groups when a class has fewer than 20).
+Two independent reviewers classify each clip from audio alone, with an
+`ambiguous/other` response available; adjudicate disagreements and report
+class-specific agreement and error counts. Hide source labels and all title,
+tag, description, and uploader fields from reviewers. This small screen can
+find gross label problems; it cannot certify 95% label accuracy. Any larger
+accuracy claim requires a correspondingly powered audit. Do not train on this
+audit sample unless a later, separately recorded policy explicitly allows it.
 
 Uploader concentration is also substantial within some labels. The largest
 single uploader contributes 2,503/4,302 `ss-n` examples (58.2%), 1,034/1,711
