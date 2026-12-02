@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "snapshot_utc": "2026-12-02T19:26:44.861572+00:00",
+  "status": "REVIEW_PENDING_NO_JUDGMENTS",
+  "packages": {
+    "main_label_review": {
+      "package_manifest_sha256": "5ac0dc61a430f750402eefd2ac034d411f064cc514f1130d2f53a07b4295bb41",
+      "reviewers": {
+        "reviewer-1": {
+          "rows": 453,
+          "filled": {
+            "judgment": 0,
+            "confidence_1_to_5": 0,
+            "ambiguous_reason": 0,
+            "notes": 0
+          },
+          "sheet_sha256": "b3b0bd463f64999d57f0abf9bade74ff054f22d42fa4d43a98882cf9055b0a43"
+        },
+        "reviewer-2": {
+          "rows": 453,
+          "filled": {
+            "judgment": 0,
+            "confidence_1_to_5": 0,
+            "ambiguous_reason": 0,
+            "notes": 0
+          },
+          "sheet_sha256": "cc5e8881ad1b6935304495a985da246293e36a3e596bf1880cb0a47cf188e393"
+        }
+      }
+    },
+    "duplicate_adjudication": {
+      "package_manifest_sha256": "0fdfe1f89d54f7ce337b9bc97abe9671e8a418e116e7bd173b6e37d7e0252902",
+      "reviewers": {
+        "reviewer-1": {
+          "rows": 8,
+          "filled": {
+            "judgment": 0,
+            "confidence_1_to_5": 0,
+            "ambiguous_reason": 0,
+            "notes": 0
+          },
+          "sheet_sha256": "17a3930dd4a5d9b94e2471fc50ded93f4b3f950d6f9d9cc77ed1e8ee94ff7b7b"
+        },
+        "reviewer-2": {
+          "rows": 8,
+          "filled": {
+            "judgment": 0,
+            "confidence_1_to_5": 0,
+            "ambiguous_reason": 0,
+            "notes": 0
+          },
+          "sheet_sha256": "10e6468c9b3a4b81ca18e293bc76f43cf6b47ea33ab3089e187882d2bc47e782"
+        }
+      }
+    }
+  },
+  "audio_payload_opened": false,
+  "source_labels_or_blind_ids_written_to_receipt": false,
+  "reviewers_submissions_complete": false,
+  "fit_admission": false
+}
