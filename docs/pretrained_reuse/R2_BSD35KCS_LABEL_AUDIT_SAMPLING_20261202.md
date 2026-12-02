@@ -17,6 +17,8 @@ uploader, title, tags, description, license URL, and file ID; reviewers will
 receive the taxonomy descriptions and an ambiguous-or-other choice. Two
 independent audio-only judgments and adjudication are required. A 20-per-class
 screen can surface gross errors, but cannot certify 95–98% label correctness.
+The source taxonomy has overlapping boundaries; preserve ambiguous/out-of-scope
+responses and consult the [taxonomy boundary review](R2_BSD35KCS_TAXONOMY_BOUNDARY_AUDIT_20261203.md).
 
 ## Reproduction
 
