@@ -1,0 +1,41 @@
+{
+  "dataset": "Complex and Long Activities Dataset (CLAD)",
+  "source_record": "https://archive.researchdata.leeds.ac.uk/254/",
+  "dataset_doi": "10.5518/249",
+  "paper": "https://arxiv.org/abs/1709.03456",
+  "screen_date": "2026-12-03",
+  "source_revision": null,
+  "revision_note": "The institutional record exposes a live page and DOI but no immutable record revision in the metadata inspected.",
+  "license_declaration": {
+    "spdx": "CC-BY-4.0",
+    "scope": "Repository page declares CC BY 4.0 for listed annotations, compressed videos, and skeleton tracks.",
+    "verified_from": "University of Leeds institutional repository page"
+  },
+  "reported_data": {
+    "recordings": 62,
+    "actors": 5,
+    "actors_per_scene": "1-2",
+    "top_level_contexts": 3,
+    "modalities": ["RGB-D video", "skeleton tracks", "point clouds", "crowdsourced annotations"],
+    "published_sizes": {
+      "compressed_videos_bytes": 83000000,
+      "skeleton_tracks_bytes": 166000000,
+      "annotations_bytes": 219000,
+      "sample_bytes": 10000000000,
+      "paper_full_online_dataset_bytes": 222000000000
+    }
+  },
+  "quality_gates": {
+    "independent_group_count": "FAIL: 5 actors, below provisional 200-group screening floor",
+    "actor_group_key": "Available in source format according to paper; not independently verified in files",
+    "fixed_option_task": "UNKNOWN: annotations are unconstrained free-form descriptions",
+    "fixed_publisher_split": "UNKNOWN",
+    "per_class_actor_support": "UNKNOWN",
+    "inter_annotator_agreement": "UNKNOWN in metadata-only screen",
+    "modality_necessity": "UNKNOWN"
+  },
+  "accessed_payload": false,
+  "model_or_gpu_used": false,
+  "disposition": "NOT_ADMITTED_FOR_PATH_A_FIT",
+  "reason": "Insufficient independent actors, repeated actors across recordings, only three top-level contexts, and no fixed option ontology or verified grouped class support."
+}
