@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "IN_PROGRESS_PREFIX_METADATA_COVERAGE_ONLY",
+  "snapshot_utc": "2026-12-02T22:40:37.670231+00:00",
+  "acquisition_attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+  "process_id": 1644,
+  "process_alive_after_audit": true,
+  "processed_examples": 9092,
+  "completed_media_rows": 9076,
+  "duration_exclusions": 16,
+  "selected_examples": 28590,
+  "last_processed_sound_id": "811617",
+  "run_metadata_sha256": "0d835564027fbe3d6b3258efe6be152c8927b21bcd531503132548e1e3f4720d",
+  "media_manifest_sha256": "1bc702754e7c119108dab4603fc6b4a4944d92ff328b9bbeb56e625b1dc51ebc",
+  "stable_snapshot": true,
+  "observed_class_count": 23,
+  "class_rows_min_median_max": [
+    10,
+    353,
+    2015
+  ],
+  "unique_uploaders": 648,
+  "unique_uploaders_per_class_min_median_max": [
+    6,
+    39,
+    135
+  ],
+  "top_10_uploader_rows": 6276,
+  "top_10_uploader_share": 0.691494,
+  "declared_duplicate_hash_groups": 5,
+  "declared_duplicate_excess_rows": 5,
+  "declared_cross_class_duplicate_groups": 2,
+  "declared_cross_uploader_duplicate_groups": 1,
+  "media_hash_verification": "NOT_RUN",
+  "media_files_verified": 0,
+  "audio_payload_opened_by_snapshot_audit": false,
+  "labels_human_verified": false,
+  "fit_admission": false,
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false,
+  "prefix_audit_sha256": "dd13620dcb384beeada0da7fbf3a43ca9c75985ad362a73237d44447b48bb6ea",
+  "machine_receipt": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-prefix-check-20261203-attempt-10/prefix-audit.json"
+}
