@@ -60,6 +60,11 @@ then complete independent audio-only label review before considering an
 audio-specific frozen-feature Path A. This audio source cannot establish
 multimodal benefit by itself.
 
+The frozen 453-row label sample contains none of the duplicate records in the
+captured prefix. A separate eight-row blind addendum now covers the four known
+duplicate groups without changing or replacing the frozen sample; see the
+[duplicate-review addendum](R2_BSD35KCS_DUPLICATE_REVIEW_ADDENDUM_20261203.md).
+
 ## Code and verification
 
 - Parent commit: `e1ccacb480cbbe532e9055c205ff8a0c116a1f3f`.
