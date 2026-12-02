@@ -39,6 +39,15 @@ independently rechecked at this snapshot. This remains acquisition progress,
 not a frozen or admitted dataset. The two independent label-review sheets are
 still blank; no training is authorized by this evidence.
 
+The AVMIT mixed-CSV annotation audit was retired after the December 1 exposure
+corrigendum showed it had aggregated labels for 5,534 IDs from a prior
+`sealed_audit` partition. A replacement reads only the pinned 38,231-row
+TRAIN-only JSONL (`a22632b9...fab8`), closes the old CLI before any input open,
+and keeps the source not admitted. It identifies 21,625 parsed YouTube source
+groups, but 14,816 rows lack a parsed source ID; votes are absent from this
+metadata, so label agreement is unknown. No validation/test/sealed artifact,
+media, feature or model was opened. See [the TRAIN-only audit](R2_AVMIT_TRAIN_METADATA_ONLY_AUDIT_20261203.md).
+
 ## Decision
 
 `NO_NEW_DATASET_ADMITTED_FOR_A_BROAD_MULTIMODAL_QUALITY_CLAIM`.
