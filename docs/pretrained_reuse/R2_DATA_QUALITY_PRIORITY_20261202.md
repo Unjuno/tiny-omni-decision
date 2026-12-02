@@ -30,6 +30,15 @@ so BSD35k-CS is not admitted for fitting. Details: [integrity sample](R2_BSD35KC
 [duplicate prefix](R2_BSD35KCS_DUPLICATE_PREFIX_RECHECK_20261203_ATTEMPT03.md),
 and [source preflight](R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md).
 
+At 08:10 JST, a read-only process check confirmed PID 1644 was still responsive.
+The run metadata reported 9,402 completed / 9,420 processed, 18 duration
+exclusions, and 28,590 selected records; it still reported no GPU/model use and
+no access to non-allowlisted audio or DCASE evaluation media/labels. The live
+manifest was locked by the writer, so its declared hash could not be
+independently rechecked at this snapshot. This remains acquisition progress,
+not a frozen or admitted dataset. The two independent label-review sheets are
+still blank; no training is authorized by this evidence.
+
 ## Decision
 
 `NO_NEW_DATASET_ADMITTED_FOR_A_BROAD_MULTIMODAL_QUALITY_CLAIM`.
