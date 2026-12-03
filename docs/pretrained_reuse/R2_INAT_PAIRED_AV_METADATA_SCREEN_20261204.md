@@ -2,7 +2,7 @@
 
 ## Result
 
-**Status: screen only; not admitted for fitting or quality evaluation.** This was a metadata-only candidate search for a same-observation bird image/audio Decision task. No media payload was downloaded or inspected, no model was trained/evaluated, and no quality claim is made.
+**Status: screen only; not admitted for fitting or quality evaluation.** This was a metadata-only candidate search for taxon classification from same-observation bird image/audio pairs. The target is the observation-level species label; either image or audio may be sufficient, so this is not a both-required multimodal Decision task and cannot establish cross-modal complementarity or justify modality-specific auxiliary losses. No media payload was downloaded or inspected, no model was trained/evaluated, and no quality claim is made.
 
 The earlier three-row iNaturalist runtime pilot is already present in prior local feature/prediction artifacts (two train and one validation observation), so those records are exposed development data and are excluded. This screen selected eight different taxa before looking at model metrics. A local scan covered 68 iNaturalist JSONL files, but that inventory is incomplete and cannot establish global non-exposure.
 
@@ -38,8 +38,9 @@ Across train/validation, observation, photo, sound, and hashed observer-group id
 1. Obtain adequate independent-group support in every class; do not duplicate examples to fill the gap.
 2. Perform a blinded human check that each paired photo and recording actually depict/sound like the assigned taxon.
 3. Complete the historical exposure audit; the 68-file scan is explicitly incomplete.
-4. If the candidate is reconsidered, acquire only after rights review and verify media type, content, and exact media hashes; then rerun identity/split gates.
-5. Define a task-faithful supplied-option Decision evaluation and freeze its split before fitting.
+4. For the proposed multi-branch/shared-latent experiment, first admit a task where each modality-specific output has a valid, independently reviewed target and where a pre-registered single-modality ablation demonstrates that the joint task actually requires cross-modal information.
+5. If the candidate is reconsidered, acquire only after rights review and verify media type, content, and exact media hashes; then rerun identity/split gates.
+6. Define a task-faithful supplied-option Decision evaluation and freeze its split before fitting.
 
 Until these pass, do not train on this cohort, use it for validation, or treat it as an audit set. Prefer new, rights-cleared, grouped records with adequate independent validation support. Dataset quality and label validity are the current gating issues; adding branches, losses, or cross-attention cannot repair weak or exposed labels.
 
