@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "IN_PROGRESS_PREFIX_MEDIA_HASH_VERIFIED_COVERAGE_ONLY",
+  "snapshot_jst": "2026-12-03T16:37:49+09:00",
+  "verification_method": "Verify unchanged prior manifest prefix by its pinned SHA-256, then hash only appended media rows.",
+  "acquisition": {
+    "attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+    "process_id": 1644,
+    "process_modified": false,
+    "status_at_snapshot": "IN_PROGRESS",
+    "selected_examples": 28590,
+    "completed_media_rows": 14986,
+    "processed_examples": 15036,
+    "duration_exclusions": 50,
+    "completed_fraction": 0.5242,
+    "last_processed_sound_id": "823016",
+    "run_metadata_sha256": "52485d54b8575fc08f6a0619d67e1e718bd82cec3555a4b72979d00994c2788b",
+    "current_media_manifest_sha256": "6723a1c666d01981ec707cc9bb0b3db81d5f1c3300eea2cea327feb06b0413c7"
+  },
+  "integrity_chain": {
+    "prior_fully_verified_rows": 14915,
+    "prior_manifest_sha256": "b4c12e6d827080c21183150c9d1c02433c6ed5722fe1b9509bd508ca9408982b",
+    "prior_prefix_hash_match": true,
+    "new_rows_verified": 71,
+    "new_bytes_verified": 181720486,
+    "cumulative_rows_verified": 14986,
+    "cumulative_bytes_verified": 20579800376,
+    "new_media_hash_verification": "PASS"
+  },
+  "group_coverage": {
+    "observed_class_count": 23,
+    "unique_uploaders": 1155,
+    "class_rows_min_median_max": [16, 594, 2774],
+    "unique_uploaders_per_class_min_median_max": [10, 68, 249],
+    "top_10_uploader_share": 0.587415,
+    "declared_duplicate_hash_groups": 6,
+    "declared_cross_class_duplicate_groups": 2,
+    "declared_cross_uploader_duplicate_groups": 1
+  },
+  "gates": {
+    "labels_human_verified": false,
+    "duplicate_groups_adjudicated": false,
+    "fitting_admission": false,
+    "model_or_gpu_used": false,
+    "sealed_evaluation_accessed": false,
+    "limitations": [
+      "The acquisition remains live; rows added after this snapshot are not covered.",
+      "File integrity and group coverage do not validate source labels or duplicate judgments.",
+      "All six exact-hash duplicate groups remain unresolved, including two cross-class groups."
+    ]
+  },
+  "audit_artifact": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-incremental-recheck-20261203-1638jst/prefix-audit-incremental.json",
+    "sha256": "E1676C64BD3DA7AB5A823C9035D1439BFCA3B5D805031EB70FAB656808A679C5"
+  }
+}
