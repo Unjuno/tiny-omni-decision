@@ -191,3 +191,79 @@ def test_duration_exclusions_are_explicit_and_remain_outside_training_media(
     assert result["examples"] == 5
     assert result["duration_excluded_examples"] == 1
     assert result["duration_exclusion_class_counts"] == {"fx-a": 1}
+
+
+def test_reserved_review_ids_are_removed_from_separate_fit_candidate_manifest(
+    tmp_path: Path,
+) -> None:
+    run_dir, expected_rows = _build_run(tmp_path)
+    reserved_path = tmp_path / "reserved-review-ids.txt"
+    reserved_path.write_text("id-0\n", encoding="utf-8", newline="")
+    reserved_hash = hashlib.sha256(reserved_path.read_bytes()).hexdigest()
+    manifest_output = tmp_path / "new-fit-candidates" / "candidate-ids.jsonl"
+
+    result = validate_corpus(
+        run_dir,
+        expected_rows,
+        expected_examples=6,
+        reserved_review_ids={"id-0"},
+        reserved_review_ids_file_sha256=reserved_hash,
+        fit_candidate_manifest_output=manifest_output,
+    )
+
+    manifest_rows = [json.loads(line) for line in manifest_output.read_text().splitlines()]
+    filter_report = result["reserved_review_filter"]
+    assert result["fit_admission_status"] == "NOT_ADMITTED"
+    assert filter_report["reserved_id_count"] == 1
+    assert filter_report["reserved_ids_in_completed_audio"] == 1
+    assert filter_report["completed_audio_rows_excluded"] == 1
+    assert filter_report["fit_candidate_rows"] == 5
+    assert {row["sound_id"] for row in manifest_rows} == {
+        "id-1", "id-2", "id-3", "id-4", "id-5"
+    }
+    assert all("grouped_fold" in row and "media_sha256" in row for row in manifest_rows)
+    assert result["media_manifest_sha256"] == hashlib.sha256(
+        (run_dir / "media-manifest.jsonl").read_bytes()
+    ).hexdigest()
+
+    with pytest.raises(FileExistsError, match="already exists"):
+        validate_corpus(
+            run_dir,
+            expected_rows,
+            expected_examples=6,
+            reserved_review_ids={"id-0"},
+            reserved_review_ids_file_sha256=reserved_hash,
+            fit_candidate_manifest_output=manifest_output,
+        )
+
+
+def test_reserved_review_id_filter_fails_closed_without_candidate_overlap(tmp_path: Path) -> None:
+    run_dir, expected_rows = _build_run(tmp_path)
+    manifest_output = tmp_path / "new-fit-candidates" / "candidate-ids.jsonl"
+
+    with pytest.raises(ValueError, match="do not intersect"):
+        validate_corpus(
+            run_dir,
+            expected_rows,
+            expected_examples=6,
+            reserved_review_ids={"not-present"},
+            reserved_review_ids_file_sha256="0" * 64,
+            fit_candidate_manifest_output=manifest_output,
+        )
+    assert not manifest_output.exists()
+
+
+def test_reserved_review_candidate_manifest_cannot_be_written_into_acquisition(
+    tmp_path: Path,
+) -> None:
+    run_dir, expected_rows = _build_run(tmp_path)
+
+    with pytest.raises(ValueError, match="outside the read-only acquisition"):
+        validate_corpus(
+            run_dir,
+            expected_rows,
+            expected_examples=6,
+            reserved_review_ids={"id-0"},
+            reserved_review_ids_file_sha256="a" * 64,
+            fit_candidate_manifest_output=run_dir / "fit-candidates.jsonl",
+        )

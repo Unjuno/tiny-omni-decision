@@ -27,6 +27,7 @@ try:
         METADATA_MEMBER as BSD35K_METADATA_MEMBER,
     )
     from scripts.pretrained_reuse.audit_bsd35kcs_metadata import (
+        _read_excluded_sound_ids,
         _read_pinned_csv,
         candidate_train_rows,
         media_identity_grouped_folds,
@@ -48,6 +49,7 @@ except ModuleNotFoundError:  # Executed as a standalone script from this directo
         METADATA_MEMBER as BSD35K_METADATA_MEMBER,
     )
     from audit_bsd35kcs_metadata import (
+        _read_excluded_sound_ids,
         _read_pinned_csv,
         candidate_train_rows,
         media_identity_grouped_folds,
@@ -96,6 +98,9 @@ def validate_corpus(
     expected_examples: int = EXPECTED_CANDIDATE_ROWS,
     validation_scope: str = "full_candidate_corpus",
     expected_ids_file_sha256: str | None = None,
+    reserved_review_ids: set[str] | None = None,
+    reserved_review_ids_file_sha256: str | None = None,
+    fit_candidate_manifest_output: Path | None = None,
 ) -> dict[str, Any]:
     """Verify completion, ID/metadata equality, file integrity, and split safety."""
     if validation_scope not in {"full_candidate_corpus", "explicit_id_subset"}:
@@ -123,6 +128,25 @@ def validate_corpus(
             raise ValueError("explicit ID file does not match the acquisition input")
     elif expected_ids_file_sha256 is not None:
         raise ValueError("an explicit ID file hash requires explicit subset validation scope")
+    reserved_ids = reserved_review_ids or set()
+    if reserved_ids:
+        if validation_scope != "full_candidate_corpus":
+            raise ValueError("reserved-review filtering requires full-corpus validation")
+        if (
+            not reserved_review_ids_file_sha256
+            or len(reserved_review_ids_file_sha256) != 64
+            or any(c not in "0123456789abcdef" for c in reserved_review_ids_file_sha256.casefold())
+            or fit_candidate_manifest_output is None
+        ):
+            raise ValueError(
+                "reserved-review filtering requires the pinned ID-file hash and a new manifest path"
+            )
+        if fit_candidate_manifest_output.exists():
+            raise FileExistsError("fit candidate manifest output already exists")
+        if fit_candidate_manifest_output.resolve().is_relative_to(run_dir.resolve()):
+            raise ValueError("fit candidate manifest must be outside the read-only acquisition")
+    elif reserved_review_ids_file_sha256 is not None or fit_candidate_manifest_output is not None:
+        raise ValueError("reserved ID hash/output require a nonempty reserved-review ID set")
 
     raw_manifest = manifest_path.read_bytes()
     manifest_hash = _sha256(raw_manifest)
@@ -300,6 +324,60 @@ def validate_corpus(
     if source_groups != expected_included_groups:
         raise ValueError("included source uploader groups differ from pinned media IDs")
 
+    reserved_candidate_overlap = set(expected_by_id) & reserved_ids
+    if reserved_ids and not reserved_candidate_overlap:
+        raise ValueError(
+            "reserved review IDs do not intersect the completed acquisition candidates"
+        )
+    fit_candidate_rows = [
+        expected_by_id[sound_id]
+        for sound_id in sorted(rows_by_id)
+        if sound_id not in reserved_ids
+    ]
+    if reserved_ids and not fit_candidate_rows:
+        raise ValueError("reserved review exclusion leaves no completed fit-candidate audio")
+    fit_candidate_media_hashes = {
+        sound_id: media_hashes_by_id[sound_id]
+        for sound_id in sorted(rows_by_id)
+        if sound_id not in reserved_ids
+    }
+    fit_candidate_folds = (
+        media_identity_grouped_folds(fit_candidate_rows, fit_candidate_media_hashes, seed=17)
+        if reserved_ids
+        else {}
+    )
+    fit_manifest_bytes = b""
+    fit_id_sha256: str | None = None
+    fit_manifest_sha256: str | None = None
+    fit_fold_counts: dict[str, int] = {}
+    if reserved_ids:
+        manifest_records = [
+            {
+                "sound_id": row["sound_id"],
+                "relative_path": f"audio/{row['sound_id']}.wav",
+                "source_group": row["uploader"],
+                "target": row["class"],
+                "license": row["license_id"],
+                "media_sha256": fit_candidate_media_hashes[row["sound_id"]],
+                "grouped_fold": fit_candidate_folds[row["uploader"]],
+            }
+            for row in fit_candidate_rows
+        ]
+        fit_manifest_bytes = "".join(
+            json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n"
+            for record in manifest_records
+        ).encode("utf-8")
+        fit_id_sha256 = _sha256(
+            "\n".join(record["sound_id"] for record in manifest_records).encode()
+        )
+        fit_manifest_sha256 = _sha256(fit_manifest_bytes)
+        fit_fold_counts = dict(
+            sorted(Counter(str(record["grouped_fold"]) for record in manifest_records).items())
+        )
+        fit_candidate_manifest_output.parent.mkdir(parents=True, exist_ok=True)
+        with fit_candidate_manifest_output.open("xb") as output:
+            output.write(fit_manifest_bytes)
+
     return {
         "status": "PASS",
         "fit_admission_status": "NOT_ADMITTED",
@@ -326,6 +404,27 @@ def validate_corpus(
         "media_manifest_sha256": manifest_hash,
         "payload_sha256_set": payload_set_hash,
         "sealed_evaluation_accessed": False,
+        "reserved_review_filter": (
+            {
+                "status": "APPLIED_TO_NEW_CANDIDATE_MANIFEST_NOT_ADMISSION",
+                "reserved_id_count": len(reserved_ids),
+                "reserved_id_file_sha256": reserved_review_ids_file_sha256,
+                "reserved_id_canonical_sha256": _sha256(
+                    "\n".join(sorted(reserved_ids)).encode()
+                ),
+                "reserved_ids_in_candidate_metadata": len(reserved_candidate_overlap),
+                "reserved_ids_in_completed_audio": len(set(rows_by_id) & reserved_ids),
+                "completed_audio_rows_excluded": len(set(rows_by_id) & reserved_ids),
+                "fit_candidate_rows": len(fit_candidate_rows),
+                "fit_candidate_id_sha256": fit_id_sha256,
+                "fit_candidate_manifest_sha256": fit_manifest_sha256,
+                "fit_candidate_manifest_path": str(fit_candidate_manifest_output),
+                "grouped_fold_example_counts": fit_fold_counts,
+                "fit_admission_status": "NOT_ADMITTED",
+            }
+            if reserved_ids
+            else None
+        ),
     }
 
 
@@ -338,6 +437,17 @@ def main() -> None:
         "--ids-file",
         type=Path,
         help="newline-delimited expected IDs for validating an explicit subset acquisition",
+    )
+    parser.add_argument(
+        "--reserved-review-ids",
+        type=Path,
+        help="hash-pinned IDs that must not enter fitting or model selection",
+    )
+    parser.add_argument("--reserved-review-ids-sha256")
+    parser.add_argument(
+        "--fit-candidate-manifest-output",
+        type=Path,
+        help="new, separate JSONL path for the review-excluded candidate rows",
     )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
@@ -362,12 +472,49 @@ def main() -> None:
         candidates = [candidates_by_id[sound_id] for sound_id in ids]
         expected_examples = len(ids)
         validation_scope = "explicit_id_subset"
+    reserved_ids: set[str] | None = None
+    reserved_ids_sha256: str | None = None
+    if (
+        args.reserved_review_ids is not None
+        or args.reserved_review_ids_sha256 is not None
+        or args.fit_candidate_manifest_output is not None
+    ):
+        if (
+            args.reserved_review_ids is None
+            or args.reserved_review_ids_sha256 is None
+            or args.fit_candidate_manifest_output is None
+        ):
+            parser.error(
+                "--reserved-review-ids, --reserved-review-ids-sha256, and "
+                "--fit-candidate-manifest-output must be supplied together"
+            )
+        try:
+            reserved_ids, reserved_ids_sha256 = _read_excluded_sound_ids(
+                args.reserved_review_ids, args.reserved_review_ids_sha256
+            )
+        except ValueError as exc:
+            parser.error(str(exc))
+        if args.ids_file is not None:
+            parser.error(
+                "reserved-review filtering cannot be combined with --ids-file subset validation"
+            )
+        if args.output.exists():
+            parser.error("reserved-review validation report output must be a new file")
+        if args.output.resolve() == args.fit_candidate_manifest_output.resolve():
+            parser.error("report and fit-candidate manifest outputs must be different files")
+        if args.output.resolve().is_relative_to(args.run_dir.resolve()):
+            parser.error(
+                "reserved-review validation report must be outside the read-only acquisition"
+            )
     report = validate_corpus(
         args.run_dir,
         candidates,
         expected_examples=expected_examples,
         validation_scope=validation_scope,
         expected_ids_file_sha256=expected_ids_file_sha256,
+        reserved_review_ids=reserved_ids,
+        reserved_review_ids_file_sha256=reserved_ids_sha256,
+        fit_candidate_manifest_output=args.fit_candidate_manifest_output,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -62,3 +62,40 @@ filter and the existing acquisition-resume tests passed: 22 tests total. Ruff
 passed for the changed code and tests, and `git diff --check` reported no
 whitespace errors. These tests establish ID-list parsing and candidate-filter
 behavior only; they do not validate the live acquisition's final contents.
+
+## Completed-corpus candidate export
+
+The metadata-only filter was not enough to protect the media-backed candidate
+path, so `validate_bsd35kcs_audio_corpus.py` now accepts the same pinned
+reserved-ID file. The validator still verifies the **entire** completed
+acquisition against pinned metadata, all media hashes/WAV constraints,
+duplicate-media grouping, and acquisition receipts first. Only after those
+checks pass does it write a separate JSONL candidate roster. That roster
+contains only completed audio rows, omits duration-excluded items and all
+reserved review IDs, and records sound ID, relative media path, uploader group,
+class, license, media SHA-256, and diagnostic grouped fold. The output path must be new and
+outside the read-only acquisition directory. It never modifies the source
+manifest or WAV files.
+
+After acquisition is terminal and full validation prerequisites are met, the
+command shape is:
+
+```powershell
+python scripts/pretrained_reuse/validate_bsd35kcs_audio_corpus.py `
+  <completed-acquisition-directory> <bsd35k-metadata.zip> <bsd10k-metadata.zip> `
+  --reserved-review-ids <reserved-review-ids.txt> `
+  --reserved-review-ids-sha256 5202df1207df6db1efa7100302541ce034e0cb048c20da68096038a8ab6a0d3c `
+  --fit-candidate-manifest-output <new-output-directory>/review-excluded-candidates.jsonl `
+  --output <new-output-directory>/validation-report.json
+```
+
+This output is an eligible-candidate roster with an identity-grouping
+diagnostic, **not** the final train/validation/sealed-audit split and not an
+admission decision. Future fit preparation must create and hash those final
+splits from this roster and independently verify that no reserved review ID
+appears in any model-fitting or selection partition.
+
+The expanded targeted suite now passes 30 tests, including source acquisition
+resume, full media validation, non-overwrite behavior, reserved-ID exclusion,
+and fail-closed behavior when IDs do not match. Ruff passes on the changed
+scripts and tests. The live acquisition has not been validated or modified.
