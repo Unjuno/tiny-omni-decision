@@ -75,6 +75,20 @@
       "audio is instrumental/environmental and does not establish speech-audio quality"
     ],
     "kaggle_api_observation_date": "2026-12-03",
+    "size_metadata_consistency": {
+      "status": "INCONSISTENT_SIZE_UNKNOWN",
+      "search_api_response": {
+        "artifact": "D:/CodexArtifacts/kaggle-openmarcie-list.json",
+        "sha256": "63f2f5cde1180017e7717975223fe7b04aea8259e52a46315c17020f8c756f63",
+        "declared_total_bytes": 591290808729
+      },
+      "view_api_declared_total_bytes": 765381831668,
+      "prior_screen_report": "docs/pretrained_reuse/R2_OPENMARCIE_SOURCE_TASK_SCREEN_20261028.md",
+      "prior_report_observed_total_bytes": 591290808729,
+      "same_ids_and_versions": true,
+      "exact_total_size_or_extract_size_estimate_usable": false,
+      "reason": "Same-day Kaggle search and per-dataset view responses disagree on per-package totalBytes for identical dataset IDs and version numbers."
+    },
     "kaggle_packages": [
       {
         "ref": "openmarciea/openmarciea-again",
@@ -84,7 +98,10 @@
         "license": "CC BY-SA 4.0",
         "private": false,
         "last_updated": "2026-03-02T19:33:15.077Z",
-        "metadata_response_sha256": "a3bed2fd1666f009999093cc563fd645e165ba0dc9dd3daeda77222852d363c4"
+        "metadata_response_sha256": "a3bed2fd1666f009999093cc563fd645e165ba0dc9dd3daeda77222852d363c4",
+        "search_api_size_bytes": 139274818467,
+        "search_api_version": 14,
+        "size_disagrees": true
       },
       {
         "ref": "hymalaibello/openmarciescenariobpart1",
@@ -94,7 +111,10 @@
         "license": "CC BY-SA 4.0",
         "private": false,
         "last_updated": "2026-03-02T19:37:16.713Z",
-        "metadata_response_sha256": "5564f47b22f97df15dff74008ca7f26b608dd94503821fb6a0d837569003598f"
+        "metadata_response_sha256": "5564f47b22f97df15dff74008ca7f26b608dd94503821fb6a0d837569003598f",
+        "search_api_size_bytes": 131915306620,
+        "search_api_version": 15,
+        "size_disagrees": true
       },
       {
         "ref": "openmarciebpart2/openmarcieb2",
@@ -104,7 +124,10 @@
         "license": "CC BY-SA 4.0",
         "private": false,
         "last_updated": "2026-03-02T19:43:34.123Z",
-        "metadata_response_sha256": "924b353c91a92bfe73afa2fff702ae53ee2542b10c5b57eb3fc2c78dd1503bd2"
+        "metadata_response_sha256": "924b353c91a92bfe73afa2fff702ae53ee2542b10c5b57eb3fc2c78dd1503bd2",
+        "search_api_size_bytes": 171538118613,
+        "search_api_version": 14,
+        "size_disagrees": true
       },
       {
         "ref": "openmarcie3/openmarcieb3",
@@ -114,10 +137,13 @@
         "license": "CC BY-SA 4.0",
         "private": false,
         "last_updated": "2026-03-02T19:46:14.983Z",
-        "metadata_response_sha256": "b517b92bf190c161f8ef3b40ef3b1db3662abeed45c1133d3a94a02a379e46ae"
+        "metadata_response_sha256": "b517b92bf190c161f8ef3b40ef3b1db3662abeed45c1133d3a94a02a379e46ae",
+        "search_api_size_bytes": 148562565029,
+        "search_api_version": 11,
+        "size_disagrees": true
       }
     ],
-    "declared_total_size_bytes": 765381831668,
+    "declared_total_size_bytes_view_api_only": 765381831668,
     "project_git_license_scope": "Apache-2.0 code only; not evidence of dataset license",
     "current_local_d_free_bytes_at_screen": 197804109824,
     "dataset_payload_downloaded": false,

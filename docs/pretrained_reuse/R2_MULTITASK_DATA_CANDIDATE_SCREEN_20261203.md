@@ -61,15 +61,28 @@ spoken-audio branch or a general four-modality Decision model. Any use would
 need an independent label audit and exact participant/episode split closure.
 
 The project's official page links four Kaggle data packages. Kaggle's
-metadata API, read on 2026-12-03 and pinned by response SHA-256 in the
-manifest, reports `CC BY-SA 4.0` for all four packages, with a combined
-declared size of 765,381,831,668 bytes. The official GitHub repository's
-Apache-2.0 license applies to code; it is not evidence that the data have the
-same license. This project's unresolved share-alike/model-weight policy is a
-rights blocker. The largest current local free space is about 198 GB, below
-the declared combined package size; even the smallest one-part package is
-197,089,042,550 bytes and would leave under 1 GB before extraction or feature
-storage. No package or Kaggle file listing was downloaded.
+metadata API, read on 2026-12-03, reports `CC BY-SA 4.0` for all four
+packages. However, package sizes are inconsistent: the same-day search API
+response (SHA-256
+`63f2f5cde1180017e7717975223fe7b04aea8259e52a46315c17020f8c756f63`)
+totals 591,290,808,729 bytes, matching the values recorded in the
+2026-10-29 metadata follow-up in
+[`R2_OPENMARCIE_SOURCE_TASK_SCREEN_20261028.md`](R2_OPENMARCIE_SOURCE_TASK_SCREEN_20261028.md),
+while the same-day per-dataset view API responses (hashes in the manifest)
+total 765,381,831,668 bytes. The per-package declared sizes differ across
+these endpoints despite matching dataset IDs and version numbers. Therefore
+the total and feasible extraction size are **UNKNOWN** until the publisher
+provides a consistent versioned file inventory. D: had about 197.8 GB free
+at the screen, so no full-package download should be attempted. No package,
+file listing, or media was downloaded.
+
+The official GitHub repository's Apache-2.0 license applies to code; it is
+not evidence that the data have the same license. This project's unresolved
+share-alike/model-weight policy remains a rights blocker. The previous
+2026-10-28 report's 591,290,808,729-byte figure remains an accurate record of
+what its metadata follow-up observed then; this follow-up does not rewrite
+that historical observation. It records that current metadata endpoints do
+not agree.
 
 **Disposition:** `REVIEW_NOT_ADMITTED`. Treat OpenMarcie as the best source
 design reference found in this screen, not as a licensed training source. Do
@@ -101,6 +114,6 @@ and duplicate adjudication are complete.
 - TextVQA and Open Images hashes, sizes, revisions, and local metadata-only
   artifact paths are recorded in
   [`multitask-data-candidate-screen-20261203.json`](../../manifests/pretrained_reuse/multitask-data-candidate-screen-20261203.json).
-- OpenMarcie source references: [official project](https://hymalaidfki.github.io/OpenMarcieCVPR/), [CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_paper.pdf), [supplement](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_supplemental.pdf), [Kaggle data listing](https://www.kaggle.com/datasets/openmarciea/openmarciea-again).
+- OpenMarcie source references: [official project](https://hymalaidfki.github.io/OpenMarcieCVPR/), [CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_paper.pdf), [supplement](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_supplemental.pdf), [Kaggle data listing](https://www.kaggle.com/datasets/openmarciea/openmarciea-again). The earlier repository screen is linked above for its independently dated Kaggle metadata observation.
 - TextVQA references: [official dataset](https://textvqa.org/dataset/), [official download page](https://textvqa.org/download/), [Open Images V4 license notice](https://storage.googleapis.com/openimages/web/factsfigures_v4.html), and [Open Images V4 metadata schema](https://storage.googleapis.com/openimages/web/download_v4.html).
 - No training, evaluation, GPU, cloud compute, or paid compute was used.
