@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "POST_HOC_LABEL_FREE_DEVELOPMENT_OUTPUT_COHERENCE_DIAGNOSTIC_NOT_MODEL_QUALITY",
+  "experiment_id": "mavd-joint-aux-probability-coherence-20261203-attempt-01",
+  "source_predictions_sha256": "6bab6e27e37e6bb3a1c6aec83f087961b526db9934c15b48150907fade497718",
+  "output_artifact": "D:/CodexArtifacts/pretrained-reuse-r2-local/mavd-joint-aux-coherence-20261203-attempt-01/coherence.json",
+  "output_sha256": "7ad3cc093bebb38b06827a6a8c80a96752cf96f1f140209bb805e39ce5c706e7",
+  "audit_script_sha256": "756ce4c63836ed25549570166ab52b80f54d4204a2a24989323adc6568f7a27f",
+  "method": "Frechet bounds for p(audio-positive), p(video-positive), and p(both); no target fields used",
+  "rows": 2160,
+  "parent_recordings": 19,
+  "sites": 4,
+  "overall": {
+    "outside_bounds_gt_1e-6": 1132,
+    "outside_bounds_gt_0_05": 103,
+    "below_lower_bound": 350,
+    "above_upper_bound": 782,
+    "mean_absolute_violation": 0.012402830108978644,
+    "maximum_absolute_violation": 0.8990506567060947
+  },
+  "validation": {
+    "focused_pytest": "7 passed",
+    "ruff": "passed",
+    "device": "CPU only",
+    "gpu_training": false,
+    "targets_read": false,
+    "sealed_audit_accessed": false
+  },
+  "limits": [
+    "Exposed development cross-validation outputs, not blind evaluation evidence.",
+    "Self-consistency is not target accuracy, calibration, or causal modality-use evidence.",
+    "The source cohort has 19 parent recordings and four sites; truck positives occur in nine parent recordings."
+  ]
+}
