@@ -1,0 +1,207 @@
+{
+  "format": "inat_all_birds_cc0_paired_metadata_receipt_v1",
+  "status": "SCREEN_ONLY_NOT_ADMITTED",
+  "retrieved_at_utc": "2026-12-03T21:43:06.492815+00:00",
+  "api": "https://api.inaturalist.org/v1/observations",
+  "filters": {
+    "license": "cc0",
+    "order": "asc",
+    "order_by": "id",
+    "per_page": 200,
+    "photo_license": "cc0",
+    "photos": "true",
+    "quality_grade": "research",
+    "rank": "species",
+    "sound_license": "cc0",
+    "sounds": "true",
+    "taxon_id": 3
+  },
+  "api_results_reported": 4283,
+  "api_rows_retrieved": 4283,
+  "page_receipts": [
+    {
+      "page": 1,
+      "returned": 200,
+      "sha256": "b313ed7228bc54814336cac5cb0434f4b97deecb405f7e1baf3bbe6fbe03526e"
+    },
+    {
+      "page": 2,
+      "returned": 200,
+      "sha256": "5495e2f546229daf5f46ea311e0c067042e99285418a52d518566791715a45e5"
+    },
+    {
+      "page": 3,
+      "returned": 200,
+      "sha256": "4b5d1692c51f3f88af441d76ce453f01bf217eb4532552f63c88e8b86d84d6a8"
+    },
+    {
+      "page": 4,
+      "returned": 200,
+      "sha256": "c064f4caebacb123199fd1798c57cfde1a742af8dea3081fcd8ac7d07653a1d4"
+    },
+    {
+      "page": 5,
+      "returned": 200,
+      "sha256": "014e58dcce922043967629b95fe63a1c0b5dfb2719df67ecf5ae197b8a3ac6b4"
+    },
+    {
+      "page": 6,
+      "returned": 200,
+      "sha256": "3687738b7fea97e60c8053ff2a578c23122020dae7ee5b0be577d44de58ab24f"
+    },
+    {
+      "page": 7,
+      "returned": 200,
+      "sha256": "8476546405bcb677e2d3500f3231daf865a7f962fe65ce2afff61bee6278118c"
+    },
+    {
+      "page": 8,
+      "returned": 200,
+      "sha256": "079c6704f9e7ec4e9df94ba9c565699ca0a3ce9c7912e972c248da35efadf23b"
+    },
+    {
+      "page": 9,
+      "returned": 200,
+      "sha256": "bd02aa3b518ca070f943d67b860a7f76b4d67af9aeb5c990b0b3020b450cc67f"
+    },
+    {
+      "page": 10,
+      "returned": 200,
+      "sha256": "e77d6ae23b995c91f17f3dae96966ec84fa357c61b5f7ce183d6371acc62b9d1"
+    },
+    {
+      "page": 11,
+      "returned": 200,
+      "sha256": "218edfc8efbe0cf251d3b80741a5cf2263722dab7498366869fc48bad53e27fe"
+    },
+    {
+      "page": 12,
+      "returned": 200,
+      "sha256": "6f90ec4b9548326b4b3c7bcbbbccaab7869c6158919e0f775862461106dbb4e1"
+    },
+    {
+      "page": 13,
+      "returned": 200,
+      "sha256": "ba18e3b0e6bcbf018a86b037ab32dc5665076818cc1ecfe54f3ab52481805c7c"
+    },
+    {
+      "page": 14,
+      "returned": 200,
+      "sha256": "d7d2a6f47d5fddcec41f2acfce9a7a740c2743cf22520b9056eba528135ed7a8"
+    },
+    {
+      "page": 15,
+      "returned": 200,
+      "sha256": "6382b8b3a93f04ed48d138d53048641046f042a8392e152b95fc42631cc3163f"
+    },
+    {
+      "page": 16,
+      "returned": 200,
+      "sha256": "083bfe5be05dc747d9be04fb3c7981ae66b46648ecb88843bb435a68c18547d1"
+    },
+    {
+      "page": 17,
+      "returned": 200,
+      "sha256": "badcc2825daa113eb04323db21c48bf4347d21a749276ee930a6c501d66daf12"
+    },
+    {
+      "page": 18,
+      "returned": 200,
+      "sha256": "cbefc4034a862a8d50504d4299488a96afa0e371a6bb58ba63a7009b16de750a"
+    },
+    {
+      "page": 19,
+      "returned": 200,
+      "sha256": "2dff0f3085554bba3c09336565966570e97552ba1b35c3564822b2179a42e811"
+    },
+    {
+      "page": 20,
+      "returned": 200,
+      "sha256": "9c813b45440ecedbd720f8ffe8183e2714033c9f7aba9e223e11c5804a6ba4ca"
+    },
+    {
+      "page": 21,
+      "returned": 200,
+      "sha256": "f4bad03355576e9589236e70e4c42b0d73f955a1bbd10e71c9326bc386e71cf7"
+    },
+    {
+      "page": 22,
+      "returned": 83,
+      "sha256": "dd75cf50b55bcd1bcb9e8cafda04c1855a610044aebe3e221a31b29d230e278e"
+    }
+  ],
+  "metadata_snapshot_consistent": true,
+  "local_exposure_scan": {
+    "jsonl_files_scanned": 70,
+    "known_identity_counts": {
+      "observation_id": 15328,
+      "observer_group_sha256": 2977,
+      "photo_id": 15328,
+      "sound_id": 361
+    },
+    "limitation": "Local inventory is incomplete and cannot establish global non-exposure."
+  },
+  "selection_rule": "Research-grade species observations with CC0 observation, photo, and sound licenses; one deterministic observation per observer/species; globally observer-grouped 80/20 split; existing local observation, photo, sound, and observer identities excluded.",
+  "counts": {
+    "api_results_reported": 4283,
+    "api_rows_retrieved": 4283,
+    "classes_with_validation_support_at_least": {
+      "10": 0,
+      "2": 24,
+      "20": 0,
+      "5": 0
+    },
+    "eligible_rows_after_local_exposure_filter": 1163,
+    "observer_species_deduplicated": 997,
+    "rejected_reused_assets": 1,
+    "taxa": 520,
+    "train": 819,
+    "unique_rows": 996,
+    "validation": 177
+  },
+  "global_unique_observer_groups": {
+    "train": 261,
+    "validation": 63
+  },
+  "unique_media_assets": {
+    "train": {
+      "photos": 819,
+      "sounds": 819
+    },
+    "validation": {
+      "photos": 177,
+      "sounds": 177
+    }
+  },
+  "class_validation_support": {
+    "zero": 380,
+    "one": 116,
+    "two": 14,
+    "three": 7,
+    "four": 3,
+    "fiveOrMore": 0
+  },
+  "cross_split_overlap": {
+    "observation_id": 0,
+    "observer_group_sha256": 0,
+    "photo_id": 0,
+    "sound_id": 0
+  },
+  "train_manifest_sha256": "55c739bfb39c7ca7bc7c1542fd2b5373b15f1d6f456d0341fa08f8777c05872e",
+  "validation_manifest_sha256": "2f8ad40657b98e9df09ee40ee753b45b87af89960f174d7272dcd5f81b0eb0d9",
+  "script_sha256": "58429db667b3be7e11fd10177cf81c63cbb89f7fa88ab69506cd580211c144fd",
+  "test_sha256": "adaffa39abe9ae60ea7c3b02e4af03442546022bc379de360d67c0c331f517eb",
+  "artifact_dir": "D:\\CodexArtifacts\\inat-av-allbirds-screen-20261204-attempt01",
+  "media_payload_downloaded_or_opened": false,
+  "model_fit_or_evaluation": false,
+  "gpu_used": false,
+  "fit_admitted": false,
+  "open_gates": [
+    "at least 200 independent validation groups under the provisional R2 screen",
+    "adequate per-class independent validation support",
+    "complete historical exposure audit",
+    "human verification of photo/audio correspondence and labels",
+    "task proving joint audio and image necessity",
+    "asset rights/content hash review after approved media acquisition"
+  ]
+}
