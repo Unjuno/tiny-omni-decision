@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "screen_id": "bsd35kcs-live-acquisition-recheck-20261203-1437jst",
+  "snapshot_time_jst": "2026-12-03T14:37:24+09:00",
+  "process": {
+    "pid": 1644,
+    "state": "RESPONSIVE_RUNNING",
+    "started_at_jst": "2026-12-02T22:32:36+09:00",
+    "command": "scripts/pretrained_reuse/acquire_bsd35kcs_licensed_audio.py attempt-07 --resume-from attempt-06",
+    "intervention": false
+  },
+  "acquisition": {
+    "status": "IN_PROGRESS",
+    "selected_examples": 28590,
+    "completed_examples": 13712,
+    "processed_examples": 13756,
+    "excluded_examples": 44,
+    "completion_fraction": 0.479608254632
+  },
+  "source_integrity": {
+    "publisher_archive_md5": "d47968c99ad4e93a081f380b2d273acd",
+    "selected_ids_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf",
+    "writer_reported_media_manifest_sha256": "81744d22d6ad47373c7cd52cf4ed95c301bdb194d3e9585fa07c35c34a26e564",
+    "media_manifest_independently_verified": false,
+    "reason_not_verified": "active process held media-manifest.jsonl with an exclusive lock"
+  },
+  "safety": {
+    "model_or_gpu_used": false,
+    "non_allowlisted_audio_payload_accessed": false,
+    "dcase_evaluation_media_or_labels_accessed": false,
+    "test_or_sealed_data_accessed": false
+  },
+  "review_status": {
+    "blinded_label_reviewers": 2,
+    "label_rows_per_reviewer": 453,
+    "label_judgments_total": 0,
+    "duplicate_reviewers": 2,
+    "duplicate_groups_per_reviewer": 8,
+    "duplicate_judgments_total": 0,
+    "review_audio_opened_during_recheck": false
+  },
+  "disposition": "NOT_ADMITTED_FOR_FIT_LABEL_AND_DUPLICATE_REVIEWS_PENDING",
+  "report": "docs/pretrained_reuse/R2_BSD35KCS_LIVE_ACQUISITION_RECHECK_20261203_1437JST.md"
+}
