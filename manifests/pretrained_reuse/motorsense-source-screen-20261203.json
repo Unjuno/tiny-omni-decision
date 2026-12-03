@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "audit_id": "motorsense-source-screen-20261203",
+  "date": "2026-12-03",
+  "decision": "REVIEW_NOT_ADMITTED",
+  "sources": {
+    "author_repository": {
+      "url": "https://github.com/edess442/MotorSense",
+      "revision": "536180c611834ae81a8dea14716896284057da77",
+      "revision_source": "git ls-remote origin refs/heads/main",
+      "code_license": "MIT",
+      "code_license_scope": "repository software; not dataset or checkpoint rights"
+    },
+    "dataset": {
+      "url": "https://huggingface.co/datasets/edessa/motorsense",
+      "card_license_field": "other",
+      "explicit_dataset_terms_reviewed": false,
+      "publisher_reported_terms": "research-use terms stated in paper appendix and alongside release; exact terms were not exposed in reviewed metadata"
+    },
+    "publisher_page": "https://www.cs.umd.edu/~edessale/motorsense/",
+    "paper": {
+      "url": "https://arxiv.org/abs/2610.41127",
+      "version": "v1",
+      "submitted": "2026-10-30",
+      "article_license": "CC0",
+      "article_license_scope": "paper only; not dataset or checkpoints"
+    }
+  },
+  "publisher_reported_data": {
+    "recordings": 370,
+    "video_hours": 70.4,
+    "paper_reported_hours": 100,
+    "reported_hours_discrepancy": true,
+    "video_frames": 5970000,
+    "modalities": ["video", "audio", "bilateral_emg", "bilateral_imu"],
+    "action_segments": 5209,
+    "action_recordings": 85,
+    "contact_intervals": 4700,
+    "contact_recordings": 57,
+    "full_download_bytes_approx": 900000000000,
+    "checkpoint_candidates": [
+      {"name": "Hiera-B video-EMG/IMU", "parameters": 50800000, "file_bytes": 216000000},
+      {"name": "ResNet-50 video-EMG/IMU", "parameters": 23600000, "file_bytes": 113000000}
+    ],
+    "reported_frozen_task_results": {
+      "motor_action_top1_percent": 34.89,
+      "hand_contact_iou_all_percent": 64.76,
+      "source": "author README; not independently reproduced"
+    }
+  },
+  "split_and_task_gates": {
+    "action_train_segments": 3584,
+    "action_train_recordings": 65,
+    "action_validation_segments": 1625,
+    "action_validation_recordings": 20,
+    "aria_participants_disjoint": false,
+    "smartphone_participant_ids_available": false,
+    "pretraining_includes_validation_recordings": true,
+    "calibrated_choice_decision_examples": false,
+    "audio_specific_decision_labels": false,
+    "broad_omni_quality_evidence": false
+  },
+  "access_boundary": {
+    "public_pages_read": true,
+    "public_viewer_sample_rows_rendered": true,
+    "viewer_rows_copied_or_analyzed": false,
+    "dataset_metadata_downloaded": false,
+    "annotations_files_downloaded": false,
+    "media_or_signals_downloaded_or_opened": false,
+    "checkpoints_downloaded_or_loaded": false,
+    "training_or_evaluation": false,
+    "gpu_used": false,
+    "paid_compute": false
+  },
+  "gates": {
+    "dataset_terms_clear": false,
+    "checkpoint_terms_clear": false,
+    "independent_person_evaluation_available": false,
+    "untouched_pretraining_holdout_available": false,
+    "fit_admitted": false,
+    "reentry_requires": [
+      "explicit dataset and derived-checkpoint usage terms",
+      "metadata audit of participant/session identities and split membership",
+      "evaluation records excluded from supervised training and unsupervised pretraining",
+      "video-only, sensor-only and joint controls on one fixed group-disjoint task"
+    ]
+  }
+}
