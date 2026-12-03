@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "audit_id": "cmu-mosei-source-quality-screen-20261203",
+  "source_revision": {
+    "official_sdk_repository": "CMU-MultiComp-Lab/CMU-MultimodalSDK",
+    "ref": "main",
+    "commit": "4f2eadcd7e7b9e20e83b868cdad385b41830285c",
+    "commit_date": "2023-12-04"
+  },
+  "official_publisher_claims": {
+    "utterances_approx": 23453,
+    "videos": 3228,
+    "speaker_identity_count_claim": 1000,
+    "speaker_identity_method": "proxy derived from YouTube channel count; not verified unique physical persons",
+    "topics": 250,
+    "modalities": ["language", "audio", "video"],
+    "crowd_annotators_per_utterance": 3,
+    "sentiment_levels": 7,
+    "emotion_dimensions": 6,
+    "emotion_intensity_levels": [0, 1, 2, 3]
+  },
+  "rights": {
+    "dataset_license": "NOT_FOUND_IN_REVIEWED_OFFICIAL_SOURCES",
+    "sdk_code_license": "MIT; does not establish dataset rights",
+    "official_commercial_use_question": "OPEN_UNANSWERED_ISSUE_15",
+    "source_youtube_media_rights": "UNRESOLVED",
+    "feature_archive_rights": "UNRESOLVED",
+    "fit_admission": false
+  },
+  "split_quality": {
+    "sdk_split_unit": "video_id",
+    "same_video_segments_grouped": true,
+    "speaker_disjointness_established": false,
+    "speaker_channel_identity_verified": false,
+    "independent_group_gate": "NOT_PASSED"
+  },
+  "access_and_compute": {
+    "dataset_payload_downloaded": false,
+    "feature_archive_downloaded": false,
+    "access_terms_accepted": false,
+    "labels_evaluated": false,
+    "model_or_gpu_used": false,
+    "sealed_data_accessed": false
+  },
+  "disposition": "RESEARCH_LEAD_NOT_ADMITTED_PENDING_AUTHORITATIVE_DATA_RIGHTS_AND_GROUPED_SPLIT"
+}
