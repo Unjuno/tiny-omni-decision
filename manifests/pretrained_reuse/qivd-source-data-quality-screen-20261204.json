@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_PRODUCT_DIRECTED_FIT",
+  "source": "Qualcomm Interactive Video Dataset (QIVD)",
+  "official_page": "https://www.qualcomm.com/developer/software/qualcomm-interactive-video-dataset-qivd",
+  "official_license_pdf": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/qvid-dataset-research-license-mar-27-2025.pdf",
+  "audit_date": "2026-12-04",
+  "official_page_local_artifact": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\qivd-source-screen-20261204-attempt-01\\qivd-official-page.html",
+  "official_page_bytes": 17842,
+  "official_page_sha256": "EEAA355859CB0ED67D70F9D49C66D6BE16ABEE7A27526DFF467734C6B18049B6",
+  "license_local_artifact": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\qivd-source-screen-20261204-attempt-01\\qivd-research-license-2025-03-24.pdf",
+  "license_bytes": 166211,
+  "license_sha256": "3759FEACEBA7B5C73336388B342622D8CB5C46283D5E8F41D0662A50BE200128",
+  "publisher_claims": {
+    "video_items": 2900,
+    "questions_reported": 1661,
+    "category_counts_sum": 2900,
+    "audio_visual_category_items": 22,
+    "categories": 13,
+    "mean_video_seconds": 5.1,
+    "annotation": "crowdsourced recordings with human-generated question/answer and timestamp; non-expert annotation with quality-check claims",
+    "publisher_source_identity_counts": null,
+    "publisher_grouped_split_evidence": null
+  },
+  "license_findings": {
+    "research_use_only": true,
+    "commercial_use_excluded": true,
+    "third_party_content_rights_warranted": false,
+    "product_directed_training_admitted": false
+  },
+  "access_scope": {
+    "official_page_and_license_read": true,
+    "dataset_payload_or_annotations_downloaded": false,
+    "model_or_gpu_used": false,
+    "sealed_evaluation_accessed": false,
+    "external_contact_or_license_acceptance": false
+  },
+  "rejection_reasons": [
+    "The official license limits processing and result use to non-profit research and explicitly excludes commercial use, incompatible with this product-directed objective.",
+    "Only 22 of the publisher's 2,900 category-counted items are labeled Audio-Visual, too few for the intended both-input task evaluation.",
+    "The official page reports 1,661 total questions while category sample counts sum to 2,900; the discrepancy is unresolved.",
+    "Independent participant/source-video group counts and a grouped split are not published on the checked page.",
+    "The license disclaims third-party content rights, so the page's dataset license does not itself clear underlying video content."
+  ]
+}
