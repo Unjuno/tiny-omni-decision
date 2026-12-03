@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "experiment": "language_table_source_gate_20261204",
+  "observed_at": "2026-12-04T02:25:55+09:00",
+  "disposition": "NOT_ADMITTED_PENDING_DATA_RIGHTS_AND_GROUPED_EVALUATION",
+  "source": {
+    "repository": "google-research/language-table",
+    "revision": "42b319d46ec408cfe382cdbf45e71b6cf4be2900",
+    "external_dataset_uri": "gs://gresearch/robotics/language_table/0.0.1/",
+    "pinned_files": {
+      "README.md": {
+        "bytes": 7868,
+        "sha256": "23bfad53af8ab1cdd14216e9358db0a28aedf713c089cfd6cb69711114b4ff9b"
+      },
+      "LICENSE": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "scope": "repository source code; external data grant not established"
+      }
+    }
+  },
+  "metadata_only_gcs_inventory": {
+    "object_count": 502,
+    "next_page": false,
+    "training_shards": 500,
+    "example_count_from_shard_lengths": 442226,
+    "listed_object_bytes": 428672158922,
+    "listed_training_shard_bytes": 428672143422,
+    "dataset_info_num_bytes": 428665067806,
+    "byte_count_difference_unresolved": 7075616,
+    "objects_with_custom_metadata": 0,
+    "canonical_sorted_inventory_sha256": "d9852a2879d72f5fbdcdeaa3556a60f5499a83d69cae31fe6887332b49a43554",
+    "dataset_info_json": {
+      "bytes": 7773,
+      "sha256": "148131bfb0c9f4b1a9e87d2dcf033a7c0ab9261f65d30e1900674a32228cee38",
+      "splits": ["train"],
+      "examples": 442226,
+      "shards": 500
+    },
+    "features_json": {
+      "bytes": 7727,
+      "sha256": "3b74772cdeb961c8888e39a07451e5b933713302c84dc2cb3a83cb0488c083b0",
+      "top_level": ["episode_id", "steps"],
+      "step_fields": ["action", "observation", "reward", "is_terminal", "is_last", "is_first"],
+      "observation_fields": ["effector_translation", "rgb", "instruction", "effector_target_translation"],
+      "declares_person_session_or_source_id": false
+    }
+  },
+  "data_license": "UNKNOWN; repository Apache-2.0 LICENSE does not establish rights in external GCS payload",
+  "grouped_evaluation": "NOT_ESTABLISHED; only train split is declared and participant/session/source identity is absent from published schema",
+  "task_relevance": {
+    "modalities": ["rgb", "language_instruction", "proprioceptive_state", "action_target"],
+    "audio": false,
+    "possible_narrow_use": "action imitation or state prediction auxiliary head",
+    "supports_supplied_option_decision_quality": false
+  },
+  "storage": {
+    "payload_size_gib": 399.23,
+    "available_drive_d_free_bytes_observed": 161436565504,
+    "full_payload_fits_observed_free_space": false
+  },
+  "access_boundary": {
+    "metadata_accessed": true,
+    "payload_accessed": false,
+    "examples_or_labels_read": false,
+    "training_or_inference": false,
+    "gpu_used": false,
+    "paid_compute_used": false,
+    "sealed_evaluation_accessed": false
+  }
+}
