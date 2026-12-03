@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "NO_NEW_SOURCE_ADMITTED",
+  "date": "2026-12-03",
+  "source_commit": "ddf1f73b4a05af1dbd573a89aee9f735fcae9413",
+  "work_branch": "codex/r2-librispeech-homophone-audit-20261203",
+  "purpose": "metadata-only evidence screen for a shared-latent multi-target Decision experiment",
+  "textvqa": {
+    "source": "TextVQA v0.5.1",
+    "official_annotation_sha256": {
+      "train": "95f5c407db56cba56a177799dcd685a7cc0ec7c0d851b59910acf7786d31b68a",
+      "validation": "4ceb5aadc1a41719d0a3e4dfdf06838bcfee1db569a9a65ee67d31c99893081d"
+    },
+    "metadata_audit": {
+      "directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/textvqa-v0.5.1-metadata-audit-20261203-attempt-03",
+      "sha256": "1a14acc52b81910f714bb8fb215e8ee4b973f5f2941024947145d6e7ef6836ec"
+    },
+    "train_questions": 34602,
+    "train_unique_image_ids": 21953,
+    "validation_questions": 5000,
+    "validation_unique_image_ids": 3166,
+    "train_validation_image_id_overlap": 0,
+    "shared_normalized_question_strings": 779,
+    "empty_answer_slots": {
+      "train": 107,
+      "validation": 20
+    },
+    "top_answer_at_least_6_votes": {
+      "train": 26989,
+      "validation": 3869
+    },
+    "validation_text_only_prior_mean_consensus_score": 0.07113333333333327,
+    "validation_text_only_prior_metric_is_accuracy": false,
+    "images_downloaded_or_opened": false,
+    "sealed_test_accessed": false,
+    "image_source": {
+      "dataset": "Open Images V4 train image-ID metadata",
+      "source_url": "https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv",
+      "source_bytes": 638407721,
+      "etag": "a4ac0bcedb5c2df4d1b1230dc6b41b8f",
+      "generation": "1526567626302755",
+      "streamed_source_sha256": "05f3d68dbbb03728d1a37e51479f4f35c062b871e1a6cae8c4cefbe0e0c80ed0",
+      "joined_unique_textvqa_image_ids": 25119,
+      "missing_ids": 0,
+      "duplicate_ids": 0,
+      "subset": "train",
+      "license_counts": {
+        "https://creativecommons.org/licenses/by/2.0/": 25119
+      },
+      "retained_attribution_csv": "D:/CodexArtifacts/pretrained-reuse-r2-local/textvqa-openimages-license-audit-20261203-attempt-01/textvqa-openimages-v4-train-image-rights.csv",
+      "attribution_csv_sha256": "c462e80e0f2a9f1da2a881f551af47809e57b495d35b7c6b59da79dd80d460fb",
+      "rights_report_sha256": "39af5de21ca8aa8370eea7359206d0d95ba3adc28a7fff5f79641cef9c5b9974",
+      "rights_status": "NOT_ADMITTED_CURRENT_POLICY_EXCLUDES_CC_BY_2_AND_OPEN_IMAGES_DISCLAIMS_PER_IMAGE_RIGHTS_GUARANTEE"
+    },
+    "status": "NOT_ADMITTED_FOR_FIT_OR_MODEL_SELECTION"
+  },
+  "openmarcie": {
+    "official_project": "https://hymalaidfki.github.io/OpenMarcieCVPR/",
+    "paper_arxiv": "https://arxiv.org/abs/2603.02390",
+    "github_commit": "fd72cf1ff11961520aafebc1f52587fd5bc2e74f",
+    "github_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "github_readme_sha256": "fb4086f54cba13a557b6a725a78b5b773a01790a82457c64dd63b02ae53fe971",
+    "participant_count_reported": 36,
+    "scenarios": 2,
+    "reported_hours": 37,
+    "published_tasks": [
+      "human_activity_recognition",
+      "open_vocabulary_captioning",
+      "cross_modal_alignment"
+    ],
+    "published_split_claim": "subject-disjoint; raw split not independently reverified",
+    "label_quality_caveats": [
+      "scenario B hard labels translated from observer narration through LLM stages",
+      "contact/impact labels use rule and LLM postprocessing of text labels",
+      "audio is instrumental/environmental and does not establish speech-audio quality"
+    ],
+    "kaggle_api_observation_date": "2026-12-03",
+    "kaggle_packages": [
+      {
+        "ref": "openmarciea/openmarciea-again",
+        "id": 7391133,
+        "version": 14,
+        "size_bytes": 197089042550,
+        "license": "CC BY-SA 4.0",
+        "private": false,
+        "last_updated": "2026-03-02T19:33:15.077Z",
+        "metadata_response_sha256": "a3bed2fd1666f009999093cc563fd645e165ba0dc9dd3daeda77222852d363c4"
+      },
+      {
+        "ref": "hymalaibello/openmarciescenariobpart1",
+        "id": 7387960,
+        "version": 15,
+        "size_bytes": 171173429024,
+        "license": "CC BY-SA 4.0",
+        "private": false,
+        "last_updated": "2026-03-02T19:37:16.713Z",
+        "metadata_response_sha256": "5564f47b22f97df15dff74008ca7f26b608dd94503821fb6a0d837569003598f"
+      },
+      {
+        "ref": "openmarciebpart2/openmarcieb2",
+        "id": 7389510,
+        "version": 14,
+        "size_bytes": 214184101020,
+        "license": "CC BY-SA 4.0",
+        "private": false,
+        "last_updated": "2026-03-02T19:43:34.123Z",
+        "metadata_response_sha256": "924b353c91a92bfe73afa2fff702ae53ee2542b10c5b57eb3fc2c78dd1503bd2"
+      },
+      {
+        "ref": "openmarcie3/openmarcieb3",
+        "id": 7389984,
+        "version": 11,
+        "size_bytes": 182935259074,
+        "license": "CC BY-SA 4.0",
+        "private": false,
+        "last_updated": "2026-03-02T19:46:14.983Z",
+        "metadata_response_sha256": "b517b92bf190c161f8ef3b40ef3b1db3662abeed45c1133d3a94a02a379e46ae"
+      }
+    ],
+    "declared_total_size_bytes": 765381831668,
+    "project_git_license_scope": "Apache-2.0 code only; not evidence of dataset license",
+    "current_local_d_free_bytes_at_screen": 197804109824,
+    "dataset_payload_downloaded": false,
+    "status": "REVIEW_NOT_ADMITTED"
+  },
+  "compute": {
+    "gpu_used": false,
+    "cloud_used": false,
+    "paid_compute_used": false
+  }
+}
