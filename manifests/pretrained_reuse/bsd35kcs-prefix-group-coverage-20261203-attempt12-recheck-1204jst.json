@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "audit_id": "bsd35kcs-prefix-group-coverage-20261203-attempt12-recheck-1204jst",
+  "snapshot_utc": "2026-12-03T03:04:45.463111+00:00",
+  "acquisition_attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+  "process_id": 1644,
+  "process_live_after_snapshot": true,
+  "status": "IN_PROGRESS_PREFIX_METADATA_COVERAGE_ONLY",
+  "source_commit": "4d701abe5ec1d1e20cd843ebacfced23dd01b28f",
+  "run_metadata_sha256": "5fe66276913fc46c7eeb7fed4fd82874d4a9171fa4b59b4158e9d2a71d91c2b8",
+  "media_manifest_sha256": "f55c9c4a80e37a9b855c9fe739eb5020f3a5a52b7d3df7a650ddcfbac76d36d6",
+  "machine_audit": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-prefix-check-20261203-attempt-12/prefix-audit.json",
+    "sha256": "55fcac8799604eb093049889c10f0856f38fe2fbf041d9dd912b62282fa77315"
+  },
+  "counts": {
+    "completed_media_rows": 12134,
+    "processed_examples": 12156,
+    "duration_exclusions": 22,
+    "selected_examples": 28590,
+    "last_processed_sound_id": "816736",
+    "observed_classes": 23,
+    "class_rows_min_median_max": [11, 506, 2277],
+    "unique_uploaders": 940,
+    "uploader_rows_min_median_max": [1, 2, 2970],
+    "uploaders_per_class_min_median_max": [8, 56, 189],
+    "top_ten_uploader_rows": 7568,
+    "top_ten_uploader_share": 0.623702,
+    "declared_duplicate_hash_groups": 5,
+    "declared_duplicate_excess_rows": 5,
+    "declared_cross_class_duplicate_groups": 2,
+    "declared_cross_uploader_duplicate_groups": 1
+  },
+  "integrity_scope": {
+    "metadata_pair_stable": true,
+    "manifest_hash_matches_metadata": true,
+    "audio_payload_opened_by_audit": false,
+    "completed_media_hash_verification": "NOT_RUN",
+    "human_label_review_complete": false,
+    "dcase_evaluation_media_or_labels_accessed": false,
+    "model_or_gpu_used": false,
+    "sealed_evaluation_accessed": false,
+    "fit_admission": false
+  },
+  "follow_up_live_read_not_used_for_coverage_table": {
+    "completed_media_rows": 12142,
+    "duration_exclusions": 22,
+    "processed_examples": 12164,
+    "paired_snapshot_hashes": false
+  }
+}
