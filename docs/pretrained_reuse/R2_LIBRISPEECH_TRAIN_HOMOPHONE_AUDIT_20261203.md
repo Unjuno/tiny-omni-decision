@@ -56,6 +56,18 @@ reaches 26.90% on hard TRAIN choices; all tested simple length heuristics stay
 near 25% on random TRAIN choices. These are descriptive train-set diagnostics
 only and were not used to fit, select, calibrate, or revise a model or task.
 
+To test whether length leakage can be reduced without shrinking this TRAIN
+cohort, a label/source-preserving candidate-pool feasibility count was run over
+the 13,902 unique TRAIN target transcripts. With exactly equal word count,
+different speaker and chapter, different normalized text, character-length
+ratio at least 0.65, and at least one shared word, 13,877 targets (99.82%) have
+at least three eligible distractor transcripts. This count did not rank
+phonetic similarity or create a replacement task file. It shows that an
+exact-length matched condition is feasible for almost the whole training
+cohort; any future candidate set must still be generated deterministically,
+audited for source and media identity, and evaluated with its construction
+frozen before fitting.
+
 ## Data-quality interpretation
 
 The existing hard condition remains a synthetic, source-grounded exact
@@ -82,6 +94,10 @@ The choice-bias result is
 `D:\CodexArtifacts\pretrained-reuse-r2-local\librispeech-train-homophone-audit-20261203-attempt-02\choice-bias.json`
 with SHA-256
 `b2732d9e17ec27687a97ae9332b2d1133a0143467c89c0056e120bd6f689396d`.
+The exact-length candidate-pool feasibility receipt is
+`D:\CodexArtifacts\pretrained-reuse-r2-local\librispeech-train-homophone-audit-20261203-attempt-03\choice-bias.json`
+with SHA-256
+`d65769ab139750d82eda85fb1202d1b759d67b44e2283c96cbe2fc38331fb36e`.
 
 An initial throwaway calculation mistakenly included the target option and
 returned a tautological all-match result. It was discarded. The committed

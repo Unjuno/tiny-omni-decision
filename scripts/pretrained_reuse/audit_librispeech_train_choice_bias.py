@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 import statistics
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -47,11 +47,79 @@ def _expected_top_rule(scores: list[int], target_index: int, rule: str) -> float
     return 1.0 / len(winners) if target_index in winners else 0.0
 
 
+def exact_length_candidate_coverage(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Count source-grounded train transcripts usable as exact-length distractors."""
+    records = []
+    by_length_and_word: dict[tuple[int, str], set[int]] = defaultdict(set)
+    for index, row in enumerate(rows):
+        words = tuple(WORD_RE.findall(str(row.get("target_text", "")).upper()))
+        if not words:
+            raise ValueError("every source target must contain at least one word")
+        record = {
+            "sample_id": row.get("sample_id"),
+            "speaker_id": row.get("speaker_id"),
+            "chapter_id": row.get("chapter_id"),
+            "words": set(words),
+            "word_count": len(words),
+            "normalized": normalize(" ".join(words)),
+        }
+        required_ids = ("sample_id", "speaker_id", "chapter_id")
+        if not all(
+            isinstance(record[key], str) and record[key] for key in required_ids
+        ):
+            raise ValueError("source target lacks sample, speaker, or chapter identity")
+        records.append(record)
+        for word in record["words"]:
+            by_length_and_word[(record["word_count"], word)].add(index)
+
+    counts: Counter[int] = Counter()
+    eligible = 0
+    for index, target in enumerate(records):
+        possible: set[int] = set()
+        for word in target["words"]:
+            possible.update(by_length_and_word[(target["word_count"], word)])
+        possible.discard(index)
+        count = 0
+        for candidate_index in possible:
+            candidate = records[candidate_index]
+            if (
+                candidate["speaker_id"] == target["speaker_id"]
+                or candidate["chapter_id"] == target["chapter_id"]
+                or candidate["normalized"] == target["normalized"]
+            ):
+                continue
+            ratio = min(len(target["normalized"]), len(candidate["normalized"])) / max(
+                1, len(target["normalized"]), len(candidate["normalized"])
+            )
+            if ratio >= 0.65 and target["words"] & candidate["words"]:
+                count += 1
+        counts[min(count, 10)] += 1
+        eligible += count >= 3
+    return {
+        "candidate_pool": "unique target transcripts from the pinned TRAIN examples only",
+        "candidate_requirements": [
+            "exactly equal word count",
+            "different speaker and chapter",
+            "different normalized transcript",
+            "character length ratio at least 0.65",
+            "at least one shared word",
+        ],
+        "per_target_candidate_count_histogram_capped_at_10": dict(sorted(counts.items())),
+        "targets_with_at_least_three_eligible_distractors": eligible,
+        "coverage": eligible / len(rows),
+        "phonetic_similarity_ranking_performed": False,
+    }
+
+
 def audit_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     if not rows:
         raise ValueError("TRAIN examples are empty")
     seen_ids: set[str] = set()
-    result: dict[str, Any] = {"rows": len(rows), "conditions": {}}
+    result: dict[str, Any] = {
+        "rows": len(rows),
+        "conditions": {},
+        "exact_length_candidate_coverage": exact_length_candidate_coverage(rows),
+    }
     for condition in ("random_distractors", "hard_distractors"):
         position_counts: Counter[int] = Counter()
         duplicate_option_rows = 0

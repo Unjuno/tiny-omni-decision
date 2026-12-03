@@ -13,6 +13,14 @@ length-only control. The audit only read the pinned TRAIN JSONL and CMUdict; it
 did not read validation, sealed data, media, predictions, or model weights.
 See [`R2_LIBRISPEECH_TRAIN_HOMOPHONE_AUDIT_20261203.md`](R2_LIBRISPEECH_TRAIN_HOMOPHONE_AUDIT_20261203.md).
 
+The same TRAIN-only candidate pool also supports a potential exact-word-count
+negative condition: 13,877/13,902 targets (99.82%) have at least three
+cross-speaker, cross-chapter, lexical-overlap candidates with exactly matching
+word count and character-length ratio >=0.65. This is only a feasibility
+count; phonetic ranking, split-level audit, a frozen variant, and model
+evaluation have not been performed. Keep the original Path A task unchanged;
+this result justifies a separately versioned candidate construction study.
+
 The no-admission decision below remains in force. A read-only screen of CUHK-X,
 MMCSG, and an ambient ADL corpus found no source that clears the current
 product-directed multimodal data gate: CUHK-X's reusable license is unresolved,

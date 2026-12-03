@@ -3,12 +3,15 @@ import pytest
 from scripts.pretrained_reuse.audit_librispeech_train_choice_bias import (
     _expected_top_rule,
     audit_rows,
+    exact_length_candidate_coverage,
 )
 
 
 def _row(sample_id, target_index, options):
     return {
         "sample_id": sample_id,
+        "speaker_id": f"speaker-{sample_id}",
+        "chapter_id": f"chapter-{sample_id}",
         "target_index": target_index,
         "target_text": options[target_index],
         "options_by_condition": {
@@ -46,3 +49,26 @@ def test_audit_rejects_duplicate_sample_ids():
     row = _row("duplicate", 0, ["TARGET", "OTHER", "THIRD", "FOURTH"])
     with pytest.raises(ValueError, match="malformed or duplicate"):
         audit_rows([row, row])
+
+
+def test_exact_length_candidate_coverage_requires_distinct_source_groups():
+    rows = [
+        {"sample_id": "a", "speaker_id": "s1", "chapter_id": "c1", "target_text": "THE RED BIRD"},
+        {"sample_id": "b", "speaker_id": "s2", "chapter_id": "c2", "target_text": "THE BLUE BIRD"},
+        {"sample_id": "c", "speaker_id": "s3", "chapter_id": "c3", "target_text": "THE GREEN BIRD"},
+        {"sample_id": "d", "speaker_id": "s4", "chapter_id": "c4", "target_text": "THE SMALL BIRD"},
+    ]
+    result = exact_length_candidate_coverage(rows)
+    assert result["targets_with_at_least_three_eligible_distractors"] == 4
+    assert result["coverage"] == 1.0
+
+
+def test_exact_length_candidate_coverage_excludes_same_speaker():
+    rows = [
+        {"sample_id": "a", "speaker_id": "s1", "chapter_id": "c1", "target_text": "THE RED BIRD"},
+        {"sample_id": "b", "speaker_id": "s1", "chapter_id": "c2", "target_text": "THE BLUE BIRD"},
+        {"sample_id": "c", "speaker_id": "s1", "chapter_id": "c3", "target_text": "THE GREEN BIRD"},
+        {"sample_id": "d", "speaker_id": "s1", "chapter_id": "c4", "target_text": "THE SMALL BIRD"},
+    ]
+    result = exact_length_candidate_coverage(rows)
+    assert result["targets_with_at_least_three_eligible_distractors"] == 0
