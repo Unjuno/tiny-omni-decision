@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "IN_PROGRESS_PREFIX_METADATA_COVERAGE_ONLY",
+  "snapshot_utc": "2026-12-03T17:53:30.775488+00:00",
+  "acquisition_attempt": "bsd35kcs-audio-allowlisted-train-20261203-attempt-08",
+  "processed_examples": 19756,
+  "completed_media_rows": 19691,
+  "duration_exclusions": 65,
+  "selected_examples": 28590,
+  "last_processed_sound_id": "830040",
+  "run_metadata_sha256": "c4ea20e37d2d4b610e234307a19b15773f9c2ef55a8e12cbc67dd38709e1b8d6",
+  "media_manifest_sha256": "9b896d87cdea286e1ba18ad792d0cf909d79dcd9d41afd85c822ddbf97ff9305",
+  "stable_snapshot": true,
+  "observed_class_count": 23,
+  "class_rows_min_median_max": [
+    25,
+    655,
+    3424
+  ],
+  "unique_uploaders": 1516,
+  "largest_uploader_rows": 2986,
+  "top_10_uploader_rows": 10663,
+  "top_10_uploader_share": 0.541516,
+  "unique_uploaders_per_class_min_median_max": [
+    13,
+    97,
+    363
+  ],
+  "declared_duplicate_hash_groups": 12,
+  "declared_duplicate_excess_rows": 12,
+  "declared_cross_class_duplicate_groups": 2,
+  "declared_cross_uploader_duplicate_groups": 1,
+  "media_hash_verification": "NOT_RUN",
+  "media_files_verified": 0,
+  "media_bytes_verified": 0,
+  "audio_payload_opened": false,
+  "labels_human_verified": false,
+  "fit_admission": false,
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false
+}
