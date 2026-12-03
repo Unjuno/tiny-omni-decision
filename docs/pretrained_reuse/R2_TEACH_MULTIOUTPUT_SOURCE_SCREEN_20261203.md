@@ -42,11 +42,22 @@ downloaded or opened; no fitting, evaluation, or GPU use occurred.
 
 Publisher documentation describes 3,000+ human-human household-task dialogues,
 EDH/TfD interaction/action records, precomputed `images_and_states`, and 39.5K
-dialog-act annotated utterances. The dialog-act paper reports expert English
-annotators and a Cohen's kappa of 0.87 on a 235-utterance / 17-dialog subset;
-that is encouraging but does not certify all labels or rare-class support.
-Role imbalance, rare acts, simulator-template shortcuts, and repeated floorplan
-or task-template leakage remain to be measured on training data.
+dialog-act annotated utterances. The primary dialog-act paper reports expert
+English annotators and Cohen's kappa 0.87 on only a 235-utterance / 17-dialog
+double-annotated subset; this is useful but does not certify the entire corpus
+or rare labels. The published class histogram is highly imbalanced: `Instruction`
+has 11,019 utterances while `FeedbackNegative` has 46 (about 239:1); the next
+largest classes include `Acknowledge` (7,421) and `InfoObjectLocAndOD` (6,946).
+Seven percent of utterances were segmented into multiple dialog-act spans.
+Speaker role is strongly predictive: 99.4% of `Instruction` labels are by the
+Commander, while 99.7% of `ReqForObjLocAndOD` labels are by the Follower. This
+makes speaker-only and dialogue-history-only baselines mandatory for any
+auxiliary-head claim. The paper reports dialog-act use improving EDH task
+success by up to two points in its own benchmark; this motivates a narrow,
+reproducible test, but is neither a result for our architecture nor evidence of
+general multimodal quality. Action/argument support, simulator-template
+shortcuts, and repeated floorplan or task-template leakage remain unmeasured on
+the exact candidate data.
 
 ## Group and split evidence
 
@@ -69,8 +80,11 @@ an actual observation/action boundary, preserving TEACh's structured action
 arguments rather than collapsing them into a misleading single class. The
 auxiliary dialog-act loss is justified only if its labels can be aligned to the
 same history boundary without using future turns. Both targets need train-only
-support, majority/temporal baselines, and held-out game-group evaluation before
-they can be admitted.
+support, majority/role/history-only baselines, explicit long-tail reporting,
+and held-out game-group evaluation before they can be admitted. The multi-act
+spans must be handled without silently converting a multi-label annotation to
+a single class; either choose an upstream-valid prediction unit or retain a
+proper multilabel target and metric.
 
 TEACh's official benchmark models predict action sequences in a simulator; this
 project's supplied-option probability API is not automatically equivalent. A
