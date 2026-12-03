@@ -58,3 +58,16 @@ BSD35k-CS remains **NOT ADMITTED FOR FITTING**. The acquisition is incomplete;
 full file integrity and source-identity closure, duplicate adjudication, and
 independent human review of creator-selected labels remain open. Do not use
 the larger prefix as evidence that those gates pass.
+
+## Follow-up live snapshot — 2026-12-03 12:11 JST
+
+A second read-only, hash-consistent snapshot was taken while PID 1644 remained
+live. It reached 12,190/28,590 completed media rows (42.64%), 12,212 processed
+examples, 944 uploaders, and 23 classes. Top-ten uploader share was 62.39%;
+minimum class support remained 11 rows/eight uploaders. Five declared duplicate
+groups remained, including two cross-class groups. This confirms continued
+acquisition, but does not resolve the class-support or uploader-concentration
+risks. The exact audit is outside Git at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-prefix-check-20261203-attempt-13\prefix-audit.json`
+(SHA-256 `4f1d97f0970087413d6e2ec39d7744f2ae35b3e959457c7b29d6fa025c582051`).
+Audio files were not opened or rehashed, and no labels were human-reviewed.
