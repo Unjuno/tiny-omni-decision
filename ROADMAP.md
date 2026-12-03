@@ -3202,6 +3202,8 @@ these limits remain explicit in `docs/pretrained_reuse/R2_STARSS23_SPLITS_202610
 
 **Exit:** a reproducible, measured A baseline that meets stated functional requirements; otherwise diagnose missing features/labels before spending on new backbone training.
 
+**2026-12-03 R2 multi-output source screen:** EgoCom is a task-fit lead for a narrowly scoped audiovisual turn-taking Decision with optional speech-onset/transcript auxiliary losses, but remains `REVIEW_NOT_ADMITTED_FOR_FITTING`: the official release describes 39 conversations / 34 speakers, data-specific training rights and participant-consent scope are unclear, and conversation/speaker split integrity is unverified. Existing RoboCasa evidence also shows that distinct output losses did not consistently improve the primary action task and one pooled label was shortcut-prone. No archive, media, transcript, split metadata, or weights were accessed. Do not add branches or fit until the source passes group/label/rights gates. See `docs/pretrained_reuse/R2_EGOCOM_MULTIOUTPUT_SOURCE_SCREEN_20261203.md`.
+
 ### R3 — Shared video backbone + modality Lenses B (**only if A has a measurable inefficiency**)
 
 - [ ] Audit exact backbone compatibility for any pretrained Lens; first reproduce the published Lens-with-original-backbone behavior.

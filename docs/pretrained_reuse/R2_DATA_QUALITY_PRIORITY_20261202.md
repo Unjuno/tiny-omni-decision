@@ -143,3 +143,7 @@ gates above are demonstrated from pinned source metadata and split-level counts.
 
 No new source passed that gate in this update. The overall Omni objective and
 the four-modality quality target remain open.
+
+## 2026-12-03 follow-up — EgoCom multi-output candidate
+
+EgoCom is a strong task-fit lead for a narrow AV turn-taking / next-speaker Decision with optional speech-onset or transcript auxiliary objectives, but is `REVIEW_NOT_ADMITTED_FOR_FITTING`: 39 conversations / 34 speakers are below the provisional independent-group gate, the published split has not been verified as conversation/speaker disjoint, and the data-specific license and participant-consent scope remain ambiguous. No archive, media, transcript, split metadata, or weights were accessed. A small output-branch study is not justified until those data gates clear. Full pinning, proposed controls, and the evidence-based multi-output interpretation are in [the source screen](R2_EGOCOM_MULTIOUTPUT_SOURCE_SCREEN_20261203.md).
