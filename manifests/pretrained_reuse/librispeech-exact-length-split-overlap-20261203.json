@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "audit_id": "librispeech-exact-length-split-overlap-20261203",
+  "source_worktree_branch": "codex/r2-cremad-source-screen-20261203",
+  "inputs": {
+    "train": {
+      "filename": "train.jsonl",
+      "sha256": "e1c068a77d89f40b028954a3f5fc0bc340273a2cc1b011bd6b86d556c2a19164",
+      "rows": 13902
+    },
+    "validation": {
+      "filename": "validation.jsonl",
+      "sha256": "275216551a02203bc9159ebd2cc1046d7a0160203ee66c17f36ed6e6f146838c",
+      "rows": 3467
+    }
+  },
+  "audit": {
+    "code": "scripts/pretrained_reuse/audit_librispeech_exact_length_split_overlap.py",
+    "code_sha256": "dcc29942812ac085e3eb3ebad45046cc4d3a9a7490988be981797b4ef63bed7b",
+    "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/librispeech-exact-length-split-overlap-20261203-attempt-01/report.json",
+    "output_sha256": "18c4561ed05952fd1d1e65490c50a2cd6f9be855b531692293daab06dd5d0fbd",
+    "normalization": "NFKC, casefold, punctuation-to-space, whitespace collapse",
+    "condition": "exact_wordcount_hard",
+    "status": "PASS_EXACT_ID_AND_NORMALIZED_TEXT_SPLIT_OVERLAP"
+  },
+  "cross_split_overlap_counts": {
+    "sample_id": 0,
+    "audio_asset_id": 0,
+    "speaker_id": 0,
+    "chapter_id": 0,
+    "normalized_target_transcript": 0,
+    "normalized_all_option_text": 0,
+    "train_target_in_validation_options": 0,
+    "validation_target_in_train_options": 0,
+    "exact_hard_distractor_source_id": 0
+  },
+  "within_split_donor_reuse": {
+    "train_reused_donor_ids": 8133,
+    "train_maximum_reuse": 39,
+    "validation_reused_donor_ids": 2134,
+    "validation_maximum_reuse": 28,
+    "connected_components": {
+      "train": 52,
+      "validation": 48
+    }
+  },
+  "limitations": {
+    "validation_already_exposed": true,
+    "audio_opened": false,
+    "near_duplicate_check": "NOT_PERFORMED",
+    "sealed_audit_opened": false,
+    "model_or_features_loaded": false,
+    "fit_admission": false
+  }
+}
