@@ -21,3 +21,7 @@ The fold audit operates on the **full selected metadata candidate before payload
 - `tests/test_audit_bsd35kcs_metadata.py`: 8 passed (temporary test files on D: because C: had zero free bytes).
 
 The exact machine-readable result is preserved in [`bsd35kcs-metadata-fold-support-20261204-attempt01.json`](../../manifests/pretrained_reuse/bsd35kcs-metadata-fold-support-20261204-attempt01.json).
+
+## Training-input integration check
+
+At follow-up source commit `9ff60e68f9599590c4fd674a27018fdf22ea2f2d`, a repository search for `bsd35k`, `media-manifest.jsonl`, and `metadata_shortcut_fields` found no matches under `src/` or `configs/`. The matching scripts under `scripts/pretrained_reuse/` are acquisition, metadata/content audit, validation, and blinded-review utilities; there is no current BSD35k-CS fitting consumer in the checked training code. Therefore the metadata shortcut fields are not presently wired into a model input path, but neither is this audio corpus integrated into Path A training. Any future integration must explicitly use audio-derived inputs and the reviewed task labels, not publisher title/tags/description as convenient substitutes.
