@@ -29,6 +29,10 @@ downloaded or opened; no fitting, evaluation, or GPU use occurred.
   `B8DAD37950E855A2E54B5B92B0F347C7BA15232A6BD3526D20821CE7EDBEC0ED`.
 - Pinned action-schema code SHA-256:
   `E33BE6582DC036F61084FAACA047624BC279ED2B77E5A57B33016261F016BC73`.
+- Pinned internal action-index mapping SHA-256:
+  `EDCE3071139C9420A846F7EDDB6D1CCC207916097771C03AC726A1DA65B4730C`.
+- Pinned inference action list SHA-256:
+  `EB45B77F5ED65A766814D2F57449614A70AD2452CC879B062277131651131891`.
 - The publisher assigns non-image data to CDLA-Sharing 1.0 and images generated
   with AI2-THOR to Apache 2.0. CDLA-Sharing permits computational use; its data
   publication conditions require preserving attribution and the license, while
@@ -85,6 +89,22 @@ and held-out game-group evaluation before they can be admitted. The multi-act
 spans must be handled without silently converting a multi-label annotation to
 a single class; either choose an upstream-valid prediction unit or retain a
 proper multilabel target and metric.
+
+The pinned source action index defines 36 internal action IDs, while the
+inference wrapper's agent action list has 17 names. Several actions require
+structured arguments: object interactions carry click coordinates and an
+object ID, map goals carry start/end coordinates, progress checks carry a
+query, and keyboard actions carry utterance text. Therefore the faithful
+product-shaped output is conditional structured JSON (action kind plus
+arguments), not merely a 17-way softmax. The source does not provide a
+validated set of alternative candidate actions at each observation. A
+synthetic negative-option set would need its own validity audit; otherwise
+four-choice accuracy could reward impossible or nonsensical distractors.
+Action-kind CE, argument selection/regression, and auxiliary dialog-act loss
+are plausible distinct heads only after exact state/time alignment and
+candidate validity are verified. This dataset therefore tests embodied
+structured Decision more directly than generic option scoring, but it is not
+automatically a benchmark for the project's supplied-option JSON contract.
 
 TEACh's official benchmark models predict action sequences in a simulator; this
 project's supplied-option probability API is not automatically equivalent. A

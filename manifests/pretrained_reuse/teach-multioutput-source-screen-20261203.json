@@ -12,7 +12,9 @@
     "data_license_sha256": "1940AEBD6113C5CFE46BB40EB19A14752F745D98DE1C34A7F726D0A8839D8886",
     "image_license_sha256": "A8C70AE7F1619243D129015F417D37D5E0B632B7E41A808C847F84A2E5B32AF7",
     "download_code_sha256": "B8DAD37950E855A2E54B5B92B0F347C7BA15232A6BD3526D20821CE7EDBEC0ED",
-    "action_schema_code_sha256": "E33BE6582DC036F61084FAACA047624BC279ED2B77E5A57B33016261F016BC73"
+    "action_schema_code_sha256": "E33BE6582DC036F61084FAACA047624BC279ED2B77E5A57B33016261F016BC73",
+    "action_index_mapping_sha256": "EDCE3071139C9420A846F7EDDB6D1CCC207916097771C03AC726A1DA65B4730C",
+    "inference_action_list_sha256": "EB45B77F5ED65A766814D2F57449614A70AD2452CC879B062277131651131891"
   },
   "validation_metadata": {
     "divided_val_seen_games": 83,
@@ -32,6 +34,13 @@
   },
   "modalities": ["text", "simulated vision", "action/state"],
   "candidate_task": "dialogue-and-visual-state conditioned structured action choice with auxiliary dialog-act prediction",
+  "action_schema": {
+    "internal_action_ids": 36,
+    "inference_agent_action_names": 17,
+    "structured_arguments_present": ["object_id", "screen_xy", "map_start_end_xy", "query", "utterance_text"],
+    "candidate_action_set_provided_per_observation": false,
+    "single_softmax_sufficient": false
+  },
   "archive_sizes": "UNKNOWN; anonymous S3 HEAD returned 403 Forbidden",
   "disposition": "CANDIDATE_FOR_NARROW_TEXT_VISION_ACTION_PILOT_NOT_ADMITTED_FOR_FITTING",
   "gates": {
