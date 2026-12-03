@@ -1,0 +1,48 @@
+{
+  "format": "inat_paired_cc0_metadata_screen_receipt_v1",
+  "status": "SCREEN_ONLY_NOT_ADMITTED",
+  "retrieved_at_utc": "2026-12-03T20:57:51.169216Z",
+  "source_api": "https://api.inaturalist.org/v1/observations",
+  "query_filters": {
+    "quality_grade": "research",
+    "photos": true,
+    "sounds": true,
+    "license": "cc0",
+    "photo_license": "cc0",
+    "sound_license": "cc0",
+    "order_by": "id",
+    "order": "asc",
+    "per_page": 200
+  },
+  "seed": 17,
+  "split_rule": "Global observer-group SHA-256 80/20 threshold; one record per observer per species; deterministic hash tie-break.",
+  "selection_rule": "Eight highest-count taxa from metadata-only count screen outside the previously used eight-species cohort; fixed before model metrics.",
+  "taxa": [
+    {"id": 9744, "name": "Agelaius phoeniceus", "api_count": 90, "train": 41, "validation": 9, "api_response_sha256": "4b1562a49d378931514c9751ebdc9b05ea62170850a0c2ed7acfcefa67cd6acc"},
+    {"id": 8021, "name": "Corvus brachyrhynchos", "api_count": 71, "train": 27, "validation": 9, "api_response_sha256": "32fade6d224c81a040958c0130db64488143434b02deb7faf39af61e63422b13"},
+    {"id": 14850, "name": "Sturnus vulgaris", "api_count": 61, "train": 30, "validation": 8, "api_response_sha256": "43592070339bccd5f4f97dcd90474833542109e503d0e61a8cc94d247778ba85"},
+    {"id": 8001, "name": "Corvus ossifragus", "api_count": 54, "train": 20, "validation": 5, "api_response_sha256": "f1d1fac441b3239c2546afb8d8c34a5d211d4f0c799c43e82ff913ec352e54e7"},
+    {"id": 9100, "name": "Melospiza melodia", "api_count": 50, "train": 22, "validation": 7, "api_response_sha256": "c90c3b47afd90454c0a5da01edccca671ae07778354ea38e27f34921e4694838"},
+    {"id": 8010, "name": "Corvus corax", "api_count": 46, "train": 25, "validation": 6, "api_response_sha256": "a13a38a91027efe220f417ace90dbf84bb08efa9001c3636001d20645effdfb0"},
+    {"id": 41, "name": "Grus grus", "api_count": 44, "train": 11, "validation": 2, "api_response_sha256": "465eec4b1a7070a0b34f850cf9ee2558273faaa8d0629b06b762060a2333829f"},
+    {"id": 14886, "name": "Mimus polyglottos", "api_count": 44, "train": 25, "validation": 5, "api_response_sha256": "96bf04dfad77bff62d2d2e3de245799cda6e83a8f6e543906edbce38b820736e"}
+  ],
+  "candidate_count": {"total": 252, "train": 201, "validation": 51},
+  "cross_split_overlap": {"observation_id": 0, "photo_id": 0, "sound_id": 0, "observer_group_sha256": 0},
+  "known_exposure_scan": {"jsonl_files": 68, "complete": false, "known_identities": {"observation_id": 15076, "photo_id": 15076, "sound_id": 109}},
+  "manifest_sha256": {
+    "train": "3cd061bab344baab72f123782cb39f660ce2b23f114098783ebfaf4af114c601",
+    "validation": "3f13ccffb156307c67fc1f750b3a69b04b8a4113a1e024697371d7d011b5c426"
+  },
+  "screen_script_sha256": "30eaf102af17745697d7d152d89116e332a23629bd57431ee6210dcdbc059e60",
+  "media_downloaded_or_inspected": false,
+  "model_fit_or_evaluation": false,
+  "fit_admitted": false,
+  "open_gates": [
+    "adequate per-class independent-group support",
+    "blinded human verification of photo/audio taxon correspondence",
+    "complete historical exposure audit",
+    "per-media content and hash verification after rights review",
+    "task-faithful frozen supplied-option Decision evaluation"
+  ]
+}

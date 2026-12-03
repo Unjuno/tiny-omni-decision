@@ -23,7 +23,7 @@ USER_AGENT = "tiny-omni-decision-research-preflight/1.0"
 MAX_MEDIA_BYTES = 8 * 1024 * 1024
 MAX_IMAGE_PIXELS = 20_000_000
 ACCEPTED_MEDIA_TYPES = {"image/jpeg", "image/png"}
-PHOTO_PATH = re.compile(r"^/photos/(\d+)/square\.(?:jpg|jpeg|png)$")
+PHOTO_PATH = re.compile(r"^/photos/(\d+)/square\.(?:jpg|jpeg|png)$", re.IGNORECASE)
 
 
 def sha256_bytes(value: bytes) -> str:

@@ -140,3 +140,10 @@ def test_png_response_is_normalized_and_saved(monkeypatch, tmp_path):
     assert result["decoded_format"] == "PNG"
     assert result["exif_stripped"] is True
     assert (tmp_path / "train" / "1234.png").is_file()
+
+def test_medium_url_preserves_uppercase_jpg_suffix():
+    row = _row("train", "obs-1", "1234", "group-a")
+    row["photo_url"] = (
+        "https://inaturalist-open-data.s3.amazonaws.com/photos/1234/square.JPG"
+    )
+    assert medium_url(row).endswith("/photos/1234/medium.JPG")
