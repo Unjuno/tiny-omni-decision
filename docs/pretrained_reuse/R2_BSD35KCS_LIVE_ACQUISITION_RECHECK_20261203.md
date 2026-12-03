@@ -29,6 +29,26 @@ It read only metadata and the manifest; it did not hash or decode the audio.
 The metadata is mutable and the run remains active, so this is a point-in-time
 receipt, not a terminal acquisition manifest.
 
+## Follow-up snapshot — 2026-12-03 13:55 JST
+
+PID 1644 was still active. A second stable, hash-matched metadata snapshot
+reached **13,122 / 28,590 completed rows** (45.90%), with 42 duration
+exclusions. It covered the same 23 classes, 1,010 uploaders, class row support
+of 13 / 571 / 2,521 min / median / max, and class uploader support of 8 / 61 /
+215. The top ten uploaders accounted for 60.94% of the prefix. Six duplicate
+hash groups remain declared, including two cross-class groups and one
+cross-uploader group. Compared with 13:36, the prefix added 324 completed rows
+and 22 uploaders; minimum class uploader support did not change.
+
+The external snapshot is
+`D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bsd35kcs-prefix-current-recheck-20261203-1355JST\\prefix-audit.json`
+(SHA-256 `410babf3868bb871b1f4e5d456147192abdde97c0535489feb7fc9f2136d0500`).
+PID 1644 remained alive at the next read. All four blinded review/adjudication
+worksheets were still unanswered: 0/453 judgments from each label reviewer
+and 0/8 duplicate judgments from each duplicate reviewer. The audit read the
+stable run metadata and manifest only; it did not open or hash media. The
+source remains not admitted for fitting.
+
 ## Data-quality gate remains closed
 
 The separate blind label-review package contains 453 examples for each of two
