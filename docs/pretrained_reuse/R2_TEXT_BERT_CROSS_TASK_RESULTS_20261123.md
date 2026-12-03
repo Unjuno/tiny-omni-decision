@@ -81,6 +81,35 @@ end-to-end package runtime benchmarks.
 The BERT run's source-code commit is `4476fe1abceaa993c82200301fd2658393db728e`;
 the Ruri run's source-code commit is `6791a5003e6deaa6fb2458bcb3aa1f58dc52ef33`.
 
+### Data provenance and label-consistency follow-up — 2026-12-04
+
+The pinned split receipt and executed split-builder source were rechecked after
+reviewing the importance of data quality. The input is JGLUE
+`v1.1.0` (`6791a5003e6deaa6fb2458bcb3aa1f58dc52ef33`, CC-BY-SA-4.0): its
+publisher `train` file has 8,939 rows and `valid` file has 1,119 rows. The
+development protocol combines those 10,058 rows, groups normalized question
+text, and assigns 20% of question groups to validation with seed 17. The
+split-builder is commit `b26df3ee26d448cbe30a0031366cb6980ac6ee7a` (script
+SHA-256 `b77d5b3f5783ef7ea3359add9fd27e0ef18bc51b2f93f85f2616aec39d872d06`); the
+resulting train/validation files match the manifest hashes above and have zero
+normalized-question-group overlap. The pinned release contains no separate
+official test file. Therefore the reported 70.96% BERT and 50.70% Ruri scores
+are results on a custom development split, not official validation/test
+results or an independent generalization estimate. The original metrics are
+retained unchanged.
+
+A read-only audit of the saved grouped rows found repeated normalized question
+groups with different normalized correct-answer text: 57 groups / 146 rows in
+train and 12 groups / 24 rows in validation. Across both splits this matches
+the 69 conflicting-answer groups already counted in the split receipt. These
+groups were retained by the original protocol; the audit does not establish
+which answer is correct and does not silently remove them. It flags
+question-level label ambiguity as a dataset limitation that can affect both
+learning and the validation-selected metrics. Before a future JCommonsenseQA
+experiment, freeze an ambiguity/adjudication policy and report metrics on the
+full cohort plus any predeclared ambiguity strata. Do not use this exposed
+split to retune either checkpoint.
+
 ## Three-way Japanese NLI probe (existing artifact audit)
 
 A third, already-completed frozen-encoder probe was present in the local
