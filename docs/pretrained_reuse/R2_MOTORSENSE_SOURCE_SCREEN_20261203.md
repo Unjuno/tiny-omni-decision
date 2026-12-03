@@ -10,7 +10,7 @@
 - Dataset card: [`edessa/motorsense`](https://huggingface.co/datasets/edessa/motorsense), reviewed 2026-12-03; card license field is `other`.
 - Publisher project page: [UMD MotorSense](https://www.cs.umd.edu/~edessale/motorsense/).
 - Paper: [arXiv:2610.41127v1](https://arxiv.org/abs/2610.41127), submitted 2026-10-30. The arXiv page's CC0 label applies to the paper/article, not by itself to the dataset or checkpoint.
-- Reviewed author files: repository `README.md`, `LICENSE`, and `docs/DATA.md` at the pinned repository revision as surfaced by the official repository pages.
+- Reviewed author files: [`README.md`](https://github.com/edess442/MotorSense/blob/536180c611834ae81a8dea14716896284057da77/README.md), [`LICENSE`](https://github.com/edess442/MotorSense/blob/536180c611834ae81a8dea14716896284057da77/LICENSE), and [`docs/DATA.md`](https://github.com/edess442/MotorSense/blob/536180c611834ae81a8dea14716896284057da77/docs/DATA.md). The Hugging Face dataset repository README was also retrieved through the official Hub metadata connector; it confirms the `other` license tag but provides no explicit dataset terms.
 
 ## Data and task fit
 
@@ -32,7 +32,7 @@ The authors report frozen-backbone action top-1 of 34.89% on their MotorSense ac
 ## What was checked and not done
 
 - Read public publisher, author repository, dataset-card, and paper pages; resolved the author repository's public `main` ref to the commit above.
-- The public Hugging Face dataset viewer rendered its schema and a small sample of labeled rows; those preview rows were not copied, analyzed, or used. No dataset files, media, raw signals, model weights, or checkpoints were downloaded.
+- The public Hugging Face dataset viewer rendered its schema and a small sample of labeled rows; those preview rows were not copied, analyzed, or used. Its repository README was retrieved to check the license metadata. No dataset files, media, raw signals, model weights, or checkpoints were downloaded.
 - No training, evaluation, feature extraction, GPU, paid compute, or changes to existing runs/artifacts occurred.
 
 ## Re-entry gates

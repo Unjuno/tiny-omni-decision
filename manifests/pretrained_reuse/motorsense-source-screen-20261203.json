@@ -13,6 +13,7 @@
     },
     "dataset": {
       "url": "https://huggingface.co/datasets/edessa/motorsense",
+      "hub_readme_retrieved": true,
       "card_license_field": "other",
       "explicit_dataset_terms_reviewed": false,
       "publisher_reported_terms": "research-use terms stated in paper appendix and alongside release; exact terms were not exposed in reviewed metadata"
@@ -62,6 +63,7 @@
   },
   "access_boundary": {
     "public_pages_read": true,
+    "dataset_hub_readme_retrieved": true,
     "public_viewer_sample_rows_rendered": true,
     "viewer_rows_copied_or_analyzed": false,
     "dataset_metadata_downloaded": false,
