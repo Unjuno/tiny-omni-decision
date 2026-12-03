@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "experiment": "pacs_av_source_screen",
+  "observed_at": "2026-12-03",
+  "source": {
+    "repository": "samuelyu2002/PACS",
+    "revision": "cca89114f8121f69130c71b2926225a3e9f6d36b",
+    "commit_date": "2022-12-20T07:29:07Z",
+    "code_license": "MIT",
+    "dataset_license": "UNKNOWN",
+    "publisher_use_restriction": "research-only; do not train systems deployed in the real world",
+    "underlying_media": "YouTube videos; authors state copyright belongs to YouTube channels",
+    "task": "binary candidate choice from natural-language physical commonsense question and two audio-video object clips",
+    "publisher_reported": {
+      "objects": 1526,
+      "questions": 13400,
+      "train_instances": 11044,
+      "validation_instances": 1192,
+      "test_instances": 1164,
+      "human_accuracy_with_audio": 0.963,
+      "human_accuracy_without_audio": 0.905,
+      "best_listed_model_accuracy_with_audio": 0.701,
+      "best_listed_model_accuracy_without_audio": 0.684
+    }
+  },
+  "metadata_only_files": [
+    {
+      "path": "README.md",
+      "bytes": 3677,
+      "sha256": "BFF63B7651F85D2BC05CA877BB1DA6A19CD66FCDEC20805866074409AD8C1F6A"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1066,
+      "sha256": "151002C4275673B8F4B7AB35B31424D43D852B516D1ED3FB3298E7ACA369AE54"
+    },
+    {
+      "path": "dataset/scripts/download.py",
+      "bytes": 2425,
+      "sha256": "828181E012217AFB89908DE2637C18F4F0DB0638D7B5FE2DAF7691837E8C4C98"
+    }
+  ],
+  "external_metadata_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/pacs-source-screen-20261203-attempt-01",
+  "annotation_json_opened": false,
+  "train_validation_test_rows_opened": false,
+  "test_labels_opened": false,
+  "media_accessed": false,
+  "access_or_license_accepted": false,
+  "model_or_gpu_used": false,
+  "training_or_inference_run": false,
+  "sealed_evaluation_accessed": false,
+  "disposition": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT_OR_SELECTION"
+}
