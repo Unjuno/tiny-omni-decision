@@ -71,3 +71,18 @@ risks. The exact audit is outside Git at
 `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-prefix-check-20261203-attempt-13\prefix-audit.json`
 (SHA-256 `4f1d97f0970087413d6e2ec39d7744f2ae35b3e959457c7b29d6fa025c582051`).
 Audio files were not opened or rehashed, and no labels were human-reviewed.
+
+## Follow-up live snapshot — 2026-12-03 12:20 JST
+
+The acquisition was still live at this read-only, hash-consistent metadata
+snapshot: 12,254/28,590 completed rows (42.86%), 22 duration exclusions, and
+12,276 processed examples. It contained 946 uploader IDs; top-ten uploader
+share was 62.46%; minimum class support remained 11 rows/eight uploaders. The
+manifest declared six exact-hash duplicate groups (two cross-class), up from
+five in the earlier paired snapshots. This calls for explicit duplicate
+adjudication; it is not independently verified media-integrity evidence. The
+machine audit is outside Git at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-prefix-check-20261203-attempt-14\prefix-audit.json`
+(SHA-256 `508a2b23ab2f6aa5b0f27d5e31dab986bcf4ba96b1dc575d472c9e074052daa3`).
+The audit did not open or rehash audio. BSD35k-CS remains not admitted for
+fitting.

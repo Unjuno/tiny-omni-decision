@@ -61,7 +61,7 @@
     "paired_snapshot_hashes": false
   },
   "follow_up_snapshot_1211_jst": {
-    "snapshot_utc": "2026-12-03T03:11:45.566436+00:00",
+    "snapshot_utc": "2026-12-03T12:11:45.566436+09:00",
     "machine_audit_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-prefix-check-20261203-attempt-13/prefix-audit.json",
     "machine_audit_sha256": "4f1d97f0970087413d6e2ec39d7744f2ae35b3e959457c7b29d6fa025c582051",
     "completed_media_rows": 12190,
@@ -76,6 +76,28 @@
     "top_ten_uploader_share": 0.623872,
     "declared_duplicate_hash_groups": 5,
     "class_and_uploader_minimum_unchanged": true,
+    "metadata_pair_stable": true,
+    "media_payload_hash_verification": "NOT_RUN",
+    "human_label_review_complete": false,
+    "fit_admission": false,
+    "process_live": true
+  },
+  "follow_up_snapshot_1220_jst": {
+    "snapshot_utc": "2026-12-03T03:20:36.386113+00:00",
+    "machine_audit_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-prefix-check-20261203-attempt-14/prefix-audit.json",
+    "machine_audit_sha256": "508a2b23ab2f6aa5b0f27d5e31dab986bcf4ba96b1dc575d472c9e074052daa3",
+    "completed_media_rows": 12254,
+    "processed_examples": 12276,
+    "selected_examples": 28590,
+    "unique_uploaders": 946,
+    "top_ten_uploader_share": 0.624612,
+    "class_rows_min_median_max": [
+      11,
+      509,
+      2306
+    ],
+    "declared_duplicate_hash_groups": 6,
+    "declared_cross_class_duplicate_groups": 2,
     "metadata_pair_stable": true,
     "media_payload_hash_verification": "NOT_RUN",
     "human_label_review_complete": false,
