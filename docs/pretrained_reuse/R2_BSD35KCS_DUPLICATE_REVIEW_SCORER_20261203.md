@@ -1,5 +1,18 @@
 # BSD35k-CS duplicate-review scoring gate — 2026-12-03
 
+## Superseding metadata-blinding notice — 2026-12-03
+
+The original attempt-01 WAVs were later found to contain descriptive RIFF
+metadata. Preserve that package, but do not send it to reviewers. The scorer is
+now pinned to the sanitized attempt-02 manifest SHA-256
+`6fdbd39ced21c575bc4034278f04e702b869f51848f244592d72e50a5bf6b573`; it
+requires the declared policy that only `fmt `/`data` chunks remain. The new
+restricted key hash is
+`e6ee9430bdcd5818d932e87289560f0e241a8d4e1b4a9446995acb2a34a13798`. All
+eight audio hashes and four duplicate groups remain consistent, and both new
+reviewer sheets are blank. See [metadata leak and sanitization
+report](R2_BSD35KCS_REVIEW_METADATA_LEAK_AND_SANITIZATION_20261203.md).
+
 ## Purpose
 
 The separate eight-row exact-duplicate review package cannot use the existing

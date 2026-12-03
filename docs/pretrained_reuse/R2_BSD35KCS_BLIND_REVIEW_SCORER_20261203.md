@@ -1,5 +1,19 @@
 # BSD35k-CS frozen blind label-review scorer gate — 2026-12-03
 
+## Superseding metadata-blinding notice — 2026-12-03
+
+A later RIFF audit found descriptive metadata in all 453 WAVs in the original
+attempt-01 package. That package is preserved but must not be used for review.
+The scorer now accepts only the metadata-stripped attempt-02 package, whose
+manifest SHA-256 is
+`d9f83e9d463641f8627863c172fab9fc3c950e4088bc791528c11622b92e36fd` and
+restricted-key SHA-256 is
+`29b83e30d286ad4962cf759470f1e55e10c51ce07b6c6c66d10dc6eab78d4036`. The
+attempt-02 audio was verified to contain exactly RIFF `fmt `/`data` chunks.
+Reviewer sheets are still blank. See [metadata leak and sanitization
+report](R2_BSD35KCS_REVIEW_METADATA_LEAK_AND_SANITIZATION_20261203.md) for the
+receipt and exact local output paths.
+
 ## Scope and result
 
 The frozen 457-ID, 23-class sample has a read-only CPU scorer for completed
