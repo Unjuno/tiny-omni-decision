@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "screened_at": "2026-12-04",
+  "publisher": "Fluent.ai",
+  "source_page": "https://fluent.ai/fluent-speech-commands-a-dataset-for-spoken-language-understanding-research/",
+  "page_published": "2020-04-03",
+  "reported_utterances": 30043,
+  "reported_speakers": 97,
+  "reported_intents": 31,
+  "reported_split_speakers": {
+    "train": 77,
+    "validation": 10,
+    "test": 10
+  },
+  "task": "spoken smart-home intent selection from action/object/location slots",
+  "reported_license": "CC BY-NC-ND 4.0",
+  "publisher_use_statement": "academic research only; no commercial purpose",
+  "decision": "NOT_ADMITTED_PRODUCT_DIRECTED_USE",
+  "reasons": [
+    "Publisher terms restrict use to academic research and prohibit commercial purpose.",
+    "Only ten speakers are reported in each held-out split, limiting broad speaker-generalization evidence."
+  ],
+  "archive_revision_or_hash": null,
+  "payload_accessed": false,
+  "account_terms_accepted": false,
+  "model_or_gpu_used": false,
+  "evaluation_or_sealed_audit_data_accessed": false,
+  "prior_repository_screen_found": false
+}
