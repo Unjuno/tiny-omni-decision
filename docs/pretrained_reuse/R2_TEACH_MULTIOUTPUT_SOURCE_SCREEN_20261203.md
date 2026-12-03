@@ -72,8 +72,11 @@ are complete; seen and unseen game IDs and EDH IDs do not overlap. One seen game
 and two unseen games have no listed EDH instance. The four exact list hashes are
 in the companion manifest. These checks do not establish train/validation
 disjointness, person/session disjointness, or independence across shared
-floorplans and task templates. The public benchmark is exposed and cannot be
-called a blind audit.
+floorplans and task templates. The official README explicitly warns that the
+floorplans in `divided_val_unseen` and `divided_test_unseen` are identical. Thus
+using unseen validation for any selection exposes the test environments; test
+performance cannot then be called blind or unseen-floorplan generalization.
+The public benchmark is exposed and cannot be called a blind audit.
 
 ## Why this data is relevant, and what it cannot show
 

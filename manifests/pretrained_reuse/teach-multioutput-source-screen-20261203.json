@@ -27,6 +27,7 @@
     "unseen_edh_parent_games_missing_from_game_list": 0,
     "seen_games_without_listed_edh": 1,
     "unseen_games_without_listed_edh": 2,
+    "divided_unseen_validation_and_test_share_floorplans": true,
     "seen_games_sha256": "F00B28687602B6CEF80F1F8666B6447EC8AF5D9C3A3ECB436E2CCE95096A3610",
     "unseen_games_sha256": "A74D00B2F18EFDEBFA82C14B1F60B166EE8570F6452BA2B9C000B3730400E947",
     "seen_edh_sha256": "D04287E3729E21B88A8EC1F19B0ECF746DB2D6B0AB6DD04EDD0A7D4D170DCEDE",
