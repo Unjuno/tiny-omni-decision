@@ -8,16 +8,8 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import torch
 
 from scripts.pretrained_reuse.audit_librispeech_train_choice_bias import sha256_file
-from scripts.pretrained_reuse.evaluate_librispeech_exact_length_patha import (
-    _load_cache,
-    _load_jsonl,
-)
-from scripts.pretrained_reuse.fleurs_patha_support import metric_summary
-from tiny_omni_decision.audio_runtime import pair_candidate_features
-from tiny_omni_decision.decision import FrozenFeatureCandidateScorer
 
 VALIDATION_SHA256 = "275216551a02203bc9159ebd2cc1046d7a0160203ee66c17f36ed6e6f146838c"
 CHECKPOINT_SHA256 = "24ec19cb7e590d5c0243b1e4885c663356401f0bbf73ca6f0487cace348e5f77"
@@ -84,6 +76,18 @@ def evaluate_audio_alignment(
     text_cache: Path,
     output: Path,
 ) -> dict[str, Any]:
+    # Keep metadata and bootstrap helpers importable in the lightweight CPU CI
+    # environment; model inference still requires the optional ``ml`` extra.
+    import torch
+
+    from scripts.pretrained_reuse.evaluate_librispeech_exact_length_patha import (
+        _load_cache,
+        _load_jsonl,
+    )
+    from scripts.pretrained_reuse.fleurs_patha_support import metric_summary
+    from tiny_omni_decision.audio_runtime import pair_candidate_features
+    from tiny_omni_decision.decision import FrozenFeatureCandidateScorer
+
     if output.exists():
         raise FileExistsError(output)
     if sha256_file(exact_validation) != VALIDATION_SHA256:
