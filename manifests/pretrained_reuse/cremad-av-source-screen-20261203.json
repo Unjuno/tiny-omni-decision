@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "audit_id": "cremad-av-source-screen-20261203",
+  "source": "CheyneyComputerScience/CREMA-D",
+  "source_revision": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+  "revision_date": "2025-03-21",
+  "pinned_files": {
+    "README.md": {
+      "git_blob_sha1": "394e5758ef79b060a53fc5d083a017b552598d84"
+    },
+    "LICENSE.txt": {
+      "git_blob_sha1": "941b7e9eb2ccbc86efb34d5d2f94a1e744d2e56a",
+      "retrieved_text_sha256": "e76747a4efa4b338914bb3f930b5d3d3c3ac15b886bbabf897f6a19731f987f8"
+    }
+  },
+  "declared_licenses": {
+    "database": "ODbL-1.0",
+    "contents": "DbCL-1.0",
+    "commercial_use_declared": true,
+    "model_artifact_distribution_review": "REQUIRED",
+    "license_accepted_or_form_submitted": false
+  },
+  "publisher_claims": {
+    "clips": 7442,
+    "actors": 91,
+    "independent_actor_groups_max": 91,
+    "sentences": 12,
+    "emotions": 6,
+    "intensity_levels": 4,
+    "crowd_raters": 2443,
+    "rating_conditions": ["voice_only", "face_only", "audiovisual"],
+    "clips_with_more_than_seven_ratings_claim": 0.95,
+    "full_git_lfs_clone_size_claim_bytes_approx": 8107790336
+  },
+  "quality_gate": {
+    "group_split_key": "actor_id parsed from publisher filename",
+    "minimum_independent_group_screen": 200,
+    "passes_group_count_screen": false,
+    "human_vote_distributions_available_claim": true,
+    "audio_video_fused_controls_possible": true,
+    "repeated_sentence_control_required": true,
+    "identifiable_face_voice_review_required": true,
+    "product_generalization_supported": false,
+    "fit_admission": false
+  },
+  "access_and_compute": {
+    "payload_downloaded": false,
+    "community_tracking_form_submitted": false,
+    "personal_information_submitted": false,
+    "model_or_gpu_used": false,
+    "evaluation_labels_used": false
+  },
+  "disposition": "RESEARCH_LEAD_NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FITTING"
+}
