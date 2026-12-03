@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "IN_PROGRESS_PREFIX_MEDIA_HASH_VERIFIED_COVERAGE_ONLY",
+  "snapshot_jst": "2026-12-03T16:20:03+09:00",
+  "verification_completed_jst": "2026-12-03T16:22:38+09:00",
+  "acquisition": {
+    "attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+    "process_id": 1644,
+    "process_modified": false,
+    "status_at_snapshot": "IN_PROGRESS",
+    "selected_examples": 28590,
+    "completed_media_rows": 14763,
+    "processed_examples": 14812,
+    "duration_exclusions": 49,
+    "completed_fraction": 0.5163,
+    "last_processed_sound_id": "822775",
+    "run_metadata_sha256": "6d8a0ca5824d488fdaa060685d45f551e2183fa56baf985db8f3583510079a0e",
+    "media_manifest_sha256": "6aedd3f414381356d3809bb5573a02eb1fa2aa86fa09f16b9faeb9bdbbbdf733"
+  },
+  "group_coverage": {
+    "observed_class_count": 23,
+    "class_rows_min_median_max": [16, 594, 2773],
+    "unique_uploaders": 1155,
+    "unique_uploaders_per_class_min_median_max": [10, 68, 248],
+    "top_10_uploader_share": 0.582537,
+    "declared_duplicate_hash_groups": 6,
+    "declared_duplicate_excess_rows": 6,
+    "declared_cross_class_duplicate_groups": 2,
+    "declared_cross_uploader_duplicate_groups": 1
+  },
+  "media_integrity": {
+    "verification": "PASS",
+    "files_verified": 14763,
+    "bytes_verified": 20015666932,
+    "all_sizes_and_sha256_match_manifest": true,
+    "new_rows_since_2026_12_03_1602_jst_verified_prefix": 205
+  },
+  "scope_and_gates": {
+    "labels_human_verified": false,
+    "duplicate_groups_adjudicated": false,
+    "fitting_admission": false,
+    "audio_payload_read_for_hashing_only": true,
+    "dcase_evaluation_media_or_labels_accessed": false,
+    "model_or_gpu_used": false,
+    "sealed_evaluation_accessed": false,
+    "limitations": [
+      "The verified prefix is a point-in-time snapshot; acquisition continued during and after hashing.",
+      "A post-verification metadata check observed 14795 completed rows, so the additional 32 rows are not covered by this receipt.",
+      "Integrity checks do not validate source labels, duplicate judgments, or independent split quality.",
+      "All 6 declared exact-hash duplicate groups remain unresolved, including 2 cross-class groups."
+    ]
+  }
+}
