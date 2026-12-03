@@ -53,6 +53,32 @@ loader applied the exclusion.
 - BSD35k-CS remains unadmitted. No model, feature extraction, GPU, or sealed
   audit was used for this change.
 
+## Pre-acquisition metadata balance diagnostic
+
+The pinned metadata-only audit from attempt 11
+(`bsd35kcs-metadata-audit-20261202-attempt-11-uploader-group-fold/audit.json`,
+SHA-256 `dd4c7b917eebfc182d9a7e1d568171465d919fb7d189a39893df5fe9e8c95dcd`)
+used the BSD35k-CS metadata archive SHA-256
+`b595129c00e65f098bee06aaf442ed454cb30430fadd28461bcdd6628b235a51`. The
+license/class-allowlisted pool has 29,681 records across 23 classes and 2,236
+uploaders. After excluding the reference BSD10k validation uploader
+identities, the selected train-only candidate has 28,590 records and 2,218
+uploaders. Its class counts are long-tailed: `is-w` has 33 candidates,
+`sp-p` has 57, and `fx-o` has 4,353 (`ss-n` has 4,302). A seed-17
+uploader-presence five-fold diagnostic placed 443–444 unique uploaders in
+each fold and had at least one uploader group for every class in every fold.
+This is metadata-only split feasibility, not media integrity or model
+evidence; clip counts per fold were unequal (4,955–6,640), and rare-class
+test support remains small.
+
+This attempt-11 diagnostic predates the frozen reserved-review IDs and exact
+media-identity closure. Do not reuse its fold assignment as the final split.
+After the live acquisition completes, rerun the class/uploader coverage
+diagnostic on the review-excluded, exact-media-deduplicated roster, then
+predeclare which rare classes have enough independent source groups for
+evaluation. Preserve the full class set in training and report unsupported
+evaluation strata explicitly; do not drop rare classes to improve a score.
+
 ## Validation
 
 The new reader verified the real external ID artifacts without opening media:
