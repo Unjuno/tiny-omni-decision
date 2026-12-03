@@ -1,0 +1,68 @@
+{
+  "format": "stairs26_source_screen_v1",
+  "status": "NOT_ADMITTED_FOR_QUALITY_SELECTION",
+  "screened_at_utc": "2026-12-04",
+  "source": {
+    "record_id": 18171005,
+    "doi": "10.5281/zenodo.18171005",
+    "record_url": "https://zenodo.org/records/18171005",
+    "api_url": "https://zenodo.org/api/records/18171005",
+    "dcase_task_url": "https://dcase.community/challenge2026/task-semantic-acoustic-imaging-for-sound-event-localization-and-detection-from-spatial-audio-and-audiovisual-scenes",
+    "published": "2026-04-01",
+    "license": "mit-license",
+    "api_metadata_sha256": "934851d20445ac5f52a954f3bdebe80b2c12f972be06c63aaff3f005f8a9801e"
+  },
+  "publisher_files": [
+    {
+      "file": "32ch_audio_dev.zip",
+      "size_bytes": 25040345245,
+      "publisher_checksum": "md5:6de3a12ddec8d344b4b599b413e4061e"
+    },
+    {
+      "file": "labels_dev.zip",
+      "size_bytes": 3643241017,
+      "publisher_checksum": "md5:2f6f453b62c905a33518adfa0cc809cf"
+    },
+    {
+      "file": "LICENSE",
+      "size_bytes": 1195,
+      "publisher_checksum": "md5:78b83d885f9055bf6e383bba6d7eb596"
+    }
+  ],
+  "task": {
+    "development_recordings": 168,
+    "development_duration_hours_approx": 7.5,
+    "evaluation_recordings": 79,
+    "evaluation_reused_from_starss23": true,
+    "training_recordings_without_360_video": 12,
+    "classes_inherited_from_starss23": 13,
+    "target": "Dense class-aware spatial acoustic energy maps at 10 FPS",
+    "label_provenance": "Maps generated from 32-channel audio via proximal-gradient estimation; frame indices and event classes inherit STARSS23 metadata",
+    "video_in_release": false,
+    "official_task_uses_audio_video_at_inference": true,
+    "direct_option_probability_target": false
+  },
+  "prior_project_exposure": {
+    "source_report": "docs/pretrained_reuse/R2_STARSS23_SPLITS_20261011.md",
+    "paired_recordings_used": 78,
+    "train_recordings": 49,
+    "calibration_recordings": 8,
+    "validation_recordings": 21,
+    "validation_rooms": 2,
+    "validation_exposed": true,
+    "audio_only_accuracy": 0.89969,
+    "joint_av_accuracy": 0.86180,
+    "audio_only_nll": 0.27039,
+    "joint_av_nll": 0.32901
+  },
+  "data_access": {
+    "zenodo_api_metadata_accessed": true,
+    "audio_payload_accessed": false,
+    "video_payload_accessed": false,
+    "label_archive_accessed": false,
+    "model_or_features_used": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false
+  },
+  "decision": "The MIT-licensed source is potentially useful for training-only spatial auxiliary supervision, but it reuses STARSS23 recording identities and exposed development validation; its dense acoustic-map target is not an option-probability Decision target. Do not use it for new architecture selection, quality claims, or a fresh model run without a genuinely independent evaluation cohort."
+}
