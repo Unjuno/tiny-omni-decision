@@ -198,5 +198,52 @@
     "model_or_gpu_used": false,
     "fit_admitted": false,
     "decision": "Design reference only; not usable for this product-directed objective absent a separate written commercial license, and lacks audio."
-  }
+  },
+  "multidialog": {
+    "status": "NOT_ADMITTED_NONCOMMERCIAL_AND_SPEAKER_SUPPORT_LIMITS",
+    "dataset": "IVLLab/MultiDialog",
+    "revision": "49a79605cf7f07c94f5d6f12ebddfed0be5e7986",
+    "revision_last_modified": "2026-11-09T04:13:13Z",
+    "hub_metadata_sha256": "3c47f8f7f53bdea3d9d3b8f5b1723da6f50898df006d3e1ece00e3f83dd1c442",
+    "readme_sha256": "d0a9ae38b9918da374d83709af5e5e6a335f99e520b5986ef8df2e5f2060b6c1",
+    "local_metadata_artifacts": [
+      "D:/CodexArtifacts/multidialog-hf-metadata-20261203.json",
+      "D:/CodexArtifacts/multidialog-readme-20261203.txt"
+    ],
+    "license": "CC BY-NC 4.0",
+    "speaker_count": 12,
+    "partner_pairs": 6,
+    "dialogues": 8733,
+    "utterances": 187859,
+    "reported_hours": 339.71,
+    "modalities": [
+      "audio",
+      "video",
+      "text"
+    ],
+    "targets": [
+      "transcription",
+      "emotion (7 labels)",
+      "multimodal dialogue generation"
+    ],
+    "reported_split_dialogues": {
+      "train": 7011,
+      "valid_freq": 448,
+      "valid_rare": 443,
+      "test_freq": 450,
+      "test_rare": 381
+    },
+    "split_group": "conversation/dialogue",
+    "speaker_disjoint_split_claimed": false,
+    "speaker_id": "inferred from filename suffix per README",
+    "scripts_derived_from": "TopicalChat",
+    "gold_emotion_subset": "actor-level emotion accuracy >40%; not an untouched representative evaluation cohort",
+    "video_repository_separate": true,
+    "video_rights_and_inventory_independently_pinned": false,
+    "test_content_accessed": false,
+    "audio_video_payload_accessed": false,
+    "fit_admitted": false,
+    "decision": "Design/reference only: non-commercial terms are incompatible with product-directed training; 12 speakers/six pairs do not support broad speaker generalization."
+  },
+  "follow_up_review_base_commit": "c417924"
 }

@@ -1,4 +1,4 @@
-# Multi-target data candidate screen: TextVQA, OpenMarcie, and CUHK-X (2026-12-03)
+# Multi-target data candidate screen: TextVQA, OpenMarcie, CUHK-X, and MultiDialog (2026-12-03)
 
 ## Purpose
 
@@ -115,6 +115,31 @@ evaluation.
 
 **Disposition:** `NOT_ADMITTED_NONCOMMERCIAL_DUA_AND_AUDIO_ABSENT`.
 
+## MultiDialog: rich AV/text targets, but non-commercial and few speakers
+
+Pinned the official Hugging Face dataset metadata at revision
+`49a79605cf7f07c94f5d6f12ebddfed0be5e7986` and its README. The source
+describes 8,733 dialogues / 187,859 utterances (about 340 hours), with paired
+audio/video, transcripts, and seven emotion labels. That makes it a useful
+example of how distinct transcript, emotion, and audiovisual tasks can align
+to dialogue context. The README says recordings are actors following scripts
+derived from TopicalChat, and identifies 12 speakers / six partner pairs; this
+is not evidence of broad independent speaker generalization. Its train,
+frequency/rare validation, and frequency/rare test buckets are dialogue-level
+counts; the pinned README does not claim speaker-disjoint partitions, while
+speaker identity is encoded in filenames. It also describes a “gold emotion”
+subset selected by actor-level emotion accuracy, which must not be treated as
+an untouched representative evaluation set.
+
+The pinned Hub metadata and README declare CC BY-NC 4.0. The video files are
+distributed separately from the audio/metadata repository, so their exact
+rights, inventory, and grouping are not independently pinned by this screen.
+This project is product-directed and does not have a commercial grant. No
+video or audio archive, example annotation, or public test content was
+downloaded or opened.
+
+**Disposition:** `NOT_ADMITTED_NONCOMMERCIAL_AND_SPEAKER_SUPPORT_LIMITS`.
+
 ## Decision for the proposed architecture
 
 The branch/loss idea is testable only when each branch has a reliable target
@@ -142,5 +167,6 @@ and duplicate adjudication are complete.
   [`multitask-data-candidate-screen-20261203.json`](../../manifests/pretrained_reuse/multitask-data-candidate-screen-20261203.json).
 - OpenMarcie source references: [official project](https://hymalaidfki.github.io/OpenMarcieCVPR/), [CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_paper.pdf), [supplement](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_supplemental.pdf), [Kaggle data listing](https://www.kaggle.com/datasets/openmarciea/openmarciea-again). The earlier repository screen is linked above for its independently dated Kaggle metadata observation.
 - CUHK-X sources: [pinned official repository](https://github.com/openaiotlab/CUHK-X/tree/515953dea50593cfee620ec8084c3f17a5c3df60), [pinned README](https://github.com/openaiotlab/CUHK-X/blob/515953dea50593cfee620ec8084c3f17a5c3df60/README.md), and [pinned license](https://github.com/openaiotlab/CUHK-X/blob/515953dea50593cfee620ec8084c3f17a5c3df60/LICENSE).
+- MultiDialog sources: [pinned official Hugging Face dataset](https://huggingface.co/datasets/IVLLab/MultiDialog/tree/49a79605cf7f07c94f5d6f12ebddfed0be5e7986), [pinned README](https://huggingface.co/datasets/IVLLab/MultiDialog/blob/49a79605cf7f07c94f5d6f12ebddfed0be5e7986/README.md), and [official project page](https://multidialog.github.io/).
 - TextVQA references: [official dataset](https://textvqa.org/dataset/), [official download page](https://textvqa.org/download/), [Open Images V4 license notice](https://storage.googleapis.com/openimages/web/factsfigures_v4.html), and [Open Images V4 metadata schema](https://storage.googleapis.com/openimages/web/download_v4.html).
 - No training, evaluation, GPU, cloud compute, or paid compute was used.
