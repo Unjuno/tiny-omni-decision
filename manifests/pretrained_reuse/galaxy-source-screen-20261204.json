@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT_OR_QUALITY_SELECTION",
+  "screened_at_local": "2026-12-04T04:48:25+09:00",
+  "source_id": "GALAXY",
+  "paper": {
+    "title": "GALAXY: A Large-Scale Open-Domain Dataset for Multimodal Learning",
+    "venue": "Interspeech 2025",
+    "url": "https://www.isca-archive.org/interspeech_2025/wu25e_interspeech.pdf",
+    "reported_videos": 48214,
+    "reported_hours": 8270,
+    "reported_utterances": 11807029,
+    "reported_domains": 16,
+    "reported_test_utterances": 782,
+    "primary_task": "audiovisual speech recognition",
+    "reported_training_text_quality": "ASR plus filtering, per paper"
+  },
+  "official_repository": {
+    "url": "https://github.com/wyh2000/GALAXY",
+    "lookup_result": "HTTP 404"
+  },
+  "author_associated_hub_metadata": {
+    "repo_id": "Yihan2023/GALAXY",
+    "url": "https://huggingface.co/datasets/Yihan2023/GALAXY",
+    "reported_total_size": "1.43 GB (Hub display; exact bytes not exposed)",
+    "updated": "2025-09-03",
+    "dataset_card_present": false,
+    "license_declared_in_public_page": false,
+    "group_split_evidence": false
+  },
+  "separately_named_evaluation_repository": {
+    "repo_id": "Yihan2023/galaxy_sampled_testset_500",
+    "url": "https://huggingface.co/datasets/Yihan2023/galaxy_sampled_testset_500",
+    "disposition": "evaluation material; not accessed"
+  },
+  "rights_and_provenance": {
+    "video_source_reported_by_paper": "YouTube",
+    "paper_says_yodas_creative_commons_scope": "education domain",
+    "rights_for_other_domains_or_full_release": "UNKNOWN",
+    "third_party_media_rights_verified": false
+  },
+  "data_quality_gates": {
+    "labels_independently_human_verified": false,
+    "exact_train_validation_group_counts": "UNKNOWN",
+    "source_channel_person_ids": "UNKNOWN",
+    "decision_option_labels": false,
+    "modality_necessity_established": false
+  },
+  "actions": {
+    "metadata_and_paper_only": true,
+    "dataset_payload_accessed": false,
+    "test_payload_accessed": false,
+    "license_accepted": false,
+    "authors_contacted": false,
+    "model_run": false,
+    "gpu_used": false
+  },
+  "reason_not_admitted": [
+    "No explicit product-compatible license was found for the exact dataset/media release.",
+    "The paper describes YouTube-sourced media and only explicitly identifies the YODAS Creative Commons scope for the education domain.",
+    "No public split/group evidence sufficient for source-disjoint data selection was established.",
+    "The dataset's demonstrated task is ASR, not calibrated option-based Decision."
+  ],
+  "primary_sources": [
+    "https://www.isca-archive.org/interspeech_2025/wu25e_interspeech.pdf",
+    "https://github.com/wyh2000/GALAXY",
+    "https://huggingface.co/datasets/Yihan2023/GALAXY",
+    "https://huggingface.co/datasets/Yihan2023/galaxy_sampled_testset_500"
+  ]
+}
