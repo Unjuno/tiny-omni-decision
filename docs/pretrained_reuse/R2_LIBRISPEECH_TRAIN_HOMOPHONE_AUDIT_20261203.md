@@ -56,17 +56,18 @@ reaches 26.90% on hard TRAIN choices; all tested simple length heuristics stay
 near 25% on random TRAIN choices. These are descriptive train-set diagnostics
 only and were not used to fit, select, calibrate, or revise a model or task.
 
-To test whether length leakage can be reduced without shrinking this TRAIN
-cohort, a label/source-preserving candidate-pool feasibility count was run over
-the 13,902 unique TRAIN target transcripts. With exactly equal word count,
-different speaker and chapter, different normalized text, character-length
-ratio at least 0.65, and at least one shared word, 13,877 targets (99.82%) have
-at least three eligible distractor transcripts. This count did not rank
-phonetic similarity or create a replacement task file. It shows that an
-exact-length matched condition is feasible for almost the whole training
-cohort; any future candidate set must still be generated deterministically,
-audited for source and media identity, and evaluated with its construction
-frozen before fitting.
+To test whether length leakage can be reduced without shrinking this cohort,
+an independently versioned exact-word-count condition was generated for both
+TRAIN and validation. It preserves all rows and old conditions; 13,877/13,902
+TRAIN rows and 3,444/3,467 validation rows have exactly matched word counts,
+with the remaining rows explicitly flagged as legacy-hard fallbacks. A fixed
+existing audio+text readout scored 87.40% on this validation condition versus
+92.21% on the old hard condition. This validation was already used in
+development, and the model checkpoint's selection provenance is UNKNOWN
+because its history/report is missing. The result is diagnostic only and does
+not isolate word count as the only changed factor. Details, hashes, predictions,
+and limitations are recorded in
+`R2_LIBRISPEECH_EXACT_LENGTH_DIAGNOSTIC_20261203.md`.
 
 ## Data-quality interpretation
 
