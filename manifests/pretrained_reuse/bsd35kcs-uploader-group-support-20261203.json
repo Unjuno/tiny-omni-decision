@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "audit_id": "bsd35kcs-uploader-group-support-20261203-live-prefix",
+  "snapshot_utc": "2026-12-03T03:16:26.888581+00:00",
+  "run_metadata_sha256": "adff99b1d72eed0400c86c46034f9ecc200ecdaeebf019e4584254a57bdf2f5b",
+  "media_manifest_sha256": "04b308fac8f3c1d6f8d011b46a5cc064a681022a4752452b1c27d7cfc3f36590",
+  "machine_audit_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-uploader-group-support-20261203-attempt-01/audit.json",
+  "machine_audit_sha256": "8de4d827b851bba6d283064a115e982f4b848370a79b9f6ff8e24e133f3e7daf",
+  "completed_rows": 12222,
+  "processed_examples": 12244,
+  "selected_examples": 28590,
+  "unique_uploaders": 944,
+  "sparse_classes_under_20_rows": {
+    "is-k": {"rows": 11, "uploaders": 8},
+    "is-w": {"rows": 14, "uploaders": 8},
+    "sp-p": {"rows": 14, "uploaders": 10},
+    "sp-c": {"rows": 17, "uploaders": 12}
+  },
+  "concentration_examples": {
+    "ss-n": {"rows": 1881, "largest_uploader_rows": 1076, "top3_uploader_rows": 1231},
+    "fx-o": {"rows": 2298, "largest_uploader_rows": 896, "top3_uploader_rows": 1563},
+    "fx-m": {"rows": 902, "largest_uploader_rows": 535, "top3_uploader_rows": 650}
+  },
+  "integrity_scope": {
+    "stable_metadata_manifest_pair": true,
+    "uploader_is_verified_true_source_identity": false,
+    "audio_opened": false,
+    "split_created": false,
+    "human_label_review_complete": false,
+    "fit_admission": false
+  }
+}
