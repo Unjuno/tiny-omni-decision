@@ -11,6 +11,8 @@ multimodal replacement nor justifies a broad model sweep. Keep the selected
 validation exposed and do not retune on it. See [source screen](docs/pretrained_reuse/R2_SOCIAL_IQA_SOURCE_SCREEN_20261123.md)
 and [fixed result](docs/pretrained_reuse/R2_SOCIAL_IQA_MINILM_READOUT_RESULT_20261123.md).
 
+**2026-12-04 R2 AudioDecisionBench provenance recheck:** The pinned audio/text decision benchmark has 1,989 public rows and 8,000 separately held-out rows, but its Apache notice does not relicense source recordings. The metadata-only rights closure leaves 83 fully allowlisted contrast/source components (1,416 rows), below the provisional 200-independent-group floor; publisher component mapping is unverified. Do not train or select on this public evaluation release. It is a useful task-design reference for audio/text conditional controls, not evidence for video/image or a justified multi-head fit. No audio, answers, model, or held-out data were opened. See [provenance recheck](docs/pretrained_reuse/R2_AUDIODECISIONBENCH_PROVENANCE_RECHECK_20261204.md) and [machine-readable record](manifests/pretrained_reuse/audiodecisionbench-source-screen-20261204.json).
+
 **2026-11-23 R2 Balance Corpus task screen:** Official metadata for the latest
 CC BY 4.0 release contains 1,200 Taboo trials from only 30 dyads. Its 40
 unordered six-word option sets are all repeated across dyads and each always

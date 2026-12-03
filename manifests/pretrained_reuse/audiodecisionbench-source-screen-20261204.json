@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "screen_date": "2026-12-04",
+  "dataset": "decagon-ai/AudioDecisionBench-v0",
+  "pinned_revision": "18925e0c3f3584ec6ce9dee33e42b7112bf2617e",
+  "scope": "metadata_and_recorded_license_terms_only",
+  "payload_accessed": false,
+  "answers_read": false,
+  "model_or_predictions_read": false,
+  "training_or_model_selection": false,
+  "heldout_decisions_accessed": false,
+  "public_decisions": 1989,
+  "heldout_decisions": 8000,
+  "input_modalities": ["audio", "text"],
+  "metadata_receipt": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2/audiodecisionbench-source-screen-20261130-attempt-01/metadata-receipt.json",
+    "sha256": "785cfccd49af276228e148bf7a282a4ff6836701ac27aefdc9de51c4e8d12ec4"
+  },
+  "source_evidence": {
+    "readme_sha256": "808d2f908d8c2f9b3f1ed747dd20893a48a0d2c89c886b7aab6e39e4a5acd73d",
+    "provenance_sha256": "b58eb7bb4c124d42eb277da8d71e6eab4d2e5d415306501159c48d14fd57e1a1",
+    "source_license_register_sha256": "152e4e5d3d6975b75351663860a667ffc1a351cf21ca3180bf1c7e4103cfb5a7",
+    "coverage_sha256": "91942e632858e795975cb6a749fa96bc1f2fe991ac1ba70aa9e5dd9f966d203d",
+    "rights_audit_sha256": "3be241278096da0d36fdf659bf839f9f7737996c39b67ea26578fe71397c7897"
+  },
+  "recorded_term_allowlist": ["CC0", "CC BY 3.0", "CC BY 4.0"],
+  "rights_and_group_screen": {
+    "public_rows_with_allowlisted_recorded_terms_before_closure": 1416,
+    "complete_allowlisted_contrast_groups": 83,
+    "rows_after_complete_group_closure": 1416,
+    "rows_by_source_after_group_closure": {
+      "RealDESED": 927,
+      "FLEURS": 205,
+      "VCTK": 242,
+      "Speech Commands": 42
+    },
+    "total_contrast_groups": 181,
+    "groups_with_restrictive_or_unknown_recorded_terms": 98,
+    "distinct_source_evidence_ids_after_closure": 309,
+    "evidence_id_to_publisher_component_id_mapping_verified": false,
+    "independent_source_connected_components_after_closure": 83,
+    "provisional_minimum_independent_groups": 200,
+    "passes_independent_group_gate": false
+  },
+  "source_license_scope": "Dataset Apache-2.0 notice covers author-created contributions only; third-party audio/text/database contents retain source-specific terms.",
+  "disposition": "TASK_DESIGN_REFERENCE_ONLY; DO_NOT_TRAIN_OR_SELECT_ON_PUBLIC_EVALUATION_ITEMS; INSUFFICIENT_CERTIFIED_GROUPS_FOR_QUALITY_PASS",
+  "visibility_snapshot_discrepancy": "Pinned local API receipt reports private=true; current dataset page is publicly visible. Preserve as a temporal/API discrepancy; it does not broaden license rights."
+}
