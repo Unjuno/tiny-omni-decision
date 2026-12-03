@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "SANITIZED_REVIEW_PACKAGES_VERIFIED_AWAITING_HUMAN_REVIEW",
+  "study_id": "bsd35kcs-review-metadata-sanitization-20261203",
+  "source_packages_preserved_and_deprecated_for_review": true,
+  "source_packages": [
+    {
+      "study_id": "bsd35kcs-blind-label-review-v1",
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-blind-review-package-20261203-attempt-01",
+      "package_manifest_sha256": "5ac0dc61a430f750402eefd2ac034d411f064cc514f1130d2f53a07b4295bb41",
+      "restricted_key_sha256": "3f7f33283856b44a39dd4783b1d69308efd0c886783424a65e65f275ade5f701",
+      "review_audio_count": 453,
+      "metadata_chunk_finding": {
+        "files_with_LIST": 453,
+        "files_with_ISFT": 453,
+        "files_with_nonempty_INFO_fields_INAM_ICMT_IART_IGNR": 78,
+        "metadata_values_read": false
+      }
+    },
+    {
+      "study_id": "bsd35kcs-exact-duplicate-label-review-addendum-20261203",
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-duplicate-review-package-20261203-attempt-01",
+      "package_manifest_sha256": "0fdfe1f89d54f7ce337b9bc97abe9671e8a418e116e7bd173b6e37d7e0252902",
+      "restricted_key_sha256": "6de9f6a7467d04cf71e880ccb2e03f19404547ad611ca775cdcdb06575cf8050",
+      "review_audio_count": 8,
+      "metadata_chunk_finding": {
+        "files_with_LIST": 8,
+        "files_with_ISFT": 8,
+        "files_with_technician_or_creation_date_fields": 2,
+        "metadata_values_read": false
+      }
+    }
+  ],
+  "sanitized_packages": [
+    {
+      "study_id": "bsd35kcs-blind-label-review-v1-metadata-stripped-v2",
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-blind-review-package-20261203-attempt-02",
+      "restricted_key_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-blind-review-restricted-20261203-attempt-02/restricted-key.json",
+      "package_manifest_sha256": "d9f83e9d463641f8627863c172fab9fc3c950e4088bc791528c11622b92e36fd",
+      "restricted_key_sha256": "29b83e30d286ad4962cf759470f1e55e10c51ce07b6c6c66d10dc6eab78d4036",
+      "audio_count": 453,
+      "clean_audio_count": 453,
+      "review_responses_submitted": 0
+    },
+    {
+      "study_id": "bsd35kcs-exact-duplicate-label-review-addendum-20261203-metadata-stripped-v2",
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-duplicate-review-package-20261203-attempt-02",
+      "restricted_key_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-duplicate-review-restricted-20261203-attempt-02/restricted-key.json",
+      "package_manifest_sha256": "6fdbd39ced21c575bc4034278f04e702b869f51848f244592d72e50a5bf6b573",
+      "restricted_key_sha256": "e6ee9430bdcd5818d932e87289560f0e241a8d4e1b4a9446995acb2a34a13798",
+      "audio_count": 8,
+      "clean_audio_count": 8,
+      "duplicate_group_count": 4,
+      "sanitized_duplicate_groups_hash_consistent": true,
+      "review_responses_submitted": 0
+    }
+  ],
+  "sanitization_policy": "retain only RIFF fmt and data chunks; verify media hashes and package binding",
+  "existing_packages_and_keys_modified": false,
+  "live_acquisition_pid_1644_interrupted": false,
+  "sealed_evaluation_accessed": false,
+  "model_or_gpu_used": false,
+  "dataset_admitted_for_fit": false,
+  "focused_tests": "22 passed",
+  "ruff": "passed"
+}

@@ -85,6 +85,7 @@ def _inputs(
         ]
         manifest = {
             "status": "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED",
+            "audio_metadata_policy": "RIFF fmt and data chunks only; all other chunks removed",
             "reviewed_examples_reserved_from_fitting": True,
             "sealed_evaluation_accessed": False,
             "source_labels_or_ids_included": False,
@@ -145,6 +146,29 @@ def test_scores_publisher_label_agreement_and_interrater_without_claiming_truth(
     assert report["items_requiring_adjudication"] == ["clip-00", "clip-01"]
     assert report["corpus_fit_admission"] is False
     assert "not model accuracy" in report["interpretation"]
+
+
+def test_label_review_rejects_unverified_audio_metadata_policy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    key, package, first, second, _rows = _inputs(tmp_path, monkeypatch)
+    manifest_path = package / "package-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    del manifest["audio_metadata_policy"]
+    manifest_path.write_text(json.dumps(manifest, sort_keys=True), encoding="utf-8")
+    monkeypatch.setattr(
+        scoring,
+        "EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256",
+        scoring._sha256(manifest_path.read_bytes()),
+    )
+
+    with pytest.raises(ValueError, match="metadata-stripped"):
+        scoring.score_reviews(
+            key_path=key,
+            review_package_dir=package,
+            reviewer_one_path=first,
+            reviewer_two_path=second,
+        )
 
 
 def test_reports_explicit_duration_attrition_without_scoring_missing_audio(

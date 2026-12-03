@@ -12,7 +12,7 @@ from typing import Any
 
 AMBIGUOUS = "AMBIGUOUS_OR_OTHER"
 EXPECTED_PACKAGE_MANIFEST_SHA256 = (
-    "0fdfe1f89d54f7ce337b9bc97abe9671e8a418e116e7bd173b6e37d7e0252902"
+    "6fdbd39ced21c575bc4034278f04e702b869f51848f244592d72e50a5bf6b573"
 )
 EXPECTED_RENDERED_TAXONOMY_SHA256 = (
     "ffeb4ae7dd379903d9dda86212cc73583638e57f5843c4794d024d9dc1b5a80b"
@@ -94,6 +94,10 @@ def score_duplicate_reviews(
     if _sha256(package_manifest_bytes) != EXPECTED_PACKAGE_MANIFEST_SHA256:
         raise ValueError("review package manifest differs from the pinned duplicate package")
     package_manifest = json.loads(package_manifest_bytes)
+    if package_manifest.get("audio_metadata_policy") != (
+        "RIFF fmt and data chunks only; all other chunks removed"
+    ):
+        raise ValueError("review audio is not verified as metadata-stripped")
     key_bytes = restricted_key_path.read_bytes()
     key = json.loads(key_bytes)
     if key.get("status") != "RESTRICTED_KEY_KEEP_SEPARATE_FROM_REVIEWERS":

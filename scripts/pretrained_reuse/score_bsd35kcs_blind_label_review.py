@@ -14,10 +14,10 @@ AMBIGUOUS = "AMBIGUOUS_OR_OTHER"
 SAMPLE_COUNT = 457
 SAMPLE_ID_ORDER_SHA256 = "068fff000e8495e41408baefe9fdb6a36d193b0a007204df15e355130c5c778e"
 EXPECTED_RESTRICTED_KEY_SHA256 = (
-    "3f7f33283856b44a39dd4783b1d69308efd0c886783424a65e65f275ade5f701"
+    "29b83e30d286ad4962cf759470f1e55e10c51ce07b6c6c66d10dc6eab78d4036"
 )
 EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256 = (
-    "5ac0dc61a430f750402eefd2ac034d411f064cc514f1130d2f53a07b4295bb41"
+    "d9f83e9d463641f8627863c172fab9fc3c950e4088bc791528c11622b92e36fd"
 )
 EXPECTED_REVIEW_INSTRUCTIONS_SHA256 = (
     "a6a3269af695175b0f3701823e8827940331992682a117054a65c22a6b9a17e8"
@@ -148,6 +148,10 @@ def _verify_review_package(
     if instructions_sha256 != EXPECTED_REVIEW_INSTRUCTIONS_SHA256:
         raise ValueError("review instructions differ from the pinned sample package")
     manifest = json.loads(manifest_bytes)
+    if manifest.get("audio_metadata_policy") != (
+        "RIFF fmt and data chunks only; all other chunks removed"
+    ):
+        raise ValueError("review audio is not verified as metadata-stripped")
     if manifest.get("status") != "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED":
         raise ValueError("review package has an unexpected status")
     if manifest.get("reviewed_examples_reserved_from_fitting") is not True:

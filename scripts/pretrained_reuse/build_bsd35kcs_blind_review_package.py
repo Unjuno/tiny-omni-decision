@@ -36,6 +36,51 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _copy_wav_without_metadata(source: Path, destination: Path) -> str:
+    """Copy only RIFF fmt/data chunks, dropping descriptive metadata chunks."""
+    data = source.read_bytes()
+    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        raise ValueError("review audio is not a RIFF/WAVE file")
+    riff_end = int.from_bytes(data[4:8], "little") + 8
+    if riff_end != len(data):
+        raise ValueError("review audio has an invalid RIFF size")
+
+    chunks: dict[bytes, bytes] = {}
+    cursor = 12
+    while cursor < riff_end:
+        if cursor + 8 > riff_end:
+            raise ValueError("review audio contains a truncated RIFF chunk header")
+        chunk_id = data[cursor : cursor + 4]
+        size = int.from_bytes(data[cursor + 4 : cursor + 8], "little")
+        start = cursor + 8
+        end = start + size
+        padded_end = end + (size % 2)
+        if padded_end > riff_end:
+            raise ValueError("review audio contains a truncated RIFF chunk")
+        if chunk_id in {b"fmt ", b"data"}:
+            if chunk_id in chunks:
+                raise ValueError("review audio has duplicate format or data chunks")
+            chunks[chunk_id] = data[start:end]
+        cursor = padded_end
+    if cursor != riff_end or set(chunks) != {b"fmt ", b"data"}:
+        raise ValueError("review audio must contain exactly one fmt and data chunk")
+    if len(chunks[b"fmt "]) < 16:
+        raise ValueError("review audio format chunk is incomplete")
+
+    clean_chunks = b"".join(
+        chunk_id
+        + len(payload).to_bytes(4, "little")
+        + payload
+        + (b"\0" if len(payload) % 2 else b"")
+        for chunk_id, payload in ((b"fmt ", chunks[b"fmt "]), (b"data", chunks[b"data"]))
+    )
+    clean = b"RIFF" + len(clean_chunks + b"WAVE").to_bytes(4, "little") + b"WAVE" + clean_chunks
+    destination.write_bytes(clean)
+    if _sha256_file(destination) != _sha256_bytes(clean):
+        raise ValueError("sanitized review audio hash verification failed")
+    return _sha256_bytes(clean)
+
+
 def _read_taxonomy(metadata_zip: Path) -> list[dict[str, str]]:
     import csv
 
@@ -208,13 +253,12 @@ def build_review_package(
                 "source_class": str(selected_row["class"]),
                 "uploader": str(selected_row["uploader"]),
                 "relative_path": relative_path.as_posix(),
-                "file_sha256": source_hash,
+                "source_file_sha256": source_hash,
+                "file_sha256": "",
                 "review_status": "reviewable",
             }
         )
-        item_rows.append(
-            {"blind_id": blind_id, "source_path": str(source_path), "file_sha256": source_hash}
-        )
+        item_rows.append({"blind_id": blind_id, "source_path": str(source_path)})
 
     reviewable_count = len(item_rows)
     excluded_count = SAMPLE_COUNT - reviewable_count
@@ -233,10 +277,13 @@ def build_review_package(
     try:
         audio_dir = temp_package / "audio"
         audio_dir.mkdir(parents=True)
+        key_by_blind_id = {row.get("blind_id"): row for row in key_rows if row.get("blind_id")}
         for row in item_rows:
-            shutil.copyfile(row["source_path"], audio_dir / f"{row['blind_id']}.wav")
-            if _sha256_file(audio_dir / f"{row['blind_id']}.wav") != row["file_sha256"]:
-                raise ValueError(f"copied media hash mismatch for {row['blind_id']}")
+            clean_hash = _copy_wav_without_metadata(
+                Path(row["source_path"]), audio_dir / f"{row['blind_id']}.wav"
+            )
+            row["file_sha256"] = clean_hash
+            key_by_blind_id[row["blind_id"]]["file_sha256"] = clean_hash
 
         code_labels = [row["class_key"] for row in taxonomy]
         reviewer_order_hashes: dict[str, str] = {}
@@ -306,8 +353,8 @@ def build_review_package(
         )
         (temp_package / "instructions.txt").write_text(instructions, encoding="utf-8")
         package_manifest = {
-            "schema_version": 1,
-            "study_id": "bsd35kcs-blind-label-review-v1",
+            "schema_version": 2,
+            "study_id": "bsd35kcs-blind-label-review-v1-metadata-stripped-v2",
             "status": "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED",
             "sample_count": SAMPLE_COUNT,
             "reviewable_count": reviewable_count,
@@ -322,6 +369,9 @@ def build_review_package(
             "audio_sha256_set": _sha256_bytes(
                 "\n".join(sorted(row["file_sha256"] for row in item_rows)).encode("utf-8")
             ),
+            "audio_metadata_policy": (
+                "RIFF fmt and data chunks only; all other chunks removed"
+            ),
             "source_labels_or_ids_included": False,
             "reviewed_examples_reserved_from_fitting": True,
             "sealed_evaluation_accessed": False,
@@ -330,8 +380,8 @@ def build_review_package(
             json.dumps(package_manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         key_payload = {
-            "schema_version": 1,
-            "study_id": "bsd35kcs-blind-label-review-v1",
+            "schema_version": 2,
+            "study_id": "bsd35kcs-blind-label-review-v1-metadata-stripped-v2",
             "status": "RESTRICTED_KEY_KEEP_SEPARATE_FROM_REVIEWERS",
             "opaque_id_key_hex": secret.hex(),
             "sample_id_order_sha256": sample_order_hash,

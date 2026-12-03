@@ -61,6 +61,7 @@ def _build_review(tmp_path: Path) -> tuple[Path, Path, Path, Path]:
     (package_dir / "taxonomy.txt").write_bytes(taxonomy)
     package_manifest = {
         "status": "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED",
+        "audio_metadata_policy": "RIFF fmt and data chunks only; all other chunks removed",
         "reserved_from_fitting": True,
         "sealed_evaluation_accessed": False,
         "source_labels_or_ids_included": False,
@@ -167,6 +168,25 @@ def test_duplicate_review_rejects_tampered_package_audio(
     (package_dir / "audio" / "blind-a1.wav").write_bytes(b"tampered")
 
     with pytest.raises(ValueError, match="differs from the restricted key"):
+        scorer.score_duplicate_reviews(
+            package_dir=package_dir,
+            restricted_key_path=key_path,
+            reviewer_one_path=reviewer_one,
+            reviewer_two_path=reviewer_two,
+        )
+
+
+def test_duplicate_review_rejects_unverified_audio_metadata_policy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    package_dir, key_path, reviewer_one, reviewer_two = _build_review(tmp_path)
+    manifest_path = package_dir / "package-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    del manifest["audio_metadata_policy"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    _pin_fixture(package_dir, monkeypatch)
+
+    with pytest.raises(ValueError, match="metadata-stripped"):
         scorer.score_duplicate_reviews(
             package_dir=package_dir,
             restricted_key_path=key_path,

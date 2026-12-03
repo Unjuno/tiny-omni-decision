@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 import wave
 from pathlib import Path
 
@@ -16,7 +17,35 @@ def _wav(path: Path, value: int) -> str:
         audio.setsampwidth(2)
         audio.setframerate(8_000)
         audio.writeframes((value.to_bytes(2, "little", signed=True)) * 800)
+    original = path.read_bytes()
+    title = f"private-title-{value}".encode() + b"\0"
+    info = b"INFO" + b"INAM" + struct.pack("<I", len(title)) + title
+    if len(title) % 2:
+        info += b"\0"
+    list_chunk = b"LIST" + struct.pack("<I", len(info)) + info
+    path.write_bytes(
+        original[:4]
+        + struct.pack("<I", len(original) - 8 + len(list_chunk))
+        + original[8:]
+        + list_chunk
+    )
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _riff_chunks(path: Path) -> list[tuple[bytes, bytes]]:
+    data = path.read_bytes()
+    assert data[:4] == b"RIFF" and data[8:12] == b"WAVE"
+    limit = struct.unpack_from("<I", data, 4)[0] + 8
+    chunks = []
+    cursor = 12
+    while cursor < limit:
+        chunk_id = data[cursor : cursor + 4]
+        size = struct.unpack_from("<I", data, cursor + 4)[0]
+        start = cursor + 8
+        chunks.append((chunk_id, data[start : start + size]))
+        cursor = start + size + (size % 2)
+    assert cursor == limit
+    return chunks
 
 
 def _fixture(tmp_path: Path, *, status: str = "COMPLETE") -> dict[str, Path | list[dict[str, str]]]:
@@ -146,6 +175,13 @@ def test_builds_separate_blind_reviewer_package_and_restricted_key(
     key_path = Path(result["restricted_key"])
     assert result["status"] == "PASS"
     assert len(list((reviewer_dir / "audio").glob("*.wav"))) == 2
+    built_manifest = json.loads(
+        (reviewer_dir / "package-manifest.json").read_text(encoding="utf-8")
+    )
+    assert built_manifest["schema_version"] == 2
+    assert built_manifest["audio_metadata_policy"] == (
+        "RIFF fmt and data chunks only; all other chunks removed"
+    )
     assert (reviewer_dir / "reviewer-1.csv").is_file()
     assert (reviewer_dir / "reviewer-2.csv").is_file()
     public_files = [path for path in reviewer_dir.rglob("*") if path.is_file()]
@@ -159,6 +195,48 @@ def test_builds_separate_blind_reviewer_package_and_restricted_key(
     assert {row["sound_id"] for row in key["rows"]} == {"s1", "s2"}
     assert {row["source_class"] for row in key["rows"]} == {"fx-a", "is-p"}
     assert key_path.parent != reviewer_dir
+
+
+def test_blind_audio_strips_riff_info_but_preserves_format_and_pcm_bytes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fixture = _fixture(tmp_path)
+    monkeypatch.setattr(package, "SAMPLE_COUNT", 2)
+    monkeypatch.setattr(package, "SAMPLE_ID_ORDER_SHA256", fixture["selection_id_hash"])
+    monkeypatch.setattr(
+        package,
+        "_read_taxonomy",
+        lambda _path: [
+            {
+                "class_key": "fx-a",
+                "top_level": "Sound effects",
+                "second_level": "Animal",
+                "description": "An animal sound event.",
+                "examples": "",
+            },
+            {
+                "class_key": "is-p",
+                "top_level": "Instrument samples",
+                "second_level": "Percussion",
+                "description": "A percussive instrument sample.",
+                "examples": "",
+            },
+        ],
+    )
+
+    result = _build(tmp_path, fixture)
+
+    reviewer_dir = Path(result["reviewer_package"])
+    key = json.loads(Path(result["restricted_key"]).read_text(encoding="utf-8"))
+    row = next(row for row in key["rows"] if row["sound_id"] == "s1")
+    source_chunks = _riff_chunks(Path(fixture["run_dir"]) / "audio" / "s1.wav")
+    review_path = reviewer_dir / "audio" / f"{row['blind_id']}.wav"
+    review_chunks = _riff_chunks(review_path)
+
+    assert [chunk_id for chunk_id, _ in review_chunks] == [b"fmt ", b"data"]
+    assert dict(source_chunks)[b"fmt "] == dict(review_chunks)[b"fmt "]
+    assert dict(source_chunks)[b"data"] == dict(review_chunks)[b"data"]
+    assert hashlib.sha256(review_path.read_bytes()).hexdigest() == row["file_sha256"]
 
 
 def test_explicit_subset_receipt_must_bind_exact_review_ids(
