@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "screen_id": "r2_aspedvb_source_data_quality_20261204",
+  "status": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_PATH",
+  "checked_at_utc": "2026-12-03T18:29:06.2896532Z",
+  "source": {
+    "repo": "urbanaudiosensing/ASPEDvb",
+    "revision": "a7fc7e3bed053b3641cca521610ae2ba2483de19",
+    "revision_pinned": true,
+    "repo_api": "https://huggingface.co/api/datasets/urbanaudiosensing/ASPEDvb",
+    "readme_sha256": "2f3e32a6d84652fb163c6e12c01803aa3e6d09c113e932ff61fbf5f87f532a8f",
+    "file_index_sha256": "d549be5f17e506ebb727f373e43991cd58697b5091892fefd00f6d699192445a",
+    "tree_entries": 801,
+    "files": 692,
+    "data_files": 690,
+    "remote_data_file_bytes": 1161160200662,
+    "modality_counts": [
+      {
+        "modality": "Audio",
+        "files": 260,
+        "bytes": 228684276311
+      },
+      {
+        "modality": "Labels",
+        "files": 215,
+        "bytes": 145166216
+      },
+      {
+        "modality": "Video",
+        "files": 215,
+        "bytes": 932330758135
+      }
+    ]
+  },
+  "groups": {
+    "collection_location_count": 1,
+    "collection_location": "Fifth Street, Georgia Tech campus",
+    "collection_dates": [
+      "2023-07-26 to 2023-07-28",
+      "2023-08-09 to 2023-08-11",
+      "2023-11-07 to 2023-11-09",
+      "2023-11-28 to 2023-11-30"
+    ],
+    "independent_collection_sessions": 4,
+    "session_camera_setup_pairs": 20,
+    "session_camera_setup_pair_ids": [
+      "Session_07262023/FifthSt_A",
+      "Session_07262023/FifthSt_B",
+      "Session_07262023/FifthSt_C",
+      "Session_07262023/FifthSt_D",
+      "Session_07262023/FifthSt_E",
+      "Session_07262023/FifthSt_F",
+      "Session_08092023/FifthSt_A",
+      "Session_08092023/FifthSt_B",
+      "Session_08092023/FifthSt_C",
+      "Session_08092023/FifthSt_D",
+      "Session_08092023/FifthSt_E",
+      "Session_08092023/FifthSt_F",
+      "Session_11072023/FifthSt_A",
+      "Session_11072023/FifthSt_C",
+      "Session_11072023/FifthSt_E",
+      "Session_11072023/FifthSt_F",
+      "Session_11282023/FifthSt_C",
+      "Session_11282023/FifthSt_D",
+      "Session_11282023/FifthSt_E",
+      "Session_11282023/FifthSt_F"
+    ],
+    "publisher_split": "Paper describes random 80/10/10 partition; group-disjointness is not established."
+  },
+  "task": {
+    "publisher_task": "Audio-based pedestrian detection/count estimation",
+    "synchronized_audio_video": true,
+    "labels": "Per-second pedestrian count by distance radius, generated from video with Mask2Former trained on MS-COCO, prediction threshold 0.7.",
+    "independent_human_label_audit_found": false,
+    "both_modalities_required_for_target": false,
+    "product_decision_task": false
+  },
+  "rights": {
+    "hugging_face_license": "CC-BY-4.0",
+    "project_page_license": "CC-BY-4.0",
+    "component_rights_independently_reviewed": false
+  },
+  "constraints": {
+    "r0_minimum_independent_groups": 200,
+    "session_groups_available": 4,
+    "meets_group_screen": false,
+    "remote_data_bytes_exceed_local_d_free_space": true,
+    "local_d_free_bytes_at_screen": 160310358016,
+    "local_d_free_gib_at_screen": 149.3
+  },
+  "audit": {
+    "metadata_only": true,
+    "media_or_annotation_payload_accessed": false,
+    "downloads_started": false,
+    "model_or_gpu_used": false,
+    "sealed_evaluation_accessed": false,
+    "fit_admission": false
+  },
+  "disposition": "Do not download or fit: 4 collection sessions at one physical location do not meet the 200 independent-group screen; labels are machine-generated and lack independent human review; both-input necessity is unproven; remote media size is approximately 1.16 TB and exceeds local D: free capacity.",
+  "references": [
+    "https://huggingface.co/datasets/urbanaudiosensing/ASPEDvb/tree/a7fc7e3bed053b3641cca521610ae2ba2483de19",
+    "https://urbanaudiosensing.github.io/ASPEDb.html",
+    "https://dcase.community/documents/workshop2025/proceedings/DCASE2025Workshop_Kim_20.pdf",
+    "https://arxiv.org/abs/2509.19295"
+  ]
+}
