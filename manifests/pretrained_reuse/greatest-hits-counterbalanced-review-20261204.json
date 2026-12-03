@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "experiment": "greatest-hits-label-observability-counterbalanced-20261203",
+  "status": "PACKAGE_INTEGRITY_PASS_WAITING_FOR_SIX_REVIEWERS",
+  "source_commit": "c256e00201ec1d70508066cff0e83420084d2359",
+  "source_dataset": {
+    "source_commit": "2fdba7adba6777d08137102a72abc8a76b35578d",
+    "source_result_sha256": "7f68821211c364cb84eaa24d82e41ca3a5a25d9cafb6a30e9e365dcbdfcee2be",
+    "source_plan_sha256": "951d1078d3fae228256bb398bd636fea2393fd7aa4b05969ef04655c7f475ae5",
+    "source_manifest_sha256": "553daf8dc87d78957daf0ddc6bcb28b850b20e770fa03149c86f05e9b35a948a",
+    "events": 21,
+    "split": "TRAIN-only frozen source-review cohort"
+  },
+  "review_design": {
+    "reviewers": [
+      "reviewer-a",
+      "reviewer-b",
+      "reviewer-c",
+      "reviewer-d",
+      "reviewer-e",
+      "reviewer-f"
+    ],
+    "conditions": ["audio", "video", "audio_video"],
+    "items_per_reviewer": 21,
+    "items_per_reviewer_condition": 7,
+    "independent_raters_per_event_condition": 2,
+    "each_reviewer_sees_one_condition_per_event": true,
+    "public_package_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/greatest-hits-label-observability-counterbalanced-20261203-attempt-01",
+    "restricted_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/greatest-hits-label-observability-counterbalanced-20261203-attempt-01-restricted",
+    "public_package_manifest_sha256": "8acfd4527c2589412187133c73d6138717dae3eca9b53b1ce61a526140cc8f08",
+    "restricted_key_sha256": "95ed09be3183b23b81f75cf9e3ba03d82ce219dc4d61d4e962fc27161d0c6b90",
+    "media_file_count": 126,
+    "public_directory_and_zip_bytes": 190211320,
+    "zip_audit": "all six archives contain exactly 21 media files plus one offline HTML form; no answer key or released labels"
+  },
+  "files_sha256": {
+    "package_script": "86bd3231815a41647c73b83590109dbc5398533d26e39734262bf4e9357b453c",
+    "scorer_script": "d63ed2467bf399cb87bb635ce8ae551ffea444fc24f1f37bb196b2bd074b13e8",
+    "package_test": "bf06ef61a240e89fce47f4b2b9da2a83825c33384df39a31eca4e3a037a88274",
+    "scorer_test": "0ab95da758781a13f9d87e00a9762b4b17c95be385cfacffbd238af8c54d08ed",
+    "documentation": "49b7e58923665eeea3b46f09241471696f5b48394d8d594dfa29d07a55293c68"
+  },
+  "verification": {
+    "scorer_key_package_form_media_hash_validation": "passed against actual local artifacts",
+    "archive_blinding_audit": "passed for six reviewer ZIPs",
+    "cpu_tests": "10 passed",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "gpu_used": false,
+    "model_loaded": false,
+    "optimizer_updates": 0,
+    "validation_test_or_sealed_audit_opened": false
+  },
+  "human_review": {
+    "responses_received": false,
+    "reviewers_contacted_by_this_run": false,
+    "scoring_performed": false,
+    "data_quality_result": "UNKNOWN",
+    "corpus_fit_admission": false
+  },
+  "prior_packet": {
+    "attempt": "greatest-hits-label-observability-20261203-attempt-01",
+    "preserved": true,
+    "distributed": false,
+    "disposition": "superseded before review because each reviewer saw all three conditions for the same event, creating cross-condition carryover risk"
+  },
+  "limits": [
+    "fixed convenience sample is not representative",
+    "agreement with published labels is not proof of truth",
+    "human review does not establish product-task audio-video necessity",
+    "reviewed examples remain excluded from model fitting"
+  ]
+}

@@ -107,3 +107,51 @@ pytest's `--basetemp` directed to a new D: directory while C: remained full.
 The result was **3,298 passed, 11 skipped**, exit code 0, in 380.08 seconds.
 Thus the earlier failures were temporary-storage failures and the full suite
 now passes without clearing C: or touching existing artifacts.
+
+## Follow-up: counterbalanced review design
+
+Before any reviewer was contacted, I noticed the first packet gave each person
+all three conditions for every event. Recognizing one event in a later
+audio-only/video-only clip could leak context across conditions. The first
+packet and its artifacts remain preserved, but it is superseded for
+modality-specific review and must not be distributed.
+
+Built a second packet with
+`scripts/package_greatest_hits_counterbalanced_review.py`. Six independent
+reviewers each receive all 21 events but see only one condition per event.
+Assignments rotate so each reviewer sees seven audio, seven video, and seven
+AV items; every event/condition has two different reviewers. The 126 media
+files are hash-bound. The six public ZIPs and restricted key are in separate,
+new D: directories; no earlier packet, source corpus, label file, model, or run
+was overwritten. The build used the frozen TRAIN-only source cohort, loaded no
+model, used no GPU, and did not inspect validation/test or sealed-audit data.
+
+The new `scripts/pretrained_reuse/score_greatest_hits_counterbalanced_review.py`
+is pinned to the package, six offline forms, answer key, and every media hash.
+It fails closed on incomplete or mismatched responses, computes per-condition
+label agreement/confusion/abstention/observability/confidence and paired inter-reviewer agreement
+(Fleiss' nominal κ for the rotating reviewer pairs),
+and writes restricted results only outside the public package without
+overwriting. Released-label agreement is descriptive and not ground truth.
+
+No reviewer has returned judgments and none was contacted by this work, so the
+label-quality gate is still open. Prepare six files separately, then run:
+
+```powershell
+$reviewdir = 'D:\CodexArtifacts\pretrained-reuse-r2-local\greatest-hits-label-observability-counterbalanced-20261203-responses'
+python scripts/pretrained_reuse/score_greatest_hits_counterbalanced_review.py `
+  --key D:\CodexArtifacts\pretrained-reuse-r2-local\greatest-hits-label-observability-counterbalanced-20261203-attempt-01-restricted\answer-key.json `
+  --package D:\CodexArtifacts\pretrained-reuse-r2-local\greatest-hits-label-observability-counterbalanced-20261203-attempt-01 `
+  --response "reviewer-a=$reviewdir\reviewer-a-answers.json" `
+  --response "reviewer-b=$reviewdir\reviewer-b-answers.json" `
+  --response "reviewer-c=$reviewdir\reviewer-c-answers.json" `
+  --response "reviewer-d=$reviewdir\reviewer-d-answers.json" `
+  --response "reviewer-e=$reviewdir\reviewer-e-answers.json" `
+  --response "reviewer-f=$reviewdir\reviewer-f-answers.json" `
+  --output "$reviewdir\greatest-hits-counterbalanced-review-score.json"
+```
+
+The 21-event convenience sample is still too small and nonrepresentative to
+establish population label quality or product-level AV necessity. Scoring it
+will be a source-quality diagnostic only; the items remain excluded from model
+fitting and no model-performance claim follows.
