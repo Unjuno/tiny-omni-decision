@@ -163,6 +163,41 @@ def test_media_identity_folds_join_cross_uploader_duplicate_assets_deterministic
     assert len(set(hashes_by_seed)) == 1
 
 
+def test_media_identity_folds_join_container_variant_pcm_duplicates() -> None:
+    rows = [
+        {"sound_id": f"id-{index}", "uploader": f"uploader-{index}", "class": "fx-a"}
+        for index in range(6)
+    ]
+    encoded_hashes = {row["sound_id"]: f"{index + 1:064x}" for index, row in enumerate(rows)}
+    decoded_hashes = dict(encoded_hashes)
+    decoded_hashes["id-1"] = decoded_hashes["id-0"]
+
+    assignment = media_identity_grouped_folds(
+        rows,
+        encoded_hashes,
+        decoded_audio_identity_by_id=decoded_hashes,
+        seed=17,
+        fold_count=5,
+    )
+
+    assert assignment["uploader-0"] == assignment["uploader-1"]
+    assert set(assignment.values()) == set(range(5))
+
+
+def test_media_identity_folds_require_complete_decoded_audio_identity_coverage() -> None:
+    rows = [
+        {"sound_id": f"id-{index}", "uploader": f"uploader-{index}", "class": "fx-a"}
+        for index in range(5)
+    ]
+    encoded_hashes = {row["sound_id"]: f"{index + 1:064x}" for index, row in enumerate(rows)}
+    with pytest.raises(ValueError, match="decoded audio identity IDs must exactly match"):
+        media_identity_grouped_folds(
+            rows,
+            encoded_hashes,
+            decoded_audio_identity_by_id={"id-0": "0" * 64},
+        )
+
+
 def test_media_identity_folds_require_exact_valid_hash_coverage() -> None:
     rows = [
         {"sound_id": f"id-{index}", "uploader": f"uploader-{index}", "class": "fx-a"}

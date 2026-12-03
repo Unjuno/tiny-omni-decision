@@ -11,6 +11,13 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from scripts.pretrained_reuse.audit_bsd35kcs_decoded_audio_identity import (
+        decoded_audio_identity_from_wave,
+    )
+except ModuleNotFoundError:  # Executed as a standalone script from this directory.
+    from audit_bsd35kcs_decoded_audio_identity import decoded_audio_identity_from_wave
+
+try:
     from scripts.pretrained_reuse.audit_bsd10k_metadata import (
         EXPECTED_ARCHIVE_SHA256 as BSD10K_METADATA_SHA256,
     )
@@ -180,6 +187,7 @@ def validate_corpus(
 
     split_rows = [expected_by_id[sound_id] for sound_id in rows_by_id]
     media_hashes_by_id: dict[str, str] = {}
+    decoded_audio_hashes_by_id: dict[str, str] = {}
     class_counts: Counter[str] = Counter()
     license_counts: Counter[str] = Counter()
     source_groups: set[str] = set()
@@ -216,8 +224,7 @@ def validate_corpus(
                     or params.nframes / params.framerate > 30
                 ):
                     raise ValueError(f"WAV constraints failed for sound ID {sound_id}")
-                while audio.readframes(65_536):
-                    pass
+                decoded_audio_hashes_by_id[sound_id] = decoded_audio_identity_from_wave(audio)
         except wave.Error as exc:
             raise ValueError(f"WAV decode failed for sound ID {sound_id}: {exc}") from exc
         expected_shape = record.get("audio_shape", {})
@@ -265,16 +272,24 @@ def validate_corpus(
         exclusion_class_counts[expected["class"]] += 1
 
     uploader_folds = media_identity_grouped_folds(
-        split_rows, media_hashes_by_id, seed=17
+        split_rows,
+        media_hashes_by_id,
+        decoded_audio_identity_by_id=decoded_audio_hashes_by_id,
+        seed=17,
     )
     hash_folds: dict[str, set[int]] = defaultdict(set)
     hash_classes: dict[str, set[str]] = defaultdict(set)
+    decoded_folds: dict[str, set[int]] = defaultdict(set)
+    decoded_classes: dict[str, set[str]] = defaultdict(set)
     uploader_by_id = {
         row["sound_id"].strip(): row["uploader"].strip().casefold() for row in split_rows
     }
     for sound_id, digest in media_hashes_by_id.items():
         hash_folds[digest].add(uploader_folds[uploader_by_id[sound_id]])
         hash_classes[digest].add(expected_by_id[sound_id]["class"])
+    for sound_id, digest in decoded_audio_hashes_by_id.items():
+        decoded_folds[digest].add(uploader_folds[uploader_by_id[sound_id]])
+        decoded_classes[digest].add(expected_by_id[sound_id]["class"])
 
     payload_hashes = sorted(record["file_sha256"] for record in records)
     payload_set_hash = _sha256("\n".join(payload_hashes).encode())
@@ -296,6 +311,22 @@ def validate_corpus(
     }
     if cross_fold_duplicates:
         raise ValueError("media-identity grouped split still crosses duplicate media folds")
+    decoded_identity_counts = Counter(decoded_audio_hashes_by_id.values())
+    duplicate_decoded_identities = {
+        digest for digest, count in decoded_identity_counts.items() if count > 1
+    }
+    cross_class_duplicate_decoded_identities = {
+        digest
+        for digest in duplicate_decoded_identities
+        if len(decoded_classes[digest]) > 1
+    }
+    cross_fold_decoded_duplicates = {
+        digest: sorted(folds)
+        for digest, folds in decoded_folds.items()
+        if digest in duplicate_decoded_identities and len(folds) > 1
+    }
+    if cross_fold_decoded_duplicates:
+        raise ValueError("media-identity grouped split still crosses duplicate decoded audio")
     expected_included_groups = {expected_by_id[sound_id]["uploader"] for sound_id in rows_by_id}
     if source_groups != expected_included_groups:
         raise ValueError("included source uploader groups differ from pinned media IDs")
@@ -312,6 +343,12 @@ def validate_corpus(
         "within_fold_exact_duplicate_hashes": len(duplicate_hashes),
         "cross_class_duplicate_exact_media_groups": len(cross_class_duplicate_hashes),
         "cross_fold_exact_duplicate_hashes": 0,
+        "unique_decoded_audio_identities": len(decoded_identity_counts),
+        "within_fold_decoded_duplicate_audio_groups": len(duplicate_decoded_identities),
+        "cross_class_duplicate_decoded_audio_groups": len(
+            cross_class_duplicate_decoded_identities
+        ),
+        "cross_fold_decoded_audio_duplicates": 0,
         "unique_uploader_groups": len(source_groups),
         "media_identity_nonempty_folds": len(set(uploader_folds.values())),
         "media_identity_split_assignment_sha256": _sha256(

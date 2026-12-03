@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 import wave
 from pathlib import Path
 
@@ -24,8 +25,18 @@ def _wav(path: Path, value: int) -> bytes:
     return data
 
 
+def _add_container_metadata(data: bytes) -> bytes:
+    info = b"INFO" + b"INAM" + struct.pack("<I", 5) + b"title"
+    chunk = b"LIST" + struct.pack("<I", len(info)) + info + b"\0"
+    return data[:4] + struct.pack("<I", len(data) - 8 + len(chunk)) + data[8:] + chunk
+
+
 def _build_run(
-    tmp_path: Path, *, duplicate: bool = False, duration_exclusion: bool = False
+    tmp_path: Path,
+    *,
+    duplicate: bool = False,
+    container_duplicate: bool = False,
+    duration_exclusion: bool = False,
 ) -> tuple[Path, list[dict[str, str]]]:
     run_dir = tmp_path / "corpus"
     audio_dir = run_dir / "audio"
@@ -39,7 +50,7 @@ def _build_run(
         }
         for index in range(6)
     ]
-    if duplicate:
+    if duplicate or container_duplicate:
         expected_rows[1]["class"] = "ss-u"
     records = []
     file_hashes = []
@@ -64,8 +75,11 @@ def _build_run(
                 }
             )
             continue
-        shared_duplicate = duplicate and index in {0, 1}
+        shared_duplicate = (duplicate or container_duplicate) and index in {0, 1}
         data = _wav(audio_dir / f"{row['sound_id']}.wav", 7 if shared_duplicate else index + 1)
+        if container_duplicate and index == 1:
+            data = _add_container_metadata(data)
+            (audio_dir / f"{row['sound_id']}.wav").write_bytes(data)
         file_hash = hashlib.sha256(data).hexdigest()
         file_hashes.append(file_hash)
         records.append(
@@ -121,8 +135,10 @@ def test_completed_corpus_passes_full_manifest_and_audio_integrity_checks(tmp_pa
     assert result["fit_admission_status"] == "NOT_ADMITTED"
     assert result["unique_sound_ids"] == 6
     assert result["unique_exact_media_hashes"] == 6
+    assert result["unique_decoded_audio_identities"] == 6
     assert result["media_identity_nonempty_folds"] == 5
     assert result["cross_fold_exact_duplicate_hashes"] == 0
+    assert result["cross_fold_decoded_audio_duplicates"] == 0
 
 
 def test_partial_run_is_never_certified(tmp_path: Path) -> None:
@@ -174,10 +190,28 @@ def test_exact_duplicate_media_from_different_uploaders_is_kept_in_one_split_gro
     assert result["status"] == "PASS"
     assert result["fit_admission_status"] == "NOT_ADMITTED"
     assert result["unique_exact_media_hashes"] == 5
+    assert result["unique_decoded_audio_identities"] == 5
     assert result["within_fold_exact_duplicate_hashes"] == 1
+    assert result["within_fold_decoded_duplicate_audio_groups"] == 1
     assert result["cross_class_duplicate_exact_media_groups"] == 1
+    assert result["cross_class_duplicate_decoded_audio_groups"] == 1
     assert result["cross_fold_exact_duplicate_hashes"] == 0
+    assert result["cross_fold_decoded_audio_duplicates"] == 0
     assert result["media_identity_nonempty_folds"] == 5
+
+
+def test_container_only_wav_difference_is_grouped_by_decoded_audio(tmp_path: Path) -> None:
+    run_dir, expected_rows = _build_run(tmp_path, container_duplicate=True)
+
+    result = validate_corpus(run_dir, expected_rows, expected_examples=6)
+
+    assert result["status"] == "PASS"
+    assert result["unique_exact_media_hashes"] == 6
+    assert result["within_fold_exact_duplicate_hashes"] == 0
+    assert result["unique_decoded_audio_identities"] == 5
+    assert result["within_fold_decoded_duplicate_audio_groups"] == 1
+    assert result["cross_class_duplicate_decoded_audio_groups"] == 1
+    assert result["cross_fold_decoded_audio_duplicates"] == 0
 
 
 def test_duration_exclusions_are_explicit_and_remain_outside_training_media(

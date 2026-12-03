@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "audit_id": "bsd35kcs-decoded-audio-identity-prefix-20261203-attempt-01",
+  "source": {
+    "acquisition_attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+    "verified_prefix_rows": 15303,
+    "verified_prefix_manifest_sha256": "936c4d8e13da5d0c288a355904187a1f39b0738dbbf3195da486b5d683bd6d7a",
+    "source_manifest_snapshot_status": "IN_PROGRESS; later rows excluded"
+  },
+  "method": {
+    "identity": "SHA-256 of mono/stereo PCM samples plus channels, sample width, sample rate, and frame count",
+    "transforms": [],
+    "per_file_encoded_sha256_reverified": true,
+    "decoded_pcm_fully_read": true
+  },
+  "results": {
+    "rows": 15303,
+    "encoded_unique_identities": 15297,
+    "encoded_duplicate_groups": 6,
+    "encoded_duplicate_excess_rows": 6,
+    "encoded_cross_class_duplicate_groups": 2,
+    "encoded_cross_uploader_duplicate_groups": 1,
+    "decoded_unique_identities": 15296,
+    "decoded_duplicate_groups": 7,
+    "decoded_duplicate_excess_rows": 7,
+    "decoded_cross_class_duplicate_groups": 2,
+    "decoded_cross_uploader_duplicate_groups": 1,
+    "decoded_duplicate_groups_with_container_variation": 1
+  },
+  "safeguards": {
+    "train_validation_split_rebuilt": false,
+    "labels_human_verified": false,
+    "fit_admission": false,
+    "model_or_gpu_used": false,
+    "sealed_evaluation_accessed": false
+  },
+  "implementation": {
+    "base_commit": "a84e5d93b2485070126aa89d5fe80b451ca84392",
+    "decoded_identity_script_sha256": "FC95606D6F0BBC8E0ED35B7069D3D1C3F2611A7FE5BD5585EC4C8E005ACDB85B",
+    "group_split_script_sha256": "0D992265B0B01CA3295A8266CC09672FB9D1A8F0EB36B5FB1C50CCC7077A4888",
+    "corpus_validator_sha256": "A482B7569D6E8A9A4AB7AE3B864B0273FC8C3E747BAFF2344BD4F6DBEC51B8C2",
+    "test_sha256": {
+      "decoded_identity": "0EA931D9005FDDB9AA280040F97B5229308A2C31AC77441DF88A53FED98A090A",
+      "group_split": "9EF6D0A70E61C4090D9A75427BF0EA99B7EAF7F66841DCF4AE6A2AC379A86988",
+      "corpus_validator": "D75965FC98AE8F60C1E9DB51F537056502A355F333BFBA7B8C5AF794F4D2015E"
+    },
+    "tests": "21 passed across decoded-identity, grouping, and corpus-validator tests",
+    "ruff": "passed for all changed scripts/tests",
+    "artifact_writer_overwrite_protection": true
+  },
+  "audit_artifact": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-decoded-identity-20261203-attempt-02/audit.json",
+    "sha256": "F448B59CC3F1C10C0F5F961B91202F345DCA8B196E4C331300B4416901253D53",
+    "attempt_01_preserved": true,
+    "attempt_01_and_02_metric_contents_match": true
+  }
+}
