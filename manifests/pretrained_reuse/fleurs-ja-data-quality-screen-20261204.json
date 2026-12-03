@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-04",
+  "source": "google/fleurs",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "configuration": "ja_jp",
+  "declared_license": "CC-BY-4.0",
+  "license_lineage_status": "REVIEW_REQUIRED_FLORES_TEXT_AND_RECORDING_ASSET_ATTRIBUTION_NOT_MAPPED",
+  "scope": "Japanese metadata-only source/data-quality screen; no audio/model/features/predictions loaded",
+  "official_api_examples": {
+    "train": 2292,
+    "validation": 266,
+    "test": 650,
+    "audio_bytes_all_splits": 2444785992
+  },
+  "metadata_audit": {
+    "train_utterances": 2292,
+    "train_unique_sentence_ids": 1332,
+    "validation_utterances": 266,
+    "validation_unique_sentence_ids": 135,
+    "train_validation_shared_sentence_ids": 0,
+    "speaker_id_field_present": false,
+    "test_rows_parsed_for_overlap": false
+  },
+  "metadata_files": {
+    "external_directory": "D:/CodexArtifacts/fleurs-metadata-audit-20261204",
+    "train.tsv": {
+      "sha256": "728ddfac77544b63692c9b3f39b998b9604822832b2cf733a2620ae1da1aa227",
+      "bytes": 1246771
+    },
+    "validation.tsv": {
+      "sha256": "92beded0999347ad5b8599fe70940e2e7b9232c67c426defb258e596ade94f48",
+      "bytes": 142341
+    },
+    "test.tsv": {
+      "sha256": "5dd9643511437414681ad3f23508596c621cdf78978724a09f1f06fefe9d300b",
+      "bytes": 361174
+    }
+  },
+  "test_split_status": "EXPOSED_AFTER_ONE_RECORD_WAS_RENDERED_BY_A_HEADER_PARSING_MISTAKE; NEVER_USE_AS_BLIND_AUDIT_OR_FOR_MODEL_SELECTION",
+  "candidate_task": "audio query ranks the correct supplied transcript among four length- and phonetic/lexical-matched choices",
+  "decision": "CANDIDATE_ONLY_NOT_ADMITTED_FOR_MODEL_SELECTION",
+  "blocking_gates": [
+    "135 Japanese validation sentence groups are below the provisional 200-group floor",
+    "raw TSV does not expose speaker IDs to independently verify speaker-disjointness",
+    "FLORES-101 text and recording-level attribution/rights mapping has not been completed",
+    "hard-negative protocol and modality-necessity controls are not frozen"
+  ],
+  "training_or_inference_run": false,
+  "sealed_audit_opened": false,
+  "existing_artifacts_modified": false
+}
