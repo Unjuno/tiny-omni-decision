@@ -1,0 +1,228 @@
+{
+  "format": "inat_all_animalia_cc0_av_metadata_upper_bound_v1",
+  "status": "UPPER_BOUND_ONLY_NOT_ADMITTED",
+  "retrieved_at_utc": "2026-12-04T07:06:18.395637+09:00",
+  "source_commit": "cb0ca7ef47b4b5b91c04284677751b7eadea8a6f",
+  "api": "https://api.inaturalist.org/v1/observations",
+  "filters": {
+    "license": "cc0",
+    "order": "asc",
+    "order_by": "id",
+    "per_page": 200,
+    "photo_license": "cc0",
+    "photos": "true",
+    "quality_grade": "research",
+    "rank": "species",
+    "sound_license": "cc0",
+    "sounds": "true",
+    "taxon_id": 1
+  },
+  "result_total_values_by_page": [
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304,
+    5304
+  ],
+  "api_page_receipts": [
+    {
+      "page": 1,
+      "returned": 200,
+      "sha256": "d997127667e4725629dffd7170275f6c59fe2c1e571e8a889bae220fd18f5ba9"
+    },
+    {
+      "page": 2,
+      "returned": 200,
+      "sha256": "38437f416342ac80ee6227765db3d7605758f4724f53019fb0fa89943f068ab1"
+    },
+    {
+      "page": 3,
+      "returned": 200,
+      "sha256": "4fc2c7bfe0cb11698b46a0bac757a7333b4e2840df832325a4d96cb5ba77cb70"
+    },
+    {
+      "page": 4,
+      "returned": 200,
+      "sha256": "48de479bd6a5742c30a8ba31bcb005c871a9f308f804189049ea9b84dd44e5aa"
+    },
+    {
+      "page": 5,
+      "returned": 200,
+      "sha256": "c7d97310ecd69cb172cf45dbcc3710d1562fe1738586b0463446c1a264b28f1b"
+    },
+    {
+      "page": 6,
+      "returned": 200,
+      "sha256": "a9ef89e488e48e0358f4b7098fb227f0b18419639f8c340e971ddf3342de9d94"
+    },
+    {
+      "page": 7,
+      "returned": 200,
+      "sha256": "2ca5245d44fb4725991dfee3f93c561e437e2d7550342618d2237b501b65dcaf"
+    },
+    {
+      "page": 8,
+      "returned": 200,
+      "sha256": "0458c2be94c5a00405e6f0dbaec603cca21c88a457074c38487aef40c77e2aae"
+    },
+    {
+      "page": 9,
+      "returned": 200,
+      "sha256": "54a83916b5169277841f01eeafc1d4037835f97da6591c78348623a0d24b5841"
+    },
+    {
+      "page": 10,
+      "returned": 200,
+      "sha256": "fcb2ed9af29f94e357aec1279c0fee7664d4169be4f7d9f23ec6b4cf6485cb43"
+    },
+    {
+      "page": 11,
+      "returned": 200,
+      "sha256": "b514b130b549567831680cfb69413c54c57918b5d8ba25a11e9319fff81d1f49"
+    },
+    {
+      "page": 12,
+      "returned": 200,
+      "sha256": "aced5d81993e4e0ea2384bb6bc1f029e04188a8cec40f7bf4dadc63bfbcf4456"
+    },
+    {
+      "page": 13,
+      "returned": 200,
+      "sha256": "c14df98bda6b7c9783e8fd790bd98ffdffb398b3744ee31a19b8b7650b717188"
+    },
+    {
+      "page": 14,
+      "returned": 200,
+      "sha256": "219899317c509176fd43d131798f0a6d2a6e3d177b35659f28d4a134b5bd3d76"
+    },
+    {
+      "page": 15,
+      "returned": 200,
+      "sha256": "798b2fb48c16e7fd8310d88b5713035efc8bf3d43167fbe7ac459b805001501a"
+    },
+    {
+      "page": 16,
+      "returned": 200,
+      "sha256": "6030f7177549338ee6772782a5c086a8d372cbfb49f389057598cf936c0e1b0e"
+    },
+    {
+      "page": 17,
+      "returned": 200,
+      "sha256": "117c6c15106a5b38544e1271c14a176e3eeb15bf15f7a34b96892e3520acc817"
+    },
+    {
+      "page": 18,
+      "returned": 200,
+      "sha256": "48adabeeb311f2eaa31905295fe64a94dcae15c11b702a1c73c3183ac7e182c3"
+    },
+    {
+      "page": 19,
+      "returned": 200,
+      "sha256": "a7b898875b8b5e05403fa63ae736b94cb9f91c02090f28fc1202cde03ef6de54"
+    },
+    {
+      "page": 20,
+      "returned": 200,
+      "sha256": "a592f4974ffaffb432f4beb43e0fac768c9ee7980bb7f92ac7cf003664b6c62f"
+    },
+    {
+      "page": 21,
+      "returned": 200,
+      "sha256": "c6a319289167653794c9839c2bfeafb9f3b70328cc56dfaebf2aef8293c1fc7f"
+    },
+    {
+      "page": 22,
+      "returned": 200,
+      "sha256": "adc064dd5ddd1ed9a51c11f0da09cc88a9b26923aa694ea15e34770e92d9facb"
+    },
+    {
+      "page": 23,
+      "returned": 200,
+      "sha256": "64423b7223dc035f6e581ffce2b35398e87082130784b8f4f08e3a53d8a5a1ae"
+    },
+    {
+      "page": 24,
+      "returned": 200,
+      "sha256": "3afd7eced79272ed12f94aacfa8fb732387a7a098098c8f938e5b13ded528797"
+    },
+    {
+      "page": 25,
+      "returned": 200,
+      "sha256": "af62969eb2566f57f3c3cc36550b93aeb80ba5ff9984aa60f29a81c466f54cb6"
+    },
+    {
+      "page": 26,
+      "returned": 200,
+      "sha256": "00c7b6741b78199cf0418b5012e533b53cf874f31155bd8da6484e3c01d61c36"
+    },
+    {
+      "page": 27,
+      "returned": 104,
+      "sha256": "f1293e1c56626e3f052649b4fe37ef73ea673885bf09f9d4377f26ac3ded7fee"
+    }
+  ],
+  "metadata_snapshot_consistent": true,
+  "known_exposure_scan": {
+    "jsonl_files_scanned": 0,
+    "known_identity_counts": {
+      "observation_id": 0,
+      "observer_group_sha256": 0,
+      "photo_id": 0,
+      "sound_id": 0
+    },
+    "limitation": "Local inventory is incomplete and cannot establish global non-exposure."
+  },
+  "seed": 17,
+  "counts": {
+    "api_results_reported": 5304,
+    "api_rows_retrieved": 5304,
+    "classes_with_validation_support_at_least": {
+      "10": 3,
+      "2": 174,
+      "20": 0,
+      "5": 35
+    },
+    "eligible_rows_after_local_exposure_filter": 5291,
+    "observer_species_deduplicated": 3614,
+    "rejected_reused_assets": 4,
+    "taxa": 1209,
+    "train": 2694,
+    "unique_rows": 3610,
+    "validation": 916
+  },
+  "cross_split_overlap": {
+    "observation_id": 0,
+    "observer_group_sha256": 0,
+    "photo_id": 0,
+    "sound_id": 0
+  },
+  "train_manifest_sha256": "690b3abb3bfdbf811f6bba2cd43aca243de66454a208eb5fb0ffea41eac0dc34",
+  "validation_manifest_sha256": "cbcd44632f7cf092f06bcca5bde5ce6c63c51b50524d9425f374d0dc0bf51452",
+  "summary_sha256": "d3faa736622e02396b291639bd67efe267a634cbb16a1979c24101bcc7a88982",
+  "media_payload_downloaded_or_opened": false,
+  "model_fit_or_evaluation": false,
+  "gpu_used": null,
+  "decision": "Do not admit: this is an optimistic metadata upper bound with no prior-exposure identities supplied; only 35 taxa have >=5 validation records, 3 have >=10, and none have >=20. It does not demonstrate human label quality, paired-modality necessity, per-asset rights, or media integrity."
+}
