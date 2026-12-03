@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "screen_id": "hhcd-multioutput-source-screen-20261203",
+  "source": {
+    "name": "Human-Human Commensality Dataset",
+    "publisher": "Harvard Dataverse",
+    "doi": "10.7910/DVN/IZYYPB",
+    "version": 3,
+    "version_state": "RELEASED",
+    "release_time_utc": "2023-03-12T10:44:39Z",
+    "license_declared": "CC0 1.0",
+    "dataverse_metadata_sha256": "f5b112211bb9d48d8d4bd4d46e1de65f30182c97669db4f13d3fe7fab022868d",
+    "readme_sha256": "8582b1673f818dde86c173baac05bd0eb65cf4ef5444ce4bf5dae091e4f641af",
+    "readme_dataverse_md5": "f0cb11a0677f0245d91e47332eeb39b4"
+  },
+  "inventory": {
+    "files": 875,
+    "bytes": 61581887712,
+    "restricted_files": 0,
+    "sessions": 30,
+    "participants": 90,
+    "audio_missing_session": "09",
+    "raw_video_files": 120,
+    "raw_video_bytes": 30004190921,
+    "raw_audio_files": 29,
+    "raw_audio_bytes": 2000895228,
+    "manual_event_annotations_reported": 30806
+  },
+  "modalities": ["text", "image/video", "audio", "rgbd/sensor-derived state"],
+  "candidate_targets": ["bite-timing decision", "future speaking status"],
+  "disposition": "NOT_ADMITTED_FOR_FITTING_PENDING_GROUP_SUPPORT_AND_PARTICIPANT_USE_REVIEW",
+  "gates": {
+    "license_metadata_pinned": true,
+    "participant_model_training_consent_verified": false,
+    "at_least_200_independent_groups": false,
+    "label_payload_audited": false,
+    "split_created": false,
+    "media_or_feature_payload_accessed": false,
+    "fit_performed": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false
+  },
+  "reason": "Only 30 session groups are available, and the public consent statement covers recording but does not explicitly establish ML training or derived identity-linked feature release. The dataset is highly relevant for a scoped architecture pilot but does not pass the current group-support/privacy-use screen."
+}
