@@ -1,10 +1,10 @@
-# Multi-target data candidate screen: TextVQA and OpenMarcie (2026-12-03)
+# Multi-target data candidate screen: TextVQA, OpenMarcie, and CUHK-X (2026-12-03)
 
 ## Purpose
 
 The proposed architecture has separate prediction branches with different
-losses and a shared latent representation. This screen checks whether two
-recently examined sources provide trustworthy targets for that design. It is
+losses and a shared latent representation. This screen checks whether recently
+examined sources provide trustworthy targets for that design. It is
 metadata and annotation-summary work only; no model, features, pixels, audio,
 video, GPU, or sealed-audit data were accessed.
 
@@ -89,6 +89,32 @@ design reference found in this screen, not as a licensed training source. Do
 not fetch its data until the data/model-weight rights are resolved and a
 storage-safe subset plus independently grouped validation is documented.
 
+## CUHK-X: directly relevant multi-output design, license blocks product use
+
+The official repository at pinned revision
+`515953dea50593cfee620ec8084c3f17a5c3df60` describes seven synchronized
+streams (RGB, infrared, thermal, depth, mmWave radar, skeleton, and IMU),
+64,267 samples, and tasks spanning action recognition, captioning, emotion,
+sequence reordering, action selection, and next-action prediction. This is a
+useful architectural reference for task-specific output heads sharing a
+temporal representation. It has no audio input, however, and its public
+description reports 30 participants across two indoor environments. The
+challenge split holds out some participants, but this is below the project's
+provisional independent-group floor and does not establish broad modality
+quality.
+
+The exact `LICENSE` at that revision supersedes earlier project terms and
+restricts all materials to non-commercial use; it also requires written
+permission before dataset access and prohibits redistribution. The README's
+older MIT/CC BY description is inconsistent with this superseding license.
+The pinned license SHA-256 is recorded in the manifest. This product-directed
+project has no commercial-use grant for CUHK-X, and no access request was
+submitted. Neither code nor data will be used for fitting. The source remains
+useful only as a design reference for distinct heads and explicit cross-subject
+evaluation.
+
+**Disposition:** `NOT_ADMITTED_NONCOMMERCIAL_DUA_AND_AUDIO_ABSENT`.
+
 ## Decision for the proposed architecture
 
 The branch/loss idea is testable only when each branch has a reliable target
@@ -115,5 +141,6 @@ and duplicate adjudication are complete.
   artifact paths are recorded in
   [`multitask-data-candidate-screen-20261203.json`](../../manifests/pretrained_reuse/multitask-data-candidate-screen-20261203.json).
 - OpenMarcie source references: [official project](https://hymalaidfki.github.io/OpenMarcieCVPR/), [CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_paper.pdf), [supplement](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_supplemental.pdf), [Kaggle data listing](https://www.kaggle.com/datasets/openmarciea/openmarciea-again). The earlier repository screen is linked above for its independently dated Kaggle metadata observation.
+- CUHK-X sources: [pinned official repository](https://github.com/openaiotlab/CUHK-X/tree/515953dea50593cfee620ec8084c3f17a5c3df60), [pinned README](https://github.com/openaiotlab/CUHK-X/blob/515953dea50593cfee620ec8084c3f17a5c3df60/README.md), and [pinned license](https://github.com/openaiotlab/CUHK-X/blob/515953dea50593cfee620ec8084c3f17a5c3df60/LICENSE).
 - TextVQA references: [official dataset](https://textvqa.org/dataset/), [official download page](https://textvqa.org/download/), [Open Images V4 license notice](https://storage.googleapis.com/openimages/web/factsfigures_v4.html), and [Open Images V4 metadata schema](https://storage.googleapis.com/openimages/web/download_v4.html).
 - No training, evaluation, GPU, cloud compute, or paid compute was used.
