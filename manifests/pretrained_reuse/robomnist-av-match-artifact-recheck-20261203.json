@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "SAVED_EVALUATION_REPRODUCED_NO_REFIT",
+  "checked_at_jst": "2026-12-03T16:53:44+09:00",
+  "source_report": "docs/pretrained_reuse/R2_ROBOMNIST_AV_MATCH_EVALUATION_20261104.md",
+  "artifacts": {
+    "source_worktree_commit": "8025c706ed8eb17d78a5f3bc66cf45eb1e0d64c7",
+    "manifest_sha256": "3f4575ba41d944310e1de83cbdc68385390581723262245b97dc0d2c71db660f",
+    "feature_run_sha256": "86ca371b55913fcec67331504abdffd809411021d9598b85794056acc7914d3b",
+    "feature_groups": 1780,
+    "train_only_fit_run_sha256": "df7916623d053ea7b03494a65eff384305880113ba78a54ae11bb5ed0edacedb",
+    "checkpoint_sha256": "3592bdd0cd8343f600de1654daa21d1b920392a41f8c3c71725d3f90dff4f00d",
+    "evaluation_run_and_result_sha256": "eb75a146b2050a677ebef91179ea5fbff243af56129315ee38392e2221f8895d",
+    "evaluation_config_sha256": "6a5cb2af3c810ca97984609d79f8230190a5af268b091f14ca97f4b031f4e831",
+    "validation_predictions_sha256": "1e48a23af122b2fb6ba471f79e4a9f666baee5ce0f527a9fb772e87e5fd0aba4"
+  },
+  "verification": {
+    "validation_predictions": 2000,
+    "independent_pair_units": 500,
+    "prediction_order_and_targets_match_frozen_manifest": true,
+    "group_split_gate_passes": true,
+    "recomputed_metrics_match_saved_run": true,
+    "recomputed_bootstrap_matches_saved_run": true,
+    "result_json_byte_identical_to_run_json": true,
+    "checkpoint_hash_matches_train_only_and_eval_runs": true
+  },
+  "metrics": {
+    "joint": {
+      "accuracy": 0.5335,
+      "nll": 1.2494230554267798,
+      "brier": 0.7217002573087231,
+      "ece_15": 0.30740687558054924,
+      "mean_confidence": 0.8334931318461895,
+      "train_accuracy": 1.0,
+      "train_nll": 0.0021401205029935233
+    },
+    "audio_only": {
+      "accuracy": 0.5,
+      "nll": 0.6953480585170408,
+      "brier": 0.5021837881543653,
+      "ece_15": 0.02583934599161146,
+      "mean_confidence": 0.5258393459916115
+    },
+    "video_only": {
+      "accuracy": 0.5,
+      "nll": 0.7003917302637613,
+      "brier": 0.5068404872669586,
+      "ece_15": 0.04420831501483914,
+      "mean_confidence": 0.5442083150148391
+    },
+    "joint_vs_each_unimodal_accuracy_delta": 0.033499999999999974,
+    "paired_bootstrap_95_percentile_interval": [
+      0.013000000000000012,
+      0.05501249999999998
+    ],
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 17
+  },
+  "scope": {
+    "new_training_or_refit": false,
+    "validation_retuned": false,
+    "sealed_audit_opened": false,
+    "gpu_used": false,
+    "development_only": true,
+    "limitations": [
+      "Joint train accuracy is 100% while validation accuracy is 53.35%; validation NLL rises from 0.0021 on training examples to 1.2494.",
+      "Validation is episode-disjoint but not room/device/scene held out and was previously exposed to metadata cross-task review.",
+      "The benchmark is whole-episode AV repetition matching, not a broad or general-purpose Decision task.",
+      "The positive accuracy interval is a small task-specific signal; severe miscalibration makes the joint probabilities unsuitable as a reliable product Decision output."
+    ]
+  }
+}
