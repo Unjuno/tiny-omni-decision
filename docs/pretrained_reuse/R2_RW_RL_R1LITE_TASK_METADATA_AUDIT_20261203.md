@@ -13,6 +13,38 @@ release could support motion/action plus state-prediction heads, but its current
 metadata does not provide the independent evaluation and outcome supervision
 needed to establish Decision quality.
 
+## Relevance to the shared-latent / output-feedback proposal
+
+Do not repeat the same architecture experiment on the already exposed RoboCasa
+development cohorts. The repository has already measured a frozen-feature
+shared cross-attention latent with separate movement-decision, action,
+future-state, future-video-latent, and simulator-stage outputs and distinct
+losses. On the smaller OpenDrawer comparison, multi-task Accuracy was 60.7%
+versus 57.3% for action-only, but NLL was slightly worse (0.7855 versus
+0.7843) and scene-bootstrap intervals included zero. On the expanded cohort,
+the cross-attention multi-output action normalized MAE was 0.3249 versus 0.3189
+for its matched action-only control. A fixed 50:50 ensemble improved over the
+two multi-output components on that exposed validation, but its 0.3210 action
+MAE did not beat the action-only control; this does not isolate a causal gain
+from auxiliary losses.
+
+The predicted-state feedback rollout also degraded: action MAE rose from
+0.07780 to 0.13026, and stage accuracy fell from 0.97603 to 0.57763. This was
+teacher-forced checkpoint reuse, not closed-loop interaction with a physical or
+simulated environment. These results argue against adding branches, output
+ensembling, or autoregressive feedback to a product model without a new
+independent cohort and target-valid task. Full protocols, artifacts, and limits
+are recorded in [the shared-latent experiment](R2_ROBOCASA_SHARED_LATENT_MULTITASK_20261130.md),
+[the expanded multi-output results](R2_ROBOCASA_EXPANDED_MULTIOUTPUT_RESULTS_20261201.md),
+[the fixed ensemble comparison](R2_ROBOCASA_MULTITASK_ENSEMBLE_20261202.md), and
+[the state-feedback diagnostic](R2_ROBOCASA_STATE_FEEDBACK_20261130.md).
+
+RW-RL's robot-state/action streams could eventually support different motion
+and state-prediction heads, but its train-only metadata, missing person/session
+identity, and absent outcome labels do not supply the fresh evaluation data
+needed to decide whether those branches help. No fit is justified from this
+metadata screen.
+
 ## Scope and pinned source
 
 This was a metadata-only audit of the official
