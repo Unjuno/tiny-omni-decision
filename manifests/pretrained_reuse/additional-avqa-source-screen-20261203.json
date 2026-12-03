@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "NO_SOURCE_ADMITTED",
+  "checked_at_utc": "2026-12-03T14:33:32Z",
+  "sources": [
+    {
+      "name": "RVG-Bench",
+      "revision": "d2f9126109a8945283a0f722ef5a540f81636287",
+      "url": "https://huggingface.co/datasets/fyrisk159/RVG-Bench/tree/d2f9126109a8945283a0f722ef5a540f81636287",
+      "task_fit": "audio-video temporal grounding; 1890 QA over 1255 videos; required_modality field",
+      "license": "CC BY-NC-SA 4.0 annotations; source media have separate upstream terms",
+      "split": "test only",
+      "disposition": "not admitted for training or tuning",
+      "payload_accessed": false
+    },
+    {
+      "name": "Valor32k-AVQA v2",
+      "revision": "1b916bd15c19302f319ee6dd1206c7555bb19d76",
+      "url": "https://huggingface.co/datasets/inesriahi/valor32k-avqa-v2/tree/1b916bd15c19302f319ee6dd1206c7555bb19d76",
+      "task_fit": "225487 annotations; train/validation/test; 4-option fields; 49663 audio-visual-tagged questions",
+      "license": "research use only per author dataset card; third-party source media terms remain applicable",
+      "media_availability": "test media included; train and validation media not redistributed in this release",
+      "disposition": "not admitted for product-directed training or tuning",
+      "payload_accessed": false
+    },
+    {
+      "name": "Tsinghua AVQA",
+      "revision": "official page checked 2026-12-03",
+      "url": "https://mn.cs.tsinghua.edu.cn/avqa/",
+      "task_fit": "manually annotated 4-choice QA; question_relation is View, Sound, or Both",
+      "license": "official page restricts copying for profit/commercial advantage; source videos are VGG-Sound YouTube clips",
+      "disposition": "not admitted for product-directed training",
+      "payload_accessed": false
+    }
+  ],
+  "annotations_downloaded": false,
+  "media_downloaded": false,
+  "labels_opened": false,
+  "training_started": false,
+  "gpu_used": false,
+  "sealed_audit_opened": false
+}

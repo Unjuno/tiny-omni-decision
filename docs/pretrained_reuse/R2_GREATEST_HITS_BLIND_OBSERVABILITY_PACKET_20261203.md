@@ -101,3 +101,9 @@ failure reproduced `OSError: [Errno 28] No space left on device` when an
 existing BSD35k-CS test tried to write its temporary WAV. Do not interpret the
 full-suite result as a clean pass; rerun it after safe C: temporary space is
 available. `ruff check .` and `git diff --check` passed.
+
+**Follow-up (2026-12-03):** The full suite was rerun with `TEMP`, `TMP`, and
+pytest's `--basetemp` directed to a new D: directory while C: remained full.
+The result was **3,298 passed, 11 skipped**, exit code 0, in 380.08 seconds.
+Thus the earlier failures were temporary-storage failures and the full suite
+now passes without clearing C: or touching existing artifacts.
