@@ -12,7 +12,13 @@ from statistics import median
 from typing import Any
 
 
-def audit_prefix(run_dir: Path, *, verify_media_files: bool = False) -> dict[str, Any]:
+def audit_prefix(
+    run_dir: Path,
+    *,
+    verify_media_files: bool = False,
+    previous_verified_rows: int | None = None,
+    previous_manifest_sha256: str | None = None,
+) -> dict[str, Any]:
     """Summarize a consistent snapshot, optionally hashing its completed media files."""
     metadata_path = run_dir / "run-metadata.json"
     manifest_path = run_dir / "media-manifest.jsonl"
@@ -27,7 +33,8 @@ def audit_prefix(run_dir: Path, *, verify_media_files: bool = False) -> dict[str
     if metadata.get("media_manifest_sha256") != manifest_hash:
         raise RuntimeError("manifest hash does not match run metadata; retry later")
 
-    lines = manifest_bytes.decode("utf-8").splitlines()
+    line_bytes = manifest_bytes.splitlines(keepends=True)
+    lines = [line.decode("utf-8").rstrip("\r\n") for line in line_bytes]
     if len(lines) != metadata.get("completed_examples"):
         raise RuntimeError("manifest row count does not match completed_examples")
     if metadata.get("processed_examples") != (
@@ -55,11 +62,23 @@ def audit_prefix(run_dir: Path, *, verify_media_files: bool = False) -> dict[str
         len({row["uploader"] for row in group}) > 1 for group in duplicate_groups
     ]
     top_ten_rows = sum(count for _, count in uploader_rows.most_common(10))
+    if (previous_verified_rows is None) != (previous_manifest_sha256 is None):
+        raise ValueError("previous row count and manifest hash must be supplied together")
+    if previous_verified_rows is not None:
+        if not verify_media_files:
+            raise ValueError("incremental verification requires verify_media_files=True")
+        if previous_verified_rows < 0 or previous_verified_rows > len(rows):
+            raise ValueError("previous_verified_rows is outside the current manifest")
+        previous_prefix = b"".join(line_bytes[:previous_verified_rows])
+        if hashlib.sha256(previous_prefix).hexdigest() != previous_manifest_sha256:
+            raise RuntimeError("previous verified manifest prefix hash does not match")
+
+    rows_to_verify = rows[previous_verified_rows or 0 :]
     verified_files = 0
     verified_bytes = 0
     if verify_media_files:
         root = run_dir.resolve()
-        for row in rows:
+        for row in rows_to_verify:
             media_path = (root / str(row.get("relative_path", ""))).resolve()
             if not media_path.is_relative_to(root) or not media_path.is_file():
                 raise RuntimeError(
@@ -117,6 +136,9 @@ def audit_prefix(run_dir: Path, *, verify_media_files: bool = False) -> dict[str
         "media_hash_verification": "PASS" if verify_media_files else "NOT_RUN",
         "media_files_verified": verified_files,
         "media_bytes_verified": verified_bytes,
+        "previous_verified_media_rows": previous_verified_rows,
+        "previous_manifest_sha256": previous_manifest_sha256,
+        "new_rows_media_verified": verified_files,
         "audio_payload_opened": verify_media_files,
         "labels_human_verified": False,
         "fit_admission": False,
@@ -130,8 +152,21 @@ def main() -> None:
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--output-json", type=Path)
     parser.add_argument("--verify-media-files", action="store_true")
+    parser.add_argument("--previous-verified-rows", type=int)
+    parser.add_argument("--previous-manifest-sha256")
     args = parser.parse_args()
-    report = audit_prefix(args.run_dir, verify_media_files=args.verify_media_files)
+    if (args.previous_verified_rows is None) != (args.previous_manifest_sha256 is None):
+        parser.error(
+            "--previous-verified-rows and --previous-manifest-sha256 must be used together"
+        )
+    if args.previous_verified_rows is not None and not args.verify_media_files:
+        parser.error("incremental verification requires --verify-media-files")
+    report = audit_prefix(
+        args.run_dir,
+        verify_media_files=args.verify_media_files,
+        previous_verified_rows=args.previous_verified_rows,
+        previous_manifest_sha256=args.previous_manifest_sha256,
+    )
     serialized = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     if args.output_json:
         output = args.output_json.resolve()

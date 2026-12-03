@@ -83,6 +83,88 @@ def test_prefix_audit_verifies_media_file_hashes(tmp_path: Path) -> None:
     assert report["media_bytes_verified"] == len(payload)
 
 
+def test_prefix_audit_incrementally_verifies_only_new_media_after_pinned_prefix(
+    tmp_path: Path,
+) -> None:
+    audio_dir = tmp_path / "audio"
+    audio_dir.mkdir()
+    old_payload = b"already verified"
+    new_payloads = [b"new one", b"new two"]
+    rows = [
+        {
+            "sound_id": "old",
+            "class": "a",
+            "uploader": "x",
+            "file_sha256": hashlib.sha256(old_payload).hexdigest(),
+            "file_bytes": len(old_payload),
+            "relative_path": "audio/old.wav",
+        }
+    ]
+    for index, payload in enumerate(new_payloads, start=1):
+        rows.append(
+            {
+                "sound_id": str(index),
+                "class": "a",
+                "uploader": f"uploader-{index}",
+                "file_sha256": hashlib.sha256(payload).hexdigest(),
+                "file_bytes": len(payload),
+                "relative_path": f"audio/{index}.wav",
+            }
+        )
+    (audio_dir / "1.wav").write_bytes(new_payloads[0])
+    (audio_dir / "2.wav").write_bytes(new_payloads[1])
+    _write_snapshot(tmp_path, rows)
+    previous_manifest_hash = hashlib.sha256(
+        (json.dumps(rows[0]) + "\n").encode("utf-8")
+    ).hexdigest()
+
+    report = audit_prefix(
+        tmp_path,
+        verify_media_files=True,
+        previous_verified_rows=1,
+        previous_manifest_sha256=previous_manifest_hash,
+    )
+
+    assert report["completed_media_rows"] == 3
+    assert report["media_files_verified"] == 2
+    assert report["new_rows_media_verified"] == 2
+    assert report["media_bytes_verified"] == sum(map(len, new_payloads))
+
+
+def test_prefix_audit_incremental_verification_rejects_changed_old_prefix(
+    tmp_path: Path,
+) -> None:
+    rows = [
+        {"sound_id": "1", "class": "a", "uploader": "x", "file_sha256": "old"},
+        {"sound_id": "2", "class": "a", "uploader": "y", "file_sha256": "new"},
+    ]
+    _write_snapshot(tmp_path, rows)
+
+    with pytest.raises(RuntimeError, match="previous verified manifest prefix hash"):
+        audit_prefix(
+            tmp_path,
+            verify_media_files=True,
+            previous_verified_rows=1,
+            previous_manifest_sha256="0" * 64,
+        )
+
+
+def test_prefix_audit_requires_media_verification_for_incremental_mode(
+    tmp_path: Path,
+) -> None:
+    _write_snapshot(
+        tmp_path,
+        [{"sound_id": "1", "class": "a", "uploader": "x", "file_sha256": "h"}],
+    )
+
+    with pytest.raises(ValueError, match="verify_media_files=True"):
+        audit_prefix(
+            tmp_path,
+            previous_verified_rows=0,
+            previous_manifest_sha256=hashlib.sha256(b"").hexdigest(),
+        )
+
+
 def test_prefix_audit_rejects_media_hash_mismatch(tmp_path: Path) -> None:
     audio_dir = tmp_path / "audio"
     audio_dir.mkdir()
