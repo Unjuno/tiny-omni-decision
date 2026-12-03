@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "audit_id": "bsd35kcs-stopped-prefix-decoded-identity-20261203-attempt-03",
+  "source": {
+    "acquisition_attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+    "source_url": "https://zenodo.org/records/19187100/files/audio.zip?download=1",
+    "archive_md5_publisher_pin": "d47968c99ad4e93a081f380b2d273acd",
+    "selected_examples": 28590,
+    "completed_audio_examples": 15455,
+    "processed_examples_including_exclusions": 15508,
+    "duration_exclusions": 53,
+    "decoded_bytes_so_far": 21764390182,
+    "manifest_rows": 15455,
+    "manifest_sha256": "d84a26161ab82ffbb6241d8c243cfccbffb23df3fd602596280343c233464b4f",
+    "run_metadata_sha256": "2e20d8d5107cf1538ff54c7f3d6e04cf4e36df907c6cb5f28fe4ef1fd7bf9778",
+    "last_metadata_status": "IN_PROGRESS",
+    "last_metadata_write": "2026-12-03T17:37:57.9175940+09:00",
+    "process_1644_and_parent_4668_present_at_2026-12-03T17:39:22+09:00": false,
+    "termination_cause": "UNKNOWN"
+  },
+  "decoded_identity_audit": {
+    "prefix_rows": 15455,
+    "prefix_manifest_sha256": "d84a26161ab82ffbb6241d8c243cfccbffb23df3fd602596280343c233464b4f",
+    "all_encoded_file_hashes_verified": true,
+    "all_wav_payloads_decoded_exactly": true,
+    "transforms_applied": [],
+    "encoded_file_identity": {
+      "unique_identities": 15449,
+      "duplicate_groups": 6,
+      "duplicate_excess_rows": 6,
+      "cross_class_groups": 2,
+      "cross_uploader_groups": 1
+    },
+    "decoded_audio_identity": {
+      "unique_identities": 15448,
+      "duplicate_groups": 7,
+      "duplicate_excess_rows": 7,
+      "cross_class_groups": 2,
+      "cross_uploader_groups": 1
+    },
+    "decoded_duplicate_groups_with_container_variation": 1
+  },
+  "metadata_only_group_coverage": {
+    "stable_snapshot": true,
+    "rows": 15455,
+    "observed_class_count": 23,
+    "class_rows_min_median_max": [16, 595, 2792],
+    "unique_uploaders": 1181,
+    "largest_uploader_rows": 2985,
+    "top_10_uploader_rows": 9097,
+    "top_10_uploader_share": 0.588612,
+    "unique_uploaders_per_class_min_median_max": [10, 69, 258],
+    "labels_human_verified": false,
+    "audio_payload_opened_by_this_scan": false,
+    "fit_admission": false,
+    "artifact_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-group-coverage-20261203-attempt-01/audit.json",
+    "artifact_sha256": "603b42097dddedef2406273ff8cf72f2069dcd789eeefb993b01f966192d6f1d"
+  },
+  "continuation_attempt": {
+    "attempt_id": "bsd35kcs-audio-allowlisted-train-20261203-attempt-08",
+    "used_new_output_directory": true,
+    "result": "BLOCKED_BEFORE_OUTPUT_CREATION",
+    "error": "HTTP 403 Forbidden while reading the publisher-pinned Zenodo ZIP central directory",
+    "attempt_08_output_created": false,
+    "alternate_endpoint_or_access_control_workaround_used": false
+  },
+  "safeguards": {
+    "attempt_07_modified": false,
+    "train_validation_split_rebuilt": false,
+    "labels_human_verified": false,
+    "fit_admission": false,
+    "model_or_gpu_used": false,
+    "sealed_evaluation_accessed": false
+  },
+  "artifact": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-decoded-identity-20261203-attempt-03/audit.json",
+    "sha256": "2b89f55ecb0191e024efd7c210e9b05c6b7cf63fc75d1251e26bcc438a6c98c3",
+    "decoded_identity_script_sha256": "fc95606d6f0bbc8e0ed35b7069d3d1c3f2611a7fe5bd5585ec4c8e005acdb85b"
+  }
+}
