@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "experiment": "rwrl_r1lite_plugcharger_metadata_audit",
+  "observed_at": "2026-12-03T21:59:02+09:00",
+  "source": {
+    "repository_code_base_commit": "816a03195af8b0fb5b10d1d6ffc05b5a518aa6a1",
+    "repository": "MINT-SJTU/RW-RL-Dataset",
+    "revision": "7fe64eb2c43346f3aea587d4e25e50fbb04ee7df",
+    "task_folder": "r1lite_plug_charger_to_power_strip",
+    "license": "CC-BY-4.0",
+    "official_train_split_only": true,
+    "repository_size_bytes_approx": 5520000000000
+  },
+  "downloaded_metadata_only": {
+    "directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/rwrl-r1lite-plugcharger-metadata-20261203-attempt-01",
+    "files": [
+      {"name": "README.md", "bytes": 20599, "sha256": "1C7A95E2D355FAF4D6FC77D163AB06C6C9469277B8FE711F4527347376A850C2"},
+      {"name": "LICENSE", "bytes": 18657, "sha256": "9BA9550AD48438D0836DDAB3DA480B3B69FFA0AAC7B7878B5A0039E7AB429411"},
+      {"name": "meta__info.json", "bytes": 8217, "sha256": "550C052175616EA9F00C2A46893289A0E0E8960F3D6F235AE790537B7AC8CCC1"},
+      {"name": "meta__tasks.parquet", "bytes": 2155, "sha256": "81233B008BC8BCB5706990337FA9814FD97D3D234BB700641BDDE31F638BD738"},
+      {"name": "meta__episodes__chunk-000__file-000.parquet", "bytes": 2254537, "sha256": "2EDB5E6FFCF32FB1C26413837221C48564D4CADEF9B7DFBAD7FD8D119F0CE657"},
+      {"name": "meta__episodes__chunk-001__file-000.parquet", "bytes": 2247804, "sha256": "ED518A1EC65E28015E16C2F41E3EC3EFC722E87A63B510032FCED5DF97B23750"},
+      {"name": "meta__episodes__chunk-002__file-000.parquet", "bytes": 798879, "sha256": "B02F1B0BD0B237AFC3C088E4784AE1ACC9E3E6B9DBA59DDDEE18A7C54CE77CA5"}
+    ]
+  },
+  "all_task_info_scan": {
+    "directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/rwrl-task-info-metadata-20261203-attempt-01",
+    "aggregate_sha256": "8cd8f73393f4e8f3e47280299d005a33a4ac496d12588fd25ac0d8b9979e35ba",
+    "task_info_json_count": 31,
+    "task_info_json_total_bytes": 285712,
+    "task_count": 31,
+    "episodes_total": 33830,
+    "frames_total": 73621000,
+    "all_train_only": true,
+    "task_id_unique_count_nonempty": 24,
+    "task_id_missing_count": 7,
+    "normalized_task_prompt_unique_count": 27,
+    "normalized_task_prompt_duplicate_group_count": 4,
+    "folders_in_duplicate_prompt_groups": 8,
+    "duplicate_prompt_fps_pair_count": 4,
+    "task_folders_by_robot_type": {
+      "galaxea_r1_lite": {"task_folders": 19, "action_dimensions": 20, "state_dimensions": 62},
+      "G2A": {"task_folders": 5, "action_dimensions": 44, "state_dimensions": 97},
+      "bi_so_follower": {"task_folders": 7, "action_dimensions": 12, "state_dimensions": 12}
+    },
+    "task_folders_by_fps": {"15": 10, "30": 21},
+    "robot_family_schema_dimensions_action_state": {
+      "galaxea_r1_lite": [20, 62],
+      "G2A": [44, 97],
+      "bi_so_follower": [12, 12]
+    },
+    "nonempty_top_level_source_count": 3,
+    "tasks_missing_source_location_vendor": 7,
+    "nonempty_top_level_location_count": 3,
+    "nonempty_top_level_vendor_count": 1,
+    "video_streams_total": 137,
+    "video_streams_has_audio_false": 116,
+    "video_streams_has_audio_true": 0,
+    "video_streams_missing_has_audio_flag": 21,
+    "tasks_with_audio_features": 0,
+    "tasks_with_reward_success_done_features": 0,
+    "person_or_session_keys_in_task_info": false
+  },
+  "task_structure": {
+    "episodes": 2308,
+    "frames": 1363911,
+    "duration_seconds": 90927.4,
+    "fps": 15,
+    "episode_index_min_max": [0, 2307],
+    "episode_index_unique": 2308,
+    "episode_index_duplicates": 0,
+    "episode_metadata_shard_rows": [1000, 1000, 308],
+    "scene_unique_count": 1,
+    "task_scene_unique_count": 1,
+    "task_label_unique_count": 1,
+    "normalized_task_instruction_sequence_count": 2,
+    "subtask_count_distribution": {"5": 1, "6": 2307},
+    "video_streams": 4,
+    "audio_present": false,
+    "reward_success_done_fields_present": false,
+    "person_session_source_group_identity_fields_present": false,
+    "official_validation_split_present": false
+  },
+  "disposition": "CANDIDATE_NOT_ADMITTED_FOR_DECISION_QUALITY",
+  "media_payload_accessed": false,
+  "sensor_timeseries_accessed": false,
+  "action_rows_accessed": false,
+  "model_or_gpu_used": false,
+  "paid_compute_used": false,
+  "training_or_inference_run": false,
+  "sealed_evaluation_accessed": false
+}
