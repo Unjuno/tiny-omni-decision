@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "TRAIN_ONLY_PARENT_SUPPORT_AUDIT_COMPLETE",
+  "checked_at_local": "2026-12-04T04:38:45+09:00",
+  "source": "Greatest Hits fixed native development task corpus",
+  "input_path": "C:/CodexArtifacts/pretrained-reuse-r2/greatest-hits-development-tasks-01/train.jsonl",
+  "input_sha256": "aa1a1e19d555be19455f422396b9f1fc0ec240208354359148b15659eff0cada",
+  "task_build_result_sha256": "7ef21536a84904df946f96cd774df9694b99027b1f36d6c8221b8b164fe7a831",
+  "source_commit": "09f2f6b6785a31973dde9619d5a8ed5600b73d5f",
+  "annotation_sha256": "24e8df777bee34102591e7b15901b931034ee2df3b549d632fb5b7094322e3dd",
+  "partition_sha256": "6c9ac8eb8e12bd5dc0af77c8d162a40c753d5a215d07eb85dc3a69c3973d9f98",
+  "scope": "TRAIN split rows only; grouped by task, target label, and parent video ID",
+  "asserted_split_values": ["train"],
+  "heldout_labels_read": false,
+  "sealed_audit_read": false,
+  "model_loaded": false,
+  "gpu_used": false,
+  "parent_identity_semantics": "source video ID; independent actor/site identity across dates is unknown",
+  "concentration_metric": "top 5 parent-video row counts divided by class row count",
+  "tasks": {
+    "material": {
+      "rows": 7928,
+      "parent_videos": 307,
+      "date_groups": 21,
+      "classes": {
+        "carpet": {"rows": 105, "parent_videos": 12, "date_groups": 5, "top5_parent_share_percent": 56.2},
+        "ceramic": {"rows": 213, "parent_videos": 19, "date_groups": 7, "top5_parent_share_percent": 41.3},
+        "cloth": {"rows": 925, "parent_videos": 58, "date_groups": 13, "top5_parent_share_percent": 18.9},
+        "dirt": {"rows": 58, "parent_videos": 7, "date_groups": 6, "top5_parent_share_percent": 94.8},
+        "drywall": {"rows": 381, "parent_videos": 36, "date_groups": 13, "top5_parent_share_percent": 34.1},
+        "glass": {"rows": 171, "parent_videos": 14, "date_groups": 7, "top5_parent_share_percent": 62.6},
+        "grass": {"rows": 89, "parent_videos": 4, "date_groups": 1, "top5_parent_share_percent": 100.0},
+        "gravel": {"rows": 49, "parent_videos": 3, "date_groups": 3, "top5_parent_share_percent": 100.0},
+        "leaf": {"rows": 160, "parent_videos": 13, "date_groups": 6, "top5_parent_share_percent": 61.2},
+        "metal": {"rows": 1734, "parent_videos": 109, "date_groups": 16, "top5_parent_share_percent": 11.9},
+        "paper": {"rows": 734, "parent_videos": 45, "date_groups": 11, "top5_parent_share_percent": 26.0},
+        "plastic": {"rows": 933, "parent_videos": 80, "date_groups": 12, "top5_parent_share_percent": 17.0},
+        "plastic-bag": {"rows": 157, "parent_videos": 14, "date_groups": 6, "top5_parent_share_percent": 66.2},
+        "rock": {"rows": 592, "parent_videos": 40, "date_groups": 14, "top5_parent_share_percent": 29.2},
+        "tile": {"rows": 87, "parent_videos": 9, "date_groups": 3, "top5_parent_share_percent": 71.3},
+        "water": {"rows": 109, "parent_videos": 2, "date_groups": 1, "top5_parent_share_percent": 100.0},
+        "wood": {"rows": 1431, "parent_videos": 97, "date_groups": 18, "top5_parent_share_percent": 11.7}
+      }
+    },
+    "action": {
+      "rows": 7946,
+      "parent_videos": 308,
+      "date_groups": 21,
+      "classes": {
+        "hit": {"rows": 5389, "parent_videos": 307, "date_groups": 21, "top5_parent_share_percent": 5.0},
+        "scratch": {"rows": 2557, "parent_videos": 293, "date_groups": 21, "top5_parent_share_percent": 6.5}
+      }
+    },
+    "reaction": {
+      "rows": 7833,
+      "parent_videos": 308,
+      "date_groups": 21,
+      "classes": {
+        "deform": {"rows": 821, "parent_videos": 110, "date_groups": 19, "top5_parent_share_percent": 17.1},
+        "rigid-motion": {"rows": 853, "parent_videos": 189, "date_groups": 20, "top5_parent_share_percent": 12.8},
+        "scatter": {"rows": 272, "parent_videos": 57, "date_groups": 19, "top5_parent_share_percent": 43.8},
+        "splash": {"rows": 112, "parent_videos": 8, "date_groups": 3, "top5_parent_share_percent": 97.3},
+        "static": {"rows": 5775, "parent_videos": 289, "date_groups": 21, "top5_parent_share_percent": 5.2}
+      }
+    }
+  },
+  "limitations": [
+    "Parent-video counts do not prove actor/site independence.",
+    "Train-only counts do not estimate validation/test performance or label accuracy.",
+    "The source label-observability review is still pending independent human responses.",
+    "Small-group classes are retained and are not candidates for unsupported broad-quality claims."
+  ]
+}
