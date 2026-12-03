@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "screened_at": "2026-12-04",
+  "source": "VisDrone/VisDrone-Dataset",
+  "source_commit": "4364e8265275dfa44fd8f767b5180af58580194d",
+  "source_commit_date": "2023-09-24T06:42:49Z",
+  "source_api": "https://api.github.com/repos/VisDrone/VisDrone-Dataset",
+  "source_readme": "https://github.com/VisDrone/VisDrone-Dataset/blob/4364e8265275dfa44fd8f767b5180af58580194d/README.md",
+  "repository_license": null,
+  "pinned_root_files": ["README.md"],
+  "reported_video_clips": 288,
+  "reported_video_frames": 261908,
+  "reported_static_images": 10209,
+  "reported_cities": 14,
+  "reported_manual_boxes": 2600000,
+  "declared_tasks": [
+    "image object detection",
+    "video object detection",
+    "single-object tracking",
+    "multi-object tracking",
+    "crowd counting"
+  ],
+  "option_decision_protocol": "not established",
+  "grouped_split_integrity": "not established",
+  "test_dev_annotations_reported_public": true,
+  "decision": "REVIEW_NO_LICENSE",
+  "reasons": [
+    "No dataset license or product-directed training grant is established by the pinned repository.",
+    "Video/source-group split integrity and an option-based Decision task are not established."
+  ],
+  "payload_accessed": false,
+  "test_dev_annotations_accessed": false,
+  "model_or_gpu_used": false,
+  "evaluation_or_sealed_audit_data_accessed": false,
+  "prior_repository_screen_found": false
+}
