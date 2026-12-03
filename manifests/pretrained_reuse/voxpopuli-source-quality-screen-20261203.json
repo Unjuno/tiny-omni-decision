@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "audit_id": "voxpopuli-source-quality-screen-20261203",
+  "source_revision": {
+    "official_repository": "facebookresearch/voxpopuli",
+    "ref": "main",
+    "commit": "f7a3bb98d664e1d031763ec4f7639c4a530c64e9",
+    "readme_sha256": "4133d4ac56b283e295b1704e762a85df88700072fca4d675b914a0f396c855e8",
+    "hub_dataset": "facebook/voxpopuli",
+    "hub_ref": "main",
+    "hub_commit": "42f01879c780b4a2e90ec0b4f616c2ece526e4f1",
+    "hub_readme_sha256": "eb1a3f01c5529449ce57a4bbbe5343361860a5e1335d8fec43657506d4059b45"
+  },
+  "publisher_claims": {
+    "english_transcribed_hours": 543,
+    "english_transcribed_speakers": 1313,
+    "hf_english_train_examples": 182482,
+    "hf_english_validation_examples": 1753,
+    "hf_full_english_download_bytes": 98803059660,
+    "hf_full_english_prepared_bytes": 120723627302,
+    "speaker_disjoint_split_claim": true,
+    "exact_pinned_hub_speaker_overlap_verified": false
+  },
+  "label_quality": {
+    "transcription_method": "ASR forced alignment to parliamentary source transcripts",
+    "publisher_acknowledges_transcription_or_alignment_errors": true,
+    "filter_max_character_error_rate": 0.20,
+    "hf_is_gold_transcript_field_semantics": "UNKNOWN",
+    "independent_label_review": false
+  },
+  "rights": {
+    "repository_data_license_claim": "CC0",
+    "hub_dataset_card_license_claims": ["CC0-1.0", "other"],
+    "underlying_source": "European Parliament event recordings",
+    "source_rights_conditions": "Attribution and item-specific / third-party / personality-right review required",
+    "product_training_rights": "REVIEW_REQUIRED",
+    "fit_admission": false
+  },
+  "access_and_compute": {
+    "payload_downloaded": false,
+    "train_rows_opened": false,
+    "validation_rows_opened": false,
+    "test_rows_opened": false,
+    "model_or_gpu_used": false,
+    "sealed_data_accessed": false
+  },
+  "disposition": "RESEARCH_LEAD_NOT_ADMITTED_PENDING_TRANSCRIPT_QUALITY_AND_SOURCE_RIGHTS_REVIEW"
+}
