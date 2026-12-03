@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "audit_id": "bsd35kcs-audio-signal-quality-20261203-1923jst",
+  "source_commit": "2def3ff0d1b2fe4cc0b6601fd9072625a35ad680",
+  "audit_code_sha256": "f969206606e78949a15d31593fc58e6e232acf8795c9a4a692c936f814be0e9b",
+  "execution": {
+    "started_jst": "2026-12-03T18:54:31+09:00",
+    "completed_jst": "2026-12-03T19:23:05+09:00",
+    "exit_code": 0,
+    "local_cpu_seconds_approx": 1435,
+    "peak_working_set_bytes_approx": 80371712,
+    "gpu_used": false,
+    "cloud_or_paid_compute": false
+  },
+  "input": {
+    "attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+    "manifest_sha256": "d84a26161ab82ffbb6241d8c243cfccbffb23df3fd602596280343c233464b4f",
+    "manifest_rows": 15455
+  },
+  "external_result": {
+    "path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\bsd35kcs-audio-content-20261203-attempt-02\\result.json",
+    "sha256": "80b6940b28596c05334d6fa2a0fd153736a722cbdb7ff1e7cfd7b6fa5120da3e",
+    "bytes": 6744,
+    "kept_outside_git": true,
+    "contains_per_example_outlier_metadata": true
+  },
+  "measurements": {
+    "rows_analyzed": 15455,
+    "verified_file_sha256_count": 15455,
+    "classes": 23,
+    "uploaders": 1181,
+    "class_rows_min_median_max": [16, 595, 2792],
+    "duration_seconds": {
+      "p05": 0.5353514739229025,
+      "median": 13.494943310657597,
+      "p95": 30.0,
+      "max": 30.0
+    },
+    "normalized_rms": {
+      "p05": 0.0013129657325070246,
+      "median": 0.04745193572925033,
+      "p95": 0.2448108443547724,
+      "max": 0.9961799117326057
+    },
+    "zero_sample_fraction": {
+      "p05": 0.00010925759364096665,
+      "median": 0.0039705215419501136,
+      "p95": 0.20431653291512716,
+      "max": 1.0
+    },
+    "near_full_scale_fraction": {
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.00006355110205313995,
+      "max": 0.9868348076869748
+    },
+    "files_with_near_full_scale_fraction_over_10pct": 24,
+    "files_with_near_full_scale_fraction_over_10pct_share": 0.0015538650928502103,
+    "encoded_duplicate_excess_rows": 6,
+    "decoded_pcm_duplicate_groups_from_separate_audit": 7,
+    "decoded_cross_class_duplicate_groups": 2
+  },
+  "review_status": {
+    "main_review_rows_per_sheet": 453,
+    "main_review_decisions_filled": 0,
+    "main_review_confidence_entries_filled": 0,
+    "main_sheet_sha256": [
+      "b3b0bd463f64999d57f0abf9bade74ff054f22d42fa4d43a98882cf9055b0a43",
+      "cc5e8881ad1b6935304495a985da246293e36a3e596bf1880cb0a47cf188e393"
+    ],
+    "duplicate_review_rows_per_sheet": 8,
+    "duplicate_review_decisions_filled": 0,
+    "duplicate_review_confidence_entries_filled": 0,
+    "duplicate_sheet_sha256": [
+      "17a3930dd4a5d9b94e2471fc50ded93f4b3f950d6f9d9cc77ed1e8ee94ff7b7b",
+      "10e6468c9b3a4b81ca18e293bc76f43cf6b47ea33ab3089e187882d2bc47e782"
+    ],
+    "source_admitted_for_fitting": false
+  },
+  "label_data_used": false,
+  "audio_playback_or_semantic_review": false,
+  "examples_filtered_or_relabelled": false,
+  "model_loaded_or_run": false,
+  "sealed_evaluation_accessed": false,
+  "acquisition_modified": false
+}
