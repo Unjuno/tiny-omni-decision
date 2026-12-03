@@ -78,6 +78,25 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _read_excluded_sound_ids(path: Path, expected_sha256: str) -> tuple[set[str], str]:
+    raw_ids = path.read_bytes()
+    file_sha256 = _sha256(raw_ids)
+    if file_sha256 != expected_sha256.casefold():
+        raise ValueError("reserved sound ID file SHA-256 mismatch")
+    try:
+        lines = raw_ids.decode("utf-8").splitlines()
+    except UnicodeDecodeError as exc:
+        raise ValueError("reserved sound ID file must be UTF-8") from exc
+    if any(not line.strip() or line != line.strip() for line in lines):
+        raise ValueError("reserved sound ID file contains a blank or non-canonical line")
+    ids = set(lines)
+    if len(ids) != len(lines):
+        raise ValueError("reserved sound ID file contains duplicate IDs")
+    if not ids:
+        raise ValueError("reserved sound ID file is empty")
+    return ids, file_sha256
+
+
 def _read_pinned_csv(
     path: Path, member_name: str, sha256: str, md5: str, expected_rows: int
 ) -> tuple[list[dict[str, str]], dict[str, Any]]:
@@ -135,11 +154,18 @@ def _clean_rows(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], Count
 
 
 def candidate_train_rows(
-    bsd35k_rows: list[dict[str, str]], bsd10k_rows: list[dict[str, str]], *, seed: int = 17
+    bsd35k_rows: list[dict[str, str]],
+    bsd10k_rows: list[dict[str, str]],
+    *,
+    seed: int = 17,
+    exclude_sound_ids: set[str] | None = None,
 ) -> list[dict[str, str]]:
-    """Return license/class/identity-filtered BSD35k rows for training only."""
+    """Return eligible training rows, excluding any explicitly reserved IDs."""
     rows, _ = _clean_rows(bsd35k_rows)
     legacy_rows, _ = _clean_rows(bsd10k_rows)
+    excluded = exclude_sound_ids or set()
+    if any(not isinstance(sound_id, str) or not sound_id.strip() for sound_id in excluded):
+        raise ValueError("excluded sound IDs must be non-empty strings")
     legacy_eligible = [row for row in legacy_rows if row["license_id"] in ALLOWED_AUDIO_LICENSES]
     legacy_assignment = _group_stratified_folds(legacy_eligible, seed=seed)
     legacy_dev_uploaders = {
@@ -153,6 +179,7 @@ def candidate_train_rows(
         and row["license_id"] in ALLOWED_AUDIO_LICENSES
         and row["sound_id"] not in legacy_ids
         and row["uploader"] not in legacy_dev_uploaders
+        and row["sound_id"] not in excluded
     ]
 
 
@@ -300,7 +327,12 @@ def media_identity_grouped_folds(
 
 
 def audit_metadata(
-    bsd35k_rows: list[dict[str, str]], bsd10k_rows: list[dict[str, str]], *, seed: int = 17
+    bsd35k_rows: list[dict[str, str]],
+    bsd10k_rows: list[dict[str, str]],
+    *,
+    seed: int = 17,
+    exclude_sound_ids: set[str] | None = None,
+    exclude_sound_ids_sha256: str | None = None,
 ) -> dict[str, Any]:
     rows, license_counts = _clean_rows(bsd35k_rows)
     legacy_rows, _ = _clean_rows(bsd10k_rows)
@@ -326,7 +358,15 @@ def audit_metadata(
         for row in rows
         if row["class"] in BST_CLASSES and row["license_id"] in ALLOWED_AUDIO_LICENSES
     ]
-    candidate = candidate_train_rows(bsd35k_rows, bsd10k_rows, seed=seed)
+    excluded_ids = exclude_sound_ids or set()
+    candidate_before_exclusion = candidate_train_rows(bsd35k_rows, bsd10k_rows, seed=seed)
+    candidate_before_ids = {row["sound_id"] for row in candidate_before_exclusion}
+    exclusion_overlap = candidate_before_ids & excluded_ids
+    if excluded_ids and not exclusion_overlap:
+        raise ValueError("reserved sound IDs do not intersect eligible training candidates")
+    candidate = candidate_train_rows(
+        bsd35k_rows, bsd10k_rows, seed=seed, exclude_sound_ids=excluded_ids
+    )
     candidate_uploaders = {row["uploader"] for row in candidate}
     class_uploader_counts: dict[str, Counter[str]] = {}
     for row in candidate:
@@ -444,6 +484,13 @@ def audit_metadata(
             "uploader_overlap_with_bsd10k_seed17_validation": len(bsd10k_dev_group_overlap),
         },
         "train_only_candidate_after_dev_identity_exclusion": {
+            "examples_before_reserved_id_exclusion": len(candidate_before_exclusion),
+            "reserved_id_exclusions": len(exclusion_overlap),
+            "reserved_id_list_count": len(excluded_ids),
+            "reserved_id_list_canonical_sha256": (
+                _sha256("\n".join(sorted(excluded_ids)).encode()) if excluded_ids else None
+            ),
+            "reserved_id_list_file_sha256": exclude_sound_ids_sha256,
             "examples": len(candidate),
             "unique_sound_ids": len({row["sound_id"] for row in candidate}),
             "unique_uploaders": len(candidate_uploaders),
@@ -511,7 +558,14 @@ def audit_metadata(
     }
 
 
-def audit_archives(bsd35k_zip: Path, bsd10k_zip: Path, *, seed: int = 17) -> dict[str, Any]:
+def audit_archives(
+    bsd35k_zip: Path,
+    bsd10k_zip: Path,
+    *,
+    seed: int = 17,
+    exclude_sound_ids: set[str] | None = None,
+    exclude_sound_ids_sha256: str | None = None,
+) -> dict[str, Any]:
     bsd35k_rows, bsd35k_pin = _read_pinned_csv(
         bsd35k_zip, METADATA_MEMBER, EXPECTED_ARCHIVE_SHA256, EXPECTED_ARCHIVE_MD5, EXPECTED_ROWS
     )
@@ -522,7 +576,13 @@ def audit_archives(bsd35k_zip: Path, bsd10k_zip: Path, *, seed: int = 17) -> dic
         "4c62c705fc39b83cd351098ab314274c",
         10_956,
     )
-    result = audit_metadata(bsd35k_rows, bsd10k_rows, seed=seed)
+    result = audit_metadata(
+        bsd35k_rows,
+        bsd10k_rows,
+        seed=seed,
+        exclude_sound_ids=exclude_sound_ids,
+        exclude_sound_ids_sha256=exclude_sound_ids_sha256,
+    )
     result["archives"] = {"bsd35kcs_metadata": bsd35k_pin, "bsd10k_reference_metadata": bsd10k_pin}
     result["split_seed_for_reference_validation"] = seed
     result["audio_media_accessed"] = False
@@ -538,8 +598,31 @@ def main() -> None:
     parser.add_argument("bsd10k_metadata_zip", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument(
+        "--exclude-sound-ids",
+        type=Path,
+        help="one reserved sound_id per line; requires its expected file SHA-256",
+    )
+    parser.add_argument("--exclude-sound-ids-sha256")
     args = parser.parse_args()
-    result = audit_archives(args.bsd35k_metadata_zip, args.bsd10k_metadata_zip, seed=args.seed)
+    if (args.exclude_sound_ids is None) != (args.exclude_sound_ids_sha256 is None):
+        parser.error("--exclude-sound-ids and --exclude-sound-ids-sha256 must be supplied together")
+    exclude_ids: set[str] | None = None
+    exclude_file_sha256: str | None = None
+    if args.exclude_sound_ids is not None:
+        try:
+            exclude_ids, exclude_file_sha256 = _read_excluded_sound_ids(
+                args.exclude_sound_ids, args.exclude_sound_ids_sha256
+            )
+        except ValueError as exc:
+            parser.error(str(exc))
+    result = audit_archives(
+        args.bsd35k_metadata_zip,
+        args.bsd10k_metadata_zip,
+        seed=args.seed,
+        exclude_sound_ids=exclude_ids,
+        exclude_sound_ids_sha256=exclude_file_sha256,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 

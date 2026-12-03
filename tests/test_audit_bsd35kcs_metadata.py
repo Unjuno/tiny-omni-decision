@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
@@ -10,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from scripts.pretrained_reuse.audit_bsd35kcs_metadata import (
+    _read_excluded_sound_ids,
     audit_metadata,
     candidate_train_rows,
     media_identity_grouped_folds,
@@ -79,6 +81,65 @@ def test_candidate_hash_and_counts_are_deterministic() -> None:
     first = audit_metadata(fresh, legacy, seed=17)
     second = audit_metadata(fresh, legacy, seed=17)
     assert first == second
+
+
+def test_reserved_sound_ids_are_excluded_from_train_candidates() -> None:
+    by4 = "https://creativecommons.org/licenses/by/4.0/"
+    legacy = [
+        _row(f"old-{group}-{idx}", f"legacy-{group}", "fx-a" if idx % 2 else "ss-u", by4)
+        for group in range(25)
+        for idx in range(2)
+    ]
+    fresh = [
+        _row("reserved-review-id", "fresh-uploader-a", "fx-a", by4),
+        _row("fit-id", "fresh-uploader-b", "ss-u", by4),
+    ]
+
+    result = audit_metadata(fresh, legacy, seed=17, exclude_sound_ids={"reserved-review-id"})
+    candidates = result["train_only_candidate_after_dev_identity_exclusion"]
+
+    assert candidates["examples_before_reserved_id_exclusion"] == 2
+    assert candidates["reserved_id_exclusions"] == 1
+    assert candidates["reserved_id_list_count"] == 1
+    assert candidates["reserved_id_list_canonical_sha256"]
+    assert candidates["examples"] == 1
+    assert candidates["sample_id_sha256"] == hashlib.sha256(b"fit-id").hexdigest()
+
+
+def test_reserved_sound_ids_must_intersect_candidate_set() -> None:
+    by4 = "https://creativecommons.org/licenses/by/4.0/"
+    legacy = [
+        _row(f"old-{group}-{idx}", f"legacy-{group}", "fx-a" if idx % 2 else "ss-u", by4)
+        for group in range(25)
+        for idx in range(2)
+    ]
+    fresh = [_row("fit-id", "fresh-uploader", "fx-a", by4)]
+
+    with pytest.raises(ValueError, match="do not intersect"):
+        audit_metadata(fresh, legacy, seed=17, exclude_sound_ids={"wrong-id"})
+
+
+def test_reserved_sound_id_file_requires_exact_hash_and_unique_canonical_ids(
+    tmp_path: Path,
+) -> None:
+    ids_path = tmp_path / "reserved.txt"
+    ids_path.write_text("id-a\nid-b\n", encoding="utf-8", newline="")
+    digest = hashlib.sha256(ids_path.read_bytes()).hexdigest()
+
+    ids, actual_digest = _read_excluded_sound_ids(ids_path, digest.upper())
+    assert ids == {"id-a", "id-b"}
+    assert actual_digest == digest
+
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        _read_excluded_sound_ids(ids_path, "0" * 64)
+
+    ids_path.write_text("id-a\nid-a\n", encoding="utf-8", newline="")
+    with pytest.raises(ValueError, match="duplicate"):
+        _read_excluded_sound_ids(ids_path, hashlib.sha256(ids_path.read_bytes()).hexdigest())
+
+    ids_path.write_text(" id-a\n", encoding="utf-8", newline="")
+    with pytest.raises(ValueError, match="non-canonical"):
+        _read_excluded_sound_ids(ids_path, hashlib.sha256(ids_path.read_bytes()).hexdigest())
 
 
 def test_uploader_presence_folds_are_stable_across_python_hash_seeds() -> None:
