@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "screened_at": "2026-12-04",
+  "source": "XinhaoMei/WavCaps",
+  "source_commit": "a5a9649ce305d7fe82cfcf5d6a4a12f03df9ef1e",
+  "source_readme": "https://github.com/XinhaoMei/WavCaps/blob/a5a9649ce305d7fe82cfcf5d6a4a12f03df9ef1e/README.md",
+  "source_commit_api": "https://api.github.com/repos/XinhaoMei/WavCaps/commits/master",
+  "upstream_claimed_scale": "approximately 400,000 weakly labelled audio-caption pairs",
+  "reported_sources": [
+    "FreeSound",
+    "BBC Sound Effects",
+    "SoundBible",
+    "AudioSet Strongly-labelled Subset"
+  ],
+  "label_construction": "ChatGPT-assisted filtering and transformation of raw descriptions",
+  "use_restriction": "academic use only; audios for research purposes only",
+  "decision": "NOT_ADMITTED_PRODUCT_DIRECTED_USE",
+  "reasons": [
+    "The upstream aggregate dataset restriction is research-only and fails product-directed use.",
+    "Weak audio-caption labels do not directly define calibrated supplied-option Decision targets."
+  ],
+  "payload_accessed": false,
+  "caption_payload_accessed": false,
+  "model_or_gpu_used": false,
+  "evaluation_or_sealed_audit_data_accessed": false,
+  "prior_repository_entry_found": false
+}
