@@ -71,9 +71,10 @@ reserved-ID file. The validator still verifies the **entire** completed
 acquisition against pinned metadata, all media hashes/WAV constraints,
 duplicate-media grouping, and acquisition receipts first. Only after those
 checks pass does it write a separate JSONL candidate roster. That roster
-contains only completed audio rows, omits duration-excluded items and all
-reserved review IDs, and records sound ID, relative media path, uploader group,
-class, license, media SHA-256, and diagnostic grouped fold. The output path must be new and
+contains only completed audio rows, omits duration-excluded items, all reserved
+review IDs, and any other IDs with an exact media hash matching a review item.
+It records sound ID, relative media path, uploader group, class, license, media
+SHA-256, and diagnostic grouped fold. The output path must be new and
 outside the read-only acquisition directory. It never modifies the source
 manifest or WAV files.
 
@@ -96,6 +97,7 @@ splits from this roster and independently verify that no reserved review ID
 appears in any model-fitting or selection partition.
 
 The expanded targeted suite now passes 30 tests, including source acquisition
-resume, full media validation, non-overwrite behavior, reserved-ID exclusion,
-and fail-closed behavior when IDs do not match. Ruff passes on the changed
-scripts and tests. The live acquisition has not been validated or modified.
+resume, full media validation, non-overwrite behavior, reserved-ID and exact
+media-identity exclusion, and fail-closed behavior when IDs do not match. Ruff
+passes on the changed scripts and tests. The live acquisition has not been
+validated or modified.

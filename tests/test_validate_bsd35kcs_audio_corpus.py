@@ -25,7 +25,11 @@ def _wav(path: Path, value: int) -> bytes:
 
 
 def _build_run(
-    tmp_path: Path, *, duplicate: bool = False, duration_exclusion: bool = False
+    tmp_path: Path,
+    *,
+    duplicate: bool = False,
+    duration_exclusion: bool = False,
+    extra_rows: int = 0,
 ) -> tuple[Path, list[dict[str, str]]]:
     run_dir = tmp_path / "corpus"
     audio_dir = run_dir / "audio"
@@ -37,7 +41,7 @@ def _build_run(
             "class": "fx-a",
             "license_id": "CC0-1.0" if index % 2 == 0 else "CC-BY-4.0",
         }
-        for index in range(6)
+        for index in range(6 + extra_rows)
     ]
     if duplicate:
         expected_rows[1]["class"] = "ss-u"
@@ -65,7 +69,9 @@ def _build_run(
             )
             continue
         shared_duplicate = duplicate and index in {0, 1}
-        data = _wav(audio_dir / f"{row['sound_id']}.wav", 7 if shared_duplicate else index + 1)
+        data = _wav(
+            audio_dir / f"{row['sound_id']}.wav", 7 if shared_duplicate else index + 10
+        )
         file_hash = hashlib.sha256(data).hexdigest()
         file_hashes.append(file_hash)
         records.append(
@@ -97,7 +103,7 @@ def _build_run(
         "dcase_evaluation_media_or_labels_accessed": False,
         "model_or_gpu_used": False,
         "media_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
-        "selected_examples": 6,
+        "selected_examples": len(expected_rows),
         "completed_examples": len(records),
         "excluded_examples": len(exclusions),
         "processed_examples": len(records) + len(exclusions),
@@ -196,7 +202,7 @@ def test_duration_exclusions_are_explicit_and_remain_outside_training_media(
 def test_reserved_review_ids_are_removed_from_separate_fit_candidate_manifest(
     tmp_path: Path,
 ) -> None:
-    run_dir, expected_rows = _build_run(tmp_path)
+    run_dir, expected_rows = _build_run(tmp_path, duplicate=True, extra_rows=1)
     reserved_path = tmp_path / "reserved-review-ids.txt"
     reserved_path.write_text("id-0\n", encoding="utf-8", newline="")
     reserved_hash = hashlib.sha256(reserved_path.read_bytes()).hexdigest()
@@ -205,7 +211,7 @@ def test_reserved_review_ids_are_removed_from_separate_fit_candidate_manifest(
     result = validate_corpus(
         run_dir,
         expected_rows,
-        expected_examples=6,
+        expected_examples=7,
         reserved_review_ids={"id-0"},
         reserved_review_ids_file_sha256=reserved_hash,
         fit_candidate_manifest_output=manifest_output,
@@ -217,10 +223,13 @@ def test_reserved_review_ids_are_removed_from_separate_fit_candidate_manifest(
     assert filter_report["reserved_id_count"] == 1
     assert filter_report["reserved_ids_in_completed_audio"] == 1
     assert filter_report["completed_audio_rows_excluded"] == 1
+    assert filter_report["reserved_review_media_hash_count"] == 1
+    assert filter_report["duplicate_media_ids_excluded"] == 1
     assert filter_report["fit_candidate_rows"] == 5
     assert {row["sound_id"] for row in manifest_rows} == {
-        "id-1", "id-2", "id-3", "id-4", "id-5"
+        "id-2", "id-3", "id-4", "id-5", "id-6"
     }
+    assert all(row["sound_id"] != "id-1" for row in manifest_rows)
     assert all("grouped_fold" in row and "media_sha256" in row for row in manifest_rows)
     assert result["media_manifest_sha256"] == hashlib.sha256(
         (run_dir / "media-manifest.jsonl").read_bytes()
@@ -230,7 +239,7 @@ def test_reserved_review_ids_are_removed_from_separate_fit_candidate_manifest(
         validate_corpus(
             run_dir,
             expected_rows,
-            expected_examples=6,
+            expected_examples=7,
             reserved_review_ids={"id-0"},
             reserved_review_ids_file_sha256=reserved_hash,
             fit_candidate_manifest_output=manifest_output,

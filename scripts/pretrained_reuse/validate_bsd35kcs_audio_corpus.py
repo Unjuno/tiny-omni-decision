@@ -329,10 +329,23 @@ def validate_corpus(
         raise ValueError(
             "reserved review IDs do not intersect the completed acquisition candidates"
         )
+    reserved_review_media_hashes = {
+        str(rows_by_id[sound_id]["file_sha256"])
+        for sound_id in set(rows_by_id) & reserved_ids
+    } | {
+        str(exclusions_by_id[sound_id]["file_sha256"])
+        for sound_id in set(exclusions_by_id) & reserved_ids
+    }
+    review_identity_duplicate_candidate_ids = {
+        sound_id
+        for sound_id, digest in media_hashes_by_id.items()
+        if sound_id not in reserved_ids and digest in reserved_review_media_hashes
+    }
     fit_candidate_rows = [
         expected_by_id[sound_id]
         for sound_id in sorted(rows_by_id)
         if sound_id not in reserved_ids
+        and sound_id not in review_identity_duplicate_candidate_ids
     ]
     if reserved_ids and not fit_candidate_rows:
         raise ValueError("reserved review exclusion leaves no completed fit-candidate audio")
@@ -340,6 +353,7 @@ def validate_corpus(
         sound_id: media_hashes_by_id[sound_id]
         for sound_id in sorted(rows_by_id)
         if sound_id not in reserved_ids
+        and sound_id not in review_identity_duplicate_candidate_ids
     }
     fit_candidate_folds = (
         media_identity_grouped_folds(fit_candidate_rows, fit_candidate_media_hashes, seed=17)
@@ -415,6 +429,8 @@ def validate_corpus(
                 "reserved_ids_in_candidate_metadata": len(reserved_candidate_overlap),
                 "reserved_ids_in_completed_audio": len(set(rows_by_id) & reserved_ids),
                 "completed_audio_rows_excluded": len(set(rows_by_id) & reserved_ids),
+                "reserved_review_media_hash_count": len(reserved_review_media_hashes),
+                "duplicate_media_ids_excluded": len(review_identity_duplicate_candidate_ids),
                 "fit_candidate_rows": len(fit_candidate_rows),
                 "fit_candidate_id_sha256": fit_id_sha256,
                 "fit_candidate_manifest_sha256": fit_manifest_sha256,
