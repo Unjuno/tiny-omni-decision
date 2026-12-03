@@ -25,16 +25,16 @@ AUDIO_CACHE_SHA256 = "9befbf361034b151aadfdfe0a5c79fda48ac406f7b2fe5c51a5e8749f2
 TEXT_CACHE_SHA256 = "75d5fecd358498c1c9f13ad39ea7eada2e155e9da13894d8f50e883c9fd4c13a"
 
 
-def _speaker_cluster_interval(
+def _cluster_bootstrap_interval(
     correct: np.ndarray,
     shuffled: np.ndarray,
-    speakers: list[str],
+    clusters: list[str],
     *,
     seed: int = 1701,
     replicates: int = 2_000,
 ) -> dict[str, Any]:
-    groups = sorted(set(speakers))
-    by_group = {group: np.flatnonzero(np.asarray(speakers) == group) for group in groups}
+    groups = sorted(set(clusters))
+    by_group = {group: np.flatnonzero(np.asarray(clusters) == group) for group in groups}
     rng = np.random.default_rng(seed)
     deltas = np.empty(replicates, dtype=np.float64)
     for replicate in range(replicates):
@@ -42,8 +42,8 @@ def _speaker_cluster_interval(
         indices = np.concatenate([by_group[group] for group in sampled])
         deltas[replicate] = float(correct[indices].mean() - shuffled[indices].mean())
     return {
-        "unit": "validation speaker_id cluster",
-        "speakers": len(groups),
+        "unit": "validation donor-connected component",
+        "clusters": len(groups),
         "replicates": replicates,
         "seed": seed,
         "accuracy_delta_correct_audio_minus_permuted": float(correct.mean() - shuffled.mean()),
@@ -52,6 +52,28 @@ def _speaker_cluster_interval(
             float(np.quantile(deltas, 0.975)),
         ],
     }
+
+
+def _donor_component_labels(rows: list[dict[str, Any]]) -> list[str]:
+    parents: dict[str, str] = {}
+
+    def find(item: str) -> str:
+        parents.setdefault(item, item)
+        if parents[item] != item:
+            parents[item] = find(parents[item])
+        return parents[item]
+
+    def union(left: str, right: str) -> None:
+        left_root = find(left)
+        right_root = find(right)
+        if left_root != right_root:
+            parents[right_root] = left_root
+
+    for row in rows:
+        sample_id = str(row["sample_id"])
+        for donor_id in row["distractor_ids_by_condition"]["exact_wordcount_hard"]:
+            union(sample_id, str(donor_id))
+    return [find(str(row["sample_id"])) for row in rows]
 
 
 def evaluate_audio_alignment(
@@ -107,7 +129,6 @@ def evaluate_audio_alignment(
     correct_probabilities: list[np.ndarray] = []
     shuffled_probabilities: list[np.ndarray] = []
     targets: list[int] = []
-    speakers: list[str] = []
     predictions: list[dict[str, Any]] = []
     with torch.inference_mode():
         for index, row in enumerate(rows):
@@ -133,7 +154,6 @@ def evaluate_audio_alignment(
             correct_probabilities.append(aligned_probs)
             shuffled_probabilities.append(mismatched_probs)
             targets.append(target)
-            speakers.append(str(row["speaker_id"]))
             predictions.append(
                 {
                     "sample_id": row["sample_id"],
@@ -167,8 +187,8 @@ def evaluate_audio_alignment(
             "aligned_audio": metric_summary(aligned_array, target_array),
             "permuted_audio": metric_summary(shuffled_array, target_array),
         },
-        "accuracy_delta_cluster_bootstrap": _speaker_cluster_interval(
-            aligned_correct, shuffled_correct, speakers
+        "accuracy_delta_donor_component_bootstrap": _cluster_bootstrap_interval(
+            aligned_correct, shuffled_correct, _donor_component_labels(rows)
         ),
         "inputs_sha256": {
             "exact_validation": sha256_file(exact_validation),
@@ -182,8 +202,8 @@ def evaluate_audio_alignment(
             "The validation set has already been used for model selection and is exposed.",
             "A single deterministic audio derangement is a sensitivity diagnostic, "
             "not a new benchmark.",
-            "Speaker-cluster uncertainty does not account for repeated "
-            "distractor-transcript donors.",
+            "Donor-connected components are a structural clustering proxy; they do not "
+            "prove statistical independence.",
             "The intervention measures dependence on aligned audio features, "
             "not general audio quality.",
         ],

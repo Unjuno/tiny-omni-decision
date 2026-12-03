@@ -19,18 +19,19 @@ No training, calibration, checkpoint selection, or sealed-audit access occurred.
 | Permuted audio | 23.42% | 5.0442 | 1.3125 | 0.6107 | 0.8449 |
 
 Aligned audio exceeds the single permuted-audio control by 64.12 percentage
-points. A 2,000-replicate speaker-cluster bootstrap (50 speakers, seed 1701)
-gives a 95% percentile interval of 62.18 to 65.85 percentage points. This
-supports the narrow finding that the selected readout depends on aligned audio
-features on this task. It does not show that the task is representative of
+points. A 2,000-replicate bootstrap by exact-condition donor-connected component
+(48 components, seed 1701) gives a 95% percentile interval of 62.40 to 65.80
+percentage points. The components are structural groups, not proof of
+statistical independence. This supports the narrow finding that the selected
+readout depends on aligned audio features on this task. It does not show that the task is representative of
 natural conversation, other audio domains, or multimodal reasoning generally.
 
 The permuted condition is an out-of-distribution intervention and its poor
 calibration is expected; its NLL/ECE must not be read as a natural deployment
-metric. Repeated distractor-transcript donor reuse is not represented in the
-speaker-cluster interval. The validation set was used for early stopping and
-checkpoint selection, so these remain development diagnostics rather than blind
-quality estimates.
+metric. The component bootstrap treats these connected groups as its resampling
+unit; dependencies not captured by the graph remain unmodeled. The validation
+set was used for early stopping and checkpoint selection, so these remain
+development diagnostics rather than blind quality estimates.
 
 ## Reproduction and artifacts
 
@@ -40,9 +41,9 @@ python -m scripts.pretrained_reuse.audit_librispeech_audio_alignment `
   --checkpoint D:/CodexArtifacts/pretrained-reuse-r2-local/librispeech-exact-length-patha-20261203-attempt-01/exact-length-joint-best.pt `
   --audio-cache C:/CodexArtifacts/pretrained-reuse-r2-active/librispeech-train-clean-100-patha-20261201-attempt-01/validation-audio-features.npz `
   --text-cache C:/CodexArtifacts/pretrained-reuse-r2-active/librispeech-train-clean-100-patha-20261201-attempt-01/text-features.npz `
-  --output D:/CodexArtifacts/pretrained-reuse-r2-local/librispeech-exact-length-audio-alignment-20261203-attempt-01
+  --output D:/CodexArtifacts/pretrained-reuse-r2-local/librispeech-exact-length-audio-alignment-20261203-attempt-03
 ```
 
-The JSON report SHA-256 is `FE3CD143A4F5C537EA7352B6236743EFB250030945A932F44958B63D8F31FD51`; predictions SHA-256 is `15BFB5AE8E6998EBBCA1A45CA1B200CAF16E1CBED58C41846CC3A7B74D90C0C9`. The audit source SHA-256 is `669025CE5E4141500545E83261233013AAD23F0D146BB62E8AC4A7BA9957486A`. Tests cover deterministic speaker-cluster bootstrap behavior. Predictions are at
-`D:\CodexArtifacts\pretrained-reuse-r2-local\librispeech-exact-length-audio-alignment-20261203-attempt-01\predictions.jsonl`.
+The JSON report SHA-256 is `6B2853C727867F7C31B4B4AC39407E97EF2FA01FBB047E688CEE8D3CA326AF17`; predictions SHA-256 is `15BFB5AE8E6998EBBCA1A45CA1B200CAF16E1CBED58C41846CC3A7B74D90C0C9`. The audit source SHA-256 is `18E00B988708C27BB92E07A801DD0EC0EA0C99935EC56DE43C4D9968E5606968`. Tests cover deterministic donor-component bootstrap and graph connectivity. Predictions are at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\librispeech-exact-length-audio-alignment-20261203-attempt-03\predictions.jsonl`.
 The output directory is separate; no existing checkpoint/cache was modified.
