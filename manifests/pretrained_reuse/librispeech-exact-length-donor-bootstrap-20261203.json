@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "audit_id": "librispeech-exact-length-donor-component-bootstrap-20261203",
+  "status": "COMPLETE_DEVELOPMENT_VALIDATION_UNCERTAINTY_DIAGNOSTIC",
+  "condition": "exact_wordcount_hard",
+  "inputs": {
+    "validation_jsonl_sha256": "275216551a02203bc9159ebd2cc1046d7a0160203ee66c17f36ed6e6f146838c",
+    "predictions_jsonl_sha256": "a3fa212fb8cf63a211cb0b258090d1062837c79be987937831789e3d0e046068",
+    "checkpoint_sha256": "24ec19cb7e590d5c0243b1e4885c663356401f0bbf73ca6f0487cace348e5f77",
+    "audit_script": "scripts/pretrained_reuse/bootstrap_librispeech_donor_metrics.py",
+    "audit_script_sha256": "60905046ced0e694508a4a3741afeae6e0cbcf224b016a3846c34aa48f688cb7",
+    "report_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/librispeech-exact-length-donor-bootstrap-20261203-attempt-02/report.json",
+    "report_sha256": "96a0d504a076125c1d2b9ba8d830e00508d789efc5bf7dacfd28eb90d62a92ff"
+  },
+  "point_metrics": {
+    "n": 3467,
+    "accuracy": 0.8753965964811076,
+    "nll": 0.3796532175791008,
+    "brier": 0.1951877696435225,
+    "ece_15": 0.047650517253804224
+  },
+  "bootstrap": {
+    "unit": "donor-connected component",
+    "component_count": 48,
+    "largest_component_rows": 156,
+    "resamples": 2000,
+    "seed": 1701,
+    "confidence_interval": "percentile 95%"
+  },
+  "intervals": {
+    "accuracy": [0.8654792951541851, 0.8862778318205504],
+    "nll": [0.3449102416490489, 0.42145684328622274],
+    "brier": [0.18075654796777066, 0.2095449826066288],
+    "ece_15": [0.039459584816142625, 0.05846374011880518]
+  },
+  "limits": {
+    "validation_already_used_for_checkpoint_selection": true,
+    "selection_bias_corrected": false,
+    "new_model_inference": false,
+    "training_or_calibration": false,
+    "audio_opened": false,
+    "sealed_audit_opened": false,
+    "general_multimodal_claim": false
+  }
+}
