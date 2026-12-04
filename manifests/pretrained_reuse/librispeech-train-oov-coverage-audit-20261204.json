@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "candidate": "LibriSpeech train-clean-100 OOV coverage audit",
+  "status": "TRAIN_ONLY_METADATA_AUDIT",
+  "train_jsonl_sha256": "2ec8bbb1324f9557d7e2f2e8da10a1728a518194dd5736acdf04e833cc6c13d1",
+  "cmudict_sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+  "audit_script_sha256": "b3c9b833dce1c75f2038f43c094740d2190f9ee332a5f16ee05eb3613698bc4f",
+  "external_report": "D:/CodexArtifacts/librispeech-multitask-decision-v0/train-oov-audit-20261204-attempt-04/report.json",
+  "external_report_sha256": "089c316ce1df45633609f7dd2015640603b46669812f4e2b8b98302f05dad61a",
+  "counts": {
+    "train_speakers": 175,
+    "transcript_files": 421,
+    "raw_unique_utterances": 19917,
+    "cmudict_covered_utterances": 12449,
+    "utterances_with_oov": 7468,
+    "oov_utterance_rate": 0.37495606768087564,
+    "oov_word_occurrences": 10806,
+    "unique_oov_word_types": 5854,
+    "oov_word_occurrence_rate": 0.015605120836432167,
+    "unsupported_basic_english_grapheme_rows": 0
+  },
+  "integrity": {
+    "only_speakers_from_frozen_train_jsonl_scanned": true,
+    "validation_transcripts_opened": false,
+    "sealed_audit_opened": false,
+    "audio_media_opened": false,
+    "training_or_checkpoint_change": false
+  },
+  "next_candidate": "grapheme CTC using a newly screened speaker-disjoint validation cohort; not yet implemented or evaluated"
+}
