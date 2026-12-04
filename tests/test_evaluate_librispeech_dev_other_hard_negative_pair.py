@@ -6,10 +6,14 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.pretrained_reuse.evaluate_librispeech_dev_other_hard_negative_pair import (
-    _metric_summary,
-    _paired_speaker_bootstrap,
-    _write_pcm16_wav,
+from tiny_omni_decision.librispeech_eval import (
+    metric_summary as _metric_summary,
+)
+from tiny_omni_decision.librispeech_eval import (
+    paired_speaker_bootstrap as _paired_speaker_bootstrap,
+)
+from tiny_omni_decision.librispeech_eval import (
+    write_pcm16_wav as _write_pcm16_wav,
 )
 
 

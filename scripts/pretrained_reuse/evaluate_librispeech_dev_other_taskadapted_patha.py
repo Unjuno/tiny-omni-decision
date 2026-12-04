@@ -10,23 +10,28 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-import av
 import numpy as np
 import torch
 
 from scripts.pretrained_reuse import fit_fleurs_transcript_patha as fitter
-from scripts.pretrained_reuse.evaluate_librispeech_dev_other_hard_negative_pair import (
-    _metric_summary,
-    _paired_speaker_bootstrap,
-)
 from tiny_omni_decision.dataset import sha256_file
 from tiny_omni_decision.decision import FrozenFeatureCandidateScorer
+from tiny_omni_decision.librispeech_eval import (
+    metric_summary as _metric_summary,
+)
+from tiny_omni_decision.librispeech_eval import (
+    paired_speaker_bootstrap as _paired_speaker_bootstrap,
+)
 
 CHECKPOINT_SHA256 = "e09a40be94710b58e300508664b1b6ba0dc1088d29703221ba4be587be1cbfa6"
 QUESTION = "Which sentence matches the spoken audio?"
 
 
 def _decode_flac(path: Path, expected_sha256: str) -> np.ndarray:
+    try:
+        import av
+    except ImportError as error:
+        raise RuntimeError("PyAV is required to decode LibriSpeech FLAC media") from error
     if sha256_file(path) != expected_sha256:
         raise ValueError(f"FLAC SHA-256 mismatch: {path}")
     with av.open(str(path), mode="r") as container:
