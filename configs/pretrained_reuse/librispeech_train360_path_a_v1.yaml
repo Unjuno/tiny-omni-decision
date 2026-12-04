@@ -1,0 +1,67 @@
+schema_version: 1
+experiment_id: path-a-librispeech-hardneg-train360-v1
+source_commit: 66092569554b3b045e2e3afd0446e5e4e2c33cd7
+source:
+  corpus: OpenSLR SLR12 LibriSpeech train-clean-360
+  archive_md5: c0e676e450a7ff2f54aeade5171606fa
+  archive_sha256: 146a56496217e96c14334a160df97fffedd6e0a04e66b9c5af0d40be3c792ecf
+  license: CC BY 4.0 (OpenSLR SLR12)
+  cmudict_revision: 74790861f652b15e4ac49015a90074ad62a27690
+  cmudict_sha256: 81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22
+  seed: 17
+  speaker_split_counts: {train: 644, validation: 138, sealed_audit: 139}
+  train_manifest_sha256: e6b60a9e690d04b6764d5a370cd1aeb26cb4abf5943b806e59b676f8875c8ace
+  validation_manifest_sha256: e68bad11b70ec3f0f07ac982abfa3f4bf817730e4af076b4d77d373b8a7505f5
+  selected_train_id_order_sha256: 37d612456c49284e1ad2b9dc904798540aa594a797c1d86b386a2935e6f3801c
+  selected_validation_id_order_sha256: 8d48c21e28813a2e0723afdb3aa4e578e6459ff8d4b6108678f8ba007255bb51
+  selected_media_assets: 20353
+  sealed_audit_transcripts_or_media_loaded: false
+encoders:
+  audio_id: openai/whisper-tiny
+  audio_revision: 169d4a4341b33bc18d8881c4b69c2e104e1cc0af
+  audio_frozen: true
+  text_id: sentence-transformers/paraphrase-MiniLM-L3-v2
+  text_revision: 4ca70771034acceecb2e72475f72050fcdde4ddc
+  text_frozen: true
+  frozen_parameter_count: 55150464
+  frozen_weight_bytes: 220631160
+task:
+  target: select the spoken transcript from four supplied options
+  training_conditions: [hard, random]
+  hard_negative_constraints: [different_speaker, different_chapter, word_count_delta_at_most_1, character_length_ratio_at_least_0.65, shared_vocabulary_token, phoneme_similarity_ranked]
+  options: 4
+  max_option_tokens: 64
+training:
+  max_optimizer_updates_per_arm: 2048
+  batch_size: 32
+  evaluation_interval: 256
+  learning_rate: 0.001
+  scheduler: cosine over full 2048-update budget
+  optimizer: AdamW
+  weight_decay: 0.0001
+  seed: 17
+  train_targets_before_input_length_filter: 16287
+  validation_targets_before_input_length_filter: 4066
+  train_rows_removed_for_option_length: 1224
+  validation_rows_removed_for_option_length: 167
+  effective_train_examples: 15063
+  effective_validation_examples_per_condition: 3899
+  arms:
+    - pooled_path_a_ce
+    - shared_audio_text_cross_attention_ce
+    - shared_audio_text_cross_attention_ce_plus_phoneme_ctc
+  auxiliary_phoneme_weight_max: 0.2
+  auxiliary_weight_rule: training-only initial shared-gradient ratio capped at 20 percent of decision CE
+  best_checkpoint_selector: minimum validation hard-negative NLL
+  early_stopping: false
+  sealed_audit_loaded: false
+evaluation:
+  reference_checkpoint_comparison: fixed train-clean-100 checkpoints evaluated on identical train-clean-360 validation IDs
+  paired_bootstrap: speaker-cluster, 10000 replicates, seed 17
+  calibration: unmodified softmax; no post-hoc fitting
+  note: validation influenced checkpoint selection and is development evidence, not blind audit evidence
+output:
+  format: probabilities over supplied options
+  runtime_parameter_count_range: [55347329, 55370669]
+  trainable_parameter_count_range: [196865, 220205]
+  expected_product_quality_claim: task-specific only; no claim for text, image, video, sensor, or general multimodal quality
