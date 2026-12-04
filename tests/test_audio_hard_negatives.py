@@ -1,5 +1,7 @@
 from tiny_omni_decision.audio_hard_negatives import (
+    CMU_PHONE_TO_ID,
     TranscriptRecord,
+    encode_cmu_phonemes,
     find_hard_distractors,
     make_transcript_record,
     normalize_transcript,
@@ -41,6 +43,40 @@ def test_cmudict_parser_normalizes_stress_and_alternate_pronunciation() -> None:
 
 def test_transcript_phonemes_fails_closed_for_unknown_words() -> None:
     assert transcript_phonemes("THE UNKNOWN CAT", parse_cmudict(CMUDICT_SAMPLE)) is None
+
+
+def test_cmu_pronunciation_annotations_have_stable_ctc_ids() -> None:
+    encoded = encode_cmu_phonemes(
+        (
+            "D",
+            "AH",
+            "R",
+            "T",
+            "AE",
+            "NG",
+            "Y",
+            "AH",
+            "N",
+            "#",
+            "foreign",
+            "french",
+            "|",
+        )
+    )
+
+    assert len(encoded) == 13
+    assert encoded[-1] == 1
+    assert CMU_PHONE_TO_ID["#"] != CMU_PHONE_TO_ID["foreign"]
+    assert CMU_PHONE_TO_ID["foreign"] != CMU_PHONE_TO_ID["french"]
+
+
+def test_cmu_phoneme_encoder_rejects_unpinned_symbols() -> None:
+    try:
+        encode_cmu_phonemes(("NOT_A_CMU_SYMBOL",))
+    except ValueError as exc:
+        assert "unsupported CMUdict" in str(exc)
+    else:
+        raise AssertionError("unrecognized CMUdict symbol was silently accepted")
 
 
 def test_hard_distractors_match_phoneme_vocabulary_length_and_source_isolation() -> None:
