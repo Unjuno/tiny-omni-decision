@@ -1,3 +1,14 @@
+**2026-12-04 R2 RoboCasa shared-trunk gradient snapshot reanalysis:** A
+read-only CPU summary of five saved first-minibatch snapshots (epochs 1, 5,
+10, 20, 30) found occasional negative pairwise task-gradient cosines, while
+future-state/stage was negative in 4/5 snapshots. Stage-gradient norm fell
+from 2.46 to 0.00145, so sparse evidence is more consistent with a possible
+scale/saturation issue than proof of persistent conflict. No PCGrad run, new
+fit, GPU, validation read, or model reload was done. This does not justify an
+optimizer change; stronger grouped multi-target data is still needed. See
+[`R2_ROBOCASA_GRADIENT_CONFLICT_REANALYSIS_20261204.md`](docs/pretrained_reuse/R2_ROBOCASA_GRADIENT_CONFLICT_REANALYSIS_20261204.md)
+and [`robocasa-gradient-conflict-reanalysis-20261204.json`](manifests/pretrained_reuse/robocasa-gradient-conflict-reanalysis-20261204.json).
+
 **2026-12-02 R2 RoboCasa multi-output / fixed ensemble follow-up:** The
 existing frozen-feature RoboCasa comparison already includes separate action,
 future-state, future-video, and simulator-stage losses through a shared
