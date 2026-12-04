@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "source_history_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-expanded-multitask-fit-20261201-attempt-01\\cross_attention_multitask\\history.jsonl",
+  "source_history_sha256": "c58ddc55b790e5cd4faf58664dec810ce3671dab48ff37465ff5dbc158a387b0",
+  "source_history_rows": 37,
+  "snapshot_epochs": [
+    1,
+    5,
+    10,
+    20,
+    30
+  ],
+  "snapshot_count": 5,
+  "pairwise_cosines": {
+    "action_vs_future_state": {
+      "mean_cosine": 0.014472120348364115,
+      "negative_snapshot_count": 1,
+      "snapshot_count": 5,
+      "values": [
+        -0.05731160193681717,
+        0.07666400820016861,
+        0.03960398584604263,
+        0.006387605331838131,
+        0.007016604300588369
+      ]
+    },
+    "action_vs_future_video": {
+      "mean_cosine": 0.0032394327223300933,
+      "negative_snapshot_count": 2,
+      "snapshot_count": 5,
+      "values": [
+        -0.07389798015356064,
+        0.007831346243619919,
+        0.07670773565769196,
+        -0.06612804532051086,
+        0.0716841071844101
+      ]
+    },
+    "action_vs_stage": {
+      "mean_cosine": 0.03413843624293804,
+      "negative_snapshot_count": 1,
+      "snapshot_count": 5,
+      "values": [
+        0.10297632217407227,
+        -0.0456961989402771,
+        0.06878528743982315,
+        0.01991979405283928,
+        0.024706976488232613
+      ]
+    },
+    "future_state_vs_future_video": {
+      "mean_cosine": 0.015402513090521097,
+      "negative_snapshot_count": 2,
+      "snapshot_count": 5,
+      "values": [
+        -0.028499385342001915,
+        0.04955495521426201,
+        -0.00658126687631011,
+        0.028384506702423096,
+        0.03415375575423241
+      ]
+    },
+    "future_state_vs_stage": {
+      "mean_cosine": -0.03125917166471481,
+      "negative_snapshot_count": 4,
+      "snapshot_count": 5,
+      "values": [
+        -0.09000486135482788,
+        -0.046272262930870056,
+        -0.02844061702489853,
+        0.020865492522716522,
+        -0.012443609535694122
+      ]
+    },
+    "stage_vs_future_video": {
+      "mean_cosine": 0.04217513781040907,
+      "negative_snapshot_count": 1,
+      "snapshot_count": 5,
+      "values": [
+        0.014090397395193577,
+        0.06886444240808487,
+        0.08583160489797592,
+        0.055536579340696335,
+        -0.013447334989905357
+      ]
+    }
+  },
+  "shared_gradient_norms": {
+    "action": {
+      "mean_norm": 0.25089317560195923,
+      "values": [
+        0.5013107061386108,
+        0.16217844188213348,
+        0.1898731142282486,
+        0.20639751851558685,
+        0.19470609724521637
+      ]
+    },
+    "future_state": {
+      "mean_norm": 0.19869077801704407,
+      "values": [
+        0.408340722322464,
+        0.2300032377243042,
+        0.14783191680908203,
+        0.11730732023715973,
+        0.08997069299221039
+      ]
+    },
+    "future_video": {
+      "mean_norm": 0.33219669163227084,
+      "values": [
+        0.5052152276039124,
+        0.3332306742668152,
+        0.3771141469478607,
+        0.24224752187728882,
+        0.203175887465477
+      ]
+    },
+    "stage": {
+      "mean_norm": 0.9307483081473038,
+      "values": [
+        2.4614906311035156,
+        1.479297399520874,
+        0.17694412171840668,
+        0.5345642566680908,
+        0.0014451317256316543
+      ]
+    }
+  },
+  "limitations": [
+    "One saved first-minibatch snapshot per selected epoch; not a batch- or group-level estimate.",
+    "Snapshots come from one seed and the validation-selected training run.",
+    "Cosine values are descriptive and do not establish that PCGrad or another optimizer helps."
+  ],
+  "source_config_sha256": "afe0dc48ea7e62de931f07c9488b5c76347e781c4606cc31a3c57290b7153a43",
+  "source_best_checkpoint_sha256": "4f075dab778f6d2829da2f93edad9da31c73bff230c26d272ff0fe9cf509954e"
+}
