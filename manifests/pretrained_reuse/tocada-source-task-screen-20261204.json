@@ -1,0 +1,92 @@
+{
+  "format": "tocada_zenodo_av_metadata_screen_v1",
+  "status": "SCREEN_ONLY_NOT_ADMITTED",
+  "screened_at_utc": "2026-12-04",
+  "source": {
+    "record_url": "https://zenodo.org/records/3697806",
+    "api_url": "https://zenodo.org/api/records/3697806",
+    "doi": "10.5281/zenodo.3697806",
+    "version": "2.0.0",
+    "license": "CC-BY-4.0",
+    "api_metadata_sha256": "4b020f837faa675d4548c765d6648536cb18ed65d14588f344289e5e9f3f0b6d"
+  },
+  "publisher_metadata": {
+    "scripted_scenarios": 2,
+    "camera_video_files": 49,
+    "reported_actors_approx": 20,
+    "video_privacy": "publisher reports face and license-plate blurring",
+    "official_train_validation_test_split": "none identified in record"
+  },
+  "annotation_archives": [
+    {
+      "annotated_files": 24,
+      "raw_audio_rows": 356,
+      "valid_audio_intervals": 356,
+      "reversed_audio_intervals": 0,
+      "sha256": "acb856b9091397a31d2d83a79a9153b7a564ee60f0ea9fff43ea9044302a6f2e",
+      "size_bytes": 14482,
+      "md5": "14237ca239e79b63e1d075c89955762d",
+      "file": "Scenario1AudioAnnotations.zip"
+    },
+    {
+      "annotated_files": 25,
+      "visual_objects": 412,
+      "sha256": "dfa92b1c0a465ce24eb24c55c873de94ffa9a69a2875dd19300f6ed65010d80c",
+      "size_bytes": 123402,
+      "md5": "af84f0546b63b613bd9ebb6d77c01963",
+      "file": "Scenario1VideoAnnotations.zip"
+    },
+    {
+      "annotated_files": 24,
+      "raw_audio_rows": 557,
+      "valid_audio_intervals": 555,
+      "reversed_audio_intervals": 2,
+      "sha256": "dc323d690c2e0e9848670e7cd1679bcd3169e04313df9dd03ece6c1775c9aea7",
+      "size_bytes": 11821,
+      "md5": "fca4487bd6d51b5a9fd76ef914d9867a",
+      "file": "Scenario2AudioAnnotations.zip"
+    },
+    {
+      "annotated_files": 24,
+      "visual_objects": 633,
+      "sha256": "09914f91155aaf2fc66f61291ecd8f0d083535587bd91d4f6219341ca567a726",
+      "size_bytes": 253584,
+      "md5": "737a5438c999d510ee466a33eac5bba9",
+      "file": "Scenario2VideoAnnotations.zip"
+    }
+  ],
+  "annotation_audit": {
+    "paired_camera_ids_scenario1": 24,
+    "paired_camera_ids_scenario2": 24,
+    "video_audio_object_link_records": 11,
+    "video_audio_object_records_with_visual_id_match": 8,
+    "records_with_empty_id": 1,
+    "records_with_unmatched_visual_id": 2,
+    "records_with_audioObj_annotations": 2,
+    "scenario_groups_with_audioObj_annotations": 1,
+    "audio_annotation_rows_by_scenario": {
+      "F1": 356,
+      "F2": 557
+    },
+    "valid_audio_intervals_by_scenario": {
+      "F1": 356,
+      "F2": 555
+    },
+    "reversed_audio_intervals_by_scenario": {
+      "F1": 0,
+      "F2": 2
+    },
+    "video_media_downloaded": false,
+    "annotation_archives_downloaded": true,
+    "model_or_features_used": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false
+  },
+  "decision": "Not suitable as the independent R2 quality/fusion cohort: the 49 camera files show two shared scripted scenario groups and actor identities are not exposed for grouping; only two video annotation files contain audioObj links (11 segments, eight linked IDs, one empty ID, two unresolved IDs). This may support a narrow implementation smoke but cannot support robust grouped quality selection or a general both-input-required claim.",
+  "artifact_directory": "D:\\CodexArtifacts\\tocada-zenodo-metadata-screen-20261204-attempt01",
+  "screen_result_file": "result-v3.json",
+  "screen_result_sha256": "2158d66ac19e10078716c1de05d4554ae539643e040599cc2e978de9a6eb99d9",
+  "screen_script_source_commit": "3a0680a1b5a6ef738b8c1fe931540138ecd6eedd",
+  "screen_script_sha256": "36c169a0ee4083d03fb2755adadb3f0c3e293c078a4d812a626422bd510b18f3",
+  "screen_script_hash_basis": "SHA-256 of UTF-8 source bytes from git show <commit>:scripts/pretrained_reuse/screen_tocada_metadata.py; excludes Windows worktree line-ending conversion"
+}
