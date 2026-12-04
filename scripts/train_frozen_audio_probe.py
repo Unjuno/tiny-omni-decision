@@ -16,12 +16,12 @@ from typing import Any
 import numpy as np
 import torch
 import transformers
+from tiny_omni_decision.dataset import sha256_file
 from torch import Tensor, nn
 from torch.nn import functional as F
 from transformers import AutoModel, AutoTokenizer, WhisperFeatureExtractor, WhisperModel
 
 from scripts.train_frozen_text_probe import CandidateScorer, _metrics
-from tiny_omni_decision.dataset import sha256_file
 
 LABELS = ["yes", "no", "up", "down", "left", "right", "on", "off", "stop", "go"]
 

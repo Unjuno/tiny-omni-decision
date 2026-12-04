@@ -1,0 +1,62 @@
+schema_version: 1
+experiment_id: path-a-librispeech-hardneg-shared-audio-text-v0
+seed: 17
+source:
+  corpus: OpenSLR SLR12 LibriSpeech train-clean-100
+  archive_md5: 2a93770f6d5c6c964bc36631d331a522
+  archive_sha256: D4DDD1D5A6AB303066F14971D768EE43278A5F2A0AA43DC716B0E64ECBBBF6E2
+  license: CC BY 4.0
+  pronunciations:
+    source: CMUdict
+    revision: 74790861f652b15e4ac49015a90074ad62a27690
+    dictionary_sha256: 81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22
+    license_file_sha256: bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a
+  split_unit: speaker
+  split_proportions: [0.70, 0.15, 0.15]
+  target_text_deduplication: one stable occurrence globally
+  train_targets: 8192
+  validation_targets: 2048
+  candidate_pool_size_per_split: 4096
+  max_option_tokens: 64
+  sealed_audit_loaded: false
+encoders:
+  audio_id: openai/whisper-tiny
+  audio_revision: 169d4a4341b33bc18d8881c4b69c2e104e1cc0af
+  audio_frozen: true
+  audio_features: temporal encoder tokens from fixed 3000-frame mel inputs, trimmed by 320 samples per token
+  text_id: sentence-transformers/paraphrase-MiniLM-L3-v2
+  text_revision: 4ca70771034acceecb2e72475f72050fcdde4ddc
+  text_frozen: true
+  candidate_representation: token-level last hidden states
+task:
+  target: select the spoken transcript from four supplied options
+  primary_negative_condition: phoneme/lexical/length matched hard negatives
+  validation_conditions: [hard, random]
+  options: 4
+auxiliary_objective:
+  type: CMUdict-phoneme CTC
+  symbols: 39 ARPABET phones plus #, foreign, french, and word separator
+  blank_id: 0
+  word_separator_id: 1
+training:
+  max_optimizer_updates_per_arm: 2048
+  batch_size: 32
+  evaluation_interval: 256
+  learning_rate: 0.001
+  scheduler: cosine annealing over 2048 updates
+  optimizer: AdamW
+  weight_decay: 0.0001
+  best_checkpoint_selector: minimum validation hard-negative NLL
+  early_stopping: false
+  auxiliary_phoneme_weight_max: 0.2
+  auxiliary_weight_rule: training-only initial shared-gradient norm ratio, capped at 20% of decision CE
+  models:
+    - pooled_path_a_ce
+    - shared_audio_text_cross_attention_ce
+    - shared_audio_text_cross_attention_ce_plus_phoneme_ctc
+  ensemble: equal-weight mean logits of best pooled and cross-attention CE checkpoints
+output:
+  format: probabilities over the supplied four options
+  calibration: unmodified softmax; no post-hoc fitting
+feature_cache:
+  reuse_requires_sha256_and_exact_dataset_model_revision_and_feature_key_match: true

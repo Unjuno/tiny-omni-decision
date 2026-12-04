@@ -19,12 +19,12 @@ from typing import Any
 import torch
 import torch.nn.functional as F
 import yaml
+from tiny_omni_decision.dataset import sha256_file
 from torch import Tensor, nn
 from transformers import AutoModel, AutoTokenizer
 
 from scripts.train_frozen_audio_probe import LABELS, _rows, _validate_splits
 from scripts.train_frozen_text_probe import CandidateScorer, _metrics
-from tiny_omni_decision.dataset import sha256_file
 
 QUESTION_TASKS = ("keyword_identity", "direction_presence", "response_presence", "switch_presence")
 DIRECTION_WORDS = {"up", "down", "left", "right"}

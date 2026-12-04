@@ -11,6 +11,25 @@ from difflib import SequenceMatcher
 _WORD_RE = re.compile(r"[A-Z]+(?:'[A-Z]+)?")
 _ALT_PRON_RE = re.compile(r"\(\d+\)$")
 
+# CMUdict may emit these pronunciation annotations for silence and non-English
+# words. Keep them as explicit CTC symbols instead of silently dropping rows.
+CMU_PHONEME_SYMBOLS = (
+    "AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH"
+    " UH UW V W Y Z ZH # foreign french"
+).split()
+CMU_PHONE_TO_ID = {phone: index + 2 for index, phone in enumerate(CMU_PHONEME_SYMBOLS)}
+CMU_PHONE_TO_ID["|"] = 1
+
+
+def encode_cmu_phonemes(phones: Iterable[str]) -> list[int]:
+    """Map CMUdict phones, separators, and explicit pronunciation tags to CTC IDs."""
+    try:
+        return [CMU_PHONE_TO_ID[phone] for phone in phones]
+    except KeyError as exc:
+        raise ValueError(
+            f"unsupported CMUdict phoneme or pronunciation tag: {exc.args[0]}"
+        ) from exc
+
 
 @dataclass(frozen=True)
 class TranscriptRecord:

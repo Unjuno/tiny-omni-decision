@@ -22,6 +22,7 @@ from typing import Any
 import numpy as np
 import soundfile as sf
 import torch
+from tiny_omni_decision.bundle_validation import verify_bundle
 from transformers import AutoTokenizer
 
 from tiny_omni_decision.audio_hard_negatives import (
@@ -36,7 +37,6 @@ from tiny_omni_decision.audio_hard_negatives import (
     vocabulary_jaccard,
 )
 from tiny_omni_decision.audio_runtime import DecisionQuery, SpeechCommandsMultiQueryRuntime
-from tiny_omni_decision.bundle_validation import verify_bundle
 
 OPENSLR_DEV_CLEAN_MD5 = "42e2234ba48799c1f50f24a7926300a1"
 OPENSLR_DEV_CLEAN_SHA256 = "76f87d090650617fca0cac8f88b9416e0ebf80350acb97b343a85fa903728ab3"

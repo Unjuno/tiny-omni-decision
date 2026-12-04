@@ -1,5 +1,15 @@
 # Tiny Omni Decision
 
+**2026-12-04 R2 audio/text shared-latent experiment:** On 1,875
+speaker-disjoint LibriSpeech hard-negative validation choices, frozen Whisper
+Tiny + MiniLM with a 220K-parameter shared cross-attention readout reached
+97.49% Accuracy / 0.0642 NLL. A separate phoneme-CTC output raised an equal
+log-probability ensemble to 98.29% / 0.0537 NLL, while its own CE decision head
+was weaker. This is a single-seed, validation-selected audiobook transcript
+task; it does not establish general audio, image, video, sensor, or Omni
+quality. 10,833 source utterances lacked pinned CMUdict coverage and were
+excluded. [Data, curves, calibration, hashes and limits](docs/pretrained_reuse/R2_LIBRISPEECH_SHARED_LENS_CTC_DECISION_20261204.md).
+
 **2026-10-25 CoGenT-B one-time audit:** A frozen image+question decision
 probe reached 57.90% Accuracy on 15,000 held-out CLEVR-CoGenT-B images and
 responded measurably to image content versus gray/shuffled controls. Results
