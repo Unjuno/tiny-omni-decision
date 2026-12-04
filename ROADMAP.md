@@ -4292,3 +4292,19 @@ until a manifest-only preflight passes. [Source screen](docs/pretrained_reuse/R2
 **2026-12-02 R2 MAVD parent-recording uncertainty follow-up:** A 10,000-replicate paired bootstrap over 19 source recordings on the already-saved site-held-out predictions estimates joint fusion minus audio-only at +3.56 pp Accuracy (95% descriptive interval +1.88 to +5.19 pp), with lower NLL and Brier intervals also excluding zero. Auxiliary losses remain mixed/uncertain. This is narrow, exposed development CV with unknown overlap against original MAVD test sources; it does not support a general Omni quality claim. No training or GPU use. See [analysis](docs/pretrained_reuse/R2_MAVD_PARENT_RECORDING_BOOTSTRAP_20261202.md) and [receipt](manifests/pretrained_reuse/mavd-parent-recording-bootstrap-20261202.json).
 
 \r\n
+**2026-12-04 R2 LibriSpeech dev-other data-quality audit:** Built a pinned
+2,864-row development candidate, then found that two utterances shared an
+exact normalized transcript with the previously exposed dev-clean evaluation.
+Excluded both rows and removed that text from the distractor pool. The final
+2,862-row corpus has zero speaker, utterance-ID, audio-hash, and normalized-text
+overlap with dev-clean and train-clean-100. Audio integrity and four-choice
+invariants pass. This remains read-ahead audiobook transcript selection with
+random distractors; it is not evidence of general audio decision quality.
+Pinned CMUdict produced three valid hard negatives for 2,114 rows (73.9%). On
+the same exposed paired examples, the frozen task-matched LibriSpeech Path A
+checkpoint scored 89.92% on random choices and 79.61% on hard choices, with
+substantially worse NLL/Brier/ECE on hard negatives. This confirms the random
+four-choice version materially understates difficulty for this model; neither
+result is sealed or a general audio claim. No training, test archive, or sealed
+audit was used. See [data audit](docs/pretrained_reuse/R2_LIBRISPEECH_DEV_OTHER_DATA_AUDIT_20261204.md)
+and [candidate manifest](manifests/candidates/librispeech-dev-other-content-disjoint.yaml).

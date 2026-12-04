@@ -1,0 +1,65 @@
+schema_version: 1
+dataset_id: openslr/SLR12
+revision: 96519bc4ce8e8a57f84fd03b8833553f51e76dfc
+subset: dev-other
+split: dev-other-content-disjoint-development
+modalities: [audio, text]
+upstream_url: https://www.openslr.org/12/
+license: CC-BY-4.0
+commercial_use: true
+derivative_model_training_allowed: true
+redistribution_allowed: true
+media_redistribution_allowed: true
+attribution: >
+  LibriSpeech ASR corpus; Vassil Panayotov, Guoguo Chen, Daniel Povey, and
+  Sanjeev Khudanpur; cite the ICASSP 2015 LibriSpeech paper.
+source_citation: https://www.openslr.org/12/
+usage: evaluation
+trust_status: trusted
+schema:
+  state: one 16 kHz mono read-audiobook utterance
+  question: Which sentence matches the spoken audio?
+  options: one matching transcript and three deterministic distractors
+  target: transcript aligned to the source utterance
+  media: LibriSpeech dev-other FLAC utterance
+notes:
+  release_id: OpenSLR SLR12
+  revision_kind: content-derived pin; OpenSLR publishes no commit revision for this static archive
+  revision_recipe: SHA-1 of "openslr.org/12/dev-other.tar.gz|<archive SHA-256>"
+  archive_url: https://openslr.org/resources/12/dev-other.tar.gz
+  archive_official_md5: c8d0bcc9cca99d4f8b62fcc847357931
+  archive_sha256: 12661c48e8c3fe1de2c1caa4c3e135193bfb1811584f11f569dd12645aa84365
+  checksum_manifest_sha256: efe6522682d078fdcfd3c2b3d418a53a89683b342dd5147a769a41a7e021fe3f
+  corpus_sha256: 4e2f2d130adac15a8bc8438f9841582b058aae531d1597d5958ed2d9fd667d20
+  corpus_path: D:/CodexArtifacts/librispeech-dev-other-candidate-20261204-attempt-01/processed/script-rebuild-v3/validation-content-disjoint-v3.jsonl
+  example_count: 2862
+  unique_speakers: 33
+  unique_chapters: 91
+  unique_audio_assets: 2862
+  unique_normalized_transcripts: 2861
+  prior_dev_clean_overlap:
+    speakers: 0
+    utterance_ids: 0
+    normalized_content: 0
+    audio_sha256: 0
+  prior_train_clean_100_overlap:
+    speakers: 0
+    utterance_ids: 0
+    normalized_content: 0
+    audio_sha256: 0
+  exclusions:
+    count: 2
+    reason: One normalized transcript was present in the previously exposed dev-clean evaluation; both dev-other utterances and that transcript as a distractor were excluded.
+  task_limit: Read English audiobooks; this is not conversational speech or general audio reasoning.
+  selection_limit: Random distractors remain in the source candidate. A paired hard-negative subset of 2,114 rows is evaluated separately; both conditions are exposed development evidence, not a blind benchmark.
+  paired_hard_negative_artifact: D:/CodexArtifacts/librispeech-dev-other-candidate-20261204-attempt-02-hard-negative
+  paired_hard_negative_rows: 2114
+  paired_runtime_evaluation_artifact: D:/CodexArtifacts/librispeech-dev-other-candidate-20261204-attempt-03-eval
+  paired_runtime_evaluation_sha256: 7431090741258f7fb4bd1ab212f0c08afbbf8e76504ecb46ccb46d1777b6be59
+  taskadapted_paired_evaluation_artifact: D:/CodexArtifacts/librispeech-dev-other-candidate-20261204-attempt-05-taskadapted-eval
+  taskadapted_paired_evaluation_sha256: 517de139e2107ffde1fe2edfada87e707a5b8d8078fbb2d3319e02229a8018ab
+  taskadapted_checkpoint_sha256: e09a40be94710b58e300508664b1b6ba0dc1088d29703221ba4be587be1cbfa6
+  split_grouping: Source utterance split is official development. Speaker and chapter IDs are retained for grouped analysis.
+  evaluation_policy: Development-only and already exposed to dataset construction; never treat as sealed audit.
+  sealed_audit_loaded: false
+  test_archives_loaded: false
