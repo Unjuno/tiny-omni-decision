@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "experiment_id": "path-a-librispeech-hardneg-train360-v1",
+  "source_commit": "66092569554b3b045e2e3afd0446e5e4e2c33cd7",
+  "status": "completed",
+  "scope": "four-option audio transcript decision; audio and text pretrained encoders frozen",
+  "training_performed": true,
+  "sealed_audit_loaded": false,
+  "training_data": {
+    "source": "OpenSLR SLR12 LibriSpeech train-clean-360",
+    "archive_md5": "c0e676e450a7ff2f54aeade5171606fa",
+    "archive_sha256": "146a56496217e96c14334a160df97fffedd6e0a04e66b9c5af0d40be3c792ecf",
+    "license": "CC BY 4.0 (OpenSLR SLR12)",
+    "dataset_manifest_sha256": "98c24bb38a9c60f0a16642d28101a2cd91b6dc9f804c0da86330e8f4faf9f59e",
+    "train_jsonl_sha256": "e6b60a9e690d04b6764d5a370cd1aeb26cb4abf5943b806e59b676f8875c8ace",
+    "validation_jsonl_sha256": "e68bad11b70ec3f0f07ac982abfa3f4bf817730e4af076b4d77d373b8a7505f5",
+    "split_speakers": {"train": 644, "validation": 138, "sealed_audit": 139},
+    "selected_target_audio_assets": 20353,
+    "selected_audio_duration_seconds": 247886.3662329998,
+    "effective_train_examples": 15063,
+    "effective_validation_examples": 3899,
+    "sealed_audit_transcripts_or_media_opened": false
+  },
+  "models": {
+    "audio": {"id": "openai/whisper-tiny", "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af"},
+    "text": {"id": "sentence-transformers/paraphrase-MiniLM-L3-v2", "revision": "4ca70771034acceecb2e72475f72050fcdde4ddc"},
+    "frozen_parameters": 55150464,
+    "frozen_weight_bytes": 220631160,
+    "trainable_parameters": {"pooled_ce": 196865, "shared_crossattn_ce": 220205, "shared_crossattn_ctc": 220205}
+  },
+  "training": {
+    "seed": 17,
+    "optimizer_updates_per_arm": 2048,
+    "batch_size": 32,
+    "validation_interval": 256,
+    "example_occurrences_per_arm": 65500,
+    "unique_examples_per_arm": 15063,
+    "repeated_occurrences_per_arm": 50437,
+    "selected_steps": {"pooled_ce": 2048, "shared_crossattn_ce": 2048, "shared_crossattn_ctc": 1536},
+    "selected_checkpoint_sha256": {
+      "pooled_ce": "d6c3c5c0fc81d846b62e9676a22bfdbdef1efbc1eb297342073e6809db34e9e1",
+      "shared_crossattn_ce": "7b64588ecdf40d10329feab99ef24cccf0ace3d211e177e4c633ba30b3b7bd01",
+      "shared_crossattn_ctc": "ab7cf8ffd534c73ac5149d43669968fe27539cadcc88d0270575868bd2e54541"
+    }
+  },
+  "evaluation": {
+    "split": "same 3899 hard-negative train-clean-360 validation IDs for old and new checkpoints",
+    "selection_affected_validation": true,
+    "bootstrap": {"unit": "speaker", "groups": 138, "replicates": 10000, "seed": 17},
+    "old_fixed_train_clean_100_ctc_crossattn_pool": {
+      "accuracy": 0.984098486791485,
+      "nll": 0.058920035065694286,
+      "brier": 0.02777666421541195,
+      "ece_15_bins": 0.013458648767973777
+    },
+    "new_train_clean_360_selected_ctc_crossattn_pool": {
+      "accuracy": 0.9982046678635548,
+      "nll": 0.010790114212652442,
+      "brier": 0.0037093649870940607,
+      "ece_15_bins": 0.0072731778086448425
+    },
+    "new_minus_old_95_percent_percentile_intervals": {
+      "accuracy": [0.009929367184695895, 0.01868006174694903],
+      "nll": [-0.05832871067533417, -0.03873511980430896],
+      "brier": [-0.029872912416465548, -0.01859437387376391],
+      "ece_15_bins": [-0.00990850376253126, -0.0029321159202360665]
+    }
+  },
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "gpu_memory_bytes": 17179344896,
+    "peak_cuda_memory_bytes": 640972800,
+    "python": "3.11.9",
+    "pytorch": "2.6.0+cu124",
+    "transformers": "5.6.2",
+    "paid_compute": false,
+    "run_started_at": "2026-12-04T23:02:40.142759+09:00",
+    "run_completed_at": "2026-12-04T23:13:56.832408+09:00",
+    "effective_config_sha256": "f123995f2df744f995a417d4b9d4f005f5b6fba5cc3f1e86e17fac857c1107c1"
+  },
+  "limits": [
+    "single seed",
+    "checkpoint selection used this validation split",
+    "transcript-choice audio task only",
+    "38.94% of raw train and 36.85% of raw validation utterances had at least one CMUdict OOV word",
+    "64-token input filter removed 1224 train and 167 validation examples",
+    "not a sealed audit or product quality pass"
+  ]
+}

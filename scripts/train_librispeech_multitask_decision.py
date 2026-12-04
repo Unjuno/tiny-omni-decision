@@ -24,6 +24,7 @@ from torch import Tensor, nn
 from transformers import AutoModel, AutoTokenizer, WhisperFeatureExtractor, WhisperModel
 
 from tiny_omni_decision.audio_hard_negatives import CMU_PHONE_TO_ID, encode_cmu_phonemes
+from tiny_omni_decision.librispeech_splits import validate_librispeech_training_source
 from tiny_omni_decision.multitask_audio import SharedAudioTextDecision, multitask_audio_loss
 
 PHONE_TO_ID = CMU_PHONE_TO_ID
@@ -49,6 +50,8 @@ def _args() -> argparse.Namespace:
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--phoneme-weight", type=float, default=0.2)
     parser.add_argument("--frozen-feature-source", type=Path)
+    parser.add_argument("--evaluate-reference-checkpoints", type=Path)
+    parser.add_argument("--evaluate-only", action="store_true")
     parser.add_argument("--preflight-only", action="store_true")
     return parser.parse_args()
 
@@ -889,8 +892,7 @@ def main() -> None:
     corpus_root = args.corpus_root.resolve()
     dataset_manifest_path = dataset_dir / "dataset-manifest.json"
     manifest = json.loads(dataset_manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("source") != "OpenSLR SLR12 LibriSpeech train-clean-100":
-        raise ValueError("unexpected source dataset; refusing to train")
+    validate_librispeech_training_source(manifest)
     train_original = _read_jsonl(dataset_dir / "train.jsonl")
     validation_original = _read_jsonl(dataset_dir / "validation.jsonl")
     if _sha256_file(dataset_dir / "train.jsonl") != manifest.get("train_jsonl_sha256"):
@@ -1065,6 +1067,84 @@ def main() -> None:
             "validation_hard_random_target_ids_identical": True,
         },
     )
+    if args.evaluate_only:
+        if args.evaluate_reference_checkpoints is None:
+            raise ValueError("--evaluate-only requires --evaluate-reference-checkpoints")
+        reference_dir = args.evaluate_reference_checkpoints.resolve()
+        reference_models: dict[str, nn.Module] = {
+            "pooled_ce": PooledCandidateScorer().to(device),
+            "shared_crossattn_ce": SharedAudioTextDecision(
+                384, 384, width=128, heads=4, phoneme_classes=PHONE_CLASSES
+            ).to(device),
+            "shared_crossattn_ctc": SharedAudioTextDecision(
+                384, 384, width=128, heads=4, phoneme_classes=PHONE_CLASSES
+            ).to(device),
+        }
+        reference_metrics: dict[str, Any] = {
+            "scope": (
+                "fixed reference checkpoints evaluated once on current train-clean-360 validation"
+            ),
+            "selection_or_training_performed": False,
+            "sealed_audit_loaded": False,
+            "checkpoint_dir": str(reference_dir),
+            "conditions": {},
+        }
+        reference_logits: dict[str, dict[str, np.ndarray]] = {
+            condition: {} for condition in validation_examples
+        }
+        for name, model in reference_models.items():
+            checkpoint = reference_dir / f"{name}-best.pt"
+            if not checkpoint.is_file():
+                raise FileNotFoundError(checkpoint)
+            state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+            model.load_state_dict(state, strict=True)
+            reference_metrics[name] = {"checkpoint_sha256": _sha256_file(checkpoint)}
+            for condition, rows in validation_examples.items():
+                include_ctc = name == "shared_crossattn_ctc"
+                metrics, predictions, logits, ctc_logits = _predict(
+                    model, rows, device, args.batch_size, include_ctc=include_ctc
+                )
+                reference_logits[condition][name] = np.asarray(logits)
+                if include_ctc:
+                    if ctc_logits is None:
+                        raise RuntimeError("reference CTC checkpoint emitted no candidate scores")
+                    ctc_array = np.asarray(ctc_logits)
+                    decision_log_probs = np.asarray(logits) - np.logaddexp.reduce(
+                        np.asarray(logits), axis=1, keepdims=True
+                    )
+                    ctc_log_probs = ctc_array - np.logaddexp.reduce(
+                        ctc_array, axis=1, keepdims=True
+                    )
+                    reference_metrics["conditions"].setdefault(condition, {})[name] = {
+                        "cross_attention": metrics,
+                        "ctc_transcript_branch": _metrics(rows, ctc_array.tolist()),
+                        "equal_weight_log_probability_pool": _metrics(
+                            rows, (0.5 * (decision_log_probs + ctc_log_probs)).tolist()
+                        ),
+                    }
+                else:
+                    reference_metrics["conditions"].setdefault(condition, {})[name] = metrics
+                path = output / f"reference-{name}-{condition}-predictions.jsonl"
+                path.write_text(
+                    "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in predictions),
+                    encoding="utf-8",
+                )
+        for condition, rows in validation_examples.items():
+            pooled_cross = 0.5 * (
+                reference_logits[condition]["pooled_ce"]
+                + reference_logits[condition]["shared_crossattn_ce"]
+            )
+            reference_metrics["conditions"][condition]["pooled_plus_cross_attention"] = _metrics(
+                rows, pooled_cross.tolist()
+            )
+        reference_metrics["dataset_manifest_sha256"] = source_manifest_sha256
+        reference_metrics["train_jsonl_sha256"] = train_sha256
+        reference_metrics["validation_jsonl_sha256"] = validation_sha256
+        reference_metrics["validation_ids_sha256"] = hashlib.sha256(
+            "\n".join(row["sample_id"] for row in validation_examples["hard"]).encode()
+        ).hexdigest()
+        _write_json(output / "reference-evaluation-report.json", reference_metrics)
+        return
     arms = {}
     model_count = {}
     for arm in ("pooled_ce", "shared_crossattn_ce", "shared_crossattn_ctc"):

@@ -6,6 +6,30 @@ import hashlib
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 
+APPROVED_LIBRISPEECH_TRAINING_SOURCES = {
+    "OpenSLR SLR12 LibriSpeech train-clean-100": {
+        "archive_md5": "2a93770f6d5c6c964bc36631d331a522",
+        "archive_sha256": "d4ddd1d5a6ab303066f14971d768ee43278a5f2a0aa43dc716b0e64ecbbbf6e2",
+        "source_license": "CC BY 4.0",
+    },
+    "OpenSLR SLR12 LibriSpeech train-clean-360": {
+        "archive_md5": "c0e676e450a7ff2f54aeade5171606fa",
+        "archive_sha256": "146a56496217e96c14334a160df97fffedd6e0a04e66b9c5af0d40be3c792ecf",
+        "source_license": "CC BY 4.0 (OpenSLR SLR12)",
+    },
+}
+
+
+def validate_librispeech_training_source(manifest: Mapping[str, object]) -> None:
+    """Fail closed unless the corpus is one of the checksum-pinned CC BY splits."""
+    source = manifest.get("source")
+    expected = APPROVED_LIBRISPEECH_TRAINING_SOURCES.get(str(source))
+    if expected is None:
+        raise ValueError(f"unapproved LibriSpeech training source: {source}")
+    for field, value in expected.items():
+        if manifest.get(field) != value:
+            raise ValueError(f"LibriSpeech source {field} does not match the pinned manifest")
+
 
 def assign_speaker_splits(
     speaker_ids: Iterable[str], *, seed: int = 17
