@@ -180,6 +180,7 @@ def validate_corpus(
 
     split_rows = [expected_by_id[sound_id] for sound_id in rows_by_id]
     media_hashes_by_id: dict[str, str] = {}
+    pcm_hashes_by_id: dict[str, str] = {}
     class_counts: Counter[str] = Counter()
     license_counts: Counter[str] = Counter()
     source_groups: set[str] = set()
@@ -216,8 +217,25 @@ def validate_corpus(
                     or params.nframes / params.framerate > 30
                 ):
                     raise ValueError(f"WAV constraints failed for sound ID {sound_id}")
-                while audio.readframes(65_536):
-                    pass
+                pcm_identity = hashlib.sha256()
+                pcm_shape = {
+                    "channels": params.nchannels,
+                    "sample_width_bytes": params.sampwidth,
+                    "sample_rate_hz": params.framerate,
+                    "frames": params.nframes,
+                }
+                pcm_identity.update(
+                    json.dumps(pcm_shape, sort_keys=True, separators=(",", ":")).encode("ascii")
+                    + b"\0"
+                )
+                decoded_pcm_bytes = 0
+                while frames := audio.readframes(65_536):
+                    pcm_identity.update(frames)
+                    decoded_pcm_bytes += len(frames)
+                expected_pcm_bytes = params.nframes * params.nchannels * params.sampwidth
+                if decoded_pcm_bytes != expected_pcm_bytes:
+                    raise ValueError(f"WAV PCM length mismatch for sound ID {sound_id}")
+                pcm_hashes_by_id[sound_id] = pcm_identity.hexdigest()
         except wave.Error as exc:
             raise ValueError(f"WAV decode failed for sound ID {sound_id}: {exc}") from exc
         expected_shape = record.get("audio_shape", {})
@@ -265,16 +283,24 @@ def validate_corpus(
         exclusion_class_counts[expected["class"]] += 1
 
     uploader_folds = media_identity_grouped_folds(
-        split_rows, media_hashes_by_id, seed=17
+        split_rows,
+        media_hashes_by_id,
+        additional_identity_sha256_by_id=pcm_hashes_by_id,
+        seed=17,
     )
     hash_folds: dict[str, set[int]] = defaultdict(set)
     hash_classes: dict[str, set[str]] = defaultdict(set)
+    pcm_folds: dict[str, set[int]] = defaultdict(set)
+    pcm_classes: dict[str, set[str]] = defaultdict(set)
     uploader_by_id = {
         row["sound_id"].strip(): row["uploader"].strip().casefold() for row in split_rows
     }
     for sound_id, digest in media_hashes_by_id.items():
         hash_folds[digest].add(uploader_folds[uploader_by_id[sound_id]])
         hash_classes[digest].add(expected_by_id[sound_id]["class"])
+        pcm_digest = pcm_hashes_by_id[sound_id]
+        pcm_folds[pcm_digest].add(uploader_folds[uploader_by_id[sound_id]])
+        pcm_classes[pcm_digest].add(expected_by_id[sound_id]["class"])
 
     payload_hashes = sorted(record["file_sha256"] for record in records)
     payload_set_hash = _sha256("\n".join(payload_hashes).encode())
@@ -287,15 +313,23 @@ def validate_corpus(
         digest: folds for digest, folds in hash_folds.items() if hash_counts[digest] > 1
     }
     cross_class_duplicate_hashes = {
-        digest
-        for digest in duplicate_hashes
-        if len(hash_classes[digest]) > 1
+        digest for digest in duplicate_hashes if len(hash_classes[digest]) > 1
     }
     cross_fold_duplicates = {
         digest: sorted(folds) for digest, folds in duplicate_hashes.items() if len(folds) > 1
     }
     if cross_fold_duplicates:
-        raise ValueError("media-identity grouped split still crosses duplicate media folds")
+        raise ValueError("media-identity grouped split still crosses duplicate file-hash folds")
+    duplicate_pcm_hashes = {digest: folds for digest, folds in pcm_folds.items() if len(folds) > 1}
+    if duplicate_pcm_hashes:
+        raise ValueError("media-identity grouped split still crosses duplicate PCM folds")
+    cross_class_duplicate_pcm_hashes = {
+        digest for digest in pcm_folds if len(pcm_classes[digest]) > 1
+    }
+    pcm_counts = Counter(pcm_hashes_by_id.values())
+    within_fold_duplicate_pcm_hashes = {
+        digest for digest, folds in pcm_folds.items() if len(folds) == 1 and pcm_counts[digest] > 1
+    }
     expected_included_groups = {expected_by_id[sound_id]["uploader"] for sound_id in rows_by_id}
     if source_groups != expected_included_groups:
         raise ValueError("included source uploader groups differ from pinned media IDs")
@@ -312,6 +346,10 @@ def validate_corpus(
         "within_fold_exact_duplicate_hashes": len(duplicate_hashes),
         "cross_class_duplicate_exact_media_groups": len(cross_class_duplicate_hashes),
         "cross_fold_exact_duplicate_hashes": 0,
+        "unique_decoded_pcm_identities": len(pcm_folds),
+        "within_fold_duplicate_pcm_groups": len(within_fold_duplicate_pcm_hashes),
+        "cross_class_duplicate_pcm_groups": len(cross_class_duplicate_pcm_hashes),
+        "cross_fold_duplicate_pcm_groups": 0,
         "unique_uploader_groups": len(source_groups),
         "media_identity_nonempty_folds": len(set(uploader_folds.values())),
         "media_identity_split_assignment_sha256": _sha256(
@@ -348,11 +386,7 @@ def main() -> None:
     if args.ids_file is not None:
         ids_bytes = args.ids_file.read_bytes()
         expected_ids_file_sha256 = _sha256(ids_bytes)
-        ids = [
-            line.strip()
-            for line in ids_bytes.decode("utf-8").splitlines()
-            if line.strip()
-        ]
+        ids = [line.strip() for line in ids_bytes.decode("utf-8").splitlines() if line.strip()]
         if not ids or len(ids) != len(set(ids)):
             raise ValueError("expected ID file must be nonempty and contain no duplicates")
         expected_ids = set(ids)

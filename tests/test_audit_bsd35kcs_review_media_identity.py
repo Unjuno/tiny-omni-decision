@@ -6,6 +6,7 @@ import wave
 import pytest
 
 from scripts.pretrained_reuse.audit_bsd35kcs_review_media_identity import (
+    _duplicate_pcm_groups,
     _pcm_identity,
     audit_review_media_identity,
 )
@@ -34,6 +35,36 @@ def test_pcm_identity_includes_audio_shape() -> None:
     different_rate_hash, _ = _pcm_identity(_wav(samples=[0, 100, -100], sample_rate=22_050))
 
     assert base_hash != different_rate_hash
+
+
+def test_duplicate_pcm_groups_flag_cross_class_and_uploader_conflicts() -> None:
+    groups, summary = _duplicate_pcm_groups(
+        {
+            "same-waveform": [
+                {
+                    "sound_id": "one",
+                    "class": "class-a",
+                    "uploader": "person-a",
+                    "file_sha256": "container-a",
+                },
+                {
+                    "sound_id": "two",
+                    "class": "class-b",
+                    "uploader": "person-b",
+                    "file_sha256": "container-b",
+                },
+            ]
+        }
+    )
+
+    assert summary == {
+        "duplicate_pcm_groups": 1,
+        "duplicate_pcm_excess_rows": 1,
+        "cross_class_duplicate_pcm_groups": 1,
+        "cross_uploader_duplicate_pcm_groups": 1,
+        "container_variant_duplicate_pcm_groups": 1,
+    }
+    assert groups[0]["sound_ids"] == ["one", "two"]
 
 
 @pytest.mark.parametrize("payload", [b"", b"not a wav"])

@@ -213,10 +213,11 @@ def media_identity_grouped_folds(
     rows: list[dict[str, str]],
     media_sha256_by_id: dict[str, str],
     *,
+    additional_identity_sha256_by_id: dict[str, str] | None = None,
     seed: int = 17,
     fold_count: int = 5,
 ) -> dict[str, int]:
-    """Assign uploader groups to folds, joining groups linked by identical media."""
+    """Assign uploader groups to folds, joining groups linked by any media identity."""
     uploader_by_id = {
         row["sound_id"].strip(): row["uploader"].strip().casefold() for row in rows
     }
@@ -224,6 +225,10 @@ def media_identity_grouped_folds(
         raise ValueError("split rows contain duplicate sound IDs")
     if set(uploader_by_id) != set(media_sha256_by_id):
         raise ValueError("media hash IDs must exactly match split rows")
+    if additional_identity_sha256_by_id is not None and set(
+        uploader_by_id
+    ) != set(additional_identity_sha256_by_id):
+        raise ValueError("additional media identity IDs must exactly match split rows")
 
     parent = {uploader: uploader for uploader in set(uploader_by_id.values())}
 
@@ -240,14 +245,18 @@ def media_identity_grouped_folds(
             root, child = sorted((left_root, right_root))
             parent[child] = root
 
-    uploader_by_hash: dict[str, str] = {}
-    for sound_id in sorted(uploader_by_id):
-        digest = media_sha256_by_id[sound_id].strip().casefold()
-        if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
-            raise ValueError(f"invalid media SHA-256 for sound ID {sound_id}")
-        uploader = uploader_by_id[sound_id]
-        previous = uploader_by_hash.setdefault(digest, uploader)
-        union(previous, uploader)
+    identity_maps = [media_sha256_by_id]
+    if additional_identity_sha256_by_id is not None:
+        identity_maps.append(additional_identity_sha256_by_id)
+    for identity_map in identity_maps:
+        uploader_by_hash: dict[str, str] = {}
+        for sound_id in sorted(uploader_by_id):
+            digest = identity_map[sound_id].strip().casefold()
+            if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+                raise ValueError(f"invalid media SHA-256 for sound ID {sound_id}")
+            uploader = uploader_by_id[sound_id]
+            previous = uploader_by_hash.setdefault(digest, uploader)
+            union(previous, uploader)
 
     group_labels: dict[str, set[str]] = {}
     for row in rows:

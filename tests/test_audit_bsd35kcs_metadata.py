@@ -163,6 +163,27 @@ def test_media_identity_folds_join_cross_uploader_duplicate_assets_deterministic
     assert len(set(hashes_by_seed)) == 1
 
 
+def test_media_identity_folds_join_different_containers_with_same_pcm() -> None:
+    rows = [
+        {"sound_id": f"id-{index}", "uploader": f"uploader-{index}", "class": "fx-a"}
+        for index in range(6)
+    ]
+    file_hashes = {row["sound_id"]: f"{index + 1:064x}" for index, row in enumerate(rows)}
+    pcm_hashes = {row["sound_id"]: f"{index + 20:064x}" for index, row in enumerate(rows)}
+    pcm_hashes["id-1"] = pcm_hashes["id-0"]
+
+    assignment = media_identity_grouped_folds(
+        rows,
+        file_hashes,
+        additional_identity_sha256_by_id=pcm_hashes,
+        seed=17,
+        fold_count=5,
+    )
+
+    assert assignment["uploader-0"] == assignment["uploader-1"]
+    assert set(assignment.values()) == set(range(5))
+
+
 def test_media_identity_folds_require_exact_valid_hash_coverage() -> None:
     rows = [
         {"sound_id": f"id-{index}", "uploader": f"uploader-{index}", "class": "fx-a"}
@@ -249,7 +270,6 @@ def test_candidate_audit_reports_uploader_concentration_and_grouped_fold_support
     assert group_split["objective"].startswith("balance unique uploader presence")
     assert set(group_split["fold_unique_uploaders"].values()) == {2}
     assert all(
-        counts == {"fx-a": 2}
-        for counts in group_split["fold_class_uploader_groups"].values()
+        counts == {"fx-a": 2} for counts in group_split["fold_class_uploader_groups"].values()
     )
     assert sum(group_split["fold_example_counts_for_context"].values()) == 13

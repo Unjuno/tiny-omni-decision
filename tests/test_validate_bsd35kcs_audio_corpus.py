@@ -25,7 +25,11 @@ def _wav(path: Path, value: int) -> bytes:
 
 
 def _build_run(
-    tmp_path: Path, *, duplicate: bool = False, duration_exclusion: bool = False
+    tmp_path: Path,
+    *,
+    duplicate: bool = False,
+    pcm_duplicate_different_container: bool = False,
+    duration_exclusion: bool = False,
 ) -> tuple[Path, list[dict[str, str]]]:
     run_dir = tmp_path / "corpus"
     audio_dir = run_dir / "audio"
@@ -39,7 +43,7 @@ def _build_run(
         }
         for index in range(6)
     ]
-    if duplicate:
+    if duplicate or pcm_duplicate_different_container:
         expected_rows[1]["class"] = "ss-u"
     records = []
     file_hashes = []
@@ -64,8 +68,11 @@ def _build_run(
                 }
             )
             continue
-        shared_duplicate = duplicate and index in {0, 1}
+        shared_duplicate = (duplicate or pcm_duplicate_different_container) and index in {0, 1}
         data = _wav(audio_dir / f"{row['sound_id']}.wav", 7 if shared_duplicate else index + 1)
+        if pcm_duplicate_different_container and index == 1:
+            data += b"container-only-padding"
+            (audio_dir / f"{row['sound_id']}.wav").write_bytes(data)
         file_hash = hashlib.sha256(data).hexdigest()
         file_hashes.append(file_hash)
         records.append(
@@ -177,7 +184,23 @@ def test_exact_duplicate_media_from_different_uploaders_is_kept_in_one_split_gro
     assert result["within_fold_exact_duplicate_hashes"] == 1
     assert result["cross_class_duplicate_exact_media_groups"] == 1
     assert result["cross_fold_exact_duplicate_hashes"] == 0
+    assert result["unique_decoded_pcm_identities"] == 5
+    assert result["within_fold_duplicate_pcm_groups"] == 1
+    assert result["cross_class_duplicate_pcm_groups"] == 1
+    assert result["cross_fold_duplicate_pcm_groups"] == 0
     assert result["media_identity_nonempty_folds"] == 5
+
+
+def test_different_containers_with_identical_decoded_pcm_stay_grouped(tmp_path: Path) -> None:
+    run_dir, expected_rows = _build_run(tmp_path, pcm_duplicate_different_container=True)
+
+    result = validate_corpus(run_dir, expected_rows, expected_examples=6)
+
+    assert result["unique_exact_media_hashes"] == 6
+    assert result["unique_decoded_pcm_identities"] == 5
+    assert result["within_fold_duplicate_pcm_groups"] == 1
+    assert result["cross_class_duplicate_pcm_groups"] == 1
+    assert result["cross_fold_duplicate_pcm_groups"] == 0
 
 
 def test_duration_exclusions_are_explicit_and_remain_outside_training_media(

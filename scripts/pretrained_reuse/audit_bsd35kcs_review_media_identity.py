@@ -98,6 +98,40 @@ def _media_records(
     return by_id, by_pcm
 
 
+def _duplicate_pcm_groups(
+    by_pcm: dict[str, list[dict[str, Any]]],
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    groups: list[dict[str, Any]] = []
+    for pcm_hash, members in sorted(by_pcm.items()):
+        if len(members) < 2:
+            continue
+        classes = sorted({str(row["class"]) for row in members})
+        uploaders = sorted({str(row["uploader"]).casefold() for row in members})
+        file_hashes = sorted({str(row["file_sha256"]) for row in members})
+        groups.append(
+            {
+                "pcm_sha256": pcm_hash,
+                "sound_ids": sorted(str(row["sound_id"]) for row in members),
+                "classes": classes,
+                "uploaders": uploaders,
+                "file_sha256s": file_hashes,
+                "cross_class": len(classes) > 1,
+                "cross_uploader": len(uploaders) > 1,
+                "container_variant": len(file_hashes) > 1,
+            }
+        )
+    summary = {
+        "duplicate_pcm_groups": len(groups),
+        "duplicate_pcm_excess_rows": sum(len(row["sound_ids"]) - 1 for row in groups),
+        "cross_class_duplicate_pcm_groups": sum(bool(row["cross_class"]) for row in groups),
+        "cross_uploader_duplicate_pcm_groups": sum(bool(row["cross_uploader"]) for row in groups),
+        "container_variant_duplicate_pcm_groups": sum(
+            bool(row["container_variant"]) for row in groups
+        ),
+    }
+    return groups, summary
+
+
 def audit_review_media_identity(
     *,
     candidate_run_dir: Path,
@@ -186,6 +220,9 @@ def audit_review_media_identity(
     candidate_by_id, candidate_by_pcm = _media_records(
         run_dir=candidate_run_dir, records=candidate_rows, expected_relative_prefix="audio"
     )
+    candidate_duplicate_groups, candidate_duplicate_summary = _duplicate_pcm_groups(
+        candidate_by_pcm
+    )
     exact_id_overlap = reserved_ids & candidate_by_id.keys()
     review_pcm_hashes = set(review_by_pcm)
     matching_groups: list[dict[str, Any]] = []
@@ -271,6 +308,9 @@ def audit_review_media_identity(
         "expanded_fit_exclusion_count": len(expanded_exclusion_ids),
         "candidate_residual_examples_after_identity_exclusion": len(residual),
         "candidate_residual_class_support": residual_counts,
+        "candidate_unique_pcm_identities": len(candidate_by_pcm),
+        "candidate_duplicate_pcm_summary": candidate_duplicate_summary,
+        "candidate_duplicate_groups_artifact": "candidate-duplicate-pcm-groups.json",
         "matching_groups_artifact": "restricted-matching-groups.json",
         "expanded_exclusion_ids_artifact": "expanded-fit-exclusion-ids.txt",
         "fit_admission": False,
@@ -281,11 +321,18 @@ def audit_review_media_identity(
     (output_dir / "restricted-matching-groups.json").write_text(
         json.dumps(matching_groups, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
+    (output_dir / "candidate-duplicate-pcm-groups.json").write_text(
+        json.dumps(candidate_duplicate_groups, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
     (output_dir / "expanded-fit-exclusion-ids.txt").write_text(
         "".join(f"{sound_id}\n" for sound_id in expanded_exclusion_ids), encoding="utf-8"
     )
     summary["restricted_matching_groups_sha256"] = _sha256(
         (output_dir / "restricted-matching-groups.json").read_bytes()
+    )
+    summary["candidate_duplicate_pcm_groups_sha256"] = _sha256(
+        (output_dir / "candidate-duplicate-pcm-groups.json").read_bytes()
     )
     summary["expanded_exclusion_ids_sha256"] = _sha256(
         (output_dir / "expanded-fit-exclusion-ids.txt").read_bytes()
