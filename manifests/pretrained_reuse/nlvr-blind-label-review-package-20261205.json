@@ -1,0 +1,36 @@
+{
+  "format": "nlvr_blind_label_review_package_manifest_v1",
+  "source": {
+    "repository": "lil-lab/nlvr",
+    "revision": "18924841aa96d519cfb8584f0945350f07a6d860",
+    "split": "publisher train only",
+    "train_json_sha256": "4232e234aa1a9765206c578e60b370230d9ec07517a2b0d8973acc0176c399e2",
+    "internal_split_assignment_sha256": "cc55372fd58793601134709adfab4303b62206362d6c5b028f4990d731a2dd34"
+  },
+  "sample": {
+    "seed": 20261205,
+    "components": 48,
+    "selection": "uniform sample of components without replacement, then uniform row within selected component",
+    "image_per_row": "pinned publisher k=0 PNG; Git blob ID and byte size verified",
+    "image_count": 48,
+    "image_bytes": 154234
+  },
+  "review_forms": {
+    "reviewer_a_sha256": "f6291569249c4286845042c5e63558e2a3c3872f0c5e6a0834c42529d876eef4",
+    "reviewer_b_sha256": "aab79da3f4fb37683c5085893fe04f9bd77916e5e4b2e91c070b9a1b98577c3d",
+    "receipt_sha256": "38d6a29bb2f2cdcbf216e4f429a67cffbc336c4a63620057c4cb7b014354176c"
+  },
+  "restricted_key": {
+    "path_outside_git_and_reviewer_package": "C:/CodexArtifacts/nlvr-blind-label-review-20261205-attempt-02/restricted-key.json",
+    "sha256": "50e0065c46067a40e4f2ec6f580e350465676c28dec221b6bf25d046ad0ba67e"
+  },
+  "audit_receipt": {
+    "path_outside_git": "C:/CodexArtifacts/nlvr-blind-label-review-20261205-attempt-02/audit.json",
+    "sha256": "91098fcfd287c1e5c6cecd27404d69af8b4dab5857a95dd56e2748d683e37970"
+  },
+  "review_status": "AWAITING_TWO_INDEPENDENT_HUMAN_REVIEWERS",
+  "publisher_labels_changed": false,
+  "model_fit_performed": false,
+  "official_evaluation_or_sealed_audit_accessed": false,
+  "gpu_used": false
+}
