@@ -68,6 +68,15 @@ content was opened. The live acquisition and its files were not modified. This
 partial acquisition-order prefix is not a final corpus split or a representative
 estimate; do not train, select, or claim model quality from these counts.
 
+### Clarification added in attempt 04
+
+The phrase “source labels” above was too broad: this metadata coverage script
+does read each acquisition-manifest `class` field to calculate per-class row
+and uploader counts. It did not open audio payloads, human reviewer responses,
+the restricted review key, validation/test labels, model weights, or sealed
+evaluation data. This clarification does not change the reported counts or
+admission status.
+
 ## Next gate
 
 Let the protected acquisition finish. Then, on a frozen complete snapshot,

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "IN_PROGRESS_PREFIX_METADATA_COVERAGE_ONLY",
+  "source": "BSD35K-CS",
+  "snapshot_local": "2026-12-05T15:38:31.636388+09:00",
+  "source_commit": "324944417798722387939020d9de340f1066cc5c",
+  "acquisition_attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-08",
+  "acquisition": {
+    "processed_examples": 19044,
+    "completed_media_rows": 18983,
+    "duration_exclusions": 61,
+    "selected_examples": 28590,
+    "status": "IN_PROGRESS"
+  },
+  "identity_hashes": {
+    "run_metadata_sha256": "006371c2d1f132010926b9f0e11f623d15a83ee9cb63df9131c84c6566091f60",
+    "media_manifest_sha256": "886a6216e53ee094909b8ff6ceb9db7c558e93bd1e626bce2ca62fd167ae7750",
+    "review_exclusion_ids_sha256": "5202df1207df6db1efa7100302541ce034e0cb048c20da68096038a8ab6a0d3c",
+    "aggregate_output_sha256": "bc4b6f380d091d1bf8bdd663a987dca15d5c61572823621ce59d7e1e6d6ecf77"
+  },
+  "fit_candidate_support": {
+    "review_ids_reserved": 457,
+    "review_ids_present_in_prefix": 315,
+    "review_ids_not_yet_in_prefix": 142,
+    "examples_after_review_id_exclusion": 18668,
+    "unique_uploader_proxies": 1335,
+    "classes_with_fewer_than_200_uploader_proxies": 20,
+    "classes_with_fewer_than_30_uploader_proxies": 5,
+    "least_supported_class_uploader_counts": [3, 3, 5, 7, 19],
+    "largest_uploader_rows": 2981,
+    "top_10_uploader_rows": 10392,
+    "top_10_uploader_share": 0.556675,
+    "class_count": 23,
+    "manifest_declared_duplicate_hash_groups": 10,
+    "manifest_declared_duplicate_excess_rows": 10,
+    "manifest_declared_cross_class_duplicate_groups": 2,
+    "manifest_declared_cross_uploader_duplicate_groups": 1,
+    "media_byte_hash_verification": "NOT_RUN",
+    "decoded_pcm_identity_audit": "NOT_RUN",
+    "fit_admission": false
+  },
+  "labels_human_verified": false,
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false,
+  "active_acquisition_modified": false
+}
