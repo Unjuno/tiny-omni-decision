@@ -27,6 +27,8 @@ The exact source archive remains the pinned Zenodo BSD35k-CS audio archive (`MD5
 
 At 2026-12-05 09:54:49 Asia/Tokyo, PID `11472` was running and attempt 08 reported `IN_PROGRESS`, 15,548 of 28,590 processed rows, 15,495 included audio files, and 53 duration exclusions. D: had 72,057,180,160 bytes free at that observation. Progress metadata is written by the acquisition process as records are handled; the run is not complete or validated yet.
 
+Three short follow-up intervals were sampled from 09:59:34 to 10:02:47: progress moved from 15,604 to 15,636 rows (32 rows / 193 seconds, about 9.95 rows per minute). At the last observation the process was live, `IN_PROGRESS`, with 15,583 included files and 53 duration exclusions. A constant-rate extrapolation for the remaining 12,954 rows is about 21.7 hours; this is a rough planning estimate from a short and variable interval, not a completion promise. Do not restart or intervene based on this estimate.
+
 The initial resume phase verified and copied all 15,455 existing audio files (21,623,994,846 bytes) into the new output. New rows then began arriving from the pinned archive. No files in attempt 07, the frozen review subset, or any model/checkpoint directory were changed.
 
 ## Next gates

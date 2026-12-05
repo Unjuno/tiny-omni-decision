@@ -44,6 +44,25 @@
     "output_media_manifest_sha256_matches_resume_source": true,
     "d_drive_free_bytes": 72057180160
   },
+  "observed_at_2026_12_05T10_02_47_0900": {
+    "pid_alive": true,
+    "status": "IN_PROGRESS",
+    "processed_examples": 15636,
+    "completed_examples": 15583,
+    "excluded_examples": 53,
+    "last_processed_sound_id": "823785",
+    "d_drive_free_bytes": 71912402944
+  },
+  "throughput_sample": {
+    "from_local": "2026-12-05T09:59:34+09:00",
+    "to_local": "2026-12-05T10:02:47+09:00",
+    "rows_processed": 32,
+    "elapsed_seconds": 193,
+    "rows_per_minute": 9.95,
+    "remaining_rows_at_sample": 12954,
+    "constant_rate_hours_remaining_estimate": 21.7,
+    "estimate_is_short_term_and_not_a_completion_promise": true
+  },
   "output": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-08",
   "output_is_new_directory": true,
   "source_output_modified": false,
