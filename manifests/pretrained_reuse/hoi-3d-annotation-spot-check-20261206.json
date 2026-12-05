@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "audit_id": "hoi-3d-annotation-spot-check-20261206",
+  "source": "Hoi! dataset",
+  "decision": "not_admitted_for_fitting_or_model_selection",
+  "official_dataset_page": "https://timengelbracht.de/Hoi-Dataset-Website/",
+  "dataset_doi": "10.60507/FK2/QODWTV",
+  "dataset_version": "1.0",
+  "declared_license": "CC-BY-4.0",
+  "source_index_sha256": "736625d38c093ab45e8e414a5348121e7c33f9309ae10fc251bbe5e20a4fd609",
+  "file_id": 50888,
+  "file_path": "bathroom_1/leica/001/instance_annotations_3d.zip",
+  "dataverse_api": "https://bonndata.uni-bonn.de/api/access/datafile/50888",
+  "expected_size_bytes": 85370,
+  "download_sha256": "e8a84cf6214d876fbbcf4aba466fac47145fd1458ab38d6365f3402dc1f0c876",
+  "download_saved": false,
+  "media_or_hidden_challenge_accessed": false,
+  "model_or_gpu_used": false,
+  "observed": {
+    "annotation_json": "instance_annotations_3d/instances.json",
+    "instances": 2,
+    "instance_types": ["revolute", "revolute"],
+    "descriptions": ["Toilet seat with black cover", "Pull wooden drawer"],
+    "point_counts": [5200, 2277],
+    "handle_support_points": [11, 16],
+    "static_3d_handle_points_present": true,
+    "dynamic_joint_axis_labels_present": false,
+    "force_target_present": false,
+    "sample_level_rgb_sensor_join_verified": false,
+    "published_split_role_verified": false
+  },
+  "report": "docs/pretrained_reuse/R2_HOI_3D_ANNOTATION_SPOT_CHECK_20261206.md"
+}
