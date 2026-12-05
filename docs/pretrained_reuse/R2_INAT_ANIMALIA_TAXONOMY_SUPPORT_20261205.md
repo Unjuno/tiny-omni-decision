@@ -154,5 +154,34 @@ feature-use coverage. The candidate and all legacy artifacts were left
 unchanged. Do not use the candidate for quality selection; direct-overlap
 records require exclusion before any future training use.
 
+## Local-identity exclusion remainder (metadata only)
+
+To estimate whether the candidate is salvageable for a future training fit,
+[`audit_inat_candidate_exposure_remainder.py`](../../scripts/pretrained_reuse/audit_inat_candidate_exposure_remainder.py)
+replayed the identity exclusion against attempt-03's hash-verified 61-file
+inventory. It removes a candidate row if its observation, photo, or sound ID
+appears anywhere in that local inventory. The original frozen manifests were
+not rewritten. This conservatively excludes 1,107 of 2,694 train rows and 261
+of 916 validation rows. The remaining metadata is 1,587 train rows / 218
+observers and 655 validation rows / 53 observers, with no observer or media-ID
+cross-split overlap.
+
+Four broad classes still have at least 10 independent observer groups in each
+split after local-ID exclusion: Aves 99/28, Mammalia 62/21, Insecta 65/20, and
+Amphibia 69/17 (train/validation). Only three have at least 20 validation
+observers, and Aves still dominate the remaining rows (1,192 train and 523
+validation). These counts show that an identity-filtered development subset
+may remain; they do **not** clear the human paired photo/audio label review,
+content-hash overlap, global exposure, source-license, or modality-necessity
+gates. The candidate is still not admitted for fitting or quality selection.
+
+The result is at
+`C:\CodexArtifacts\inat-animalia-exposure-filter-support-20261205-attempt04\remaining-support.json`
+(SHA-256 `a3645fe65a5e5ef4418a2dabb92156629d163572fc14ac73dcaedb1fcd2f8dcc`);
+its compact receipt is
+[`inat-animalia-exposure-filter-support-20261205-attempt04.json`](../../manifests/pretrained_reuse/inat-animalia-exposure-filter-support-20261205-attempt04.json).
+Full local validation after adding the exclusion replay and tests: Ruff passed;
+pytest **3,317 passed, 11 skipped**. No model was fit and no media was opened.
+
 Machine-readable repository receipt:
 [inat-animalia-taxonomy-support-20261205.json](../../manifests/pretrained_reuse/inat-animalia-taxonomy-support-20261205.json).
