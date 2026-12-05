@@ -12,9 +12,24 @@ def _fixture_data():
             {"id": 2, "name": "human"},
         ],
         "images": [
-            {"id": "S1/A1/a.jpg", "seq_id": "seq1", "location": "A1"},
-            {"id": "S1/B1/b.jpg", "seq_id": "seq2", "location": "B1"},
-            {"id": "S1/A1/c.jpg", "seq_id": "seq3", "location": "A1"},
+            {
+                "id": "S1/A1/a.jpg",
+                "file_name": "S1/A1/a.jpg",
+                "seq_id": "seq1",
+                "location": "A1",
+            },
+            {
+                "id": "S1/B1/b.jpg",
+                "file_name": "S1/B1/b.jpg",
+                "seq_id": "seq2",
+                "location": "B1",
+            },
+            {
+                "id": "S1/A1/c.jpg",
+                "file_name": "S1/A1/c.jpg",
+                "seq_id": "seq3",
+                "location": "A1",
+            },
         ],
         "annotations": [
             {
@@ -73,8 +88,44 @@ def test_lila_sequence_rows_respect_site_split_and_keep_human_metadata_separate(
         {"A1"},
         {"B1"},
         {
-            "event1": {"site": "A1", "species": {"zebra"}},
-            "event2": {"site": "B1", "species": {"human"}},
+            "event1": {
+                "site": "A1",
+                "species": {"zebra"},
+                "species_targets": {
+                    "zebra": {
+                        "count": "2",
+                        "behaviors": {
+                            "standing": "0.5",
+                            "resting": "0.0",
+                            "moving": "0.5",
+                            "eating": "0.0",
+                            "interacting": "0.0",
+                            "young_present": "0.0",
+                        },
+                    }
+                },
+            },
+            "event2": {
+                "site": "B1",
+                "species": {"human"},
+                "species_targets": {
+                    "human": {
+                        "count": "1",
+                        "behaviors": {
+                            "standing": "0.0",
+                            "resting": "0.0",
+                            "moving": "1.0",
+                            "eating": "0.0",
+                            "interacting": "0.0",
+                            "young_present": "0.0",
+                        },
+                    }
+                },
+            },
+        },
+        {
+            "event1": {"S1/A1/a.jpg"},
+            "event2": {"S1/B1/b.jpg"},
         },
     )
     assert result["split"]["train"]["sequences"] == 2
@@ -90,6 +141,50 @@ def test_lila_sequence_rows_respect_site_split_and_keep_human_metadata_separate(
     }
     assert result["source_event_species_set_match"]["validation"]["exact_matches"] == 1
     assert result["human_excluded_source_event_species_set_match"]["validation"]["compared"] == 0
+    assert result["targets_on_exact_species_set_events"]["train"]["count"] == {
+        "compared": 1,
+        "exact_matches": 1,
+        "missing_lila_value": 0,
+    }
+    assert result["targets_on_exact_species_set_events"]["train"]["standing"] == {
+        "compared": 1,
+        "within_0_005": 1,
+        "missing_lila_value": 0,
+        "absolute_error_sum": 0.0,
+    }
+    assert result["targets_on_human_excluded_exact_species_set_events"]["train"]["count"][
+        "exact_matches"
+    ] == 1
+    assert result["targets_on_human_excluded_exact_species_set_events"]["validation"][
+        "count"
+    ]["compared"] == 0
+    assert result["source_event_image_path_crosswalk"] == {
+        "all_source_consensus_ids": {
+            "train": {
+                "exact_path_set_matches": 1,
+                "path_set_mismatches": 0,
+                "missing_from_source_image_index": 0,
+            },
+            "validation": {
+                "exact_path_set_matches": 1,
+                "path_set_mismatches": 0,
+                "missing_from_source_image_index": 0,
+            },
+        },
+        "human_excluded": {
+            "train": {
+                "exact_path_set_matches": 1,
+                "path_set_mismatches": 0,
+                "missing_from_source_image_index": 0,
+            },
+            "validation": {
+                "exact_path_set_matches": 0,
+                "path_set_mismatches": 0,
+                "missing_from_source_image_index": 0,
+            },
+        },
+        "path_mismatch_examples": [],
+    }
     assert result["_subject_splits"] == {
         "event1": "train",
         "event2": "validation",

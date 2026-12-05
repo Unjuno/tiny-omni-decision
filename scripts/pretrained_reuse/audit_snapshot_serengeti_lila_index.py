@@ -14,6 +14,7 @@ from typing import Any
 
 EXPECTED_SPLIT_SHA256 = "769281406407271a9f359c2d48013eb357c88d784f1533beb5ce85f7fcb20d7e"
 EXPECTED_CONSENSUS_MD5 = "5ed2d32fd09127c178cf9dca8ccfd623"
+EXPECTED_ALL_IMAGES_SHA256 = "e6e130b76060d19f90fb28ef12ec81fb5a652ac894fa77f5142b2711455558ba"
 SEASONS = tuple(f"SnapshotSerengetiS{season:02d}.json.zip" for season in range(1, 7))
 BEHAVIORS = ("standing", "resting", "moving", "eating", "interacting", "young_present")
 
@@ -52,11 +53,44 @@ def read_consensus(path: Path) -> dict[str, dict[str, Any]]:
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
             event, site = row["CaptureEventID"], row["SiteID"]
-            previous = result.setdefault(event, {"site": site, "species": set()})
+            previous = result.setdefault(
+                event, {"site": site, "species": set(), "species_targets": {}}
+            )
             if previous["site"] != site:
                 raise ValueError(f"source event maps to multiple sites: {event}")
             previous["species"].add(row["Species"])
+            target = {
+                "count": row["Count"],
+                "behaviors": {
+                    "standing": row["Standing"],
+                    "resting": row["Resting"],
+                    "moving": row["Moving"],
+                    "eating": row["Eating"],
+                    "interacting": row["Interacting"],
+                    "young_present": row["Babies"],
+                },
+            }
+            species_key = _canonical_species(row["Species"])
+            previous_target = previous["species_targets"].setdefault(species_key, target)
+            if previous_target != target:
+                raise ValueError(f"source species target conflicts within event: {event}")
     return result
+
+
+def read_image_index(path: Path) -> dict[str, set[str]]:
+    if file_hash(path, "sha256") != EXPECTED_ALL_IMAGES_SHA256:
+        raise ValueError("pinned all_images.csv SHA-256 mismatch")
+    import csv
+
+    result: dict[str, set[str]] = defaultdict(set)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            event = row["CaptureEventID"]
+            image_path = row["URL_Info"].replace("\\", "/")
+            if not event or not image_path:
+                raise ValueError("all_images.csv row missing event or URL_Info")
+            result[event].add(image_path)
+    return dict(result)
 
 
 def _load_season(path: Path) -> dict[str, Any]:
@@ -80,11 +114,13 @@ def _audit_season(
     train_sites: set[str],
     validation_sites: set[str],
     source_events: dict[str, dict[str, Any]],
+    source_images: dict[str, set[str]] | None = None,
 ) -> dict[str, Any]:
     categories = {item["id"]: item["name"] for item in data["categories"]}
     images: dict[str, dict[str, Any]] = {}
     sequences: dict[str, dict[str, Any]] = {}
     image_ids_by_sequence: dict[str, set[str]] = defaultdict(set)
+    image_paths_by_sequence: dict[str, set[str]] = defaultdict(set)
     for image in data["images"]:
         image_id = image["id"]
         sequence = image.get("seq_id")
@@ -104,10 +140,13 @@ def _audit_season(
         previous["split"] = split
         images[image_id] = image
         image_ids_by_sequence[sequence].add(image_id)
+        if image.get("file_name"):
+            image_paths_by_sequence[sequence].add(image["file_name"].replace("\\", "/"))
 
     category_by_sequence: dict[str, set[str]] = defaultdict(set)
     subjects_by_sequence: dict[str, set[str]] = defaultdict(set)
     categories_by_subject: dict[str, set[str]] = defaultdict(set)
+    sequences_by_subject: dict[str, set[str]] = defaultdict(set)
     subject_sites: dict[str, str] = {}
     category_sequence_support: dict[str, Counter[str]] = {
         "train": Counter(),
@@ -126,6 +165,33 @@ def _audit_season(
     source_species_mismatch: Counter[str] = Counter()
     wildlife_species_match: Counter[str] = Counter()
     wildlife_species_mismatch: Counter[str] = Counter()
+    media_path_match: Counter[str] = Counter()
+    media_path_mismatch: Counter[str] = Counter()
+    media_index_missing: Counter[str] = Counter()
+    wildlife_media_path_match: Counter[str] = Counter()
+    wildlife_media_path_mismatch: Counter[str] = Counter()
+    wildlife_media_index_missing: Counter[str] = Counter()
+    media_path_mismatch_examples: list[dict[str, Any]] = []
+    def empty_target_agreement() -> dict[str, dict[str, dict[str, Any]]]:
+        return {
+            split: {
+                "count": {"compared": 0, "exact_matches": 0, "missing_lila_value": 0},
+                **{
+                    behavior: {
+                        "compared": 0,
+                        "within_0_005": 0,
+                        "missing_lila_value": 0,
+                        "absolute_error_sum": 0.0,
+                    }
+                    for behavior in BEHAVIORS
+                },
+            }
+            for split in ("train", "validation")
+        }
+
+    target_agreement = empty_target_agreement()
+    wildlife_target_agreement = empty_target_agreement()
+    labels_by_subject_category: dict[tuple[str, str], set[tuple[Any, ...]]] = defaultdict(set)
 
     for annotation in data["annotations"]:
         image_id = annotation.get("image_id")
@@ -144,6 +210,7 @@ def _audit_season(
         split = sequences[sequence]["split"]
         split_subjects[split].add(subject)
         subjects_by_sequence[sequence].add(subject)
+        sequences_by_subject[subject].add(sequence)
         categories_by_subject[subject].add(category)
         category_by_sequence[sequence].add(category)
         site = annotation["location"]
@@ -160,6 +227,7 @@ def _audit_season(
             *(annotation.get(name) for name in BEHAVIORS),
         )
         label_by_subject_category[key].add(label)
+        labels_by_subject_category[(subject, category)].add(label)
 
     for sequence, labels in category_by_sequence.items():
         split = sequences[sequence]["split"]
@@ -211,6 +279,39 @@ def _audit_season(
             _canonical_species(species) for species in source_event["species"]
         }
         split = "train" if subject_sites[subject] in train_sites else "validation"
+        if source_images is not None:
+            expected_paths = source_images.get(subject)
+            observed_paths = {
+                path
+                for sequence in sequences_by_subject[subject]
+                for path in image_paths_by_sequence[sequence]
+            }
+            if not expected_paths:
+                media_index_missing[split] += 1
+                path_status = "missing"
+            elif {path.casefold() for path in expected_paths} == {
+                path.casefold() for path in observed_paths
+            }:
+                media_path_match[split] += 1
+                path_status = "exact"
+            else:
+                media_path_mismatch[split] += 1
+                path_status = "mismatch"
+                if len(media_path_mismatch_examples) < 20:
+                    media_path_mismatch_examples.append(
+                        {
+                            "subject_id": subject,
+                            "source_image_paths": sorted(expected_paths),
+                            "lila_file_names": sorted(observed_paths),
+                        }
+                    )
+            if "human" not in expected_species:
+                if path_status == "missing":
+                    wildlife_media_index_missing[split] += 1
+                elif path_status == "exact":
+                    wildlife_media_path_match[split] += 1
+                else:
+                    wildlife_media_path_mismatch[split] += 1
         if observed_species == expected_species:
             source_species_match[split] += 1
         else:
@@ -220,6 +321,44 @@ def _audit_season(
                 wildlife_species_match[split] += 1
             else:
                 wildlife_species_mismatch[split] += 1
+        if observed_species == expected_species:
+            metric_scopes = [target_agreement]
+            if "human" not in expected_species:
+                metric_scopes.append(wildlife_target_agreement)
+            for target_scope in metric_scopes:
+                for species in expected_species:
+                    source_target = source_event.get("species_targets", {}).get(species)
+                    if source_target is None:
+                        continue
+                    category_name = next(
+                        category
+                        for category in categories_by_subject[subject]
+                        if _canonical_species(category) == species
+                    )
+                    label_values = labels_by_subject_category[(subject, category_name)]
+                    if len(label_values) != 1:
+                        continue
+                    lila_label = next(iter(label_values))
+                    count_result = target_scope[split]["count"]
+                    lila_count = lila_label[0]
+                    if lila_count is None:
+                        count_result["missing_lila_value"] += 1
+                    else:
+                        count_result["compared"] += 1
+                        count_result["exact_matches"] += str(lila_count) == str(
+                            source_target["count"]
+                        )
+                    for index, behavior in enumerate(BEHAVIORS, start=1):
+                        behavior_result = target_scope[split][behavior]
+                        lila_value = lila_label[index]
+                        source_value = source_target["behaviors"][behavior]
+                        if lila_value is None or source_value in (None, ""):
+                            behavior_result["missing_lila_value"] += 1
+                            continue
+                        error = abs(float(lila_value) - float(source_value))
+                        behavior_result["compared"] += 1
+                        behavior_result["within_0_005"] += error <= 0.005
+                        behavior_result["absolute_error_sum"] += error
     return {
         "season": data["info"].get("description"),
         "image_rows": len(images),
@@ -255,6 +394,33 @@ def _audit_season(
             }
             for split in ("train", "validation")
         },
+        "targets_on_exact_species_set_events": target_agreement,
+        "targets_on_human_excluded_exact_species_set_events": wildlife_target_agreement,
+        "source_event_image_path_crosswalk": (
+            {
+                "all_source_consensus_ids": {
+                    split: {
+                        "exact_path_set_matches": media_path_match[split],
+                        "path_set_mismatches": media_path_mismatch[split],
+                        "missing_from_source_image_index": media_index_missing[split],
+                    }
+                    for split in ("train", "validation")
+                },
+                "human_excluded": {
+                    split: {
+                        "exact_path_set_matches": wildlife_media_path_match[split],
+                        "path_set_mismatches": wildlife_media_path_mismatch[split],
+                        "missing_from_source_image_index": wildlife_media_index_missing[
+                            split
+                        ],
+                    }
+                    for split in ("train", "validation")
+                },
+                "path_mismatch_examples": media_path_mismatch_examples,
+            }
+            if source_images is not None
+            else None
+        ),
         "split": {
             split: {
                 "sites": len({row["site"] for row in sequences.values() if row["split"] == split}),
@@ -307,12 +473,14 @@ def run_audit(
     download_manifest_path: Path,
     split_path: Path,
     consensus_path: Path,
+    all_images_path: Path,
     output_path: Path,
 ) -> dict[str, Any]:
     if output_path.exists():
         raise FileExistsError(output_path)
     train_sites, validation_sites = read_split(split_path)
     source_events = read_consensus(consensus_path)
+    source_images = read_image_index(all_images_path)
     download_manifest = json.loads(download_manifest_path.read_text(encoding="utf-8"))
     manifest_files = {item["name"]: item for item in download_manifest["files"]}
     if set(manifest_files) != set(SEASONS):
@@ -328,7 +496,9 @@ def run_audit(
         if file_hash(path, "sha256") != expected["sha256"]:
             raise ValueError(f"LILA archive SHA-256 mismatch: {filename}")
         data = _load_season(path)
-        report = _audit_season(data, filename, train_sites, validation_sites, source_events)
+        report = _audit_season(
+            data, filename, train_sites, validation_sites, source_events, source_images
+        )
         season_subject_splits = report.pop("_subject_splits")
         for subject, split in season_subject_splits.items():
             if subject in global_subject_splits:
@@ -354,6 +524,7 @@ def run_audit(
             ),
             "site_split_sha256": file_hash(split_path, "sha256"),
             "consensus_md5": file_hash(consensus_path, "md5"),
+            "all_images_sha256": file_hash(all_images_path, "sha256"),
             "download_manifest_sha256": file_hash(download_manifest_path, "sha256"),
             "archive_files": download_manifest["files"],
         },
@@ -425,6 +596,7 @@ def main() -> None:
     parser.add_argument("--download-manifest", type=Path, required=True)
     parser.add_argument("--site-split", type=Path, required=True)
     parser.add_argument("--consensus", type=Path, required=True)
+    parser.add_argument("--all-images", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = run_audit(
@@ -432,6 +604,7 @@ def main() -> None:
         args.download_manifest,
         args.site_split,
         args.consensus,
+        args.all_images,
         args.output,
     )
     print(json.dumps(result, indent=2))

@@ -158,8 +158,8 @@
   "latest_audit_output_sha256": "cd2e0f6ae7b68531baedb753e8d9d315bec3772f89cf6df3ab0c1fb90496f87e",
   "latest_audit_output_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/source-metadata-attempt-01/train-quality-audit-attempt-03.json",
   "lila_v2_metadata_crosswalk": {
-    "audit_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/lila-coco-metadata-attempt-01/index-audit-attempt-05.json",
-    "audit_sha256": "bebce2c1749244981991b4b20e741997aebcd0122ad2822d3752b5f9f7adb81f",
+    "audit_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/lila-coco-metadata-attempt-01/index-audit-attempt-09.json",
+    "audit_sha256": "6cd5531336aac2f138b6c5adf0384085f8a190bf435fc32aa2de0f035ac4ee68",
     "download_manifest_sha256": "bd2a8982f855284fedba075622596c1b8af817f612e087ba8bc74bd91b48667f",
     "source_consensus_events": 319915,
     "source_events_not_found_in_lila": 2507,
@@ -170,6 +170,48 @@
     "validation": {"compared": 81166, "exact": 80610, "mismatch": 556},
     "human_excluded_train": {"compared": 228968, "exact": 227538, "mismatch": 1430},
     "human_excluded_validation": {"compared": 78692, "exact": 78150, "mismatch": 542},
+    "image_path_crosswalk": {
+      "all_matched_consensus_ids": {
+        "train": {"exact": 236241, "mismatch": 1, "missing_source_path": 0},
+        "validation": {"exact": 81166, "mismatch": 0, "missing_source_path": 0}
+      },
+      "human_excluded": {
+        "train": {"exact": 228968, "mismatch": 0, "missing_source_path": 0},
+        "validation": {"exact": 78692, "mismatch": 0, "missing_source_path": 0}
+      },
+      "mismatch_event": "ASG0000abz",
+      "mismatch_reason": "human event; source index has unsuffixed path plus a duplicate-copy (2) path; LILA has the unsuffixed path only",
+      "metadata_clean_species_exact_and_path_exact_events": {"train": 227538, "validation": 78150}
+    },
+    "target_agreement_on_human_excluded_exact_species_set_rows": {
+      "comparison_note": "LILA target transcription versus Dryad consensus; not model accuracy or expert behavior accuracy",
+      "count_bins": {
+        "train": {"compared": 238841, "exact": 225156},
+        "validation": {"compared": 81289, "exact": 77054}
+      },
+      "behaviors_tolerance_absolute": 0.005,
+      "standing": {
+        "train": {"compared": 238841, "within_tolerance": 206118, "mean_absolute_error": 0.00598},
+        "validation": {"compared": 81289, "within_tolerance": 69434, "mean_absolute_error": 0.00640}
+      },
+      "resting": {
+        "train": {"compared": 238841, "within_tolerance": 228351, "mean_absolute_error": 0.00161},
+        "validation": {"compared": 81289, "within_tolerance": 76861, "mean_absolute_error": 0.00206}
+      },
+      "moving": {
+        "train": {"compared": 238841, "within_tolerance": 212556, "mean_absolute_error": 0.00461},
+        "validation": {"compared": 81289, "within_tolerance": 71860, "mean_absolute_error": 0.00486}
+      },
+      "interacting": {
+        "train": {"compared": 238841, "within_tolerance": 232017, "mean_absolute_error": 0.00102},
+        "validation": {"compared": 81289, "within_tolerance": 78639, "mean_absolute_error": 0.00112}
+      },
+      "young_present": {
+        "train": {"compared": 238841, "within_tolerance": 232060, "mean_absolute_error": 0.00104},
+        "validation": {"compared": 81289, "within_tolerance": 79041, "mean_absolute_error": 0.00099}
+      },
+      "eating": {"train_nonnull": 0, "validation_nonnull": 0}
+    },
     "lila_nonempty_subject_ids_absent_from_dryad_consensus": 8252,
     "lila_unique_sequence_subject_ids": 1184661,
     "image_rows": 3198745,

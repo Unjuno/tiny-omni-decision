@@ -128,8 +128,8 @@ are 2,022 species-set mismatches: 1,466 train and 556 validation. These may be
 version or mapping differences; they are not silently corrected. LILA also has
 8,252 non-empty subject IDs absent from the Dryad consensus file. Empty-only
 unmatched sequences are expected because the consensus table omits blanks.
-Until the mismatches and non-empty extras are adjudicated, a training join must
-not take labels from one source and images from the other by ID alone.
+Do not join labels and images by ID alone; require the exact path-set check and
+apply an explicit policy for mismatched or unmatched events.
 
 Under the existing event-level human exclusion rule, the matched wildlife-only
 crosswalk contains 307,660 events: 305,688 exact species-set matches (99.36%)
@@ -137,6 +137,41 @@ and 1,972 mismatches (1,430 train, 542 validation). Human-tagged events were
 excluded before this figure; mixed human/wildlife events are excluded as whole
 events. These counts identify a possible clean join for a future probe, but do
 not resolve the non-empty LILA-only events or prove image object identity.
+
+The image-path identity check now compares each matched event's complete
+`all_images.csv` path set with the LILA COCO `file_name` set. Exactly
+317,407/317,408 matched consensus event IDs have identical path sets. The only
+path mismatch is train event `ASG0000abz`: Dryad lists the same frame both with
+and without a duplicate-copy `(2)` suffix; LILA contains only the unsuffixed
+path. This event is human-labeled and is excluded by the existing privacy
+policy. After that event-level human exclusion, all 307,660 Dryad/LILA-matched
+events have exact path sets. Combining exact species-set agreement and exact
+path sets leaves a metadata-clean candidate cohort of 227,538 train and 78,150
+validation events. It is not proof that every remote image object is available
+or authorized for local extraction.
+
+For human-excluded, exact-species-set events, target-by-target LILA versus
+Dryad agreement was also measured on species-event rows. Count bins match
+exactly on 225,156/238,841 train rows (94.27%) and 77,054/81,289 validation
+rows (94.79%). Behavior values are compared within an absolute tolerance of
+0.005, consistent with the apparent two-decimal LILA representation; the mean
+absolute error (MAE) is shown to avoid hiding larger deviations:
+
+| Target | Train within 0.005 | Train MAE | Validation within 0.005 | Validation MAE |
+| --- | ---: | ---: | ---: | ---: |
+| Standing | 86.30% (206,118/238,841) | 0.00598 | 85.42% (69,434/81,289) | 0.00640 |
+| Resting | 95.61% (228,351/238,841) | 0.00161 | 94.55% (76,861/81,289) | 0.00206 |
+| Moving | 88.99% (212,556/238,841) | 0.00461 | 88.40% (71,860/81,289) | 0.00486 |
+| Interacting | 97.14% (232,017/238,841) | 0.00102 | 96.74% (78,639/81,289) | 0.00112 |
+| Young present / Babies | 97.16% (232,060/238,841) | 0.00104 | 97.23% (79,041/81,289) | 0.00099 |
+| Eating | no values (0/238,841) | — | no values (0/81,289) | — |
+
+These are cross-file target consistency statistics, not model scores and not
+expert behavior accuracy. Count categories are exact strings, not a distance
+metric. Only the count target is currently suitable as a clean secondary
+supervision candidate; behavior labels remain crowd-derived auxiliary targets
+with feature-specific disagreement and no independent gold. The validation
+labels are public and exposed, so none of these values are blind evaluation.
 
 The LILA behavior fields do not fully match the proposed six-output target:
 `eating` has zero non-null annotation values in both splits in these COCO
@@ -155,9 +190,10 @@ all six wildlife paths returned 200. No response body or image bytes were
 read. This supports the publisher's human-image-removal statement but is only
 a 12-object spot check, not a proof over the full release.
 
-The attempt-05 LILA audit receipt records per-season split and exact-label
-comparisons, including the human-excluded subset. Its SHA-256 is
-`bebce2c1749244981991b4b20e741997aebcd0122ad2822d3752b5f9f7adb81f`; the
+The attempt-09 LILA audit receipt records per-season split, exact image-path
+crosswalks, target-level cross-file agreement, and the human-excluded subset.
+Its SHA-256 is
+`6cd5531336aac2f138b6c5adf0384085f8a190bf435fc32aa2de0f035ac4ee68`; the
 separate 12-object HEAD receipt SHA-256 is
 `07cec39f99b68fdae2a5cc5c101a6c61b34a1e69aff049ca04700940128885c2`.
 
@@ -220,3 +256,20 @@ python -m scripts.pretrained_reuse.audit_snapshot_serengeti_train_quality `
 ```
 
 The output path is create-only; this preserves the first audit result.
+
+The pinned LILA metadata and crosswalk audit is implemented in
+`scripts/pretrained_reuse/audit_snapshot_serengeti_lila_index.py`, with CPU
+regression tests in `tests/test_audit_snapshot_serengeti_lila_index.py`. It
+validates the six archive hashes, site/sequence grouping, event/species/target
+agreement, and exact image-path sets against `all_images.csv` without opening
+media files:
+
+```powershell
+python -m scripts.pretrained_reuse.audit_snapshot_serengeti_lila_index `
+  --metadata-directory D:\CodexArtifacts\snapshot-serengeti-site-screen-20261206\lila-coco-metadata-attempt-01 `
+  --download-manifest D:\CodexArtifacts\snapshot-serengeti-site-screen-20261206\lila-coco-metadata-attempt-01\download-manifest.json `
+  --site-split D:\CodexArtifacts\snapshot-serengeti-site-screen-20261206\source-metadata-attempt-01\SnapshotSerengetiSplits_v0.json `
+  --consensus D:\CodexArtifacts\snapshot-serengeti-site-screen-20261206\source-metadata-attempt-01\consensus_data.csv `
+  --all-images D:\CodexArtifacts\snapshot-serengeti-site-screen-20261206\source-metadata-attempt-01\all_images.csv `
+  --output D:\CodexArtifacts\snapshot-serengeti-site-screen-20261206\lila-coco-metadata-attempt-01\index-audit-attempt-09.json
+```
