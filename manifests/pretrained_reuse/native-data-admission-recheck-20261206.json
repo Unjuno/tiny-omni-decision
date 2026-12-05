@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "PASS_READINESS_AUDIT_TRAINING_NOT_ADMITTED",
+  "date": "2026-12-06",
+  "source_commit": "f01deafc9bfe69fda5b4d8f10e6b101b5a45d262",
+  "result_path": "D:/CodexArtifacts/pretrained-reuse-r2/native-training-readiness-20261206-attempt-06/result.json",
+  "result_sha256": "8495e81d212d9ffeac6641828c0bed2b7be242833c0072d97a1b3933a1a9c968",
+  "runtime": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "transformers": "5.6.2",
+    "execution": "CPU tokenizer and metadata audit; model not loaded"
+  },
+  "language_feature_bank": {
+    "states": 4382,
+    "queries": 22328,
+    "long_states": 38,
+    "max_replay_absolute_error": 0.0,
+    "cache_receipt_sha256": "21d427849547541ff3824843b3c2e5e855a6a958fbc88e21ae9e037ffe405278",
+    "replay_receipt_sha256": "6ff0d20d0776e53a17730509c49e3bf7b187245ec97e4361fcf19833e8b590da"
+  },
+  "audio": {
+    "speech_native_max_abs": 0.000049591064453125,
+    "legacy_comparison_tolerance": 0.0001,
+    "within_legacy_comparison_tolerance": true,
+    "legacy_runtime_version": "unknown",
+    "examples": 7410,
+    "cross_split_decoded_pcm_overlap": 0,
+    "full_replay_max_abs": 0.0,
+    "unified_speech_event_profile": true,
+    "complementary_feature_coverage": true,
+    "cache_receipt_sha256": "02029f2935587f36b8a8deab1aa82e974b0e9d1582d074d2fede15f25ba87ae4",
+    "replay_receipt_sha256": "dca50582dbc52f3ef32bbfd834da047c69f089297c5d8fad549048214a776b08"
+  },
+  "video": {
+    "train_scenes": 256,
+    "validation_scenes": 200,
+    "verified_scenes": 456,
+    "token_file_bytes": 2868962304
+  },
+  "integrity": {
+    "sealed_audit_loaded": false,
+    "model_loaded": false,
+    "optimizer_updates": 0,
+    "corpus_modified": false,
+    "gpu_training": false,
+    "paid_compute": false
+  },
+  "remaining_gates": [
+    "bind the verified text query/candidate bank to multimodal question sets",
+    "freeze a joint task contract with eight-frame paired-video coverage",
+    "freeze common sampling, budget, selection, retention, and source-held-out evaluation"
+  ]
+}
