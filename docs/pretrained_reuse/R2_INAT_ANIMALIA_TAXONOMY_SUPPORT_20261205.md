@@ -72,11 +72,11 @@ task semantics; it does not create new independent recordings.
 
 ## Data-quality gates still open
 
-1. **Historical exposure:** a follow-up audit of the prior train/validation
-   media manifests found **21 overlapping observation IDs and 15 overlapping
-   photo IDs** among the candidate's 3,610 records. The audit indexed 3,868
-   known observation IDs and 3,868 photo IDs across nine manifest files; older
-   manifests contain no sound IDs, so audio exposure remains unknown. This
+1. **Historical exposure:** the expanded follow-up audit found **23
+   overlapping observation IDs and 16 overlapping photo IDs** among the
+   candidate's 3,610 records. It indexed 4,526 known observation/photo IDs
+   from 18 prior media, feature-row, receipt, and split-row manifests; older
+   artifacts contain no sound IDs, so audio exposure remains unknown. This
    confirms that the candidate is not untouched. The original Dec 4 metadata
    screen reported scanning zero JSONL files; its recorded 5,291 post-filter
    rows therefore cannot be treated as a historical non-exposure guarantee.
@@ -113,27 +113,32 @@ screen does not justify selecting a class subset or starting a fit.
 
 ## Follow-up historical media-ID overlap audit (2026-12-05)
 
-The screen's reported zero-file scan was not evidence of zero exposure. A
-read-only audit compared the frozen candidate IDs to the existing train and
-validation media manifests under `C:\CodexArtifacts\inat*` and
-`D:\CodexArtifacts\inat*`. It read only observation/photo/sound identity
-fields, not model predictions or labels. Across nine eligible manifests there
-were 3,868 unique observation IDs and 3,868 unique photo IDs; the candidate
-intersected these at 21 and 15 IDs respectively. The 21 observation overlaps
-were split across 16 candidate train rows and five candidate validation rows;
-photo overlaps were 11 and four. No prior audio ID inventory was present, so
-zero measured sound overlap must not be read as evidence of no audio reuse.
+The screen's reported zero-file scan was not evidence of zero exposure. The
+first read-only audit compared the frozen candidate to nine prior train and
+validation media manifests. Expanding the audit to include every local iNat
+`feature-rows.jsonl`, `media-receipts.jsonl`, `train-rows.jsonl`, and
+`validation-rows.jsonl` increased the inventory to 18 files and 13,575
+artifact rows. After deduplicating across those artifacts, the inventory
+contains 4,526 unique observation IDs and 4,526 photo IDs. The candidate
+intersects the full inventory at **23 observation IDs and 16 photo IDs**.
+Observation overlaps are 18 candidate train rows and five validation rows;
+photo overlaps are 12 and four. The prior media-manifest-only pass accounted
+for 21/15 of these; historical feature rows reveal additional reuse. No prior
+audio ID inventory was present, so zero measured sound overlap must not be read
+as evidence of no audio reuse.
 
 The audit implementation and two regression tests are in
 [`audit_inat_media_manifest_overlap.py`](../../scripts/pretrained_reuse/audit_inat_media_manifest_overlap.py)
 and [`test_audit_inat_media_manifest_overlap.py`](../../tests/test_audit_inat_media_manifest_overlap.py).
-Its hash-bound external result is
-`C:\CodexArtifacts\inat-animalia-known-media-overlap-audit-20261205-attempt01\overlap-summary.json`
-(SHA-256 `03765d39ba6e7b453fdc43beada057c6c3696c38dfed996cb7273b64994d20a9`).
-This audit only covers the listed local media manifests. It is not a complete
-historical feature-use inventory or a global exposure audit. The candidate,
-legacy artifacts, and source summary were left unchanged; this candidate stays
-not admitted for fitting or quality selection.
+The initial media-only hash-bound result is preserved at
+`C:\CodexArtifacts\inat-animalia-known-media-overlap-audit-20261205-attempt01\overlap-summary.json`.
+The expanded audit result is
+`C:\CodexArtifacts\inat-animalia-known-exposure-audit-20261205-attempt02\overlap-summary.json`
+(SHA-256 `63d737704c041968148e220083d36b186f121700644812cbd162b89fc18b5f7c`).
+The expanded audit covers known local identity manifests, not every possible
+historical use or global exposure. The candidate, legacy artifacts, and source
+summary were left unchanged; this candidate stays not admitted for fitting or
+quality selection.
 
 Machine-readable repository receipt:
 [inat-animalia-taxonomy-support-20261205.json](../../manifests/pretrained_reuse/inat-animalia-taxonomy-support-20261205.json).

@@ -30,20 +30,29 @@ def test_overlap_audit_finds_ids_from_existing_media_manifests(tmp_path):
         inventory / "inat-old" / "validation-media-manifest.jsonl",
         [{"inat_observation_id": "4", "inat_photo_id": "p4"}],
     )
+    _write(
+        inventory / "inat-old" / "feature-rows.jsonl",
+        [{"observation_id": "2", "photo_id": "p2", "feature_sha256": "ignored"}],
+    )
 
     result = audit_overlap(candidate, [inventory])
 
     assert result["known_identity_counts"] == {
-        "observation_id": 3,
-        "photo_id": 3,
+        "observation_id": 4,
+        "photo_id": 4,
         "sound_id": 0,
     }
     assert result["overlap_counts"] == {
+        "observation_id": 2,
+        "photo_id": 2,
+        "sound_id": 0,
+    }
+    assert len(result["inventory_manifests"]) == 3
+    assert result["overlap_counts_by_inventory_kind"]["feature_rows"] == {
         "observation_id": 1,
         "photo_id": 1,
         "sound_id": 0,
     }
-    assert len(result["inventory_manifests"]) == 2
 
 
 def test_overlap_audit_does_not_claim_unscanned_global_coverage(tmp_path):

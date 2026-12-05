@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "attempt": 2,
+  "candidate": "iNaturalist Research Grade Animalia CC0 paired image/audio metadata",
+  "candidate_train_sha256": "690b3abb3bfdbf811f6bba2cd43aca243de66454a208eb5fb0ffea41eac0dc34",
+  "candidate_validation_sha256": "cbcd44632f7cf092f06bcca5bde5ce6c63c51b50524d9425f374d0dc0bf51452",
+  "external_audit_path": "C:/CodexArtifacts/inat-animalia-known-exposure-audit-20261205-attempt02/overlap-summary.json",
+  "external_audit_sha256": "63d737704c041968148e220083d36b186f121700644812cbd162b89fc18b5f7c",
+  "inventory_file_count": 18,
+  "inventory_rows_including_representations": 13575,
+  "inventory_unique_identity_counts": {
+    "observation_id": 4526,
+    "photo_id": 4526,
+    "sound_id": 0
+  },
+  "candidate_unique_identity_counts": {
+    "observation_id": 3610,
+    "photo_id": 3610,
+    "sound_id": 3610
+  },
+  "overlap_counts_across_inventory_union": {
+    "observation_id": 23,
+    "photo_id": 16,
+    "sound_id": 0
+  },
+  "overlap_counts_by_inventory_kind_non_additive": {
+    "media_manifest": {
+      "observation_id": 21,
+      "photo_id": 15,
+      "sound_id": 0
+    },
+    "feature_rows": {
+      "observation_id": 12,
+      "photo_id": 8,
+      "sound_id": 0
+    },
+    "media_receipts": {
+      "observation_id": 11,
+      "photo_id": 7,
+      "sound_id": 0
+    },
+    "split_rows": {
+      "observation_id": 11,
+      "photo_id": 8,
+      "sound_id": 0
+    }
+  },
+  "candidate_overlap_by_split": {
+    "train": {
+      "observation_id": 18,
+      "photo_id": 12
+    },
+    "validation": {
+      "observation_id": 5,
+      "photo_id": 4
+    }
+  },
+  "inventory_files": [
+    {
+      "kind": "feature_rows",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-freshval-incremental-features-20261029-attempt-01/feature-rows.jsonl",
+      "sha256": "ac013230af726cb5b6fde0d0e5556ae31d49a30b042fcffa611b3d9fbe088cd2",
+      "rows": 658
+    },
+    {
+      "kind": "media_receipts",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-freshval-incremental-features-20261029-attempt-01/media-receipts.jsonl",
+      "sha256": "c27860becb38d80efc9ef0cde88798c3a1c60787135c53c02a73588244fc4f93",
+      "rows": 658
+    },
+    {
+      "kind": "feature_rows",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-freshval-v2-merged-features-20261029-attempt-01/feature-rows.jsonl",
+      "sha256": "5550167e42b076c71720d9d0d4abb738ba5af0edfc8eed4b2c26cea0dd496ae3",
+      "rows": 1575
+    },
+    {
+      "kind": "media_receipts",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-freshval-v2-merged-features-20261029-attempt-01/media-receipts.jsonl",
+      "sha256": "715032453eb647be6837f0cefbf4711c6a6001d727f95b1200a2c874c30e6c11",
+      "rows": 1575
+    },
+    {
+      "kind": "media_manifest",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-media-20261201-attempt-01/train-media-manifest.jsonl",
+      "sha256": "479f610262ee37167032dac35e2d03cb361fa205f8bf3eeeaadab9f7f0440e6f",
+      "rows": 921
+    },
+    {
+      "kind": "media_manifest",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-media-20261201-attempt-01/validation-media-manifest.jsonl",
+      "sha256": "fcc438cab23a6cabb4a5711f6bac6d6cf098686045346726676accf3d26e6111",
+      "rows": 446
+    },
+    {
+      "kind": "media_manifest",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-media-timing-20261201-attempt-01/train-media-manifest.jsonl",
+      "sha256": "80f0073e8b477ef8325b2d18c8b91f4059141240866608b9814592a5132daa2f",
+      "rows": 2
+    },
+    {
+      "kind": "media_manifest",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-media-timing-20261201-attempt-01/validation-media-manifest.jsonl",
+      "sha256": "f30194f981f68c62b206b9de21f963171c11f07f264b06b12edcc822f683e92f",
+      "rows": 1
+    },
+    {
+      "kind": "feature_rows",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-videoprism-features-20261029-attempt-01/feature-rows.jsonl",
+      "sha256": "d772a67381f37dbda25c77d7a2ee4e841773573023dfa920082e4f4be1d309ae",
+      "rows": 1367
+    },
+    {
+      "kind": "media_receipts",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-expansion-videoprism-features-20261029-attempt-01/media-receipts.jsonl",
+      "sha256": "5aa874138344176d0b80581050e561b9ec33ea208a2f3d644511f53eb8006160",
+      "rows": 1367
+    },
+    {
+      "kind": "media_manifest",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-v1-20261026-media-attempt-01/train-media-manifest.jsonl",
+      "sha256": "2014b39eccf26c22ba962131ffd2e710823dcfba5f4e83d140489b45cbedcedd",
+      "rows": 1642
+    },
+    {
+      "kind": "media_manifest",
+      "path": "C:/CodexArtifacts/inat-birds-cc0-v1-20261026-media-attempt-01/validation-media-manifest.jsonl",
+      "sha256": "c15faf6827f23a795ae7fd8bc0e6789d368d64257d0e8c2b923b794972ee3fec",
+      "rows": 683
+    },
+    {
+      "kind": "split_rows",
+      "path": "C:/CodexArtifacts/inat-birds-videoprism-features-v1-20261026-attempt-01/train-rows.jsonl",
+      "sha256": "595a4066a291f15310e091c984da0badd95a60193dba1036c1c1a3e731dd0686",
+      "rows": 1642
+    },
+    {
+      "kind": "split_rows",
+      "path": "C:/CodexArtifacts/inat-birds-videoprism-features-v1-20261026-attempt-01/validation-rows.jsonl",
+      "sha256": "9e45e5dc83ce6c3f90f5747b1406048dc8657947016eaa104db3900e944536d6",
+      "rows": 683
+    },
+    {
+      "kind": "feature_rows",
+      "path": "C:/CodexArtifacts/inat-observer-transfer-eval-20261029-attempt-01/feature-rows.jsonl",
+      "sha256": "ad06acf62ba65af73927ef39a74512a5d3aa61c03f7b14229564e001068de6f2",
+      "rows": 176
+    },
+    {
+      "kind": "media_manifest",
+      "path": "C:/CodexArtifacts/inat-observer-transfer-media-20261029-attempt-01/validation-media-manifest.jsonl",
+      "sha256": "1b4bbdd20c093a5a55410e30853e95a12e9b04719620730c3d0caa4bc705b0ab",
+      "rows": 176
+    },
+    {
+      "kind": "media_manifest",
+      "path": "D:/CodexArtifacts/inat-birds-cc0-download-smoke-20261204-attempt-01/train-media-manifest.jsonl",
+      "sha256": "80f0073e8b477ef8325b2d18c8b91f4059141240866608b9814592a5132daa2f",
+      "rows": 2
+    },
+    {
+      "kind": "media_manifest",
+      "path": "D:/CodexArtifacts/inat-birds-cc0-download-smoke-20261204-attempt-01/validation-media-manifest.jsonl",
+      "sha256": "f30194f981f68c62b206b9de21f963171c11f07f264b06b12edcc822f683e92f",
+      "rows": 1
+    }
+  ],
+  "sound_exposure": "UNKNOWN: no prior sound IDs were present in these identity manifests",
+  "disposition": "NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION",
+  "scope_limit": "Only explicitly named prior train/validation media manifests were scanned; this is not a complete project-wide or global exposure audit.",
+  "media_downloaded_or_opened": false,
+  "training_or_evaluation": false
+}

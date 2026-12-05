@@ -50,17 +50,35 @@ def audit_overlap(candidate_dir: Path, inventory_roots: list[Path]) -> dict:
                 if value is not None:
                     candidate_ids[key].add(value)
 
+    inventory_patterns = {
+        "media_manifest": "*-media-manifest.jsonl",
+        "feature_rows": "feature-rows.jsonl",
+        "media_receipts": "media-receipts.jsonl",
+        "split_rows": "train-rows.jsonl",
+    }
     inventory_files = sorted(
         {
-            path.resolve()
+            (path.resolve(), kind)
             for root in inventory_roots
-            for path in root.glob("inat*/**/*-media-manifest.jsonl")
-            if path.name.startswith(("train-", "validation-"))
+            for kind, pattern in inventory_patterns.items()
+            for path in root.glob(f"inat*/**/{pattern}")
+            if kind != "media_manifest"
+            or path.name.startswith(("train-", "validation-"))
         }
+        | {
+            (path.resolve(), "split_rows")
+            for root in inventory_roots
+            for path in root.glob("inat*/**/validation-rows.jsonl")
+        },
+        key=lambda item: (str(item[0]), item[1]),
     )
     known_ids = {key: set() for key in IDENTITY_KEYS}
     receipts = []
-    for path in inventory_files:
+    kind_ids = {
+        kind: {key: set() for key in IDENTITY_KEYS}
+        for kind in inventory_patterns
+    }
+    for path, kind in inventory_files:
         row_count = 0
         file_ids = {key: set() for key in IDENTITY_KEYS}
         for row in _rows(path):
@@ -70,9 +88,11 @@ def audit_overlap(candidate_dir: Path, inventory_roots: list[Path]) -> dict:
                 if value is not None:
                     file_ids[key].add(value)
                     known_ids[key].add(value)
+                    kind_ids[kind][key].add(value)
         receipts.append(
             {
                 "path": str(path),
+                "kind": kind,
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 "rows": row_count,
                 "identity_counts": {key: len(file_ids[key]) for key in IDENTITY_KEYS},
@@ -89,6 +109,13 @@ def audit_overlap(candidate_dir: Path, inventory_roots: list[Path]) -> dict:
         },
         "overlap_counts": {
             key: len(candidate_ids[key] & known_ids[key]) for key in IDENTITY_KEYS
+        },
+        "overlap_counts_by_inventory_kind": {
+            kind: {
+                key: len(candidate_ids[key] & values[key])
+                for key in IDENTITY_KEYS
+            }
+            for kind, values in kind_ids.items()
         },
         "scope_limit": (
             "Only explicitly named prior train/validation media manifests were "
