@@ -45,6 +45,10 @@ The hard-negative set has measurable length cues: a closest-to-median word-count
 
 The dataset JSONL does not preserve distractor source IDs. A conservative reconstruction maps a distractor only when its normalized text matches the unique target transcript of another row in the same split. In the exact hard validation set, 11,354 of 11,697 distractor mentions map to 3,417 such target sample IDs; 2,669 mapped donor IDs are reused across rows, with a maximum of 17 rows per donor. The other 343 mentions (119 distinct texts) lack a checked donor identity. In random validation, 11,268/11,697 mentions map to 3,688 target IDs; 3,049 donors are reused, maximum 10; 429 mentions (149 texts) remain unmapped. This reconstruction is partial: it cannot identify candidate sources that are absent from the split or recover original selection provenance.
 
+### Provenance fix for future corpus generation
+
+The LibriSpeech preparation script now writes `choice_sample_ids_by_condition` alongside each option list. IDs use the same post-shuffle order as the choices, including the target's own source ID at `target_index`. A focused synthetic test verifies the ID/text alignment for both conditions. This change affects only future runs of the preparation script; it did not rewrite or rehash the frozen train360 corpus or prior outputs. The existing train360 rows still lack direct distractor provenance, so their donor counts above remain reconstructed and incomplete.
+
 ## Interpretation and data-quality decision
 
 The train/validation target and media split gates pass for the checked identity fields, and option-position balance rules out a trivial fixed-slot explanation. However, repeated distractor candidates create broad cross-row reuse, and the saved row format omits donor identities. The prior 99.82% hard-negative validation accuracy remains a valid description of that exposed, selected validation run, but its speaker-only bootstrap may understate uncertainty because it does not model all shared-candidate reuse. The text-reuse graph is too connected to support a useful independent-cluster bootstrap from this already-exposed validation set.
@@ -53,4 +57,4 @@ Do not tune or re-evaluate against this validation set to resolve the issue. For
 
 ## Validation
 
-The audit code is covered by `tests/test_audit_librispeech_train360_data_integrity.py`. On 2026-12-05, the focused suite passed (7 tests) and Ruff passed. No changes were made to the frozen corpus, original run, checkpoints, legacy worktrees, or sealed audit.
+The audit and future-provenance code are covered by `tests/test_audit_librispeech_train360_data_integrity.py`. On 2026-12-05, the focused suite passed (8 tests) and Ruff passed. No changes were made to the frozen corpus, original run, checkpoints, legacy worktrees, or sealed audit.

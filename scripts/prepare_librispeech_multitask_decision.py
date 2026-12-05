@@ -194,6 +194,7 @@ def make_split_examples(
         random_distractors = rng.sample(random_pool, 3)
         target_index = rng.randrange(4)
         option_sets = {}
+        choice_sample_ids = {}
         phoneme_sets = {}
         for name, distractors in (
             ("hard", hard),
@@ -206,6 +207,7 @@ def make_split_examples(
             if len(set(normalize_transcript(option) for option in choices)) != 4:
                 raise ValueError(f"duplicate choice text for sample {sample_id}")
             option_sets[name] = choices
+            choice_sample_ids[name] = choice_ids
             phoneme_sets[name] = [list(record.phonemes) for record in choice_records]
         examples.append(
             {
@@ -219,6 +221,7 @@ def make_split_examples(
                 "duration_seconds": float(row["duration_seconds"]),
                 "target_phonemes": list(row["phonemes"]),
                 "options_by_condition": option_sets,
+                "choice_sample_ids_by_condition": choice_sample_ids,
                 "phonemes_by_condition": phoneme_sets,
             }
         )
