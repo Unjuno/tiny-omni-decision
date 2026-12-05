@@ -239,6 +239,7 @@ def main():
             or native_report["sealed_audit_loaded"]
             or native_report["quality_evaluation"]):
         raise ValueError("native smoke is not an immutable feature-only comparison")
+    pin(native / "speech-tokens.npy")
     for name in ("image-tokens.npy", "speech-tokens.npy"):
         if pins[str(native / name)] != native_report["artifact_hashes"][name]:
             raise ValueError("native smoke feature hash mismatch")
@@ -246,7 +247,6 @@ def main():
     if (native_audio["source_id"] != row["source_id"]
             or native_audio["audio_sha256"] != row["input_sha256"]):
         raise ValueError("legacy/native speech feature comparison is not the same audio asset")
-    pin(native / "speech-tokens.npy")
     speech_delta = float(np.max(np.abs(np.load(bank, mmap_mode="r")
         [row["offset"]:row["offset"] + row["tokens"]]
         - np.load(native / "speech-tokens.npy"))))
