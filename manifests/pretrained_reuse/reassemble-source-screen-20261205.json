@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_FOR_BROAD_QUALITY_SELECTION",
+  "audit_date": "2026-12-05",
+  "source": "TU Wien Research Data REASSEMBLE",
+  "record": "10.48436/0ewrv-8cb44",
+  "record_id": "0ewrv-8cb44",
+  "revision_id": 6,
+  "version_index": 1,
+  "rights": {
+    "declared_license": "CC-BY-4.0",
+    "attribution_required": true,
+    "independent_legal_opinion": false,
+    "depositor_is_listed_author": true,
+    "recorded_person_or_third_party_element_scope": "REVIEW"
+  },
+  "task": {
+    "demonstrations": 4551,
+    "successful": 4035,
+    "unsuccessful": 516,
+    "actions": [
+      "pick",
+      "insert",
+      "remove",
+      "place"
+    ],
+    "objects": 17,
+    "modalities": [
+      "multi-view RGB video",
+      "microphone audio",
+      "event camera",
+      "force/torque",
+      "proprioception",
+      "timestamps"
+    ],
+    "targets": [
+      "hierarchical action segments",
+      "action text",
+      "segment success",
+      "robot state"
+    ]
+  },
+  "files": {
+    "data.zip": {
+      "bytes": 58881334586,
+      "md5": "812103a652ca9201e87a3bcecfee4ef3"
+    },
+    "splits.zip": {
+      "bytes": 1094,
+      "md5": "641882928ef3a8b2c3db41ac7c60b994"
+    },
+    "README.txt": {
+      "bytes": 8138,
+      "md5": "2e1394a2fa65e4ebb6c1fd64136cb0a0"
+    },
+    "poses.zip": {
+      "bytes": 89431,
+      "md5": "2f3f86b65dc6312b504072a2460314c2"
+    }
+  },
+  "split_members": {
+    "train_split1.txt": {
+      "recordings": 111,
+      "unique": 111,
+      "sha256": "18f48738a11300ffb49f96733cbd0a47e550a1ed7eb4e29736477e45edd1afd8"
+    },
+    "test_split1.txt": {
+      "recordings": 37,
+      "unique": 37,
+      "sha256": "2f88ff557e741c2ca8b48048659d3bb51e3b95ca35ff352425c3c4686e1de881"
+    },
+    "recording_id_overlap": 0,
+    "all_five_dates_in_both": true,
+    "operator_identity": "UNKNOWN"
+  },
+  "independent_group_count": 148,
+  "group_unit": "one timestamped HDF5 recording/session",
+  "group_floor": 200,
+  "public_test_exposed": true,
+  "hdf5_payload_accessed": false,
+  "media_downloaded": false,
+  "labels_opened": false,
+  "model_fit": false,
+  "gpu_used": false,
+  "sealed_audit_accessed": false,
+  "source_code": {
+    "repository": "TUWIEN-ASL/REASSEMBLE",
+    "revision": "432cc15ce3e028edc2f98a786f28bf6baf31ac6"
+  },
+  "report": "docs/pretrained_reuse/R2_REASSEMBLE_SOURCE_SCREEN_20261205.md",
+  "known_issues": {
+    "publisher_listed": 10,
+    "train": 7,
+    "test": 2,
+    "unlisted": 1
+  },
+  "record_api_json_sha256": "9abf9ec1cf3474ede5b8b1ffc3132362ef20270697771ab8fd5e27d713fbc006"
+}
