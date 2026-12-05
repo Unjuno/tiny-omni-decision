@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "audit_id": "r1-croma-treesatai-overlap-20261206",
+  "status": "R1_RUNTIME_PASS_DATA_EXPOSURE_REVIEW_NOT_ADMITTED_FOR_OMNI_FIT",
+  "source_commit": "248f5112249fca393a3e51dbca20c7cea4adc820",
+  "model": {
+    "repo": "antofuller/CROMA",
+    "revision": "0dd28e3d633bd6715856ae9890e8c49360040598",
+    "license_declared": "MIT",
+    "source_repo_commit": "59505a6bcadbf36ba20767270154bf9f3067c5e7",
+    "source_file": "use_croma.py",
+    "source_file_sha256": "a38567beed29eb08108a47cdc97fe98aec50fd4be0bd98a5266bcd18aafb7c5b",
+    "checkpoint": "CROMA_base.pt",
+    "checkpoint_bytes": 777563846,
+    "checkpoint_sha256": "0238d814b53108f3574bf1ea240e38a0a6edd46173816d9a6962070561893b63",
+    "resident_parameters": 194365440,
+    "total_parameter_cap": 200000000,
+    "remaining_parameter_budget": 5634560,
+    "license_sources": [
+      "https://huggingface.co/antofuller/CROMA/tree/0dd28e3d633bd6715856ae9890e8c49360040598",
+      "https://github.com/antofuller/CROMA/blob/59505a6bcadbf36ba20767270154bf9f3067c5e7/LICENSE"
+    ],
+    "pretraining_source": "SSL4EO-S12 paired Sentinel-1/2 imagery",
+    "pretraining_paper": "https://proceedings.neurips.cc/paper_files/paper/2023/file/11822e84689e631615199db3b75cd0e4-Paper-Conference.pdf"
+  },
+  "runtime_smoke": {
+    "status": "PASS_PINNED_CROMA_CPU_FORWARD",
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "einops": "0.8.1",
+    "device": "cpu",
+    "cuda_visible_devices": "",
+    "all_frozen": true,
+    "input_shapes": {
+      "SAR": [
+        1,
+        2,
+        120,
+        120
+      ],
+      "optical": [
+        1,
+        12,
+        120,
+        120
+      ]
+    },
+    "output_shapes": {
+      "SAR_encodings": [
+        1,
+        225,
+        768
+      ],
+      "optical_encodings": [
+        1,
+        225,
+        768
+      ],
+      "joint_encodings": [
+        1,
+        225,
+        768
+      ],
+      "SAR_GAP": [
+        1,
+        768
+      ],
+      "optical_GAP": [
+        1,
+        768
+      ],
+      "joint_GAP": [
+        1,
+        768
+      ]
+    },
+    "all_outputs_finite": true,
+    "load_seconds": 1.2598189000127604,
+    "forward_seconds": 1.7783047999982955,
+    "hardware": {
+      "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+      "installed_ram_bytes": 34087497728
+    },
+    "result_file_sha256": "df8ae1e37f4ad4174a4fc3f66ae5d5d65b2734deb709113cc1775192c06529b4",
+    "rss_after_forward_bytes": 2060394496,
+    "memory_measurement_note": "psutil process RSS sampled after forward; not peak-RSS"
+  },
+  "treesatai_ssl4eo_train_overlap_screen": {
+    "status": "PASS_PINNED_TRAIN_ONLY_GEO_OVERLAP_V2",
+    "train_rows": 45337,
+    "ssl4eo_center_rows": 251079,
+    "train_rows_within_1320m_axis_square": 4349,
+    "train_fraction_within_1320m_axis_square": 0.09592606480358207,
+    "train_rows_within_1320m_euclidean": 3537,
+    "train_fraction_within_1320m_euclidean": 0.07801574872620597,
+    "train_rows_within_1868m_euclidean": 6631,
+    "train_fraction_within_1868m_euclidean": 0.14626022895207005,
+    "train_filenames_sha256": "6c4db86a1a30498b3f59681e1fdb2a2a5c0c57e974434ff8a1bc7010ef3d1501",
+    "geojson_zip_sha256": "c73d6143a2e635fb673924aea7015260c8ee00c5864da7a5a6702392f5c5d4d9",
+    "ssl4eo_center_coordinates_sha256": "e9e5e5d3d7ba977efbc19785cb5362aee412d9c66a3864ef0fae524c5d1a94f5",
+    "ssl4eo_source_repo_commit": "74edfa584208e65a209c6f56e46fbc230f82ecd1",
+    "method": "UTM32N-to-WGS84 plus local equidistant projection and 500m spatial grid; unique locations weighted by distinct TRAIN row count",
+    "limitations": [
+      "Geographic proximity is possible pretraining exposure, not proof of identical imagery, date, pixels, or label leakage.",
+      "Source tile/time identities and underlying aerial-image rights remain unresolved.",
+      "No TreeSatAI label archive, test filename list, media, model evaluation, or model fitting was accessed."
+    ],
+    "ssl4eo_centers_near_tree_bbox_plus_111_2km": 3158,
+    "screen_result_sha256": "d629b23d54d3f6d75a7c7ce57d52f221fc27b96487fb629f0434838e44d6dbff"
+  },
+  "decision": {
+    "admit_full_croma_to_omni_runtime": false,
+    "admit_treesatai_for_fitting_or_quality_selection": false,
+    "reason": "CROMA's 194.4M resident parameters leave only 5.63M within the provisional 200M total limit; the full base checkpoint is 777.6MB. TreeSatAI has unresolved source rights and possible SSL4EO geographic exposure, with no verified tile/time disjointness.",
+    "accuracy_metrics": null,
+    "training_performed": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R1_CROMA_TREESATAI_OVERLAP_AUDIT_20261206.md",
+  "external_attempt_dir": "D:\\CodexArtifacts\\pretrained-reuse-r1-croma-20261206-attempt01",
+  "source_script_sha256": "065430ec3eb213442e0ecce71588cce29817c9166c459337b08b29e22b982606"
+}
