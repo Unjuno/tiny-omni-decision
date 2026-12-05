@@ -1,0 +1,56 @@
+{
+  "status": "TRAIN_ONLY_METADATA_SUPPORT_SCREEN_NOT_ADMITTED_FOR_FIT",
+  "source": "Snapshot Serengeti seasons 1-6, Dryad consensus and official LILA v2.0 COCO metadata",
+  "independent_group_unit": "publisher camera site",
+  "split": {
+    "policy": "publisher train/validation split by camera site; this receipt aggregates train only",
+    "train_sites": 179,
+    "validation_labels_used": false,
+    "validation_is_blind": false
+  },
+  "eligibility": {
+    "train_consensus_events": 238162,
+    "human_events_excluded": 7360,
+    "wildlife_events_after_privacy_exclusion": 230802,
+    "nonexact_path_set_excluded": 1834,
+    "nonexact_species_set_excluded": 1430,
+    "eligible_events": 227538,
+    "eligible_camera_sites": 179,
+    "species_event_rows": 238841
+  },
+  "label_consistency": {
+    "count_bin_matches": 225156,
+    "count_bin_disagreements": 13685,
+    "exact_agreement_rate": 0.9427024673318233,
+    "interpretation": "cross-file consistency, not independent ground truth"
+  },
+  "support": {
+    "species": 47,
+    "species_event_min": 12,
+    "species_event_max": 76610,
+    "species_under_200_events": 13,
+    "species_under_10_sites": 1,
+    "species_count_bin_combinations": 281,
+    "species_count_bins_under_20_events": 101,
+    "species_count_bins_under_5_sites": 72
+  },
+  "media_metadata": {
+    "event_image_counts": {
+      "1": 38862,
+      "2": 66,
+      "3+": 188610
+    },
+    "media_bytes_read": false,
+    "model_loaded": false,
+    "gpu_used": false
+  },
+  "inputs": {
+    "consensus_md5": "5ed2d32fd09127c178cf9dca8ccfd623",
+    "all_images_sha256": "e6e130b76060d19f90fb28ef12ec81fb5a652ac894fa77f5142b2711455558ba",
+    "site_split_sha256": "769281406407271a9f359c2d48013eb357c88d784f1533beb5ce85f7fcb20d7e",
+    "lila_download_manifest_sha256": "BD2A8982F855284FEDBA075622596C1B8AF817F612E087BA8BC74BD91B48667F",
+    "result_json_sha256": "F2FF7FB6A886CF834D30549B04B01E080ECDE144EF36CF4AF8D6D1A577EA5684"
+  },
+  "result_path": "C:/CodexArtifacts/snapshot-serengeti-train-support-20261206-attempt-01/train-support.json",
+  "decision": "metadata support is quantified; do not fit until privacy-safe media availability and pretrained-encoder exposure gates pass"
+}
