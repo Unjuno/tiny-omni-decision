@@ -254,6 +254,10 @@ def audit(train_json: Path, train_tree: Path, *, seed: int = 17) -> dict[str, An
     split_by_component = {
         component_ids[root]: _group_split(component_ids[root], seed) for root in component_rows
     }
+    sample_component = {
+        row_id: component_ids[components.find(parent_by_row[row_id])]
+        for row_id in sorted(row_ids, key=lambda value: tuple(map(int, value.split("-"))))
+    }
     conflicts = []
     for (sentence, scene), labels in sorted(key_labels.items()):
         if len(labels) < 2:
@@ -448,6 +452,7 @@ def audit(train_json: Path, train_tree: Path, *, seed: int = 17) -> dict[str, An
             "development": split_stats("development"),
             "component_assignment": split_by_component,
             "sample_assignment": sample_split,
+            "sample_component_assignment": sample_component,
             "cross_split_overlap": {
                 **overlaps,
             },

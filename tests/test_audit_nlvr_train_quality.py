@@ -101,6 +101,8 @@ def test_audit_keeps_grouped_conflicts_and_is_deterministic(
     assert sum(item["rows"] for item in position_metrics.values()) == 5
     assert sum(item["correct"] for item in position_metrics.values()) == 2
     assert first["position_only_baseline"]["rule"].startswith("predict true for original")
+    components = first["splits"]["sample_component_assignment"]
+    assert components["1-0"] == components["1-1"] == components["4-0"]
     assert first["label_conflicts"][0]["opposite_label_pairs"][0]["same_ordered_structured_rep"]
     assert (
         first["splits"]["sample_assignment"]["1-0"] == first["splits"]["sample_assignment"]["1-1"]
