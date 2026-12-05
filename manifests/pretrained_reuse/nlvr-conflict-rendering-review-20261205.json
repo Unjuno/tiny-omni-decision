@@ -1,0 +1,82 @@
+{
+  "format": "nlvr_train_conflict_rendering_review_v1",
+  "recorded_at": "2026-12-05",
+  "status": "CONFIRMS_TRAIN_LABEL_CONFLICTS_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "repository": "lil-lab/nlvr",
+    "revision": "18924841aa96d519cfb8584f0945350f07a6d860",
+    "train_json_sha256": "4232e234aa1a9765206c578e60b370230d9ec07517a2b0d8973acc0176c399e2",
+    "train_tree_object": "59c841ba74f0182b85c428e97f6f4b69c8846ffd",
+    "train_tree_response_sha256": "5fa9a75f59d80d592ded36dc5c7208674f0ca9c6e18740cbd8c81d4c3a61ef2e",
+    "format_readme": "https://github.com/lil-lab/nlvr/blob/18924841aa96d519cfb8584f0945350f07a6d860/nlvr/README.md"
+  },
+  "input_audit": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-nlvr-20261205-attempt-01/audit.json",
+    "sha256": "cef793423f7fe63294e4368d66e55e2de1d87ba5e44100fd92b37a53c5de7442"
+  },
+  "scope": {
+    "conflict_groups": 11,
+    "train_rows": 22,
+    "png_permutations_per_row": 6,
+    "image_files": 132,
+    "image_bytes": 259996,
+    "all_git_blob_hashes_match": true,
+    "all_tree_sizes_match": true,
+    "all_pngs_decode": true,
+    "contact_sheets": [
+      {
+        "name": "contact-sheet-01.png",
+        "sha256": "bd051f378d638305c5b13fa9997b5606cf5592cd8c79765a12ea67bed30ff9cd"
+      },
+      {
+        "name": "contact-sheet-02.png",
+        "sha256": "3fb67a141bab5d1c40464aa6257f91e8f02d6bdd7a3cb3bca95138630f52182c"
+      },
+      {
+        "name": "contact-sheet-03.png",
+        "sha256": "bfeeba08313674bd488175e5c3283598f7bfc2429dae1b5b4c84cd2075fd3457"
+      },
+      {
+        "name": "contact-sheet-04.png",
+        "sha256": "4a060ab0a2d496ce8a8b37050ce1471fa247b73ffa861458052414f1eeea900c"
+      }
+    ],
+    "integrity_receipt": {
+      "path": "C:/CodexArtifacts/nlvr-train-conflict-review-20261205-attempt-01/rendering-integrity-receipt.json",
+      "sha256": "94058bbec3a78df80131be5b6572007ec1ef6bd5b3c814c434d9a981250faaa7"
+    },
+    "artifact_root": "C:/CodexArtifacts/nlvr-train-conflict-review-20261205-attempt-01"
+  },
+  "findings": {
+    "same_sentence_same_order_independent_scene_opposite_label_groups": 11,
+    "identical_ordered_structured_representation_opposite_label_groups": 2,
+    "train_rows_dropped_or_relabelled": 0,
+    "semantic_truth_independently_adjudicated": false,
+    "examples": [
+      {
+        "sample_ids": ["2274-1", "2274-2"],
+        "sentence": "There is 1 yellow block",
+        "same_ordered_structured_representation": true,
+        "labels": ["true", "false"]
+      },
+      {
+        "sample_ids": ["2938-1", "2938-2"],
+        "sentence": "The bases of the three towers are all the same.",
+        "same_ordered_structured_representation": true,
+        "labels": ["true", "false"]
+      }
+    ]
+  },
+  "forbidden_scope_access": {
+    "official_development": false,
+    "official_public_test": false,
+    "sealed_audit": false,
+    "model_weights": false
+  },
+  "compute": {
+    "gpu": false,
+    "cloud": false,
+    "model_fit": false,
+    "evaluation": false
+  }
+}
