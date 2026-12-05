@@ -1,3 +1,12 @@
+**2026-12-06 R2 Hoi! video/force/tactile source screen:** The pinned public
+index shows 22 path-matched RGB/force/tactile recording groups across 18
+locations, but semantic targets, physical-object/person independence, and
+sample-level synchronization remain unverified. The official workshop offers
+RGB-to-articulation and RGB-to-sensor-derived force/work tasks, which are
+useful task-specific auxiliary targets but do not establish both-input-needed
+inference or four-modality quality. Keep Hoi! unadmitted; no media, hidden
+challenge labels, model, or GPU was accessed. [Screen](docs/pretrained_reuse/R2_HOI_VIDEO_FORCE_DATA_SCREEN_20261206.md).
+
 **2026-12-06 R1 CROMA / TreeSatAI data-provenance gate:** Pinned CROMA base passed a CPU-only forward smoke (194.37M resident parameters, 777.6MB checkpoint). Train-only geospatial metadata screening places 4,349/45,337 TreeSatAI train rows within the 2.64km square footprint of an SSL4EO center; this is possible pretraining exposure, not proof of same pixels. Keep CROMA out of the 200M full Omni stack and TreeSatAI unadmitted pending rights and tile/time identity checks. No fit or GPU use. See [audit](docs/pretrained_reuse/R1_CROMA_TREESATAI_OVERLAP_AUDIT_20261206.md) and [receipt](manifests/pretrained_reuse/croma-treesatai-overlap-audit-20261206.json).
 
 **2026-12-05 R2 BSD35K-CS blind-review metadata correction:** The frozen attempt-01 package's 453 WAVs all contain a `LIST` chunk and must not be given to reviewers. A pinned sanitized attempt-02 package has only `fmt `/`data`; generated independent reviewer pages in a new output directory, and added a scorer path that verifies sanitized PCM against attempt-01 plus the frozen restricted key after completed reviews. Scorer preflight now rejects incomplete response CSVs before opening the key; confirmed against the real blank sheets with a nonexistent key path. The key remains unopened, sheets remain blank, and the source remains unadmitted. Fifteen CPU tests pass; CI is being checked for the latest commit. [Gate report](docs/pretrained_reuse/R2_BSD35KCS_BLIND_REVIEW_WAV_METADATA_GATE_20261205.md); [receipt](manifests/pretrained_reuse/bsd35kcs-blind-review-wav-metadata-gate-20261205.json).

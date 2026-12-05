@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": "Hoi! dataset",
+  "decision": "not_admitted_for_fitting_or_model_selection",
+  "source_manifest_url": "https://timengelbracht.github.io/Hoi-Dataset-Website/static/data/manifest.json",
+  "source_manifest_sha256": "736625d38c093ab45e8e414a5348121e7c33f9309ae10fc251bbe5e20a4fd609",
+  "source_manifest_entries": 4769,
+  "source_manifest_location_count": 20,
+  "source_manifest_total_bytes": 3186202640224,
+  "project_license": "CC-BY-4.0 (project page); CC-BY (metadata README)",
+  "media_downloaded": false,
+  "checkpoint_loaded": false,
+  "model_or_gpu_run": false,
+  "interaction_split_metadata_entries": 200,
+  "labels_json_entries": 1,
+  "matched_video_force_tactile_groups": 22,
+  "matched_recording_locations": 18,
+  "matched_video_force_tactile_bytes": 65713039258,
+  "smallest_matched_group": {
+    "location": "wardrobe_2",
+    "recording_group": "wardrobe_2_1-4_gripper",
+    "camera_rgb_bytes": 1245683978,
+    "force_torque_bytes": 3399195,
+    "digit_tactile_bytes": 71307585,
+    "total_bytes": 1320390758
+  },
+  "inspected_interaction_window_metadata": {
+    "path": "bedroom_4/gripper/interaction_splitting_info_12-14.json",
+    "dataverse_file_id": 49104,
+    "size_bytes": 1023,
+    "windows": 8,
+    "fields": ["start_ns", "end_ns", "duration_s"]
+  },
+  "inspected_labels_json": {
+    "path": "oven_2/gripper/aria_gripper/oven_2_1-5_gripper_vrs/labels.json",
+    "dataverse_file_id": 54293,
+    "size_bytes": 212178,
+    "observed_content": "face boxes and scores for anonymization"
+  },
+  "open_gates": [
+    "physical object and participant group mapping",
+    "label-generation and target-quality audit",
+    "sample-level camera-force-tactile timestamp alignment",
+    "independent grouped split support by target",
+    "bounded media acquisition and derived-storage plan",
+    "whether a task requires multiple inference modalities"
+  ],
+  "report": "docs/pretrained_reuse/R2_HOI_VIDEO_FORCE_DATA_SCREEN_20261206.md",
+  "audit_script": "scripts/audit_hoi_multimodal_manifest.py"
+}
