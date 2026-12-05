@@ -56,10 +56,13 @@ The dataset card lists eight generator families (daVinci, Kling, LTX-2.3,
 MOVA, NAVA, Ovi, Seedance, and Veo 3) and says each generator's terms apply to
 its outputs. Those terms and the provenance of the generator-created media
 must be checked individually before any clip is used. The official LTX-2
-Community License defines models trained on LTX-2 outputs as derivatives and
-includes use-based restrictions; therefore the LTX-2.3 subset cannot be
-assumed usable for this product-directed training path from the dataset card
-alone. No subset is admitted based on the Apache annotation license.
+Community License file at revision
+`a95ab856bf29407b6b066ede0abe1846050db56c` defines models trained on LTX-2
+outputs as derivatives and includes use-based restrictions. In particular,
+it contains a restriction on commercial use of outputs to train other ML
+models. The LTX-2.3 subset therefore cannot be assumed usable for this
+product-directed training path from the dataset card alone. No subset is
+admitted based on the Apache annotation license.
 
 The media archive is 213.2 GB. It was not acquired: the concurrent BSD35k-CS
 audio acquisition is still active, and no rights-cleared generator subset has
@@ -84,4 +87,4 @@ been established. No new GPU or cloud work was started.
 - [Pinned dataset card revision](https://huggingface.co/datasets/Guan123/SyncReward-Data/tree/a7904b6d5901563ce4aad55d5daad4e601c58630)
 - [Pinned dataset README](https://huggingface.co/datasets/Guan123/SyncReward-Data/blob/a7904b6d5901563ce4aad55d5daad4e601c58630/README.md)
 - [Official SyncReward repository](https://github.com/WeChatCV/SyncReward)
-- [Official LTX-2.3 license repository](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2)
+- [Official LTX-2.3 license at pinned revision](https://github.com/Lightricks/LTX-2/blob/a95ab856bf29407b6b066ede0abe1846050db56c/LICENSE-2)

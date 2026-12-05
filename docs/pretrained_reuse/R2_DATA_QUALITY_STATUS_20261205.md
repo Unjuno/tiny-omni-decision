@@ -1,0 +1,47 @@
+# R2 data-quality status — 2026-12-05
+
+## Decision
+
+The binding constraint is now the **quality and independence of task labels and
+source groups**, not lack of model capacity. Existing feature/readout work can
+measure narrow tasks, but the inspected sources do not yet support the target
+of a small, general four-modality Decision model with high confidence. Do not
+start another fit merely because a source has many rows or clips.
+
+This is a current-state synthesis of pinned source audits and existing
+development results. It does not alter their historical results, inspect
+sealed-audit data, or change any active acquisition.
+
+## Evidence by candidate
+
+| Candidate | Data quality evidence | Current gate |
+|---|---|---|
+| Clotho-AQA audio plus question | TRAIN has 3,422 examples, 856 audio assets, and 564 uploader groups; 41.8% of three-rater labels disagree 2:1. In the 59-uploader publisher-validation cohort, audio plus question was 65.98% versus 65.16% question-only Accuracy; the paired uploader bootstrap interval spans zero. The TRAIN fold audit also found that same-fold best-epoch selection biased its earlier reported OOF probability metrics. | Keep as a narrow, exposed development result. Do not treat as a strong audio-quality or population-level gate. Preserve all disagreement cases. See [label audit](R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md), [fixed-epoch fold audit](R2_CLOTHO_FIXED_EPOCH_TRAIN_FOLD_AUDIT_20261130.md), and [publisher validation](R2_CLOTHO_AQA_PUBLISHER_VAL_RESULTS_20261126.md). |
+| BSD35K-CS audio | The full 28,590-record allowlist has only 2,096 uploader proxies after reserving blind-review IDs; 17 of 23 labels have fewer than 200 proxies, five have fewer than 30, and one class has 16 rows. Uploader is only a proxy for independence. Two independent review sheets are still blank; acquisition and media/identity closure remain incomplete. | `NOT_ADMITTED_FOR_FIT`. Completion will not lift the metadata group-support ceiling. Do not drop sparse classes. Preserve the live acquisition; after its terminal state, complete the pre-existing label and identity gates once. See [support ceiling](R2_BSD35KCS_FULL_METADATA_GROUP_SUPPORT_CEILING_20261205.md) and [label-review status](R2_BSD35KCS_LABEL_REVIEW_STATUS_20261205.md). |
+| Common Voice English | Spontaneous Speech has 1,569 train clips but only 78 dev and 62 test pseudonymous users. Scripted Speech has 94.96 GB of English audio and no per-split speaker counts in the frozen aggregate metadata. | `CANDIDATE_NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION`. Need verified group support, prompt-only controls, exact terms and storage plan before any data access. See [source screen](R2_COMMON_VOICE_AUDIO_SOURCE_SCREEN_20261205.md). |
+| SyncReward-Data AV synchronization | 57,099 generated AV clips, but 38,695 have only one rating. Published grouping by `(prompt, generator)` allows prompt variants across splits; 183 benchmark clips came from validation and influenced released checkpoint selection. | `NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT` until each generator's output rights, source provenance, and a fresh prompt-grouped split are cleared. Do not touch the public benchmark. See [source screen](R2_SYNCREWARD_SOURCE_SCREEN_20261205.md). |
+| REASSEMBLE AV/sensor manipulation | 4,551 demonstrations, but the publisher's split has 111 train and 37 public-test recording groups, with no verified person/session independence beyond recording ID. | Retain only as a narrow, low-power mechanism candidate; it misses the provisional 200-group screen and its public test is not blind. See [source screen](R2_REASSEMBLE_SOURCE_SCREEN_20261205.md). |
+| EgoViz-120 video/sensors | 5,392 clips reduce to 180 capture-session groups. Labels are model-generated and not human-verified; no audio is supplied. | `NOT_ADMITTED_FOR_FIT`; first needs human label validation and larger independent group support. See [source screen](R2_EGOVIZ120_SOURCE_SCREEN_20261205.md). |
+
+## Next data work
+
+1. Keep the active BSD35K-CS acquisition untouched, but do not budget further
+   class-support recounts; the complete metadata already establishes its
+   ceiling. Do not fit on it while the blind label and identity gates are open.
+2. Continue source discovery for a rights-clear, task-valid dataset with
+   sufficient independent groups and human-reviewed targets. Record source,
+   label and group support before considering model choice.
+3. Treat image, audio, video, text and any sensor result as separate
+   task-specific evidence. For a multimodal claim, require paired-input
+   improvements over each single-input and prompt-only control on the same
+   source-disjoint examples.
+4. Resume Path A fitting only when a candidate passes rights, group/split,
+   label, overlap, task-necessity and storage gates. Keep the data and model
+   changes separable so a result can be attributed to each.
+
+## Scope
+
+No media or labels were newly acquired for this synthesis. No GPU, cloud
+compute, sealed audit, training run, checkpoint, active acquisition, or user
+worktree was changed. The existing audio acquisition remains in progress and
+its completion is not an admission decision.
