@@ -1,0 +1,52 @@
+{
+  "status": "TRAIN_METADATA_AUDIT_ONLY_NOT_ADMITTED_FOR_FIT",
+  "date": "2026-12-06",
+  "source": {
+    "name": "MUVS v1.0",
+    "zenodo_record": "https://zenodo.org/records/20708683",
+    "record_license_displayed": "CC-BY-4.0",
+    "archive_bytes": 9742259,
+    "archive_md5": "8fd1d426e0b4308655ea71884d1b0c8e",
+    "archive_sha256": "df25517793df22f9f57eef1f8f0ffba131d98b5958313110a5d9a7592820912b"
+  },
+  "split": {
+    "train_event_groups": 12,
+    "test_event_groups": 5,
+    "train_test_event_name_overlap": 0,
+    "test_content_opened": false
+  },
+  "train_only": {
+    "fragment_camera_rows": 128193,
+    "annotation_fragments": 3208,
+    "matched_annotation_fragments": 3208,
+    "candidate_set_mismatches": 0,
+    "selected_camera_counts": {
+      "cam_1": 675,
+      "cam_2": 1684,
+      "cam_3": 849
+    }
+  },
+  "media": {
+    "video_downloaded": false,
+    "estimated_full_video_bytes": 164900000000,
+    "external_video_license_scope_confirmed": false
+  },
+  "model": {
+    "fit_performed": false,
+    "gpu_used": false,
+    "test_metrics_read": false
+  },
+  "disposition_reasons": [
+    "Only 12 independent train event groups; fragments are not independent groups.",
+    "No available multi-rater label-agreement evidence.",
+    "Sensor/person independence and paired-input necessity are unverified.",
+    "External GCS video rights scope is not separately established.",
+    "Camera selection is a narrow task and is not general Omni Decision evidence."
+  ],
+  "reproducibility": {
+    "audit_json_sha256": "e9de966855e6943d35bd6d55b9f83940a08caa981515935bf8d2c73273b58bcc",
+    "audit_json_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/muvs-camera-selection-source-audit-20261206-attempt-01/audit.json",
+    "ruff": "passed",
+    "focused_pytest": "3 passed"
+  }
+}
