@@ -2,9 +2,9 @@
   "schema_version": 1,
   "status": "PASS_READINESS_AUDIT_TRAINING_NOT_ADMITTED",
   "date": "2026-12-06",
-  "source_commit": "d241be4db1647f0277be8d9fc49a4f1ace3b5a32",
-  "result_path": "D:/CodexArtifacts/pretrained-reuse-r2/native-training-readiness-20261206-attempt-03/result.json",
-  "result_sha256": "fc26bcc938b0560f70902068c0b9b3568dac52f6141a9b380a23a2286ced157e",
+  "source_commit": "f01deafc9bfe69fda5b4d8f10e6b101b5a45d262",
+  "result_path": "D:/CodexArtifacts/pretrained-reuse-r2/native-training-readiness-20261206-attempt-06/result.json",
+  "result_sha256": "8495e81d212d9ffeac6641828c0bed2b7be242833c0072d97a1b3933a1a9c968",
   "runtime": {
     "python": "3.11.9",
     "numpy": "2.4.6",
@@ -21,8 +21,16 @@
   },
   "audio": {
     "speech_native_max_abs": 0.000049591064453125,
-    "unified_speech_event_profile": false,
-    "complementary_feature_coverage": false
+    "legacy_comparison_tolerance": 0.0001,
+    "within_legacy_comparison_tolerance": true,
+    "legacy_runtime_version": "unknown",
+    "examples": 7410,
+    "cross_split_decoded_pcm_overlap": 0,
+    "full_replay_max_abs": 0.0,
+    "unified_speech_event_profile": true,
+    "complementary_feature_coverage": true,
+    "cache_receipt_sha256": "02029f2935587f36b8a8deab1aa82e974b0e9d1582d074d2fede15f25ba87ae4",
+    "replay_receipt_sha256": "dca50582dbc52f3ef32bbfd834da047c69f089297c5d8fad549048214a776b08"
   },
   "video": {
     "train_scenes": 256,
@@ -40,8 +48,6 @@
   },
   "remaining_gates": [
     "bind the verified text query/candidate bank to multimodal question sets",
-    "resolve and validate the unified speech/event feature profile",
-    "add complementary feature coverage for speech and environmental event audio",
     "freeze a joint task contract with eight-frame paired-video coverage",
     "freeze common sampling, budget, selection, retention, and source-held-out evaluation"
   ]

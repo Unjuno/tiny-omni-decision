@@ -68,24 +68,29 @@ recheck.
 
 ## Recheck execution receipt
 
-- Source commit: `d241be4db1647f0277be8d9fc49a4f1ace3b5a32`.
-- Command: `python -m scripts.native_training_readiness --output D:\CodexArtifacts\pretrained-reuse-r2\native-training-readiness-20261206-attempt-03`.
-- Result: `PASS_READINESS_AUDIT_TRAINING_NOT_ADMITTED`, 22.516 seconds;
-  result SHA-256 `fc26bcc938b0560f70902068c0b9b3568dac52f6141a9b380a23a2286ced157e`.
+- Source commit: `f01deafc9bfe69fda5b4d8f10e6b101b5a45d262`.
+- Command: `python -m scripts.native_training_readiness --output D:\CodexArtifacts\pretrained-reuse-r2\native-training-readiness-20261206-attempt-06`.
+- Result: `PASS_READINESS_AUDIT_TRAINING_NOT_ADMITTED`, 20.361 seconds;
+  result SHA-256 `8495e81d212d9ffeac6641828c0bed2b7be242833c0072d97a1b3933a1a9c968`.
 - Runtime: CPython 3.11.9, NumPy 2.4.6, Transformers 5.6.2, CPU tokenizer only.
 - The audit confirmed 317 shared text/image attribute signatures; that is not
   media-identity leakage evidence. Image media SHA overlap was zero. The
   eight-frame video cache has 256 train and 200 validation scenes (456 total,
   2,868,962,304 token-file bytes).
-- The original attempt-03 audit exposed that the readiness script did not
-  validate the already-complete audio cache. Its one legacy-bank comparison
-  was consequently reported as an open blocker even though it was within the
-  documented tolerance. Attempt-04 adds pinned receipt, coverage, split,
-  artifact-hash, and full-replay checks before considering audio admitted.
-- The initial attempt in the new uv-created environment stopped before reading
-  data because NumPy was absent. It did not alter source artifacts. Reusing the
-  already-installed machine Python succeeded; the empty attempt-02 directory
-  is preserved, and the successful attempt used a new attempt-03 directory.
+- The canonical native audio corpus/cache/replay receipts and persisted feature
+  hashes were verified: 7,410 examples, zero decoded-PCM overlap across
+  splits, exact full replay, and both speech/event features across both audio
+  cohorts.
+- The legacy speech-only comparison used the same audio asset SHA
+  `8408220551860f06b8ea61187802066a0b784578f88e130bfe9fdbec97cedd87` and
+  differed by `4.9591064453125e-5`, below the historical `1e-4` tolerance.
+  The legacy runner's library versions remain unknown; the canonical cache's
+  independent replay is exact.
+- Attempt-02 stopped before input processing because the new uv-created
+  environment lacked NumPy. Attempts 04 and 05 exposed audit-code errors after
+  read-only checks; none wrote a result or modified inputs. Attempt-06 passed
+  with the already-installed machine Python. Attempt directories remain
+  separate and no results were overwritten.
 
 The machine Python version differs from the historical readiness run; this is
 an integrity/readiness audit, not a model result. The receipt records the exact
