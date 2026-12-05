@@ -5,6 +5,7 @@ import pytest
 from scripts.audit_librispeech_train360_data_integrity import (
     _UnionFind,
     condition_metrics,
+    cross_split_option_metrics,
     normalize,
 )
 
@@ -82,3 +83,17 @@ def test_candidate_donor_ids_reconstruct_only_from_unique_target_text() -> None:
     assert donors["distractor_mentions_mapped_to_target_sample_ids"] == 2
     assert donors["mapped_distractor_sample_ids_reused_across_rows"] == 1
     assert donors["maximum_rows_reusing_one_mapped_distractor_sample"] == 2
+
+
+def test_cross_split_option_audit_detects_opposite_split_target_leakage() -> None:
+    train = _row("train", 0, "train-speaker", "train-shared")
+    validation = _row("validation", 0, "validation-speaker", "validation-shared")
+    train["options_by_condition"]["hard"][1] = validation["target_text"]
+    validation["options_by_condition"]["hard"][1] = train["target_text"]
+
+    metrics = cross_split_option_metrics([train], [validation], "hard")
+
+    assert metrics["validation_distractor_mentions_matching_train_target_transcripts"] == 1
+    assert metrics["unique_validation_distractors_matching_train_targets"] == 1
+    assert metrics["train_distractor_mentions_matching_validation_target_transcripts"] == 1
+    assert metrics["unique_train_distractors_matching_validation_targets"] == 1

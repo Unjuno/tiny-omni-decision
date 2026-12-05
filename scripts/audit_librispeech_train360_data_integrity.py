@@ -268,6 +268,57 @@ def _overlap_summary(
     return result
 
 
+def cross_split_option_metrics(
+    train: list[dict[str, Any]],
+    validation: list[dict[str, Any]],
+    condition: str,
+) -> dict[str, int]:
+    """Measure candidate-text reuse across splits, including opposite-split targets."""
+    train_targets = {normalize(str(row["target_text"])) for row in train}
+    validation_targets = {normalize(str(row["target_text"])) for row in validation}
+    train_options: Counter[str] = Counter()
+    validation_options: Counter[str] = Counter()
+    train_distractors: Counter[str] = Counter()
+    validation_distractors: Counter[str] = Counter()
+    for rows, options_counter, distractor_counter in (
+        (train, train_options, train_distractors),
+        (validation, validation_options, validation_distractors),
+    ):
+        for row in rows:
+            options = row["options_by_condition"][condition]
+            target_index = int(row["target_index"])
+            if len(options) != 4 or target_index not in range(4):
+                raise ValueError(f"{condition} row {row['sample_id']} has an invalid choice set")
+            for index, option in enumerate(options):
+                text = normalize(str(option))
+                options_counter[text] += 1
+                if index != target_index:
+                    distractor_counter[text] += 1
+
+    shared_option_texts = set(train_options) & set(validation_options)
+    validation_donors = set(validation_distractors) & train_targets
+    train_donors = set(train_distractors) & validation_targets
+    return {
+        "unique_option_texts_shared_across_splits": len(shared_option_texts),
+        "train_option_mentions_with_text_seen_in_validation": sum(
+            count for text, count in train_options.items() if text in validation_options
+        ),
+        "validation_option_mentions_with_text_seen_in_train": sum(
+            count
+            for text, count in validation_options.items()
+            if text in train_options
+        ),
+        "validation_distractor_mentions_matching_train_target_transcripts": sum(
+            validation_distractors[text] for text in validation_donors
+        ),
+        "unique_validation_distractors_matching_train_targets": len(validation_donors),
+        "train_distractor_mentions_matching_validation_target_transcripts": sum(
+            train_distractors[text] for text in train_donors
+        ),
+        "unique_train_distractors_matching_validation_targets": len(train_donors),
+    }
+
+
 def audit(dataset_dir: Path, training_dir: Path) -> dict[str, Any]:
     train_path = dataset_dir / "train.jsonl"
     validation_path = dataset_dir / "validation.jsonl"
@@ -284,7 +335,7 @@ def audit(dataset_dir: Path, training_dir: Path) -> dict[str, Any]:
         / "librispeech_train360_path_a_result_20261204.json"
     )
 
-    train = _load_split(train_path, keep_options=False)
+    train = _load_split(train_path, keep_options=True)
     validation = _load_split(validation_path, keep_options=True)
     hard_ids = _read_prediction_ids(hard_predictions_path)
     random_ids = _read_prediction_ids(random_predictions_path)
@@ -336,6 +387,10 @@ def audit(dataset_dir: Path, training_dir: Path) -> dict[str, Any]:
             ],
             "hard_random_saved_evaluation_ids_and_targets_identical": True,
             "cross_split_overlap_counts": _overlap_summary(train, validation),
+            "cross_split_candidate_text_overlap": {
+                condition: cross_split_option_metrics(train, validation, condition)
+                for condition in ("hard", "random")
+            },
         },
         "validation_data_diagnostics": {
             "raw_split": {

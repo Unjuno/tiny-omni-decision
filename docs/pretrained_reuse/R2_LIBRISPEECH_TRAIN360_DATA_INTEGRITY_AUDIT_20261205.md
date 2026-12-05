@@ -4,7 +4,7 @@
 
 This is a read-only audit of the already-used train-clean-360 Path A transcript-choice corpus and the exact validation rows saved by its prior run. It checks corpus construction and shortcut/dependence risks because data quality can limit or inflate a measured model result. It did not train, load or evaluate a model; read audio payloads, checkpoints, sealed-audit data or prediction scores; or use the GPU. Saved prediction files were read only for sample IDs and target option indices so the exact validation subset could be reconstructed.
 
-The prior run and dataset remain unchanged. Audit outputs are outside the repository under `D:\CodexArtifacts\librispeech-train360-data-quality-audit-20261205-attempt-01` through `attempt-03`; each attempt is preserved. This report records attempt 03.
+The prior run and dataset remain unchanged. Audit outputs are outside the repository under `D:\CodexArtifacts\librispeech-train360-data-quality-audit-20261205-attempt-01` through `attempt-04`; each attempt is preserved. Attempt 04 adds a check for candidate text reused across train and validation splits.
 
 ## Frozen inputs and reproduction
 
@@ -25,7 +25,7 @@ python scripts/audit_librispeech_train360_data_integrity.py `
   --output D:\CodexArtifacts\librispeech-train360-data-quality-audit-20261205-attempt-03\audit.json
 ```
 
-Attempt 03 audit JSON SHA-256: `6a73e12ab9c27e068b9760adc353416699381eb861aa748465d3068904eacf72`. The script stores source training-code commit `66092569554b3b045e2e3afd0446e5e4e2c33cd7`; its attempt-03 file SHA-256 is `1e9b7a14574570e265479d3ebb4b805d133973f52ba1e17293d7c80efefbcd4d`.
+Attempt 04 audit JSON SHA-256: `ea1c222eb5e97c593c941a9d91fe9fceb41c21bcc05094153ea703e9aad0a13f`. The script stores source training-code commit `66092569554b3b045e2e3afd0446e5e4e2c33cd7`; its current SHA-256 is `82ea6db46c7e8e56ac8928f5b0ae904385db969e38bfc7de36ea5a8de93bd661`.
 
 ## Findings
 
@@ -34,6 +34,8 @@ Attempt 03 audit JSON SHA-256: `6a73e12ab9c27e068b9760adc353416699381eb861aa7484
 The frozen train split has 16,287 rows and the raw validation split 4,066. Cross-split overlap counts are zero for sample ID, speaker ID, normalized target transcript, and target audio SHA-256. In the exact 3,899-row evaluated subset, every target transcript and target audio asset is unique; it spans 138 speakers and 305 chapters.
 
 Target positions are close to balanced, so a fixed option-position shortcut does not explain the prior result. Train counts by target position are `[4093, 4067, 4059, 4068]`. Counts for the exact evaluated subset are `[975, 947, 965, 1012]`; its majority-position baseline is 25.96%.
+
+The follow-up compared every normalized train and validation option text for both hard and random conditions. There are zero shared option texts across the splits. There are also zero train distractor mentions matching a validation target transcript and zero validation distractor mentions matching a train target transcript. This closes the checked lexical candidate-overlap concern for these frozen JSONL files; it does not establish perceptual, phonetic, semantic, or source-level independence beyond the speaker, target transcript, and audio-hash gates above.
 
 ### Candidate-text reuse and answerability shortcuts
 
@@ -51,4 +53,4 @@ Do not tune or re-evaluate against this validation set to resolve the issue. For
 
 ## Validation
 
-The audit code is covered by `tests/test_audit_librispeech_train360_data_integrity.py`. On 2026-12-05, the focused suite passed (6 tests) and Ruff passed. No changes were made to the frozen corpus, original run, checkpoints, legacy worktrees, or sealed audit.
+The audit code is covered by `tests/test_audit_librispeech_train360_data_integrity.py`. On 2026-12-05, the focused suite passed (7 tests) and Ruff passed. No changes were made to the frozen corpus, original run, checkpoints, legacy worktrees, or sealed audit.
