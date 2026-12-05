@@ -54,3 +54,25 @@ the exact checkpoint has an explicit applicable license statement or written
 permission covering intended use. The separately audited VideoPrism-B remains
 the currently admitted video feature source in Path A; this decision does not
 change its status.
+
+## Official-source recheck (2026-12-05)
+
+The pinned upstream README at commit
+`204698b45b3712590f06245fbfba32d3be539812` and the current upstream README
+were rechecked on 2026-12-05. Both list V-JEPA 2.1 ViT-B/16 at 80M parameters
+and 384 resolution, while the license section continues to say that the
+**majority** of V-JEPA 2 is MIT-licensed and names separate Apache-licensed
+source files. The pinned README does not name the exact
+`vjepa2_1_vitb_dist_vitG_384.pt` object in its license section or state that
+the repository software grant covers this external weight file. The checkpoint table's existence does not supply an explicit grant from the
+upstream rights holder.
+
+This recheck found no rights change: retain `REVIEW` for product use and do not
+package or promote this checkpoint. Technical runtime feasibility and this
+license decision are separate; the existing CUDA smoke used plumbing inputs
+and remains no evidence of task quality. No checkpoint bytes were downloaded,
+loaded, or modified in this recheck.
+
+Sources: [pinned upstream README](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/README.md),
+[current upstream README](https://github.com/facebookresearch/vjepa2/blob/main/README.md),
+and [pinned repository MIT license](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/LICENSE).
