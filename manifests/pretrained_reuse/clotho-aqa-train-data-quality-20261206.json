@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "audit_id": "clotho-aqa-train-data-quality-20261206",
+  "audited_at": "2026-12-06",
+  "source": {
+    "publisher": "Tampere University / Clotho-AQA",
+    "zenodo_record": 6473207,
+    "doi": "10.5281/zenodo.6473207",
+    "published": "2022-04-20",
+    "record_api_snapshot_sha256": "79c058554eea84d33ba283457955f2b8d359472f32194412ef4e39d423c52557",
+    "record_level_license": "other-at",
+    "question_answer_license": "MIT per packaged LICENSE.txt",
+    "media_license": "per-file Freesound license in metadata CSV"
+  },
+  "scope": {
+    "annotation_split_read": ["train"],
+    "metadata_csv_read": true,
+    "license_text_read": true,
+    "audio_downloaded": false,
+    "official_validation_labels_read": false,
+    "official_test_labels_read": false,
+    "sealed_audit_read": false,
+    "model_loaded": false,
+    "training_performed": false,
+    "gpu_used": false
+  },
+  "source_files": {
+    "clotho_aqa_train.csv": {
+      "bytes": 1453735,
+      "md5": "508513b91001ab17e641eaaa162ca045",
+      "sha256": "237c692e21e015a3e9b4391edd716b1387d7eb2d068d7ecdb5a6d6ead7e7a992"
+    },
+    "clotho_aqa_metadata.csv": {
+      "bytes": 427441,
+      "md5": "e555d8a5a4b275ca7c437a33c0739d65",
+      "sha256": "7505ba93c291d344b31e5c33e872b95d84255852cff93278bbdf549402acc1f5"
+    },
+    "LICENSE.txt": {
+      "bytes": 1467,
+      "md5": "41460130242fbd61fa2615a0e6622d3a",
+      "sha256": "3194248833935838e6e6365f4e25d0132c1f2db427f58b0cd9bd707089fb2eb4"
+    },
+    "audio_files.zip": {
+      "bytes": 3140677494,
+      "md5": "48c2c46ccd71dc06121228e2ed68d6b9",
+      "downloaded": false
+    },
+    "clotho_aqa_val.csv": {
+      "bytes": 428232,
+      "downloaded": false
+    },
+    "clotho_aqa_test.csv": {
+      "bytes": 586749,
+      "downloaded": false
+    }
+  },
+  "audit": {
+    "status": "RECONCILIATION_ONLY_NO_FRESH_CLOTHO_POOL",
+    "result_artifact_path": "C:\\CodexArtifacts\\pretrained-reuse-r2\\clotho-aqa-data-screen-20261206-attempt-01\\audit.json",
+    "result_artifact_sha256": "6edd25dd39e1b5476f9c87875c4f39a7d35921bb1d9aed1edaf5fb23e4b6db25",
+    "result_script": "scripts/audit_clotho_aqa_train_data.py",
+    "result_script_sha256": "e475ec91c4d2e859c23b4066f74e0b8d7b1b965861c4f7e0d862788a10655988",
+    "test_file": "tests/test_clotho_aqa_train_data.py",
+    "test_file_sha256": "8f7aa5c7ccbaf79f4d95fc743ac452c30ded06910e7a69cc8ffb46f0bc623fb5",
+    "source_commit_at_execution": "583853d6bea34f3da424c8b8e7adfcd8e8e84af6",
+    "branch": "codex/r2-clotho-aqa-source-screen-20261206",
+    "local_inputs": "C:\\CodexArtifacts\\pretrained-reuse-r2\\clotho-aqa-data-screen-20261206-attempt-01",
+    "input_checkout_dirty_at_execution": true,
+    "interpretation": "Initial metadata screen is retained as provenance only; historical exposure reconciliation supersedes its fresh-candidate interpretation."
+  },
+  "data_counts": {
+    "train_annotation_rows": 21132,
+    "unique_train_audio_assets": 1174,
+    "license_counts_by_train_asset": {
+      "CC0": 537,
+      "CC-BY": 436,
+      "CC-BY-NC": 159,
+      "OTHER_OR_UNRESOLVED": 38,
+      "MISSING_LICENSE": 3,
+      "MISSING_METADATA": 1
+    },
+    "eligible_CC0_or_CC_BY_assets": 973,
+    "eligible_assets_with_unique_sound_link": 973,
+    "eligible_uploader_groups": 593,
+    "exact_question_groups_all_train_assets": 7043,
+    "response_rows_per_exact_question_group": {
+      "3": 7042,
+      "6": 1
+    },
+    "binary_yes_no_question_groups": 3891,
+    "binary_questions_not_matching_simple_yes_no_prefix_heuristic": 9,
+    "binary_question_groups_with_more_than_three_responses": 1,
+    "binary_question_groups_with_vote_ties": 0
+  },
+  "candidate_split": {
+    "seed": 17,
+    "development_fraction_by_uploader_group": 0.4,
+    "grouping_field": "manufacturer/uploader metadata; hashed in output",
+    "group_overlap": 0,
+    "assignment_sha256": "350023edf0ff5e76438fe8be3538aaf8d2cf018fbd5780111b8d5b54ca4e14fa",
+    "status": "invalid for new model selection: prior Clotho model exposure and FSD50K source overlap",
+    "train": {
+      "uploader_groups": 355,
+      "assets": 536,
+      "binary_question_groups": 2144,
+      "yes_votes": 3620,
+      "no_votes": 2812,
+      "majority_agreement_rate": 0.862562
+    },
+    "development": {
+      "uploader_groups": 238,
+      "assets": 437,
+      "binary_question_groups": 1747,
+      "yes_votes": 3040,
+      "no_votes": 2204,
+      "majority_agreement_rate": 0.859077
+    },
+    "development_query_only_expected_annotator_agreement": 0.612479,
+    "development_global_train_majority_expected_annotator_agreement": 0.57947,
+    "development_questions_with_train_query_template": 387
+  },
+  "historical_exposure_reconciliation": {
+    "status": "RECONCILIATION_ONLY_NO_FRESH_CLOTHO_POOL",
+    "result_artifact_path": "C:\\CodexArtifacts\\pretrained-reuse-r2\\clotho-aqa-data-screen-20261206-attempt-01\\history-reconciliation.json",
+    "result_artifact_sha256": "45dbdce880dff28daa81be31b492b848285cfc208b7fdb4d1fe04c34e94621bf",
+    "script": "scripts/reconcile_clotho_aqa_exposure.py",
+    "script_sha256": "0aa1d50d35f195af9ab1fa3c3e0583fa8ad96c6505cdec9136d8378868b496d3",
+    "test": "tests/test_reconcile_clotho_aqa_exposure.py",
+    "test_sha256": "906f38eca2580e37fb047cf360fd6fce127a0394dbb64e0efa191613f5c0c542",
+    "prior_eligible_questions_sha256": "58d6e585b310a7ebc804761f00cc412aa07aeec58411ee418f4944f9fc069420",
+    "fsd_selection_sha256": "ca017b24cbe16975c984335355281c6e4f0e2614eca23a27c49d723fddff61d6",
+    "counts": {
+      "cc0_cc_by_assets_in_screen": 973,
+      "already_fitted_clotho_assets": 856,
+      "assets_shared_with_prior_fit": 856,
+      "remaining_assets": 117,
+      "remaining_assets_from_fsd_uploaders": 117,
+      "remaining_assets_without_detected_fsd_overlap": 0
+    },
+    "clotho_fresh_for_new_fit": false
+  },
+  "limitations": [
+    "uploader group is not verified speaker or recording-session identity",
+    "audio/media integrity, source-level overlap, and encoder pretraining exposure are unknown",
+    "query-only result is a metadata heuristic on an invalid historical split, not a trained baseline or fresh validation result",
+    "individual CC BY attribution requirements remain to be preserved for any later media use",
+    "official validation, test, and sealed audit remain unopened in the 2026-12-06 screen",
+    "no fresh Clotho data remains after previous-fit and FSD50K uploader gates"
+  ],
+  "required_next_gate": "identify a different rights-cleared source with source-disjoint identities; do not fit or select another model on this Clotho pool"
+}
