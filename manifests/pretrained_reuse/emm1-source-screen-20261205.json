@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "screen_date": "2026-12-05",
+  "dataset": "encord-team/E-MM1",
+  "publisher_revision": "803f1ddd036a6deab5ccd00ce43b6c47894d4b20",
+  "source_task": "human-rated cross-modal asset matching; EShot audio-to-point-cloud matching",
+  "scope": "pinned publisher repository, README, source attribution list, and license only; no LFS files, assets, annotations, benchmark examples, or labels opened",
+  "declared_license": {
+    "database": "ODC-By",
+    "individual_media_contents": "not granted by database license; source-specific rights apply",
+    "product_directed_fit_admitted": false
+  },
+  "published_counts": {
+    "automated_groups_approx": 100000000,
+    "human_ratings_approx": 1000000,
+    "eshot_examples_approx": 3500,
+    "eshot_classes": 112,
+    "full_clone_gb_approx": 13
+  },
+  "human_rated_modality_pairs": [
+    ["audio", "points"],
+    ["image", "points"],
+    ["video", "points"],
+    ["audio", "image"]
+  ],
+  "direct_audio_video_pair": false,
+  "group_disjoint_split_verified": false,
+  "label_agreement_verified": false,
+  "media_downloaded": false,
+  "disposition": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT",
+  "blockers": [
+    "ODC-By covers the database and does not clear individual media contents",
+    "source datasets span multiple publishers and item-level training rights were not cleared",
+    "independent group-disjoint support and annotator agreement were not verified",
+    "human-rated subset has no direct audio-video pair",
+    "full repository clone is approximately 13 GB and no rights-cleared subset is established"
+  ],
+  "report": "docs/pretrained_reuse/R2_EMM1_SOURCE_SCREEN_20261205.md",
+  "references": [
+    "https://github.com/encord-team/E-MM1/tree/803f1ddd036a6deab5ccd00ce43b6c47894d4b20",
+    "https://github.com/encord-team/E-MM1/blob/803f1ddd036a6deab5ccd00ce43b6c47894d4b20/LICENSE.md",
+    "https://github.com/encord-team/E-MM1/blob/803f1ddd036a6deab5ccd00ce43b6c47894d4b20/SOURCE_DATASETS.md",
+    "https://github.com/encord-team/E-MM1/blob/803f1ddd036a6deab5ccd00ce43b6c47894d4b20/DOWNLOAD.md"
+  ]
+}
