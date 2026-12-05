@@ -59,6 +59,42 @@ def test_prefix_audit_fails_on_missing_group_identity(tmp_path: Path) -> None:
         audit_prefix(tmp_path)
 
 
+def test_prefix_audit_reports_support_after_reserved_id_exclusions(tmp_path: Path) -> None:
+    rows = [
+        {"sound_id": "1", "class": "a", "uploader": "x", "file_sha256": "a"},
+        {"sound_id": "2", "class": "a", "uploader": "y", "file_sha256": "b"},
+        {"sound_id": "3", "class": "b", "uploader": "x", "file_sha256": "c"},
+    ]
+    _write_snapshot(tmp_path, rows)
+    excluded_ids = tmp_path / "reserved.txt"
+    excluded_ids.write_text("2\nmissing\n", encoding="utf-8")
+
+    report = audit_prefix(tmp_path, exclude_ids_file=excluded_ids)
+
+    support = report["fit_candidate_support_after_exclusions"]
+    assert support["examples_after_id_exclusions"] == 2
+    assert support["excluded_ids_in_snapshot"] == 1
+    assert support["exclusion_ids_absent_from_snapshot"] == 1
+    assert support["unique_uploaders"] == 1
+    assert support["class_support"] == {
+        "a": {"examples": 1, "unique_uploaders": 1},
+        "b": {"examples": 1, "unique_uploaders": 1},
+    }
+    assert support["fit_admission"] is False
+
+
+def test_prefix_audit_rejects_duplicate_exclusion_ids(tmp_path: Path) -> None:
+    _write_snapshot(
+        tmp_path,
+        [{"sound_id": "1", "class": "a", "uploader": "x", "file_sha256": "a"}],
+    )
+    excluded_ids = tmp_path / "reserved.txt"
+    excluded_ids.write_text("1\n1\n", encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="unique IDs"):
+        audit_prefix(tmp_path, exclude_ids_file=excluded_ids)
+
+
 def test_prefix_audit_verifies_media_file_hashes(tmp_path: Path) -> None:
     payload = b"example wav payload"
     audio_dir = tmp_path / "audio"

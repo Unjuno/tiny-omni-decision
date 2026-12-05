@@ -12,7 +12,12 @@ from statistics import median
 from typing import Any
 
 
-def audit_prefix(run_dir: Path, *, verify_media_files: bool = False) -> dict[str, Any]:
+def audit_prefix(
+    run_dir: Path,
+    *,
+    verify_media_files: bool = False,
+    exclude_ids_file: Path | None = None,
+) -> dict[str, Any]:
     """Summarize a consistent snapshot, optionally hashing its completed media files."""
     metadata_path = run_dir / "run-metadata.json"
     manifest_path = run_dir / "media-manifest.jsonl"
@@ -47,6 +52,51 @@ def audit_prefix(run_dir: Path, *, verify_media_files: bool = False) -> dict[str
     for row in rows:
         uploaders_by_class[row["class"]].add(row["uploader"])
         hashes_to_rows[row["file_sha256"]].append(row)
+
+    fit_candidate_support: dict[str, Any] | None = None
+    exclusion_file_sha256: str | None = None
+    if exclude_ids_file is not None:
+        exclusion_bytes = exclude_ids_file.read_bytes()
+        try:
+            exclusion_ids_list = [
+                line.strip()
+                for line in exclusion_bytes.decode("utf-8").splitlines()
+                if line.strip()
+            ]
+        except UnicodeDecodeError as exc:
+            raise RuntimeError("exclusion ID file is not UTF-8") from exc
+        exclusion_ids = set(exclusion_ids_list)
+        if not exclusion_ids or len(exclusion_ids) != len(exclusion_ids_list):
+            raise RuntimeError("exclusion ID file must be nonempty and contain unique IDs")
+        exclusion_file_sha256 = hashlib.sha256(exclusion_bytes).hexdigest()
+        fit_rows = [row for row in rows if row["sound_id"] not in exclusion_ids]
+        fit_uploader_rows = Counter(row["uploader"] for row in fit_rows)
+        fit_class_rows = Counter(row["class"] for row in fit_rows)
+        fit_uploaders_by_class: dict[str, set[str]] = defaultdict(set)
+        for row in fit_rows:
+            fit_uploaders_by_class[row["class"]].add(row["uploader"])
+        fit_top_ten_rows = sum(count for _, count in fit_uploader_rows.most_common(10))
+        fit_candidate_support = {
+            "examples_after_id_exclusions": len(fit_rows),
+            "excluded_ids_in_snapshot": len(rows) - len(fit_rows),
+            "exclusion_ids_absent_from_snapshot": len(
+                exclusion_ids - {row["sound_id"] for row in rows}
+            ),
+            "unique_uploaders": len(fit_uploader_rows),
+            "largest_uploader_rows": max(fit_uploader_rows.values(), default=0),
+            "top_10_uploader_rows": fit_top_ten_rows,
+            "top_10_uploader_share": (
+                round(fit_top_ten_rows / len(fit_rows), 6) if fit_rows else 0.0
+            ),
+            "class_support": {
+                class_name: {
+                    "examples": fit_class_rows[class_name],
+                    "unique_uploaders": len(fit_uploaders_by_class[class_name]),
+                }
+                for class_name in sorted(class_rows)
+            },
+            "fit_admission": False,
+        }
 
     support = [len(values) for values in uploaders_by_class.values()]
     duplicate_groups = [group for group in hashes_to_rows.values() if len(group) > 1]
@@ -118,6 +168,8 @@ def audit_prefix(run_dir: Path, *, verify_media_files: bool = False) -> dict[str
         "media_files_verified": verified_files,
         "media_bytes_verified": verified_bytes,
         "audio_payload_opened": verify_media_files,
+        "exclusion_ids_file_sha256": exclusion_file_sha256,
+        "fit_candidate_support_after_exclusions": fit_candidate_support,
         "labels_human_verified": False,
         "fit_admission": False,
         "model_or_gpu_used": False,
@@ -130,8 +182,13 @@ def main() -> None:
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--output-json", type=Path)
     parser.add_argument("--verify-media-files", action="store_true")
+    parser.add_argument("--exclude-ids-file", type=Path)
     args = parser.parse_args()
-    report = audit_prefix(args.run_dir, verify_media_files=args.verify_media_files)
+    report = audit_prefix(
+        args.run_dir,
+        verify_media_files=args.verify_media_files,
+        exclude_ids_file=args.exclude_ids_file,
+    )
     serialized = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     if args.output_json:
         output = args.output_json.resolve()
