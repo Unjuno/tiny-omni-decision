@@ -232,7 +232,8 @@ def main():
     bank = pin(speech / "tokens.npy")
     if pins[str(bank)] != speech_report["feature_hashes"]["tokens.npy"]:
         raise ValueError("speech cache hash mismatch")
-    row = next(r for r in speech_report["rows"] if r["source_id"] == "s11_l_bbab2n")
+    legacy_speech_row = next(
+        r for r in speech_report["rows"] if r["source_id"] == "s11_l_bbab2n")
     native_report = read(native / "result.json")
     if (native_report["status"] != "PASS_NATIVE_CANDIDATE_INTEGRATION"
             or native_report["model_updates"] != 0
@@ -244,11 +245,12 @@ def main():
         if pins[str(native / name)] != native_report["artifact_hashes"][name]:
             raise ValueError("native smoke feature hash mismatch")
     native_audio = native_report["input_config"]["native_inputs"]
-    if (native_audio["source_id"] != row["source_id"]
-            or native_audio["audio_sha256"] != row["input_sha256"]):
+    if (native_audio["source_id"] != legacy_speech_row["source_id"]
+            or native_audio["audio_sha256"] != legacy_speech_row["input_sha256"]):
         raise ValueError("legacy/native speech feature comparison is not the same audio asset")
     speech_delta = float(np.max(np.abs(np.load(bank, mmap_mode="r")
-        [row["offset"]:row["offset"] + row["tokens"]]
+        [legacy_speech_row["offset"]:
+         legacy_speech_row["offset"] + legacy_speech_row["tokens"]]
         - np.load(native / "speech-tokens.npy"))))
     for split in ("train", "validation"):
         rows = read(ROOT / "lombard-grid-layout-02-media-gated" / (split + ".json"))
@@ -286,8 +288,8 @@ def main():
             exact_replay_max_abs=audio_replay["max_replay_abs"],
             profile_matches=audio_cache["profile_matches"], counts=audio_cache["counts"],
             versions=audio_cache["versions"]),
-        legacy_speech_comparison=dict(source_id=row["source_id"],
-            input_sha256=row["input_sha256"], max_abs=speech_delta,
+        legacy_speech_comparison=dict(source_id=legacy_speech_row["source_id"],
+            input_sha256=legacy_speech_row["input_sha256"], max_abs=speech_delta,
             historical_tolerance=1e-4,
             within_historical_tolerance=speech_delta <= 1e-4,
             scope="one same-asset comparison; legacy encoder runtime version unavailable"),
