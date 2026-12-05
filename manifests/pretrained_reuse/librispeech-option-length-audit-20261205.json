@@ -1,0 +1,66 @@
+{
+  "format": "librispeech_option_length_shortcut_audit_manifest_v1",
+  "date": "2026-12-05",
+  "source_commit": "583853d6bea34f3da424c8b8e7adfcd8e8e84af6",
+  "tool_sha256": "e9db5d1dd507743113d5993cfa2f498cd39e2840e5d7a603bf4d94ac604fbb06",
+  "audit_json_sha256": "ce815ed3bbe2fdcbc9b09c96e8d71d69a805d34b6b04208b54edf6e041736203",
+  "source": {
+    "dataset": "openslr/LibriSpeech",
+    "revision": "96519bc4ce8e8a57f84fd03b8833553f51e76dfc",
+    "split": "dev-other; exposed development data",
+    "license": "CC-BY-4.0",
+    "source_candidate_report_sha256": "98a9301d971d903252098dfbcaf09541e1175b1d35ee334148119300d4527f4e",
+    "rows": 2114,
+    "chapters": 91,
+    "speakers": 33
+  },
+  "inputs": {
+    "random_distractors_sha256": "5af577bf02c1c451d833e3a4d435e9e31102d4e97e0fc56644885cd0dbfabef8",
+    "hard_distractors_sha256": "eba60382427270bf387088aec62bc609932a8513fe85a2beec878848bd643909"
+  },
+  "paired_integrity": {
+    "ids_identical": true,
+    "targets_identical": true,
+    "target_positions_identical": true,
+    "candidate_order_identical": false,
+    "target_option_position_counts": [547, 525, 521, 521]
+  },
+  "word_count_heuristic_accuracy": {
+    "random_distractors": {
+      "shortest": 0.2700252286345001,
+      "longest": 0.22169662567013562,
+      "closest_to_median": 0.25496688741721785
+    },
+    "hard_distractors": {
+      "shortest": 0.14715389467045098,
+      "longest": 0.15401292967518124,
+      "closest_to_median": 0.3178807947019878
+    },
+    "four_choice_chance": 0.25
+  },
+  "nonspace_character_count_heuristic_accuracy": {
+    "random_distractors": {
+      "closest_to_median": 0.24708293913591914
+    },
+    "hard_distractors": {
+      "closest_to_median": 0.27755439924314057
+    }
+  },
+  "existing_model_reports": {
+    "path_a_baseline_report_sha256": "7431090741258f7fb4bd1ab212f0c08afbbf8e76504ecb46ccb46d1777b6be59",
+    "task_adapted_report_sha256": "517de139e2107ffde1fe2edfada87e707a5b8d8078fbb2d3319e02229a8018ab"
+  },
+  "execution": {
+    "model_loaded": false,
+    "training_performed": false,
+    "gpu_used": false,
+    "sealed_audit_loaded": false,
+    "official_test_loaded": false
+  },
+  "limitations": [
+    "Exploratory data diagnostic on an exposed development set.",
+    "No confidence interval was computed for the length heuristics.",
+    "The rule was not used for model selection or to modify the dataset.",
+    "A length heuristic does not establish whether the model uses audio."
+  ]
+}
