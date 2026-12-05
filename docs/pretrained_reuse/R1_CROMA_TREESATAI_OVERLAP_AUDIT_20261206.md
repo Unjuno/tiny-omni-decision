@@ -66,4 +66,3 @@ TreeSatAI publisher metadata labels include species/age and synchronized aerial/
 - Smoke outputs and exact dependency/source files: external `D:\CodexArtifacts\pretrained-reuse-r1-croma-20261206-attempt01\cpu-forward-result.json` and `source/`.
 - Geospatial screen output: external `treesatai_ssl4eo_pretrain_overlap_screen_v2.json`; script `treesatai_ssl4eo_pretrain_overlap_screen_v2_optimized.py` (SHA-256 `08fca14dc960c2f74f799dbfa2c922351d1ef04854190efa401c26daca351514`). The JSON receipt alongside this report preserves input hashes and row counts; no checkpoint or media is added to Git.
 - No model fitting, task evaluation, optimizer step, GPU, cloud compute, or paid resource was used.
-
