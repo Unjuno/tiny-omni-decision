@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "screen_id": "snapshot-serengeti-site-metadata-screen-20261206",
+  "decision": "METADATA_SCREEN_ONLY_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "doi": "10.5061/dryad.5pt92",
+    "dryad_version_date": "2016-05-12",
+    "matching_zenodo_record": "5026386",
+    "file": "search_effort.csv",
+    "bytes": 30485,
+    "md5": "27cb42f3feaa0642b17cbde24ba15fbd",
+    "sha256": "9010ae2ca6b3b9e67d7f49e9c0075301654be23d5a5f1cc7909ee72207a98e71",
+    "local_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/search_effort.csv"
+  },
+  "observed": {
+    "interval_rows": 1128,
+    "unique_site_ids": 225,
+    "date_min": "2010-07-16",
+    "date_max": "2013-05-19",
+    "unique_start_end_pairs": 1005,
+    "exact_duplicate_intervals": 0,
+    "intervals_shorter_than_7_days": 98,
+    "site_pairs_with_any_temporal_overlap": 24287,
+    "possible_site_pairs": 25200
+  },
+  "read_labels": false,
+  "read_media": false,
+  "fit_admitted": false,
+  "blind_audit_eligible": false,
+  "blockers": [
+    "image training rights not fully documented at source level",
+    "task label support and annotation quality not audited",
+    "geographic-neighbor leakage cannot be checked from search_effort.csv",
+    "known historical public competition exposure",
+    "pretrained encoder exposure unknown"
+  ]
+}
