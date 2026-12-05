@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "audit_id": "droid-semantic-repair-release-recheck-20261206",
+  "audited_at": "2026-12-06",
+  "status": "NOT_ADMITTED_FOR_PATH_A; SOURCE_BACKED_100_EPISODE_REPAIR_IS_NOT_A_DATASET",
+  "scope": {
+    "source_code_and_reports_read": true,
+    "dataset_payload_downloaded": false,
+    "media_opened": false,
+    "model_or_features_opened": false,
+    "training_or_evaluation_performed": false,
+    "sealed_audit_read": false,
+    "gpu_used": false
+  },
+  "sources": {
+    "lerobot_dataset": {
+      "repo_id": "lerobot/droid_1.0.1",
+      "revision": "0eabc778f959c54b8c5aa3626cc1128d2d2e54d4"
+    },
+    "semantic_repair_release": {
+      "repository": "sawhney17/droid-semantic-repair",
+      "tag": "v0.1.0",
+      "annotated_tag_object": "6203117acfe46aac13bd555f3547da52a01f0575",
+      "target_commit": "c4fdea959cbde17e4415056ce63dfae53687ac19",
+      "tag_signature_verified": false
+    },
+    "release_artifact_hashes": {
+      "artifacts/candidate-triage.json": "6e3df04518bfbcff56f9eb9eceea028f9473f2ae0842842c80d96538b4b2c5d3",
+      "artifacts/droid-semantic-audit.json": "a144da6d8c0c396fc769b618675092b3069abdd6933b5d478dfc8db3bd16055a",
+      "artifacts/droid-semantic-recovery-report.json": "02a47754e67b8ed80e11b1f22323796daa29f3e1b29979f5fe00ac7b3466b954",
+      "artifacts/droid-semantic-repair-slice.json": "4334b88300a7963235f8e96057de2400e16c28d91e2d753a4b50b8d1cbc9cfde"
+    },
+    "sha256sums_file_read": "https://raw.githubusercontent.com/sawhney17/droid-semantic-repair/c4fdea959cbde17e4415056ce63dfae53687ac19/artifacts/SHA256SUMS"
+  },
+  "reported_audit_scope": {
+    "dataset_episode_count": 95658,
+    "referenced_frame_rows": 27630375,
+    "task_category_equals_building_rows": 27630375,
+    "date_equals_collector_rows": 27630375,
+    "date_values_matching_documented_shape": 0,
+    "success_terminal_reward_check": "passed",
+    "frame_timestamp_continuity_check": "passed",
+    "unique_annotation_collector_matches": 36298,
+    "one_to_one_raw_manifest_path_candidates": 28167,
+    "metadata_objects_attempted": 200,
+    "metadata_objects_available": 133,
+    "metadata_objects_missing": 67,
+    "validated_source_matches": 133,
+    "source_repair_sidecar_episodes": 100,
+    "nonunique_source_object_groups_quarantined": 105,
+    "episode_links_in_nonunique_groups_quarantined": 212
+  },
+  "decision": {
+    "fit_authorized": false,
+    "repair_slice_is_representative_dataset": false,
+    "next_gate": "establish a current complete source-backed episode/group index without downloading multi-terabyte media"
+  },
+  "limitations": [
+    "third-party audit was not independently reproduced against the full DROID payload",
+    "100 repaired episodes are not enough for the project's independent-group quality screen",
+    "collector-marked success is not independently adjudicated task quality",
+    "group-level train/validation support and prior model exposure remain unknown",
+    "DROID has no audio and does not establish four-modality Decision performance",
+    "episode indexes and provenance may be linkable; anonymity is not claimed"
+  ]
+}
