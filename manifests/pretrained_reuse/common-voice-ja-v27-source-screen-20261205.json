@@ -38,11 +38,14 @@
     "publisher_train_clips": 19696,
     "publisher_dev_clips": 9020,
     "publisher_test_clips": 9020,
-    "publisher_partition_speaker_counts": "UNKNOWN"
+    "publisher_partition_speaker_counts": "UNKNOWN",
+    "publisher_docs_claim_train_dev_test_speaker_disjoint": true,
+    "exact_release_split_ids_independently_verified": false,
+    "publisher_split_generation_deterministic": false
   },
   "quality_gates": {
     "task_targets_and_metric_frozen": false,
-    "speaker_group_disjointness_verified": false,
+    "publisher_speaker_disjoint_design_independently_reverified": false,
     "sentence_and_normalized_text_overlap_verified": false,
     "audio_hash_overlap_verified": false,
     "vote_distribution_audited": false,
