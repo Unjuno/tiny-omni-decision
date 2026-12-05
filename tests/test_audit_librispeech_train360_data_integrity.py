@@ -1,0 +1,84 @@
+from __future__ import annotations
+
+import pytest
+
+from scripts.audit_librispeech_train360_data_integrity import (
+    _UnionFind,
+    condition_metrics,
+    normalize,
+)
+
+
+def _row(sample_id: str, target_index: int, speaker: str, shared: str) -> dict:
+    target = f"spoken sentence {sample_id}"
+    options = [f"wrong {sample_id} {index}" for index in range(4)]
+    shared_index = 1 if target_index != 1 else 2
+    options[shared_index] = shared
+    options[target_index] = target
+    return {
+        "sample_id": sample_id,
+        "speaker_id": speaker,
+        "chapter_id": f"chapter-{speaker}",
+        "target_text": target,
+        "target_index": target_index,
+        "media_sha256": f"hash-{sample_id}",
+        "options_by_condition": {"hard": options, "random": options.copy()},
+    }
+
+
+def test_normalize_is_whitespace_and_case_stable() -> None:
+    assert normalize("  A  spoken\n sentence ") == "A SPOKEN SENTENCE"
+
+
+def test_position_and_length_metrics_use_supplied_target_index() -> None:
+    rows = [
+        _row(f"id-{index}", index % 4, f"speaker-{index}", f"shared-{index}")
+        for index in range(8)
+    ]
+    metrics = condition_metrics(rows, "hard")
+    assert metrics["count"] == 8
+    assert metrics["target_position_counts_0_to_3"] == [2, 2, 2, 2]
+    assert metrics["majority_position_baseline_accuracy"] == 0.25
+
+
+def test_condition_metrics_rejects_target_position_mismatch() -> None:
+    row = _row("one", 0, "speaker", "shared")
+    row["options_by_condition"]["hard"][0] = "not the target"
+    with pytest.raises(ValueError, match="target position mismatch"):
+        condition_metrics([row], "hard")
+
+
+def test_union_find_merges_shared_text_and_speaker_groups() -> None:
+    union = _UnionFind(4)
+    union.union(0, 1)
+    union.union(2, 3)
+    union.union(1, 2)
+    assert len({union.find(index) for index in range(4)}) == 1
+
+
+def test_candidate_reuse_joins_validation_dependence_proxy() -> None:
+    rows = [
+        _row("id-0", 0, "speaker-0", "shared distractor"),
+        _row("id-1", 1, "speaker-1", "shared distractor"),
+        _row("id-2", 2, "speaker-2", "unique distractor"),
+    ]
+    metrics = condition_metrics(rows, "hard")
+    reuse = metrics["candidate_text_reuse"]
+    assert reuse["texts_appearing_in_multiple_rows"] == 1
+    assert reuse["speaker_or_option_text_dependency_components"] == 2
+    assert reuse["largest_speaker_or_option_text_component"] == 2
+
+
+def test_candidate_donor_ids_reconstruct_only_from_unique_target_text() -> None:
+    rows = [
+        _row("id-0", 0, "speaker-0", "shared-0"),
+        _row("id-1", 1, "speaker-1", "shared-1"),
+        _row("id-2", 2, "speaker-2", "shared-2"),
+    ]
+    rows[0]["options_by_condition"]["hard"][1] = rows[1]["target_text"]
+    rows[2]["options_by_condition"]["hard"][0] = rows[1]["target_text"]
+    metrics = condition_metrics(rows, "hard")
+    donors = metrics["source_id_reuse_reconstructed_from_unique_target_texts"]
+    assert donors["distractor_mentions_mapped_to_target_sample_ids"] == 2
+    assert donors["mapped_distractor_sample_ids_reused_across_rows"] == 1
+    assert donors["maximum_rows_reusing_one_mapped_distractor_sample"] == 2
