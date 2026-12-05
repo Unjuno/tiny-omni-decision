@@ -72,16 +72,17 @@ task semantics; it does not create new independent recordings.
 
 ## Data-quality gates still open
 
-1. **Historical exposure:** the expanded follow-up audit found **23
-   overlapping observation IDs and 16 overlapping photo IDs** among the
-   candidate's 3,610 records. It indexed 4,526 known observation/photo IDs
-   from 18 prior media, feature-row, receipt, and split-row manifests; older
-   artifacts contain no sound IDs, so audio exposure remains unknown. This
-   confirms that the candidate is not untouched. The original Dec 4 metadata
-   screen reported scanning zero JSONL files; its recorded 5,291 post-filter
-   rows therefore cannot be treated as a historical non-exposure guarantee.
-   Do not fit or select a model from this candidate. A future candidate needs
-   to be generated against a complete, hash-bound historical identity index.
+1. **Historical exposure:** the expanded local inventory audit found direct
+   media/feature-record overlap with **23 observation IDs and 16 photo IDs**.
+   Across all prior metadata screens and corpus manifests, **1,367 observation,
+   1,352 photo, and 1,303 sound IDs** from this candidate had already appeared
+   in local iNaturalist JSONL records. The latter counts indicate prior
+   metadata-screen exposure, not model training or evaluation. The original
+   Dec 4 metadata screen reported scanning zero JSONL files; its recorded
+   5,291 post-filter rows cannot be treated as a historical non-exposure
+   guarantee. Keep this frozen candidate out of fitting/selection until the
+   direct-overlap IDs are excluded and item-level grouping is checked. Future
+   sealed data must be generated against a complete, hash-bound identity index.
 2. **Paired-label observability:** CC0 license fields are metadata claims from
    the API. Actual file hashes, decode success, and a blinded paired
    photo/audio correspondence review have not been performed.
@@ -135,10 +136,23 @@ The initial media-only hash-bound result is preserved at
 The expanded audit result is
 `C:\CodexArtifacts\inat-animalia-known-exposure-audit-20261205-attempt02\overlap-summary.json`
 (SHA-256 `63d737704c041968148e220083d36b186f121700644812cbd162b89fc18b5f7c`).
-The expanded audit covers known local identity manifests, not every possible
-historical use or global exposure. The candidate, legacy artifacts, and source
-summary were left unchanged; this candidate stays not admitted for fitting or
-quality selection.
+That attempt covered media manifests, feature rows, media receipts, and cached
+split rows. A final broader local pass also included prior iNaturalist
+`train.jsonl`, `validation.jsonl`, and `candidate-manifest.jsonl` screens while
+excluding the target candidate directory itself. It found 61 identity-bearing
+files (43,787 artifact rows including repeated representations), 16,324 unique
+observation/photo IDs and 1,357 sound IDs. Against the candidate, the local
+union overlaps at 1,367 observation IDs, 1,352 photo IDs, and 1,303 sound IDs.
+This includes records that were merely seen in metadata screens; it is not a
+claim that all of them trained or evaluated a model. The direct corpus and
+feature overlap remains the smaller 23 observation / 16 photo IDs above.
+The final summary is
+`C:\CodexArtifacts\inat-animalia-full-local-exposure-audit-20261205-attempt03\overlap-summary.json`
+(SHA-256 `76de2e75ec0909d13c7e893315e2568e56066248a3b4493bf4e3ca0aff5e377a`).
+This remains a local inventory, not proof of global non-exposure or exhaustive
+feature-use coverage. The candidate and all legacy artifacts were left
+unchanged. Do not use the candidate for quality selection; direct-overlap
+records require exclusion before any future training use.
 
 Machine-readable repository receipt:
 [inat-animalia-taxonomy-support-20261205.json](../../manifests/pretrained_reuse/inat-animalia-taxonomy-support-20261205.json).

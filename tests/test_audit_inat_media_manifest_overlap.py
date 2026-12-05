@@ -64,3 +64,41 @@ def test_overlap_audit_does_not_claim_unscanned_global_coverage(tmp_path):
 
     assert result["inventory_manifests"] == []
     assert "not a complete" in result["scope_limit"]
+
+
+def test_candidate_train_and_validation_files_are_excluded_from_inventory(tmp_path):
+    candidate = tmp_path / "inat-candidate"
+    _write(candidate / "train.jsonl", [{"observation_id": "1", "sound_id": "s1"}])
+    _write(candidate / "validation.jsonl", [{"observation_id": "2", "sound_id": "s2"}])
+
+    result = audit_overlap(candidate, [tmp_path])
+
+    assert result["inventory_manifests"] == []
+    assert result["overlap_counts"] == {
+        "observation_id": 0,
+        "photo_id": 0,
+        "sound_id": 0,
+    }
+
+
+def test_prior_metadata_screen_overlap_is_counted_separately(tmp_path):
+    candidate = tmp_path / "inat-candidate"
+    _write(candidate / "train.jsonl", [{"observation_id": "1", "sound_id": "s1"}])
+    _write(candidate / "validation.jsonl", [{"observation_id": "2", "sound_id": "s2"}])
+    prior_screen = tmp_path / "inat-prior-screen"
+    _write(
+        prior_screen / "train.jsonl",
+        [{"observation_id": "1", "sound_id": "s1"}],
+    )
+    _write(
+        prior_screen / "validation.jsonl",
+        [{"observation_id": "3", "sound_id": "s3"}],
+    )
+
+    result = audit_overlap(candidate, [tmp_path])
+
+    assert result["overlap_counts"]["observation_id"] == 1
+    assert result["overlap_counts"]["sound_id"] == 1
+    assert result["overlap_counts_by_inventory_kind"]["prior_screen_rows"][
+        "observation_id"
+    ] == 1

@@ -51,33 +51,32 @@ def audit_overlap(candidate_dir: Path, inventory_roots: list[Path]) -> dict:
                     candidate_ids[key].add(value)
 
     inventory_patterns = {
-        "media_manifest": "*-media-manifest.jsonl",
-        "feature_rows": "feature-rows.jsonl",
-        "media_receipts": "media-receipts.jsonl",
-        "split_rows": "train-rows.jsonl",
+        "media_manifest": ("*-media-manifest.jsonl",),
+        "feature_rows": ("feature-rows.jsonl",),
+        "media_receipts": ("media-receipts.jsonl",),
+        "split_rows": ("train-rows.jsonl", "validation-rows.jsonl"),
+        "prior_screen_rows": (
+            "train.jsonl",
+            "validation.jsonl",
+            "candidate-manifest.jsonl",
+        ),
     }
     inventory_files = sorted(
         {
             (path.resolve(), kind)
             for root in inventory_roots
-            for kind, pattern in inventory_patterns.items()
+            for kind, patterns in inventory_patterns.items()
+            for pattern in patterns
             for path in root.glob(f"inat*/**/{pattern}")
+            if path.parent.resolve() != candidate_dir.resolve()
             if kind != "media_manifest"
             or path.name.startswith(("train-", "validation-"))
-        }
-        | {
-            (path.resolve(), "split_rows")
-            for root in inventory_roots
-            for path in root.glob("inat*/**/validation-rows.jsonl")
         },
         key=lambda item: (str(item[0]), item[1]),
     )
     known_ids = {key: set() for key in IDENTITY_KEYS}
     receipts = []
-    kind_ids = {
-        kind: {key: set() for key in IDENTITY_KEYS}
-        for kind in inventory_patterns
-    }
+    kind_ids = {kind: {key: set() for key in IDENTITY_KEYS} for kind in inventory_patterns}
     for path, kind in inventory_files:
         row_count = 0
         file_ids = {key: set() for key in IDENTITY_KEYS}
@@ -118,8 +117,9 @@ def audit_overlap(candidate_dir: Path, inventory_roots: list[Path]) -> dict:
             for kind, values in kind_ids.items()
         },
         "scope_limit": (
-            "Only explicitly named prior train/validation media manifests were "
-            "scanned; this is not a complete project-wide or global exposure audit."
+            "Scanned named identity-bearing iNaturalist JSONL artifacts under the "
+            "supplied roots; candidate directory was excluded. This is not a "
+            "complete project-wide or global exposure audit."
         ),
     }
 
