@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "robocasa-future-gripper-transition-train-cv-20261206",
+  "status": "train_only_diagnostic_not_model_selection",
+  "report": "docs/pretrained_reuse/R2_ROBOCASA_FUTURE_GRIPPER_TRANSITION_TRAIN_CV_20261206.md",
+  "script": "scripts/pretrained_reuse/audit_robocasa_future_gripper_transition_cv.py",
+  "seed": 17,
+  "grouped_folds": 5,
+  "group_key": "layout_style_scene_group",
+  "train_rows": 1841,
+  "scene_groups": 198,
+  "episodes": 199,
+  "transition_rows": 394,
+  "transition_prevalence": 0.2140141227593699,
+  "device": "cpu",
+  "output_dir": "C:/CodexArtifacts/pretrained-reuse-r2-local/robocasa-future-gripper-transition-cv-20261206-attempt-01",
+  "input_hashes": {
+    "sample_records_sha256": "3989b484052990f43c67aad66ec28ef446de2f082fd8cd7449d10da53a8127e6",
+    "feature_records_sha256": "3989b484052990f43c67aad66ec28ef446de2f082fd8cd7449d10da53a8127e6",
+    "targets_sha256": "9ca1aa9fc52e1755485409791dd2f4f1842c471d4de86cb97498be77917100ea",
+    "features_sha256": "aceb8a2fae5ec5b4fd3afee2f0699006bd77d088cc34af8ecdb2f7c0ab43aa57"
+  },
+  "oof_predictions_sha256": "f4487cf01c2261538c287faa19f6606c37c83453d797b0354cb9f3dd43e64195",
+  "primary_result": {
+    "baseline_accuracy": 0.7859858772406301,
+    "baseline_nll": 0.5196148100129244,
+    "task_state_text_temporal_video_accuracy": 0.7175448126018468,
+    "task_state_text_temporal_video_balanced_accuracy": 0.6134554600977341,
+    "task_state_text_temporal_video_transition_recall": 0.43147208121827413,
+    "task_state_text_temporal_video_nll": 1.4524839251221457
+  },
+  "caveats": [
+    "Source-train-only grouped cross-validation; prior development exposure means it is not a blind evaluation.",
+    "NPZ arrays share a container; action arrays are decoded, but fitting and metrics index only source-train rows.",
+    "No validation or sealed-audit metrics were computed.",
+    "No GPU, checkpoint, source dataset, or existing artifact was modified."
+  ]
+}
