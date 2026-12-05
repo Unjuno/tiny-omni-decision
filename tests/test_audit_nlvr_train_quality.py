@@ -97,6 +97,10 @@ def test_audit_keeps_grouped_conflicts_and_is_deterministic(
     assert first["counts"]["rows"] == 5
     assert first["counts"]["conflicting_exact_sentence_and_canonical_scene_keys"] == 1
     assert first["label_conflicts"][0]["sample_ids"] == ["1-0", "1-1"]
+    position_metrics = first["position_only_baseline"]["split_metrics"]
+    assert sum(item["rows"] for item in position_metrics.values()) == 5
+    assert sum(item["correct"] for item in position_metrics.values()) == 2
+    assert first["position_only_baseline"]["rule"].startswith("predict true for original")
     assert first["label_conflicts"][0]["opposite_label_pairs"][0]["same_ordered_structured_rep"]
     assert (
         first["splits"]["sample_assignment"]["1-0"] == first["splits"]["sample_assignment"]["1-1"]

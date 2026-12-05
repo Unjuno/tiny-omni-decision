@@ -135,6 +135,7 @@ def audit(train_json: Path, train_tree: Path, *, seed: int = 17) -> dict[str, An
     ordered_scene_by_row: dict[str, str] = {}
     image_oids_by_row: dict[str, tuple[str, ...]] = {}
     labels_by_row: dict[str, str] = {}
+    original_positions_by_row: dict[str, int] = {}
     validator_ids: set[str] = set()
     validator_counts: Counter[int] = Counter()
     key_labels: dict[tuple[str, str], set[str]] = defaultdict(set)
@@ -152,8 +153,12 @@ def audit(train_json: Path, train_tree: Path, *, seed: int = 17) -> dict[str, An
         if len(pieces) != 2 or not all(piece.isdigit() for piece in pieces):
             raise ValueError(f"unexpected NLVR v1 identifier: {identifier}")
         parent_id = pieces[0]
+        original_position = int(pieces[1])
+        if original_position not in range(4):
+            raise ValueError(f"unexpected original presentation position: {identifier}")
         parent_ids.add(parent_id)
         parent_by_row[identifier] = parent_id
+        original_positions_by_row[identifier] = original_position
 
         sentence = row.get("sentence")
         label = str(row.get("label", "")).casefold()
@@ -292,6 +297,29 @@ def audit(train_json: Path, train_tree: Path, *, seed: int = 17) -> dict[str, An
         row_id: split_by_parent[parent_by_row[row_id]]
         for row_id in sorted(row_ids, key=lambda value: tuple(map(int, value.split("-"))))
     }
+    # The publisher's writing prompt asked for statements true of A/B and
+    # false of C/D. Validation subsequently assigned the released label, so
+    # this position-only rule is a metadata shortcut baseline, not truth.
+    position_shortcut: dict[str, Any] = {}
+    for split_name in ("train", "development"):
+        selected_ids = [
+            row_id for row_id in row_ids
+            if split_by_parent[parent_by_row[row_id]] == split_name
+        ]
+        confusion: dict[str, dict[str, int]] = {
+            "predicted_true": {"true": 0, "false": 0},
+            "predicted_false": {"true": 0, "false": 0},
+        }
+        for row_id in selected_ids:
+            predicted = "true" if original_positions_by_row[row_id] < 2 else "false"
+            confusion[f"predicted_{predicted}"][labels_by_row[row_id]] += 1
+        correct = confusion["predicted_true"]["true"] + confusion["predicted_false"]["false"]
+        position_shortcut[split_name] = {
+            "rows": len(selected_ids),
+            "correct": correct,
+            "accuracy": correct / len(selected_ids) if selected_ids else None,
+            "confusion_predicted_by_observed_final_label": confusion,
+        }
     split_values = {"train", "development"}
 
     def cross_split_overlap(values_by_row: dict[str, Any]) -> int:
@@ -426,6 +454,17 @@ def audit(train_json: Path, train_tree: Path, *, seed: int = 17) -> dict[str, An
             "sample_assignment_sha256": split_hash,
         },
         "label_conflicts": conflicts,
+        "position_only_baseline": {
+            "rule": (
+                "predict true for original presentation positions A/B (m=0/1), "
+                "false for C/D (m=2/3)"
+            ),
+            "interpretation": (
+                "metadata-only agreement with the later final label; not an estimate "
+                "of label error or model quality"
+            ),
+            "split_metrics": position_shortcut,
+        },
     }
 
 
