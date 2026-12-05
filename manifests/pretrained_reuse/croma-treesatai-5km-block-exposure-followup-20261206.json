@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "audit_id": "r1-croma-treesatai-5km-block-exposure-followup-20261206",
+  "status": "SCREENED_NOT_ADMITTED_FOR_FIT",
+  "source_commit": "248f5112249fca393a3e51dbca20c7cea4adc820",
+  "inputs": {
+    "treesatai_train_filenames_sha256": "6c4db86a1a30498b3f59681e1fdb2a2a5c0c57e974434ff8a1bc7010ef3d1501",
+    "treesatai_train_geojson_zip_sha256": "c73d6143a2e635fb673924aea7015260c8ee00c5864da7a5a6702392f5c5d4d9",
+    "ssl4eo_center_coordinates_sha256": "e9e5e5d3d7ba977efbc19785cb5362aee412d9c66a3864ef0fae524c5d1a94f5",
+    "ssl4eo_source_commit": "74edfa584208e65a209c6f56e46fbc230f82ecd1",
+    "croma_checkpoint_sha256": "0238d814b53108f3574bf1ea240e38a0a6edd46173816d9a6962070561893b63"
+  },
+  "method": {
+    "source_crs": "EPSG:25832",
+    "pretraining_patch_meters": 2640,
+    "row_exposure_rule": "possible if an SSL4EO center is within plus/minus 1320 m on both projected axes",
+    "grouping": "TreeSatAI source and 5 km projected x/y cell; exclude a group if any row is possibly exposed",
+    "scope": "TreeSatAI publisher TRAIN filename identities and TRAIN point geometries plus SSL4EO public center-coordinate metadata only",
+    "script_sha256": "8845960d3f6d589d129cdf85791b61b861e7eb55d89bce79e758fdeba3198aa7",
+    "result_sha256": "9d67c1972a0db7e3f2d651ce8966f0b11740d97507b75a335aaf8225d6473411",
+    "external_attempt_dir": "D:\\CodexArtifacts\\pretrained-reuse-r1-croma-20261206-attempt01"
+  },
+  "counts": {
+    "train_rows": 45337,
+    "possible_exposure_rows": 4340,
+    "possible_exposure_fraction": 0.0957047,
+    "source_cells_total": 1283,
+    "source_cells_with_any_possible_exposure": 323,
+    "clean_cell_train_rows": 31802,
+    "clean_cell_train_fraction": 0.7015,
+    "by_source": {
+      "BI": {
+        "rows": 7223,
+        "possible_exposure_rows": 719,
+        "possible_exposure_fraction": 0.09954312612487885,
+        "groups_total": 384,
+        "groups_with_possible_exposure": 86,
+        "groups_without_possible_exposure": 298,
+        "rows_in_groups_without_possible_exposure": 5372,
+        "species_labels_retained": 19,
+        "species_with_fewer_than_20_clean_groups": 5
+      },
+      "WEFL": {
+        "rows": 38114,
+        "possible_exposure_rows": 3621,
+        "possible_exposure_fraction": 0.09500446030330062,
+        "groups_total": 899,
+        "groups_with_possible_exposure": 237,
+        "groups_without_possible_exposure": 662,
+        "rows_in_groups_without_possible_exposure": 26430,
+        "species_labels_retained": 20,
+        "species_with_fewer_than_20_clean_groups": 1
+      }
+    }
+  },
+  "limitations": [
+    "Geographic proximity is a possible pretraining-exposure signal, not proof of identical imagery, acquisition, date, or leakage.",
+    "This direct UTM screen flags 4,340 rows versus 4,349 in the earlier local-equidistant screen; the nine-row discrepancy is unreconciled because projection paths differ.",
+    "Five-kilometer grid cells are not verified independent stands, sites, or acquisitions.",
+    "Underlying aerial-image rights and exact TreeSatAI-to-SSL4EO source tile/time lineage remain unresolved.",
+    "The shared GeoJSON archive was scanned only for raw split markers; non-TRAIN feature properties were not decoded. No labels archive, test filename list, media, model evaluation, fitting, GPU, or sealed audit was accessed."
+  ],
+  "decision": {
+    "admit_for_fitting_or_quality_selection": false,
+    "reason": "A sizeable clean-by-proximity candidate subset remains, but dataset rights, acquisition lineage, and independent site/stand grouping are unresolved.",
+    "training_performed": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R1_CROMA_TREESATAI_5KM_BLOCK_EXPOSURE_FOLLOWUP_20261206.md"
+}
