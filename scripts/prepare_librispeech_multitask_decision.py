@@ -9,8 +9,6 @@ import random
 from pathlib import Path
 from typing import Any
 
-import av
-
 from tiny_omni_decision.audio_hard_negatives import (
     TranscriptRecord,
     find_hard_distractors,
@@ -67,6 +65,13 @@ def _archive_hashes(path: Path) -> dict[str, str]:
 
 
 def load_train_rows(root: Path, cmudict_path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    try:
+        import av
+    except ImportError as error:
+        raise RuntimeError(
+            "PyAV is required to inspect LibriSpeech audio; install the project's ml extra"
+        ) from error
+
     corpus = root / "LibriSpeech" / SPLIT_NAME
     if not corpus.is_dir():
         raise FileNotFoundError(f"expected extracted split at {corpus}")

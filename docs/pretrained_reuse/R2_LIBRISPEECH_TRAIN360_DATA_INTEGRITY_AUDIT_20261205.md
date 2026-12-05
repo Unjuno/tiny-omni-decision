@@ -57,4 +57,4 @@ Do not tune or re-evaluate against this validation set to resolve the issue. For
 
 ## Validation
 
-The audit and future-provenance code are covered by `tests/test_audit_librispeech_train360_data_integrity.py`. On 2026-12-05, the focused suite passed (8 tests) and Ruff passed. No changes were made to the frozen corpus, original run, checkpoints, legacy worktrees, or sealed audit.
+The audit and future-provenance code are covered by `tests/test_audit_librispeech_train360_data_integrity.py`. On 2026-12-05, the focused suite passed (8 tests), the full CPU-forced repository suite passed (2,978 passed, 11 skipped), and `ruff check .` passed. A simulated missing-PyAV import check passed after moving the optional PyAV import into the audio-inspection function; a fresh GitHub Actions run for that correction is pending. No changes were made to the frozen corpus, original run, checkpoints, legacy worktrees, or sealed audit.
