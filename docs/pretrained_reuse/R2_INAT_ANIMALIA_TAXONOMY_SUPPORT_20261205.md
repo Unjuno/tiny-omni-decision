@@ -72,11 +72,16 @@ task semantics; it does not create new independent recordings.
 
 ## Data-quality gates still open
 
-1. **Historical exposure:** the source screen explicitly reports scanning zero
-   JSONL files and says its local identity inventory is incomplete. Zero known
-   overlap is therefore not a complete exposure check. Do not fit or select a
-   model until this is reconciled against the project's complete media and
-   feature-use inventory.
+1. **Historical exposure:** a follow-up audit of the prior train/validation
+   media manifests found **21 overlapping observation IDs and 15 overlapping
+   photo IDs** among the candidate's 3,610 records. The audit indexed 3,868
+   known observation IDs and 3,868 photo IDs across nine manifest files; older
+   manifests contain no sound IDs, so audio exposure remains unknown. This
+   confirms that the candidate is not untouched. The original Dec 4 metadata
+   screen reported scanning zero JSONL files; its recorded 5,291 post-filter
+   rows therefore cannot be treated as a historical non-exposure guarantee.
+   Do not fit or select a model from this candidate. A future candidate needs
+   to be generated against a complete, hash-bound historical identity index.
 2. **Paired-label observability:** CC0 license fields are metadata claims from
    the API. Actual file hashes, decode success, and a blinded paired
    photo/audio correspondence review have not been performed.
@@ -105,6 +110,30 @@ screen does not justify selecting a class subset or starting a fit.
 - `python -m pytest -q tests/test_audit_inat_taxonomic_support.py`: 2 passed.
 - The source media and existing eight-taxon iNaturalist artifacts were not
   changed. No training, evaluation, or new media acquisition occurred.
+
+## Follow-up historical media-ID overlap audit (2026-12-05)
+
+The screen's reported zero-file scan was not evidence of zero exposure. A
+read-only audit compared the frozen candidate IDs to the existing train and
+validation media manifests under `C:\CodexArtifacts\inat*` and
+`D:\CodexArtifacts\inat*`. It read only observation/photo/sound identity
+fields, not model predictions or labels. Across nine eligible manifests there
+were 3,868 unique observation IDs and 3,868 unique photo IDs; the candidate
+intersected these at 21 and 15 IDs respectively. The 21 observation overlaps
+were split across 16 candidate train rows and five candidate validation rows;
+photo overlaps were 11 and four. No prior audio ID inventory was present, so
+zero measured sound overlap must not be read as evidence of no audio reuse.
+
+The audit implementation and two regression tests are in
+[`audit_inat_media_manifest_overlap.py`](../../scripts/pretrained_reuse/audit_inat_media_manifest_overlap.py)
+and [`test_audit_inat_media_manifest_overlap.py`](../../tests/test_audit_inat_media_manifest_overlap.py).
+Its hash-bound external result is
+`C:\CodexArtifacts\inat-animalia-known-media-overlap-audit-20261205-attempt01\overlap-summary.json`
+(SHA-256 `03765d39ba6e7b453fdc43beada057c6c3696c38dfed996cb7273b64994d20a9`).
+This audit only covers the listed local media manifests. It is not a complete
+historical feature-use inventory or a global exposure audit. The candidate,
+legacy artifacts, and source summary were left unchanged; this candidate stays
+not admitted for fitting or quality selection.
 
 Machine-readable repository receipt:
 [inat-animalia-taxonomy-support-20261205.json](../../manifests/pretrained_reuse/inat-animalia-taxonomy-support-20261205.json).
