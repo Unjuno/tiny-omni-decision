@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 import pytest
 
 
@@ -74,3 +76,55 @@ def test_language_receipt_fails_closed_when_coverage_or_integrity_changes(field,
     receipt[field] = value
     with pytest.raises(ValueError):
         module().validate_language_receipt(receipt, 'PASS_NATIVE_LANGUAGE_CACHE', 'cache')
+
+
+def test_complete_native_audio_feature_cache_and_replay_are_admitted():
+    audit = module()
+    corpus = dict(status='PASS_NATIVE_AUDIO_CORPUS', completed=7410,
+                  cross_split_decoded_pcm_overlap=0)
+    common = dict(completed_examples=7410, expected_examples=7410,
+                  max_replay_abs=0.0, counts=deepcopy(audit.EXPECTED_AUDIO_COUNTS),
+                  optimizer_updates=0, quality_evaluation=False,
+                  sealed_audit_loaded=False, cloud_cost=0,
+                  frozen_before={'speech': 'same', 'event': 'same'},
+                  frozen_after={'speech': 'same', 'event': 'same'},
+                  dtype='float32', attention='eager', batch_size=1,
+                  versions={'torch': 'pinned'})
+    cache = {**common, 'status': 'PASS_NATIVE_AUDIO_CACHE', 'phase': 'cache',
+             'profile_matches': 2, 'example_order_sha256': 'order'}
+    replay = {**common, 'status': 'PASS_NATIVE_AUDIO_REPLAY', 'phase': 'replay',
+              'profile_matches': 0, 'example_order_sha256': 'order',
+              'reference': {'sha256':
+                  '02029f2935587f36b8a8deab1aa82e974b0e9d1582d074d2fede15f25ba87ae4'}}
+    audit.validate_native_audio_receipts(corpus, cache, replay)
+
+
+@pytest.mark.parametrize('change', ['split_overlap', 'missing_class_coverage',
+                                    'replay_delta', 'different_order'])
+def test_native_audio_receipts_reject_data_integrity_changes(change):
+    audit = module()
+    corpus = dict(status='PASS_NATIVE_AUDIO_CORPUS', completed=7410,
+                  cross_split_decoded_pcm_overlap=0)
+    common = dict(completed_examples=7410, expected_examples=7410,
+                  max_replay_abs=0.0, counts=deepcopy(audit.EXPECTED_AUDIO_COUNTS),
+                  optimizer_updates=0, quality_evaluation=False,
+                  sealed_audit_loaded=False, cloud_cost=0,
+                  frozen_before={'speech': 'same'}, frozen_after={'speech': 'same'},
+                  dtype='float32', attention='eager', batch_size=1,
+                  versions={'torch': 'pinned'})
+    cache = {**common, 'status': 'PASS_NATIVE_AUDIO_CACHE', 'phase': 'cache',
+             'profile_matches': 2, 'example_order_sha256': 'order'}
+    replay = {**common, 'status': 'PASS_NATIVE_AUDIO_REPLAY', 'phase': 'replay',
+              'profile_matches': 0, 'example_order_sha256': 'order',
+              'reference': {'sha256':
+                  '02029f2935587f36b8a8deab1aa82e974b0e9d1582d074d2fede15f25ba87ae4'}}
+    if change == 'split_overlap':
+        corpus['cross_split_decoded_pcm_overlap'] = 1
+    elif change == 'missing_class_coverage':
+        cache['counts']['train']['starss']['examples'] -= 1
+    elif change == 'replay_delta':
+        replay['max_replay_abs'] = 1e-7
+    else:
+        replay['example_order_sha256'] = 'different-order'
+    with pytest.raises(ValueError):
+        audit.validate_native_audio_receipts(corpus, cache, replay)

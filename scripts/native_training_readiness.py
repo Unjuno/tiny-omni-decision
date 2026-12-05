@@ -22,6 +22,20 @@ TEXT = {
     "validation": ["validation", "old_validation", "legacy_validation"],
 }
 FIELDS = ("color", "texture", "count", "shape")
+EXPECTED_AUDIO_COUNTS = {
+    "train": {
+        "lombard": {"examples": 4080, "assets": 4080, "groups": 36,
+                    "speech_tokens": 510484, "physical_seconds": 10189.439999999995},
+        "starss": {"examples": 1955, "assets": 49, "groups": 6,
+                   "speech_tokens": 488750, "physical_seconds": 9775.0},
+    },
+    "validation": {
+        "lombard": {"examples": 889, "assets": 889, "groups": 9,
+                    "speech_tokens": 114630, "physical_seconds": 2288.1800000000003},
+        "starss": {"examples": 486, "assets": 21, "groups": 2,
+                   "speech_tokens": 121500, "physical_seconds": 2430.0},
+    },
+}
 
 
 def state_key(value):
@@ -69,6 +83,34 @@ def validate_language_receipt(receipt, expected_status, expected_phase):
             or receipt["unique_queries"] != 22328 or receipt["long_states"] != 38
             or receipt["max_replay_abs"] != 0.0):
         raise ValueError("native language receipt coverage or replay check changed")
+
+
+def validate_native_audio_receipts(corpus, cache, replay):
+    if (corpus["status"] != "PASS_NATIVE_AUDIO_CORPUS" or corpus["completed"] != 7410
+            or corpus["cross_split_decoded_pcm_overlap"] != 0):
+        raise ValueError("native audio corpus identity/split audit changed")
+    if (cache["status"] != "PASS_NATIVE_AUDIO_CACHE" or cache["phase"] != "cache"
+            or cache["completed_examples"] != 7410 or cache["expected_examples"] != 7410
+            or cache["max_replay_abs"] != 0.0 or cache["profile_matches"] != 2
+            or cache["counts"] != EXPECTED_AUDIO_COUNTS):
+        raise ValueError("native audio cache is incomplete or differs from its fixed coverage")
+    if (replay["status"] != "PASS_NATIVE_AUDIO_REPLAY" or replay["phase"] != "replay"
+            or replay["completed_examples"] != 7410 or replay["expected_examples"] != 7410
+            or replay["max_replay_abs"] != 0.0 or replay["profile_matches"] != 0
+            or replay["counts"] != EXPECTED_AUDIO_COUNTS
+            or replay["example_order_sha256"] != cache["example_order_sha256"]
+            or replay["reference"]["sha256"] !=
+            "02029f2935587f36b8a8deab1aa82e974b0e9d1582d074d2fede15f25ba87ae4"):
+        raise ValueError("native audio full replay does not match its immutable cache")
+    for receipt in (cache, replay):
+        if (receipt["optimizer_updates"] != 0 or receipt["quality_evaluation"]
+                or receipt["sealed_audit_loaded"] or receipt["cloud_cost"] != 0
+                or receipt["frozen_before"] != receipt["frozen_after"]
+                or receipt["dtype"] != "float32" or receipt["attention"] != "eager"
+                or receipt["batch_size"] != 1):
+            raise ValueError("native audio feature receipt changed runtime or scope")
+    if cache["versions"] != replay["versions"]:
+        raise ValueError("native audio cache/replay runtime versions differ")
 
 
 def main():
@@ -140,6 +182,29 @@ def main():
         ROOT / "native-language-replay-01/result.json",
         "6ff0d20d0776e53a17730509c49e3bf7b187245ec97e4361fcf19833e8b590da",
         "PASS_NATIVE_LANGUAGE_REPLAY", "replay")
+    audio_corpus_path = ROOT / "native-audio-corpus-audit-01/result.json"
+    audio_cache_path = ROOT / "native-audio-cache-01/result.json"
+    audio_replay_path = ROOT / "native-audio-cache-replay-01/result.json"
+    audio_corpus = read(audio_corpus_path)
+    audio_cache = read(audio_cache_path)
+    audio_replay = read(audio_replay_path)
+    for path, expected in (
+        (audio_corpus_path, "5a289f858b0db764b03b93fe1a6dd6f9ac95ff1ba4df07b8715fccfc9af48784"),
+        (audio_cache_path, "02029f2935587f36b8a8deab1aa82e974b0e9d1582d074d2fede15f25ba87ae4"),
+        (audio_replay_path, "dca50582dbc52f3ef32bbfd834da047c69f089297c5d8fad549048214a776b08"),
+    ):
+        if pins[str(path)] != expected:
+            raise ValueError("native audio receipt hash mismatch")
+    validate_native_audio_receipts(audio_corpus, audio_cache, audio_replay)
+    native_audio_artifacts = {}
+    for directory, receipt in ((audio_corpus_path.parent, audio_corpus),
+                               (audio_cache_path.parent, audio_cache),
+                               (audio_replay_path.parent, audio_replay)):
+        for relative_path, expected in receipt["artifact_hashes"].items():
+            artifact = directory / relative_path
+            if sha(pin(artifact)) != expected:
+                raise ValueError("native audio receipt artifact hash mismatch")
+            native_audio_artifacts[str(artifact)] = expected
     image_records = read(ROOT / "videoprism-spatial-image-cache-01/records.json")
     for split, file in [("train", "clevr4-full-coverage-seed17/train-labels.jsonl"),
                         ("validation", "clevr4-sample-seed17-1024-512/val-labels.jsonl")]:
@@ -168,6 +233,19 @@ def main():
     if pins[str(bank)] != speech_report["feature_hashes"]["tokens.npy"]:
         raise ValueError("speech cache hash mismatch")
     row = next(r for r in speech_report["rows"] if r["source_id"] == "s11_l_bbab2n")
+    native_report = read(native / "result.json")
+    if (native_report["status"] != "PASS_NATIVE_CANDIDATE_INTEGRATION"
+            or native_report["model_updates"] != 0
+            or native_report["sealed_audit_loaded"]
+            or native_report["quality_evaluation"]):
+        raise ValueError("native smoke is not an immutable feature-only comparison")
+    for name in ("image-tokens.npy", "speech-tokens.npy"):
+        if pins[str(native / name)] != native_report["artifact_hashes"][name]:
+            raise ValueError("native smoke feature hash mismatch")
+    native_audio = native_report["input_config"]["native_inputs"]
+    if (native_audio["source_id"] != row["source_id"]
+            or native_audio["audio_sha256"] != row["input_sha256"]):
+        raise ValueError("legacy/native speech feature comparison is not the same audio asset")
     pin(native / "speech-tokens.npy")
     speech_delta = float(np.max(np.abs(np.load(bank, mmap_mode="r")
         [row["offset"]:row["offset"] + row["tokens"]]
@@ -199,12 +277,24 @@ def main():
         image_media_hash_overlap=image_overlap, image_native_max_abs=image_delta,
         speech_native_max_abs=speech_delta, fresh_parity_scope="one existing TRAIN input per kind",
         language_feature_bank=dict(cache=language_cache, replay=language_replay),
+        native_audio_features=dict(corpus_receipt_sha256=pins[str(audio_corpus_path)],
+            cache_receipt_sha256=pins[str(audio_cache_path)],
+            replay_receipt_sha256=pins[str(audio_replay_path)],
+            verified_output_hashes=native_audio_artifacts,
+            examples=audio_cache["completed_examples"],
+            cross_split_decoded_pcm_overlap=audio_corpus["cross_split_decoded_pcm_overlap"],
+            exact_replay_max_abs=audio_replay["max_replay_abs"],
+            profile_matches=audio_cache["profile_matches"], counts=audio_cache["counts"],
+            versions=audio_cache["versions"]),
+        legacy_speech_comparison=dict(source_id=row["source_id"],
+            input_sha256=row["input_sha256"], max_abs=speech_delta,
+            historical_tolerance=1e-4,
+            within_historical_tolerance=speech_delta <= 1e-4,
+            scope="one same-asset comparison; legacy encoder runtime version unavailable"),
         video_cache=dict(counts=video["counts"], completed=456,
                          total_token_file_bytes=video["total_token_file_bytes"]),
         missing_before_fit=["bind the verified text-only language query/candidate bank to the"
                             " multimodal question sets",
-            "unified speech/event feature profile; current speech cache is not exact eager parity",
-            "complementary audio features: speech for event clips, event features for speech clips",
             "joint task contract and eight-frame native paired-video coverage",
             "common sampler/budget/selector/retention and source-held-out evaluation contract"],
         calibration_labels_or_feature_slices_loaded=False,

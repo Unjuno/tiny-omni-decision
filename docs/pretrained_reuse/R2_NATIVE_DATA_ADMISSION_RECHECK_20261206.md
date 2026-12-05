@@ -23,11 +23,6 @@ is still open.
 
 ## Data gates that remain open
 
-- **Audio profile consistency:** the existing speech cache differs from one
-  eager native training-path sample by max absolute `4.9591064453125e-5`.
-  The cause and acceptable numerical tolerance are not established. Speech and
-  environmental audio are separate feature paths; complementary coverage and a
-  common, validated input contract are missing.
 - **Task/data binding:** multimodal query and option sets are not yet all bound
   to verified text features, and a shared source-held-out task, sampling,
   budget, selection, and retention contract has not been frozen.
@@ -40,6 +35,16 @@ is still open.
 - **Quality interpretation:** prior temporal condition-pair accuracy was 0/127;
   existing development cohorts have been observed and are not blind evidence.
 
+The canonical native audio path is complete: its frozen speech and event
+features cover all 7,410 audited train/validation examples, with zero exact
+decoded-PCM overlap across splits and zero maximum difference in a full
+independent replay. Both feature families are present for the speech and
+environmental-audio cohorts. The older Lombard speech-only bank differs from a
+same-asset native smoke by `4.9591064453125e-5`, below the historical `1e-4`
+cross-runtime tolerance. The old runner's library versions are unavailable, so
+the exact numerical cause is unknown; this does not invalidate the versioned
+canonical cache, whose independent replay is exact.
+
 Snapshot Serengeti is image-only and its target cross-file checks are metadata
 consistency, not expert-label validation or model accuracy. It cannot validate
 audio/video fusion, action feedback, or future-state prediction. Its species
@@ -49,12 +54,13 @@ overlap checks.
 
 ## Decision
 
-**Do not start the shared multimodal fit yet.** First resolve or explicitly
-bound the audio parity/profile issue and finish the data-to-task contract with
-grouped, source-held-out splits and modality ablations. Keep the completed text,
-image, and video artifacts unchanged. Any subsequent architecture comparison
-must use the same admitted examples and labels, so a branch/head/loss result is
-not confounded with a data change.
+**Do not start the shared multimodal fit yet.** Audio feature extraction and
+replay are complete; the remaining gate is to finish the data-to-task contract
+with grouped, source-held-out splits, resolve missing class coverage, and bind
+the text and video inputs to fixed joint tasks with modality ablations. Keep
+the completed text, image, audio, and video artifacts unchanged. Any subsequent
+architecture comparison must use the same admitted examples and labels, so a
+branch/head/loss result is not confounded with a data change.
 
 No model was loaded and no optimizer update, quality evaluation, sealed-audit
 read, corpus modification, GPU training, or paid compute occurred in this
@@ -71,6 +77,11 @@ recheck.
   media-identity leakage evidence. Image media SHA overlap was zero. The
   eight-frame video cache has 256 train and 200 validation scenes (456 total,
   2,868,962,304 token-file bytes).
+- The original attempt-03 audit exposed that the readiness script did not
+  validate the already-complete audio cache. Its one legacy-bank comparison
+  was consequently reported as an open blocker even though it was within the
+  documented tolerance. Attempt-04 adds pinned receipt, coverage, split,
+  artifact-hash, and full-replay checks before considering audio admitted.
 - The initial attempt in the new uv-created environment stopped before reading
   data because NumPy was absent. It did not alter source artifacts. Reusing the
   already-installed machine Python succeeded; the empty attempt-02 directory
