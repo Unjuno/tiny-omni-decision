@@ -1,0 +1,61 @@
+{
+  "format": "inat_blind_pair_review_renderer_v1",
+  "review_status": "PREPARED_NOT_REVIEWED",
+  "fit_admission_status": "NOT_ADMITTED",
+  "blind_pairs": 27,
+  "source_archive_path": "C:\\CodexArtifacts\\inat-paired-review-train-only-20261205-attempt01\\blind-review-package-sanitized-attempt02.zip",
+  "source_archive_sha256": "edbfee1a783d64e87b3a92e494384495668d82fc634a3df345ce348f7fe9c402",
+  "public_media_manifest_sha256": "a9921337121b336ea72a798a31b51049a8782e5d51805888414ade88e33e936b",
+  "rendered_output_directory": "D:\\CodexArtifacts\\inat-paired-review-rendered-20261205-attempt03\\blind-review-package-sanitized-attempt02",
+  "review_pages": [
+    {
+      "path": "reviewer-1.html",
+      "sha256": "07964aa25e0c6e22e231c251f47441f01550cef10aae8336a5eed7c3ae5fd702",
+      "bytes": 11359,
+      "csv_output": "reviewer-1-completed.csv"
+    },
+    {
+      "path": "reviewer-2.html",
+      "sha256": "1214ea51a47ffbb643aebec4f75003a7dc3aed5b961a512ed38d766622a1620d",
+      "bytes": 11359,
+      "csv_output": "reviewer-2-completed.csv"
+    }
+  ],
+  "superseded_render_attempts": [
+    {
+      "output_directory": "D:\\CodexArtifacts\\inat-paired-review-rendered-20261205-attempt01",
+      "status": "SUPERSEDED_DO_NOT_USE",
+      "reason": "A reset action did not clear previously entered browser state; corrected before review distribution."
+    },
+    {
+      "output_directory": "D:\\CodexArtifacts\\inat-paired-review-rendered-20261205-attempt02",
+      "status": "SUPERSEDED_DO_NOT_USE",
+      "reason": "The reset action could fail in browsers that deny local storage; corrected before review distribution."
+    }
+  ],
+  "review_sequence": [
+    "all image-only guesses first",
+    "all audio-only guesses second",
+    "paired image-audio plausibility and confidence third"
+  ],
+  "package_validation": {
+    "status": "PASS",
+    "blind_pairs": 27,
+    "media_files": 54,
+    "audio_files_fully_decoded": 27,
+    "image_files_fully_decoded": 27,
+    "total_media_bytes": 30940920,
+    "media_manifest_sha256": "a9921337121b336ea72a798a31b51049a8782e5d51805888414ade88e33e936b"
+  },
+  "javascript_syntax_check": "node --check passed for both pages",
+  "external_requests": 0,
+  "restricted_key_accessed": false,
+  "source_labels_or_ids_included": false,
+  "original_archive_modified": false,
+  "model_training_or_evaluation_performed": false,
+  "tests": {
+    "targeted_pytest": "3 passed",
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  }
+}

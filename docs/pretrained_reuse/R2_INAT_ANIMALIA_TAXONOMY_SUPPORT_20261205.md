@@ -246,3 +246,43 @@ decodable assets, and the same public media-manifest hash recorded above.
 
 Machine-readable repository receipt:
 [inat-animalia-taxonomy-support-20261205.json](../../manifests/pretrained_reuse/inat-animalia-taxonomy-support-20261205.json).
+
+## Offline staged review pages (2026-12-05)
+
+To make the unresolved label-quality check practical without revealing labels,
+an offline renderer now creates separate pages for the two blinded reviewers.
+Each page shows **all photos first**, locks those guesses before revealing
+audio, then shows paired photo/audio only for the correspondence judgment. It
+exports the existing scorer's CSV schema and makes no external requests. Each
+reviewer should use a separate browser profile or device and must not compare
+responses before both sheets are finalized. Browser-local autosave is scoped
+to the reviewer number and public-manifest hash; the scorer remains the
+integrity gate for completed files.
+
+The original archive was not modified. Its SHA-256 still matches
+`edbfee1a783d64e87b3a92e494384495668d82fc634a3df345ce348f7fe9c402`. The
+rendered pages and extracted copy are outside Git at
+`D:\CodexArtifacts\inat-paired-review-rendered-20261205-attempt03\blind-review-package-sanitized-attempt02\reviewer-1.html`
+and `reviewer-2.html`. The first rendered attempt is retained but superseded
+because its reset action did not clear prior in-browser answers; it was not
+distributed for review. Attempt 02 was also superseded after hardening reset
+when browser storage is unavailable. The latest pages handle both cases.
+Page hashes, public-manifest hash, source archive hash, and the non-admission
+status are recorded in
+[`inat-paired-blind-review-renderer-20261205.json`](../../manifests/pretrained_reuse/inat-paired-blind-review-renderer-20261205.json).
+The sanitized package validator passed after extraction, including byte hashes
+and full decode of all 27 audio assets and 27 images. Both generated inline
+JavaScript blocks passed `node --check`. The renderer validates the package
+before writing and refuses to overwrite either page. Three new CPU tests
+passed; Ruff and `git diff --check` passed. This only lowers review friction:
+no reviewer judgments have been
+submitted, the packet is still not admitted for training or quality selection,
+and no model was trained or evaluated.
+
+Reproduce the pages from the already extracted public packet:
+
+```powershell
+python scripts/pretrained_reuse/render_inat_blind_pair_review_html.py `
+  --package-dir D:\CodexArtifacts\inat-paired-review-rendered-20261205-attempt03\blind-review-package-sanitized-attempt02 `
+  --output D:\CodexArtifacts\inat-paired-review-rendered-20261205-attempt03\render-receipt.json
+```
