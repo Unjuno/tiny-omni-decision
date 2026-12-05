@@ -33,6 +33,33 @@ a modest label-correlated text shortcut. It does not explain the much higher
 accuracy of the task-adapted audio model by itself, and it does not establish
 whether that model uses audio; a matched text-only control is still needed.
 
+An adjacent frozen **exact-word-count** candidate set provides a useful data
+construction control. It contains 13,902 train rows (13,877 exact-word-count,
+25 explicitly flagged legacy fallbacks) and 3,467 validation rows (3,444 exact,
+23 fallbacks). On that set, target-position and simple word-count rules stay
+near four-choice chance (25.00% for median word count); median non-space
+character length reaches 27.91%. The source audit reports zero cross-split
+sample-ID, audio-asset, speaker, chapter, normalized target-text, all-option
+text, or exact donor-ID overlap. The design therefore removes the exact
+word-count shortcut and passes these recorded split checks.
+
+There is a separate effective-support concern: the frozen donor graph has 52
+connected components in train and 48 in validation, while 3,465/3,467
+validation rows reuse at least one distractor donor and the most reused donor
+appears 28 times. The largest validation component has 156 rows. These graph
+components are a conservative dependence proxy, not a proof that there are
+exactly 48 independent statistical units; they do show that row count alone
+overstates the evidence available for uncertainty estimates. A future
+selection cohort should cap or structurally group donor reuse before fitting,
+and compute uncertainty at the frozen donor-component level as well as the
+speaker level.
+
+The adjacent Path A fit selected on this same exposed validation set reports
+87.54% Accuracy / 0.3797 NLL on the exact-word-count condition. This is
+selection-exposed development evidence only. It does not validate the
+independence of the donor graph, establish audio necessity, or qualify as
+general audio quality.
+
 ## Existing fixed-model context
 
 The saved model-evaluation reports on these same exposed IDs show why the
@@ -64,6 +91,9 @@ task-specific development diagnostics only.
   manifest. Neither corpus file is included in Git.
 - No confidence interval was computed for the exploratory length-only rules;
   they were not used to choose or alter the task or model.
+- Exact-word-count generation, leakage, heuristic, and donor-connectivity
+  receipts are included in the machine-readable manifest. No media or model
+  was loaded for those audits.
 - `dev-other` is exposed and must not be retuned or relabeled as a new blind
   set. Future data should freeze negative-generation and length-matching rules
   on train-only material, then use a fresh independently grouped validation

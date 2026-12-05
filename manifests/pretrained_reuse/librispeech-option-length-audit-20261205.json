@@ -50,6 +50,56 @@
     "path_a_baseline_report_sha256": "7431090741258f7fb4bd1ab212f0c08afbbf8e76504ecb46ccb46d1777b6be59",
     "task_adapted_report_sha256": "517de139e2107ffde1fe2edfada87e707a5b8d8078fbb2d3319e02229a8018ab"
   },
+  "adjacent_exact_wordcount_dataset_audit": {
+    "candidate_generation_report_sha256": "caaa3431645a616e20416e17ad5023f6fa7e1fb3a223e5b9969b16ae841cdbd1",
+    "text_shortcut_report_sha256": "2e733ce673be026d25adc3ac06c82fc853b2b1e7c78c3af35dba0cb8cff274a7",
+    "donor_dependence_report_sha256": "74d5b80ce464555b47dd2fc2b67c9d2c5dbe2517f13fd76e41b2908f00f77ef4",
+    "split_overlap_report_sha256": "18c4561ed05952fd1d1e65490c50a2cd6f9be855b531692293daab06dd5d0fbd",
+    "path_a_fit_report_sha256": "f414ffff78b6877ef481aeda600247551839576e6068a9f5ed01bfff747a43fc",
+    "train_jsonl_sha256": "e1c068a77d89f40b028954a3f5fc0bc340273a2cc1b011bd6b86d556c2a19164",
+    "validation_jsonl_sha256": "275216551a02203bc9159ebd2cc1046d7a0160203ee66c17f36ed6e6f146838c",
+    "rows": {
+      "train": 13902,
+      "validation": 3467,
+      "train_exact_wordcount": 13877,
+      "train_legacy_fallback": 25,
+      "validation_exact_wordcount": 3444,
+      "validation_legacy_fallback": 23
+    },
+    "cross_split_overlap_checks": {
+      "sample_id": 0,
+      "audio_asset": 0,
+      "speaker": 0,
+      "chapter": 0,
+      "normalized_target_text": 0,
+      "normalized_all_option_text": 0,
+      "exact_hard_donor_id": 0
+    },
+    "validation_length_only_expected_accuracy": {
+      "word_count_median": 0.2500240361503701,
+      "word_count_shortest": 0.25074512066147486,
+      "word_count_longest": 0.24920680703778483,
+      "nonspace_character_median": 0.279131814248631,
+      "four_choice_chance": 0.25
+    },
+    "within_split_donor_dependence_proxy": {
+      "train_connected_components": 52,
+      "train_largest_component_rows": 580,
+      "train_rows_with_reused_donor": 13896,
+      "train_maximum_donor_reuse": 39,
+      "validation_connected_components": 48,
+      "validation_largest_component_rows": 156,
+      "validation_rows_with_reused_donor": 3465,
+      "validation_maximum_donor_reuse": 28,
+      "interpretation": "connected components are a conservative dependence proxy, not a count of independent statistical units"
+    },
+    "selected_validation_accuracy_and_nll": {
+      "accuracy": 0.8753965964811076,
+      "nll": 0.3796532175791008,
+      "count": 3467,
+      "selection_exposed": true
+    }
+  },
   "execution": {
     "model_loaded": false,
     "training_performed": false,
@@ -61,6 +111,8 @@
     "Exploratory data diagnostic on an exposed development set.",
     "No confidence interval was computed for the length heuristics.",
     "The rule was not used for model selection or to modify the dataset.",
-    "A length heuristic does not establish whether the model uses audio."
+    "A length heuristic does not establish whether the model uses audio.",
+    "The adjacent exact-wordcount validation was used for checkpoint selection and is not a blind estimate.",
+    "Repeated donor sources create within-split dependence; component count is a conservative proxy."
   ]
 }
