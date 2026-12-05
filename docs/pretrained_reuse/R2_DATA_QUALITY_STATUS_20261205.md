@@ -16,6 +16,7 @@ sealed-audit data, or change any active acquisition.
 
 | Candidate | Data quality evidence | Current gate |
 |---|---|---|
+| NLVR v1 synthetic image + text | TRAIN-only pinned audit: 12,410 rows form 1,599 conservative leakage components, with 1,298 train / 301 development components and zero cross-split overlap on IDs, normalized sentences, structured scenes, and image Git object IDs. Eleven exact sentence+scene keys disagree on labels; no writer identity field is available. | `NOT_ADMITTED_FOR_FIT_PENDING_LABEL_PROVENANCE_REVIEW`. Narrow synthetic visual reasoning only; do not claim independent-writer or broad multimodal quality. See [train quality audit](R2_NLVR_V1_TRAIN_DATA_QUALITY_20261205.md). |
 | Clotho-AQA audio plus question | TRAIN has 3,422 examples, 856 audio assets, and 564 uploader groups; 41.8% of three-rater labels disagree 2:1. In the 59-uploader publisher-validation cohort, audio plus question was 65.98% versus 65.16% question-only Accuracy; the paired uploader bootstrap interval spans zero. The TRAIN fold audit also found that same-fold best-epoch selection biased its earlier reported OOF probability metrics. | Keep as a narrow, exposed development result. Do not treat as a strong audio-quality or population-level gate. Preserve all disagreement cases. See [label audit](R2_CLOTHO_AQA_TRAIN_LABEL_QUALITY_20261130.md), [fixed-epoch fold audit](R2_CLOTHO_FIXED_EPOCH_TRAIN_FOLD_AUDIT_20261130.md), and [publisher validation](R2_CLOTHO_AQA_PUBLISHER_VAL_RESULTS_20261126.md). |
 | BSD35K-CS audio | The full 28,590-record allowlist has only 2,096 uploader proxies after reserving blind-review IDs; 17 of 23 labels have fewer than 200 proxies, five have fewer than 30, and one class has 16 rows. Uploader is only a proxy for independence. Two independent review sheets are still blank; acquisition and media/identity closure remain incomplete. | `NOT_ADMITTED_FOR_FIT`. Completion will not lift the metadata group-support ceiling. Do not drop sparse classes. Preserve the live acquisition; after its terminal state, complete the pre-existing label and identity gates once. See [support ceiling](R2_BSD35KCS_FULL_METADATA_GROUP_SUPPORT_CEILING_20261205.md) and [label-review status](R2_BSD35KCS_LABEL_REVIEW_STATUS_20261205.md). |
 | Common Voice English | Spontaneous Speech has 1,569 train clips but only 78 dev and 62 test pseudonymous users. Scripted Speech has 94.96 GB of English audio and no per-split speaker counts in the frozen aggregate metadata. | `CANDIDATE_NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION`. Need verified group support, prompt-only controls, exact terms and storage plan before any data access. See [source screen](R2_COMMON_VOICE_AUDIO_SOURCE_SCREEN_20261205.md). |
@@ -43,7 +44,9 @@ sealed-audit data, or change any active acquisition.
 
 ## Scope
 
-No media or labels were newly acquired for this synthesis. No GPU, cloud
-compute, sealed audit, training run, checkpoint, active acquisition, or user
-worktree was changed. The existing audio acquisition remains in progress and
-its completion is not an admission decision.
+The NLVR source screen read only the pinned official TRAIN annotations and
+TRAIN image-tree metadata; no image pixels or official development/test data
+were read. No GPU, cloud compute, sealed audit, training run, checkpoint,
+active acquisition, or user worktree was changed. The existing audio
+acquisition remains in progress and its completion is not an admission
+decision.
