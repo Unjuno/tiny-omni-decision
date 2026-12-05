@@ -59,3 +59,23 @@ not confounded with a data change.
 No model was loaded and no optimizer update, quality evaluation, sealed-audit
 read, corpus modification, GPU training, or paid compute occurred in this
 recheck.
+
+## Recheck execution receipt
+
+- Source commit: `d241be4db1647f0277be8d9fc49a4f1ace3b5a32`.
+- Command: `python -m scripts.native_training_readiness --output D:\CodexArtifacts\pretrained-reuse-r2\native-training-readiness-20261206-attempt-03`.
+- Result: `PASS_READINESS_AUDIT_TRAINING_NOT_ADMITTED`, 22.516 seconds;
+  result SHA-256 `fc26bcc938b0560f70902068c0b9b3568dac52f6141a9b380a23a2286ced157e`.
+- Runtime: CPython 3.11.9, NumPy 2.4.6, Transformers 5.6.2, CPU tokenizer only.
+- The audit confirmed 317 shared text/image attribute signatures; that is not
+  media-identity leakage evidence. Image media SHA overlap was zero. The
+  eight-frame video cache has 256 train and 200 validation scenes (456 total,
+  2,868,962,304 token-file bytes).
+- The initial attempt in the new uv-created environment stopped before reading
+  data because NumPy was absent. It did not alter source artifacts. Reusing the
+  already-installed machine Python succeeded; the empty attempt-02 directory
+  is preserved, and the successful attempt used a new attempt-03 directory.
+
+The machine Python version differs from the historical readiness run; this is
+an integrity/readiness audit, not a model result. The receipt records the exact
+runtime and source pins. No dependency was installed or upgraded for the run.
