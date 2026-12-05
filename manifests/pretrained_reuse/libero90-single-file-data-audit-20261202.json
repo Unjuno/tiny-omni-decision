@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "audit_id": "libero90-single-file-data-audit-20261202",
+  "date": "2026-12-02",
+  "decision": "NOT_ADMITTED_NARROW_ACTION_FUTURE_STATE_LEAD_ONLY",
+  "dataset": {
+    "repository": "yifengzhu-hf/LIBERO-datasets",
+    "revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+    "official_repository": "Lifelong-Robot-Learning/LIBERO",
+    "official_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "subset": "libero_90",
+    "file": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it_demo.hdf5",
+    "expected_size_bytes": 1061837668,
+    "observed_size_bytes": 1061837668,
+    "sha256": "a2c70d561c0a4e88528a97e8fe2d402add7e5d17a225cc7c877f883431c764ce",
+    "license_official_readme": "CC-BY-4.0",
+    "license_linked_huggingface_card": "Apache-2.0",
+    "license_reconciled": false
+  },
+  "inspection": {
+    "hdf5_opened": true,
+    "rgb_payload_decoded_or_shown": false,
+    "training_or_model_evaluation": false,
+    "suite_tag": "libero-v1",
+    "task_instruction": "close the top drawer of the cabinet and put the black bowl on top of it",
+    "task_group_identity": "task file / BDDL path / instruction",
+    "trajectory_identity": "HDF5 data/demo_N",
+    "demo_count": 50,
+    "declared_timestep_count": 10662,
+    "measured_timestep_count": 10662,
+    "trajectory_length_min_median_max": [179, 208, 322],
+    "input_fields": {
+      "camera_views": [
+        {"name": "agentview_rgb", "shape_per_timestep": [128, 128, 3], "dtype": "uint8"},
+        {"name": "eye_in_hand_rgb", "shape_per_timestep": [128, 128, 3], "dtype": "uint8"}
+      ],
+      "robot_states": {"shape_per_timestep": [9], "dtype": "float64"},
+      "states": {"shape_per_timestep": [77], "dtype": "float64"}
+    },
+    "targets": {
+      "actions": {"shape_per_timestep": [7], "dtype": "float64"},
+      "reward": {"dtype": "uint8", "positive_steps_per_demo": 1, "positive_only_on_final_step": true},
+      "done": {"dtype": "uint8", "positive_steps_per_demo": 1, "positive_only_on_final_step": true}
+    },
+    "aligned_sequence_lengths_all_demos": true,
+    "inspected_numeric_arrays_finite": true,
+    "single_task_instruction_across_file": true,
+    "audio_or_speech": false,
+    "drawing_targets": false,
+    "supplied_option_decision_labels": false
+  },
+  "gates": {
+    "whole_task_split_required": true,
+    "random_demo_split_would_leak_task_identity": true,
+    "max_independent_task_groups_in_libero_90": 90,
+    "provisional_independent_group_floor": 200,
+    "group_floor_met": false,
+    "fit_admitted": false,
+    "follow_up": [
+      "Pin a complete candidate task-file manifest",
+      "Audit task-level group identity and label/trajectory quality across tasks",
+      "Reconcile license and attribution for the exact mirror",
+      "Define whole-task train/validation split",
+      "Keep LIBERO-10 out of iterative tuning"
+    ]
+  },
+  "resources": {
+    "gpu_used": false,
+    "cloud_compute_used": false,
+    "sealed_audit_accessed": false
+  }
+}

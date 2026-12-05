@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_SOURCE_PROVENANCE_CONFLICT",
+  "decision": "NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION",
+  "audit_date": "2026-12-05",
+  "official_source": {
+    "repository": "RoboPRO/RoboPRO_data",
+    "revision": "d91d1ea679316bd498b6f144f810186a03a3c5aa",
+    "url": "https://huggingface.co/datasets/RoboPRO/RoboPRO_data",
+    "declared_license": "CC-BY-4.0",
+    "used_storage_bytes": 228343358,
+    "sibling_count": 11999,
+    "file_counts": {
+      "parquet": 11997,
+      "readme": 1,
+      "gitattributes": 1,
+      "mp4": 0,
+      "jsonl": 0,
+      "json": 0
+    },
+    "episode_ids": {
+      "count": 11997,
+      "min": 0,
+      "max": 11996,
+      "unique": 11997,
+      "contiguous": true
+    },
+    "metadata_directory_present": false,
+    "video_directory_present": false,
+    "readme_sha256": "5daded7c1d2701ffa977550a7fcf45a09da1e040392f6f287740e02b97ce9e22"
+  },
+  "separate_copy": {
+    "repository": "Hoshipu/RoboPro",
+    "revision": "90ec789bf4018eb9c0f75da9f69aab5c185f0fd0",
+    "url": "https://huggingface.co/datasets/Hoshipu/RoboPro",
+    "card_declared_license": "CC-BY-4.0",
+    "uploader_authority_established": false,
+    "used_storage_bytes": 43545131315,
+    "sibling_count": 64007,
+    "file_counts": {
+      "parquet": 16000,
+      "mp4": 48000,
+      "jsonl": 3,
+      "json": 2,
+      "readme": 1,
+      "gitattributes": 1
+    },
+    "readme_sha256": "4839860a9f4a1c074a0127303f29f22783047982937c8c3eb719e432610b8d54",
+    "card_provenance_claim": "physical Aloha-Agilex teleoperation",
+    "task_mapping_to_official_release": "UNVERIFIED"
+  },
+  "official_code": {
+    "repository": "robopro-bench/RoboPRO",
+    "revision": "b3cd13ae80e87328dbc9bb454f95d8e8a1d6561c",
+    "runtime_description": "SAPIEN + CuRobo based on RoboTwin 2.0",
+    "public_baselines_exposed": true
+  },
+  "provenance_reconciled": false,
+  "fit_admitted": false,
+  "validation_split_admitted": false,
+  "media_downloaded": false,
+  "parquet_values_read": false,
+  "model_fit_or_gpu_used": false,
+  "sealed_audit_accessed": false,
+  "legacy_artifacts_modified": false,
+  "report": "docs/pretrained_reuse/R2_ROBOPRO_PROVENANCE_FOLLOWUP_20261205.md"
+}

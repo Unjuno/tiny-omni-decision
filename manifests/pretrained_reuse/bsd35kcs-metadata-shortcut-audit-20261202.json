@@ -1,0 +1,82 @@
+{
+  "format": "bsd35kcs_metadata_shortcut_audit_v1",
+  "status": "COMPLETE_SHORTCUT_CONTROL_NOT_AUDIO_QUALITY_EVIDENCE",
+  "recorded_at": "2026-12-02",
+  "source_commit": "789477198a950ada1840dd9e8a17c92b331bfd9d",
+  "runner": "scripts/pretrained_reuse/audit_bsd35kcs_metadata_shortcut.py",
+  "runner_sha256": "5d6318b38601ca860b71d61bf9f76bc113fb790d5f2153ddce6de5ae4cacf350",
+  "test_file": "tests/test_audit_bsd35kcs_metadata_shortcut.py",
+  "test_count": 2,
+  "tests_passed_with_related_bsd35kcs_suite": 25,
+  "ruff": "PASS",
+  "inputs": {
+    "bsd35kcs_metadata_sha256": "b595129c00e65f098bee06aaf442ed454cb30430fadd28461bcdd6628b235a51",
+    "bsd10k_metadata_sha256": "c090b97e5cdac221f867d5a970b0a8326833e57cfe586c5886494170b25413f1",
+    "candidate_rows": 28590,
+    "candidate_sound_ids_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf",
+    "unique_uploaders": 2218,
+    "classes": 23
+  },
+  "protocol": {
+    "seed": 17,
+    "folds": 5,
+    "group": "uploader",
+    "assignment_sha256": "6a494bb481912ed05f49442bd34b9cc18addb03dcc0f78ae276685f9c661d1d7",
+    "features": "title, tags, and description only; casefolded word unigrams and within-field adjacent bigrams",
+    "classifier": "multinomial Naive Bayes with additive alpha=1",
+    "model_selection": false,
+    "audio_accessed": false,
+    "evaluation_or_sealed_data_accessed": false,
+    "gpu_used": false
+  },
+  "canonical_attempt": {
+    "attempt": 3,
+    "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-shortcut-audit-attempt-03/result.json",
+    "output_sha256": "34bc1f49d2cd243665fb082d47422b137f29ca543855026aa73a30c70aada362",
+    "out_of_fold_metrics": {
+      "metadata_only": {
+        "accuracy": 0.4558586918502973,
+        "macro_accuracy": 0.2675508090900019,
+        "nll": 12.34305077486508,
+        "brier": 1.0361229578881153,
+        "ece_15": 0.5041346199621428,
+        "mean_confidence": 0.9599933118124395,
+        "uploader_macro_accuracy": 0.44616503563373067,
+        "class_uploader_macro_accuracy": 0.24601729500287187
+      },
+      "training_fold_class_prior": {
+        "accuracy": 0.10689052116124519,
+        "macro_accuracy": 0.030695369302719443,
+        "nll": 2.9848092542268647,
+        "brier": 0.9494062912003661,
+        "ece_15": 0.09807958636738322,
+        "uploader_macro_accuracy": 0.1334757585479763,
+        "class_uploader_macro_accuracy": 0.043503289705604485
+      },
+      "uniform_chance_accuracy": 0.043478260869565216
+    },
+    "folds": [
+      {"fold": 0, "validation_rows": 6607, "accuracy": 0.462842439836537, "macro_accuracy": 0.3075048998391356, "validation_uploaders": 443},
+      {"fold": 1, "validation_rows": 3733, "accuracy": 0.35145995178140904, "macro_accuracy": 0.20304223564273255, "validation_uploaders": 444},
+      {"fold": 2, "validation_rows": 7481, "accuracy": 0.6881432963507552, "macro_accuracy": 0.29975479360580837, "validation_uploaders": 443},
+      {"fold": 3, "validation_rows": 4475, "accuracy": 0.4125139664804469, "macro_accuracy": 0.2539500430051007, "validation_uploaders": 444},
+      {"fold": 4, "validation_rows": 6294, "accuracy": 0.2651731808071179, "macro_accuracy": 0.23526717906680733, "validation_uploaders": 444}
+    ]
+  },
+  "superseded_attempts": [
+    {
+      "attempt": 1,
+      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-shortcut-audit-attempt-01/result.json",
+      "output_sha256": "e0d445332bbd74502cb8c144e90b81013624799fe7e354297c0f4724289f844d",
+      "reason": "metadata classifier metrics valid; one-hot majority probabilities made the baseline calibration metrics inappropriate"
+    },
+    {
+      "attempt": 2,
+      "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-shortcut-audit-attempt-02/result.json",
+      "output_sha256": "821fcbc712cdd2014b69cc8de78777c9363fde7a85785e8e2c3d316d37fb47ee",
+      "reason": "class-prior probabilities corrected; uploader-balanced aggregation had not yet been added"
+    }
+  ],
+  "interpretation": "Metadata-to-label shortcut strength only; does not measure audio signal quality, label correctness, or product Decision quality.",
+  "fit_admitted": false
+}

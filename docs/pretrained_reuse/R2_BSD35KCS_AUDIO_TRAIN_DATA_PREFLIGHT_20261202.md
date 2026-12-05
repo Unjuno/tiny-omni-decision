@@ -80,10 +80,32 @@ duplicates.
 Class counts after all gates are recorded in the machine receipt. The smallest
 retained classes remain weakly supported: `is-w` 33, `is-k` 38, `sp-c` 41,
 `sp-p` 57, and `is-s` 289. Do not claim balanced support or repair this by
-moving examples across source groups. All confidence fields are empty. Labels
-are creator-selected, not independently verified. The CSV also includes title,
-tags, and description; these fields are shortcut-prone and must not enter the
-audio-only input or distractor construction.
+moving examples across source groups. The CSV has a `confidence` column, but it
+is empty for all 28,590 retained candidates. Labels are creator-selected, not
+independently verified. All 28,590 rows have title, tags, and description;
+these fields are shortcut-prone and must not enter audio-only model inputs or
+distractor construction.
+
+A fixed metadata-only shortcut control on all 28,590 candidates predicts the
+creator label at 45.59% sample-weighted Accuracy / 26.76% macro Accuracy, with
+24.60% class-uploader macro Accuracy (23-way chance is 4.35%). Its high
+confidence is poorly calibrated. This proves the metadata fields carry strong
+label clues; it does not establish acoustic label correctness or audio-model
+quality. Keep these fields out of the audio path and see the [shortcut audit](R2_BSD35KCS_METADATA_SHORTCUT_AUDIT_20261202.md).
+
+Before any fit, perform a pre-registered label-quality screen on the acquired
+media: for each class, select up to 20 examples from distinct uploaders with
+seed 17 (review all available uploader groups when a class has fewer than 20).
+Two independent reviewers classify each clip from audio alone, with an
+`ambiguous/other` response available; adjudicate disagreements and report
+class-specific agreement and error counts. Hide source labels and all title,
+tag, description, and uploader fields from reviewers. This small screen can
+find gross label problems; it cannot certify 95% label accuracy. Any larger
+accuracy claim requires a correspondingly powered audit. Do not train on this
+audit sample unless a later, separately recorded policy explicitly allows it.
+The metadata audit finds 17 independent uploaders for `is-w` and at least 20
+for every other class, so all available `is-w` uploader groups must be included
+in that screen. The per-class uploader counts are in the machine receipt.
 
 Uploader concentration is also substantial within some labels. The largest
 single uploader contributes 2,503/4,302 `ss-n` examples (58.2%), 1,034/1,711
@@ -120,10 +142,39 @@ construct distractors, inspect labels, tune, or claim a blind result.
 
 Before fitting, still required:
 
-1. Select and pin an audio encoder whose license, training-data provenance,
-   cutoff compliance, preprocessing, parameter count, and local runtime pass
-   R1. The repository's compact AST candidate is a lead, not yet admitted for
-   this task.
+1. **Use EfficientAT DyMN-0.4 AudioSet as the first compact encoder candidate
+   for a task-matched comparison, not as an already admitted solution.** The
+   pinned checkpoint is 1,961,239 parameters / 8,086,973 bytes, SHA-256
+   `49b0e63577021994257b3de2ac5f1686d71554b93c8149f9d2568ad5760b904e`; its
+   MIT source, checkpoint-specific upstream commercial-use permission, strict
+   local load, and finite forward are recorded in
+   `R1_RELEASE_LICENSE_FOLLOWUP_20261011.md` and
+   `R1_CANDIDATE_INVENTORY.json`. Its reported pretraining source is AudioSet,
+   not Freesound; however, a row-level model-training manifest and content-
+   overlap proof are unavailable, so record the DCASE cutoff qualification
+   rather than claiming zero overlap. It has STARSS23 task-specific evidence,
+   but BSD35k-CS 23-class Decision quality is unmeasured. AST
+   `MIT/ast-finetuned-audioset-10-10-0.4593` remains a larger alternative
+   (86,594,063 parameters / 346,404,948 bytes); its narrow cutoff screen is in
+   `R1_AST_BSD35KCS_CUTOFF_AUDIT_20261202.md`. Do not load both as resident
+   product towers by default: the smaller encoder better preserves the shared
+   100–200M total budget for VideoPrism and text.
+
+### Parameter-budget consequence (arithmetic only)
+
+The pinned inventory gives VideoPrism-B at 114,365,184 parameters / 457,475,296
+checkpoint bytes, MiniLM-L3 at 17,389,824 / 69,569,488, and EfficientAT at
+1,961,239 / 8,086,973. If the same VideoPrism weights handle both static
+image inputs and video inputs, that three-encoder Path A candidate totals
+**133,716,247 parameters** before any readout/fusion parameters, leaving
+66,283,753 below the provisional 200M ceiling. Its raw checkpoint payload is
+535,131,757 bytes, so it does not meet the separate 200MB package aspiration
+without later precision reduction. Substituting AST for EfficientAT would
+make the resident total **218,349,071 parameters before heads** and the raw
+checkpoint total 873,449,732 bytes. This arithmetic explains the compact
+candidate order; it is not a quality result, architecture selection, or
+quantization decision. The prior CLEVR-4 image probe is synthetic and the
+remaining modality-specific quality gates still apply.
 2. Design and pin a class- and uploader-group-aware subset/split before further
    acquisition. Acquire only allowlisted CC0/CC BY files through the ordinary
    authorized route; validate archive/file count, decoding,

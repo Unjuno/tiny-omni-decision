@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "SCORER_IMPLEMENTED_TESTED_REAL_PACKAGE_REVIEW_PENDING",
+  "study_id": "bsd35kcs-exact-duplicate-label-review-addendum-20261203",
+  "review_rows": 8,
+  "reviewer_count": 2,
+  "scorer": "scripts/pretrained_reuse/score_bsd35kcs_duplicate_review.py",
+  "package_manifest_sha256": "0fdfe1f89d54f7ce337b9bc97abe9671e8a418e116e7bd173b6e37d7e0252902",
+  "rendered_taxonomy_sha256": "ffeb4ae7dd379903d9dda86212cc73583638e57f5843c4794d024d9dc1b5a80b",
+  "checks": [
+    "restricted key and package status",
+    "source manifest binding",
+    "audio file hashes against restricted key",
+    "aggregate audio hash against package manifest",
+    "independent reviewer order hashes",
+    "complete judgments, confidence and ambiguity explanations",
+    "same-media reviewer consistency and adjudication flags"
+  ],
+  "real_package_integrity_check": "PASS",
+  "real_package_scoring_result": "BLOCKED_ON_EMPTY_REVIEWER_JUDGMENTS_AS_EXPECTED",
+  "reviewer_sheets_modified": false,
+  "human_review_completed": false,
+  "adjudication_completed": false,
+  "corpus_admitted_for_fit": false,
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false,
+  "targeted_cpu_tests_passed": 16,
+  "ruff_passed": true,
+  "git_diff_check_passed": true
+}

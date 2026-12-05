@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "SPLIT_BUILDER_FIXED_PREFIX_MEDIA_DUPLICATE_GATE_OPEN",
+  "parent_commit": "e1ccacb480cbbe532e9055c205ff8a0c116a1f3f",
+  "fixed_source_sha256": "fe85761bedc6ba2289109310eddc9c5d8ad6c5ca3a4039d905e925de48a8879b",
+  "fixed_assignment_seed": 17,
+  "fixed_assignment_candidate_uploader_groups": 2218,
+  "fixed_assignment_sha256": "d169ff53e51c9104bab4caf2d21320fc2d00df26dfbe1d46f7feb96a8af882db",
+  "fixed_assignment_hash_seed_checks": [
+    "1",
+    "17",
+    "999",
+    "randomized-default"
+  ],
+  "prior_preflight_assignment_sha256": "04c24eb7cb0dcd2c65d9928adb98cb96bd7d45225bca72a8098bc30e240ee8dd",
+  "prior_assignment_origin": "UNKNOWN_NOT_REPRODUCED_FROM_PINNED_INPUTS",
+  "pre_fix_assignment_sha256_by_python_hash_seed": {
+    "1": "2c7ecddba7a70360b293fe75aec80ba9f52db1dbd0b9c34842c0fa1f51809e24",
+    "17": "d169ff53e51c9104bab4caf2d21320fc2d00df26dfbe1d46f7feb96a8af882db",
+    "999": "927f9a4ab2f1d6c8c5caf028832f2d92827f97fb7436c7ea2515070df0773c7a"
+  },
+  "live_acquisition_prefix": {
+    "run_status": "IN_PROGRESS",
+    "processed_examples": 4508,
+    "completed_audio_rows": 4496,
+    "explicit_duration_exclusions": 12,
+    "manifest_snapshot_sha256": "1a52399c576525b70d7cbf5cea8a0b9d87ccc3e66c4ffc07849f4b32b1262e7e",
+    "exact_duplicate_hash_groups": 4,
+    "duplicate_hash_excess_rows": 4,
+    "cross_class_duplicate_hash_groups": 2,
+    "cross_fold_duplicate_hash_groups": 1
+  },
+  "local_prefix_audit": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-uploader-fold-determinism-20261203-attempt-01/prefix-audit.json",
+    "sha256": "914dd1b7e05377a85192afe19467e6ad50706945b5bfc9a618cbc27f9cb19adb"
+  },
+  "human_label_review_completed": false,
+  "corpus_admitted_for_fit": false,
+  "audio_payload_opened_by_this_audit": false,
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false,
+  "no_samples_removed_or_relabelled": true
+}

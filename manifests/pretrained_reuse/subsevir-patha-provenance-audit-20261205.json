@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "audit_id": "subsevir-patha-provenance-audit-20261205",
+  "status": "ARTIFACT_HASHES_MATCH; EXACT_RUN_GIT_HEAD_UNKNOWN",
+  "prior_receipt": {
+    "path": "manifests/pretrained_reuse/subsevir-noaa-grouped-patha-20261201.json",
+    "source_commit_field": "384a2a90755bdbe3fa086f3b7afffcb2eb71f751",
+    "receipt_sha256": "89bbe005b15427d0c858a501c09741aa2621ebada3b6147dd95ca2587e03f029"
+  },
+  "run_provenance": {
+    "claimed_source_commit_contains_fit_script": false,
+    "claimed_source_commit_is_parent_of_fit_code_commit": true,
+    "fit_code_hashes_match_commit": "adf5c6a78bcf5bb3dd4c5bf79d76b022af2d97e3",
+    "fit_code_commit_created_at": "2026-12-01T02:47:07+09:00",
+    "artifact_creation_range_utc": [
+      "2026-11-30T17:38:24Z",
+      "2026-11-30T17:39:09Z"
+    ],
+    "exact_git_head_at_execution": null,
+    "working_tree_state_at_execution": null,
+    "test_file": "tests/test_fit_subsevir_source_grouped_patha.py",
+    "test_file_hash_matches_commit": "778c59faa2bd0a758e748b5369b8f4cc91caa141",
+    "test_file_commit_created_at": "2026-12-01T02:49:28+09:00",
+    "test_file_commit_postdates_run_artifacts": true,
+    "test_execution_time_and_exact_runtime_revision": null
+  },
+  "artifact_hash_audit": {
+    "checked_count": 16,
+    "matched_count": 16,
+    "mismatched_count": 0,
+    "result_file_sha256": "f659208e828c43d0721bc891606bac6c87b20288ac1932061fbdfce393c6a918",
+    "feature_cache_sha256": "93b13f70576153c77a019fb1d9583d13d8a419671c6dce1f66973dd465b3c82d",
+    "checkpoint_and_prediction_hashes_match_prior_receipt": true
+  },
+  "interpretation": {
+    "new_model_evaluation": false,
+    "new_fit": false,
+    "validation_used_for_checkpoint_selection": true,
+    "metrics_changed": false,
+    "broad_omni_quality_claim": false
+  },
+  "report": "docs/pretrained_reuse/R2_SUBSEVIR_PATHA_PROVENANCE_CLARIFICATION_20261205.md"
+}

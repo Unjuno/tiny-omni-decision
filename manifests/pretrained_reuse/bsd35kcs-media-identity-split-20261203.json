@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "IMPLEMENTED_TESTED_NOT_RUN_ON_COMPLETED_CORPUS",
+  "dataset": "BSD35k-CS allowlisted train candidate",
+  "split_policy": {
+    "seed": 17,
+    "fold_count": 5,
+    "base_group": "normalized uploader identity",
+    "identity_link": "file-verified exact audio SHA-256",
+    "transitive_identity_union": true,
+    "stratification": "source-component class presence and component count",
+    "preserve_duplicate_rows": true,
+    "exclude_duration_filtered_rows_from_media_split": true
+  },
+  "validator_checks": [
+    "media file bytes match manifest",
+    "media file SHA-256 matches manifest",
+    "exact duplicate media does not cross folds",
+    "cross-class exact duplicate groups are counted"
+  ],
+  "verification": {
+    "synthetic_cross_uploader_duplicate_fixture": true,
+    "synthetic_cross_class_duplicate_fixture": true,
+    "input_order_determinism_test": true,
+    "invalid_hash_and_id_coverage_tests": true,
+    "targeted_cpu_tests_passed": 13,
+    "ruff_passed": true,
+    "git_diff_check_passed": true
+  },
+  "full_corpus_media_closure_complete": false,
+  "cross_class_duplicate_adjudication_complete": false,
+  "corpus_admitted_for_fit": false,
+  "validator_fit_admission_status": "NOT_ADMITTED",
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false,
+  "live_acquisition_modified": false
+}

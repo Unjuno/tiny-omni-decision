@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "audit_id": "cater-preserved-artifact-reconciliation-20261202",
+  "date": "2026-12-02",
+  "decision": "PRESERVED_PATH_A_RESULT_NOT_REPRODUCIBLE_OR_ADMITTED_FOR_PRODUCT_SELECTION",
+  "access_scope": {
+    "media_bytes_read_for_sha256": 4676061576,
+    "media_count": 1504,
+    "model_loaded": false,
+    "evaluation_rerun": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false,
+    "legacy_outputs_modified": false
+  },
+  "media_integrity": {
+    "manifest_sha256": "13cdb158d79fafb62f1e71713d1f24c7a76b5515b47f3a3ce0e6d626fd897673",
+    "expected_files": 1504,
+    "verified_files": 1504,
+    "total_bytes": 4676061576,
+    "train_video_groups": 1196,
+    "validation_video_groups": 308,
+    "video_id_overlap": 0,
+    "cross_split_exact_media_hash_overlap": 0,
+    "missing_files": 0,
+    "size_mismatches": 0,
+    "sha256_mismatches": 0,
+    "archive_bytes": 14215629625,
+    "archive_full_file_downloaded": false,
+    "archive_full_sha256": null,
+    "archive_central_directory_tail_sha256": "6e07fd7f329227e8f63c1638cecac301bc373bc1443693d48cbd47211721bc01"
+  },
+  "saved_path_a_evaluation": {
+    "run_report_sha256": "EAF1F1B0F34396E2DAE048565753E21F7C705F6F377D685286FEF1A17722CA66",
+    "checkpoint_reuse_only": true,
+    "source_attempt_directory_present": false,
+    "training_history_available": false,
+    "readout_code_source_available_in_current_worktree": false,
+    "validation_exposed_and_used_for_selection": true,
+    "train_queries": 4360,
+    "validation_queries": 1120,
+    "resident_parameters": {
+      "videoprism": 114365184,
+      "minilm": 17389824,
+      "decision_readout": 510721,
+      "total": 132265729
+    },
+    "validation": {
+      "video": {
+        "accuracy": 0.18839286267757416,
+        "nll": 1.8816170692443848,
+        "brier": 0.837043821811676,
+        "ece": 0.017049074172973633
+      },
+      "text_only": {
+        "accuracy": 0.19464285671710968,
+        "nll": 1.8810569047927856,
+        "brier": 0.8369418382644653,
+        "ece": 0.013921260833740234
+      },
+      "video_minus_text_macro_interval_accuracy": -0.0064046792685985565,
+      "video_minus_text_scene_bootstrap_95pct": [-0.020745254138265425, 0.00774983723153035],
+      "scene_groups": 308,
+      "bootstrap_repetitions": 2000,
+      "bootstrap_seed": 1701
+    }
+  },
+  "validation_option_counts": {
+    "5": 221,
+    "6": 238,
+    "7": 190,
+    "8": 189,
+    "9": 144,
+    "10": 138
+  },
+  "uniform_random_accuracy_expected": 0.14681653911564627,
+  "rights": {
+    "upstream_cater_readme_claim": "Apache-2.0",
+    "upstream_cater_builds_on_clevr": true,
+    "clevr_official_data_license": "CC-BY-4.0",
+    "exact_archive_and_embedded_asset_grant_resolved": false,
+    "product_directed_fit_admitted": false
+  }
+}

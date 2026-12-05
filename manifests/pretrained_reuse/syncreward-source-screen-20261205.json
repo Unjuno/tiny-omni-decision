@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "screen_date": "2026-12-05",
+  "dataset": "Guan123/SyncReward-Data",
+  "publisher_revision": "a7904b6d5901563ce4aad55d5daad4e601c58630",
+  "source_task": "human-rated audiovisual synchronization quality",
+  "scope": "metadata and publisher checksum inventory only; no media or benchmark rows opened",
+  "declared_license": {
+    "annotations_manifests_scripts": "Apache-2.0",
+    "video_outputs": "generator-specific terms also apply",
+    "product_directed_fit_admitted": false
+  },
+  "published_counts": {
+    "human_ratings": 80001,
+    "generated_av_clips": 57099,
+    "training_clips": 54463,
+    "validation_clips": 1636,
+    "benchmark_clips": 1000,
+    "raters": 5,
+    "video_archive_gb": 213.2
+  },
+  "rating_count_per_clip": {
+    "1": 38695,
+    "2": 14379,
+    "3": 3578,
+    "4": 421,
+    "5": 26
+  },
+  "published_split_group_key": ["prompt_uid", "generator"],
+  "cross_split_prompt_overlap_possible": true,
+  "benchmark_used_for_selection": "183 of 1000 benchmark clips came from validation and influenced released checkpoint selection, per publisher card",
+  "publisher_sha256": {
+    "annotations/annotations_80k.jsonl": "7253908d4926e345384272aac67d81322ab5a6b64e3eeefdbfc803a7bbe49229",
+    "splits/stage2_train.jsonl": "83110d69b536012a759a5998a34d0c9aa0b9f03b15958923e68bf6985ca81e0e",
+    "splits/stage2_val.jsonl": "0bb59d9c5a78475a939c00be69586946db04a2ea9bd5ae411571828c8f1c4149",
+    "bench/syncreward_bench.jsonl": "9ed8b8f38d7ac3711aaa8911f753aa558a042a4f72e3a8a461c066a105e67993",
+    "videos/index.jsonl": "adcb714b61a1c14722878d2ce4bf8590170568cdd083009fbdcb01ca6024fb30"
+  },
+  "disposition": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT",
+  "blockers": [
+    "generator-specific output rights unresolved",
+    "published split allows same prompt UID across generators in different splits",
+    "sparse per-clip human ratings",
+    "public benchmark partly overlaps validation-based checkpoint selection",
+    "full media archive is 213.2 GB and no rights-cleared subset is established"
+  ],
+  "report": "docs/pretrained_reuse/R2_SYNCREWARD_SOURCE_SCREEN_20261205.md"
+}

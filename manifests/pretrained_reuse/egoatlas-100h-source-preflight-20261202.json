@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "audit_id": "egoatlas-100h-source-preflight-20261202",
+  "source": "fpvlabs/ego-atlas-100",
+  "revision": "024aebf5a32d9c05462ef114a511e71b57cc9296",
+  "status": "CANDIDATE_NOT_ADMITTED_ACCESS_AND_TASK_PENDING",
+  "access_state": {
+    "gated": "manual",
+    "private": false,
+    "request_submitted": false,
+    "personal_information_submitted": false,
+    "gated_payload_accessed": false
+  },
+  "license": {
+    "declared": "CC BY 4.0",
+    "publisher_claims_commercial_model_training": true,
+    "independently_verified": false
+  },
+  "pinned_public_card": {
+    "url": "https://huggingface.co/datasets/fpvlabs/ego-atlas-100/blob/024aebf5a32d9c05462ef114a511e71b57cc9296/README.md",
+    "bytes": 13508,
+    "sha256": "406802162CF8DA7235D38FADCC7E7EEF1BFAF007B74180E950DB511AA9441884"
+  },
+  "repository_api": {
+    "url": "https://huggingface.co/api/datasets/fpvlabs/ego-atlas-100?blobs=true",
+    "revision": "024aebf5a32d9c05462ef114a511e71b57cc9296",
+    "file_listing_counts": {
+      "mcap": 5439,
+      "mcap_metadata_sidecar": 5439
+    },
+    "metadata_parquet": {
+      "path": "metadata.parquet",
+      "bytes": 1269079,
+      "sha256": "da16c322253808e771e87b62caa049ff80ce685ef2958c34bf3395bb7f91106e",
+      "payload_accessed": false
+    }
+  },
+  "publisher_card_claims_unverified": {
+    "hours": 100,
+    "episodes": 5439,
+    "workers": 422,
+    "sites": 109,
+    "cities": 21,
+    "countries": 5,
+    "industries": 21,
+    "scenarios": 55,
+    "scene_types": 275,
+    "canonical_tasks": 330,
+    "skill_groups": 18,
+    "total_media_size_tb": 1.41,
+    "audio_present": false,
+    "human_consent_claimed": true,
+    "annotation_method_claimed": "VLM-proposed task boundaries/descriptions corrected by annotators"
+  },
+  "decision_task": {
+    "currently_defined": false,
+    "supplied_option_contract_verified": false,
+    "action_success_labels_verified": false,
+    "video_and_imu_joint_necessity_verified": false,
+    "group_disjoint_split_verified": false
+  },
+  "resource_note": "Full published size 1.41 TB exceeds the last recorded 231.6 GB free local capacity; no download attempted.",
+  "compute": {
+    "training": false,
+    "evaluation": false,
+    "gpu_used": false,
+    "cloud_used": false,
+    "paid_compute": false
+  },
+  "report": "docs/pretrained_reuse/R2_EGOATLAS_100H_SOURCE_PREFLIGHT_20261202.md"
+}

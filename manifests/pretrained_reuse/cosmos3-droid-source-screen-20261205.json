@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_FOR_FIT_GROUP_IDENTITY_AND_STORAGE_GATES",
+  "source": "NVIDIA Cosmos3-DROID conversion of DROID",
+  "repository": "https://huggingface.co/datasets/nvidia/Cosmos3-DROID",
+  "source_revision": "5c11a20accb11497270a5247a7f1e66ad04c956c",
+  "rights": {
+    "conversion_card_license": "OpenMDW-1.1",
+    "original_source_license_reported": "CC BY 4.0",
+    "third_party_clearance_established": false,
+    "attribution_and_origin_notices_required": true,
+    "fit_admission": false
+  },
+  "method": {
+    "metadata_only": true,
+    "episode_parquet_footers_read_by_http_range": 6,
+    "episode_rows_or_column_values_read": false,
+    "media_downloaded_or_opened": false,
+    "sealed_audit_accessed": false,
+    "model_or_gpu_used": false,
+    "legacy_worktrees_runs_or_checkpoints_modified": false
+  },
+  "publisher_claims": {
+    "episodes": 71907,
+    "frames": 22412712,
+    "tasks": 53138,
+    "approximate_storage_bytes": 707000000000,
+    "input_features": ["three synchronized video streams", "state", "actions"],
+    "audio_present": false
+  },
+  "pinned_metadata_observations": {
+    "episode_metadata_shards": 6,
+    "common_arrow_field_count": 222,
+    "episode_rows_by_shard": {
+      "failure/meta/episodes/chunk-000/file-000.parquet": 14268,
+      "success/meta/episodes/chunk-000/file-000.parquet": 14904,
+      "success/meta/episodes/chunk-000/file-001.parquet": 11382,
+      "success/meta/episodes/chunk-000/file-002.parquet": 10867,
+      "success/meta/episodes/chunk-000/file-003.parquet": 13118,
+      "success/meta/episodes/chunk-000/file-004.parquet": 7368
+    },
+    "fields_identifying_collector_scene_building_lab_site_session_group_or_operator": [],
+    "episode_id_is_independent_group_key": false,
+    "task_key_is_independent_group_key": false,
+    "success_task_rows": 53086,
+    "failure_task_rows": 52,
+    "group_disjoint_split_demonstrated": false
+  },
+  "blockers": [
+    "No trustworthy collection-group key appears in any episode-metadata shard footer, so leakage-resistant group splitting is not established.",
+    "The publisher-reported 707 GB conversion exceeds the current local storage budget.",
+    "OpenMDW-1.1 on the conversion does not by itself establish third-party rights for underlying DROID materials.",
+    "Success/failure collection names are not independently validated Decision labels.",
+    "The source contains no audio and cannot support the proposed speech branch."
+  ],
+  "report": "docs/pretrained_reuse/R2_COSMOS3_DROID_SOURCE_SCREEN_20261205.md"
+}

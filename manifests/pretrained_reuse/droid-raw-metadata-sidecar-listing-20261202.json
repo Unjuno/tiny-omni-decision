@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "audit_id": "droid-raw-metadata-sidecar-listing-20261202",
+  "source": {
+    "bucket": "gresearch",
+    "prefix": "robotics/droid_raw/1.0.0/",
+    "official_schema_repository_revision": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "official_schema_claim": "Each raw episode folder contains metadata_*.json, trajectory.h5, and recordings.",
+    "official_schema_url": "https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/docs/the-droid-dataset.md"
+  },
+  "listing": {
+    "captured_utc": "2026-12-02T11:49:20.8462717Z",
+    "method": "Public GCS JSON API objects.list, matchGlob=robotics/droid_raw/1.0.0/**/*.json; paginated to completion; object metadata only",
+    "pages_scanned": 31,
+    "listing_complete": true,
+    "matching_json_object_count": 1,
+    "matching_objects": [
+      {
+        "name": "robotics/droid_raw/1.0.0/svo_names.json",
+        "generation": "1710519253559198",
+        "size_bytes": 16426795,
+        "md5_hash_base64": "tdQ9GVH/y28ZtPTqrGSF2w==",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "episode_metadata_sidecars_found": 0,
+    "inventory_file_bytes": 583,
+    "inventory_file_sha256": "44D84F10B025F7CCDBD8B47DDEF76089CE96B89CE38798184F2B15A775E259B8",
+    "inventory_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/droid-raw-metadata-listing-20261202-attempt-01/metadata-json-object-listing.json"
+  },
+  "interpretation": {
+    "official_docs_vs_public_listing_consistent": false,
+    "group_metadata_available_from_listing": false,
+    "candidate_admitted": false,
+    "reason": "Pinned official documentation describes per-episode metadata_*.json sidecars, but a complete glob-filtered listing of the current public raw release returned only svo_names.json. No episode-level group/outcome sidecar index was found. This is a release/documentation discrepancy, not evidence that the sidecars never existed."
+  },
+  "access_and_compute": {
+    "json_payload_opened": false,
+    "media_payload_accessed": false,
+    "episode_rows_or_labels_accessed": false,
+    "gpu_used": false,
+    "training": false,
+    "evaluation": false,
+    "cloud_compute_or_paid_compute": false
+  },
+  "next_gate": "Keep DROID unadmitted. Reopen only if the publisher exposes a complete, compact, group/outcome metadata index for the current release or a new source version with one. Do not fetch raw media or use droid_100 for quality selection."
+}

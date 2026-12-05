@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "CANDIDATE_NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION",
+  "source": {
+    "publisher": "Mozilla Common Voice",
+    "metadata_repository": "https://github.com/common-voice/cv-dataset",
+    "metadata_revision": "65ca2460d5e686ea03902a932bbca09b322dc4b0",
+    "dataset_release_date": "2026-09-16",
+    "clip_cutoff_date": "2026-09-11",
+    "declared_license": "CC0-1.0 unless the exact dataset page states otherwise",
+    "access_channel": "Mozilla Data Collective",
+    "speaker_identification_restriction": "Do not attempt to determine speaker identities"
+  },
+  "metadata_inputs": {
+    "scripted_speech_v27_en": {
+      "path": "datasets/scripted-speech/cv-corpus-27.0-2026-09-11.json",
+      "sha256": "6f1b7a28b299a263efaf73787569e50cfbda0fa1ccda2eeb52ecf3a046aaf867",
+      "total_clips": 2591456,
+      "validated_clips": 1929854,
+      "train_clips": 1147829,
+      "dev_clips": 16403,
+      "test_clips": 16403,
+      "total_users_across_release": 100546,
+      "per_split_user_counts": "UNKNOWN in the public aggregate file",
+      "validated_hours": 2826.8,
+      "archive_bytes": 94956262763,
+      "archive_sha256": "UNKNOWN; archive not downloaded"
+    },
+    "spontaneous_speech_v5_en": {
+      "path": "datasets/spontaneous-speech/sps-corpus-5.0-2026-09-11.json",
+      "sha256": "5d5c8437fd79e05211dfbbc273344627e10d1ae8ea9accece16fcbb98d9e0cbe",
+      "clips": 5898,
+      "validated_transcripts": 2474,
+      "validated_hours": 8.39,
+      "transcriptions_edited": 342,
+      "pending_transcriptions": 97,
+      "split_counts": {
+        "train": {"clips": 1569, "reported_users": 266},
+        "dev": {"clips": 548, "reported_users": 78},
+        "test": {"clips": 357, "reported_users": 62}
+      },
+      "total_questions": 537,
+      "validated_questions": 327,
+      "invalidated_questions": 51,
+      "unresolved_questions": 159,
+      "archive_bytes": 544267165,
+      "archive_sha256": "UNKNOWN; archive not downloaded"
+    }
+  },
+  "groups_and_labels": {
+    "publisher_split_claim": "Speaker-disjoint train/dev/test; not independently checked at the clip level",
+    "group_identity": "Pseudonymous user IDs only; no attempt to determine natural-person identity",
+    "candidate_task": "Audio transcript selection from supplied alternatives",
+    "prompt_overlap": "UNKNOWN; prompt/content overlap across partitions not audited",
+    "human_validation": "Spontaneous transcriptions are reviewed; scripted clips are community validated",
+    "task_quality": "UNKNOWN; no Decision model or matched prompt-only/audio-only control evaluated",
+    "provisional_group_screen": 200,
+    "spontaneous_dev_below_group_screen": true,
+    "spontaneous_test_below_group_screen": true,
+    "scripted_per_split_groups_meet_screen": "UNKNOWN"
+  },
+  "storage_snapshot": {
+    "C_free_bytes": 4638666752,
+    "D_free_bytes": 69751005184,
+    "scripted_archive_exceeds_current_D_free": true,
+    "scripted_archive_exceeds_current_C_free": true,
+    "spontaneous_archive_fits_C_by_compressed_size_only": true,
+    "snapshot_time_local": "2026-12-05T12:09:31+09:00"
+  },
+  "decision_reasons": [
+    "Spontaneous English has only 78 reported dev and 62 reported test pseudonymous users, below the provisional 200-group screen.",
+    "Scripted English public aggregate metadata omits per-split speaker counts and sentence-overlap counts.",
+    "The 94,956,262,763-byte scripted English release exceeds currently available local storage.",
+    "A supplied-option transcript Decision protocol and prompt-only leakage controls are not yet frozen.",
+    "Exact dataset-specific MDC terms were not accepted or verified for a download."
+  ],
+  "scope": {
+    "public_metadata_only": true,
+    "audio_or_tsv_payload_accessed": false,
+    "prompts_or_audio_transcriptions_read": false,
+    "public_test_partition_accessed": false,
+    "model_or_feature_cache_used": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false,
+    "MDC_account_action_or_terms_acceptance": false,
+    "dataset_downloaded": false,
+    "training_or_evaluation_performed": false
+  }
+}

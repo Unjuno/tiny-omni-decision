@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "attempt": 4,
+  "candidate": "iNaturalist Research Grade Animalia CC0 paired image/audio metadata",
+  "candidate_train_sha256": "690b3abb3bfdbf811f6bba2cd43aca243de66454a208eb5fb0ffea41eac0dc34",
+  "candidate_validation_sha256": "cbcd44632f7cf092f06bcca5bde5ce6c63c51b50524d9425f374d0dc0bf51452",
+  "local_inventory_attempt": 3,
+  "local_inventory_sha256": "76de2e75ec0909d13c7e893315e2568e56066248a3b4493bf4e3ca0aff5e377a",
+  "local_inventory_file_count": 61,
+  "local_inventory_unique_ids": {
+    "observation_id": 16324,
+    "photo_id": 16324,
+    "sound_id": 1357
+  },
+  "taxonomy_cache_sha256": "cc93341a60312a471109880e5fd8f54eff60430eaf87f8445d35ef074e7c2d44",
+  "support_after_excluding_any_known_id": {
+    "train": {
+      "manifest_sha256": "690b3abb3bfdbf811f6bba2cd43aca243de66454a208eb5fb0ffea41eac0dc34",
+      "rows": 2694,
+      "unique_observer_groups_before_exclusion": 509,
+      "excluded_any_known_identity_rows": 1107,
+      "remaining_rows": 1587,
+      "remaining_unique_observer_groups": 218,
+      "remaining_by_class": {
+        "Amphibia": {
+          "rows": 119,
+          "observer_groups": 69
+        },
+        "Aves": {
+          "rows": 1192,
+          "observer_groups": 99
+        },
+        "Gastropoda": {
+          "rows": 1,
+          "observer_groups": 1
+        },
+        "Insecta": {
+          "rows": 169,
+          "observer_groups": 65
+        },
+        "Malacostraca": {
+          "rows": 2,
+          "observer_groups": 2
+        },
+        "Mammalia": {
+          "rows": 99,
+          "observer_groups": 62
+        },
+        "Reptilia": {
+          "rows": 5,
+          "observer_groups": 5
+        }
+      }
+    },
+    "validation": {
+      "manifest_sha256": "cbcd44632f7cf092f06bcca5bde5ce6c63c51b50524d9425f374d0dc0bf51452",
+      "rows": 916,
+      "unique_observer_groups_before_exclusion": 129,
+      "excluded_any_known_identity_rows": 261,
+      "remaining_rows": 655,
+      "remaining_unique_observer_groups": 53,
+      "remaining_by_class": {
+        "Amphibia": {
+          "rows": 31,
+          "observer_groups": 17
+        },
+        "Arachnida": {
+          "rows": 1,
+          "observer_groups": 1
+        },
+        "Aves": {
+          "rows": 523,
+          "observer_groups": 28
+        },
+        "Insecta": {
+          "rows": 53,
+          "observer_groups": 20
+        },
+        "Mammalia": {
+          "rows": 45,
+          "observer_groups": 21
+        },
+        "Reptilia": {
+          "rows": 2,
+          "observer_groups": 2
+        }
+      }
+    }
+  },
+  "observer_disjoint_split_validated": true,
+  "interpretation": "Metadata-only count after removing candidate rows with any ID in the supplied local inventory. Not a corpus admission decision, model evaluation, or global non-exposure proof.",
+  "disposition": "NOT_ADMITTED; CONTENT/LABEL/LICENSE/MODALITY-NECESSITY AND GLOBAL-EXPOSURE GATES REMAIN OPEN",
+  "media_opened": false,
+  "model_or_gpu_used": false
+}

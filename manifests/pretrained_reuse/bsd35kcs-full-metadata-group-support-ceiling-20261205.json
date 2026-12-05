@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "FULL_CANDIDATE_METADATA_SUPPORT_CEILING_NOT_ADMITTED",
+  "source": "BSD35K-CS",
+  "source_commit": "19a1f6f7d74b6ceb47212ab670425d134fe93c64",
+  "method": {
+    "eligibility": "Repository candidate_train_rows(seed=17), then deterministic full candidate selection",
+    "review_reservation_excluded": true,
+    "media_opened": false,
+    "media_hashes_verified": false,
+    "source_labels_beyond_class_metadata_opened": false,
+    "sealed_audit_accessed": false,
+    "model_or_gpu_used": false
+  },
+  "input_hashes": {
+    "bsd35k_metadata_archive_sha256": "b595129c00e65f098bee06aaf442ed454cb30430fadd28461bcdd6628b235a51",
+    "bsd35k_metadata_csv_member_sha256": "2128c89e39d2024ac015bb7053e07099ec287d89122ea0c084e8a3460ab6d363",
+    "bsd10k_metadata_archive_sha256": "c090b97e5cdac221f867d5a970b0a8326833e57cfe586c5886494170b25413f1",
+    "candidate_selected_id_set_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf",
+    "review_reservation_sha256": "5202df1207df6db1efa7100302541ce034e0cb048c20da68096038a8ab6a0d3c"
+  },
+  "counts": {
+    "full_candidate_rows": 28590,
+    "reserved_review_ids": 457,
+    "candidate_rows_after_reservation": 28133,
+    "unique_uploader_proxies_after_reservation": 2096,
+    "top_10_uploader_rows": 12914,
+    "top_10_uploader_share": 0.459034,
+    "largest_uploader_rows": 2995,
+    "classes_under_200_uploader_proxies": 17,
+    "classes_under_30_uploader_proxies": 5,
+    "actual_independent_people_established": false,
+    "labels_independently_reviewed": false,
+    "fit_admission": false
+  },
+  "class_support": {
+    "fx-a": {"rows": 656, "uploader_proxies": 162},
+    "fx-el": {"rows": 1933, "uploader_proxies": 238},
+    "fx-ex": {"rows": 781, "uploader_proxies": 104},
+    "fx-h": {"rows": 1327, "uploader_proxies": 367},
+    "fx-m": {"rows": 1472, "uploader_proxies": 236},
+    "fx-n": {"rows": 581, "uploader_proxies": 171},
+    "fx-o": {"rows": 4333, "uploader_proxies": 558},
+    "fx-v": {"rows": 1651, "uploader_proxies": 161},
+    "is-e": {"rows": 1294, "uploader_proxies": 72},
+    "is-k": {"rows": 18, "uploader_proxies": 5},
+    "is-p": {"rows": 1691, "uploader_proxies": 79},
+    "is-s": {"rows": 269, "uploader_proxies": 24},
+    "is-w": {"rows": 16, "uploader_proxies": 3},
+    "m-m": {"rows": 1802, "uploader_proxies": 187},
+    "m-si": {"rows": 1277, "uploader_proxies": 165},
+    "m-sp": {"rows": 909, "uploader_proxies": 68},
+    "sp-c": {"rows": 21, "uploader_proxies": 12},
+    "sp-p": {"rows": 37, "uploader_proxies": 11},
+    "sp-s": {"rows": 940, "uploader_proxies": 95},
+    "ss-i": {"rows": 327, "uploader_proxies": 156},
+    "ss-n": {"rows": 4282, "uploader_proxies": 421},
+    "ss-s": {"rows": 539, "uploader_proxies": 86},
+    "ss-u": {"rows": 1977, "uploader_proxies": 343}
+  },
+  "interpretation": "This is a metadata proxy-support ceiling, not a model-accuracy ceiling. Uploader proxies are not verified independent people or recording environments. Any media attrition or identity union can reduce support. Source is not admitted for fitting."
+}

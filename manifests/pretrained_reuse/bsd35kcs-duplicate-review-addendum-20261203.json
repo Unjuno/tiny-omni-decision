@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED",
+  "study_id": "bsd35kcs-exact-duplicate-label-review-addendum-20261203",
+  "acquisition_status_at_capture": "IN_PROGRESS",
+  "source_manifest_sha256": "c9ac94046e0da7fe70fdc88d5481e2b51d4e35127f7f13f507ff9338b3f33c5e",
+  "duplicate_group_count": 4,
+  "review_rows": 8,
+  "duplicate_excess_rows": 4,
+  "cross_class_duplicate_groups": 2,
+  "cross_fold_duplicate_groups": 1,
+  "frozen_label_review_sample_overlap": 0,
+  "reviewer_count": 2,
+  "reviewer_orders_independent": true,
+  "source_ids_labels_uploaders_or_file_hashes_in_reviewer_files": false,
+  "reviewer_package": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-duplicate-review-package-20261203-attempt-01",
+    "package_manifest_sha256": "0fdfe1f89d54f7ce337b9bc97abe9671e8a418e116e7bd173b6e37d7e0252902",
+    "audio_sha256_set": "40db33f15d083c02e9d481413e0a704821ac1d09a870581a72049013bffc2a34"
+  },
+  "restricted_key": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-duplicate-review-restricted-20261203-attempt-01/restricted-key.json",
+    "sha256": "6de9f6a7467d04cf71e880ccb2e03f19404547ad611ca775cdcdb06575cf8050"
+  },
+  "human_review_completed": false,
+  "corpus_admitted_for_fit": false,
+  "live_acquisition_modified": false,
+  "frozen_sample_modified": false,
+  "model_or_gpu_used": false,
+  "sealed_evaluation_accessed": false,
+  "records_removed_or_relabelled": false
+}

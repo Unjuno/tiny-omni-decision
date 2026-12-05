@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import io
 import json
 import shutil
@@ -80,6 +81,7 @@ except ModuleNotFoundError:  # Executed as a standalone script from this directo
 # Keep multipart Range requests small; larger batches stalled against the
 # official Zenodo endpoint during the full-corpus acquisition attempt.
 BATCH_SIZE = 8
+RANGE_RETRY_DELAY_SECONDS = 5
 ATTRIBUTION_URL = "https://freesound.org/s/{sound_id}/"
 LICENSE_LABELS = ("CC0-1.0", "CC-BY-4.0")
 MINIMUM_FREE_SPACE_BYTES = 1_000_000_000
@@ -190,6 +192,15 @@ def fetch_ranges(
             except ValueError:
                 delay = 5
             time.sleep(delay)
+        except (
+            http.client.HTTPException,
+            TimeoutError,
+            ConnectionError,
+            urllib.error.URLError,
+        ):
+            if attempt + 1 == attempts:
+                raise
+            time.sleep(min(RANGE_RETRY_DELAY_SECONDS * (2**attempt), 60))
     raise AssertionError("unreachable retry loop")
 
 
@@ -409,6 +420,24 @@ def _choose_rows(rows: list[dict[str, str]], limit: int | None) -> list[dict[str
     return selected
 
 
+def _select_rows(
+    rows: list[dict[str, str]], *, limit: int | None, include_ids: set[str] | None
+) -> list[dict[str, str]]:
+    if include_ids is None:
+        return _choose_rows(rows, limit)
+    if limit is not None:
+        raise ValueError("--limit cannot be combined with an explicit ID selection")
+    if not include_ids:
+        raise ValueError("explicit ID selection must not be empty")
+    by_id = {row["sound_id"]: row for row in rows}
+    missing_or_ineligible = include_ids - by_id.keys()
+    if missing_or_ineligible:
+        raise ValueError(
+            f"{len(missing_or_ineligible)} requested IDs are absent from the pinned eligible corpus"
+        )
+    return [by_id[sound_id] for sound_id in sorted(include_ids)]
+
+
 def _sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as source:
@@ -427,6 +456,8 @@ def acquire(
     url: str = BSD35K_AUDIO_URL,
     archive_size: int = BSD35K_AUDIO_BYTES,
     resume_from: Path | None = None,
+    include_ids: set[str] | None = None,
+    requested_ids_file_sha256: str | None = None,
 ) -> dict[str, Any]:
     if batch_size < 1 or batch_size > 8:
         raise ValueError("batch size must be in 1..8")
@@ -444,7 +475,8 @@ def acquire(
         BSD10K_METADATA_MD5,
         10_956,
     )
-    selected_rows = _choose_rows(candidate_train_rows(rows35, rows10), limit)
+    eligible_rows = candidate_train_rows(rows35, rows10)
+    selected_rows = _select_rows(eligible_rows, limit=limit, include_ids=include_ids)
     if not selected_rows:
         raise ValueError("no eligible media selected")
     if limit is not None and limit < 1:
@@ -521,6 +553,10 @@ def acquire(
                 "\n".join(sorted(candidate_ids)).encode()
             ).hexdigest(),
             "selected_examples": len(selected),
+            "selection_policy": (
+                "explicit_ids" if include_ids is not None else "all_eligible_or_limit"
+            ),
+            "requested_ids_file_sha256": requested_ids_file_sha256,
             "selected_uncompressed_bytes": selected_bytes,
             "output_dir": str(output_dir),
             "audio_payload_accessed": True,
@@ -695,6 +731,11 @@ def main() -> None:
     parser.add_argument("bsd10k_metadata_zip", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--limit", type=int, help="deterministic license-stratified smoke count")
+    parser.add_argument(
+        "--include-ids-file",
+        type=Path,
+        help="newline-delimited explicit eligible sound IDs for a separate subset acquisition",
+    )
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     parser.add_argument(
         "--resume-from",
@@ -702,6 +743,15 @@ def main() -> None:
         help="verify and copy an incomplete deterministic prefix into a new output directory",
     )
     args = parser.parse_args()
+    include_ids: set[str] | None = None
+    ids_file_sha256: str | None = None
+    if args.include_ids_file is not None:
+        ids_bytes = args.include_ids_file.read_bytes()
+        ids_file_sha256 = hashlib.sha256(ids_bytes).hexdigest()
+        ids = [line.strip() for line in ids_bytes.decode("utf-8").splitlines() if line.strip()]
+        if len(ids) != len(set(ids)):
+            raise ValueError("explicit ID file contains duplicate IDs")
+        include_ids = set(ids)
     result = acquire(
         args.bsd35k_metadata_zip,
         args.bsd10k_metadata_zip,
@@ -709,6 +759,8 @@ def main() -> None:
         limit=args.limit,
         batch_size=args.batch_size,
         resume_from=args.resume_from,
+        include_ids=include_ids,
+        requested_ids_file_sha256=ids_file_sha256,
     )
     print(json.dumps(result, indent=2, sort_keys=True))
 

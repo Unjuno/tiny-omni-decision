@@ -1,0 +1,143 @@
+{
+  "audit_timestamp_utc": "2026-12-05T02:52:43.740356+00:00",
+  "data_bucket_url": "https://huggingface.co/buckets/humaidtech/EgoViz-120",
+  "dataset_card_revision": "7a84ecd3411b9f219b02f273c438f1ea12d74f52",
+  "dataset_card_url": "https://huggingface.co/datasets/humaidtech/EgoViz-120/commit/7a84ecd3411b9f219b02f273c438f1ea12d74f52",
+  "fit_admission": false,
+  "grouping": {
+    "candidate_independent_unit": "group_id",
+    "official_split": "UNKNOWN; none inspected or created",
+    "provisional_group_screen": 200,
+    "publisher_group_semantics": "capture session; same worker, site, and lighting",
+    "row_unit": "clip",
+    "unique_capture_sessions_below_screen": true,
+    "unique_person_count": "UNKNOWN; index has no person-level count"
+  },
+  "index_artifact": {
+    "bytes": 870961,
+    "filename": "index.parquet",
+    "last_modified_utc": "2026-08-28T13:42:43Z",
+    "sha256": "c83126637cc24a7ac2b3600724b50cf9c53966b9b098acc57d5534e14ade1074",
+    "xet_hash": "b62d08cdfb4932063cbeec6ec56a959b790903661e5ea7c267cae6592aeae088"
+  },
+  "label_and_task_assessment": {
+    "audio_stream_documented": false,
+    "category_text_fields_used_as_inputs": false,
+    "category_text_shortcut_risk": "Index contains category-aligned title/description fields; exclude them from a visual/sensor category task.",
+    "geographic_coverage": "single geography per publisher limitation",
+    "publisher_says_labels_are_model_generated_and_unverified": true
+  },
+  "metadata_summary": {
+    "category_capture_session_support_range": {
+      "max": 140,
+      "min": 10
+    },
+    "category_clip_imbalance_ratio": 11.7279,
+    "category_support": {
+      "cleaning_kitchen": {
+        "capture_sessions": 25,
+        "clips": 136
+      },
+      "cleaning_restroom": {
+        "capture_sessions": 54,
+        "clips": 332
+      },
+      "cleaning_windows": {
+        "capture_sessions": 37,
+        "clips": 172
+      },
+      "cooking_food": {
+        "capture_sessions": 10,
+        "clips": 193
+      },
+      "managing_laundry": {
+        "capture_sessions": 13,
+        "clips": 210
+      },
+      "managing_trash": {
+        "capture_sessions": 69,
+        "clips": 208
+      },
+      "mopping_floor": {
+        "capture_sessions": 140,
+        "clips": 1595
+      },
+      "organizing_items": {
+        "capture_sessions": 102,
+        "clips": 279
+      },
+      "preparing_cleaning_supplies": {
+        "capture_sessions": 132,
+        "clips": 790
+      },
+      "preparing_food": {
+        "capture_sessions": 25,
+        "clips": 541
+      },
+      "sweeping_floor": {
+        "capture_sessions": 58,
+        "clips": 159
+      },
+      "wiping_surfaces": {
+        "capture_sessions": 115,
+        "clips": 777
+      }
+    },
+    "clips_per_capture_session": {
+      "max": 203,
+      "median": 26,
+      "min": 1
+    },
+    "duplicate_chunk_id_excess_rows": 0,
+    "missing_required_field_counts": {
+      "category": 0,
+      "chunk_id": 0,
+      "group_id": 0,
+      "sequence_id": 0
+    },
+    "rows": 5392,
+    "unique_capture_sessions": 180,
+    "unique_chunk_ids": 5392,
+    "unique_sequences": 369
+  },
+  "not_admitted_reasons": [
+    "180 capture-session groups are below the provisional 200-group screen.",
+    "Per-category session support is sparse and imbalanced.",
+    "Publisher states labels are model-generated and not human-verified.",
+    "Single-geography source with no documented audio stream.",
+    "No person-level count or inspected official train/validation split.",
+    "Raw action-phase labels and their reliability were not inspected."
+  ],
+  "publisher": "Humaid Tech Inc.",
+  "publisher_declared_license": "CC-BY-4.0",
+  "repository_commit_before_audit": "57d4544478c434228cb8effad8efc14ce350a524",
+  "reproducibility": {
+    "audit_script_sha256": "52f0bb12540a7a63481b3c979c6e4e67cd642eb65d6ca7aac15c07ffee95b4c5",
+    "parquet_read_columns": [
+      "chunk_id",
+      "category",
+      "group_id",
+      "sequence_id"
+    ],
+    "summary_only_emits_aggregates": true
+  },
+  "runtime": {
+    "device": "CPU",
+    "pyarrow": "25.0.1",
+    "python": "3.11.9"
+  },
+  "schema_version": 1,
+  "scope": {
+    "action_phase_payload_accessed": false,
+    "category_metadata_read": true,
+    "index_metadata_downloaded": true,
+    "mcap_mp4_or_json_files_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute_used": false,
+    "raw_titles_or_descriptions_emitted": false,
+    "sealed_evaluation_accessed": false,
+    "training_or_evaluation_run_performed": false
+  },
+  "source": "EgoViz-120",
+  "status": "SCREENED_NOT_ADMITTED_LABEL_AND_GROUP_GATES"
+}

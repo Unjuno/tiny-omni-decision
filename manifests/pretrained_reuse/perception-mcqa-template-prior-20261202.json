@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "TRAIN_ONLY_POSITIONAL_SHORTCUT_DIAGNOSTIC",
+  "source": {
+    "name": "Google DeepMind Perception Test",
+    "revision": "3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf",
+    "split": "train only",
+    "annotation_archive_sha256": "9eaa6aad3fabdf4cde4955f333cfddf3b9e6839c5abcb271afa410870f640d78"
+  },
+  "method": {
+    "rows": 7392,
+    "videos": 1955,
+    "normalized_question_templates": 132,
+    "normalization": "lowercase ASCII alphanumeric tokens; whitespace collapsed",
+    "grouping": "leave every row from the target video out of its own prior",
+    "smoothing": "Laplace alpha=1",
+    "classes": "three answer positions"
+  },
+  "results": {
+    "global_position_prior": {
+      "accuracy": 0.33860930735930733,
+      "nll": 1.098678744320069,
+      "brier": 0.6667115508787983,
+      "ece_15": 2.0150811247399147e-07
+    },
+    "template_prior": {
+      "accuracy": 0.3495670995670996,
+      "macro_video_accuracy": 0.34804072596911473,
+      "macro_template_accuracy": 0.3467624574617686,
+      "nll": 1.1109259904405346,
+      "brier": 0.6744304966010464,
+      "ece_15": 0.04597331564341418
+    },
+    "template_minus_global_accuracy": 0.01095779220779225,
+    "answer_position_counts": {
+      "0": 2503,
+      "1": 2495,
+      "2": 2394
+    },
+    "template_video_support": {
+      "min": 6,
+      "median": 45,
+      "max": 688
+    }
+  },
+  "artifact": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/perception-mcqa-template-prior-20261202-attempt-01/result.json",
+    "sha256": "37bde96e5deea1a7bfba086cf94ad3f137c28f00ee6171fd0b2bf8adeeef22ec"
+  },
+  "integrity": {
+    "validation_test_sealed_opened": false,
+    "media_or_model_loaded": false,
+    "training_or_checkpoint_selection_performed": false,
+    "participant_session_script_independence_established": false
+  },
+  "limits": [
+    "This only diagnoses answer-position priors and is not model accuracy.",
+    "A leave-video-out split does not prove participant/session/script independence.",
+    "No uncertainty interval was computed; the small accuracy change is descriptive.",
+    "The source remains unadmitted for new model fitting or joint audio-video Decision claims."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION",
+  "source": "Hoshipu/RoboPro",
+  "source_revision": "90ec789bf4018eb9c0f75da9f69aab5c185f0fd0",
+  "repository": "https://huggingface.co/datasets/Hoshipu/RoboPro",
+  "rights": {
+    "pinned_card_license": "CC BY 4.0",
+    "attribution_required": true,
+    "uploader_authority_independently_established": false,
+    "status": "REVIEW",
+    "fit_admission": false
+  },
+  "method": {
+    "metadata_only": true,
+    "read_files": [
+      "README.md",
+      "croissant.json",
+      "lerobot/roboreal_all_80tasks/meta/info.json",
+      "lerobot/roboreal_all_80tasks/meta/episodes.jsonl",
+      "lerobot/roboreal_all_80tasks/meta/tasks.jsonl"
+    ],
+    "episode_parquet_values_read": false,
+    "video_or_audio_opened": false,
+    "action_or_state_values_read": false,
+    "model_or_gpu_used": false,
+    "sealed_audit_accessed": false,
+    "legacy_artifacts_modified": false
+  },
+  "hashes_sha256": {
+    "README.md": "4839860a9f4a1c074a0127303f29f22783047982937c8c3eb719e432610b8d54",
+    "croissant.json": "b14029ac2607facab7f334cbd0365dae0abeb2ad496466f13ee896520c913904",
+    "meta/info.json": "91c7d161a416685b08f9db5b195a6ba02f7047d966fa188e0262f854af386cfe",
+    "meta/episodes.jsonl": "88492784987d483618b5144f37bac8c3036bdaaa11d2df730f7b26a804b68658",
+    "meta/tasks.jsonl": "8e114f65fd235eeac8fcd1b32e3c95a859613c6e4af119179366394b976d65bc"
+  },
+  "publisher_card_claims": {
+    "episodes": 15999,
+    "frames": 3728445,
+    "base_tasks": 80,
+    "task_variants_per_base": 11,
+    "unique_language_prompts": 1622,
+    "robot": "Aloha-Agilex",
+    "operator_pool": "small, exact count not supplied",
+    "environment": "one fixed laboratory",
+    "storage_bytes": 43545131315
+  },
+  "pinned_metadata_observations": {
+    "episodes": 16000,
+    "frames": 3728773,
+    "task_rows": 1622,
+    "episode_index_range": [0, 15999],
+    "split": "train: 0:16000",
+    "validation_or_test_split_present": false,
+    "video_files": 48000,
+    "episode_parquet_files": 16000,
+    "video_views": 3,
+    "video_fps": 50,
+    "video_codec": "H.264",
+    "audio_present": false,
+    "state_dimensions": 14,
+    "action_dimensions": 14,
+    "episode_fields": ["episode_index", "tasks", "length"],
+    "task_fields": ["task_index", "task"],
+    "operator_session_scene_or_task_family_key": false,
+    "mapping_prompt_to_base_task_supplied": false,
+    "action_target_present": true,
+    "independently_verified_success_target_present": false
+  },
+  "blockers": [
+    "Pinned README claims 15,999 episodes and 3,728,445 frames, while info.json declares 16,000 episodes and 3,728,773 frames.",
+    "No official validation/test split exists; all episodes are assigned to train.",
+    "Episode metadata lacks collection/operator/session/scene identity.",
+    "The 1,622 prompt IDs are not mapped to 80 base tasks or 880 variants; semantic task holdout cannot be verified.",
+    "Single robot and fixed lab with a small, unquantified operator pool limit independent-source generalization.",
+    "Actions are demonstrations, not independently validated optimal decisions or task-success labels.",
+    "Uploader authority over all underlying materials requires confirmation before product-directed use."
+  ],
+  "report": "docs/pretrained_reuse/R2_ROBOPRO_SOURCE_SCREEN_20261205.md"
+}

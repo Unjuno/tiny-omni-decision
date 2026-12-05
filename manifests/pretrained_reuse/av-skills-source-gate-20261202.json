@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT_OR_QUALITY_SELECTION",
+  "source": {
+    "repository": "nvidia/av-skills",
+    "revision": "4429e34ee80f4fe13de31b5c8def4d86c4f0daa2",
+    "last_modified": "2026-07-22T18:11:06Z",
+    "declared_license": "other",
+    "terms": "NVIDIA OneWay Noncommercial License; derivative works restricted to non-commercial research",
+    "conversation_rows": 2862653,
+    "av_skills_rows": 2839035,
+    "av_think_rows": 23618,
+    "configs": ["AV-Skills: train", "AV-Think: train", "All: train"],
+    "independent_group_count": "UNKNOWN",
+    "source_media_rights": "source-specific terms remain applicable; redistribution is not guaranteed",
+    "annotation_character": "generated or transformed caption, QA, and reasoning; possible hallucination, timing, transcription, and modality-attribution errors"
+  },
+  "inspected_metadata": {
+    "api_response_sha256": "8cde8c5e9d0422c03fb1cbc8031b3ed041633dfd684d466e4d5a6250ea1b0416",
+    "pinned_readme_sha256": "419b232a30a3249edcecf4715769fb9a4c09a490a53529cc9afb41e9777c7111",
+    "license_docx_sha256": "16953209132ffe98ac132bd6764b2de1b2a64cb970ca76442c5fa678a0d8c98",
+    "external_snapshot_directory": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\av-skills-source-screen-20261202"
+  },
+  "limits": [
+    "No bulk annotation shard or media was downloaded or opened.",
+    "Only card preview examples were visible; no label-quality sample audit was conducted.",
+    "The row count is not a unique recording or independent-source count.",
+    "The release does not provide supplied-option calibrated Decision targets.",
+    "No validation/test payload or sealed audit was accessed.",
+    "No model, feature, GPU, fit, or paid compute was used."
+  ],
+  "decision_reasons": [
+    "Non-commercial-only license is incompatible with product-directed model training.",
+    "Underlying media have separate source-specific terms.",
+    "Source-level independent grouping and held-out split are not established.",
+    "Generated or transformed annotations do not yet establish task label quality.",
+    "Open-ended conversation targets do not match the supplied-option Decision interface."
+  ]
+}

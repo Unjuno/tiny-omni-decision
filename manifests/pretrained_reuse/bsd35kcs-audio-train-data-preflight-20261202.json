@@ -38,13 +38,101 @@
     "target": "23 BST second-level sound taxonomy labels",
     "excluded_other_label_count_after_license_filter": 2165,
     "eligible_23_class_rows_before_identity_exclusion": 29681,
-    "noise_note": "Creator-selected labels; publisher warns labels can be inconsistent; no independent adjudication or confidence field",
+    "noise_note": "Creator-selected labels; publisher warns labels can be inconsistent; confidence column exists but is empty in all 28,590 train candidates; no independent adjudication",
+    "label_quality_audit_plan": {
+      "status": "PRE_REGISTERED_SCREEN_PENDING_COMPLETE_AUDIO_ACQUISITION",
+      "seed": 17,
+      "maximum_examples_per_class": 20,
+      "grouping": "one example per uploader within each class",
+      "small_class_rule": "review all available uploader groups when fewer than 20 exist",
+      "review_protocol": "two independent reviewers classify audio only; source labels and title/tags/description/uploader are hidden; allow ambiguous/other and adjudicate disagreements",
+      "claim_limit": "gross-error screen only; this sample does not certify 95% label accuracy",
+      "training_use": "audit sample excluded from fitting unless a separately recorded policy later allows it",
+      "unique_uploader_groups_by_class": {
+        "fx-a": 174,
+        "fx-el": 250,
+        "fx-ex": 115,
+        "fx-h": 379,
+        "fx-m": 246,
+        "fx-n": 186,
+        "fx-o": 571,
+        "fx-v": 169,
+        "is-e": 81,
+        "is-k": 20,
+        "is-p": 85,
+        "is-s": 38,
+        "is-w": 17,
+        "m-m": 200,
+        "m-si": 172,
+        "m-sp": 79,
+        "sp-c": 24,
+        "sp-p": 25,
+        "sp-s": 108,
+        "ss-i": 172,
+        "ss-n": 432,
+        "ss-s": 97,
+        "ss-u": 349
+      }
+    },
     "metadata_shortcut_fields_present": [
       "title",
       "tags",
       "description"
     ],
-    "metadata_fields_used_as_audio_input": false
+    "metadata_fields_used_as_audio_input": false,
+    "metadata_shortcut_audit": {
+      "status": "COMPLETE_METADATA_ONLY_CONTROL_NOT_AUDIO_QUALITY_EVIDENCE",
+      "report": "docs/pretrained_reuse/R2_BSD35KCS_METADATA_SHORTCUT_AUDIT_20261202.md",
+      "receipt": "manifests/pretrained_reuse/bsd35kcs-metadata-shortcut-audit-20261202.json",
+      "result_sha256": "34bc1f49d2cd243665fb082d47422b137f29ca543855026aa73a30c70aada362",
+      "sample_weighted_accuracy": 0.4558586918502973,
+      "sample_weighted_macro_accuracy": 0.2675508090900019,
+      "class_uploader_macro_accuracy": 0.24601729500287187,
+      "uniform_23_way_chance_accuracy": 0.043478260869565216,
+      "audio_payload_accessed": false,
+      "fit_admitted": false
+    }
+  },
+  "encoder_candidates": {
+    "preferred_first_task_matched_candidate": {
+      "id": "efficientat-dymn04-as",
+      "source_commit": "a425fdce92572e602a1d5634799bd9f1f2efa806",
+      "checkpoint_sha256": "49b0e63577021994257b3de2ac5f1686d71554b93c8149f9d2568ad5760b904e",
+      "checkpoint_bytes": 8086973,
+      "parameters": 1961239,
+      "training_data_claim": "AudioSet",
+      "license": "MIT source; upstream checkpoint-specific commercial-use permission",
+      "runtime": "strict local load and finite official-preprocessing forward previously passed",
+      "bsd35kcs_decision_quality": "UNMEASURED",
+      "row_level_training_manifest": false,
+      "content_overlap_proven_absent": false,
+      "fit_admitted": false,
+      "reason_not_admitted": "Acquisition, media duplicate closure, grouped split validation, label-quality audit, task/distractor protocol, and shortcut controls remain open."
+    },
+    "larger_comparison_candidate": {
+      "id": "ast-audioset",
+      "model_revision": "MIT/ast-finetuned-audioset-10-10-0.4593@f826b80d28226b62986cc218e5cec390b1096902",
+      "checkpoint_sha256": "ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d",
+      "checkpoint_bytes": 346404948,
+      "parameters": 86594063,
+      "training_data_claim": "AudioSet",
+      "license": "BSD-3-Clause per pinned model card and original project",
+      "cutoff_status": "CUTOFF_COMPATIBLE_ON_AVAILABLE_PROVENANCE_NOT_CONTENT_LEVEL_OVERLAP_PROOF",
+      "bsd35kcs_decision_quality": "UNMEASURED",
+      "fit_admitted": false,
+      "reason_not_preferred": "Much larger resident budget; keep as a comparison only if the compact first candidate has an evidenced task-specific deficiency."
+    }
+  },
+  "preliminary_architecture_a_parameter_arithmetic": {
+    "status": "ARITHMETIC_ONLY_NOT_SELECTED",
+    "shared_image_video_backbone_assumption": "one VideoPrism-B checkpoint processes static image and video inputs; task quality remains separate",
+    "compact_audio_candidate_total_parameters_before_heads": 133716247,
+    "compact_audio_candidate_total_checkpoint_bytes": 535131757,
+    "compact_audio_candidate_headroom_below_200m_parameters": 66283753,
+    "ast_audio_variant_total_parameters_before_heads": 218349071,
+    "ast_audio_variant_total_checkpoint_bytes": 873449732,
+    "package_target_met": false,
+    "quantization_tested": false
   },
   "identity_gate": {
     "reference_dataset": "BSD10k v1.2 record 19868804",
@@ -165,6 +253,26 @@
       "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-01",
       "status": "INCOMPLETE_NO_WAV_WRITTEN"
     },
+  "current_resumed_attempt_snapshot": {
+    "observed_at_local": "2026-12-02T23:09:08+09:00",
+    "output_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+    "status": "IN_PROGRESS",
+    "acquisition_code_commit": "dd65d8a07da016545aac99d4f3643dcd02191ad9",
+    "selected_examples": 28590,
+    "selected_ids_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf",
+    "processed_examples": 1756,
+    "completed_examples": 1755,
+    "explicit_duration_exclusions": 1,
+    "last_processed_sound_id": "800723",
+    "decoded_bytes_so_far": 1724223490,
+    "media_manifest_sha256": "e7b7c87a8b09ab936e1a686ec127f58a6be5cb7330ca20ae9e9779bb0d1f8e0e",
+    "resumed_verified_prefix_from": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-06",
+    "resumed_prefix_manifest_sha256": "fb6540fef3f292036fb2ab58fbc0bdccf3996f263524872d6db3ae8623742870",
+    "batch_size": 8,
+    "gpu_or_paid_compute_used": false,
+    "dcase_evaluation_media_or_labels_accessed": false,
+    "note": "Point-in-time snapshot only. The old attempt-01 status above is historical; attempt-07 was confirmed live at observation."
+  },
     "attempt_02_parser_failure_partial_diagnostic": {
       "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-02/partial-diagnostic-528.json",
       "sha256": "d3cc61d788fce1f3ff11a2ceae32dca19d42268354170e311aa3452a78c79500",
@@ -262,17 +370,18 @@
     "tests": "tests/test_audit_bsd35kcs_metadata.py",
     "tests_sha256": "824def64f74a409b16c990597e7d80f5bcf28ddd378ded5bf4f4d1a9402839e2",
     "report": "docs/pretrained_reuse/R2_BSD35KCS_AUDIO_TRAIN_DATA_PREFLIGHT_20261202.md",
-    "report_sha256": "ff4b830b4c5c590081db51698e1aedbc363b205377637a4ee7915108a70bc19a",
-    "latest_source_commit": "6383eb6"
+    "report_sha256": "8ed555be0e337b6e0d6bc20814e2776f5737cd69fce2b3b49241a550ea71c26b",
+    "latest_source_commit": "789477198a950ada1840dd9e8a17c92b331bfd9d"
   },
   "remaining_gates": [
-    "audit pinned audio encoder license, pretraining source cutoff, preprocessing, parameter count, and local runtime",
-    "complete authorized acquisition of the metadata-approved candidates and reconcile the media manifest",
+    "complete authorized acquisition and reconcile the media manifest; exact acquisition attempts and explicit over-duration exclusions are tracked in the duration/resume report",
     "validate exact and perceptual media duplicates across uploader-presence folds, decode integrity, durations, and split identity",
     "freeze supplied-option task and random/sibling-hard-negative controls",
-    "measure label-only and metadata-only shortcuts",
+    "complete the pre-registered blinded, audio-only label audit after acquisition; report per-class agreement and errors; the metadata-only shortcut and class-prior controls are already recorded, but are not evidence of acoustic label quality",
+    "run the task-matched BSD35k-CS Decision comparison first with the 1.96M-parameter EfficientAT candidate; keep its audio-only result task-scoped and retain the 86.59M AST only as a larger diagnostic candidate",
+    "document that EfficientAT is AudioSet-pretrained but has no released item-level training manifest or content-overlap proof; do not claim a blind cutoff or contamination-free result",
     "keep BSD10k public validation as development only; do not access DCASE evaluation labels or media",
-    "resolve and document the publisher 30-second duration mismatch before defining a new immutable acquisition selection; do not resume attempt-03 unchanged"
+    "retain all over-30-second source records as explicit logged exclusions; do not change source IDs, split or repeat policy silently"
   ],
   "primary_sources": [
     "https://zenodo.org/records/19187100",

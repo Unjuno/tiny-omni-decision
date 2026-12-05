@@ -1,0 +1,78 @@
+# R2 data-quality priority — 2026-12-02
+
+## Decision
+
+`NO_NEW_DATASET_ADMITTED_FOR_A_BROAD_MULTIMODAL_QUALITY_CLAIM`.
+
+The limiting evidence is the number and quality of independent labeled sources,
+not a shortage of fusion branches. The existing results support narrow,
+task-specific development conclusions. They do not support the project-wide
+95–98% target or a general four-modality claim. Do not start another model fit
+until a dataset passes the source, group, label, and task-necessity gates below.
+
+This is a read-only synthesis of existing repository reports. It opened no new
+media, annotation, model, feature cache, public test, or sealed-audit payload;
+it ran no model or GPU job and changed no existing dataset, run, checkpoint, or
+user worktree.
+
+## Evidence that changes the next action
+
+| Source/task | Rows or clips | Independent support currently established | Label/task evidence | Disposition |
+|---|---:|---|---|---|
+| MAVD traffic AV Decision | 540 clips | 19 parent recordings across four sites; truck-positive labels occur in nine parent recordings | Joint fusion exceeds audio-only by +3.56 pp Accuracy in a paired parent-recording bootstrap (95% interval +1.88 to +5.19 pp); this is exposed development CV and rare-class support is weak | Preserve as a narrow positive fusion result. No more tuning on its exposed validation; obtain new independently recorded positives before broad claims. |
+| Greatest Hits material/action/reaction | 32,582 questions over 409 development parents; fixed partition has 308 train parents and 101 validation parents | 21 train and five validation date groups; actor/site identity across dates and near-duplicate independence are unknown | Three native targets and synchronized inputs exist, but only 21 visually reviewed examples; source labels and physical AV contact timing are not independently certified. Scoped exploratory use only. | Keep current split and artifacts. Do not call it a certified both-required or unseen-actor/site benchmark. |
+| Perception Test train annotations | 7,392 MCQA questions over 2,184 train videos; 1,883 videos co-locate MCQA, action and sound labels | Participant/session/script IDs are absent from the training metadata; identical wording collapses to 132 templates | Co-location is promising for auxiliary losses, but does not prove MCQA requires both AV inputs. Earlier cohorts are exposed. | No new fit/selection on these cohorts. Seek stronger group identity and an unexposed task. |
+| RoboCasa multi-output temporal study | 9,846 train queries / 548 scene groups in four simulated workflows | Scene groups exist, but target support differs by task and objective; the fixed cross-task Y-action label is constant neutral on all 1,698 NavigateKitchen rows | The pooled action label rewards a metadata-only prior on NavigateKitchen. A 4-second learned future-DINO predictor still loses to persistence; stage targets are simulator-derived and exist in only two tasks. There is no audio. | Do not add branches/losses to this pooled target. Keep action tasks and future-state/video objectives separate, use scene-grouped folds and persistence/task-prior baselines, and require each auxiliary target to beat its own baseline before sharing it. |
+| RoboCasa Pick-and-Place gripper command | 3,958 same-time command queries; 1,841 train / 2,117 exposed validation, 198 validation scene groups | The target is demonstrated `open/close` command at the same timestamp, not a future action or human-preferred action. Third-party assets' rights remain unresolved. | Current gripper position alone reaches 89.51% Accuracy; removing those two dimensions drops state-only to 68.02%. Task+state+text+video has 100% train Accuracy but 74.96% validation Accuracy, NLL 1.344, ECE .204. One task has a single instruction across all episodes. There is no audio. | Treat as a shortcut/alignment warning, not a multi-branch quality result. Do not reuse its exposed validation. A future-action target, new independent scenes, task diversity, and rights review are required before another fit. |
+| AVMIT train annotations | 54,559 eligible rows; 10,111 development proxy groups | Groups inferred from YouTube IDs or filename stems, not certified source identities | Three human ratings per clip; the annotation audit included the prior sealed split, the advertised feature archive returned 403, and rights to underlying videos remain separate | Do not reuse the exposed partition as blind evaluation. No feature fit until retrieval, rights, split, and exposure gates are resolved. |
+| ADL audio/vibration | 8,615 trials in the complete source | 14 human participants, one room; five sensor devices repeat each underlying trial | One activity label per event; no video or independent multi-output targets | Not enough independent participants for product-quality selection. Do not reacquire: the complete verified acquisition already exists. |
+| AV-Skills | 2,862,653 conversation rows | Independent recording/source count and held-out grouping are not established | Generated/transformed open-ended AV conversations; non-commercial-only dataset and derivative-work terms; underlying media keep source-specific rights | Not compatible with product-directed training. Metadata-only screen; do not use to inflate rows. |
+| AVCC conversation turn-taking | 408 segments from 29 whole videos; 17 train / 5 validation / 7 test videos (publisher-reported) | Video-disjoint split is described, but only five validation video groups | The task is meaningful audiovisual next-speaker / hold-shift prediction with a publisher-reported human reference study. Dataset access is gated, CC BY-NC 4.0 / non-commercial only, and source media are YouTube/Twitch. | `NOT_ADMITTED_FOR_PRODUCT_DIRECTED_PATH`; no access request or personal information submitted. Five validation groups also fail the provisional 200-group screen. Metadata-only record: [AVCC preflight](R2_AVCC_SOURCE_PREFLIGHT_20261202.md). |
+| AVQA audio-visual question answering | Official page identifies YouTube video IDs and timestamps; exact independent split counts were not verified | Video-level grouping is possible from listed IDs, but validation group/class support and content overlap remain unknown | Manually annotated four-choice questions carry `View`, `Sound`, or `Both` relation tags. This is a useful matched-ablation design reference, not proof that `Both` questions truly require both modalities. | `NOT_ADMITTED_FOR_PRODUCT_DIRECTED_PATH`: official terms limit use to personal/classroom purposes and prohibit commercial advantage; original VGG-Sound/YouTube rights remain separate. Metadata only; [AVQA preflight](R2_AVQA_SOURCE_PREFLIGHT_20261202.md). |
+| CATER synthetic temporal object decision | Preserved local cohort: 1,196 train / 308 validation video groups; all 1,504 media file hashes and group separation reverified | Zero video-ID or exact media-hash overlap; validation was already used for checkpoint selection and is exposed | Existing saved Path A report has 1,120 validation queries. Video Accuracy/NLL/Brier/ECE = 0.1884/1.8816/0.8370/0.0170; text-only = 0.1946/1.8811/0.8369/0.0139. Variable 5–10 option counts give 14.68% expected uniform-random accuracy, not 25%. Video-minus-text macro Accuracy interval includes zero; temporal/shuffled/permuted-video aggregate metrics are nearly unchanged. The report reuses a checkpoint, lacks training history, and its original training directory is absent. | Preserve as a weak synthetic temporal diagnostic, not a natural video quality result. Keep `REVIEW_NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT`: exact pre-generated archive/embedded-asset rights are unresolved despite the upstream README's Apache-2.0 statement and CLEVR lineage. Do not rerun or tune on the exposed validation. [Artifact reconciliation](R2_CATER_PRESERVED_ARTIFACT_RECONCILIATION_20261202.md). |
+| SyncReward-Data AV synchronization | Publisher reports 80,001 human ratings over 57,099 generated AV clips; five raters; 54,463 train / 1,636 validation clips | Published split separates `(prompt UID, generator)`, so same prompt may cross splits; 183 of the 1,000 bench clips came from validation and influenced checkpoint selection | Narrow AV synchronization target could become a pairwise clip-selection Decision task; 38,695 clips have only one rating and just 26 have five | `NOT_ADMITTED_FOR_PRODUCT_DIRECTED_FIT`: Apache-2.0 covers annotations/manifests/scripts, while each generator's output terms apply and are unresolved. 213.2 GB media not acquired. Metadata-only screen: [SyncReward source screen](R2_SYNCREWARD_SOURCE_SCREEN_20261205.md). |
+
+Evidence sources: [MAVD parent support](R2_MAVD_PARENT_TARGET_COVERAGE_20261201.md), [MAVD paired uncertainty](R2_MAVD_PARENT_RECORDING_BOOTSTRAP_20261202.md), [Greatest Hits review](R2_GREATEST_HITS_SOURCE_REVIEW_RESULTS_20261017.md), [Perception Test coverage](R2_PERCEPTION_TRAIN_MULTITASK_COVERAGE_20261202.md), [AVMIT exposure correction](R2_AVMIT_SEALED_LABEL_EXPOSURE_CORRIGENDUM_20261201.md), [ADL full reconciliation](R2_ADL_FULL_SOURCE_RECONCILIATION_20261201.md), and [AV-Skills source gate](R2_AV_SKILLS_SOURCE_GATE_20261202.md).
+
+For the RoboCasa multi-output row, see the [task-semantics audit](R2_ROBOCASA_ACTION_OPTION_TASK_SEMANTICS_20261201.md), [train-only temporal target-support audit](R2_ROBOCASA_TEMPORAL_HORIZON_SUPPORT_20261201.md), [4-second scene-grouped prediction comparison](R2_ROBOCASA_FOUR_SECOND_GROUP_CV_20261201.md), and [shared-gradient diagnostic](R2_ROBOCASA_MULTITASK_GRADIENT_DIAGNOSTIC_20261201.md). For the Pick-and-Place row, see the [gripper decision diagnostic](R2_ROBOCASA_PICKPLACE_GRIPPER_DECISION_20261201.md). Distinct losses are an experimental way to encourage functional specialization; they do not establish target quality or improved downstream decisions.
+
+## Required admission gates for the next source
+
+1. Pin the publisher revision, data terms, and exact archive/file hashes before
+   acquisition. The grant must cover the intended model-training use; repository
+   code licenses do not grant rights to embedded media.
+2. Establish the true independent unit (person, recording session, source
+   video, scene, or site) from publisher metadata. Row, clip, device, question,
+   and filename counts are not substitutes for that unit.
+3. Show train and validation support per target/class after grouping, report
+   rare-positive group counts, and check exact plus normalized/perceptual
+   overlap against prior project use. Keep all difficult examples and classes.
+4. Audit how the labels were produced, their ambiguity, and their relationship
+   to the input. For an AV claim, define the target before evaluation and use
+   matched query-only, audio-only, video-only, and fused controls. Input
+   co-location alone is not proof of complementary information.
+5. Keep public-test and sealed-audit labels out of source selection, split
+   design, model selection, and repeated inspection. Do not convert a previously
+   exposed split into a new blind set by renaming it.
+6. Only after these gates pass, create a small frozen-feature Path A run with
+   source-grouped validation. Save sample IDs, group IDs, split and content
+   hashes, label counts, and per-class metrics before model fitting.
+
+The provisional 200-independent-group floor remains a screening threshold,
+not proof that a task is easy or that labels are reliable. The minimum support
+must also be judged per class and per target. If no source clears these gates,
+continue R1/runtime and data-source work; do not compensate with more capacity,
+more epochs, repeated data, or synthetic labels.
+
+## Next action
+
+Prioritize a **new, rights-cleared source with auditable independent groups and
+human-verified task labels**, after checking the source inventory for prior
+downloads and exposure. Prefer sources that provide task-relevant recordings
+from multiple independent people/sites and meaningful target support. Preserve
+the existing MAVD and Greatest Hits results as bounded development references;
+do not refit their exposed splits. A new source is admitted only after the
+gates above are demonstrated from pinned source metadata and split-level counts.
+
+No new source passed that gate in this update. The overall Omni objective and
+the four-modality quality target remain open.

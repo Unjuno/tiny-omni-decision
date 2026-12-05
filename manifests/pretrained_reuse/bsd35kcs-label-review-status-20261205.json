@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "snapshot_local": "2026-12-05T12:16:58+09:00",
+  "status": "REVIEW_PENDING_NO_JUDGMENTS",
+  "source": "BSD35K-CS",
+  "packages": {
+    "main_blind_review": {
+      "rows_per_reviewer": 453,
+      "reviewers": {
+        "reviewer-1": {
+          "judgment": 0,
+          "confidence_1_to_5": 0,
+          "ambiguous_reason": 0,
+          "notes": 0,
+          "sha256": "b3b0bd463f64999d57f0abf9bade74ff054f22d42fa4d43a98882cf9055b0a43"
+        },
+        "reviewer-2": {
+          "judgment": 0,
+          "confidence_1_to_5": 0,
+          "ambiguous_reason": 0,
+          "notes": 0,
+          "sha256": "cc5e8881ad1b6935304495a985da246293e36a3e596bf1880cb0a47cf188e393"
+        }
+      }
+    },
+    "duplicate_label_adjudication": {
+      "rows_per_reviewer": 8,
+      "reviewers": {
+        "reviewer-1": {
+          "judgment": 0,
+          "confidence_1_to_5": 0,
+          "ambiguous_reason": 0,
+          "notes": 0,
+          "sha256": "17a3930dd4a5d9b94e2471fc50ded93f4b3f950d6f9d9cc77ed1e8ee94ff7b7b"
+        },
+        "reviewer-2": {
+          "judgment": 0,
+          "confidence_1_to_5": 0,
+          "ambiguous_reason": 0,
+          "notes": 0,
+          "sha256": "10e6468c9b3a4b81ca18e293bc76f43cf6b47ea33ab3089e187882d2bc47e782"
+        }
+      }
+    }
+  },
+  "acquisition_snapshot": {
+    "snapshot_local": "2026-12-05T12:17:56+09:00",
+    "pid": 11472,
+    "process_alive": true,
+    "completed_examples": 16842,
+    "processed_examples": 16900,
+    "selected_examples": 28590,
+    "explicit_duration_exclusions": 58,
+    "status": "IN_PROGRESS"
+  },
+  "scope": {
+    "review_response_fields_counted_only": true,
+    "reviewer_sheet_hashes_checked": true,
+    "blind_ids_or_cell_values_emitted": false,
+    "audio_payload_opened": false,
+    "restricted_source_labels_opened": false,
+    "model_or_gpu_used": false,
+    "sealed_audit_accessed": false,
+    "review_sheets_modified": false,
+    "acquisition_process_or_artifacts_modified": false
+  },
+  "fit_admission": false,
+  "compared_with_2026_12_03_snapshot": "All four response sheet hashes are unchanged; all judgment and other response fields remain empty."
+}

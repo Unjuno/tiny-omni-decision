@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "screen_date": "2026-12-05",
+  "dataset": "iNaturalist Research Grade Animalia CC0 paired image/audio metadata",
+  "source_manifest_snapshot_date": "2026-12-04",
+  "train_manifest_sha256": "690b3abb3bfdbf811f6bba2cd43aca243de66454a208eb5fb0ffea41eac0dc34",
+  "validation_manifest_sha256": "cbcd44632f7cf092f06bcca5bde5ce6c63c51b50524d9425f374d0dc0bf51452",
+  "source_summary_sha256": "d3faa736622e02396b291639bd67efe267a634cbb16a1979c24101bcc7a88982",
+  "taxonomy_api": "https://api.inaturalist.org/v1/taxa",
+  "taxonomy_metadata_retrieved_utc": "2026-12-05T05:18:32Z",
+  "taxonomy_cache_external_path": "C:/CodexArtifacts/inat-animalia-taxonomy-support-20261205-attempt01/taxa.jsonl",
+  "taxonomy_cache_sha256": "cc93341a60312a471109880e5fd8f54eff60430eaf87f8445d35ef074e7c2d44",
+  "taxonomy_retrieval_receipts_external_path": "C:/CodexArtifacts/inat-animalia-taxonomy-support-20261205-attempt01/retrieval-receipts.json",
+  "taxonomy_retrieval_receipts_sha256": "cd9c519a664e56f31fc889eecd11853e229830ed97587e6768ba6205c256aabb",
+  "counts": {
+    "train_rows": 2694,
+    "validation_rows": 916,
+    "unique_observations": 3610,
+    "unique_train_observer_groups": 509,
+    "unique_validation_observer_groups": 129,
+    "cross_split_observer_group_overlap": 0,
+    "source_api_rows": 5304,
+    "rows_after_known_identity_filter": 5291,
+    "historical_exposure_jsonl_files_scanned": 0
+  },
+  "support_by_rank": {
+    "class": {
+      "label_count": 8,
+      "labels_ge_5_observer_groups_each_split": 4,
+      "labels_ge_10_observer_groups_each_split": 4,
+      "labels_ge_20_observer_groups_each_split": 3,
+      "class_counts_external_summary": true
+    },
+    "order": {
+      "label_count": 48,
+      "labels_ge_5_observer_groups_each_split": 18,
+      "labels_ge_10_observer_groups_each_split": 10,
+      "labels_ge_20_observer_groups_each_split": 3
+    },
+    "family": {
+      "label_count": 196,
+      "labels_ge_5_observer_groups_each_split": 41,
+      "labels_ge_10_observer_groups_each_split": 19,
+      "labels_ge_20_observer_groups_each_split": 5
+    }
+  },
+  "broad_class_support": [
+    {"label": "Aves", "train_groups": 452, "validation_groups": 114, "train_rows": 2299, "validation_rows": 784},
+    {"label": "Mammalia", "train_groups": 62, "validation_groups": 21, "train_rows": 99, "validation_rows": 45},
+    {"label": "Insecta", "train_groups": 65, "validation_groups": 20, "train_rows": 169, "validation_rows": 53},
+    {"label": "Amphibia", "train_groups": 69, "validation_groups": 17, "train_rows": 119, "validation_rows": 31},
+    {"label": "Reptilia", "train_groups": 5, "validation_groups": 2, "train_rows": 5, "validation_rows": 2},
+    {"label": "Malacostraca", "train_groups": 2, "validation_groups": 0, "train_rows": 2, "validation_rows": 0},
+    {"label": "Gastropoda", "train_groups": 1, "validation_groups": 0, "train_rows": 1, "validation_rows": 0},
+    {"label": "Arachnida", "train_groups": 0, "validation_groups": 1, "train_rows": 0, "validation_rows": 1}
+  ],
+  "disposition": "NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION",
+  "fit_or_model_evaluation": false,
+  "media_downloaded_or_opened": false,
+  "blockers": [
+    "historical exposure scan covered zero JSONL files and the identity inventory is incomplete",
+    "photo/audio media hashes and decode checks not performed",
+    "blind paired asset-to-label review not performed",
+    "photo/audio joint necessity has not been tested against single-input controls",
+    "validation support is imbalanced and only three broad classes have at least 20 independent validation observers",
+    "pretrained encoder exposure to iNaturalist is unknown"
+  ],
+  "summary": "C:/CodexArtifacts/inat-animalia-taxonomy-support-20261205-attempt01/summary.json",
+  "report": "docs/pretrained_reuse/R2_INAT_ANIMALIA_TAXONOMY_SUPPORT_20261205.md"
+}

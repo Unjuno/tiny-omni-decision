@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "VALIDATED_PARTIAL_SAMPLE_REVIEW_PACKAGE_NOT_REVIEWED",
+  "sample_count_frozen": 457,
+  "reviewable_audio_count": 453,
+  "duration_excluded_count": 4,
+  "duration_exclusion_reason": "duration_exceeds_30_seconds",
+  "sample_id_order_sha256": "068fff000e8495e41408baefe9fdb6a36d193b0a007204df15e355130c5c778e",
+  "selected_ids_file_sha256": "5202df1207df6db1efa7100302541ce034e0cb048c20da68096038a8ab6a0d3c",
+  "media_manifest_sha256": "170e2bb40d065a49fcb6faf753c299e0a608cd0a34d02f91274204b4aff93ac1",
+  "validation_report_sha256": "2acd6f7a7cc95999a76ad9130130d826662525c8e3da483b3a0069cb54dbaac2",
+  "review_package_manifest_sha256": "5ac0dc61a430f750402eeefd2ac034d411f064cc514f1130d2f53a07b4295bb41",
+  "review_audio_sha256_set": "a9610c285a23b338a2c200d4310fa012546741870c8f25c59f33a576d64a5350",
+  "restricted_key_sha256": "3f7f33283856b44a39dd4783b1d69308efd0c886783424a65e65f275ade5f701",
+  "validation_status": "PASS_WITH_EXPLICIT_DURATION_EXCLUSIONS",
+  "reviewer_sheets_created": 2,
+  "human_review_completed": false,
+  "corpus_admitted_for_fitting": false,
+  "sealed_evaluation_accessed": false,
+  "model_or_gpu_used": false,
+  "outputs": {
+    "acquisition": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-blind-review-audio-20261203-attempt-01",
+    "validation": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-blind-review-acquisition-20261203-attempt-01/validation-explicit-subset.json",
+    "review_package": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-blind-review-package-20261203-attempt-01",
+    "restricted_key": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-blind-review-restricted-20261203-attempt-01/restricted-key.json"
+  }
+}

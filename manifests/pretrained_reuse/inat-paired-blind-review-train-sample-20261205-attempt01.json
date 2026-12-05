@@ -1,0 +1,32 @@
+{
+  "format": "inat_paired_asset_blind_review_package_receipt_v1",
+  "status": "READY_FOR_INDEPENDENT_HUMAN_REVIEW_NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION",
+  "seed": 17,
+  "pairs": 27,
+  "assets": 54,
+  "assets_by_kind": {
+    "photo": 27,
+    "audio": 27
+  },
+  "selected_class_counts": {
+    "Amphibia": 5,
+    "Aves": 5,
+    "Gastropoda": 1,
+    "Insecta": 5,
+    "Malacostraca": 2,
+    "Mammalia": 5,
+    "Reptilia": 4
+  },
+  "selection_policy": "train split only; historical observation/photo/sound identities excluded; one sample per observer; deterministic seed-17 SHA-256 order; cap 5 per class",
+  "validation_content_used_for_sample_selection": false,
+  "licenses_verified": "27/27 observation, photo and sound license fields CC0 in official API receipts",
+  "review_package_sanitized": true,
+  "photo_normalized_rgb_preserved": true,
+  "audio_encoded_payload_preserved": true,
+  "blind_media_manifest_sha256": "a9921337121b336ea72a798a31b51049a8782e5d51805888414ade88e33e936b",
+  "zip_sha256": "edbfee1a783d64e87b3a92e494384495668d82fc634a3df345ce348f7fe9c402",
+  "zip_bytes": 24725184,
+  "source_media_not_committed": true,
+  "training_or_model_evaluation_performed": false,
+  "next_gate": "two independent reviewers complete both blank sheets; audit agreement and pair/label plausibility before any candidate admission"
+}

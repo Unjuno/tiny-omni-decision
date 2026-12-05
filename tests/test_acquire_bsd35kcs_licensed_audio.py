@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
 import io
 import json
 import wave
@@ -10,12 +11,27 @@ import pytest
 
 from scripts.pretrained_reuse.acquire_bsd35kcs_licensed_audio import (
     _data_start,
+    _select_rows,
     _unpack_audio,
     _validate_wav,
     _verify_partial_resume,
+    fetch_ranges,
     parse_multipart_ranges,
 )
 from scripts.pretrained_reuse.inspect_bsd35kcs_remote_audio_zip import BSD35K_AUDIO_MD5
+
+
+def test_explicit_acquisition_ids_are_sorted_and_must_be_eligible() -> None:
+    rows = [
+        {"sound_id": "102", "license_id": "CC0-1.0"},
+        {"sound_id": "101", "license_id": "CC-BY-4.0"},
+    ]
+    selected = _select_rows(rows, limit=None, include_ids={"102", "101"})
+    assert [row["sound_id"] for row in selected] == ["101", "102"]
+    with pytest.raises(ValueError, match="absent from the pinned eligible corpus"):
+        _select_rows(rows, limit=None, include_ids={"999"})
+    with pytest.raises(ValueError, match="cannot be combined"):
+        _select_rows(rows, limit=1, include_ids={"101"})
 
 
 def test_multipart_parser_uses_declared_lengths_even_if_payload_has_boundary_bytes() -> None:
@@ -68,6 +84,55 @@ def test_multipart_parser_accepts_payload_after_single_content_range_line_ending
 
     assert result[(10, 41)] == payload1
     assert result[(50, 52)] == payload2
+
+
+def test_fetch_ranges_retries_a_truncated_http_response(monkeypatch) -> None:
+    from scripts.pretrained_reuse import acquire_bsd35kcs_licensed_audio as acquisition
+
+    payload = b"verified-range"
+    requested_range = (10, 10 + len(payload) - 1)
+    calls = 0
+    delays: list[float] = []
+
+    class Response:
+        status = 206
+
+        def __init__(self, *, truncated: bool) -> None:
+            self.headers = {
+                "Content-Range": f"bytes {requested_range[0]}-{requested_range[1]}/1000"
+            }
+            self.truncated = truncated
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args) -> None:
+            return None
+
+        def read(self) -> bytes:
+            if self.truncated:
+                raise http.client.IncompleteRead(b"partial", len(payload) - 7)
+            return payload
+
+    def fake_urlopen(_request, *, timeout):
+        nonlocal calls
+        assert timeout == 180
+        calls += 1
+        return Response(truncated=calls == 1)
+
+    monkeypatch.setattr(acquisition.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(acquisition.time, "sleep", delays.append)
+
+    result = fetch_ranges(
+        "https://example.test/audio.zip",
+        [requested_range],
+        total_size=1000,
+        attempts=3,
+    )
+
+    assert result == {requested_range: payload}
+    assert calls == 2
+    assert delays == [5]
 
 
 def test_partial_resume_requires_and_accepts_verified_selected_prefix(tmp_path) -> None:

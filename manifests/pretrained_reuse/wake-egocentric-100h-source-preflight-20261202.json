@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "audit_id": "wake-egocentric-100h-source-preflight-20261202",
+  "source": "wake-inc/egocentric-100h",
+  "revision": "b4d2fe6bab57e83fce2edb3a1178f0660428057e",
+  "status": "CANDIDATE_NOT_ADMITTED_GATE_AND_TASK_PENDING",
+  "access_state": {
+    "private": false,
+    "gated": "auto",
+    "gate_accepted": false,
+    "personal_information_submitted": false,
+    "data_payload_accessed": false,
+    "checksum_payload_accessed": false,
+    "media_accessed": false
+  },
+  "license": {
+    "card_declared": "Apache-2.0",
+    "independently_verified_for_all_contributor_content": false
+  },
+  "pinned_card": {
+    "url": "https://huggingface.co/datasets/wake-inc/egocentric-100h",
+    "api_url": "https://huggingface.co/api/datasets/wake-inc/egocentric-100h?blobs=true",
+    "api_revision": "b4d2fe6bab57e83fce2edb3a1178f0660428057e",
+    "readme_blob_id": "8dc5f47808e0b0953bc6e9d9e7d95978f2659a71",
+    "readme_bytes": 28132,
+    "readme_payload_fetched": false
+  },
+  "publisher_card_claims": {
+    "hours": 100.31,
+    "episodes": 926,
+    "frames": 10832086,
+    "tasks": 160,
+    "contributors": 448,
+    "countries": 44,
+    "capture_devices": 54,
+    "official_splits": ["train"],
+    "video": true,
+    "audio": false,
+    "imu": true,
+    "frames_with_imu": 10659857,
+    "state_zero_filled": true,
+    "action_zero_filled": true,
+    "hand_tracking_present": false,
+    "robot_action_stream_present": false,
+    "decision_success_labels_present": false,
+    "codec_claims": {
+      "hevc_h265_episodes": 824,
+      "h264_episodes": 102
+    },
+    "random_seek_timestamp_failures_documented": true
+  },
+  "repository_listing": {
+    "api_file_count": 1860,
+    "api_total_bytes": 528232585970,
+    "api_video_files": 926,
+    "api_video_bytes": 526659807332,
+    "api_data_parquet_files": 926,
+    "api_data_parquet_bytes": 1570853328,
+    "card_packaged_file_count": 1857,
+    "card_packaged_bytes": 528232035486,
+    "api_vs_card_file_count_delta": 3,
+    "api_vs_card_byte_delta": 550484,
+    "sizes_verified_from_downloaded_payload": false
+  },
+  "task_quality_gates": {
+    "option_based_decision_task_defined": false,
+    "task_label_independent_of_instruction_text": false,
+    "video_imu_joint_necessity_verified": false,
+    "contributor_disjoint_split_available": false,
+    "runtime_decoder_validated": false
+  },
+  "resource_note": {
+    "card_full_export_bytes": 528232035486,
+    "card_metadata_only_bytes_approx": 1600000000,
+    "local_C_free_gib_approx": 0.23,
+    "local_D_free_gib_approx": 214.50,
+    "full_export_fits_local_storage": false
+  },
+  "compute": {
+    "training": false,
+    "evaluation": false,
+    "gpu_used": false,
+    "cloud_used": false,
+    "paid_compute": false
+  },
+  "report": "docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_100H_SOURCE_PREFLIGHT_20261202.md"
+}
