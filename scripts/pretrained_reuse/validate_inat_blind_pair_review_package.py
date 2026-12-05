@@ -138,7 +138,12 @@ def validate_package(package_dir: Path, *, decode_media: bool = True) -> dict:
                 } & FORBIDDEN_IMAGE_INFO_KEYS:
                     raise ValueError(f"descriptive image metadata remains in {relative}")
         elif decode_media:
-            import av
+            try:
+                import av
+            except ImportError as exc:
+                raise RuntimeError(
+                    "audio decode validation requires PyAV; install the optional 'av' package"
+                ) from exc
 
             decoded_frames = 0
             decoded_samples = 0

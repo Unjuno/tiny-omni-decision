@@ -47,7 +47,15 @@ def _build_package(tmp_path):
         if kind == "photo":
             row.update({"width": 3, "height": 2, "format": "JPEG"})
         else:
-            row.update(_audio_decode_summary(path))
+            row.update(
+                {
+                    "decoded_frames": 1,
+                    "sample_rate_hz": 8000,
+                    "channels": 1,
+                    "decoded_samples": 800,
+                    "duration_seconds": 0.1,
+                }
+            )
         rows.append(row)
     manifest = {
         "format": "inat_blind_review_media_manifest_v1",
@@ -68,7 +76,13 @@ def _build_package(tmp_path):
 
 
 def test_validates_media_hash_decode_and_blank_reviewer_sheet(tmp_path):
+    pytest.importorskip("av")
     package, _manifest = _build_package(tmp_path)
+    audio_path = package / "media" / "pair-001.wav"
+    manifest = json.loads((package / "media-manifest.json").read_text())
+    audio_row = next(row for row in manifest["rows"] if row["kind"] == "audio")
+    audio_row.update(_audio_decode_summary(audio_path))
+    (package / "media-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 
     result = validate_package(package)
 

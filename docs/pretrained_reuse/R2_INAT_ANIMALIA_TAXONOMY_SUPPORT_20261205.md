@@ -228,6 +228,9 @@ The selection, metadata sanitizer, and package validator are reproducible CPU
 tools in [`select_inat_paired_asset_review_sample.py`](../../scripts/pretrained_reuse/select_inat_paired_asset_review_sample.py),
 [`sanitize_inat_blind_pair_review_package.py`](../../scripts/pretrained_reuse/sanitize_inat_blind_pair_review_package.py),
 and [`validate_inat_blind_pair_review_package.py`](../../scripts/pretrained_reuse/validate_inat_blind_pair_review_package.py).
+Audio remuxing and full audio decode require the optional local `av` (PyAV)
+package; metadata/hash and image checks do not. Codec integration tests run when
+PyAV is present and skip otherwise.
 Their targeted tests pass (7 tests); full repository verification passes Ruff,
 **3,324 tests with 11 skipped**, and all CI model/dataset-catalog manifest
 validation commands. Package revalidation reports 27 blinded pairs, 54

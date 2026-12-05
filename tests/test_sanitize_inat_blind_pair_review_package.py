@@ -3,8 +3,11 @@ import hashlib
 import json
 import wave
 
-import av
+import pytest
 from PIL import Image
+
+pytest.importorskip("av")
+import av
 
 from scripts.pretrained_reuse.sanitize_inat_blind_pair_review_package import (
     _packet_digest,

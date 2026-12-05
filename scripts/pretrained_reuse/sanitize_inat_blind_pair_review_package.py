@@ -9,7 +9,6 @@ import os
 import shutil
 from pathlib import Path
 
-import av
 from PIL import Image, ImageOps
 
 
@@ -19,6 +18,16 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _pyav():
+    try:
+        import av
+    except ImportError as exc:
+        raise RuntimeError(
+            "audio sanitization requires PyAV; install the optional 'av' package"
+        ) from exc
+    return av
 
 
 def _pixel_digest(path: Path) -> tuple[str, int, int]:
@@ -34,7 +43,7 @@ def _pixel_digest(path: Path) -> tuple[str, int, int]:
 def _packet_digest(path: Path) -> tuple[str, int]:
     digest = hashlib.sha256()
     packet_count = 0
-    with av.open(str(path)) as container:
+    with _pyav().open(str(path)) as container:
         streams = list(container.streams.audio)
         if not streams:
             raise ValueError(f"no audio stream in {path}")
@@ -51,7 +60,7 @@ def _audio_decode_summary(path: Path) -> dict:
     decoded_samples = 0
     sample_rate = None
     channels = None
-    with av.open(str(path)) as container:
+    with _pyav().open(str(path)) as container:
         streams = list(container.streams.audio)
         if not streams:
             raise ValueError(f"no audio stream in {path}")
@@ -79,6 +88,7 @@ def _remux_without_descriptive_tags(source: Path, destination: Path) -> dict:
         "compatible_brands",
         "iTunSMPB",
     }
+    av = _pyav()
     with av.open(str(source)) as input_container:
         input_streams = list(input_container.streams.audio)
         if not input_streams:
@@ -202,7 +212,7 @@ def sanitize_package(
             audio = _remux_without_descriptive_tags(source, temporary)
             os.replace(temporary, destination)
             metadata_keys = set()
-            with av.open(str(destination)) as container:
+            with _pyav().open(str(destination)) as container:
                 metadata_keys.update(container.metadata)
                 for stream in container.streams.audio:
                     metadata_keys.update(stream.metadata)
