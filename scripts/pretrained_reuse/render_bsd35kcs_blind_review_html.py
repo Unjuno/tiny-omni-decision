@@ -41,6 +41,9 @@ REVIEWER_FIELDS = (
     "notes",
 )
 BLIND_ID_RE = re.compile(r"clip-[0-9a-f]{16}\Z")
+EXPECTED_SANITIZED_REVIEW_PACKAGE_MANIFEST_SHA256 = (
+    "d9f83e9d463641f8627863c172fab9fc3c950e4088bc791528c11622b92e36fd"
+)
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -117,12 +120,22 @@ def validate_public_package(package_dir: Path) -> dict[str, Any]:
     instructions_bytes = instructions_path.read_bytes()
     manifest_hash = _sha256_bytes(manifest_bytes)
     instructions_hash = _sha256_bytes(instructions_bytes)
-    if manifest_hash != EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256:
-        raise ValueError("review package manifest differs from the pinned scorer package")
+    if manifest_hash not in {
+        EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256,
+        EXPECTED_SANITIZED_REVIEW_PACKAGE_MANIFEST_SHA256,
+    }:
+        raise ValueError("review package manifest differs from pinned public packages")
     if instructions_hash != EXPECTED_REVIEW_INSTRUCTIONS_SHA256:
         raise ValueError("review instructions differ from the pinned scorer package")
 
     manifest = json.loads(manifest_bytes)
+    if manifest_hash == EXPECTED_SANITIZED_REVIEW_PACKAGE_MANIFEST_SHA256:
+        if manifest.get("audio_metadata_policy") != (
+            "RIFF fmt and data chunks only; all other chunks removed"
+        ):
+            raise ValueError("sanitized review package does not declare its WAV policy")
+    elif manifest.get("audio_metadata_policy") is not None:
+        raise ValueError("original review package unexpectedly declares sanitized audio")
     if manifest.get("status") != "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED":
         raise ValueError("review package status is not the frozen unreviewed state")
     if manifest.get("reviewed_examples_reserved_from_fitting") is not True:

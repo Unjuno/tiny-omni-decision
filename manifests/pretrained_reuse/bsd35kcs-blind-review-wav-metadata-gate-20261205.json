@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "BLIND_REVIEW_BLOCKED_SCORER_COMPATIBILITY",
+  "status": "SANITIZED_REVIEW_PACKAGE_READY_HUMAN_REVIEW_PENDING",
   "audit_timestamp_local": "2026-12-05",
   "sample_count": 453,
   "restricted_key_accessed": false,
@@ -23,7 +23,7 @@
         "fmt ,data": 453
       },
       "audio_metadata_policy": "RIFF fmt and data chunks only; all other chunks removed",
-      "disposition": "SANITIZED_SCORER_COMPATIBILITY_UNRESOLVED"
+      "disposition": "SANITIZED_SCORER_PAIRED_PCM_VERIFICATION_IMPLEMENTED"
     }
   },
   "sample_id_order_sha256": "068fff000e8495e41408baefe9fdb6a36d193b0a007204df15e355130c5c778e",
@@ -32,7 +32,15 @@
     "2": "e666ba7a1dfface380e3df8f1dcf2b850a5bfda8d1c910ec633d627ed501a28a"
   },
   "script": "scripts/pretrained_reuse/render_bsd35kcs_blind_review_html.py",
+  "scorer": "scripts/pretrained_reuse/score_bsd35kcs_blind_label_review.py",
   "tests": "tests/test_render_bsd35kcs_blind_review_html.py",
-  "cpu_tests_passed": 5,
+  "score_tests": "tests/test_score_bsd35kcs_blind_label_review.py",
+  "output_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-blind-review-ui-20261205-attempt-02",
+  "render_receipt_sha256": "ba259e76f6c01c81fda10db72eebb864d65032640d92e1f8dbd706f0c0137b84",
+  "reviewer_pages": {
+    "reviewer_1_sha256": "0502a526378132d7debc88a131ef1e40cb646ae73805d16052ba1dea31f9bb38",
+    "reviewer_2_sha256": "2c6baee3aacdedd17e6eba2393a7966fd258cf43e30c1ebbf0ac352bd4953bfb"
+  },
+  "synthetic_cpu_tests_passed": 14,
   "ruff_passed": true
 }

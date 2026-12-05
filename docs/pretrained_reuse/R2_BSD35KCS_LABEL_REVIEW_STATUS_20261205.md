@@ -1,5 +1,12 @@
 # BSD35K-CS blind label-review status recheck — 2026-12-05
 
+> **Superseding safety update (2026-12-05):** the original attempt-01 review
+> WAVs contain a `LIST` metadata chunk and must not be distributed. A sanitized
+> attempt-02 package and reviewer pages are now prepared; scorer verification
+> requires the exact attempt-01 reference package and PCM match. See
+> [WAV metadata gate](R2_BSD35KCS_BLIND_REVIEW_WAV_METADATA_GATE_20261205.md).
+> The sheets remain unreviewed and the source remains unadmitted for fitting.
+
 ## Result
 
 `REVIEW_PENDING_NO_JUDGMENTS; CORPUS_NOT_ADMITTED_FOR_FIT`.

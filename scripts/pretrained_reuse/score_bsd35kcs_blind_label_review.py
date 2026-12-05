@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import wave
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -13,15 +14,20 @@ from typing import Any
 AMBIGUOUS = "AMBIGUOUS_OR_OTHER"
 SAMPLE_COUNT = 457
 SAMPLE_ID_ORDER_SHA256 = "068fff000e8495e41408baefe9fdb6a36d193b0a007204df15e355130c5c778e"
-EXPECTED_RESTRICTED_KEY_SHA256 = (
-    "3f7f33283856b44a39dd4783b1d69308efd0c886783424a65e65f275ade5f701"
-)
+EXPECTED_RESTRICTED_KEY_SHA256 = "3f7f33283856b44a39dd4783b1d69308efd0c886783424a65e65f275ade5f701"
 EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256 = (
     "5ac0dc61a430f750402eefd2ac034d411f064cc514f1130d2f53a07b4295bb41"
 )
 EXPECTED_REVIEW_INSTRUCTIONS_SHA256 = (
     "a6a3269af695175b0f3701823e8827940331992682a117054a65c22a6b9a17e8"
 )
+EXPECTED_SANITIZED_REVIEW_PACKAGE_MANIFEST_SHA256 = (
+    "d9f83e9d463641f8627863c172fab9fc3c950e4088bc791528c11622b92e36fd"
+)
+EXPECTED_SANITIZED_REVIEW_AUDIO_SHA256_SET = (
+    "3fe7e1f3d47ae7b82684b90d05a3d310655cd60e2273563580cfe204a2266ee9"
+)
+EXPECTED_SANITIZED_AUDIO_POLICY = "RIFF fmt and data chunks only; all other chunks removed"
 REQUIRED_RESPONSE_FIELDS = {
     "blind_id",
     "audio_file",
@@ -139,15 +145,33 @@ def _verify_review_package(
     key_by_id: dict[str, dict[str, str]],
     excluded: list[dict[str, str]],
     sample_id_order_sha256: str,
+    reference_package_dir: Path | None = None,
 ) -> tuple[dict[str, str], str, str]:
     manifest_bytes = (package_dir / "package-manifest.json").read_bytes()
     manifest_sha256 = _sha256(manifest_bytes)
-    if manifest_sha256 != EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256:
-        raise ValueError("review package manifest differs from the pinned sample package")
+    is_sanitized = manifest_sha256 == EXPECTED_SANITIZED_REVIEW_PACKAGE_MANIFEST_SHA256
+    if manifest_sha256 != EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256 and not is_sanitized:
+        raise ValueError("review package manifest differs from pinned sample packages")
+    if is_sanitized:
+        if reference_package_dir is None:
+            raise ValueError(
+                "sanitized review scoring requires the pinned original reference package"
+            )
+    elif reference_package_dir is not None:
+        raise ValueError("reference package is only valid for sanitized review audio")
     instructions_sha256 = _sha256((package_dir / "instructions.txt").read_bytes())
     if instructions_sha256 != EXPECTED_REVIEW_INSTRUCTIONS_SHA256:
         raise ValueError("review instructions differ from the pinned sample package")
     manifest = json.loads(manifest_bytes)
+    if is_sanitized:
+        if manifest.get("audio_metadata_policy") != EXPECTED_SANITIZED_AUDIO_POLICY:
+            raise ValueError("sanitized review package WAV policy is missing or unexpected")
+        if manifest.get("source_package_manifest_sha256") != (
+            EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256
+        ):
+            raise ValueError("sanitized package does not bind the pinned original package")
+    elif manifest.get("audio_metadata_policy") is not None:
+        raise ValueError("original review package unexpectedly declares sanitized audio")
     if manifest.get("status") != "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED":
         raise ValueError("review package has an unexpected status")
     if manifest.get("reviewed_examples_reserved_from_fitting") is not True:
@@ -156,9 +180,7 @@ def _verify_review_package(
         raise ValueError("review package reports sealed evaluation access")
     if manifest.get("source_labels_or_ids_included") is not False:
         raise ValueError("review-facing package is not blinded")
-    if manifest.get("source_media_manifest_sha256") != key.get(
-        "source_media_manifest_sha256"
-    ):
+    if manifest.get("source_media_manifest_sha256") != key.get("source_media_manifest_sha256"):
         raise ValueError("review package and restricted key bind different media manifests")
     if manifest.get("sample_id_order_sha256") != sample_id_order_sha256:
         raise ValueError("review package and restricted key bind different frozen sample orders")
@@ -172,22 +194,80 @@ def _verify_review_package(
     audio_root = package_dir / "audio"
     expected_paths: set[str] = set()
     audio_hashes: list[str] = []
+    reference_audio_root: Path | None = None
+    if is_sanitized:
+        assert reference_package_dir is not None
+        reference_package_dir = reference_package_dir.resolve()
+        reference_manifest = (reference_package_dir / "package-manifest.json").read_bytes()
+        if _sha256(reference_manifest) != EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256:
+            raise ValueError("original reference package differs from the pinned source package")
+        reference_manifest_payload = json.loads(reference_manifest)
+        if _sha256((reference_package_dir / "instructions.txt").read_bytes()) != (
+            EXPECTED_REVIEW_INSTRUCTIONS_SHA256
+        ):
+            raise ValueError(
+                "original reference package instructions differ from the pinned version"
+            )
+        if reference_manifest_payload.get("source_media_manifest_sha256") != key.get(
+            "source_media_manifest_sha256"
+        ):
+            raise ValueError("reference package and restricted key bind different source media")
+        reference_audio_root = reference_package_dir / "audio"
+
+    def decoded_wav_identity(path: Path) -> tuple[tuple[int, int, int, int, str], str]:
+        try:
+            with wave.open(str(path), "rb") as source:
+                params = source.getparams()
+                frames = source.readframes(params.nframes)
+                if len(frames) != params.nframes * params.nchannels * params.sampwidth:
+                    raise ValueError(f"truncated WAV audio: {path.name}")
+                return (
+                    (
+                        params.nchannels,
+                        params.sampwidth,
+                        params.framerate,
+                        params.nframes,
+                        params.comptype,
+                    ),
+                    _sha256(frames),
+                )
+        except (wave.Error, EOFError) as exc:
+            raise ValueError(f"WAV integrity check failed: {path.name}") from exc
+
     for blind_id, row in key_by_id.items():
         relative = Path("audio") / f"{blind_id}.wav"
         media_path = (package_dir / relative).resolve()
         if not media_path.is_relative_to(package_dir.resolve()) or not media_path.is_file():
             raise ValueError("review package has a missing or out-of-root audio file")
         digest = _file_sha256(media_path)
-        if digest != row.get("file_sha256"):
+        if is_sanitized:
+            assert reference_audio_root is not None
+            reference_media = reference_audio_root / f"{blind_id}.wav"
+            if not reference_media.is_file():
+                raise ValueError("pinned original reference audio is missing")
+            if _file_sha256(reference_media) != row.get("file_sha256"):
+                raise ValueError("original reference audio differs from the restricted key")
+            if decoded_wav_identity(media_path) != decoded_wav_identity(reference_media):
+                raise ValueError("sanitized review WAV differs from its pinned original PCM")
+        elif digest != row.get("file_sha256"):
             raise ValueError("review package audio differs from the restricted key")
         expected_paths.add(relative.as_posix())
         audio_hashes.append(digest)
+    if reference_audio_root is not None:
+        reference_paths = {
+            path.relative_to(reference_package_dir).as_posix()
+            for path in reference_audio_root.iterdir()
+        }
+        if reference_paths != expected_paths:
+            raise ValueError("original reference audio set differs from the restricted key")
     if any(not path.is_file() for path in audio_root.iterdir()):
         raise ValueError("review package audio directory contains a non-file entry")
     actual_paths = {path.relative_to(package_dir).as_posix() for path in audio_root.iterdir()}
     if actual_paths != expected_paths:
         raise ValueError("review package audio file set differs from the restricted key")
     audio_set_sha256 = _sha256("\n".join(sorted(audio_hashes)).encode("utf-8"))
+    if is_sanitized and audio_set_sha256 != EXPECTED_SANITIZED_REVIEW_AUDIO_SHA256_SET:
+        raise ValueError("sanitized review audio differs from the pinned audio set")
     if manifest.get("audio_sha256_set") != audio_set_sha256:
         raise ValueError("review package audio hash set differs from its manifest")
     reviewer_orders = manifest.get("reviewer_order_sha256", {})
@@ -254,8 +334,7 @@ def _interrater_summary(
     first: dict[str, dict[str, str]], second: dict[str, dict[str, str]]
 ) -> dict[str, Any]:
     labels = sorted(
-        {row["judgment"] for row in first.values()}
-        | {row["judgment"] for row in second.values()}
+        {row["judgment"] for row in first.values()} | {row["judgment"] for row in second.values()}
     )
     n = len(first)
     agreement_n = sum(first[item]["judgment"] == second[item]["judgment"] for item in first)
@@ -279,6 +358,7 @@ def score_reviews(
     review_package_dir: Path,
     reviewer_one_path: Path,
     reviewer_two_path: Path,
+    reference_package_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Validate complete reviewer sheets and report source-label agreement and reliability."""
     key_bytes = key_path.read_bytes()
@@ -291,7 +371,7 @@ def score_reviews(
     if len(classes) != 23 or "" in classes:
         raise ValueError("restricted key must represent all 23 frozen source classes")
     reviewer_orders, package_manifest_sha256, audio_set_sha256 = _verify_review_package(
-        review_package_dir, key, key_by_id, excluded, id_hash
+        review_package_dir, key, key_by_id, excluded, id_hash, reference_package_dir
     )
     expected_ids = set(key_by_id)
     valid_labels = set(classes)
@@ -329,6 +409,7 @@ def score_reviews(
         "restricted_key_sha256": key_sha256,
         "review_package_manifest_sha256": package_manifest_sha256,
         "review_package_audio_sha256_set": audio_set_sha256,
+        "sanitized_audio_pcm_match_verified": reference_package_dir is not None,
         "reviewer_one_sheet_sha256": _file_sha256(reviewer_one_path),
         "reviewer_two_sheet_sha256": _file_sha256(reviewer_two_path),
         "reviewer_one": _reviewer_summary(key_by_id, reviewer_one, classes),
@@ -346,6 +427,7 @@ def main() -> None:
     parser.add_argument("reviewer_one_csv", type=Path)
     parser.add_argument("reviewer_two_csv", type=Path)
     parser.add_argument("--review-package", required=True, type=Path)
+    parser.add_argument("--reference-review-package", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     if args.output.exists():
@@ -355,6 +437,7 @@ def main() -> None:
         review_package_dir=args.review_package,
         reviewer_one_path=args.reviewer_one_csv,
         reviewer_two_path=args.reviewer_two_csv,
+        reference_package_dir=args.reference_review_package,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
