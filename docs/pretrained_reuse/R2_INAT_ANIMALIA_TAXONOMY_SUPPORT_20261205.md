@@ -227,12 +227,20 @@ uneven class sample cannot support a 95–98% quality claim.
 The selection, metadata sanitizer, and package validator are reproducible CPU
 tools in [`select_inat_paired_asset_review_sample.py`](../../scripts/pretrained_reuse/select_inat_paired_asset_review_sample.py),
 [`sanitize_inat_blind_pair_review_package.py`](../../scripts/pretrained_reuse/sanitize_inat_blind_pair_review_package.py),
-and [`validate_inat_blind_pair_review_package.py`](../../scripts/pretrained_reuse/validate_inat_blind_pair_review_package.py).
+[`validate_inat_blind_pair_review_package.py`](../../scripts/pretrained_reuse/validate_inat_blind_pair_review_package.py),
+and [`score_inat_blind_pair_review.py`](../../scripts/pretrained_reuse/score_inat_blind_pair_review.py).
 Audio remuxing and full audio decode require the optional local `av` (PyAV)
 package; metadata/hash and image checks do not. Codec integration tests run when
 PyAV is present and skip otherwise.
-Their targeted tests pass (7 tests); full repository verification passes Ruff,
-**3,324 tests with 11 skipped**, and all CI model/dataset-catalog manifest
+The scorer validates both completed sheets before it opens the restricted key,
+binds that key to the exact sanitized-media manifest, and reports descriptive
+human label-match rates and Cohen's kappa separately for image guesses, audio
+guesses, and pair plausibility. Its output is explicitly not model evaluation;
+tests cover incomplete-sheet fail-closed behavior, duplicate reviewer paths,
+and key/manifest mismatch. After both people finish separate sheets, run it with
+the review package, each response CSV, and the restricted key path; keep its
+summary outside the package and Git. The targeted tests pass (15 tests); full repository verification passes Ruff,
+**3,328 tests with 11 skipped**, and all CI model/dataset-catalog manifest
 validation commands. Package revalidation reports 27 blinded pairs, 54
 decodable assets, and the same public media-manifest hash recorded above.
 
