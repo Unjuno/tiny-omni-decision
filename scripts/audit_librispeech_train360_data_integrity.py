@@ -247,6 +247,10 @@ def _load_split(path: Path, *, keep_options: bool) -> list[dict[str, Any]]:
             }
             if keep_options:
                 row["options_by_condition"] = raw["options_by_condition"]
+                if "choice_sample_ids_by_condition" in raw:
+                    row["choice_sample_ids_by_condition"] = raw[
+                        "choice_sample_ids_by_condition"
+                    ]
             rows.append(row)
     return rows
 
@@ -272,14 +276,23 @@ def cross_split_option_metrics(
     train: list[dict[str, Any]],
     validation: list[dict[str, Any]],
     condition: str,
-) -> dict[str, int]:
-    """Measure candidate-text reuse across splits, including opposite-split targets."""
+) -> dict[str, int | str]:
+    """Measure candidate text and, when present, candidate source overlap across splits."""
     train_targets = {normalize(str(row["target_text"])) for row in train}
     validation_targets = {normalize(str(row["target_text"])) for row in validation}
+    train_target_ids = {str(row["sample_id"]) for row in train}
+    validation_target_ids = {str(row["sample_id"]) for row in validation}
     train_options: Counter[str] = Counter()
     validation_options: Counter[str] = Counter()
     train_distractors: Counter[str] = Counter()
     validation_distractors: Counter[str] = Counter()
+    train_source_ids: Counter[str] = Counter()
+    validation_source_ids: Counter[str] = Counter()
+    train_distractor_source_ids: Counter[str] = Counter()
+    validation_distractor_source_ids: Counter[str] = Counter()
+    source_id_rows = 0
+    source_id_rows_by_split = {"train": 0, "validation": 0}
+    expected_rows = len(train) + len(validation)
     for rows, options_counter, distractor_counter in (
         (train, train_options, train_distractors),
         (validation, validation_options, validation_distractors),
@@ -289,16 +302,51 @@ def cross_split_option_metrics(
             target_index = int(row["target_index"])
             if len(options) != 4 or target_index not in range(4):
                 raise ValueError(f"{condition} row {row['sample_id']} has an invalid choice set")
+            source_ids_by_condition = row.get("choice_sample_ids_by_condition")
+            source_ids = (
+                source_ids_by_condition.get(condition)
+                if isinstance(source_ids_by_condition, dict)
+                else None
+            )
+            if source_ids is not None:
+                if (
+                    not isinstance(source_ids, list)
+                    or len(source_ids) != 4
+                    or any(not isinstance(value, str) or not value for value in source_ids)
+                    or len(set(source_ids)) != 4
+                ):
+                    raise ValueError(
+                        f"{condition} row {row['sample_id']} has invalid choice source IDs"
+                    )
+                if source_ids[target_index] != str(row["sample_id"]):
+                    raise ValueError(
+                        f"{condition} row {row['sample_id']} target source ID mismatch"
+                    )
+                source_id_rows += 1
+                split_name = "train" if rows is train else "validation"
+                source_id_rows_by_split[split_name] += 1
             for index, option in enumerate(options):
                 text = normalize(str(option))
                 options_counter[text] += 1
+                if source_ids is not None:
+                    source_counter = (
+                        train_source_ids if rows is train else validation_source_ids
+                    )
+                    source_counter[source_ids[index]] += 1
                 if index != target_index:
                     distractor_counter[text] += 1
+                    if source_ids is not None:
+                        source_counter = (
+                            train_distractor_source_ids
+                            if rows is train
+                            else validation_distractor_source_ids
+                        )
+                        source_counter[source_ids[index]] += 1
 
     shared_option_texts = set(train_options) & set(validation_options)
     validation_donors = set(validation_distractors) & train_targets
     train_donors = set(train_distractors) & validation_targets
-    return {
+    result = {
         "unique_option_texts_shared_across_splits": len(shared_option_texts),
         "train_option_mentions_with_text_seen_in_validation": sum(
             count for text, count in train_options.items() if text in validation_options
@@ -316,7 +364,43 @@ def cross_split_option_metrics(
             train_distractors[text] for text in train_donors
         ),
         "unique_train_distractors_matching_validation_targets": len(train_donors),
+        "choice_source_id_rows_with_complete_metadata": source_id_rows,
+        "choice_source_id_rows_expected": expected_rows,
+        "train_choice_source_id_rows_with_complete_metadata": source_id_rows_by_split[
+            "train"
+        ],
+        "validation_choice_source_id_rows_with_complete_metadata": source_id_rows_by_split[
+            "validation"
+        ],
     }
+    if source_id_rows == expected_rows:
+        validation_source_donors = set(validation_distractor_source_ids) & train_target_ids
+        train_source_donors = set(train_distractor_source_ids) & validation_target_ids
+        result.update(
+            {
+                "choice_source_id_audit_status": "complete",
+                "unique_choice_source_ids_shared_across_splits": len(
+                    set(train_source_ids) & set(validation_source_ids)
+                ),
+                "validation_distractor_mentions_matching_train_target_source_ids": sum(
+                    validation_distractor_source_ids[source_id]
+                    for source_id in validation_source_donors
+                ),
+                "unique_validation_distractors_matching_train_target_source_ids": len(
+                    validation_source_donors
+                ),
+                "train_distractor_mentions_matching_validation_target_source_ids": sum(
+                    train_distractor_source_ids[source_id]
+                    for source_id in train_source_donors
+                ),
+                "unique_train_distractors_matching_validation_target_source_ids": len(
+                    train_source_donors
+                ),
+            }
+        )
+    else:
+        result["choice_source_id_audit_status"] = "incomplete_or_unavailable"
+    return result
 
 
 def audit(dataset_dir: Path, training_dir: Path) -> dict[str, Any]:

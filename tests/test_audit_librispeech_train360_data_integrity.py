@@ -17,6 +17,8 @@ def _row(sample_id: str, target_index: int, speaker: str, shared: str) -> dict:
     shared_index = 1 if target_index != 1 else 2
     options[shared_index] = shared
     options[target_index] = target
+    choice_ids = [f"{sample_id}-candidate-{index}" for index in range(4)]
+    choice_ids[target_index] = sample_id
     return {
         "sample_id": sample_id,
         "speaker_id": speaker,
@@ -25,6 +27,10 @@ def _row(sample_id: str, target_index: int, speaker: str, shared: str) -> dict:
         "target_index": target_index,
         "media_sha256": f"hash-{sample_id}",
         "options_by_condition": {"hard": options, "random": options.copy()},
+        "choice_sample_ids_by_condition": {
+            "hard": choice_ids,
+            "random": choice_ids.copy(),
+        },
     }
 
 
@@ -98,6 +104,46 @@ def test_cross_split_option_audit_detects_opposite_split_target_leakage() -> Non
     assert metrics["unique_validation_distractors_matching_train_targets"] == 1
     assert metrics["train_distractor_mentions_matching_validation_target_transcripts"] == 1
     assert metrics["unique_train_distractors_matching_validation_targets"] == 1
+
+
+def test_cross_split_source_id_audit_detects_donor_leakage() -> None:
+    train = _row("train", 0, "train-speaker", "train-shared")
+    validation = _row("validation", 0, "validation-speaker", "validation-shared")
+    train["choice_sample_ids_by_condition"]["hard"][1] = "validation"
+    validation["choice_sample_ids_by_condition"]["hard"][1] = "train"
+
+    metrics = cross_split_option_metrics([train], [validation], "hard")
+
+    assert metrics["choice_source_id_audit_status"] == "complete"
+    assert metrics["train_choice_source_id_rows_with_complete_metadata"] == 1
+    assert metrics["validation_choice_source_id_rows_with_complete_metadata"] == 1
+    assert metrics["unique_choice_source_ids_shared_across_splits"] == 2
+    assert metrics["validation_distractor_mentions_matching_train_target_source_ids"] == 1
+    assert metrics["train_distractor_mentions_matching_validation_target_source_ids"] == 1
+
+
+def test_cross_split_source_id_audit_rejects_wrong_target_identity() -> None:
+    train = _row("train", 2, "train-speaker", "train-shared")
+    validation = _row("validation", 0, "validation-speaker", "validation-shared")
+    train["choice_sample_ids_by_condition"]["hard"][2] = "not-train"
+
+    with pytest.raises(ValueError, match="target source ID mismatch"):
+        cross_split_option_metrics([train], [validation], "hard")
+
+
+def test_cross_split_source_id_audit_marks_legacy_metadata_unavailable() -> None:
+    train = _row("train", 0, "train-speaker", "train-shared")
+    validation = _row("validation", 0, "validation-speaker", "validation-shared")
+    train.pop("choice_sample_ids_by_condition")
+    validation.pop("choice_sample_ids_by_condition")
+
+    metrics = cross_split_option_metrics([train], [validation], "hard")
+
+    assert metrics["choice_source_id_audit_status"] == "incomplete_or_unavailable"
+    assert metrics["choice_source_id_rows_with_complete_metadata"] == 0
+    assert metrics["train_choice_source_id_rows_with_complete_metadata"] == 0
+    assert metrics["validation_choice_source_id_rows_with_complete_metadata"] == 0
+    assert metrics["choice_source_id_rows_expected"] == 2
 
 
 def test_librispeech_builder_preserves_choice_source_ids(monkeypatch) -> None:

@@ -4,7 +4,7 @@
 
 This is a read-only audit of the already-used train-clean-360 Path A transcript-choice corpus and the exact validation rows saved by its prior run. It checks corpus construction and shortcut/dependence risks because data quality can limit or inflate a measured model result. It did not train, load or evaluate a model; read audio payloads, checkpoints, sealed-audit data or prediction scores; or use the GPU. Saved prediction files were read only for sample IDs and target option indices so the exact validation subset could be reconstructed.
 
-The prior run and dataset remain unchanged. Audit outputs are outside the repository under `D:\CodexArtifacts\librispeech-train360-data-quality-audit-20261205-attempt-01` through `attempt-04`; each attempt is preserved. Attempt 04 adds a check for candidate text reused across train and validation splits.
+The prior run and dataset remain unchanged. Audit outputs are outside the repository under `D:\CodexArtifacts\librispeech-train360-data-quality-audit-20261205-attempt-01` through `attempt-06`; each attempt is preserved. Attempt 04 adds candidate-text overlap checks; attempt 05 adds direct source-ID overlap checks; attempt 06 also reports source-ID coverage separately by split.
 
 ## Frozen inputs and reproduction
 
@@ -25,7 +25,7 @@ python scripts/audit_librispeech_train360_data_integrity.py `
   --output D:\CodexArtifacts\librispeech-train360-data-quality-audit-20261205-attempt-03\audit.json
 ```
 
-Attempt 04 audit JSON SHA-256: `ea1c222eb5e97c593c941a9d91fe9fceb41c21bcc05094153ea703e9aad0a13f`. The script stores source training-code commit `66092569554b3b045e2e3afd0446e5e4e2c33cd7`; its current SHA-256 is `82ea6db46c7e8e56ac8928f5b0ae904385db969e38bfc7de36ea5a8de93bd661`.
+Attempt 04 audit JSON SHA-256: `ea1c222eb5e97c593c941a9d91fe9fceb41c21bcc05094153ea703e9aad0a13f`. Attempt 06 audit JSON SHA-256: `5556fe9b6a950ab29cfc1081e5aace5e4bc9c1ba18803378ee8333990173eab4`. The script stores source training-code commit `66092569554b3b045e2e3afd0446e5e4e2c33cd7`; its attempt-06 SHA-256 is `a7f95d7c9f59a9415ce03a7962847b2332ce042ef36b3a88d0a9e1211a5d2904`.
 
 ## Findings
 
@@ -36,6 +36,8 @@ The frozen train split has 16,287 rows and the raw validation split 4,066. Cross
 Target positions are close to balanced, so a fixed option-position shortcut does not explain the prior result. Train counts by target position are `[4093, 4067, 4059, 4068]`. Counts for the exact evaluated subset are `[975, 947, 965, 1012]`; its majority-position baseline is 25.96%.
 
 The follow-up compared every normalized train and validation option text for both hard and random conditions. There are zero shared option texts across the splits. There are also zero train distractor mentions matching a validation target transcript and zero validation distractor mentions matching a train target transcript. This closes the checked lexical candidate-overlap concern for these frozen JSONL files; it does not establish perceptual, phonetic, semantic, or source-level independence beyond the speaker, target transcript, and audio-hash gates above.
+
+The direct source-ID audit reports `incomplete_or_unavailable` for both conditions: 0 of 16,287 train rows and 0 of 4,066 raw validation rows has the new `choice_sample_ids_by_condition` field. Therefore the zero lexical cross-split overlap is established, but source-identity overlap for distractors in this historical dataset remains unknown. The new generator field enables this gate for future output; it cannot retroactively repair this corpus.
 
 ### Candidate-text reuse and answerability shortcuts
 
@@ -57,4 +59,4 @@ Do not tune or re-evaluate against this validation set to resolve the issue. For
 
 ## Validation
 
-The audit and future-provenance code are covered by `tests/test_audit_librispeech_train360_data_integrity.py`. On 2026-12-05, the focused suite passed (8 tests), the full CPU-forced repository suite passed (2,978 passed, 11 skipped), and `ruff check .` passed. A simulated missing-PyAV import check passed after moving the optional PyAV import into the audio-inspection function; a fresh GitHub Actions run for that correction is pending. No changes were made to the frozen corpus, original run, checkpoints, legacy worktrees, or sealed audit.
+The audit and future-provenance code are covered by `tests/test_audit_librispeech_train360_data_integrity.py`. On 2026-12-05, the focused suite passed (11 tests), the full CPU-forced repository suite passed (2,981 passed, 11 skipped), and `ruff check .` passed. A simulated missing-PyAV import check passed after moving the optional PyAV import into the audio-inspection function. GitHub Actions run `47501853724` passed for commit `1ef93c5272d660d638d7309842eee9bb96284a8a`; the preceding `f3f1f98c` run failed the test job because PyAV was imported eagerly even though CI installs only the dev extra. The follow-up moved that import into the audio-inspection function. Later source-ID audit changes are not covered by that CI result until their own head completes CI. No changes were made to the frozen corpus, original run, checkpoints, legacy worktrees, or sealed audit.
