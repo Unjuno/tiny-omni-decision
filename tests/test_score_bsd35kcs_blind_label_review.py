@@ -228,6 +228,30 @@ def test_missing_response_row_fails_closed(tmp_path: Path, monkeypatch: pytest.M
         )
 
 
+def test_incomplete_review_is_rejected_before_restricted_key_is_opened(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _key, package, first, second, _rows = _inputs(tmp_path, monkeypatch)
+    with first.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+        fields = list(rows[0])
+    rows[0]["judgment"] = ""
+    with first.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    missing_key = tmp_path / "restricted-key-must-not-be-read.json"
+    with pytest.raises(ValueError, match="restricted key was not opened"):
+        scoring.score_reviews(
+            key_path=missing_key,
+            review_package_dir=package,
+            reviewer_one_path=first,
+            reviewer_two_path=second,
+        )
+    assert not missing_key.exists()
+
+
 def test_invalid_or_unexplained_ambiguous_response_fails_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -139,6 +139,86 @@ def _load_responses(
     return rows
 
 
+def _preflight_completed_sheets(
+    *,
+    review_package_dir: Path,
+    reviewer_one_path: Path,
+    reviewer_two_path: Path,
+) -> None:
+    """Check public package and both complete response sheets before key access."""
+    package_dir = review_package_dir.resolve()
+    manifest_bytes = (package_dir / "package-manifest.json").read_bytes()
+    manifest_sha256 = _sha256(manifest_bytes)
+    if manifest_sha256 not in {
+        EXPECTED_REVIEW_PACKAGE_MANIFEST_SHA256,
+        EXPECTED_SANITIZED_REVIEW_PACKAGE_MANIFEST_SHA256,
+    }:
+        raise ValueError("review package manifest differs from pinned sample packages")
+    if _sha256((package_dir / "instructions.txt").read_bytes()) != (
+        EXPECTED_REVIEW_INSTRUCTIONS_SHA256
+    ):
+        raise ValueError("review instructions differ from the pinned sample package")
+    manifest = json.loads(manifest_bytes)
+    if (
+        manifest.get("status") != "BLINDED_REVIEW_PACKAGE_NOT_YET_REVIEWED"
+        or manifest.get("reviewed_examples_reserved_from_fitting") is not True
+        or manifest.get("sealed_evaluation_accessed") is not False
+        or manifest.get("source_labels_or_ids_included") is not False
+    ):
+        raise ValueError("review package is not the frozen blinded review package")
+    audio_dir = package_dir / "audio"
+    audio_paths = list(audio_dir.iterdir())
+    expected_ids = {path.stem for path in audio_paths if path.suffix == ".wav" and path.is_file()}
+    if len(expected_ids) != manifest.get("reviewable_count"):
+        raise ValueError("review package audio count differs from its manifest")
+    if len(audio_paths) != len(expected_ids):
+        raise ValueError("review package audio directory has unexpected entries")
+    if manifest.get("sample_count") != SAMPLE_COUNT:
+        raise ValueError("review package sample count differs from the frozen sample")
+    reviewer_orders = manifest.get("reviewer_order_sha256", {})
+    if set(reviewer_orders) != {"1", "2"}:
+        raise ValueError("review package lacks frozen reviewer orders")
+
+    for reviewer, sheet_path in ((1, reviewer_one_path), (2, reviewer_two_path)):
+        with sheet_path.open(newline="", encoding="utf-8-sig") as stream:
+            reader = csv.DictReader(stream)
+            if reader.fieldnames is None or set(reader.fieldnames) != REQUIRED_RESPONSE_FIELDS:
+                raise ValueError(f"{sheet_path.name} has an unexpected response schema")
+            rows = list(reader)
+        order: list[str] = []
+        seen: set[str] = set()
+        for row in rows:
+            blind_id = str(row.get("blind_id", "")).strip()
+            if blind_id in seen or blind_id not in expected_ids:
+                raise ValueError(
+                    f"{sheet_path.name} has an unknown blind ID, duplicate, or missing ID"
+                )
+            seen.add(blind_id)
+            if str(row.get("audio_file", "")).strip() != f"audio/{blind_id}.wav":
+                raise ValueError(f"{sheet_path.name} has an audio path/ID mismatch")
+            judgment = str(row.get("judgment", "")).strip().casefold()
+            if not judgment:
+                raise ValueError(f"{sheet_path.name} is incomplete; restricted key was not opened")
+            try:
+                confidence = int(str(row.get("confidence_1_to_5", "")).strip())
+            except ValueError as exc:
+                raise ValueError(
+                    f"{sheet_path.name} is incomplete; restricted key was not opened"
+                ) from exc
+            if confidence < 1 or confidence > 5:
+                raise ValueError(f"{sheet_path.name} has an invalid confidence")
+            if (
+                judgment == AMBIGUOUS.casefold()
+                and not str(row.get("ambiguous_reason", "")).strip()
+            ):
+                raise ValueError(f"{sheet_path.name} must explain every ambiguous response")
+            order.append(blind_id)
+        if seen != expected_ids:
+            raise ValueError(f"{sheet_path.name} is incomplete; restricted key was not opened")
+        if _sha256("\n".join(order).encode("utf-8")) != reviewer_orders[str(reviewer)]:
+            raise ValueError(f"{sheet_path.name} row order differs from the frozen review package")
+
+
 def _verify_review_package(
     package_dir: Path,
     key: dict[str, Any],
@@ -361,6 +441,11 @@ def score_reviews(
     reference_package_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Validate complete reviewer sheets and report source-label agreement and reliability."""
+    _preflight_completed_sheets(
+        review_package_dir=review_package_dir,
+        reviewer_one_path=reviewer_one_path,
+        reviewer_two_path=reviewer_two_path,
+    )
     key_bytes = key_path.read_bytes()
     key_sha256 = _sha256(key_bytes)
     if key_sha256 != EXPECTED_RESTRICTED_KEY_SHA256:

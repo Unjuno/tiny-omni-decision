@@ -41,6 +41,6 @@
     "reviewer_1_sha256": "0502a526378132d7debc88a131ef1e40cb646ae73805d16052ba1dea31f9bb38",
     "reviewer_2_sha256": "2c6baee3aacdedd17e6eba2393a7966fd258cf43e30c1ebbf0ac352bd4953bfb"
   },
-  "synthetic_cpu_tests_passed": 14,
+  "synthetic_cpu_tests_passed": 15,
   "ruff_passed": true
 }

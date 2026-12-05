@@ -21,6 +21,12 @@ reference clip. It also checks the sanitized package hash set and manifest.
 The sanitized attempt-02 review pages have now been generated in a new output
 directory. They are not yet reviewed and the corpus remains unadmitted.
 
+Before reading the restricted key, the scorer verifies both public response
+CSVs against their pinned reviewer-specific orders and checks that all judgment
+and confidence fields are complete. This was exercised against the real blank
+attempt-02 sheets with a nonexistent key path: it stopped at the incomplete
+sheet check and did not access that path.
+
 | Package | WAVs checked | RIFF layout | Package manifest SHA-256 | Disposition |
 |---|---:|---|---|---|
 | attempt-01 | 453 | `fmt `, `LIST`, `data` (all 453) | `5ac0dc61a430f750402eeefd2ac034d411f064cc514f1130d2f53a07b4295bb41` | Do not distribute |
@@ -36,10 +42,10 @@ strips RIFF metadata.
 The local HTML renderer now fails closed unless every WAV contains exactly one
 `fmt ` and one `data` chunk and no other RIFF chunk. It accepts attempt-02 only
 by exact pinned package hash and declared metadata policy. Regression tests
-reject a `LIST` chunk. The paired scorer path is covered by synthetic tests for
-both missing-reference rejection and changed-PCM rejection. No restricted key
-was opened in preparing or rendering the pages. No package, response sheet,
-model, or GPU artifact was modified.
+reject a `LIST` chunk. The scorer is tested for missing-reference rejection,
+changed-PCM rejection, and refusal before key access on incomplete sheets. No
+restricted key was opened in preparing or rendering the pages. No package,
+response sheet, model, or GPU artifact was modified.
 
 The safe reviewer pages are at
 `D:\CodexArtifacts\pretrained-reuse-r2-local\bsd35kcs-blind-review-ui-20261205-attempt-02\reviewer-1.html`
