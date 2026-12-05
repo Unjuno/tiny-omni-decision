@@ -183,5 +183,55 @@ its compact receipt is
 Full local validation after adding the exclusion replay and tests: Ruff passed;
 pytest **3,317 passed, 11 skipped**. No model was fit and no media was opened.
 
+## Train-only blind paired-media review preparation (2026-12-05)
+
+Because a shared image/audio label is only metadata evidence until humans check
+that each input supports it, a small independent review packet was prepared
+before any feature fit. A deterministic seed-17 selector used only the
+identity-filtered **train** remainder, excluded rows whose observation, photo,
+or sound ID appeared in the local historical inventory, selected at most one
+record per observer, and capped each represented class at five. It produced
+27 pairs: Amphibia 5, Aves 5, Insecta 5, Mammalia 5, Reptilia 4,
+Malacostraca 2, and Gastropoda 1. Validation rows and labels were not used to
+select the sample; the frozen validation manifest was only hash-bound.
+
+All 27 selected observations, photos, and sounds were checked against the
+official iNaturalist API response receipts; each of the three license fields
+was `CC0` for all 27 records. The downloaded image and audio assets decoded.
+No exact normalized-RGB image hash or perceptual-hash match (threshold 4) was
+found against the 5,925 previously inventoried image rows. This is a local
+content screen, not proof of global non-exposure. The first review export
+contained descriptive audio tags and was withheld. A replacement packet strips
+descriptive image/audio metadata while preserving normalized RGB pixels and
+encoded audio packet payloads. Its 54 files were decoded and verified, and its
+blank independent reviewer sheets contain no source labels or IDs.
+
+The sanitized 27-pair packet is available at
+`C:\CodexArtifacts\inat-paired-review-train-only-20261205-attempt01\blind-review-package-sanitized-attempt02.zip`
+(SHA-256 `edbfee1a783d64e87b3a92e494384495668d82fc634a3df345ce348f7fe9c402`).
+The public media-manifest SHA-256 is
+`a9921337121b336ea72a798a31b51049a8782e5d51805888414ade88e33e936b`.
+Source IDs, labels, URLs, and the label-to-blind-ID key remain in a separate
+restricted local file and are not included in the archive or Git. The compact
+hash-bound receipt is
+[`inat-paired-blind-review-train-sample-20261205-attempt01.json`](../../manifests/pretrained_reuse/inat-paired-blind-review-train-sample-20261205-attempt01.json).
+
+This packet is a **data-quality review sample**, not a benchmark and not a
+model-quality estimate. No model, fitting, calibration, or validation scoring
+was performed. iNaturalist remains
+`NOT_ADMITTED_FOR_FIT_OR_QUALITY_SELECTION` until two independent reviewers
+complete the blind sheets, agreement and uncertainty are assessed, and the
+paired assets are judged to provide defensible label evidence. The small and
+uneven class sample cannot support a 95–98% quality claim.
+
+The selection, metadata sanitizer, and package validator are reproducible CPU
+tools in [`select_inat_paired_asset_review_sample.py`](../../scripts/pretrained_reuse/select_inat_paired_asset_review_sample.py),
+[`sanitize_inat_blind_pair_review_package.py`](../../scripts/pretrained_reuse/sanitize_inat_blind_pair_review_package.py),
+and [`validate_inat_blind_pair_review_package.py`](../../scripts/pretrained_reuse/validate_inat_blind_pair_review_package.py).
+Their targeted tests pass (7 tests); full repository verification passes Ruff,
+**3,324 tests with 11 skipped**, and all CI model/dataset-catalog manifest
+validation commands. Package revalidation reports 27 blinded pairs, 54
+decodable assets, and the same public media-manifest hash recorded above.
+
 Machine-readable repository receipt:
 [inat-animalia-taxonomy-support-20261205.json](../../manifests/pretrained_reuse/inat-animalia-taxonomy-support-20261205.json).
