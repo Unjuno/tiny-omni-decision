@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "run_id": "bsd35kcs-full-acquisition-attempt-08-20261205",
+  "status_at_recording": "IN_PROGRESS",
+  "source_commit": "2def3ff0d1b2fe4cc0b6601fd9072625a35ad680",
+  "process": {
+    "pid_at_launch": 11472,
+    "started_at_local": "2026-12-05T09:35:16+09:00",
+    "observed_at_local": "2026-12-05T09:54:49+09:00",
+    "command": "python scripts/pretrained_reuse/acquire_bsd35kcs_licensed_audio.py <bsd35k-metadata.zip> <bsd10k-metadata.zip> --output <attempt-08> --resume-from <attempt-07>"
+  },
+  "source": {
+    "archive_url": "https://zenodo.org/records/19187100/files/audio.zip?download=1",
+    "publisher_md5": "d47968c99ad4e93a081f380b2d273acd",
+    "bsd35k_metadata": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-metadata-audit-20261202-attempt-01/metadata.zip",
+    "bsd10k_metadata": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd10k-metadata-audit-20261201-attempt-01/metadata.zip"
+  },
+  "selection": {
+    "policy": "all_eligible_or_limit",
+    "selected_examples": 28590,
+    "selected_ids_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf",
+    "selected_uncompressed_bytes": 39759953682,
+    "non_allowlisted_audio_payload_accessed": false,
+    "dcase_evaluation_media_or_labels_accessed": false,
+    "sealed_evaluation_accessed": false
+  },
+  "resume": {
+    "source_output": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-07",
+    "source_status_at_audit": "IN_PROGRESS",
+    "source_processed_examples": 15508,
+    "source_completed_examples": 15455,
+    "source_excluded_examples": 53,
+    "source_last_processed_sound_id": "823651",
+    "source_media_manifest_sha256": "d84a26161ab82ffbb6241d8c243cfccbffb23df3fd602596280343c233464b4f",
+    "reason_source_process_stopped": "UNKNOWN"
+  },
+  "observed_at_2026_12_05T09_54_49_0900": {
+    "pid_alive": true,
+    "status": "IN_PROGRESS",
+    "processed_examples": 15548,
+    "completed_examples": 15495,
+    "excluded_examples": 53,
+    "last_processed_sound_id": "823684",
+    "output_media_manifest_sha256_matches_resume_source": true,
+    "d_drive_free_bytes": 72057180160
+  },
+  "output": "D:/CodexArtifacts/pretrained-reuse-r2-local/bsd35kcs-audio-allowlisted-train-20261202-attempt-08",
+  "output_is_new_directory": true,
+  "source_output_modified": false,
+  "model_or_gpu_used": false,
+  "paid_compute_used": false,
+  "validation_status": "PENDING",
+  "corpus_fit_admission": false
+}
