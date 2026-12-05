@@ -59,6 +59,18 @@ def token_lengths(tokenizer, texts, pairs=None):
                 over_8192=sum(n > 8192 for n in sizes))
 
 
+def validate_language_receipt(receipt, expected_status, expected_phase):
+    if (receipt["status"] != expected_status or receipt["phase"] != expected_phase
+            or receipt["optimizer_updates"] != 0 or receipt["sealed_audit_loaded"]
+            or receipt["quality_evaluated"]):
+        raise ValueError("native language receipt is not a read-only feature artifact")
+    if (receipt["completed_states"] != 4382 or receipt["unique_states"] != 4382
+            or receipt["completed_queries"] != 22328
+            or receipt["unique_queries"] != 22328 or receipt["long_states"] != 38
+            or receipt["max_replay_abs"] != 0.0):
+        raise ValueError("native language receipt coverage or replay check changed")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -78,6 +90,22 @@ def main():
 
     def lines(path):
         return [json.loads(line) for line in pin(path).read_text(encoding="utf-8").splitlines()]
+
+    def language_receipt(path, expected_sha256, expected_status, expected_phase):
+        receipt = read(path)
+        receipt_sha256 = pins[str(path)]
+        if receipt_sha256 != expected_sha256:
+            raise ValueError("native language receipt hash mismatch")
+        validate_language_receipt(receipt, expected_status, expected_phase)
+        for relative_path, expected in receipt["artifact_hashes"].items():
+            artifact = path.parent / relative_path
+            if sha(pin(artifact)) != expected:
+                raise ValueError("native language artifact hash mismatch")
+        return dict(status=receipt["status"], phase=receipt["phase"],
+                    receipt_sha256=receipt_sha256, completed_states=receipt["completed_states"],
+                    completed_queries=receipt["completed_queries"],
+                    long_states=receipt["long_states"], max_replay_abs=receipt["max_replay_abs"],
+                    artifact_hashes=receipt["artifact_hashes"])
 
     pin(Path(__file__))
     pin(REPO / "scripts/native_video_cache.py")
@@ -104,6 +132,14 @@ def main():
     pair_order = sorted(pairs)
     pair_lengths = token_lengths(tokenizer, [x[0] for x in pair_order],
                                  [x[1] for x in pair_order])
+    language_cache = language_receipt(
+        ROOT / "native-language-cache-02/result.json",
+        "21d427849547541ff3824843b3c2e5e855a6a958fbc88e21ae9e037ffe405278",
+        "PASS_NATIVE_LANGUAGE_CACHE", "cache")
+    language_replay = language_receipt(
+        ROOT / "native-language-replay-01/result.json",
+        "6ff0d20d0776e53a17730509c49e3bf7b187245ec97e4361fcf19833e8b590da",
+        "PASS_NATIVE_LANGUAGE_REPLAY", "replay")
     image_records = read(ROOT / "videoprism-spatial-image-cache-01/records.json")
     for split, file in [("train", "clevr4-full-coverage-seed17/train-labels.jsonl"),
                         ("validation", "clevr4-sample-seed17-1024-512/val-labels.jsonl")]:
@@ -162,9 +198,11 @@ def main():
         text_normalized_state_overlap=len(text_states["train"] & text_states["validation"]),
         image_media_hash_overlap=image_overlap, image_native_max_abs=image_delta,
         speech_native_max_abs=speech_delta, fresh_parity_scope="one existing TRAIN input per kind",
+        language_feature_bank=dict(cache=language_cache, replay=language_replay),
         video_cache=dict(counts=video["counts"], completed=456,
                          total_token_file_bytes=video["total_token_file_bytes"]),
-        missing_before_fit=["lossless handling of long text states and language token/query cache",
+        missing_before_fit=["bind the verified text-only language query/candidate bank to the"
+                            " multimodal question sets",
             "unified speech/event feature profile; current speech cache is not exact eager parity",
             "complementary audio features: speech for event clips, event features for speech clips",
             "joint task contract and eight-frame native paired-video coverage",

@@ -47,3 +47,30 @@ def test_token_length_measurement_never_truncates_or_filters():
 def test_empty_length_inventory_rejected():
     with pytest.raises(ValueError):
         module().token_lengths(lambda _: None, [])
+
+
+def test_verified_language_cache_and_replay_receipts_are_admitted():
+    validate = module().validate_language_receipt
+    receipt = dict(status='PASS_NATIVE_LANGUAGE_CACHE', phase='cache', optimizer_updates=0,
+                   sealed_audit_loaded=False, quality_evaluated=False,
+                   completed_states=4382, unique_states=4382,
+                   completed_queries=22328, unique_queries=22328,
+                   long_states=38, max_replay_abs=0.0)
+    validate(receipt, 'PASS_NATIVE_LANGUAGE_CACHE', 'cache')
+    validate({**receipt, 'status': 'PASS_NATIVE_LANGUAGE_REPLAY', 'phase': 'replay'},
+             'PASS_NATIVE_LANGUAGE_REPLAY', 'replay')
+
+
+@pytest.mark.parametrize('field,value', [
+    ('long_states', 0), ('completed_queries', 1), ('max_replay_abs', 1e-6),
+    ('sealed_audit_loaded', True), ('optimizer_updates', 1),
+])
+def test_language_receipt_fails_closed_when_coverage_or_integrity_changes(field, value):
+    receipt = dict(status='PASS_NATIVE_LANGUAGE_CACHE', phase='cache', optimizer_updates=0,
+                   sealed_audit_loaded=False, quality_evaluated=False,
+                   completed_states=4382, unique_states=4382,
+                   completed_queries=22328, unique_queries=22328,
+                   long_states=38, max_replay_abs=0.0)
+    receipt[field] = value
+    with pytest.raises(ValueError):
+        module().validate_language_receipt(receipt, 'PASS_NATIVE_LANGUAGE_CACHE', 'cache')
