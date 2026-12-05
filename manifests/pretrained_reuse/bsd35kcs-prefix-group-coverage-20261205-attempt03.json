@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "IN_PROGRESS_PREFIX_METADATA_COVERAGE_ONLY",
+  "source": "BSD35K-CS",
+  "snapshot_local": "2026-12-05T12:27:14.751419+09:00",
+  "source_commit": "f215fe7c5c4c2670c0fad5889f489e322498dd89",
+  "acquisition_attempt": "bsd35kcs-audio-allowlisted-train-20261202-attempt-08",
+  "acquisition": {
+    "processed_examples": 16996,
+    "completed_media_rows": 16937,
+    "duration_exclusions": 59,
+    "selected_examples": 28590,
+    "status": "IN_PROGRESS"
+  },
+  "identity_hashes": {
+    "run_metadata_sha256": "6de17a8c20faf0eada75cc5a59d42161ac3250b5407de5f596ad0852201aea2f",
+    "media_manifest_sha256": "c2d00c249aec404de5c0de71be5bd1d4cabe3bf8dcc79c1f8c4712065a12cc6e",
+    "review_exclusion_ids_sha256": "5202df1207df6db1efa7100302541ce034e0cb048c20da68096038a8ab6a0d3c",
+    "aggregate_output_sha256": "f11610a2bbff5c5288d8dc58a9472b80e5e8d6ca22b223aa8b2621ee5f93a8ca"
+  },
+  "fit_candidate_support": {
+    "review_ids_reserved": 457,
+    "review_ids_present_in_prefix": 261,
+    "review_ids_not_yet_in_prefix": 196,
+    "examples_after_review_id_exclusion": 16676,
+    "unique_uploader_proxies": 1173,
+    "largest_uploader_rows": 2981,
+    "top_10_uploader_rows": 9812,
+    "top_10_uploader_share": 0.588391,
+    "class_support": {
+      "fx-a": {"examples": 353, "uploader_proxies": 93},
+      "fx-el": {"examples": 841, "uploader_proxies": 129},
+      "fx-ex": {"examples": 597, "uploader_proxies": 60},
+      "fx-h": {"examples": 800, "uploader_proxies": 202},
+      "fx-m": {"examples": 1115, "uploader_proxies": 127},
+      "fx-n": {"examples": 354, "uploader_proxies": 91},
+      "fx-o": {"examples": 3063, "uploader_proxies": 280},
+      "fx-v": {"examples": 276, "uploader_proxies": 78},
+      "is-e": {"examples": 474, "uploader_proxies": 50},
+      "is-k": {"examples": 3, "uploader_proxies": 2},
+      "is-p": {"examples": 921, "uploader_proxies": 52},
+      "is-s": {"examples": 160, "uploader_proxies": 16},
+      "is-w": {"examples": 16, "uploader_proxies": 3},
+      "m-m": {"examples": 1062, "uploader_proxies": 121},
+      "m-si": {"examples": 917, "uploader_proxies": 105},
+      "m-sp": {"examples": 753, "uploader_proxies": 44},
+      "sp-c": {"examples": 9, "uploader_proxies": 7},
+      "sp-p": {"examples": 17, "uploader_proxies": 3},
+      "sp-s": {"examples": 739, "uploader_proxies": 61},
+      "ss-i": {"examples": 126, "uploader_proxies": 71},
+      "ss-n": {"examples": 2968, "uploader_proxies": 258},
+      "ss-s": {"examples": 341, "uploader_proxies": 58},
+      "ss-u": {"examples": 771, "uploader_proxies": 169}
+    },
+    "fit_admission": false
+  },
+  "declared_duplicates": {
+    "groups": 6,
+    "excess_rows": 6,
+    "cross_class_groups": 2,
+    "cross_uploader_groups": 1,
+    "media_hashes_verified": false
+  },
+  "scope": {
+    "audio_opened": false,
+    "source_labels_opened": false,
+    "blind_ids_emitted": false,
+    "media_file_hashing_performed": false,
+    "model_or_gpu_used": false,
+    "test_or_sealed_audit_opened": false,
+    "live_run_modified": false
+  },
+  "interpretation": "Incomplete acquisition-order prefix only; uploader proxies do not prove independent people or recording environments. No training, quality selection, or final corpus claim is supported."
+}
