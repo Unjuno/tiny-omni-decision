@@ -24,14 +24,15 @@ component split and report this baseline alongside model results.
 ## Data-provenance discrepancy to resolve
 
 The paper says 8.2% of examples differed from the label inferred from original
-position during collection (91.8% agreement). The pinned released TRAIN rows
-give 14.42% disagreement with the position-only rule. The populations and
-processing stages may differ: the paper describes the collection before and
-after pruning and aggregates broader data, whereas this audit uses the pinned
-released TRAIN split only. The difference is not explained by this analysis.
-Before fitting, reconcile the published statistic against the released TRAIN
-labels and confirm the precise labeling/retention procedure; do not treat the
-published 8.2% as a TRAIN-specific expectation.
+position during collection (91.8% agreement). That sentence appears before the
+paper's post-processing description, which prunes nonsensical-majority and
+low-agreement examples. The pinned released TRAIN rows give 14.42% disagreement
+with the position-only rule. This is consistent with a population/retention
+stage difference, but the source does not provide a post-pruning, TRAIN-only
+position statistic to verify that explanation. Before fitting, reconcile the
+published statistic against the released TRAIN labels and confirm the precise
+labeling/retention procedure; do not treat the published 8.2% as a TRAIN-
+specific expectation.
 
 ## Reproduction and integrity
 

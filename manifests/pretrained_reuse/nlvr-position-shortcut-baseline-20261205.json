@@ -26,7 +26,7 @@
       "accuracy": 0.8557614826752619
     }
   },
-  "interpretation_limit": "The paper reports 8.2% collection-wide disagreement with original position; the pinned released TRAIN subset's 14.42% disagreement is unexplained and requires scope/provenance reconciliation before fitting.",
+  "interpretation_limit": "The paper reports 8.2% position disagreement before its post-processing description; a retention-stage difference may explain the gap, but no released post-processing TRAIN statistic verifies this. Reconcile provenance before fitting.",
   "audit_receipt": {
     "path_outside_git": "C:/CodexArtifacts/pretrained-reuse-r2-nlvr-20261205-position-baseline-attempt-01/audit.json",
     "sha256": "115bdd9c6e5ad38b594d1ab4e30ede73e27414c4209dbb8d65ecdeef41e26930"
