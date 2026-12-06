@@ -1,0 +1,2183 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETED_DEVELOPMENT_ONLY_SCALE4X_DATA_COVERAGE_EXPERIMENT",
+  "experiment_id": "snapshot-serengeti-patha-scale4x-data-attempt01-20261206",
+  "source_commit": "f5e76407a10c84e8e8a67effe804351d6ccfa672",
+  "report": "docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_DATA_TRAINING_20261206.md",
+  "scope": {
+    "fit_only_data_volume_changed": true,
+    "architecture_changed": false,
+    "validation_changed": false,
+    "sealed_audit_used": false,
+    "teacher_promoted": false
+  },
+  "data": {
+    "baseline_cohort_sha256": "b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f",
+    "scale4x_cohort_sha256": "6999f4c0c7ac13c0225d5cb8b28a7ac7db8afdcbb0792e41b4fe8dd394173724",
+    "development_query_rows_identical_order_and_content": true,
+    "development_event_ids_sha256": "7894755b21bb0f2298ab9553dbd1699030362ad6f5ccd8461c7517291dc9708b",
+    "fit": {
+      "unique_events": 7931,
+      "unique_images": 20676,
+      "presence_queries": 8192,
+      "count_queries": 3930,
+      "unique_sites": 143
+    },
+    "development": {
+      "unique_events": 1990,
+      "unique_images": 5106,
+      "presence_queries": 2048,
+      "count_queries": 992,
+      "unique_sites": 36
+    },
+    "presence_fit_unique_query_occurrences_per_full_epoch": 8192,
+    "count_fit_unique_query_occurrences_per_full_epoch": 3930,
+    "count_label_policy": "include count target only where Dryad and LILA count bins agree; cross-file agreement is not independent ground truth",
+    "limits": [
+      "Eight selected species out of 47; not a representative source sample.",
+      "Expert overlap in the selected fit cohort is sparse (18 events) and nonrepresentative.",
+      "Count-bin imbalance remains; bin 1 is the majority.",
+      "DINOv2 pretraining overlap with Snapshot Serengeti remains UNKNOWN."
+    ]
+  },
+  "feature_extraction": {
+    "status": "FEATURE_EXTRACTION_COMPLETE",
+    "cohort_sha256": "6999f4c0c7ac13c0225d5cb8b28a7ac7db8afdcbb0792e41b4fe8dd394173724",
+    "manifest_sha256": "c3f831f9cac0155a1843d45e8250987d8a85b37cfbf70a024bb5c22ef68f2240",
+    "selected_events": 9921,
+    "unique_media_paths": 25782,
+    "media_bytes_streamed": 18807073572,
+    "features": {
+      "shape": [
+        257,
+        384
+      ],
+      "dtype": "float16",
+      "sha256_checked_all": true,
+      "finite_checked_all": true,
+      "bytes": 1959437184
+    },
+    "all_receipt_media_paths_match_frozen_cohort": true,
+    "fit_and_development_event_or_media_overlap": false,
+    "device": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "workers": 8,
+    "events_per_batch": 8,
+    "image_batch_size": 16,
+    "observed_wall_start_local": "2026-12-06 14:10:28 Asia/Tokyo",
+    "manifest_written_local": "2026-12-06 18:29:14 Asia/Tokyo"
+  },
+  "model": {
+    "architecture": "frozen DINOv2-small event features + frozen MiniLM-L3 option embeddings + shared cross-attention decision readout with independent presence/count heads",
+    "dino_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "dino_weight_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "dino_frozen_parameters": 22056576,
+    "text_revision": "sentence-transformers/paraphrase-MiniLM-L3-v2@4ca70771034acceecb2e72475f72050fcdde4ddc",
+    "text_weight_sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433",
+    "text_frozen_parameters": 17389824,
+    "trainable_parameters": 231682,
+    "subtask_total_resident_parameters": 39678082,
+    "optimizer": "AdamW lr=1e-3 weight_decay=1e-4",
+    "seed": 17,
+    "epochs": 6,
+    "selection": "earliest strict minimum mean task macro-species validation NLL",
+    "baseline_epochs": 24,
+    "matched_update_budgets": {
+      "presence_only": [
+        1536,
+        1536
+      ],
+      "count_only": [
+        1488,
+        1476
+      ],
+      "joint": [
+        1536,
+        1536
+      ]
+    },
+    "baseline_config_sha256": "5a6031f1cfd187a4e289ac9403eec8d61fde5f6c44ee1c87c65da5d94140ea40",
+    "scale4x_config_sha256": "568eee08d165c7f090c7dc36a95d8d677fd7076a05cbfab349abdaee6b715088",
+    "baseline_runner_sha256": "a68bb7987d52ac24a877b4be40d5a35ec8f60af9cbb4c7e47e879bd7d236fc72",
+    "scale4x_runner_sha256": "08bcf26d578458db73976344396bf90e91aa8618e34e59e23d3ef86c9e46ec05"
+  },
+  "runs": {
+    "baseline": {
+      "presence": {
+        "active_tasks": [
+          "presence"
+        ],
+        "best_epoch": 6,
+        "best_selector_macro_species_nll": 0.42868654429912567,
+        "optimizer_updates": 1536,
+        "trainable_parameters": 231682,
+        "best_reload_exact": true,
+        "best_checkpoint_sha256": "02149c712363ba0745d0b248a5ff19c73d289df695065e1a880ac2da60a0965b",
+        "final_checkpoint_sha256": "7f277818bf7e0257a4028e17d7993c7b06a585f4946610abd138f046f00d5a0f",
+        "training_seconds": 46.709654100006446,
+        "train_step_seconds": 28.193561399995815,
+        "validation_seconds": 16.405036600030144,
+        "peak_vram_bytes": 67925504,
+        "training_accounting": {
+          "presence": {
+            "consumed_query_occurrences": 49152,
+            "unique_query_ids": 2048,
+            "repeated_query_occurrences": 0,
+            "unique_event_ids": 2030,
+            "unique_site_ids": 143,
+            "unique_media_paths": 5300,
+            "queries_by_species": {
+              "buffalo": 256,
+              "elephant": 256,
+              "gazellegrants": 256,
+              "gazellethomsons": 256,
+              "giraffe": 256,
+              "impala": 256,
+              "wildebeest": 256,
+              "zebra": 256
+            }
+          }
+        },
+        "validation": {
+          "presence": {
+            "count": 2048,
+            "accuracy": 0.80322265625,
+            "nll": 0.42868655920028687,
+            "brier": 0.27715798242299783,
+            "ece": 0.03456029039807619,
+            "macro_species_accuracy": 0.80322265625,
+            "macro_species_nll": 0.42868654429912567,
+            "macro_species_brier": 0.27715798242299783,
+            "macro_species_ece": 0.07718790028593502,
+            "by_species": {
+              "buffalo": {
+                "count": 256,
+                "accuracy": 0.80859375,
+                "nll": 0.4081653952598572,
+                "brier": 0.2623531475843266,
+                "ece": 0.05805659736506639
+              },
+              "elephant": {
+                "count": 256,
+                "accuracy": 0.88671875,
+                "nll": 0.3079553246498108,
+                "brier": 0.18528655743310718,
+                "ece": 0.06506486469879746
+              },
+              "gazellegrants": {
+                "count": 256,
+                "accuracy": 0.8046875,
+                "nll": 0.45020943880081177,
+                "brier": 0.28954361428042086,
+                "ece": 0.07477363781072197
+              },
+              "gazellethomsons": {
+                "count": 256,
+                "accuracy": 0.80859375,
+                "nll": 0.42154616117477417,
+                "brier": 0.2679388240950221,
+                "ece": 0.04409462632611391
+              },
+              "giraffe": {
+                "count": 256,
+                "accuracy": 0.828125,
+                "nll": 0.3759911060333252,
+                "brier": 0.23147190313526672,
+                "ece": 0.07632500934414566
+              },
+              "impala": {
+                "count": 256,
+                "accuracy": 0.76953125,
+                "nll": 0.4945278763771057,
+                "brier": 0.32599798614514214,
+                "ece": 0.08080641250126064
+              },
+              "wildebeest": {
+                "count": 256,
+                "accuracy": 0.78515625,
+                "nll": 0.4652283787727356,
+                "brier": 0.30521332232800746,
+                "ece": 0.08199310838244855
+              },
+              "zebra": {
+                "count": 256,
+                "accuracy": 0.734375,
+                "nll": 0.505868673324585,
+                "brier": 0.34945850438268933,
+                "ece": 0.13638894585892558
+              }
+            }
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_ce_by_task": {
+              "presence": 0.6916448045521975
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.6637415960431099
+            },
+            "validation_selection_score": 0.6637415960431099
+          },
+          {
+            "epoch": 2,
+            "train_ce_by_task": {
+              "presence": 0.6139598814770579
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5603579320013523
+            },
+            "validation_selection_score": 0.5603579320013523
+          },
+          {
+            "epoch": 3,
+            "train_ce_by_task": {
+              "presence": 0.5222446406260133
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4850083850324154
+            },
+            "validation_selection_score": 0.4850083850324154
+          },
+          {
+            "epoch": 4,
+            "train_ce_by_task": {
+              "presence": 0.4427156299352646
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.45031480863690376
+            },
+            "validation_selection_score": 0.45031480863690376
+          },
+          {
+            "epoch": 5,
+            "train_ce_by_task": {
+              "presence": 0.3816255002748221
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4574836902320385
+            },
+            "validation_selection_score": 0.4574836902320385
+          },
+          {
+            "epoch": 6,
+            "train_ce_by_task": {
+              "presence": 0.39633400505408645
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.42868654429912567
+            },
+            "validation_selection_score": 0.42868654429912567
+          },
+          {
+            "epoch": 7,
+            "train_ce_by_task": {
+              "presence": 0.3467698097229004
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4503540024161339
+            },
+            "validation_selection_score": 0.4503540024161339
+          },
+          {
+            "epoch": 8,
+            "train_ce_by_task": {
+              "presence": 0.32471358799375594
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.44661443307995796
+            },
+            "validation_selection_score": 0.44661443307995796
+          },
+          {
+            "epoch": 9,
+            "train_ce_by_task": {
+              "presence": 0.3284201642964035
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.44237082824110985
+            },
+            "validation_selection_score": 0.44237082824110985
+          },
+          {
+            "epoch": 10,
+            "train_ce_by_task": {
+              "presence": 0.29773593158461154
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.428879726678133
+            },
+            "validation_selection_score": 0.428879726678133
+          },
+          {
+            "epoch": 11,
+            "train_ce_by_task": {
+              "presence": 0.27857868710998446
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4508215971291065
+            },
+            "validation_selection_score": 0.4508215971291065
+          },
+          {
+            "epoch": 12,
+            "train_ce_by_task": {
+              "presence": 0.2560231633251533
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.45358311384916306
+            },
+            "validation_selection_score": 0.45358311384916306
+          },
+          {
+            "epoch": 13,
+            "train_ce_by_task": {
+              "presence": 0.2578685423359275
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5132414847612381
+            },
+            "validation_selection_score": 0.5132414847612381
+          },
+          {
+            "epoch": 14,
+            "train_ce_by_task": {
+              "presence": 0.23465303075499833
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.6090578660368919
+            },
+            "validation_selection_score": 0.6090578660368919
+          },
+          {
+            "epoch": 15,
+            "train_ce_by_task": {
+              "presence": 0.2543581312056631
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4554986394941807
+            },
+            "validation_selection_score": 0.4554986394941807
+          },
+          {
+            "epoch": 16,
+            "train_ce_by_task": {
+              "presence": 0.24150568968616426
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.48325812816619873
+            },
+            "validation_selection_score": 0.48325812816619873
+          },
+          {
+            "epoch": 17,
+            "train_ce_by_task": {
+              "presence": 0.21660329320002347
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.47931626439094543
+            },
+            "validation_selection_score": 0.47931626439094543
+          },
+          {
+            "epoch": 18,
+            "train_ce_by_task": {
+              "presence": 0.21487585169961676
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5825319774448872
+            },
+            "validation_selection_score": 0.5825319774448872
+          },
+          {
+            "epoch": 19,
+            "train_ce_by_task": {
+              "presence": 0.2392527221236378
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4856858216226101
+            },
+            "validation_selection_score": 0.4856858216226101
+          },
+          {
+            "epoch": 20,
+            "train_ce_by_task": {
+              "presence": 0.240129288402386
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4746912531554699
+            },
+            "validation_selection_score": 0.4746912531554699
+          },
+          {
+            "epoch": 21,
+            "train_ce_by_task": {
+              "presence": 0.1924746596487239
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.554249681532383
+            },
+            "validation_selection_score": 0.554249681532383
+          },
+          {
+            "epoch": 22,
+            "train_ce_by_task": {
+              "presence": 0.18900971964467317
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5684839375317097
+            },
+            "validation_selection_score": 0.5684839375317097
+          },
+          {
+            "epoch": 23,
+            "train_ce_by_task": {
+              "presence": 0.15868114777549636
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5707639046013355
+            },
+            "validation_selection_score": 0.5707639046013355
+          },
+          {
+            "epoch": 24,
+            "train_ce_by_task": {
+              "presence": 0.14941870095208287
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5207704305648804
+            },
+            "validation_selection_score": 0.5207704305648804
+          }
+        ]
+      },
+      "count": {
+        "active_tasks": [
+          "count"
+        ],
+        "best_epoch": 15,
+        "best_selector_macro_species_nll": 1.1351861953735352,
+        "optimizer_updates": 1488,
+        "trainable_parameters": 231682,
+        "best_reload_exact": true,
+        "best_checkpoint_sha256": "00d5392eb49e1d688c372b2600cf46034fca650ac70f2349981084944047b424",
+        "final_checkpoint_sha256": "ec60068ed8f702aa7c91e0c1686e1f735195cc91023380aac443fabea5e0e058",
+        "training_seconds": 24.66871379999793,
+        "train_step_seconds": 15.63417009996192,
+        "validation_seconds": 8.179315600020345,
+        "peak_vram_bytes": 45168128,
+        "training_accounting": {
+          "count": {
+            "consumed_query_occurrences": 23808,
+            "unique_query_ids": 992,
+            "repeated_query_occurrences": 0,
+            "unique_event_ids": 992,
+            "unique_site_ids": 142,
+            "unique_media_paths": 2544,
+            "queries_by_species": {
+              "buffalo": 123,
+              "elephant": 125,
+              "gazellegrants": 126,
+              "gazellethomsons": 127,
+              "giraffe": 127,
+              "impala": 125,
+              "wildebeest": 121,
+              "zebra": 118
+            }
+          }
+        },
+        "validation": {
+          "count": {
+            "count": 992,
+            "accuracy": 0.6209677419354839,
+            "nll": 1.1265132427215576,
+            "brier": 0.49155119259050734,
+            "ece": 0.04629375791597751,
+            "macro_species_accuracy": 0.6181748630154991,
+            "macro_species_nll": 1.1351861953735352,
+            "macro_species_brier": 0.4947966262124106,
+            "macro_species_ece": 0.10071310785774651,
+            "by_species": {
+              "buffalo": {
+                "count": 125,
+                "accuracy": 0.68,
+                "nll": 1.060317039489746,
+                "brier": 0.4334207145511902,
+                "ece": 0.10177818894386291
+              },
+              "elephant": {
+                "count": 127,
+                "accuracy": 0.6929133858267716,
+                "nll": 0.8083951473236084,
+                "brier": 0.39206168777217076,
+                "ece": 0.09616187285250569
+              },
+              "gazellegrants": {
+                "count": 126,
+                "accuracy": 0.6587301587301587,
+                "nll": 1.0529001951217651,
+                "brier": 0.44999106136373473,
+                "ece": 0.05388357513953767
+              },
+              "gazellethomsons": {
+                "count": 124,
+                "accuracy": 0.5967741935483871,
+                "nll": 1.1390784978866577,
+                "brier": 0.5274288429178126,
+                "ece": 0.05311957434300453
+              },
+              "giraffe": {
+                "count": 128,
+                "accuracy": 0.8359375,
+                "nll": 0.5788180828094482,
+                "brier": 0.28117417673112327,
+                "ece": 0.09795807977207005
+              },
+              "impala": {
+                "count": 123,
+                "accuracy": 0.6341463414634146,
+                "nll": 1.0628414154052734,
+                "brier": 0.4638424963624536,
+                "ece": 0.08761007708262622
+              },
+              "wildebeest": {
+                "count": 118,
+                "accuracy": 0.4915254237288136,
+                "nll": 1.7699662446975708,
+                "brier": 0.7195167246942785,
+                "ece": 0.18166734745441857
+              },
+              "zebra": {
+                "count": 121,
+                "accuracy": 0.35537190082644626,
+                "nll": 1.6091729402542114,
+                "brier": 0.6909373053065214,
+                "ece": 0.1335261472739464
+              }
+            }
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_ce_by_task": {
+              "count": 1.503971674749928
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.3397597894072533
+            },
+            "validation_selection_score": 1.3397597894072533
+          },
+          {
+            "epoch": 2,
+            "train_ce_by_task": {
+              "count": 1.2546387266728185
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.2042541950941086
+            },
+            "validation_selection_score": 1.2042541950941086
+          },
+          {
+            "epoch": 3,
+            "train_ce_by_task": {
+              "count": 1.1366747252402767
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1846856102347374
+            },
+            "validation_selection_score": 1.1846856102347374
+          },
+          {
+            "epoch": 4,
+            "train_ce_by_task": {
+              "count": 1.1430665889093954
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1599747240543365
+            },
+            "validation_selection_score": 1.1599747240543365
+          },
+          {
+            "epoch": 5,
+            "train_ce_by_task": {
+              "count": 1.1145379971111975
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.2197180688381195
+            },
+            "validation_selection_score": 1.2197180688381195
+          },
+          {
+            "epoch": 6,
+            "train_ce_by_task": {
+              "count": 1.1286721268007833
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.2145566567778587
+            },
+            "validation_selection_score": 1.2145566567778587
+          },
+          {
+            "epoch": 7,
+            "train_ce_by_task": {
+              "count": 1.0745205340846893
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1435190811753273
+            },
+            "validation_selection_score": 1.1435190811753273
+          },
+          {
+            "epoch": 8,
+            "train_ce_by_task": {
+              "count": 1.0310108983708965
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.13713638484478
+            },
+            "validation_selection_score": 1.13713638484478
+          },
+          {
+            "epoch": 9,
+            "train_ce_by_task": {
+              "count": 1.039615347981453
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.140063725411892
+            },
+            "validation_selection_score": 1.140063725411892
+          },
+          {
+            "epoch": 10,
+            "train_ce_by_task": {
+              "count": 1.0181710710448604
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1478786692023277
+            },
+            "validation_selection_score": 1.1478786692023277
+          },
+          {
+            "epoch": 11,
+            "train_ce_by_task": {
+              "count": 0.9972347795001922
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1474661976099014
+            },
+            "validation_selection_score": 1.1474661976099014
+          },
+          {
+            "epoch": 12,
+            "train_ce_by_task": {
+              "count": 0.9881731901438006
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1755092293024063
+            },
+            "validation_selection_score": 1.1755092293024063
+          },
+          {
+            "epoch": 13,
+            "train_ce_by_task": {
+              "count": 0.9560265733349708
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.194759450852871
+            },
+            "validation_selection_score": 1.194759450852871
+          },
+          {
+            "epoch": 14,
+            "train_ce_by_task": {
+              "count": 0.9445862933512656
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1632513217628002
+            },
+            "validation_selection_score": 1.1632513217628002
+          },
+          {
+            "epoch": 15,
+            "train_ce_by_task": {
+              "count": 0.9216755508415161
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1351861953735352
+            },
+            "validation_selection_score": 1.1351861953735352
+          },
+          {
+            "epoch": 16,
+            "train_ce_by_task": {
+              "count": 0.9016288143973197
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1423788964748383
+            },
+            "validation_selection_score": 1.1423788964748383
+          },
+          {
+            "epoch": 17,
+            "train_ce_by_task": {
+              "count": 0.9083449263726512
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.200967364013195
+            },
+            "validation_selection_score": 1.200967364013195
+          },
+          {
+            "epoch": 18,
+            "train_ce_by_task": {
+              "count": 0.9530149212768001
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1603447943925858
+            },
+            "validation_selection_score": 1.1603447943925858
+          },
+          {
+            "epoch": 19,
+            "train_ce_by_task": {
+              "count": 0.8769350753676507
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.2364314422011375
+            },
+            "validation_selection_score": 1.2364314422011375
+          },
+          {
+            "epoch": 20,
+            "train_ce_by_task": {
+              "count": 0.8552070423480003
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1588983908295631
+            },
+            "validation_selection_score": 1.1588983908295631
+          },
+          {
+            "epoch": 21,
+            "train_ce_by_task": {
+              "count": 0.8639955299515878
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.166351705789566
+            },
+            "validation_selection_score": 1.166351705789566
+          },
+          {
+            "epoch": 22,
+            "train_ce_by_task": {
+              "count": 0.831374557989259
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.163339152932167
+            },
+            "validation_selection_score": 1.163339152932167
+          },
+          {
+            "epoch": 23,
+            "train_ce_by_task": {
+              "count": 0.7719300115300763
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.3196303993463516
+            },
+            "validation_selection_score": 1.3196303993463516
+          },
+          {
+            "epoch": 24,
+            "train_ce_by_task": {
+              "count": 0.7362966752581058
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.2868199348449707
+            },
+            "validation_selection_score": 1.2868199348449707
+          }
+        ]
+      },
+      "joint": {
+        "active_tasks": [
+          "presence",
+          "count"
+        ],
+        "best_epoch": 13,
+        "best_selector_macro_species_nll": 0.7777701783925295,
+        "optimizer_updates": 1536,
+        "trainable_parameters": 231682,
+        "best_reload_exact": true,
+        "best_checkpoint_sha256": "70093ad33a21803f30970a55cd5e71a4b1a2026c64373f510317de224e9994ea",
+        "final_checkpoint_sha256": "5ba1c27de98da03db8a8a29e78af417fe5b6808fcc59bef9deb48bdfead823d5",
+        "training_seconds": 60.148579599990626,
+        "train_step_seconds": 34.84918099996867,
+        "validation_seconds": 22.338470500006224,
+        "peak_vram_bytes": 93135872,
+        "training_accounting": {
+          "presence": {
+            "consumed_query_occurrences": 49152,
+            "unique_query_ids": 2048,
+            "repeated_query_occurrences": 0,
+            "unique_event_ids": 2030,
+            "unique_site_ids": 143,
+            "unique_media_paths": 5300,
+            "queries_by_species": {
+              "buffalo": 256,
+              "elephant": 256,
+              "gazellegrants": 256,
+              "gazellethomsons": 256,
+              "giraffe": 256,
+              "impala": 256,
+              "wildebeest": 256,
+              "zebra": 256
+            }
+          },
+          "count": {
+            "consumed_query_occurrences": 24576,
+            "unique_query_ids": 992,
+            "repeated_query_occurrences": 768,
+            "unique_event_ids": 992,
+            "unique_site_ids": 142,
+            "unique_media_paths": 2544,
+            "queries_by_species": {
+              "buffalo": 123,
+              "elephant": 125,
+              "gazellegrants": 126,
+              "gazellethomsons": 127,
+              "giraffe": 127,
+              "impala": 125,
+              "wildebeest": 121,
+              "zebra": 118
+            }
+          }
+        },
+        "validation": {
+          "presence": {
+            "count": 2048,
+            "accuracy": 0.791015625,
+            "nll": 0.44073742628097534,
+            "brier": 0.2837352893930555,
+            "ece": 0.020476086443522945,
+            "macro_species_accuracy": 0.791015625,
+            "macro_species_nll": 0.44073744118213654,
+            "macro_species_brier": 0.2837352893930555,
+            "macro_species_ece": 0.06494544498855248,
+            "by_species": {
+              "buffalo": {
+                "count": 256,
+                "accuracy": 0.78515625,
+                "nll": 0.429497092962265,
+                "brier": 0.2800982970256616,
+                "ece": 0.07776616513729095
+              },
+              "elephant": {
+                "count": 256,
+                "accuracy": 0.8515625,
+                "nll": 0.3596724569797516,
+                "brier": 0.22152597446238398,
+                "ece": 0.043882239842787385
+              },
+              "gazellegrants": {
+                "count": 256,
+                "accuracy": 0.79296875,
+                "nll": 0.5019233226776123,
+                "brier": 0.3139622567792576,
+                "ece": 0.07210178952664138
+              },
+              "gazellethomsons": {
+                "count": 256,
+                "accuracy": 0.8046875,
+                "nll": 0.40762925148010254,
+                "brier": 0.259812036274651,
+                "ece": 0.049415009794756784
+              },
+              "giraffe": {
+                "count": 256,
+                "accuracy": 0.8359375,
+                "nll": 0.3653690814971924,
+                "brier": 0.2282131241665519,
+                "ece": 0.050901372451335164
+              },
+              "impala": {
+                "count": 256,
+                "accuracy": 0.7890625,
+                "nll": 0.4757624864578247,
+                "brier": 0.30983969475615436,
+                "ece": 0.07387933460995556
+              },
+              "wildebeest": {
+                "count": 256,
+                "accuracy": 0.734375,
+                "nll": 0.5167960524559021,
+                "brier": 0.3413956502388611,
+                "ece": 0.060308647109195604
+              },
+              "zebra": {
+                "count": 256,
+                "accuracy": 0.734375,
+                "nll": 0.46924978494644165,
+                "brier": 0.315035281440922,
+                "ece": 0.09130900143645704
+              }
+            }
+          },
+          "count": {
+            "count": 992,
+            "accuracy": 0.6401209677419355,
+            "nll": 1.1058847904205322,
+            "brier": 0.47848229299571937,
+            "ece": 0.04066492140954059,
+            "macro_species_accuracy": 0.6371225037596222,
+            "macro_species_nll": 1.1148029156029224,
+            "macro_species_brier": 0.4818173627264982,
+            "macro_species_ece": 0.0926658336485654,
+            "by_species": {
+              "buffalo": {
+                "count": 125,
+                "accuracy": 0.696,
+                "nll": 0.9551401734352112,
+                "brier": 0.3948609448980668,
+                "ece": 0.07238150572776796
+              },
+              "elephant": {
+                "count": 127,
+                "accuracy": 0.7322834645669292,
+                "nll": 0.83684241771698,
+                "brier": 0.39752248432040477,
+                "ece": 0.11832642836833565
+              },
+              "gazellegrants": {
+                "count": 126,
+                "accuracy": 0.6666666666666666,
+                "nll": 1.0230439901351929,
+                "brier": 0.4298343100985449,
+                "ece": 0.044759716306413934
+              },
+              "gazellethomsons": {
+                "count": 124,
+                "accuracy": 0.6290322580645161,
+                "nll": 1.086439847946167,
+                "brier": 0.5040830028944456,
+                "ece": 0.1141150494015986
+              },
+              "giraffe": {
+                "count": 128,
+                "accuracy": 0.859375,
+                "nll": 0.49328526854515076,
+                "brier": 0.25167949094425696,
+                "ece": 0.07645804644562301
+              },
+              "impala": {
+                "count": 123,
+                "accuracy": 0.6504065040650406,
+                "nll": 1.1427606344223022,
+                "brier": 0.47346539191182235,
+                "ece": 0.06893913738611265
+              },
+              "wildebeest": {
+                "count": 118,
+                "accuracy": 0.4830508474576271,
+                "nll": 1.6820670366287231,
+                "brier": 0.6931529775402895,
+                "ece": 0.10922668053437087
+              },
+              "zebra": {
+                "count": 121,
+                "accuracy": 0.38016528925619836,
+                "nll": 1.6988439559936523,
+                "brier": 0.7099402992041547,
+                "ece": 0.13712010501830046
+              }
+            }
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_ce_by_task": {
+              "presence": 0.6947179306298494,
+              "count": 1.5043463297188282
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.6932654529809952,
+              "count": 1.3389986976981163
+            },
+            "validation_selection_score": 1.0161320753395557
+          },
+          {
+            "epoch": 2,
+            "train_ce_by_task": {
+              "presence": 0.6928041288629174,
+              "count": 1.2432206347584724
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.6920071914792061,
+              "count": 1.2992709428071976
+            },
+            "validation_selection_score": 0.9956390671432018
+          },
+          {
+            "epoch": 3,
+            "train_ce_by_task": {
+              "presence": 0.6872707605361938,
+              "count": 1.1581974001601338
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.6882468611001968,
+              "count": 1.1522472724318504
+            },
+            "validation_selection_score": 0.9202470667660236
+          },
+          {
+            "epoch": 4,
+            "train_ce_by_task": {
+              "presence": 0.6829240098595619,
+              "count": 1.0958190085366368
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.7002738565206528,
+              "count": 1.1639922559261322
+            },
+            "validation_selection_score": 0.9321330562233925
+          },
+          {
+            "epoch": 5,
+            "train_ce_by_task": {
+              "presence": 0.6551010804250836,
+              "count": 1.0895298812538385
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.6124190166592598,
+              "count": 1.1310640163719654
+            },
+            "validation_selection_score": 0.8717415165156126
+          },
+          {
+            "epoch": 6,
+            "train_ce_by_task": {
+              "presence": 0.5813372451812029,
+              "count": 1.0607218630611897
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5898064896464348,
+              "count": 1.1203575879335403
+            },
+            "validation_selection_score": 0.8550820387899876
+          },
+          {
+            "epoch": 7,
+            "train_ce_by_task": {
+              "presence": 0.5605933270417154,
+              "count": 1.0326674738898873
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5383989810943604,
+              "count": 1.1326855942606926
+            },
+            "validation_selection_score": 0.8355422876775265
+          },
+          {
+            "epoch": 8,
+            "train_ce_by_task": {
+              "presence": 0.5229621320031583,
+              "count": 0.9870153260417283
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5441596955060959,
+              "count": 1.140959970653057
+            },
+            "validation_selection_score": 0.8425598330795765
+          },
+          {
+            "epoch": 9,
+            "train_ce_by_task": {
+              "presence": 0.4957682453095913,
+              "count": 0.9687058352865279
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5267877280712128,
+              "count": 1.1531913727521896
+            },
+            "validation_selection_score": 0.8399895504117012
+          },
+          {
+            "epoch": 10,
+            "train_ce_by_task": {
+              "presence": 0.4715825440362096,
+              "count": 0.9989525182172656
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5053460523486137,
+              "count": 1.133824162185192
+            },
+            "validation_selection_score": 0.8195851072669029
+          },
+          {
+            "epoch": 11,
+            "train_ce_by_task": {
+              "presence": 0.4389715986326337,
+              "count": 0.960611523129046
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4635672904551029,
+              "count": 1.1536553874611855
+            },
+            "validation_selection_score": 0.8086113389581442
+          },
+          {
+            "epoch": 12,
+            "train_ce_by_task": {
+              "presence": 0.41367458552122116,
+              "count": 0.9555786796845496
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.43334901705384254,
+              "count": 1.1380040124058723
+            },
+            "validation_selection_score": 0.7856765147298574
+          },
+          {
+            "epoch": 13,
+            "train_ce_by_task": {
+              "presence": 0.4209714496973902,
+              "count": 0.9406894715502858
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.44073744118213654,
+              "count": 1.1148029156029224
+            },
+            "validation_selection_score": 0.7777701783925295
+          },
+          {
+            "epoch": 14,
+            "train_ce_by_task": {
+              "presence": 0.37529804138466716,
+              "count": 0.9040571581572294
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.460303895175457,
+              "count": 1.1768549010157585
+            },
+            "validation_selection_score": 0.8185793980956078
+          },
+          {
+            "epoch": 15,
+            "train_ce_by_task": {
+              "presence": 0.3750982948113233,
+              "count": 0.9121060092002153
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.44365768879652023,
+              "count": 1.137834593653679
+            },
+            "validation_selection_score": 0.7907461412250996
+          },
+          {
+            "epoch": 16,
+            "train_ce_by_task": {
+              "presence": 0.3446470317430794,
+              "count": 0.911080589517951
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.45851313695311546,
+              "count": 1.1372940838336945
+            },
+            "validation_selection_score": 0.797903610393405
+          },
+          {
+            "epoch": 17,
+            "train_ce_by_task": {
+              "presence": 0.3038520698901266,
+              "count": 0.8528704093769193
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4914805330336094,
+              "count": 1.180244155228138
+            },
+            "validation_selection_score": 0.8358623441308737
+          },
+          {
+            "epoch": 18,
+            "train_ce_by_task": {
+              "presence": 0.30459931190125644,
+              "count": 0.8423896771855652
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.44232678040862083,
+              "count": 1.3165517672896385
+            },
+            "validation_selection_score": 0.8794392738491297
+          },
+          {
+            "epoch": 19,
+            "train_ce_by_task": {
+              "presence": 0.2850653020432219,
+              "count": 0.8070538714528084
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.521494597196579,
+              "count": 1.3443795293569565
+            },
+            "validation_selection_score": 0.9329370632767677
+          },
+          {
+            "epoch": 20,
+            "train_ce_by_task": {
+              "presence": 0.2587841966887936,
+              "count": 0.8159986678510904
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5083873271942139,
+              "count": 1.2341543659567833
+            },
+            "validation_selection_score": 0.8712708465754986
+          },
+          {
+            "epoch": 21,
+            "train_ce_by_task": {
+              "presence": 0.2678376578260213,
+              "count": 0.7560847268905491
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4765694737434387,
+              "count": 1.2902963235974312
+            },
+            "validation_selection_score": 0.883432898670435
+          },
+          {
+            "epoch": 22,
+            "train_ce_by_task": {
+              "presence": 0.27327912114560604,
+              "count": 0.8220455152913928
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4846229776740074,
+              "count": 1.2286328002810478
+            },
+            "validation_selection_score": 0.8566278889775276
+          },
+          {
+            "epoch": 23,
+            "train_ce_by_task": {
+              "presence": 0.2744711512932554,
+              "count": 0.8439402719959617
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5066248588263988,
+              "count": 1.1925745010375977
+            },
+            "validation_selection_score": 0.8495996799319983
+          },
+          {
+            "epoch": 24,
+            "train_ce_by_task": {
+              "presence": 0.25908101233653724,
+              "count": 0.7883274424821138
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5029199458658695,
+              "count": 1.3154820427298546
+            },
+            "validation_selection_score": 0.909200994297862
+          }
+        ]
+      }
+    },
+    "scale4x": {
+      "presence": {
+        "active_tasks": [
+          "presence"
+        ],
+        "best_epoch": 5,
+        "best_selector_macro_species_nll": 0.37708512507379055,
+        "optimizer_updates": 1536,
+        "trainable_parameters": 231682,
+        "best_reload_exact": true,
+        "best_checkpoint_sha256": "0c0496e94b16c34e16784fd8737b3fc6e2ba26520e3561c7c3bb465b6ac75269",
+        "final_checkpoint_sha256": "69f9bbfcf00386a88fafbdf386462b7926f7624745ee09b6859096046adcb2a9",
+        "training_seconds": 39.70060270000249,
+        "train_step_seconds": 34.07478189999529,
+        "validation_seconds": 4.284224699993501,
+        "peak_vram_bytes": 67925504,
+        "training_accounting": {
+          "presence": {
+            "consumed_query_occurrences": 49152,
+            "unique_query_ids": 8192,
+            "repeated_query_occurrences": 0,
+            "unique_event_ids": 7931,
+            "unique_site_ids": 143,
+            "unique_media_paths": 20676,
+            "queries_by_species": {
+              "buffalo": 1024,
+              "elephant": 1024,
+              "gazellegrants": 1024,
+              "gazellethomsons": 1024,
+              "giraffe": 1024,
+              "impala": 1024,
+              "wildebeest": 1024,
+              "zebra": 1024
+            }
+          }
+        },
+        "validation": {
+          "presence": {
+            "count": 2048,
+            "accuracy": 0.822265625,
+            "nll": 0.3770851194858551,
+            "brier": 0.24170522846874237,
+            "ece": 0.02147778274957088,
+            "macro_species_accuracy": 0.822265625,
+            "macro_species_nll": 0.37708512507379055,
+            "macro_species_brier": 0.24170522846874237,
+            "macro_species_ece": 0.054723060660762705,
+            "by_species": {
+              "buffalo": {
+                "count": 256,
+                "accuracy": 0.79296875,
+                "nll": 0.4228581190109253,
+                "brier": 0.27521574235227336,
+                "ece": 0.06328999460674822
+              },
+              "elephant": {
+                "count": 256,
+                "accuracy": 0.8828125,
+                "nll": 0.23445458710193634,
+                "brier": 0.14930967633716793,
+                "ece": 0.04549242369830605
+              },
+              "gazellegrants": {
+                "count": 256,
+                "accuracy": 0.79296875,
+                "nll": 0.45014405250549316,
+                "brier": 0.2891779741209738,
+                "ece": 0.045335430419072495
+              },
+              "gazellethomsons": {
+                "count": 256,
+                "accuracy": 0.80859375,
+                "nll": 0.3923242390155792,
+                "brier": 0.24983413094591006,
+                "ece": 0.040876985294744365
+              },
+              "giraffe": {
+                "count": 256,
+                "accuracy": 0.91796875,
+                "nll": 0.24329036474227905,
+                "brier": 0.13400380050667943,
+                "ece": 0.05983927287161349
+              },
+              "impala": {
+                "count": 256,
+                "accuracy": 0.80078125,
+                "nll": 0.4392201900482178,
+                "brier": 0.288459702934977,
+                "ece": 0.06427758606150746
+              },
+              "wildebeest": {
+                "count": 256,
+                "accuracy": 0.78515625,
+                "nll": 0.45448386669158936,
+                "brier": 0.2967334009574065,
+                "ece": 0.0670904906000942
+              },
+              "zebra": {
+                "count": 256,
+                "accuracy": 0.796875,
+                "nll": 0.3799055814743042,
+                "brier": 0.2509073995945509,
+                "ece": 0.05158230173401537
+              }
+            }
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_ce_by_task": {
+              "presence": 0.6052748250076547
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5075940936803818
+            },
+            "validation_selection_score": 0.5075940936803818
+          },
+          {
+            "epoch": 2,
+            "train_ce_by_task": {
+              "presence": 0.4983295422280207
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4731903299689293
+            },
+            "validation_selection_score": 0.4731903299689293
+          },
+          {
+            "epoch": 3,
+            "train_ce_by_task": {
+              "presence": 0.4175077198888175
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.41146611981093884
+            },
+            "validation_selection_score": 0.41146611981093884
+          },
+          {
+            "epoch": 4,
+            "train_ce_by_task": {
+              "presence": 0.37482887698570266
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.3871755264699459
+            },
+            "validation_selection_score": 0.3871755264699459
+          },
+          {
+            "epoch": 5,
+            "train_ce_by_task": {
+              "presence": 0.3429013892891817
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.37708512507379055
+            },
+            "validation_selection_score": 0.37708512507379055
+          },
+          {
+            "epoch": 6,
+            "train_ce_by_task": {
+              "presence": 0.31703997019212693
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.38777555897831917
+            },
+            "validation_selection_score": 0.38777555897831917
+          }
+        ]
+      },
+      "count": {
+        "active_tasks": [
+          "count"
+        ],
+        "best_epoch": 4,
+        "best_selector_macro_species_nll": 1.0547805465757847,
+        "optimizer_updates": 1476,
+        "trainable_parameters": 231682,
+        "best_reload_exact": true,
+        "best_checkpoint_sha256": "68e0680f3bd2d932ab86138903159a20ee2b9006388cacae3c324a23624494ed",
+        "final_checkpoint_sha256": "cf2c4a0edccb0fcdacfb76ba0c908d4282120f43c45cbc7bc3c71228b8ffb0fb",
+        "training_seconds": 18.78378710000834,
+        "train_step_seconds": 15.843677199998638,
+        "validation_seconds": 2.0318494999955874,
+        "peak_vram_bytes": 44610560,
+        "training_accounting": {
+          "count": {
+            "consumed_query_occurrences": 23580,
+            "unique_query_ids": 3930,
+            "repeated_query_occurrences": 0,
+            "unique_event_ids": 3927,
+            "unique_site_ids": 142,
+            "unique_media_paths": 10192,
+            "queries_by_species": {
+              "buffalo": 496,
+              "elephant": 502,
+              "gazellegrants": 499,
+              "gazellethomsons": 487,
+              "giraffe": 509,
+              "impala": 490,
+              "wildebeest": 470,
+              "zebra": 477
+            }
+          }
+        },
+        "validation": {
+          "count": {
+            "count": 992,
+            "accuracy": 0.65625,
+            "nll": 1.0461926460266113,
+            "brier": 0.4619779145835657,
+            "ece": 0.043450893668998625,
+            "macro_species_accuracy": 0.6535259186934378,
+            "macro_species_nll": 1.0547805465757847,
+            "macro_species_brier": 0.46528435368862325,
+            "macro_species_ece": 0.11040220877674148,
+            "by_species": {
+              "buffalo": {
+                "count": 125,
+                "accuracy": 0.744,
+                "nll": 0.8922302722930908,
+                "brier": 0.37833942220691447,
+                "ece": 0.12669538879394532
+              },
+              "elephant": {
+                "count": 127,
+                "accuracy": 0.7637795275590551,
+                "nll": 0.7475345134735107,
+                "brier": 0.3482244291897567,
+                "ece": 0.09578566511315623
+              },
+              "gazellegrants": {
+                "count": 126,
+                "accuracy": 0.6587301587301587,
+                "nll": 1.0270081758499146,
+                "brier": 0.4517407632350441,
+                "ece": 0.09998204547261436
+              },
+              "gazellethomsons": {
+                "count": 124,
+                "accuracy": 0.6048387096774194,
+                "nll": 1.0155848264694214,
+                "brier": 0.4869788357101241,
+                "ece": 0.0940302158555677
+              },
+              "giraffe": {
+                "count": 128,
+                "accuracy": 0.8515625,
+                "nll": 0.4662584364414215,
+                "brier": 0.22668959390783347,
+                "ece": 0.12278755661100146
+              },
+              "impala": {
+                "count": 123,
+                "accuracy": 0.6422764227642277,
+                "nll": 1.0850499868392944,
+                "brier": 0.49012072311728283,
+                "ece": 0.1114716115521222
+              },
+              "wildebeest": {
+                "count": 118,
+                "accuracy": 0.5084745762711864,
+                "nll": 1.6247868537902832,
+                "brier": 0.6675254315171151,
+                "ece": 0.13914960332341111
+              },
+              "zebra": {
+                "count": 121,
+                "accuracy": 0.45454545454545453,
+                "nll": 1.5797913074493408,
+                "brier": 0.6726556306249154,
+                "ece": 0.09331558349211352
+              }
+            }
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_ce_by_task": {
+              "count": 1.2960929187332713
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.2180433198809624
+            },
+            "validation_selection_score": 1.2180433198809624
+          },
+          {
+            "epoch": 2,
+            "train_ce_by_task": {
+              "count": 1.1227938226325724
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1200182661414146
+            },
+            "validation_selection_score": 1.1200182661414146
+          },
+          {
+            "epoch": 3,
+            "train_ce_by_task": {
+              "count": 1.0693965641463674
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.093097198754549
+            },
+            "validation_selection_score": 1.093097198754549
+          },
+          {
+            "epoch": 4,
+            "train_ce_by_task": {
+              "count": 1.0492287554392001
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.0547805465757847
+            },
+            "validation_selection_score": 1.0547805465757847
+          },
+          {
+            "epoch": 5,
+            "train_ce_by_task": {
+              "count": 1.0497287219859721
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.1166488453745842
+            },
+            "validation_selection_score": 1.1166488453745842
+          },
+          {
+            "epoch": 6,
+            "train_ce_by_task": {
+              "count": 1.0227035143511083
+            },
+            "validation_macro_species_nll_by_task": {
+              "count": 1.063979186117649
+            },
+            "validation_selection_score": 1.063979186117649
+          }
+        ]
+      },
+      "joint": {
+        "active_tasks": [
+          "presence",
+          "count"
+        ],
+        "best_epoch": 6,
+        "best_selector_macro_species_nll": 0.7161807883530855,
+        "optimizer_updates": 1536,
+        "trainable_parameters": 231682,
+        "best_reload_exact": true,
+        "best_checkpoint_sha256": "933875e5a58fc87b2d6a4619386b041060443d92dd4f745f48b6a0c4e6316f09",
+        "final_checkpoint_sha256": "949206c8770277e771631c5f517e87c9c633aff52e04967cd7f8b002ff67642c",
+        "training_seconds": 42.13618829999177,
+        "train_step_seconds": 34.34937960001116,
+        "validation_seconds": 5.666582200006815,
+        "peak_vram_bytes": 92208128,
+        "training_accounting": {
+          "presence": {
+            "consumed_query_occurrences": 49152,
+            "unique_query_ids": 8192,
+            "repeated_query_occurrences": 0,
+            "unique_event_ids": 7931,
+            "unique_site_ids": 143,
+            "unique_media_paths": 20676,
+            "queries_by_species": {
+              "buffalo": 1024,
+              "elephant": 1024,
+              "gazellegrants": 1024,
+              "gazellethomsons": 1024,
+              "giraffe": 1024,
+              "impala": 1024,
+              "wildebeest": 1024,
+              "zebra": 1024
+            }
+          },
+          "count": {
+            "consumed_query_occurrences": 24540,
+            "unique_query_ids": 3930,
+            "repeated_query_occurrences": 960,
+            "unique_event_ids": 3927,
+            "unique_site_ids": 142,
+            "unique_media_paths": 10192,
+            "queries_by_species": {
+              "buffalo": 496,
+              "elephant": 502,
+              "gazellegrants": 499,
+              "gazellethomsons": 487,
+              "giraffe": 509,
+              "impala": 490,
+              "wildebeest": 470,
+              "zebra": 477
+            }
+          }
+        },
+        "validation": {
+          "presence": {
+            "count": 2048,
+            "accuracy": 0.83837890625,
+            "nll": 0.35488343238830566,
+            "brier": 0.22503761632392955,
+            "ece": 0.017802335787564533,
+            "macro_species_accuracy": 0.83837890625,
+            "macro_species_nll": 0.35488342493772507,
+            "macro_species_brier": 0.22503761632392955,
+            "macro_species_ece": 0.058363627264043316,
+            "by_species": {
+              "buffalo": {
+                "count": 256,
+                "accuracy": 0.8203125,
+                "nll": 0.3858330547809601,
+                "brier": 0.24336243843001132,
+                "ece": 0.05429864325560632
+              },
+              "elephant": {
+                "count": 256,
+                "accuracy": 0.87890625,
+                "nll": 0.2609400749206543,
+                "brier": 0.16040818642872748,
+                "ece": 0.027692016214132323
+              },
+              "gazellegrants": {
+                "count": 256,
+                "accuracy": 0.80859375,
+                "nll": 0.46944087743759155,
+                "brier": 0.27912402251253576,
+                "ece": 0.06203279900364579
+              },
+              "gazellethomsons": {
+                "count": 256,
+                "accuracy": 0.8046875,
+                "nll": 0.4058035910129547,
+                "brier": 0.25914604953631787,
+                "ece": 0.05595813808031382
+              },
+              "giraffe": {
+                "count": 256,
+                "accuracy": 0.91015625,
+                "nll": 0.1884663701057434,
+                "brier": 0.12149104681681169,
+                "ece": 0.05914283590391275
+              },
+              "impala": {
+                "count": 256,
+                "accuracy": 0.8046875,
+                "nll": 0.44297510385513306,
+                "brier": 0.2909487309734674,
+                "ece": 0.08333875495009122
+              },
+              "wildebeest": {
+                "count": 256,
+                "accuracy": 0.83984375,
+                "nll": 0.38063082098960876,
+                "brier": 0.24380566265872822,
+                "ece": 0.07058963878080247
+              },
+              "zebra": {
+                "count": 256,
+                "accuracy": 0.83984375,
+                "nll": 0.30497750639915466,
+                "brier": 0.20201479323483656,
+                "ece": 0.05385619192384185
+              }
+            }
+          },
+          "count": {
+            "count": 992,
+            "accuracy": 0.6491935483870968,
+            "nll": 1.0679434537887573,
+            "brier": 0.4660556861302967,
+            "ece": 0.03746525764525418,
+            "macro_species_accuracy": 0.6460461068337073,
+            "macro_species_nll": 1.077478151768446,
+            "macro_species_brier": 0.4697082566120729,
+            "macro_species_ece": 0.10290252491007332,
+            "by_species": {
+              "buffalo": {
+                "count": 125,
+                "accuracy": 0.696,
+                "nll": 0.9251076579093933,
+                "brier": 0.39316977135929193,
+                "ece": 0.1291022399663925
+              },
+              "elephant": {
+                "count": 127,
+                "accuracy": 0.7795275590551181,
+                "nll": 0.6986110806465149,
+                "brier": 0.3310970828404222,
+                "ece": 0.09447648253027849
+              },
+              "gazellegrants": {
+                "count": 126,
+                "accuracy": 0.6666666666666666,
+                "nll": 1.0674747228622437,
+                "brier": 0.4426523750479156,
+                "ece": 0.0761652375970568
+              },
+              "gazellethomsons": {
+                "count": 124,
+                "accuracy": 0.6532258064516129,
+                "nll": 1.0179345607757568,
+                "brier": 0.48715153691434704,
+                "ece": 0.09094920321818319
+              },
+              "giraffe": {
+                "count": 128,
+                "accuracy": 0.8671875,
+                "nll": 0.4310707747936249,
+                "brier": 0.21656515391466102,
+                "ece": 0.05951115838252007
+              },
+              "impala": {
+                "count": 123,
+                "accuracy": 0.6260162601626016,
+                "nll": 1.1043752431869507,
+                "brier": 0.4916797287278782,
+                "ece": 0.12749798571675774
+              },
+              "wildebeest": {
+                "count": 118,
+                "accuracy": 0.4830508474576271,
+                "nll": 1.7028591632843018,
+                "brier": 0.6945484541842979,
+                "ece": 0.13800060559632413
+              },
+              "zebra": {
+                "count": 121,
+                "accuracy": 0.39669421487603307,
+                "nll": 1.6723920106887817,
+                "brier": 0.700801949907769,
+                "ece": 0.10751728627307357
+              }
+            }
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_ce_by_task": {
+              "presence": 0.6895390644203871,
+              "count": 1.2932910425588489
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.6907098665833473,
+              "count": 1.1383698731660843
+            },
+            "validation_selection_score": 0.9145398698747158
+          },
+          {
+            "epoch": 2,
+            "train_ce_by_task": {
+              "presence": 0.609629372949712,
+              "count": 1.1307902184780687
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.5353989116847515,
+              "count": 1.1332038454711437
+            },
+            "validation_selection_score": 0.8343013785779476
+          },
+          {
+            "epoch": 3,
+            "train_ce_by_task": {
+              "presence": 0.5081476202467456,
+              "count": 1.085637002834119
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.49395573139190674,
+              "count": 1.080944735556841
+            },
+            "validation_selection_score": 0.7874502334743738
+          },
+          {
+            "epoch": 4,
+            "train_ce_by_task": {
+              "presence": 0.4555988903157413,
+              "count": 1.045269196270965
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.4167214669287205,
+              "count": 1.108005352318287
+            },
+            "validation_selection_score": 0.7623634096235037
+          },
+          {
+            "epoch": 5,
+            "train_ce_by_task": {
+              "presence": 0.39264425658620894,
+              "count": 1.0498411697335541
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.3753728736191988,
+              "count": 1.1115293726325035
+            },
+            "validation_selection_score": 0.7434511231258512
+          },
+          {
+            "epoch": 6,
+            "train_ce_by_task": {
+              "presence": 0.36104728194186464,
+              "count": 1.0367938504787162
+            },
+            "validation_macro_species_nll_by_task": {
+              "presence": 0.35488342493772507,
+              "count": 1.077478151768446
+            },
+            "validation_selection_score": 0.7161807883530855
+          }
+        ]
+      }
+    }
+  },
+  "paired_baseline_vs_scale4x": {
+    "receipt_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/patha-cross-attention-scale4x-run-attempt-01/paired-baseline-vs-scale4x-site-bootstrap.json",
+    "receipt_sha256": "f2d7b4e6495ead8285853705d294d415ce4f4b3b399c3260628da4f984ac305b",
+    "seed": 17,
+    "repetitions": 2000,
+    "cluster": "capture site",
+    "development_sites": 36,
+    "metrics": "candidate minus baseline; query rows paired exactly by query/event/site/species/target/options",
+    "selection_split_used_for_model_selection": true,
+    "results": {
+      "presence_presence": {
+        "query_count": 2048,
+        "site_count": 36,
+        "baseline_prediction_sha256": "5cdcd8ecfeb7c617592f502a1c262d48163a7183f8616c49e1f59a3b147625d9",
+        "scale4x_prediction_sha256": "9dd4f20c4f68ac48f24e61488838fd33ce81a01dd40d5768c8eeef48734aa651",
+        "baseline": {
+          "accuracy": 0.80322265625,
+          "nll": 0.4286865404537933,
+          "brier": 0.27715798242299783
+        },
+        "scale4x": {
+          "accuracy": 0.822265625,
+          "nll": 0.37708512314150977,
+          "brier": 0.24170522846874237
+        },
+        "bootstrap": {
+          "cluster": "capture site",
+          "site_count": 36,
+          "repetitions": 2000,
+          "seed": 17,
+          "delta_direction": "condition_b_minus_condition_a",
+          "accuracy_delta_percentile_95": [
+            0.0014807816537467072,
+            0.038072956311171496
+          ],
+          "nll_delta_percentile_95": [
+            -0.0716119943457886,
+            -0.03189723071335459
+          ],
+          "accuracy_delta_mean": 0.0191593485937675,
+          "nll_delta_mean": -0.051828534026892456,
+          "selection_split_used_for_model_selection": true
+        }
+      },
+      "joint_presence": {
+        "query_count": 2048,
+        "site_count": 36,
+        "baseline_prediction_sha256": "a04a1fd67b893fba06d72c3d5a35ace5db55b2bdf142ba1575c37d9dce5cd1ea",
+        "scale4x_prediction_sha256": "e6c67ee17572dae25bfeda86a91c4671a98102c6421d305e8b89745bbf4f4b68",
+        "baseline": {
+          "accuracy": 0.791015625,
+          "nll": 0.440737432721631,
+          "brier": 0.2837352893930555
+        },
+        "scale4x": {
+          "accuracy": 0.83837890625,
+          "nll": 0.35488342156906905,
+          "brier": 0.22503761632392955
+        },
+        "bootstrap": {
+          "cluster": "capture site",
+          "site_count": 36,
+          "repetitions": 2000,
+          "seed": 17,
+          "delta_direction": "condition_b_minus_condition_a",
+          "accuracy_delta_percentile_95": [
+            0.02750356331137563,
+            0.06673671571552543
+          ],
+          "nll_delta_percentile_95": [
+            -0.10779356870570696,
+            -0.0625986554774334
+          ],
+          "accuracy_delta_mean": 0.0468881279519114,
+          "nll_delta_mean": -0.08535941587019179,
+          "selection_split_used_for_model_selection": true
+        }
+      },
+      "count_count": {
+        "query_count": 992,
+        "site_count": 36,
+        "baseline_prediction_sha256": "736ebe91e0d1591da8e163fe1ba4fab162aef9ae2a92f971e79e160c2105acef",
+        "scale4x_prediction_sha256": "588fbffba74f8278d3f10527317cb2ac91951f347c5d1d26ffa1de07941fa5cb",
+        "baseline": {
+          "accuracy": 0.6209677419354839,
+          "nll": 1.1265131977268752,
+          "brier": 0.49155119259050734
+        },
+        "scale4x": {
+          "accuracy": 0.65625,
+          "nll": 1.04619263213896,
+          "brier": 0.4619779145835657
+        },
+        "bootstrap": {
+          "cluster": "capture site",
+          "site_count": 36,
+          "repetitions": 2000,
+          "seed": 17,
+          "delta_direction": "condition_b_minus_condition_a",
+          "accuracy_delta_percentile_95": [
+            0.01613968502592992,
+            0.05544489423239315
+          ],
+          "nll_delta_percentile_95": [
+            -0.11727757604882003,
+            -0.04366098567946212
+          ],
+          "accuracy_delta_mean": 0.03517885589460127,
+          "nll_delta_mean": -0.07938452119869516,
+          "selection_split_used_for_model_selection": true
+        }
+      },
+      "joint_count": {
+        "query_count": 992,
+        "site_count": 36,
+        "baseline_prediction_sha256": "f3cc092197748fd34655b8e82c1bc94679955302d7f2c219d44dddaf0042a67e",
+        "scale4x_prediction_sha256": "27ff1603671c7c7f60eadbef134f148dc8022ecdee798531ddf93ccf1583efb7",
+        "baseline": {
+          "accuracy": 0.6401209677419355,
+          "nll": 1.1058848246453243,
+          "brier": 0.47848229299571937
+        },
+        "scale4x": {
+          "accuracy": 0.6491935483870968,
+          "nll": 1.0679433726028502,
+          "brier": 0.4660556861302967
+        },
+        "bootstrap": {
+          "cluster": "capture site",
+          "site_count": 36,
+          "repetitions": 2000,
+          "seed": 17,
+          "delta_direction": "condition_b_minus_condition_a",
+          "accuracy_delta_percentile_95": [
+            -0.014032324283455364,
+            0.03199608305250244
+          ],
+          "nll_delta_percentile_95": [
+            -0.07433539525259848,
+            0.0017703112135823516
+          ],
+          "accuracy_delta_mean": 0.009144272867773704,
+          "nll_delta_mean": -0.037674157324326656,
+          "selection_split_used_for_model_selection": true
+        }
+      }
+    }
+  },
+  "runtime": {
+    "training_wall_start_local": "2026-12-06 18:30:56 Asia/Tokyo",
+    "training_config_start_utc": "2026-12-06T09:31:11.911590+00:00",
+    "training_config_finish_utc": "2026-12-06T09:32:52.854961+00:00",
+    "summed_arm_training_seconds": 100.6205781000026,
+    "summed_arm_train_step_seconds": 84.26783870000509,
+    "summed_arm_validation_seconds": 11.982656399995903,
+    "peak_cuda_allocator_bytes": 92208128,
+    "cost_usd": 0,
+    "cloud_compute_used": false,
+    "shell_exit_code": "not retained; all expected outputs and final results were written; trainer process exited"
+  },
+  "artifacts": {
+    "scale4x_run_directory": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/patha-cross-attention-scale4x-run-attempt-01",
+    "files": [
+      {
+        "path": "config.json",
+        "bytes": 1916,
+        "sha256": "568eee08d165c7f090c7dc36a95d8d677fd7076a05cbfab349abdaee6b715088"
+      },
+      {
+        "path": "count/best.pt",
+        "bytes": 933440,
+        "sha256": "68e0680f3bd2d932ab86138903159a20ee2b9006388cacae3c324a23624494ed"
+      },
+      {
+        "path": "count/count-development-predictions.json",
+        "bytes": 745861,
+        "sha256": "588fbffba74f8278d3f10527317cb2ac91951f347c5d1d26ffa1de07941fa5cb"
+      },
+      {
+        "path": "count/final.pt",
+        "bytes": 933467,
+        "sha256": "cf2c4a0edccb0fcdacfb76ba0c908d4282120f43c45cbc7bc3c71228b8ffb0fb"
+      },
+      {
+        "path": "count/initial.pt",
+        "bytes": 933393,
+        "sha256": "09e9d1289f3c241118f721ba6354181b5e1dec57a3b7230efef9aed4f87f5621"
+      },
+      {
+        "path": "count/result.json",
+        "bytes": 3577,
+        "sha256": "76d0940629fd143de0664c4ca61211fe5fdb72c4c98655bf1d0718efe0b6ed55"
+      },
+      {
+        "path": "count/training-history.json",
+        "bytes": 1453,
+        "sha256": "8f9368ca651a5e6d446e2373d49e2ceb4a447f689165ed64850c9a8d51124c99"
+      },
+      {
+        "path": "joint/best.pt",
+        "bytes": 933440,
+        "sha256": "933875e5a58fc87b2d6a4619386b041060443d92dd4f745f48b6a0c4e6316f09"
+      },
+      {
+        "path": "joint/count-development-predictions.json",
+        "bytes": 746063,
+        "sha256": "27ff1603671c7c7f60eadbef134f148dc8022ecdee798531ddf93ccf1583efb7"
+      },
+      {
+        "path": "joint/final.pt",
+        "bytes": 933467,
+        "sha256": "949206c8770277e771631c5f517e87c9c633aff52e04967cd7f8b002ff67642c"
+      },
+      {
+        "path": "joint/initial.pt",
+        "bytes": 933393,
+        "sha256": "09e9d1289f3c241118f721ba6354181b5e1dec57a3b7230efef9aed4f87f5621"
+      },
+      {
+        "path": "joint/presence-development-predictions.json",
+        "bytes": 695783,
+        "sha256": "e6c67ee17572dae25bfeda86a91c4671a98102c6421d305e8b89745bbf4f4b68"
+      },
+      {
+        "path": "joint/result.json",
+        "bytes": 6790,
+        "sha256": "20b0d0cd2d0153c5dcd810a9a41d10028f36a07e80fd62e5dd3a44d3bda696d0"
+      },
+      {
+        "path": "joint/training-history.json",
+        "bytes": 1923,
+        "sha256": "f3fd77b92ca6d42939618edfbd613b3d28399afd9d87c796a874967ac5bd97cf"
+      },
+      {
+        "path": "paired-baseline-vs-scale4x-site-bootstrap.json",
+        "bytes": 5138,
+        "sha256": "f2d7b4e6495ead8285853705d294d415ce4f4b3b399c3260628da4f984ac305b"
+      },
+      {
+        "path": "paired-site-bootstrap.json",
+        "bytes": 1095,
+        "sha256": "88bacdb9a547ae75b14c2367e832e09b6b807899e11c7fb002e029f89f7ecae6"
+      },
+      {
+        "path": "presence/best.pt",
+        "bytes": 933440,
+        "sha256": "0c0496e94b16c34e16784fd8737b3fc6e2ba26520e3561c7c3bb465b6ac75269"
+      },
+      {
+        "path": "presence/final.pt",
+        "bytes": 933467,
+        "sha256": "69f9bbfcf00386a88fafbdf386462b7926f7624745ee09b6859096046adcb2a9"
+      },
+      {
+        "path": "presence/initial.pt",
+        "bytes": 933393,
+        "sha256": "09e9d1289f3c241118f721ba6354181b5e1dec57a3b7230efef9aed4f87f5621"
+      },
+      {
+        "path": "presence/presence-development-predictions.json",
+        "bytes": 695650,
+        "sha256": "9dd4f20c4f68ac48f24e61488838fd33ce81a01dd40d5768c8eeef48734aa651"
+      },
+      {
+        "path": "presence/result.json",
+        "bytes": 3560,
+        "sha256": "ab01b1f7807ee5e032f0e999207a29468397ad558fa2785540fc9640422abeb2"
+      },
+      {
+        "path": "presence/training-history.json",
+        "bytes": 1501,
+        "sha256": "72f0d0d26bbeead701467407079ee6425cacd8f096cd5c001d1aacaf4dde4db9"
+      },
+      {
+        "path": "results.json",
+        "bytes": 14877,
+        "sha256": "e2ff5670b2a641630ba3af1b3a303de5480c0d35d04ad9d4b7df2d00b52fb7f0"
+      }
+    ]
+  },
+  "interpretation": {
+    "result": "Development-only evidence supports higher fit-data coverage for this task and architecture: all selected-task point metrics improved on matched rows; site-bootstrap intervals exclude zero for presence-only and count-only accuracy/NLL, and joint-presence accuracy/NLL; joint-count intervals include zero.",
+    "not_a_claim": "Does not establish causality beyond this seed, prove label quality, estimate blind generalization, satisfy 95% quality target, or establish full Omni model quality."
+  }
+}

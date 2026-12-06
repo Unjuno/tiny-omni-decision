@@ -1,5 +1,13 @@
 # Tiny Omni Decision
 
+**2026-12-06 Snapshot Serengeti data-coverage follow-up:** On the same
+36-site development questions and matched optimizer-update budgets, a 4x
+fit-cohort improved presence-only and count-only point metrics; joint
+count's site-paired uncertainty still includes zero. The result is
+development-only, label-quality review is sparse, and DINOv2 source overlap
+is unknown. This is a data-coverage diagnostic, not a product or four-modality
+quality claim. [Protocol, curves, paired comparison, and limits](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_DATA_TRAINING_20261206.md).
+
 **2026-12-01 audio/video shared-latent pilot:** Four-site development CV on
 540 MAVD clips found 85.79% Accuracy for joint cross-attention/GRU versus
 82.22% audio-only; auxiliary task losses lowered NLL but slightly reduced

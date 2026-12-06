@@ -37,7 +37,7 @@ train metadata; all eight species remain below the available share. This
 distinguishes added sample volume from a count-bin-balanced sampling policy.
 Neither comparison proves that more examples will improve the model.
 
-## Extraction smoke and current status
+## Feature extraction status
 
 The expanded cohort passed the existing media-ownership gate and a DINOv2
 feature smoke on four events across fit and development. The smoke used the
@@ -48,19 +48,20 @@ were not touched. The default cohort hash remains pinned to the original
 pilot; both feature extraction and training now accept an explicit
 `--cohort-sha256` for this separate cohort and verify it before use.
 
-Full feature extraction and model training have **not** started. At the
-resource check, the unrelated Orbitune Python process remained alive on the
-RTX 3080 and held about 8.3 GiB of GPU memory. It was not stopped or modified.
-The small smoke completed while it remained active. No claim is made that full
-extraction or training can safely share the remaining VRAM; monitor memory and
-stop only this experiment on OOM or numerical failure. No paid compute is
-used.
+Full feature extraction and matched-update training have since completed in
+separate attempt directories. The frozen cohort produced 9,921 verified event
+features (7,931 fit and 1,990 development), with feature/receipt hashes,
+shape, dtype, finite values, media paths, and cohort membership checked for
+every event. See the [training and comparison report](R2_SNAPSHOT_SERENGETI_SCALE4X_DATA_TRAINING_20261206.md)
+for the run, metrics, resource use, and limitations. No cloud or paid compute
+was used; the original pilot artifacts remain untouched.
 
-## Planned matched-update comparison
+## Matched-update comparison executed
 
-Use the same Path A three-arm model, seed 17, optimizer, batch sizes, loss,
-text/image checkpoints, validation rows, metric code, and checkpoint selector.
-Set 6 epochs instead of 24 so optimizer-update budgets match the baseline:
+The same Path A three-arm model, seed 17, optimizer, batch sizes, loss,
+text/image checkpoints, validation rows, metric code, and checkpoint selector
+were used. Six epochs were run for the expanded cohort to approximately match
+the baseline optimizer-update budget:
 
 | Arm | Baseline (24 epochs) | 4x cohort (6 epochs) |
 |---|---:|---:|
@@ -68,11 +69,11 @@ Set 6 epochs instead of 24 so optimizer-update budgets match the baseline:
 | Count only | 62 × 24 = 1,488 updates | 246 × 6 = 1,476 updates |
 | Joint | 64 × 24 = 1,536 updates | 256 × 6 = 1,536 updates |
 
-This holds optimizer updates approximately fixed while providing more unique
-examples per update and fewer repeats. Select best checkpoints only on the
-same already-exposed internal development set. Do not read or score the sealed
-audit. Compare the new run with the old baseline on identical development IDs
-and preprocessing, and label the result as development-only.
+This held optimizer updates approximately fixed while providing more unique
+examples per update and fewer repeats. Best checkpoints were selected only on
+the same already-exposed internal development set. The sealed audit was not
+opened. The development comparison is not blind and is reported as
+development-only; joint-count bootstrap uncertainty includes zero.
 
 ## Artifacts
 
@@ -83,4 +84,7 @@ and preprocessing, and label the result as development-only.
 
 The original pilot cohort, feature cache, checkpoints, and results remain
 unchanged. The 4x cohort is exploratory and has not been admitted as a product
-Teacher or as evidence for general multimodal accuracy.
+Teacher or as evidence for general multimodal accuracy. Added fit coverage
+improved several selected development metrics, but count-bin imbalance,
+limited independent label review, single-seed selection, and unknown DINOv2
+pretraining overlap remain open data-quality limits.
