@@ -4272,3 +4272,15 @@ TREC/TRECVID participation, and movie-domain testing requires a signed
 agreement. No application, agreement, data request, or dataset access was
 made. Keep `PROMISING_TASK_MATCH; NOT_ADMITTED_PENDING_ACCESS_AND_LABEL_GATES`.
 See [`R2_TRECVID_VQA_SOURCE_DATA_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_TRECVID_VQA_SOURCE_DATA_QUALITY_SCREEN_20261207.md).
+
+**2026-12-07 R2 ANCHOR source/quality screen:** ANCHOR links audiovisual
+answers to temporal/spatial evidence and reports 975 human-refined QA pairs
+over 224 videos, but this process does not establish independent correctness
+re-adjudication for every answer. The 8,272-pair release aggregates nine
+upstream datasets, has no declared split, and at pinned dataset revision
+`09dd505db4d620bca4b5e1a404330dd0ebf6094c` is marked CC BY-NC-ND 4.0; source
+media retain upstream terms. No payload was accessed. Keep it out of
+product-directed training/evaluation unless explicit compatible rights and a
+group-disjoint audit are established. Its evidence-linking controls remain a
+useful benchmark-design reference. See
+[`R2_ANCHOR_SOURCE_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_ANCHOR_SOURCE_QUALITY_SCREEN_20261207.md).
