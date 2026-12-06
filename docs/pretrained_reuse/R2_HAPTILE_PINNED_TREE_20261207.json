@@ -1,0 +1,211 @@
+{
+  "source": "HapTile2026/HapTile",
+  "revision": "54887384f1fe9e93b799e104194a582f9d8840b8",
+  "revision_last_modified": "2026-06-18T17:54:32Z",
+  "license": "cc-by-4.0",
+  "metadata_only": true,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 2504,
+      "sha256_lfs": null
+    },
+    {
+      "path": "Data/fold_Tshirt.zip",
+      "size_bytes": 432364538,
+      "sha256_lfs": "72d5323c03ff690e0c43f80f1400b452b0d591fea756518b2a0304fca64d6884"
+    },
+    {
+      "path": "Data/insert_peg.zip",
+      "size_bytes": 849099951,
+      "sha256_lfs": "864d9916ecebae9d22d22e0d098eeb4067a8e273b20cf1b72bd6594df9eaef3e"
+    },
+    {
+      "path": "Data/move_cable.zip",
+      "size_bytes": 478913341,
+      "sha256_lfs": "370644285ba9e63b534e57eb593f48bf6d7e790ad5f444713c8a3d03fd11826e"
+    },
+    {
+      "path": "Data/move_can.zip",
+      "size_bytes": 266315323,
+      "sha256_lfs": "f2e75c3707b4aa8704b10ab90501b2de12b42fffddbc3d19c5f6a8ad1e78fab5"
+    },
+    {
+      "path": "Data/move_disposable_cup.zip",
+      "size_bytes": 609332999,
+      "sha256_lfs": "b394a2113bc7e51aa5bacc6d37a8895944b82ff8d3514bd85196d09cfe57ba7c"
+    },
+    {
+      "path": "Data/move_mobile_box.zip",
+      "size_bytes": 972342666,
+      "sha256_lfs": "9640866782965530917369ea7aea5b49af7204fe96a0184fcfa432ae236cb4b8"
+    },
+    {
+      "path": "Data/move_plush_toy.zip",
+      "size_bytes": 514757950,
+      "sha256_lfs": "442f3817ec6c6848ac9db3fa1612c8e6b1022767b1fc3edb5ff463921cd53492"
+    },
+    {
+      "path": "Data/move_rubiks_cube.zip",
+      "size_bytes": 288234573,
+      "sha256_lfs": "6030493ba6bff031b0e26936dccd58b27a2ac25f8c5087142f44b81f25f9394b"
+    },
+    {
+      "path": "Data/move_spoon.zip",
+      "size_bytes": 275586541,
+      "sha256_lfs": "129df515efb3bfd8729fe01ec8c6c802b41a33da978d46b8d152885dec815b4f"
+    },
+    {
+      "path": "Data/move_toy_car.zip",
+      "size_bytes": 160832801,
+      "sha256_lfs": "090be24ddeb886b487a3b16440b0dc321eced6c77e249f1b57304473c84ba197"
+    },
+    {
+      "path": "Data/move_water_bottle.zip",
+      "size_bytes": 499197242,
+      "sha256_lfs": "ee85014ab20f5bcf3bf275794b9055bc1a23adda9aab7b86412f163fda8e26e3"
+    },
+    {
+      "path": "Data/press_Coffee_machine.zip",
+      "size_bytes": 327666004,
+      "sha256_lfs": "2a39a425cd3d3ee2b2c5decb6d811635f646f38bef5e61a840aa7b1316cda20b"
+    },
+    {
+      "path": "Data/put_Apple.zip",
+      "size_bytes": 472174985,
+      "sha256_lfs": "4853c613bafe55c75d3aa2c1001ee533a5dc554c97cd9845bddb03ed0c5fdd3e"
+    },
+    {
+      "path": "Data/put_Banana.zip",
+      "size_bytes": 319999959,
+      "sha256_lfs": "8f92e559a0015547d8e46c71e5810b8c7881cd0b29e7e638a12e34394a154767"
+    },
+    {
+      "path": "Data/put_Orange.zip",
+      "size_bytes": 398576028,
+      "sha256_lfs": "d0df8f81b910d9283b9773df7125f1dafded31c95d4d9a75899a58a5422bf517"
+    },
+    {
+      "path": "Data/put_baseball.zip",
+      "size_bytes": 325041158,
+      "sha256_lfs": "94d1bd476b03b0dc110774af647628776dc198121706eaebefd02df81876ede9"
+    },
+    {
+      "path": "Data/put_fork.zip",
+      "size_bytes": 319878237,
+      "sha256_lfs": "4605282f292d240a38253495ddb913c0bfd24109733398cc10c6d3d76d2eb759"
+    },
+    {
+      "path": "Data/put_golf_ball.zip",
+      "size_bytes": 227332912,
+      "sha256_lfs": "69eacb33c9f21a42b736afd520d55525986f5a251b7c16c1e48821ff098961a8"
+    },
+    {
+      "path": "Data/put_lego.zip",
+      "size_bytes": 260784387,
+      "sha256_lfs": "6045ebd1b157bba30a3389e0480be067c0c7fdd30e200067a59f2b336180fc8a"
+    },
+    {
+      "path": "Data/put_spatula.zip",
+      "size_bytes": 323966980,
+      "sha256_lfs": "675ec661370aa6eb669df6e62260762347b3e123763c6a9956ef7ccf6420c946"
+    },
+    {
+      "path": "Data/put_sponge.zip",
+      "size_bytes": 369606111,
+      "sha256_lfs": "eb568b6e5848e891befb9a20304ca9ddaa22dea2c40a8d10ae25806bcad21b43"
+    },
+    {
+      "path": "Data/put_spoon.zip",
+      "size_bytes": 396058577,
+      "sha256_lfs": "789cb10dc29b3005e318d5b6d85291cd2f4622fad2f00a55c5652d4315ca32b9"
+    },
+    {
+      "path": "Data/put_spray_bottle.zip",
+      "size_bytes": 624946784,
+      "sha256_lfs": "f439c074663a37f75855227ea9bbfa17db8061614c01c2a212d7c3eb30153252"
+    },
+    {
+      "path": "Data/put_stack_glass_cups.zip",
+      "size_bytes": 436784277,
+      "sha256_lfs": "242d2bb3d06e1b4b164c30120d2ce42e86ec02b0bee42dc776a42e67bdadbdd3"
+    },
+    {
+      "path": "Data/put_strawberry.zip",
+      "size_bytes": 160062739,
+      "sha256_lfs": "e1018841238b46b1696935c617ce2b6be412df991cc1c6d68918f5d87319abe8"
+    },
+    {
+      "path": "Data/remove_cloth.zip",
+      "size_bytes": 458835593,
+      "sha256_lfs": "f82c3f79158483087ed9bc13cd9200ba36847fc3124397460b7ff3a37783fa53"
+    },
+    {
+      "path": "Data/remove_laundry_pod.zip",
+      "size_bytes": 539923552,
+      "sha256_lfs": "a601107fb7e3e67bd71f7c68b91d147efeecb18d3fccb4eadd3e03a4c067094f"
+    },
+    {
+      "path": "Data/remove_screwdriver.zip",
+      "size_bytes": 322786371,
+      "sha256_lfs": "4c2ed10eb1b6a8f5356b7b5a130b0b6f9972d0c97524a844b5dbf3e35a813aa9"
+    },
+    {
+      "path": "Data/remove_sticky_note.zip",
+      "size_bytes": 218241476,
+      "sha256_lfs": "6256239c88d6a1dccb4c6be939efd3adbb012e0eb42bc407090bb8b071c22776"
+    },
+    {
+      "path": "Data/remove_sugar_bag.zip",
+      "size_bytes": 332226438,
+      "sha256_lfs": "58d0207f3d564cf7a43ce0a8438a799b191b8cb047553d8a6a8fe5159f6b397d"
+    },
+    {
+      "path": "Data/remove_tissue.zip",
+      "size_bytes": 260463527,
+      "sha256_lfs": "c22f8f2d15f4186ec806f59fd950a27fd01e3a562074d5ac6374d4a8983931a6"
+    },
+    {
+      "path": "Data/stack_bowls.zip",
+      "size_bytes": 291787159,
+      "sha256_lfs": "d262c2d65890d1abebed23ae6f141c859259b1f9426edce477161109d9a79e91"
+    },
+    {
+      "path": "Data/stack_disposable_cup.zip",
+      "size_bytes": 327658001,
+      "sha256_lfs": "ea450e3d3277d8c8ac161f7108b86a419f3b5dac3cd62a5df2c256b530974f98"
+    },
+    {
+      "path": "Data/stack_glass_cups.zip",
+      "size_bytes": 544419977,
+      "sha256_lfs": "b5dafe45ec671379d47e171b33ece856ee9ac7a2bd4059f520a9593b0016da80"
+    },
+    {
+      "path": "Data/turn_can.zip",
+      "size_bytes": 490056218,
+      "sha256_lfs": "7af0e0fef1b980553cec97024ef641c5c818fe5f4fbab5402bab81d4411824a5"
+    },
+    {
+      "path": "Data/turn_cleanser_bottle.zip",
+      "size_bytes": 740360292,
+      "sha256_lfs": "80440e77fdc547500746436e1da4ca82a64553249b934185f03579b1011960d2"
+    },
+    {
+      "path": "Data/turn_water_bottle.zip",
+      "size_bytes": 613908751,
+      "sha256_lfs": "b42f50d53326337fb5cf20aef105269a8c66df65a98ba988c939231fccd27cb7"
+    },
+    {
+      "path": "Data/wipe_whiteboard.zip",
+      "size_bytes": 550953721,
+      "sha256_lfs": "56118d79feaa5d398a5d75a0a8672711c6b0dc1472cd3a97dc4d226aa237c72c"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 27,
+      "sha256_lfs": null
+    }
+  ],
+  "zip_count": 38,
+  "zip_total_bytes": 16001478139.0
+}

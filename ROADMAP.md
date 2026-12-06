@@ -4077,3 +4077,14 @@ specialization. No payload was downloaded and no fit was run. This reinforces
 the current data-first gate: distinct modality-specific losses are only useful
 if the source provides independent, reliable, aligned target examples. See
 [`R2_PHYSICALAI_AUGMENTED_MULTIOUTPUT_SCREEN_20261207.md`](docs/pretrained_reuse/R2_PHYSICALAI_AUGMENTED_MULTIOUTPUT_SCREEN_20261207.md).
+
+**2026-12-07 R2 HapTile source screen:** HapTile is a promising narrow
+vision–tactile–language–action source for heterogeneous action/state losses,
+but it is not yet admitted: the paper's 1,726 demonstrations differ from the
+secondary conversion's 1,699 episodes, the nine operators are not proven
+disjoint across the published episode split, and consent/privacy scope is not
+documented in the paper/card. Its 38 task archives total 16.00 GB compressed,
+while C: had 2.56 GiB free. No archive or model was acquired. Even if admitted,
+it would not test audio or calibrated option-choice quality. See
+[`R2_HAPTILE_SOURCE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_HAPTILE_SOURCE_SCREEN_20261207.md)
+and the [pinned publisher tree](docs/pretrained_reuse/R2_HAPTILE_PINNED_TREE_20261207.json).
