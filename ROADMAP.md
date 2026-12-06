@@ -4374,3 +4374,12 @@ CSV; it is inside the large archive. Keep `REVIEW_NOT_ADMITTED`; no fitting or
 test-label access.
 See [`R2_IWILDCAM_2022_SOURCE_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_IWILDCAM_2022_SOURCE_QUALITY_SCREEN_20261207.md)
 and its [machine-readable manifest](manifests/pretrained_reuse/iwildcam-2022-source-screen-20261207.json).
+**2026-12-07 R2 EgoSight-Sample-500H source-quality screen:** The publisher
+card advertises synchronized egocentric video, IMU, hand pose, and task/subtask
+text, which could support a narrow multi-output sensorimotor study. However,
+the repository API returned 401, and the public card does not establish
+participant-use scope, annotation reliability, independent group counts,
+cross-split isolation, or total/bounded subset size. Keep
+`REVIEW_NOT_ADMITTED`; no payload, model, or GPU was used. See
+[`R2_EGOSIGHT_SAMPLE_500H_SOURCE_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_EGOSIGHT_SAMPLE_500H_SOURCE_QUALITY_SCREEN_20261207.md)
+and its [machine-readable manifest](manifests/pretrained_reuse/egosight-sample-500h-source-screen-20261207.json).
