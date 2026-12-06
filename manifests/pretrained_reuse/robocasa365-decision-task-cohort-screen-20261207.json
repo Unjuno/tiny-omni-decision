@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED_FOR_FIT",
+  "reason_codes": [
+    "FRESH_SCENE_GROUP_COUNT_BELOW_PROVISIONAL_200",
+    "SPARSE_INSTRUCTION_GROUP_SUPPORT",
+    "NO_SUPPLIED_OPTION_PROBABILITY_LABELS",
+    "NO_AUDIO",
+    "NO_INDEPENDENT_HUMAN_LABEL_QUALITY_AUDIT"
+  ],
+  "source": {
+    "publisher": "NVIDIA PhysicalAI Robotics Manipulation Kitchen Demos",
+    "dataset_revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC-BY-4.0",
+    "readme_sha256": "cca8c1790b36f1c0be28d74ae2e02f64487bc29abd281dffc9e1da073a793b87",
+    "local_attempt": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-decision-task-quality-screen-20261207-attempt-01",
+    "receipt_sha256": "5f195ff3ae4ff4bdcaed65ca887db6215c0abb64f248b78ce0e0fef2395125f8",
+    "quality_audit_sha256": "8fdcbd84d7315b6b119dc2bb17e93fa039373e4c5c0e4086437987774a8f4cd4",
+    "audit_script": "scripts/audit_robocasa_task_archive_collection.py",
+    "audit_script_sha256": "ecded5033f2706c50a8e2fbb746e0e265e8d34e9d57b51d475f1e52e248d1bf2"
+  },
+  "collection": {
+    "archive_count": 4,
+    "archive_bytes": 1623592960,
+    "episodes": 421,
+    "frame_rows": 408962,
+    "camera_videos": 1263,
+    "unique_video_sha256_count": 1263,
+    "unique_scene_group_count": 386,
+    "scene_groups_overlapping_14_prior_local_archives": 189,
+    "fresh_scene_groups_relative_to_14_prior_local_archives": 197,
+    "pairwise_task_overlap_pairs": 6,
+    "candidate_candidate_exact_video_hash_overlap": 0,
+    "registered_camera_views": [
+      "robot0_agentview_left",
+      "robot0_agentview_right",
+      "robot0_eye_in_hand"
+    ],
+    "audio_present": false,
+    "state_dimensions": 16,
+    "action_dimensions": 12,
+    "reward_positive_steps": 7398,
+    "done_true_steps": 421
+  },
+  "tasks": {
+    "ChooseRipeFruit": {
+      "source_path": "pretrain/composite/ChooseRipeFruit/20250901/lerobot.tar",
+      "archive_bytes": 174161920,
+      "archive_sha256": "782fe7200776af20579b05d960b64c8a47ed49e50917fbe7c74ca6451ea6f797",
+      "episodes": 108,
+      "frames": 45992,
+      "scene_groups": 106,
+      "fresh_scene_groups": 50,
+      "instruction_variants": 8,
+      "instructions_without_fresh_scene_groups": 1,
+      "fresh_group_support_per_instruction_min_max_positive": [
+        4,
+        13
+      ]
+    },
+    "MultistepSteaming": {
+      "source_path": "pretrain/composite/MultistepSteaming/20250724/lerobot.tar",
+      "archive_bytes": 608778240,
+      "archive_sha256": "32254478af3f8ec015dc4038bd09a75689f5bb580004b5b378a099a9713c99e1",
+      "episodes": 101,
+      "frames": 174569,
+      "scene_groups": 98,
+      "fresh_scene_groups": 56,
+      "instruction_variants": 64,
+      "instructions_without_fresh_scene_groups": 17,
+      "instructions_with_one_fresh_scene_group": 37,
+      "fresh_group_support_per_instruction_min_max_positive": [
+        1,
+        3
+      ]
+    },
+    "PortionOnSize": {
+      "source_path": "pretrain/composite/PortionOnSize/20250806/lerobot.tar",
+      "archive_bytes": 661104640,
+      "archive_sha256": "34bca3219d9ea98aba6751178a9d726c488f68cc73d711ece94224947b06f3a1",
+      "episodes": 106,
+      "frames": 127077,
+      "scene_groups": 103,
+      "fresh_scene_groups": 54,
+      "instruction_variants": 1,
+      "instructions_without_fresh_scene_groups": 0,
+      "fresh_group_support_per_instruction_min_max_positive": [
+        54,
+        54
+      ]
+    },
+    "SizeSorting": {
+      "source_path": "pretrain/composite/SizeSorting/20250714/lerobot.tar",
+      "archive_bytes": 179548160,
+      "archive_sha256": "22805743e90f20ba915bfa61e976c9828564764696121ae024715a2ba655e6a6",
+      "episodes": 106,
+      "frames": 61324,
+      "scene_groups": 103,
+      "fresh_scene_groups": 49,
+      "instruction_variants": 2,
+      "instructions_without_fresh_scene_groups": 0,
+      "fresh_group_support_per_instruction_min_max_positive": [
+        10,
+        40
+      ]
+    }
+  },
+  "execution": {
+    "archive_extracted": false,
+    "video_decoded": false,
+    "model_loaded": false,
+    "model_fitted": false,
+    "validation_scored": false,
+    "sealed_audit_accessed": false,
+    "gpu_used": false,
+    "raw_archives_added_to_git": false
+  }
+}

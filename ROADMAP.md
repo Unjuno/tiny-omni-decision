@@ -4400,3 +4400,17 @@ split, model fit, validation, or GPU use occurred. Keep
 `REVIEW_NOT_ADMITTED_FOR_MULTI_OUTPUT_DECISION_FIT`; see
 [`R2_ROBOCASA365_GET_TOASTED_BREAD_DATA_QUALITY_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_GET_TOASTED_BREAD_DATA_QUALITY_20261207.md)
 and its [machine-readable manifest](manifests/pretrained_reuse/robocasa365-get-toasted-bread-data-audit-20261207.json).
+
+**2026-12-07 R2 RoboCasa365 decision-task cohort screen:** Four additional
+pretraining tasks (`ChooseRipeFruit`, `SizeSorting`, `PortionOnSize`, and
+`MultistepSteaming`) were fetched from the same pinned CC BY 4.0 NVIDIA
+revision; all four archives match their publisher LFS hashes. The 421 episodes
+contain 386 scene groups, but 189 groups overlap the 14 prior local RoboCasa
+archives, leaving 197 fresh groups before a train/validation split. Seventeen
+of 64 `MultistepSteaming` instruction variants have no fresh groups and 37
+have only one. Labels are task instructions, demonstrated continuous actions,
+sparse rewards, and terminal flags; there is no audio or supplied-option
+probability target. Keep `REVIEW_NOT_ADMITTED_FOR_FIT`; do not add a branch or
+fit based on these frame counts. See
+[`R2_ROBOCASA365_DECISION_TASK_COHORT_SCREEN_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_DECISION_TASK_COHORT_SCREEN_20261207.md)
+and its [machine-readable manifest](manifests/pretrained_reuse/robocasa365-decision-task-cohort-screen-20261207.json).
