@@ -50,6 +50,17 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def validate_cohort_hash(path: Path, expected_sha256: str) -> str:
+    """Verify that a run is pinned to its declared immutable cohort."""
+    normalized = expected_sha256.casefold()
+    if len(normalized) != 64 or any(char not in "0123456789abcdef" for char in normalized):
+        raise ValueError("expected cohort SHA-256 must contain exactly 64 hex characters")
+    actual = sha256_file(path)
+    if actual != normalized:
+        raise ValueError("frozen cohort hash mismatch")
+    return actual
+
+
 def write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
@@ -112,7 +123,11 @@ def option_bank(device: torch.device) -> tuple[dict[tuple[str, str, str], torch.
 
 
 def read_features(
-    feature_dir: Path, cohort: dict[str, Any], *, allow_smoke: bool = False
+    feature_dir: Path,
+    cohort: dict[str, Any],
+    *,
+    allow_smoke: bool = False,
+    expected_cohort_sha256: str = COHORT_SHA256,
 ) -> dict[str, np.ndarray]:
     manifest_path = feature_dir / "feature-extraction-manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -121,7 +136,7 @@ def read_features(
         allowed_statuses.add("SMOKE_ONLY")
     if (
         manifest.get("status") not in allowed_statuses
-        or manifest.get("cohort_sha256") != COHORT_SHA256
+        or manifest.get("cohort_sha256") != expected_cohort_sha256.casefold()
         or manifest.get("model_weight_sha256")
         != "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
     ):
@@ -557,6 +572,7 @@ def train_arm(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cohort", type=Path, required=True)
+    parser.add_argument("--cohort-sha256", default=COHORT_SHA256)
     parser.add_argument("--features", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--text-model", type=Path, default=TEXT_MODEL_DIR)
@@ -566,8 +582,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
-    if sha256_file(args.cohort) != COHORT_SHA256:
-        raise ValueError("frozen cohort hash mismatch")
+    cohort_sha256 = validate_cohort_hash(args.cohort, args.cohort_sha256)
     if args.text_model != TEXT_MODEL_DIR:
         raise ValueError("text model path must remain pinned to the audited local snapshot")
     cohort = json.loads(args.cohort.read_text(encoding="utf-8"))
@@ -579,7 +594,12 @@ def main() -> None:
     if device.type == "cuda":
         torch.cuda.manual_seed_all(17)
         torch.backends.cuda.matmul.allow_tf32 = False
-    features = read_features(args.features, cohort, allow_smoke=args.smoke)
+    features = read_features(
+        args.features,
+        cohort,
+        allow_smoke=args.smoke,
+        expected_cohort_sha256=cohort_sha256,
+    )
     fit = {task: task_rows(cohort, "fit", task) for task in ("presence", "count")}
     development = {task: task_rows(cohort, "development", task) for task in ("presence", "count")}
     if args.smoke:
@@ -599,7 +619,7 @@ def main() -> None:
     config = {
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "runner_sha256": sha256_file(Path(__file__)),
-        "cohort_sha256": COHORT_SHA256,
+        "cohort_sha256": cohort_sha256,
         "feature_manifest_sha256": sha256_file(args.features / "feature-extraction-manifest.json"),
         "dino_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
         "dino_weight_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",

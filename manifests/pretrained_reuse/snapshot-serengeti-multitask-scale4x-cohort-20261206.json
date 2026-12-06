@@ -1,0 +1,249 @@
+{
+  "cohort_builder_sha256": "b3024f75419aaf01aaee2854eddb5c9627dae0ebfa832876d33968de110f7fb6",
+  "cohort_id": "snapshot-serengeti-image-question-multitask-scale4x-attempt01",
+  "cohort_output_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/multitask-pilot-cohort-scale4x-attempt-01/pilot-cohort.json",
+  "cohort_output_sha256": "6999f4c0c7ac13c0225d5cb8b28a7ac7db8afdcbb0792e41b4fe8dd394173724",
+  "configuration": {
+    "development_positive_and_negative_per_species": 128,
+    "development_sites": 36,
+    "fit_positive_and_negative_per_species": 512,
+    "seed": 17,
+    "selected_species_count": 8,
+    "selection": "same site-stratified round-robin / SHA-256 tie-breaker as baseline",
+    "train_data_policy": "eligible publisher TRAIN sites; no human-tagged events; exact media path/species-set crosswalk; count query only when Dryad and LILA count bins agree"
+  },
+  "development": {
+    "baseline_development_event_ids_sha256": "7894755b21bb0f2298ab9553dbd1699030362ad6f5ccd8461c7517291dc9708b",
+    "event_ids_sha256": "7894755b21bb0f2298ab9553dbd1699030362ad6f5ccd8461c7517291dc9708b",
+    "exact_query_rows_same_as_baseline": true,
+    "queries": {
+      "count": 992,
+      "presence": 2048
+    },
+    "unique_events": 1990,
+    "unique_images": 5106
+  },
+  "feature_smoke": {
+    "device": "cuda",
+    "dino_weight_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "extractor_sha256": "6e6c9da3630abfe6f910b99aa26a535c26f5f02d9d6457c578df2f774d7529c7",
+    "manifest_sha256": "f301219ae6b454efef7086c1bf1c83597e8a9ef2b57f3a5995bcb6c5f92d84b2",
+    "media_bytes": 2555617,
+    "output_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/patha-cross-attention-scale4x-smoke-attempt-01/feature-extraction-manifest.json",
+    "selected_events": 4,
+    "status": "SMOKE_ONLY",
+    "unique_media_paths": 4
+  },
+  "fit": {
+    "event_ids_sha256": "55ce4d07dddf1c626524b27d1fb6e4d4509009281c20fedf91956e82c755410a",
+    "queries": {
+      "count": 3930,
+      "presence": 8192
+    },
+    "support_by_species": {
+      "buffalo": {
+        "count_bin_support": {
+          "1": 292,
+          "10": 2,
+          "11-50": 26,
+          "2": 78,
+          "3": 44,
+          "4": 18,
+          "5": 14,
+          "6": 7,
+          "7": 6,
+          "8": 6,
+          "9": 3
+        },
+        "count_queries_with_cross_file_agreement": 496,
+        "positive_fit_or_development_sites": 118,
+        "presence_negative_queries": 512,
+        "presence_positive_queries": 512
+      },
+      "elephant": {
+        "count_bin_support": {
+          "1": 328,
+          "11-50": 1,
+          "2": 93,
+          "3": 39,
+          "4": 20,
+          "5": 11,
+          "6": 6,
+          "7": 3,
+          "9": 1
+        },
+        "count_queries_with_cross_file_agreement": 502,
+        "positive_fit_or_development_sites": 123,
+        "presence_negative_queries": 512,
+        "presence_positive_queries": 512
+      },
+      "gazellegrants": {
+        "count_bin_support": {
+          "1": 337,
+          "10": 2,
+          "11-50": 11,
+          "2": 72,
+          "3": 32,
+          "4": 14,
+          "5": 12,
+          "6": 7,
+          "7": 8,
+          "8": 1,
+          "9": 3
+        },
+        "count_queries_with_cross_file_agreement": 499,
+        "positive_fit_or_development_sites": 134,
+        "presence_negative_queries": 512,
+        "presence_positive_queries": 512
+      },
+      "gazellethomsons": {
+        "count_bin_support": {
+          "1": 278,
+          "10": 2,
+          "11-50": 27,
+          "2": 77,
+          "3": 33,
+          "4": 25,
+          "5": 21,
+          "6": 12,
+          "7": 7,
+          "8": 3,
+          "9": 2
+        },
+        "count_queries_with_cross_file_agreement": 487,
+        "positive_fit_or_development_sites": 134,
+        "presence_negative_queries": 512,
+        "presence_positive_queries": 512
+      },
+      "giraffe": {
+        "count_bin_support": {
+          "1": 452,
+          "2": 42,
+          "3": 12,
+          "4": 2,
+          "9": 1
+        },
+        "count_queries_with_cross_file_agreement": 509,
+        "positive_fit_or_development_sites": 116,
+        "presence_negative_queries": 512,
+        "presence_positive_queries": 512
+      },
+      "impala": {
+        "count_bin_support": {
+          "1": 285,
+          "10": 6,
+          "11-50": 17,
+          "2": 77,
+          "3": 39,
+          "4": 19,
+          "5": 19,
+          "6": 13,
+          "7": 5,
+          "8": 9,
+          "9": 1
+        },
+        "count_queries_with_cross_file_agreement": 490,
+        "positive_fit_or_development_sites": 76,
+        "presence_negative_queries": 512,
+        "presence_positive_queries": 512
+      },
+      "wildebeest": {
+        "count_bin_support": {
+          "1": 131,
+          "10": 12,
+          "11-50": 107,
+          "2": 50,
+          "3": 42,
+          "4": 33,
+          "5": 30,
+          "51+": 11,
+          "6": 19,
+          "7": 9,
+          "8": 14,
+          "9": 12
+        },
+        "count_queries_with_cross_file_agreement": 470,
+        "positive_fit_or_development_sites": 141,
+        "presence_negative_queries": 512,
+        "presence_positive_queries": 512
+      },
+      "zebra": {
+        "count_bin_support": {
+          "1": 210,
+          "11-50": 19,
+          "2": 99,
+          "3": 64,
+          "4": 37,
+          "5": 22,
+          "6": 10,
+          "7": 6,
+          "8": 6,
+          "9": 4
+        },
+        "count_queries_with_cross_file_agreement": 477,
+        "positive_fit_or_development_sites": 141,
+        "presence_negative_queries": 512,
+        "presence_positive_queries": 512
+      }
+    },
+    "unique_events": 7931,
+    "unique_images": 20676
+  },
+  "fit_coverage_audit": {
+    "all_eight_species_underrepresented_bins_5_to_10": true,
+    "count_fraction": 0.021350689143745008,
+    "eligible_cross_file_agreed_rows_for_selected_species": 184069,
+    "eligible_train_events": 227538,
+    "event_fraction": 0.0348557164078088,
+    "external_artifact_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/fit-coverage-scale4x-attempt-01/coverage.json",
+    "external_artifact_sha256": "5853ce633d74c6b9ace41a5aaaf18d2f85f6bfbef6d383a09acb7125e54e5dfa",
+    "fit_count_bins_5_to_10_fraction": 0.08575063613231552,
+    "fit_count_queries": 3930,
+    "fit_count_queries_bins_5_to_10": 337,
+    "fit_unique_events": 7931,
+    "macro_species_share_bins_5_to_10_eligible": 0.10942573071441761,
+    "macro_species_share_bins_5_to_10_fit": 0.08701240364236108
+  },
+  "integrity": {
+    "cohort_build_gpu_used": false,
+    "cohort_build_model_loaded": false,
+    "fit_development_event_overlap": false,
+    "fit_development_media_identity_overlap": false,
+    "publisher_validation_used": false,
+    "sealed_audit_used": false
+  },
+  "limits": [
+    "Cohort is not a probability sample of the source and selects eight of 47 species.",
+    "Dryad/LILA agreement is cross-file consistency, not independent ground truth.",
+    "Feature smoke establishes only a 4-event extraction path; full media coverage and full feature extraction have not been completed.",
+    "No training, checkpoint selection, or new validation scoring has been run.",
+    "Pretraining overlap for DINOv2 remains UNKNOWN."
+  ],
+  "schema_version": 1,
+  "site_split": {
+    "development_site_ids_sha256": "5c7a90fe138182d1b32a05ab73e4ceb422152fedb168002b8e02b5f73ab72170",
+    "development_sites": 36,
+    "fit_site_ids_sha256": "93292c3177d65b55a8868abc4bf3bf620026a1e7e3c5549ef4a46dc12de4e08d",
+    "fit_sites": 143
+  },
+  "source_commit": "c32e9109",
+  "species": [
+    "wildebeest",
+    "zebra",
+    "gazellethomsons",
+    "buffalo",
+    "elephant",
+    "impala",
+    "giraffe",
+    "gazellegrants"
+  ],
+  "status": "TRAIN_ONLY_METADATA_COHORT_READY_FEATURE_SMOKE_PASS_TRAINING_NOT_STARTED",
+  "training_plan": {
+    "architecture": "unchanged Path A three-arm readouts",
+    "baseline_epochs": 24,
+    "comparison_control": "matched optimizer-update budget: presence 1536 vs 1536; count 1476 vs 1488; joint follows the presence batch count (1536 vs 1536)",
+    "epochs": 6,
+    "fit_rows_per_task_example_count": "4x per species presence positive/negative sample size; count queries arise from sampled positives with source-count cross-file agreement",
+    "validation": "same 3040 ordered development query rows as frozen baseline; no sealed audit"
+  }
+}

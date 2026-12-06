@@ -34,6 +34,19 @@ def test_masked_image_blacks_only_bottom_fraction() -> None:
     assert result.getpixel((5, 8)) == (0, 0, 0)
 
 
+def test_explicit_cohort_hash_override_is_verified_before_use(tmp_path: Path) -> None:
+    module = load_module()
+    cohort = tmp_path / "cohort.json"
+    cohort.write_text("{}", encoding="utf-8")
+    digest = hashlib.sha256(cohort.read_bytes()).hexdigest()
+
+    assert module.validate_cohort_hash(cohort, digest.upper()) == digest
+    with pytest.raises(ValueError, match="hash mismatch"):
+        module.validate_cohort_hash(cohort, "0" * 64)
+    with pytest.raises(ValueError, match="64 hex"):
+        module.validate_cohort_hash(cohort, "not-a-digest")
+
+
 def test_event_rows_deduplicate_queries_and_reject_conflicting_media() -> None:
     module = load_module()
     cohort = {

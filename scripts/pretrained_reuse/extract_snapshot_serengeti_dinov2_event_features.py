@@ -34,6 +34,17 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def validate_cohort_hash(path: Path, expected_sha256: str) -> str:
+    """Verify a cohort against an explicit digest before loading model/media."""
+    normalized = expected_sha256.casefold()
+    if len(normalized) != 64 or any(char not in "0123456789abcdef" for char in normalized):
+        raise ValueError("expected cohort SHA-256 must contain exactly 64 hex characters")
+    actual = sha256_file(path)
+    if actual != normalized:
+        raise ValueError("frozen cohort hash mismatch")
+    return actual
+
+
 def masked_image(image: Image.Image, *, bottom_fraction: float = 0.12) -> Image.Image:
     if not 0 <= bottom_fraction < 1:
         raise ValueError("bottom_fraction must be in [0, 1)")
@@ -147,8 +158,7 @@ def load_existing_events(
 
 def extract(args: argparse.Namespace) -> dict[str, Any]:
     cohort_path = Path(args.cohort)
-    if sha256_file(cohort_path) != COHORT_SHA256:
-        raise ValueError("frozen cohort hash mismatch")
+    cohort_sha256 = validate_cohort_hash(cohort_path, args.cohort_sha256)
     cohort = json.loads(cohort_path.read_text(encoding="utf-8"))
     folds = {name: event_rows(cohort, name) for name in ("fit", "development")}
     validate_unique_media_ownership(folds)
@@ -260,7 +270,7 @@ def extract(args: argparse.Namespace) -> dict[str, Any]:
                     )
     summary = {
         "schema_version": 1,
-        "cohort_sha256": COHORT_SHA256,
+        "cohort_sha256": cohort_sha256,
         "model_revision": MODEL_REVISION,
         "model_weight_sha256": WEIGHT_SHA256,
         "device": str(device),
@@ -282,6 +292,7 @@ def extract(args: argparse.Namespace) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cohort", required=True)
+    parser.add_argument("--cohort-sha256", default=COHORT_SHA256)
     parser.add_argument("--output", required=True)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--workers", type=int, default=4)

@@ -1,7 +1,25 @@
 from __future__ import annotations
 
+import hashlib
+from pathlib import Path
+
 import numpy as np
 import pytest
+
+
+def test_explicit_training_cohort_hash_is_pinned(tmp_path: Path) -> None:
+    pytest.importorskip("torch")
+    from scripts.pretrained_reuse.train_snapshot_serengeti_cross_attention_patha import (
+        validate_cohort_hash,
+    )
+
+    cohort = tmp_path / "cohort.json"
+    cohort.write_text("{}", encoding="utf-8")
+    digest = hashlib.sha256(cohort.read_bytes()).hexdigest()
+
+    assert validate_cohort_hash(cohort, digest.upper()) == digest
+    with pytest.raises(ValueError, match="hash mismatch"):
+        validate_cohort_hash(cohort, "0" * 64)
 
 
 def test_candidate_prompts_bind_task_species_and_option() -> None:

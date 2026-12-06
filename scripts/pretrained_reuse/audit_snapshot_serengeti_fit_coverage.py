@@ -138,14 +138,20 @@ def summarize_fit_coverage(cohort: dict[str, Any], train_support: dict[str, Any]
     }
 
 
-def audit(cohort_path: Path, train_support_path: Path, output_path: Path) -> dict[str, Any]:
+def audit(
+    cohort_path: Path,
+    train_support_path: Path,
+    output_path: Path,
+    *,
+    expected_cohort_sha256: str = COHORT_SHA256,
+) -> dict[str, Any]:
     if output_path.exists():
         raise FileExistsError(f"refusing to overwrite existing result: {output_path}")
     hashes = {
         "cohort_sha256": _sha256(cohort_path),
         "train_support_sha256": _sha256(train_support_path),
     }
-    if hashes["cohort_sha256"] != COHORT_SHA256:
+    if hashes["cohort_sha256"] != expected_cohort_sha256.casefold():
         raise ValueError("pinned cohort hash mismatch")
     if hashes["train_support_sha256"].casefold() != TRAIN_SUPPORT_SHA256.casefold():
         raise ValueError("pinned train-support hash mismatch")
@@ -162,10 +168,21 @@ def audit(cohort_path: Path, train_support_path: Path, output_path: Path) -> dic
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cohort", type=Path, required=True)
+    parser.add_argument("--cohort-sha256", default=COHORT_SHA256)
     parser.add_argument("--train-support", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(audit(args.cohort, args.train_support, args.output), indent=2))
+    print(
+        json.dumps(
+            audit(
+                args.cohort,
+                args.train_support,
+                args.output,
+                expected_cohort_sha256=args.cohort_sha256,
+            ),
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

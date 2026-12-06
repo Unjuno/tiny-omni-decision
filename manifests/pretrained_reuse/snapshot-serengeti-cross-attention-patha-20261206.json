@@ -1187,6 +1187,12 @@
       "receipt_sha256": "169c9cf821a623c2b9c7709909f1174f2a88f2a83c7bfd11b025dba9a98955fa",
       "full_external_artifact_sha256": "074419ee95befd599004ee880e4e673d5fc8dc652a8556bc9cff270754368436",
       "status": "fit-only source coverage; no quality claim"
+    },
+    "scale4x_train_cohort": {
+      "receipt": "manifests/pretrained_reuse/snapshot-serengeti-multitask-scale4x-cohort-20261206.json",
+      "receipt_sha256": "53073bca54605ccbb52dcb3e1f5f31ea50edb508bf31fd82f4056f0eab4fe2e8",
+      "cohort_sha256": "6999f4c0c7ac13c0225d5cb8b28a7ac7db8afdcbb0792e41b4fe8dd394173724",
+      "status": "metadata complete; DINO feature smoke passed; full extraction and training pending"
     }
   },
   "interpretation": {
