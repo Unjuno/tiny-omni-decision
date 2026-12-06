@@ -9,9 +9,27 @@ from scripts.pretrained_reuse.diagnose_snapshot_serengeti_development_error_supp
 
 def test_error_support_uses_species_votes_and_negative_event_effort_proxy() -> None:
     queries = [
-        {"query_id": "p1", "event_id": "a", "task": "presence", "species": "zebra"},
-        {"query_id": "p2", "event_id": "b", "task": "presence", "species": "zebra"},
-        {"query_id": "c1", "event_id": "a", "task": "count", "species": "zebra"},
+        {
+            "query_id": "p1",
+            "event_id": "a",
+            "task": "presence",
+            "species": "zebra",
+            "site_id": "site-a",
+        },
+        {
+            "query_id": "p2",
+            "event_id": "b",
+            "task": "presence",
+            "species": "zebra",
+            "site_id": "site-b",
+        },
+        {
+            "query_id": "c1",
+            "event_id": "a",
+            "task": "count",
+            "species": "zebra",
+            "site_id": "site-a",
+        },
     ]
     metadata = [
         {
@@ -65,13 +83,24 @@ def test_error_support_uses_species_votes_and_negative_event_effort_proxy() -> N
     assert presence["by_target_species_vote_support"]["<10"]["n"] == 1
     assert presence["by_target_species_vote_support"]["event_classifications_15+"]["n"] == 1
     assert presence["queries_without_target_species_vote_record"] == 1
+    assert presence["by_species"]["zebra"]["n"] == 2
+    assert presence["by_site"]["site-a"]["n"] == 1
+    assert presence["predicted_option_counts"] == {"no": 1, "yes": 1}
     count = result["by_arm_and_task"]["count"]["count"]
     assert count["by_event_image_count"]["1-2"]["n"] == 1
     assert count["by_target_species_vote_support"]["<10"]["accuracy"] == 1.0
+    assert count["by_target_or_count_bin"]["1"]["n"] == 1
+    assert count["target_counts_by_species"]["zebra"] == {"1": 1}
 
 
 def test_error_support_fails_when_prediction_ids_do_not_match_frozen_task_ids() -> None:
-    query = {"query_id": "expected", "event_id": "a", "task": "count", "species": "zebra"}
+    query = {
+        "query_id": "expected",
+        "event_id": "a",
+        "task": "count",
+        "species": "zebra",
+        "site_id": "site-a",
+    }
     metadata = [
         {
             "CaptureEventID": "a",

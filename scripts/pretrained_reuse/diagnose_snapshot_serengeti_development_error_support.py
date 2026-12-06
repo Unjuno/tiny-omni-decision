@@ -161,8 +161,12 @@ def summarize_error_support(
                 )
             images_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
             target_support_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            species_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            site_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            target_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
             species_counts: Counter[str] = Counter()
             target_counts: Counter[str] = Counter()
+            target_counts_by_species: dict[str, Counter[str]] = defaultdict(Counter)
             missing_target_support = 0
             for prediction in rows:
                 query = query_by_id[prediction["query_id"]]
@@ -171,6 +175,10 @@ def summarize_error_support(
                 species = query["species"].casefold()
                 species_counts[species] += 1
                 target_counts[prediction["target"]] += 1
+                target_counts_by_species[species][prediction["target"]] += 1
+                species_groups[species].append(prediction)
+                site_groups[query["site_id"]].append(prediction)
+                target_groups[prediction["target"]].append(prediction)
                 target_species = event["species"].get(species)
                 if target_species is not None:
                     target_support_groups[_bucket_votes(target_species["votes"])].append(
@@ -196,8 +204,26 @@ def summarize_error_support(
                     bucket: _metrics(members)
                     for bucket, members in sorted(target_support_groups.items())
                 },
+                "by_species": {
+                    species: _metrics(members)
+                    for species, members in sorted(species_groups.items())
+                },
+                "by_site": {
+                    site: _metrics(members) for site, members in sorted(site_groups.items())
+                },
+                "by_target_or_count_bin": {
+                    target: _metrics(members)
+                    for target, members in sorted(target_groups.items())
+                },
                 "species_query_counts": dict(sorted(species_counts.items())),
                 "target_counts": dict(sorted(target_counts.items())),
+                "target_counts_by_species": {
+                    species: dict(sorted(counts.items()))
+                    for species, counts in sorted(target_counts_by_species.items())
+                },
+                "predicted_option_counts": dict(
+                    sorted(Counter(row["prediction"] for row in rows).items())
+                ),
                 "queries_without_target_species_vote_record": missing_target_support,
             }
         report["by_arm_and_task"][arm] = arm_result
@@ -224,7 +250,22 @@ def run_diagnostic(
     if hashes["run_config_sha256"] != RUN_CONFIG_SHA256:
         raise ValueError("pinned run configuration hash mismatch")
     cohort = json.loads(cohort_path.read_text(encoding="utf-8"))
+    fit_queries = cohort["folds"]["fit"]["queries"]
     queries = cohort["folds"]["development"]["queries"]
+    training_target_counts = {
+        task: dict(
+            sorted(
+                Counter(row["target"] for row in fit_queries if row["task"] == task).items()
+            )
+        )
+        for task in {row["task"] for row in fit_queries}
+    }
+    development_target_counts = {
+        task: dict(
+            sorted(Counter(row["target"] for row in queries if row["task"] == task).items())
+        )
+        for task in {row["task"] for row in queries}
+    }
     selected_events = {row["event_id"] for row in queries}
     with consensus_path.open(encoding="utf-8-sig", newline="") as stream:
         selected_consensus = [
@@ -260,6 +301,7 @@ def run_diagnostic(
         "prediction_hashes": prediction_hashes,
         "scope": {
             "development_query_count": len(queries),
+            "fit_query_count": len(fit_queries),
             "publisher_validation_labels_analyzed": False,
             "sealed_audit_used": False,
             "media_opened": False,
@@ -276,6 +318,10 @@ def run_diagnostic(
             ),
             "image_count": "NumImages recorded for the capture event",
             "buckets": {"species_votes": "<10, 10-14, 15+", "images": "1-2, 3, 4+"},
+        },
+        "target_label_distribution": {
+            "fit": training_target_counts,
+            "development": development_target_counts,
         },
         "limits": [
             (

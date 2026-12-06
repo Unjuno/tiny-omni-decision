@@ -113,6 +113,31 @@ and hashes are in the [diagnostic receipt](../../manifests/pretrained_reuse/snap
 the [script](../../scripts/pretrained_reuse/diagnose_snapshot_serengeti_development_error_support.py)
 reuses only fixed predictions and the existing development metadata.
 
+#### Species, site, and count-bin breakdown
+
+The 12-way count target itself is strongly imbalanced in both folds. Fit counts
+for bins `1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11–50, 51+` are
+`585, 150, 70, 41, 31, 16, 15, 10, 6, 4, 61, 3`; development counts are
+`581, 146, 67, 50, 39, 16, 8, 6, 6, 7, 66, 0`. The scarcity of bins 6–10 and
+51+ therefore exists in training data, not only in this development subset.
+
+The count-only readout predicts bin `1` for 666/992 queries and never predicts
+bins 6–10 or 51+. Its accuracy is 90.2% on bin 1 (581 cases), 16.4% on bin 2
+(146), 32.8% on bin 3 (67), and 4.0% on bin 4 (50); it gets none of the 82
+development examples in bins 5–10 correct. Joint predicts bin `1` 656 times,
+never predicts bins 5–10 or 51+, and also gets none of those 82 cases right.
+This is direct evidence that the current task/data/loss combination does not
+cover the count tail adequately. It does not distinguish missing examples,
+label disagreement, categorical-option difficulty, or model limitations.
+
+Species also matters: count-only Accuracy ranges from 35.5% on zebra (121
+queries) to 83.6% on giraffe (128); the joint arm has the same weak zebra and
+wildebeest pattern. Across 36 development sites, raw site accuracies range
+from 35.3–83.3% for count-only (14–46 queries per site) and 64.6–90.2% for
+presence-only (42–77 queries). These small, compositionally different site
+groups are descriptive, not stable site rankings. The result supports auditing
+count-bin coverage and species/site composition before changing architecture.
+
 ## Model and fixed protocol
 
 - Image encoder: `facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056`,
