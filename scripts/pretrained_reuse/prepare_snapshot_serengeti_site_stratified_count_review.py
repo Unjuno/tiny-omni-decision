@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
+import sys
+import threading
+import time
+import urllib.error
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -33,10 +38,37 @@ PRIMARY_BINS = ("5", "6", "7", "8", "9", "10")
 CONTROL_BINS = ("1", "2", "3", "4", "11-50", "51+")
 IMAGE_MAX_BYTES = 16_777_216
 TOTAL_MEDIA_MAX_BYTES = 536_870_912
+DOWNLOAD_WORKERS = 3
+DOWNLOAD_RETRIES = 3
 
 
 def _rank(seed: int, value: str) -> str:
     return hashlib.sha256(f"{seed}:{value}".encode()).hexdigest()
+
+
+def _download_with_retry(
+    image_path: str,
+    *,
+    timeout: float,
+    max_bytes: int,
+) -> tuple[bytes, dict[str, Any]]:
+    for attempt in range(1, DOWNLOAD_RETRIES + 1):
+        try:
+            payload, metadata = _download_image(
+                image_path, timeout=timeout, max_bytes=max_bytes
+            )
+            metadata["download_attempts"] = attempt
+            return payload, metadata
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {408, 425, 429, 500, 502, 503, 504}:
+                raise
+            failure: Exception = exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            failure = exc
+        if attempt == DOWNLOAD_RETRIES:
+            raise failure
+        time.sleep(attempt)
+    raise AssertionError("unreachable retry state")
 
 
 def select_review_queries(
@@ -235,34 +267,65 @@ def prepare_packet(
     review_items = []
     key_items = []
     total_bytes = 0
-    for index, case in enumerate(selected, start=1):
-        review_id = f"C-{index:03d}"
-        query = {
-            "task": "count",
-            "species": case["species"],
-        }
-        rendered_case = {"review_id": review_id, "query": query}
+    byte_lock = threading.Lock()
+
+    def download_case(case: dict[str, Any]) -> list[tuple[bytes, dict[str, Any]]]:
+        nonlocal total_bytes
         payloads = []
         for image_path in case["image_paths"]:
-            payload, metadata = _download_image(
-                image_path, timeout=20.0, max_bytes=IMAGE_MAX_BYTES
+            payload, metadata = _download_with_retry(
+                image_path, timeout=30.0, max_bytes=IMAGE_MAX_BYTES
             )
-            total_bytes += len(payload)
-            if total_bytes > max_total_bytes:
-                raise ValueError("review media exceeds the configured aggregate byte cap")
+            with byte_lock:
+                if total_bytes + len(payload) > max_total_bytes:
+                    raise ValueError(
+                        "review media exceeds the configured aggregate byte cap"
+                    )
+                total_bytes += len(payload)
             payloads.append((payload, metadata))
-        page_path = image_directory / f"{review_id}.png"
-        review_items.append(_render_review_page(rendered_case, payloads, page_path))
-        key_items.append(
-            {
-                "review_id": review_id,
-                "event_id": case["event_id"],
-                "site_id": case["site_id"],
-                "species": case["species"],
-                "consensus_count_bin": case["count_bin"],
-                "image_paths": case["image_paths"],
-            }
-        )
+        return payloads
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=DOWNLOAD_WORKERS) as pool:
+        pending: dict[int, concurrent.futures.Future[list[tuple[bytes, dict[str, Any]]]]] = {}
+        next_to_submit = 0
+
+        def submit_until_bounded() -> None:
+            nonlocal next_to_submit
+            while (
+                next_to_submit < len(selected)
+                and len(pending) < DOWNLOAD_WORKERS * 2
+            ):
+                pending[next_to_submit] = pool.submit(
+                    download_case, selected[next_to_submit]
+                )
+                next_to_submit += 1
+
+        submit_until_bounded()
+        for index, case in enumerate(selected, start=1):
+            future = pending.pop(index - 1)
+            payloads = future.result()
+            review_id = f"C-{index:03d}"
+            query = {"task": "count", "species": case["species"]}
+            rendered_case = {"review_id": review_id, "query": query}
+            page_path = image_directory / f"{review_id}.png"
+            review_items.append(_render_review_page(rendered_case, payloads, page_path))
+            key_items.append(
+                {
+                    "review_id": review_id,
+                    "event_id": case["event_id"],
+                    "site_id": case["site_id"],
+                    "species": case["species"],
+                    "consensus_count_bin": case["count_bin"],
+                    "image_paths": case["image_paths"],
+                }
+            )
+            if index % 20 == 0:
+                print(
+                    f"prepared {index}/{len(selected)} review pages",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            submit_until_bounded()
 
     form = [
         "review_id,task,species,answer,confidence,visibility,notes",
@@ -307,8 +370,10 @@ persisted; PNG review sheets omit EXIF and mask camera/date overlays.
                     "requires_exact_consensus_lila_count_match": True,
                     "expert_labels_used_for_selection": False,
                 },
-                "fit_event_count": len(eligible),
+                "eligible_fit_event_count": len(eligible),
                 "case_count": len(review_items),
+                "download_workers": DOWNLOAD_WORKERS,
+                "download_retries": DOWNLOAD_RETRIES,
                 "unique_sites": len({item["site_id"] for item in selected}),
                 "support_by_species_bin": support,
                 "cases": review_items,

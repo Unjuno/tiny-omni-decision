@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "audit_id": "snapshot-serengeti-site-stratified-count-review-20261206-attempt-02",
+  "status": "BLINDED_FIT_ONLY_REVIEW_READY_HUMAN_REVIEW_PENDING",
+  "source_commit_before_run": "4e365a5d5afe43a086a3606c4796cc91a0ef7ecf",
+  "source": {
+    "dataset": "Snapshot Serengeti seasons 1-6",
+    "consensus_md5": "5ed2d32fd09127c178cf9dca8ccfd623",
+    "all_images_sha256": "e6e130b76060d19f90fb28ef12ec81fb5a652ac894fa77f5142b2711455558ba",
+    "site_split_sha256": "769281406407271a9f359c2d48013eb357c88d784f1533beb5ce85f7fcb20d7e",
+    "lila_download_manifest_sha256": "bd2a8982f855284fedba075622596c1b8af817f612e087ba8bc74bd91b48667f",
+    "fit_site_ids_sha256": "93292c3177d65b55a8868abc4bf3bf620026a1e7e3c5549ef4a46dc12de4e08d",
+    "image_license": "CC BY 4.0 per Snapshot Serengeti project page",
+    "metadata_terms": "CDLA-Permissive per LILA dataset record"
+  },
+  "selection": {
+    "seed": 20261207,
+    "selected_species": [
+      "buffalo",
+      "elephant",
+      "gazellegrants",
+      "gazellethomsons",
+      "giraffe",
+      "impala",
+      "wildebeest",
+      "zebra"
+    ],
+    "primary_count_bins": ["5", "6", "7", "8", "9", "10"],
+    "control_count_bins": ["1", "2", "3", "4", "11-50", "51+"],
+    "primary_per_species_bin_requested": 4,
+    "control_per_species_bin_requested": 1,
+    "max_cases_per_camera_site": 3,
+    "exact_consensus_lila_count_match_required": true,
+    "expert_labels_used_for_selection": false
+  },
+  "population_and_sample": {
+    "publisher_train_fit_sites": 143,
+    "eligible_fit_events_with_at_least_one_exact_selected_species_count": 140156,
+    "selected_unique_events": 223,
+    "selected_unique_sites": 105,
+    "max_selected_cases_per_site": 3,
+    "primary_requested": 192,
+    "primary_selected": 180,
+    "control_requested": 48,
+    "control_selected": 43,
+    "primary_underfilled_cells": [
+      "giraffe|6",
+      "giraffe|7",
+      "giraffe|8",
+      "giraffe|9",
+      "giraffe|10"
+    ],
+    "control_empty_cells": [
+      "elephant|51+",
+      "gazellegrants|51+",
+      "giraffe|11-50",
+      "giraffe|51+",
+      "impala|51+"
+    ]
+  },
+  "packet": {
+    "directory": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/site-stratified-count-review-attempt-02",
+    "manifest_sha256": "45acc46593d3cd9adf137764d070343ab1b95d0bae7284c83b1996eb7374aa9c",
+    "cases": 223,
+    "unique_source_frames": 629,
+    "png_bytes": 135119110,
+    "downloaded_source_media_bytes": 484470968,
+    "downloaded_source_media_limit_bytes": 536870912,
+    "raw_media_persisted": false,
+    "all_page_hashes_validated": true,
+    "all_source_media_receipts_validated": true,
+    "response_rows": 223,
+    "response_rows_blank": true,
+    "source_labels_in_packet": false,
+    "event_and_site_ids_in_packet": false,
+    "validation_or_sealed_audit_used": false
+  },
+  "restricted_key": {
+    "path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/site-stratified-count-review-key-attempt-02/answer-key.json",
+    "sha256": "7e369657b0f1114ec644b802b9b4e15b50d9fb767a77883c3aa4babc9c374827",
+    "content_opened": false
+  },
+  "builder_receipt": {
+    "path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/site-stratified-count-review-attempt-02-summary.json",
+    "sha256": "1c4772bf178345e10109bfca40aaceaeb649ef9230b11437bab0094e3643fc27"
+  },
+  "builder_script_sha256": "b15457c26d91e03d1f57779a38096e974ae7aa193c892ed27b6c33f9344ab06d",
+  "review_scorer": "scripts/pretrained_reuse/score_snapshot_serengeti_site_stratified_count_review.py",
+  "review_scorer_sha256": "e5c666ddcecfb8ac00341f66ec432518f377670a25a69e18ae938f5faefd45b7",
+  "interpretation": "Purposive, source-count-bin-stratified fit-only label review. It is not a representative population label-error rate, model-quality result, validation set, or sealed audit. No training label is changed automatically.",
+  "attempt_01": {
+    "status": "INCOMPLETE_NETWORK_TIMEOUT_NOT_FOR_REVIEW",
+    "pages_written": 41,
+    "complete_manifest": false,
+    "restricted_key_created": false,
+    "partial_pages_preserved": true
+  },
+  "training_or_gpu_used": false,
+  "cloud_compute_used": false
+}
