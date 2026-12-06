@@ -4128,3 +4128,12 @@ NavigateKitchen improved on its own. Do not interpret the four heads as proven
 specialization. See the [data audit](docs/pretrained_reuse/R2_ROBOCASA_EXPANDED_DATA_QUALITY_AUDIT_20261207.md)
 and the input-hash-pinned external reconciliation at
 `C:\CodexArtifacts\pretrained-reuse-r2-local\robocasa-expanded-data-quality-audit-20261207-attempt-01\audit.json`.
+
+**2026-12-07 R2 AMI visibility stratification:** The existing development
+visibility review was regrouped using pinned meeting preflights. ES had 30/38
+clear intervals across two parent groups; TS had 23/57 across two, including
+32/34 `no_clear_person` rows. This narrows the visibility concern by source
+family but does not resolve ES validation power (two groups), AV alignment, or
+speaker-label gates. No rows were filtered and no fit was run. Keep AMI
+`REVIEW_NOT_ADMITTED`; see
+[`R2_AMI_VISIBILITY_BY_SOURCE_20261207.md`](docs/pretrained_reuse/R2_AMI_VISIBILITY_BY_SOURCE_20261207.md).

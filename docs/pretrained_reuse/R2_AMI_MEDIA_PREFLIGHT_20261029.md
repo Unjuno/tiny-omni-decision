@@ -93,6 +93,14 @@ lack the speaker. Preserve all 111 examples and their labels; do not filter on
 this review. This is development-only evidence; no SC/test or sealed-evaluation
 material was opened.
 
+**Source-stratified follow-up (2026-12-07):** The 42/111 pooled non-clear
+reviews are not representative of the ES-only subset. Existing labels give ES
+30/38 clear across two parent sets (78.9%), IS 16/16 across one, and TS 23/57
+across two (40.4%); TS accounts for 32/34 `no_clear_person` rows. This makes
+ES a better visibility candidate than the pooled percentage implies, but the
+two reviewed ES groups remain too few for a robust quality claim. No example
+was removed or selected. See the [stratified audit](R2_AMI_VISIBILITY_BY_SOURCE_20261207.md).
+
 ## Source and exact media inventory
 
 The source remains the official AMI mirror and its scenario-only split. The
