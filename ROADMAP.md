@@ -4300,3 +4300,8 @@ now reflects the verified video-ID partition, while ambiguous feature/media
 reuse and composite rights are `null` instead of allowed. Manifest validation
 returns `REVIEW` for the candidate and each component; no candidate catalog was
 changed.
+An upstream-rights check pinned VGGSound's official README and license: UnAV
+uses VGGSound-sourced YouTube videos, and VGGSound also reserves underlying
+video copyrights to original owners despite its dataset-level CC BY 4.0 terms.
+This confirms no blanket raw-media permission; UnAV remains unadmitted and no
+external data or share page was accessed.

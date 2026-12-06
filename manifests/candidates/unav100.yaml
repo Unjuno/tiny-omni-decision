@@ -39,6 +39,12 @@ notes:
   upstream_data_revision: UNKNOWN
   official_page_snapshot_date: "2026-12-07"
   prior_official_page_snapshot_date: "2026-10-11"
+  source_video_provenance: >-
+    The CVPR paper says UnAV-100 was collected from VGGSound categories by
+    downloading the corresponding original YouTube videos. VGGSound's official
+    page likewise states that copyright remains with each video's original
+    owner. Its dataset-level CC BY 4.0 statement is not treated as a blanket
+    media-reuse grant.
   official_page_describes: >-
     More than 10K untrimmed videos, more than 30K audio-visual events, 100
     categories, and event temporal boundaries. Raw-video CSV rows contain
@@ -46,11 +52,14 @@ notes:
   license_limitation: >-
     Official page states the dataset is CC BY 4.0 for commercial/research use,
     while also stating copyright remains with original video owners. The
-    Hugging Face mirror advertises CC BY-NC-SA 4.0 and is excluded. The official
-    page does not pin a data revision or enumerate rights per released
-    annotation/feature artifact. Keep composite use and original source media
-    at REVIEW until component scope and a rights-valid media/feature path are
-    confirmed.
+    paper identifies VGGSound as the source collection; its official page also
+    states CC BY 4.0 for the dataset while retaining video copyrights with
+    original owners. Neither dataset statement is per-record permission for
+    the source YouTube media. The Hugging Face UnAV mirror advertises
+    CC BY-NC-SA 4.0 and is excluded. The UnAV official page does not pin a data
+    revision or enumerate rights per released annotation/feature artifact.
+    Keep composite use and original source media at REVIEW until component
+    scope and a rights-valid media/feature path are confirmed.
   excluded_mirror:
     url: https://huggingface.co/datasets/ttgeng233/UnAV-100
     advertised_license: CC-BY-NC-SA-4.0

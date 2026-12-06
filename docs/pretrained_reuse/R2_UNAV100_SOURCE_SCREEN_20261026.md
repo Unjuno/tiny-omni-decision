@@ -151,6 +151,28 @@ The disposition remains `REVIEW / NOT ADMITTED`; this follow-up strengthens
 the data-quality case but does not resolve underlying-media rights or prove
 that a compact pretrained-reuse readout can achieve product-quality Decisions.
 
+### 2026-12-07 upstream video-rights lineage check
+
+The CVPR paper says UnAV-100 selected VGGSound categories, downloaded the
+corresponding original YouTube videos, and manually screened the resulting
+clips. The official VGGSound page and its pinned repository license both state
+CC BY 4.0 dataset terms and separately reserve copyright in videos to their
+original owners. This corroborates that the UnAV project-level CC BY notice
+does not by itself establish reuse permission for the underlying recordings.
+The repo license is MIT for code and is not applied to data. No VGGSound media,
+UnAV feature, annotation archive, or share-page content was accessed.
+
+Pinned upstream source files fetched in memory on 2026-12-07:
+
+| Source | Revision | Bytes | SHA-256 |
+|---|---|---:|---|
+| [VGGSound official README](https://github.com/hche11/VGGSound/blob/9bbc7491c054a203e53584c0065df336e1322bb7/README.md) | `9bbc7491c054a203e53584c0065df336e1322bb7` | 4,027 | `6EF91621DF8A492C09CD9B3E75DF34CDC4C04CF62C5A6F2DB2A469D1E977B62D` |
+| [VGGSound dataset terms](https://github.com/hche11/VGGSound/blob/9bbc7491c054a203e53584c0065df336e1322bb7/LICENCE.txt) | `9bbc7491c054a203e53584c0065df336e1322bb7` | 1,324 | `FD7E642425D19DF8687B6B30EB3198EA77B69D893F32FEC3782601A35A88266E` |
+
+The README and license were retrieved directly from the public Git repository;
+no Git clone, data archive, or video fetch occurred. The exact upstream YouTube
+asset reuse rights remain `UNKNOWN` and the candidate remains `REVIEW`.
+
 ### Candidate-manifest correction
 
 The prior candidate manifest overclaimed `media_redistribution_allowed: true`
