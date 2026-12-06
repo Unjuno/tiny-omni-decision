@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "audit_id": "muvs-train-metadata-quality-followup-20261206",
+  "dataset": "MUVS v1.0 train metadata",
+  "status": "TRAIN_METADATA_GROUP_SCREEN_NOT_ADMITTED",
+  "zenodo_record": "https://zenodo.org/records/20708683",
+  "publisher_page": "https://swperfi-project.github.io/Pages-dev/MuvsDataset-page/",
+  "declared_license": "CC-BY-4.0",
+  "license_scope_note": "Zenodo record covers the deposited archive; separately hosted GCS video rights and consent remain unverified",
+  "archive": {
+    "bytes": 9742259,
+    "md5": "8fd1d426e0b4308655ea71884d1b0c8e",
+    "sha256": "df25517793df22f9f57eef1f8f0ffba131d98b5958313110a5d9a7592820912b"
+  },
+  "prior_preflight_sha256": "e9de966855e6943d35bd6d55b9f83940a08caa981515935bf8d2c73273b58bcc",
+  "train_audit_output_sha256": "43e2947b30d359bd830bb45eadd647f1059d624974f515f63ab88411daf5ca4f",
+  "train": {
+    "events": 12,
+    "sensor_rows": 128193,
+    "labelled_fragments": 3208,
+    "candidate_set_mismatches": 0,
+    "candidate_count_distribution": {
+      "1": 27,
+      "2": 1063,
+      "3": 2118
+    },
+    "label_counts": {
+      "cam_1": 675,
+      "cam_2": 1684,
+      "cam_3": 849
+    },
+    "global_label_majority_fraction": 0.5249376558603491,
+    "venue_date_proxy_groups": 6,
+    "test_venue_date_proxy_groups": 3,
+    "overlap_proxy_groups": [
+      "naperville/20240608"
+    ],
+    "sensor_nonempty_rows": {
+      "Accelerometer_x": 128135,
+      "Accelerometer_y": 128135,
+      "Accelerometer_z": 128135,
+      "AmbientLight": 128135,
+      "Gyroscope_x": 128135,
+      "Gyroscope_y": 128135,
+      "Gyroscope_z": 128135,
+      "LOC_Latitude": 103355,
+      "LOC_Longitude": 103355,
+      "LOC_Speed": 103355,
+      "Magnetometer_x": 128135,
+      "Magnetometer_y": 128135,
+      "Magnetometer_z": 128135,
+      "Orientation_x": 103355,
+      "Orientation_y": 103355,
+      "Orientation_z": 103355,
+      "Pressure": 128135,
+      "Proximity": 128135
+    },
+    "test_csv_content_opened": false,
+    "test_event_filenames_read": true
+  },
+  "video": {
+    "publisher_estimated_bytes": 164900000000,
+    "downloaded_by_this_audit": false,
+    "opened_by_this_audit": false,
+    "rights_verified": false
+  },
+  "model_or_features_loaded": false,
+  "gpu_used": false,
+  "sealed_evaluation_accessed": false,
+  "fit_admitted": false
+}
