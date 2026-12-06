@@ -2841,6 +2841,14 @@ The current `pyproject.toml` ML extra targets the **legacy Gemma stack** (Torch 
 Latest read-only live snapshot (2026-11-22 19:24 JST):
 [`R0_LIVE_AUDIT_20261122_1924JST.md`](docs/pretrained_reuse/R0_LIVE_AUDIT_20261122_1924JST.md).
 
+**2026-12-07 04:34 JST R0 live refresh:** Remote `main` remains
+`09246d7b`; PR #15 remains Draft/Open and unmerged at `583853d6`. This branch
+is clean at `9ee614b2`. The RTX 3080 is occupied by the separate Orbitune A2
+training process (PID 4528; 95% utilization); no Tiny Omni GPU work was
+started. C: has 2.32 GiB free, just above the preserved 2 GiB reserve. The
+dirty OneDrive Teacher worktree and all running processes were left untouched.
+See [live audit](docs/pretrained_reuse/R0_LIVE_AUDIT_20261207_0434JST.md).
+
 - [x] Archive a machine-readable inventory of `main`, current independent branch/PR revisions, benchmark/data manifest hashes and experiment checkpoint hashes without modifying their bytes (`docs/pretrained_reuse/R0_INVENTORY.json`; 2026-10-10 snapshot).
 - [x] Reconcile the current remote PR head/base states and local worktree/process snapshot; preserve all independent branches and runs. Read-only contribution/dependency review for PRs #9–#14: `docs/pretrained_reuse/R0_OPEN_PR_REVIEW_20261011.md`. All remain open and unchanged; CI for PRs #13/#14 was not verifiable from the unauthenticated status lookup.
 - [x] Refresh the live PR/worktree/process/storage snapshot without modifying existing experiments (`docs/pretrained_reuse/R0_LIVE_RECHECK_20261028.md` and `.json`). The 2026-10-28 snapshot inventoried 28 PRs and 84 worktrees. A read-only follow-up on 2026-10-29 confirms PR #15 remains Draft/Open at the current branch head, 28 PRs (#9–#36) remain open, and 84 worktrees are present; see `docs/pretrained_reuse/R0_LIVE_AUDIT_20261029_1204JST.md` and `.json`. No experiment was interrupted or changed. This refresh does not close the open device/task-criteria gate below.
