@@ -65,6 +65,33 @@ that permission was absent or granted. The archive streams have not been
 opened, and human identifiers, faces, voices, or operator IDs have not been
 inspected.
 
+### Official preprocessing-code split audit
+
+The author's public code repository was inspected at commit
+`ed7c6b28e29fddbf2d40d0f935e5e8a868a5570d` (the repository labels its software
+MIT; this is not the dataset license). In
+[`workflow/split_data.py`](https://github.com/Sheagu/Haptile/blob/ed7c6b28e29fddbf2d40d0f935e5e8a868a5570d/workflow/split_data.py),
+`get_train_test_paths` shuffles trajectory paths with a seed and places all but
+the last trajectory in train and the last one in test. The task-level helper
+does not read or group by operator, person, session, or scene identity. The
+separate
+[`workflow/create_eval.py`](https://github.com/Sheagu/Haptile/blob/ed7c6b28e29fddbf2d40d0f935e5e8a868a5570d/workflow/create_eval.py)
+randomly moves a fixed number of trajectories from a directory after checking
+only that the directory has at least 100 entries. Neither inspected function
+establishes operator-held-out evaluation. Thus the paper's episode-level split
+prevents frames from one episode being separated, but its source code does not
+establish independence across the nine operators. Do not reuse its split as
+evidence of operator-generalization.
+
+At the pinned code revision, GitHub blob IDs are `e945359fcd4670e377ffca4b346d6ade121462be`
+for `workflow/split_data.py` and `e5105d364b96bd95855cc6dc95d82c43b0018da3`
+for `workflow/create_eval.py`.
+
+The code README also warns against committing private robot logs and raw
+participant data. This reinforces retaining the consent/privacy question as
+open; it does not establish whether the public dataset release itself is
+authorized for this project's use.
+
 The third-party Voxel51 conversion reports 1,699 episodes, 38 tasks, 664,045
 frames, and 6.32 GB. The publisher paper's 1,726 demonstrations differ by 27.
 The conversion is not a substitute for the pinned publisher inventory; exact

@@ -4088,3 +4088,11 @@ while C: had 2.56 GiB free. No archive or model was acquired. Even if admitted,
 it would not test audio or calibrated option-choice quality. See
 [`R2_HAPTILE_SOURCE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_HAPTILE_SOURCE_SCREEN_20261207.md)
 and the [pinned publisher tree](docs/pretrained_reuse/R2_HAPTILE_PINNED_TREE_20261207.json).
+
+**2026-12-07 HapTile split-code follow-up:** The pinned author code uses seeded
+random trajectory splits and does not group by operator/session; its separate
+evaluation helper samples trajectories without participant grouping. Treat the
+paper's episode-level split as temporal-leakage protection only, not an
+independent-operator test. The code repository also warns against committing
+raw participant records. No data or media were accessed. See the source-screen
+follow-up in [`R2_HAPTILE_SOURCE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_HAPTILE_SOURCE_SCREEN_20261207.md#official-preprocessing-code-split-audit).
