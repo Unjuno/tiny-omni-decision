@@ -42,6 +42,20 @@ study, not evidence for general multimodal Decision quality or for a video +
 sensor fusion benefit. Do not fit until group identities, a legal compact
 subset, participant-use scope, and a group-disjoint split are all verified.
 
+A follow-up join of publisher-listed confirmed interaction-window JSONs found
+100 catalog entries, six with zero-byte payloads, and 94 nonempty files. Two
+were byte-identical alternate-name copies, leaving 92 unique annotation sets.
+These yielded 1,418 repeated `open`/`close` windows but only 187 observed
+`(scene, index)` candidate groups; 55 labeled windows have zero recorded
+duration and three lack a part index. The gripper subset has 187 groups, still below the
+provisional 200-group screen. The six empty files and three unresolved
+identities prevent treating 187 as complete corpus coverage. See the
+[confirmed annotation audit](R2_HOI_CONFIRMED_INTERACTION_AUDIT_20261207.md)
+and its external hash-pinned report. Joining the 20 scene-joint JSON files
+matched 179 groups to typed articulation labels; eight remained unmatched, and
+the 190 typed metadata entries do not reconcile with the publisher's 381-part
+claim. No media or sensor payload was acquired.
+
 ## What this means for the proposed architecture
 
 Different output losses can encourage a shared representation to encode

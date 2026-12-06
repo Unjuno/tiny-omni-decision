@@ -4054,3 +4054,15 @@ seven groups. The source's published tasks do not establish a joint video +
 sensor inference requirement, so do not add branches or losses on this source
 yet. Continue metadata-first search for adequately grouped, human-verified
 targets; no fit or acquisition is admitted. [Data gates and implications](docs/pretrained_reuse/R2_DATA_FIRST_FOLLOWUP_20261207.md).
+
+**2026-12-07 R2 Hoi! confirmed-label audit:** Metadata-only review of the
+publisher's 100 confirmed annotation entries found six zero-byte files; 94
+nonempty files include two byte-identical alternate-name copies, leaving 92
+unique annotation sets. These contain 1,418 repeated open/close windows but
+only 187 observed scene/index groups. Fifty-five windows have zero duration,
+and three have no part index. Scene-joint metadata maps 179 groups to
+articulation types, leaving eight unmatched; its 190 entries do not reconcile
+with the publisher's 381-part claim. The observed gripper support is below the
+provisional 200-group screen; seven human demonstrators and unresolved object
+identity/participant-use scope keep this a non-admitted candidate. No media,
+sensor payload, GPU, or fit was used. [Audit report and hashes](docs/pretrained_reuse/R2_HOI_CONFIRMED_INTERACTION_AUDIT_20261207.md).
