@@ -4179,5 +4179,23 @@ the 2 GiB reserve while acquiring/extracting it. It remains unacquired and
 unadmitted. The public Box page reports item `2142285676361`, ETag `3`, and
 two versions; this is not an immutable content hash. Current free space is
 2,451,464,192 bytes, so acquiring the archive alone would go about 140 MiB
-below reserve. No split or model run was made. See
+below reserve. The pinned GetToastedBread labeler defines five replay-derived
+stages (`press`, `wait`, `pick`, `navigate`, `place`) across four documented
+subtasks; class balance and per-scene support remain unknown until archive
+audit. These privileged labels require instruction-only and progress-only
+controls. No split or model run was made. See
 [`R2_ROBOCASA365_ADDICECUBES_DATA_QUALITY_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_ADDICECUBES_DATA_QUALITY_20261207.md).
+
+**2026-12-07 R2 RoboCasa365 PrepareCoffee label-quality gate:** The pinned
+232,806,400-byte archive has SHA-256
+`d140b24618542291a2662269eb05ec2fc2919959ba3ea73fce51d1c867cdfd93`. After
+excluding scene groups found in 13 prior local archives, 60 groups remain;
+the deterministic seed-17 split has 48 train and 12 validation groups. All
+episodes repeat one instruction and one simulator-derived pick/place/execute/
+done sequence. A train-fit elapsed-time baseline reaches 80.99% validation
+Accuracy; an offline normalized-duration oracle reaches 90.30%. With only 12
+validation groups and no human correctness labels, this is shortcut evidence,
+not visual Decision quality. Do not train multi-output branches on this source.
+The audit preserves per-example probabilities and uses expected random-choice
+accuracy for the uniform baseline. See
+[`R2_ROBOCASA365_PREPARE_COFFEE_DATA_QUALITY_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_PREPARE_COFFEE_DATA_QUALITY_20261207.md).

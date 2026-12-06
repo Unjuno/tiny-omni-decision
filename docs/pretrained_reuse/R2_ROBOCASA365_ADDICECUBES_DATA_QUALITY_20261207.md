@@ -142,3 +142,27 @@ fields are preserved at
 `C:\CodexArtifacts\pretrained-reuse-r2-local\robocasa365-get-toasted-bread-source-screen-20261207-attempt-01\source-metadata.json`
 (SHA-256 `449b1a142b688bc1cdc6ac620c995099a325c4f2e30aeadca279c6c58b583778`).
 The archive hash remains `UNKNOWN_NOT_DOWNLOADED`.
+
+### Target semantics checked against the pinned labeler
+
+The pinned source includes `GetToastedBreadLabeler`, which expands its four
+documented subtasks into five frame-level stages: `press`, `wait`, `pick`,
+`navigate`, and `place`. Its stage boundaries are derived by replaying
+privileged simulator state, not by independent human judgment. This gives a
+more varied temporal target than AddIceCubes' constant task-name label, but
+does not prove the archive contains balanced, observable, or scene-independent
+examples. Exact per-episode support remains unknown until the archive is
+audited. A future train-only screen must compare task-instruction-only and
+normalized-progress-only baselines with video-only, proprioception-only, and
+joint readouts; otherwise the fixed task sequence can make apparent temporal
+accuracy misleading. Treat the generated stage label as a simulator behavior
+target, not a general-world correctness label.
+
+The labeler source at the same upstream commit is
+[`get_toasted_bread.py`](https://github.com/robocasa/robocasa/blob/8471065f52d088a0070d310c0d6ed599d099089e/robocasa/utils/subtask_labeling/toasting_bread/get_toasted_bread.py),
+SHA-256 `f0b68a83579e71496c1d227edeaa327d503f41079da20257150d6a874fbd903f`.
+Its observed stage vocabulary and source hash are recorded in the external
+`labeler-metadata.json` (SHA-256
+`3f97fbd698ae6c665e49a80091380931c4821b5d35a30f8073b93b8566c4dcfe`).
+No RoboCasa package, simulator assets, archive labels, or stage counts were
+loaded in this check.
