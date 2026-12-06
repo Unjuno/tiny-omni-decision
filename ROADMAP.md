@@ -4096,3 +4096,13 @@ paper's episode-level split as temporal-leakage protection only, not an
 independent-operator test. The code repository also warns against committing
 raw participant records. No data or media were accessed. See the source-screen
 follow-up in [`R2_HAPTILE_SOURCE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_HAPTILE_SOURCE_SCREEN_20261207.md#official-preprocessing-code-split-audit).
+
+**2026-12-07 R2 Touch in the Wild source screen:** The pinned publisher
+metadata declares MIT and lists 104 files totaling 576.34 GB. The source has
+visual-tactile demonstrations and possible action/state targets, but no audio
+or calibrated-choice labels; the public pages reviewed do not establish
+participant-consent scope or operator-held-out evaluation. A small metadata
+subset exists, but no payload was downloaded because those data-quality and
+rights gates remain open. Keep this as a potential sensor/video auxiliary
+study, not Decision evidence or a four-modality pass. See the [source screen](docs/pretrained_reuse/R2_TOUCH_IN_THE_WILD_SOURCE_SCREEN_20261207.md)
+and [pinned metadata](docs/pretrained_reuse/R2_TOUCH_IN_THE_WILD_PINNED_TREE_20261207.json).

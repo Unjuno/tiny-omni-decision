@@ -1,0 +1,636 @@
+{
+  "source": "binghaohuang-robot/touch_in_the_wild-dataset",
+  "revision": "b518ef66eb46c416a0e9970c9f35533bf99503b1",
+  "revision_last_modified": "2026-01-21T19:18:43Z",
+  "license": "mit",
+  "metadata_only": true,
+  "tree_entries": 177,
+  "file_count": 104,
+  "total_bytes": 576340523085,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 2461,
+      "git_oid": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+      "sha256_lfs": null
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2325,
+      "git_oid": "262e216688156758912c4d6f3b774398af4626c1",
+      "sha256_lfs": null
+    },
+    {
+      "path": "four_tasks/fluid_transfer/fluid_transfer.zarr.zip",
+      "size_bytes": 7537536420,
+      "git_oid": "bdef8cf58c8859734d5ad288726a3b022f101b99",
+      "sha256_lfs": "bcd1d1e47b93eccd99e179b2366501195829b7ce17d147ab815058ca07d8c777"
+    },
+    {
+      "path": "four_tasks/fluid_transfer/mp4/fluid_transfer_sess1/dataset_plan.pkl",
+      "size_bytes": 5726344,
+      "git_oid": "555efb9e6ce653dc6d78b02006f6b45dce29823e",
+      "sha256_lfs": "29158f4e13efa3f91e404ed0fe6977de623664a9c2202a3a074033560df70c52"
+    },
+    {
+      "path": "four_tasks/fluid_transfer/mp4/fluid_transfer_sess1/demos.zip",
+      "size_bytes": 11973556654,
+      "git_oid": "2664c6644d098af28705192f4bca788c43a7ef84",
+      "sha256_lfs": "20d217e8847c4d5b31911b86d9ffb2cc2e169e2c32605187d01b61af23f58b7f"
+    },
+    {
+      "path": "four_tasks/fluid_transfer/mp4/fluid_transfer_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 4520821,
+      "git_oid": "7dbe26b65c672281df81aee5ca68fa28bcd392b7",
+      "sha256_lfs": "84bfee7392db476ba7dcb8d9df38e1cc9288439ac965e037bf80ea8a59b78585"
+    },
+    {
+      "path": "four_tasks/fluid_transfer/mp4/fluid_transfer_sess2/dataset_plan.pkl",
+      "size_bytes": 10504392,
+      "git_oid": "050e2bf57262b63f084505e85936a18808118a5b",
+      "sha256_lfs": "e1457bd9061593073bde33ccb06d2b75ab63bca0265065ac9e27fa40cbd6258b"
+    },
+    {
+      "path": "four_tasks/fluid_transfer/mp4/fluid_transfer_sess2/demos.zip",
+      "size_bytes": 17663629086,
+      "git_oid": "cb9f05f7718a0f51542cdaf68d209e76ae75d9c6",
+      "sha256_lfs": "a88092a011b54a0b145b6245bad3db80bfb6c5f4866ab9f79b308dcf56561902"
+    },
+    {
+      "path": "four_tasks/fluid_transfer/mp4/fluid_transfer_sess2/tactile_dataset_plan.pkl",
+      "size_bytes": 7221625,
+      "git_oid": "09a4d7a7355fe5d4e318e89f57b54385b901d31d",
+      "sha256_lfs": "5928c40f3d63d166a82a00ab3828d6f9041862e57cb5953f3bfbaa6a7483b1a8"
+    },
+    {
+      "path": "four_tasks/pencil_insertion/mp4/pencil_insertion_sess1/dataset_plan.pkl",
+      "size_bytes": 5158981,
+      "git_oid": "c76683f719e085d766d272c71a43e6318dc38d10",
+      "sha256_lfs": "179ba1555276ff88c2c98cd53b6383e41fa45f431c245dcfd5e46fce806dae5f"
+    },
+    {
+      "path": "four_tasks/pencil_insertion/mp4/pencil_insertion_sess1/demos.zip",
+      "size_bytes": 8570297160,
+      "git_oid": "1235c56cfd8fe04679c61c5cc75f4f37d90091f0",
+      "sha256_lfs": "c0322c4b526aed498d46f056607feb710dfd69ed496b0883fe2cdb81cea58e12"
+    },
+    {
+      "path": "four_tasks/pencil_insertion/mp4/pencil_insertion_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 7198954,
+      "git_oid": "88eaf06fa0f8b4a0fd63c18836dcc7dab64d000e",
+      "sha256_lfs": "a903b7919bd2fec401bf031eca759b94243f5fe06d6d47e17355585db99d72bf"
+    },
+    {
+      "path": "four_tasks/pencil_insertion/mp4/pencil_insertion_sess2/dataset_plan.pkl",
+      "size_bytes": 4731558,
+      "git_oid": "748a321c2c2e35ac6f6d170e9c204c1988f06279",
+      "sha256_lfs": "1d9246af06d5240ba5f9c59f29522f020ca2205e4516d5e9fd58f48cd08155b0"
+    },
+    {
+      "path": "four_tasks/pencil_insertion/mp4/pencil_insertion_sess2/demos.zip",
+      "size_bytes": 8776553418,
+      "git_oid": "76d2c4b6fb1ba21164318130322ee5e81414283b",
+      "sha256_lfs": "3071689964162604437ed9e7f5e43800574fd740682d7e1359442d34d38e1b7e"
+    },
+    {
+      "path": "four_tasks/pencil_insertion/mp4/pencil_insertion_sess3/dataset_plan.pkl",
+      "size_bytes": 1109716,
+      "git_oid": "61cd25f00dbd35f2a7b4586cb0f76eb699e68fea",
+      "sha256_lfs": "95b2bf708072e048526b8d6e22c4897eacb7d9207785014c1e5faca86b822a19"
+    },
+    {
+      "path": "four_tasks/pencil_insertion/mp4/pencil_insertion_sess3/demos.zip",
+      "size_bytes": 2744696397,
+      "git_oid": "350a13ea5218cf8c1596b03f6e1a95bb8c53d38e",
+      "sha256_lfs": "a0869d18ddf0342ffcdbd8fef1777fcc130d0aebd5495d31ffeacd5718e69d80"
+    },
+    {
+      "path": "four_tasks/pencil_insertion/pencil_insertion.zarr.zip",
+      "size_bytes": 5087524184,
+      "git_oid": "b5e25f59349fde063b349f13b8bd6933294389e6",
+      "sha256_lfs": "11f5691174f795b52d4c6485fa3096a90fc66651465afcebe325c7df003e0976"
+    },
+    {
+      "path": "four_tasks/test_tube_collection/mp4/test_tube_collection_sess1/dataset_plan.pkl",
+      "size_bytes": 26727175,
+      "git_oid": "6c09d760eea533855c02d78b990f0d5bcb179e37",
+      "sha256_lfs": "2fc2ca71b68b078916ec769f6de8123ed3ddfddae0246d669f53bb57683c0573"
+    },
+    {
+      "path": "four_tasks/test_tube_collection/mp4/test_tube_collection_sess1/demos.zip",
+      "size_bytes": 49277531027,
+      "git_oid": "12ec60d9dd7851b44d5b3273bb60896fc1b51d0e",
+      "sha256_lfs": "935fc6809ed5cdb6078ec36928fdf7cd0cf4055f9374b0d20175d2d56bbefe62"
+    },
+    {
+      "path": "four_tasks/test_tube_collection/mp4/test_tube_collection_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 17935989,
+      "git_oid": "4b23604f62354201fbc7c99d41313edcd7e4fa99",
+      "sha256_lfs": "3b297110f501843f460cadcc967a9f208997bcfa3df366dd29d3186921459b60"
+    },
+    {
+      "path": "four_tasks/test_tube_collection/test_tube_collection.zarr.zip",
+      "size_bytes": 13483991828,
+      "git_oid": "f5d32db360f9ef70a83006b6bcfc87289d0dffe0",
+      "sha256_lfs": "107f5cb8fdd27b6b0a73dce6808c22edaaae3f0b56ed6832219a1d1d15e055e0"
+    },
+    {
+      "path": "four_tasks/whiteboard_erasing/mp4/whiteboard_erasing_sess1/dataset_plan.pkl",
+      "size_bytes": 4706979,
+      "git_oid": "ff0b531b88f56083686153f064fbf741d9733d90",
+      "sha256_lfs": "37588c54389e60c0fad348eb6529924599786d48ea4435a2048d59e20ef4c2f2"
+    },
+    {
+      "path": "four_tasks/whiteboard_erasing/mp4/whiteboard_erasing_sess1/demos.zip",
+      "size_bytes": 11327772433,
+      "git_oid": "134daefe1465225d43f7df06b50b3dd47cba375d",
+      "sha256_lfs": "5168b8315bd56ca9f893d3dab78d7d10bfa75eb5704bc3d248119b3aa98b3a83"
+    },
+    {
+      "path": "four_tasks/whiteboard_erasing/mp4/whiteboard_erasing_sess2/dataset_plan.pkl",
+      "size_bytes": 786195,
+      "git_oid": "cf4a1f3db15945e8ce6fa273b159eed959abf12c",
+      "sha256_lfs": "ee3f71bc4c237df02acddae705b52fcac22aa369fa5c2a2e205af7fb864937db"
+    },
+    {
+      "path": "four_tasks/whiteboard_erasing/mp4/whiteboard_erasing_sess2/demos.zip",
+      "size_bytes": 2164246660,
+      "git_oid": "0ddaf7792f322fb929f161537ba70c990f9a2eda",
+      "sha256_lfs": "bdf3366291b32ffd25741b88630954364bd0b42b0a9510235abb9e492cec08d2"
+    },
+    {
+      "path": "four_tasks/whiteboard_erasing/mp4/whiteboard_erasing_sess3/dataset_plan.pkl",
+      "size_bytes": 2866492,
+      "git_oid": "24711f0bfd238cebaad5ffa84c4bfc6aa002142b",
+      "sha256_lfs": "823646829bfd601a532048a54df6949b2cdfe1b405369ff1d5a950c4074702bd"
+    },
+    {
+      "path": "four_tasks/whiteboard_erasing/mp4/whiteboard_erasing_sess3/demos.zip",
+      "size_bytes": 6733953454,
+      "git_oid": "2d036177fe251fc71945745c50423749639e7ca1",
+      "sha256_lfs": "310754cd259c8578bc79890acdfedfaf09f992769b92164f7a7fddfefb4f8ddb"
+    },
+    {
+      "path": "four_tasks/whiteboard_erasing/whiteboard_erasing.zarr.zip",
+      "size_bytes": 3427759150,
+      "git_oid": "0b0f0308dabbd51e5d078719343a90df059c92f7",
+      "sha256_lfs": "0aca215b466d77e33d8bd1c9752504b8606ee2b7a7711cf5ff9e46456b255ae1"
+    },
+    {
+      "path": "in_the_wild_data/campus/dataset.zarr.zip",
+      "size_bytes": 630002181,
+      "git_oid": "411cfe9e0148c56705764d4b261804754566a2e6",
+      "sha256_lfs": "dde7102f834519528527b8ad71d6c74cb2bcdbc34c0a6a6ab8d9bb724a24aac2"
+    },
+    {
+      "path": "in_the_wild_data/campus/mp4/campus_sess1/dataset_plan.pkl",
+      "size_bytes": 540118,
+      "git_oid": "790a269e0b5f408ce56a7a0629486f70a782e581",
+      "sha256_lfs": "c362480a7c0f52a2ae77b578f002cc559fd40f49997faca6b6dd12d79cfbcace"
+    },
+    {
+      "path": "in_the_wild_data/campus/mp4/campus_sess1/demos.zip",
+      "size_bytes": 1646664467,
+      "git_oid": "c7f3ab1250db05b2e8a08d6ecc132804b6f8199b",
+      "sha256_lfs": "0668ac108008dde84245b583017b390395b488b40100a8fc4d5006e071732fc6"
+    },
+    {
+      "path": "in_the_wild_data/campus/mp4/campus_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 540118,
+      "git_oid": "790a269e0b5f408ce56a7a0629486f70a782e581",
+      "sha256_lfs": "c362480a7c0f52a2ae77b578f002cc559fd40f49997faca6b6dd12d79cfbcace"
+    },
+    {
+      "path": "in_the_wild_data/campus/mp4/campus_sess2/dataset_plan.pkl",
+      "size_bytes": 120760,
+      "git_oid": "4a2c29faff1eda66c867fe865520ababd2628c1b",
+      "sha256_lfs": "785010d35147ae8999acb6ee9c59073c79a5a36b575cc0d885ee0e7690aa3387"
+    },
+    {
+      "path": "in_the_wild_data/campus/mp4/campus_sess2/demos.zip",
+      "size_bytes": 364429340,
+      "git_oid": "ad46ed16777189dd3a682e9406023a03dcfe5917",
+      "sha256_lfs": "42d58aecdef09c7af84b83937a954fcbfa414188f30271b1406968fb3b12962e"
+    },
+    {
+      "path": "in_the_wild_data/campus/mp4/campus_sess2/tactile_dataset_plan.pkl",
+      "size_bytes": 120760,
+      "git_oid": "4a2c29faff1eda66c867fe865520ababd2628c1b",
+      "sha256_lfs": "785010d35147ae8999acb6ee9c59073c79a5a36b575cc0d885ee0e7690aa3387"
+    },
+    {
+      "path": "in_the_wild_data/chipotle/dataset.zarr.zip",
+      "size_bytes": 136353089,
+      "git_oid": "f756b4a5b1cf758163d6d1e618a50e3165d566c1",
+      "sha256_lfs": "46a323f9565471cba6c878194097fe5c47670eb26640666994f4714be44d9b31"
+    },
+    {
+      "path": "in_the_wild_data/chipotle/mp4/chipotle_sess1/dataset_plan.pkl",
+      "size_bytes": 169747,
+      "git_oid": "da8b888f332a81f33a96f62b9ea8263b938927fd",
+      "sha256_lfs": "11bed1581d659e646d2bfff18796b82fc3135599f18f6d3643b4f429cdc6300e"
+    },
+    {
+      "path": "in_the_wild_data/chipotle/mp4/chipotle_sess1/demos.zip",
+      "size_bytes": 584605696,
+      "git_oid": "b06c59129a14eab121f3216d2a9ff9eb7cb27059",
+      "sha256_lfs": "3b04b7bb507e159e7e588300fc5d923bbeb196ac6f948f7e715efb0d74f8143f"
+    },
+    {
+      "path": "in_the_wild_data/chipotle/mp4/chipotle_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 169747,
+      "git_oid": "da8b888f332a81f33a96f62b9ea8263b938927fd",
+      "sha256_lfs": "11bed1581d659e646d2bfff18796b82fc3135599f18f6d3643b4f429cdc6300e"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/dataset.zarr.zip",
+      "size_bytes": 1596308218,
+      "git_oid": "084e9e692bd4d464a1a20d437a812141700fca44",
+      "sha256_lfs": "c59cdafbb42d8d0c8b95981d66d5f28f900458e23da23e4120b0b1cbd52f9c06"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess1/dataset_plan.pkl",
+      "size_bytes": 644135,
+      "git_oid": "e51c78992bfc823a68421a58be4ced2724b6dea3",
+      "sha256_lfs": "ae7b88092501c12176da18d4931a81a4a901833256f4a6e19e7a33e9b694d3f3"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess1/demos.zip",
+      "size_bytes": 2679677602,
+      "git_oid": "4011e2fc1d587b9cd01e34b52d3da924b357c5b4",
+      "sha256_lfs": "6ed75c2a48f7ef9042cfa87d65b7cb6da29f5446e4971bbdd583540dac47acd4"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 644135,
+      "git_oid": "e51c78992bfc823a68421a58be4ced2724b6dea3",
+      "sha256_lfs": "ae7b88092501c12176da18d4931a81a4a901833256f4a6e19e7a33e9b694d3f3"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess2/dataset_plan.pkl",
+      "size_bytes": 711385,
+      "git_oid": "2124d68a1f799fb7d71901cdca31c3a39249fb63",
+      "sha256_lfs": "5d57d4565a049f14aa7d70d3a215e86160aaa220adb9b8e6af5653ec3283c3db"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess2/demos.zip",
+      "size_bytes": 3020033292,
+      "git_oid": "e577ebc3ceaff75a21d9625f58902db99b96098b",
+      "sha256_lfs": "8e78d417290a2811f7d6446af94227e5e3f38349c8f07b28953c26b3f29ba95b"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess2/tactile_dataset_plan.pkl",
+      "size_bytes": 711385,
+      "git_oid": "2124d68a1f799fb7d71901cdca31c3a39249fb63",
+      "sha256_lfs": "5d57d4565a049f14aa7d70d3a215e86160aaa220adb9b8e6af5653ec3283c3db"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess3/dataset_plan.pkl",
+      "size_bytes": 278539,
+      "git_oid": "42c9a99cdfce17d78e0230dd1e7230c6544ff502",
+      "sha256_lfs": "bb510fae491f3f5986c6062e137e83c7d53d72360a1eeb19dfbf7a0b7e5e8e93"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess3/demos.zip",
+      "size_bytes": 1072253759,
+      "git_oid": "44be917190f174a5a32bcb12331a538d167deb4a",
+      "sha256_lfs": "8942e4543e9857e7bbfc9ee6cd3adcc534fd68efbdb679f000ba5c570300c184"
+    },
+    {
+      "path": "in_the_wild_data/hardware_store/mp4/hardware_store_sess3/tactile_dataset_plan.pkl",
+      "size_bytes": 278539,
+      "git_oid": "42c9a99cdfce17d78e0230dd1e7230c6544ff502",
+      "sha256_lfs": "bb510fae491f3f5986c6062e137e83c7d53d72360a1eeb19dfbf7a0b7e5e8e93"
+    },
+    {
+      "path": "in_the_wild_data/kitchen/dataset.zarr.zip",
+      "size_bytes": 279632891,
+      "git_oid": "e19b56edc8926c065976e6f50605314a698cbb92",
+      "sha256_lfs": "4b9840d25ccd7949591b42c0f4f9c04e5828ffe69f15a43011af32d2599c3c14"
+    },
+    {
+      "path": "in_the_wild_data/kitchen/mp4/kitchen_sess1/dataset_plan.pkl",
+      "size_bytes": 442244,
+      "git_oid": "b75353655b662e26e2800a55b0ef790021540566",
+      "sha256_lfs": "97f072eb23261b1910365b90dda100efd6122d205efb870d084efeeba0ea0d95"
+    },
+    {
+      "path": "in_the_wild_data/kitchen/mp4/kitchen_sess1/demos.zip",
+      "size_bytes": 1147281683,
+      "git_oid": "9bcb854be9c0f7dda7f080bdda28494d9c52ee4d",
+      "sha256_lfs": "d5829df61332a947118acd51cdfb261a8c7559865069636fde1d6dcf7b3b6e9c"
+    },
+    {
+      "path": "in_the_wild_data/kitchen/mp4/kitchen_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 442244,
+      "git_oid": "b75353655b662e26e2800a55b0ef790021540566",
+      "sha256_lfs": "97f072eb23261b1910365b90dda100efd6122d205efb870d084efeeba0ea0d95"
+    },
+    {
+      "path": "in_the_wild_data/lawn/dataset.zarr.zip",
+      "size_bytes": 124048004,
+      "git_oid": "6e1ca5c6e6d0069468d034061dd7d10a9fee676c",
+      "sha256_lfs": "163af96e5a5185b9192995cd9c25d7d1e56fa62c683863f7bea6ab2c5f2080fc"
+    },
+    {
+      "path": "in_the_wild_data/lawn/mp4/lawn_sess1/dataset_plan.pkl",
+      "size_bytes": 131377,
+      "git_oid": "db5009bb499da02eaa76fd4d89524ceb078c5110",
+      "sha256_lfs": "02c0b73ace32b1aedb93b0d143d7d27041ece4ffe5b7fdf70ec6f8baa29e2031"
+    },
+    {
+      "path": "in_the_wild_data/lawn/mp4/lawn_sess1/demos.zip",
+      "size_bytes": 625277004,
+      "git_oid": "70dba0135ee27d887e2294a942be2fd7399c2c7e",
+      "sha256_lfs": "1efcea298ceddff4170bbb688b46be51b174fa88ef3868720c6b95d3c4587b94"
+    },
+    {
+      "path": "in_the_wild_data/lawn/mp4/lawn_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 131377,
+      "git_oid": "db5009bb499da02eaa76fd4d89524ceb078c5110",
+      "sha256_lfs": "02c0b73ace32b1aedb93b0d143d7d27041ece4ffe5b7fdf70ec6f8baa29e2031"
+    },
+    {
+      "path": "in_the_wild_data/library/dataset.zarr.zip",
+      "size_bytes": 264121546,
+      "git_oid": "4cbc2d4e0ee3a0cd22fa175166482338ba2a7509",
+      "sha256_lfs": "9ad5f7b5a7e3898033a25899114ad32d029668b8ee29daed944b84ca087c82a2"
+    },
+    {
+      "path": "in_the_wild_data/library/mp4/library_sess1/dataset_plan.pkl",
+      "size_bytes": 365740,
+      "git_oid": "80bec9f4553ab8361e77b0a462b01181fa2e2381",
+      "sha256_lfs": "74a8bc2f4d173e874491759f0cb396369da57aa17a845e45145b8ffe91c9e0e2"
+    },
+    {
+      "path": "in_the_wild_data/library/mp4/library_sess1/demos.zip",
+      "size_bytes": 1071978333,
+      "git_oid": "114c67d86ce07f545bfe71c9a48a8262c3fb6ec0",
+      "sha256_lfs": "34c06222688b4d170c3cd034d453897028dcb7596583805dd4a0bbdf964620f0"
+    },
+    {
+      "path": "in_the_wild_data/library/mp4/library_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 365740,
+      "git_oid": "80bec9f4553ab8361e77b0a462b01181fa2e2381",
+      "sha256_lfs": "74a8bc2f4d173e874491759f0cb396369da57aa17a845e45145b8ffe91c9e0e2"
+    },
+    {
+      "path": "in_the_wild_data/lounge/dataset.zarr.zip",
+      "size_bytes": 208167831,
+      "git_oid": "abe64f9c61802025c36b9357f48d2b4d19f2e526",
+      "sha256_lfs": "fcb8e075a7be0eba8772ced89a4bd9269bfc3e90497a187ac1c0969f86c8de1c"
+    },
+    {
+      "path": "in_the_wild_data/lounge/mp4/lounge_sess1/dataset_plan.pkl",
+      "size_bytes": 313579,
+      "git_oid": "c42fea16923d66309a6227c1ce5718c8baaf6090",
+      "sha256_lfs": "daf037a469edbdbfc26973071891e9e3648f67bd6d44a6afb729ad746a824829"
+    },
+    {
+      "path": "in_the_wild_data/lounge/mp4/lounge_sess1/demos.zip",
+      "size_bytes": 987675075,
+      "git_oid": "bc12f93379b0b412c8e8fc252663f44e833a65a7",
+      "sha256_lfs": "7e23ec135d88a1a97e87b179b349aec069abd6cbebf890d6d593a0fe67561c92"
+    },
+    {
+      "path": "in_the_wild_data/lounge/mp4/lounge_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 313579,
+      "git_oid": "c42fea16923d66309a6227c1ce5718c8baaf6090",
+      "sha256_lfs": "daf037a469edbdbfc26973071891e9e3648f67bd6d44a6afb729ad746a824829"
+    },
+    {
+      "path": "in_the_wild_data/makerspace/dataset.zarr.zip",
+      "size_bytes": 2787735296,
+      "git_oid": "428f7234d9869a8d8d694503198f7f56357c0610",
+      "sha256_lfs": "70d7527b527c8cd87734402a8616d6fca565c4bf1102fcbc2f05456ae72fdc6a"
+    },
+    {
+      "path": "in_the_wild_data/makerspace/mp4/makerspace_sess1/dataset_plan.pkl",
+      "size_bytes": 1666460,
+      "git_oid": "4151833d476eaa762f916f43e2d5caecd3d6166b",
+      "sha256_lfs": "21ab2bd3b4079bf91163099d77583d593c811366b42773453b8555bec45cff02"
+    },
+    {
+      "path": "in_the_wild_data/makerspace/mp4/makerspace_sess1/demos.zip",
+      "size_bytes": 5150941100,
+      "git_oid": "62905f02f39dbc27f76c8a00d93c33637d8d0afa",
+      "sha256_lfs": "7a0e48679d29acf93493d398a24b6c09873ba7db6acd1dbe0583fae5c6dd5cdb"
+    },
+    {
+      "path": "in_the_wild_data/makerspace/mp4/makerspace_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 1666460,
+      "git_oid": "4151833d476eaa762f916f43e2d5caecd3d6166b",
+      "sha256_lfs": "21ab2bd3b4079bf91163099d77583d593c811366b42773453b8555bec45cff02"
+    },
+    {
+      "path": "in_the_wild_data/makerspace/mp4/makerspace_sess2/dataset_plan.pkl",
+      "size_bytes": 1526373,
+      "git_oid": "57f5e05c6c51f54460fc64728f97c15c4d1e07ee",
+      "sha256_lfs": "a9c5c9c2ddf4302a4166324522cf945c5421dac1efbfc40a9f83d11e7595cdf3"
+    },
+    {
+      "path": "in_the_wild_data/makerspace/mp4/makerspace_sess2/demos.zip",
+      "size_bytes": 4718164453,
+      "git_oid": "d8deb24d911442db07d0a933b3bcbf077ae4b008",
+      "sha256_lfs": "a18b3cd5df3295f788b3eb38243543637ac1c3046ae5fe15d5d119c46577097c"
+    },
+    {
+      "path": "in_the_wild_data/makerspace/mp4/makerspace_sess2/tactile_dataset_plan.pkl",
+      "size_bytes": 1526373,
+      "git_oid": "57f5e05c6c51f54460fc64728f97c15c4d1e07ee",
+      "sha256_lfs": "a9c5c9c2ddf4302a4166324522cf945c5421dac1efbfc40a9f83d11e7595cdf3"
+    },
+    {
+      "path": "in_the_wild_data/starbucks/dataset.zarr.zip",
+      "size_bytes": 347081289,
+      "git_oid": "a799ec8aa05f1af774cf1df8ab42f950e6d756ec",
+      "sha256_lfs": "d3960e835886282852748945f7a4477c7351192453512896a1faa3a6a1b6aa0b"
+    },
+    {
+      "path": "in_the_wild_data/starbucks/mp4/starbucks_sess1/dataset_plan.pkl",
+      "size_bytes": 475650,
+      "git_oid": "62b2f62465cbe281f538891c52111a7d94a0a9b4",
+      "sha256_lfs": "454ea22c2db1b1d251ee3798d8a90815cbe5d884a827b43889adcc81964f178f"
+    },
+    {
+      "path": "in_the_wild_data/starbucks/mp4/starbucks_sess1/demos.zip",
+      "size_bytes": 1814055977,
+      "git_oid": "79b3ffbd4ec88e199fe6f0c7a8996bd182d2ebd7",
+      "sha256_lfs": "76c1551b1f75397d8ee0eb0e94c89c6eb36e0797df5d43f649257c4970eb5411"
+    },
+    {
+      "path": "in_the_wild_data/starbucks/mp4/starbucks_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 475650,
+      "git_oid": "62b2f62465cbe281f538891c52111a7d94a0a9b4",
+      "sha256_lfs": "454ea22c2db1b1d251ee3798d8a90815cbe5d884a827b43889adcc81964f178f"
+    },
+    {
+      "path": "indoor_data/hex_key_insertion/hex_key_insertion.zarr.zip",
+      "size_bytes": 6860781924,
+      "git_oid": "ff61ec05cf75de8a10e50b387b9e0479e2e24a1d",
+      "sha256_lfs": "d018bad3ee677a2ac7599b53612cddde1ef491586f974179b350a5ff2e8d4683"
+    },
+    {
+      "path": "indoor_data/hex_key_insertion/mp4/hex_key_insertion_sess1/dataset_plan.pkl",
+      "size_bytes": 14936389,
+      "git_oid": "4309f1c40f5599fc4394a2d41644fa2bea4226f6",
+      "sha256_lfs": "ccb1249e9928b6e62e79a94676d37cf62ae21b0eef14c9fc2f843679c650af3c"
+    },
+    {
+      "path": "indoor_data/hex_key_insertion/mp4/hex_key_insertion_sess1/demos.zip",
+      "size_bytes": 24154429320,
+      "git_oid": "40090e6f8f3cd85f1c7222a90e0b99d654a45375",
+      "sha256_lfs": "67b82ce47af1bd7469c5ef468fdf596ea652343c55e28682d43a0afcec2f43a8"
+    },
+    {
+      "path": "indoor_data/hex_key_insertion/mp4/hex_key_insertion_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 9428830,
+      "git_oid": "62cc1c843e721bb60bc3642acc8290750693d91a",
+      "sha256_lfs": "d0839d003dba865914a6ef36743f0a126e5ccbed8e81c8b73cb5ed9b0e7cdb72"
+    },
+    {
+      "path": "indoor_data/moving_cup/moving_cup.zarr.zip",
+      "size_bytes": 1163947722,
+      "git_oid": "fcfd85b1ec686aa82fc68f122780f654a7767bdf",
+      "sha256_lfs": "867b825632a92ef9229a2dbd2bc2716007125fb4b2c640f1f8451c8d7c143ee4"
+    },
+    {
+      "path": "indoor_data/moving_cup/mp4/moving_cup_sess1/dataset_plan.pkl",
+      "size_bytes": 2751877,
+      "git_oid": "50e9bbd64edc4fcda200dfcaa471669fc620d089",
+      "sha256_lfs": "4a2457045bbb546a5bad53352f975575e7cbe628812799c574a0738b5de5fbdd"
+    },
+    {
+      "path": "indoor_data/moving_cup/mp4/moving_cup_sess1/demos.zip",
+      "size_bytes": 3900110002,
+      "git_oid": "ce09e2e25393e0d404fb81c0fcd78e915f120c95",
+      "sha256_lfs": "d0e6fe9c9db44ce0a7349048885965a7c0d97e9cdcabc7fa55b3e2f955dc73ac"
+    },
+    {
+      "path": "indoor_data/moving_cup/mp4/moving_cup_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 1656844,
+      "git_oid": "b61183144d3ae635caa147074e3aaa33028e9392",
+      "sha256_lfs": "f7cc3ca58ae72a436797d3a91fab0c6af618740f6e3a9357789be590da93eb25"
+    },
+    {
+      "path": "indoor_data/moving_tape/moving_tape.zarr.zip",
+      "size_bytes": 2182928636,
+      "git_oid": "3ec4a68278dcb8ec3fd8ed7c5771c9ad4698e6e7",
+      "sha256_lfs": "53a2b21b3463f023efc58466b800e073b25c129285f81a7eb4f16397d0dbae3e"
+    },
+    {
+      "path": "indoor_data/moving_tape/mp4/moving_tape_sess1/dataset_plan.pkl",
+      "size_bytes": 5052868,
+      "git_oid": "7ea1170f9702eec45897c9345bcd4d505f7e72f8",
+      "sha256_lfs": "51af5d6eb9934718f526a359e0f3de6e5107f6bac0e317a987535387955e9d81"
+    },
+    {
+      "path": "indoor_data/moving_tape/mp4/moving_tape_sess1/demos.zip",
+      "size_bytes": 7265973528,
+      "git_oid": "88853611440f3bf74736488cee8d8abf9aaa99af",
+      "sha256_lfs": "6bf57ae6388d0596474ab03ff65be0774d5728058d63a1b2ee5db2025e79172b"
+    },
+    {
+      "path": "indoor_data/moving_tape/mp4/moving_tape_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 3274249,
+      "git_oid": "b9948cd8f247e60b2f87a42613cf65d481175565",
+      "sha256_lfs": "daadbb8afed200182ded9e69a8d72b7437a8ce6336a3f4b22e91313435d56472"
+    },
+    {
+      "path": "indoor_data/peg_insertion/mp4/peg_insertion_sess1/dataset_plan.pkl",
+      "size_bytes": 7985414,
+      "git_oid": "8f4ec9319a022467d8a21453294c68752b566748",
+      "sha256_lfs": "f571afce19ab024b00c8f11b1f0c76642aea45d827fd92297e1a184ca63f1284"
+    },
+    {
+      "path": "indoor_data/peg_insertion/mp4/peg_insertion_sess1/demos.zip",
+      "size_bytes": 13035337640,
+      "git_oid": "479c95b16439c346e524e5eb1d9dccce9ec03256",
+      "sha256_lfs": "65265e98ac399b123146a2898dc0799cc5296b58b467235f2f7493e0668832a7"
+    },
+    {
+      "path": "indoor_data/peg_insertion/mp4/peg_insertion_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 10340005,
+      "git_oid": "763d3f5d4b016bd120c8502fa20d0f0cec98748e",
+      "sha256_lfs": "5a2e0d3e0ef6fe5b8fd5589b790719738540c801f9d7a54a9352cd0f7db79e91"
+    },
+    {
+      "path": "indoor_data/peg_insertion/peg_insertion.zarr.zip",
+      "size_bytes": 6199243917,
+      "git_oid": "643f97dc18a90b6aeddf9b3d5db87ac064e33afe",
+      "sha256_lfs": "a8640bd3aaf2aa56dbf5cc7090a7221e2197d3bbd1207abf8a5cb4d9473c947e"
+    },
+    {
+      "path": "indoor_data/tossing/mp4/tossing_sess1/dataset_plan.pkl",
+      "size_bytes": 2055400,
+      "git_oid": "1b919440c0e22ec4ec76629590e962199d229f3e",
+      "sha256_lfs": "20d8baf1d6dd3aeedc3ba46c00a0845d3f32f6963afc747564b6cdfebc07566b"
+    },
+    {
+      "path": "indoor_data/tossing/mp4/tossing_sess1/demos.zip",
+      "size_bytes": 41484641424,
+      "git_oid": "41eca0cd38ecfe2c152fede9f9284d0b31f0d011",
+      "sha256_lfs": "82817914b4a25c69f8a049c50dbca69e0a5cb17f90a8e41ba9d702e847adf891"
+    },
+    {
+      "path": "indoor_data/tossing/mp4/tossing_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 3060690,
+      "git_oid": "8cb960e7d4874dbd1beedd43e47aa0666a8d2b05",
+      "sha256_lfs": "28f38bafb94f53d23cd6b61184c4e0bdecbabe1cd599e567fa3a24a14136d168"
+    },
+    {
+      "path": "indoor_data/tossing/tossing.zarr.zip",
+      "size_bytes": 901929810,
+      "git_oid": "2a30de540eaa2156a099c27ab14c5c18a80b1ddf",
+      "sha256_lfs": "1a56a000fad08d17a8222133c9bf07edf24e0b612ec274e6a777eef5defc8e85"
+    },
+    {
+      "path": "indoor_data/whiteboard_erasing/mp4/whiteboard_erasing_sess1/dataset_plan.pkl",
+      "size_bytes": 13276098,
+      "git_oid": "aa7c5459540a2274934de756ee3b7b45a549a2e6",
+      "sha256_lfs": "ce19695861636cd97ea96ff4aedd29e28c480dde2f15d541456335dac9bd23f5"
+    },
+    {
+      "path": "indoor_data/whiteboard_erasing/mp4/whiteboard_erasing_sess1/demos.zip",
+      "size_bytes": 48882396711,
+      "git_oid": "c312c1a8040c49f68ed9b25f449a93d1ee38811d",
+      "sha256_lfs": "e7097481f9afe8891d887e511476b26b0feb60533086336601dd07767aa72b9b"
+    },
+    {
+      "path": "indoor_data/whiteboard_erasing/whiteboard_erasing.zarr.zip",
+      "size_bytes": 5679743190,
+      "git_oid": "d47c34e459ab99703c5bce75353202ffeb16c63c",
+      "sha256_lfs": "4855ff56ecdb027b13b209dd3e8b8f0fe798f92deeec84a88fa49c8de3c9df3e"
+    },
+    {
+      "path": "indoor_data/writing/mp4/writing_sess1/dataset_plan.pkl",
+      "size_bytes": 33705498,
+      "git_oid": "b530ef711fd7f77b247ff29ea2ca33733846e1be",
+      "sha256_lfs": "73489b29ad8669c56f29c9e2fe6f30ad89e168fedb02e251c651ec188b019737"
+    },
+    {
+      "path": "indoor_data/writing/mp4/writing_sess1/demos.zip",
+      "size_bytes": 134750135342,
+      "git_oid": "67b2ace97fc46ad9e220a686c24ee7db84b5c4c1",
+      "sha256_lfs": "3e1f0422c6e7a03a849c4acc80683db9ca08f74264d230bbd9818c0add60ba4e"
+    },
+    {
+      "path": "indoor_data/writing/mp4/writing_sess1/tactile_dataset_plan.pkl",
+      "size_bytes": 20699515,
+      "git_oid": "c1006b76191dcea399f7876eea29a4dee6ee6bd8",
+      "sha256_lfs": "4834cdf8499c122795d880bff1417ab0e362f422fbe72f5798685771ba0402d4"
+    },
+    {
+      "path": "indoor_data/writing/writing.zarr.zip",
+      "size_bytes": 11248263433,
+      "git_oid": "297ace1e4a0c3d2c33ec6ccd2e4436c12950518d",
+      "sha256_lfs": "e2795efd2f24306db152ca7fe7a2bc9d2fc7b811f918dda72e1e56f9e646743f"
+    },
+    {
+      "path": "pretrain_data/pretrain.zarr.zip",
+      "size_bytes": 88362928591,
+      "git_oid": "f44e2e65b0b4a1c9a0ec20fe268008879dce0304",
+      "sha256_lfs": "536f2a70bff2e4a81fa79dee9ee1ce67ab6f8fd1af5cc5e623ca5f27960fb09c"
+    }
+  ]
+}
