@@ -40,6 +40,23 @@ The metadata listing is preserved externally at
 (SHA-256
 `7d3568021dc05864f273d75b7cac6f5e43a7ed3449e68cf43cdee4579f13e967`).
 
+The exact official `dataset_info.json` and `features.json` were also fetched
+without fetching a media shard (SHA-256
+`58646aa75fd054a0d8670edd676620267adb32550dc228545d70a3418abb1834` and
+`4c556e2e38e179e41089e07cf54273b1540d67d3c78a420898370329813c9a25`,
+respectively). The pinned debug release has 31 shards totaling 100 episodes;
+three shards contain only one episode each. Critically, its declared
+`episode_metadata` schema exposes only `file_path` and
+`recording_folderpath`. It does not expose the raw source's scene, building,
+collector, or nullable success fields. The step schema exposes observations,
+instructions, actions, and reward, but reward is not established here as an
+independent episode-success label. Therefore the two small metadata files
+cannot establish the required group-held-out split or target support. A future
+bounded audit would first need to parse episode paths and join them to the
+official per-episode source metadata, then verify the join, missingness,
+success balance, scene/building/collector overlap, and privacy before fitting.
+Those payload records have not been fetched or inspected.
+
 At the local disk check recorded 2026-12-07, C: had 2,205,417,472 bytes free.
 Acquiring the entire 100-episode debug subset would leave 12,802,378 bytes,
 violating the preserved 2 GiB free-space reserve. No shard was fetched. To
@@ -95,6 +112,21 @@ episode or scene counts as evidence that the planned held-out groups pass.
    structure; freeze a building-held-out split before feature extraction.
 4. Use it only for a task-specific auxiliary-loss experiment. Keep the broad
    text/image/audio/video Decision objective open.
+
+## Data-quality implication
+
+The current blocker is evidential data quality, not a demonstrated shortage of
+model branches. PrepareCoffee has only 60 fresh scene groups after local
+overlap removal and its target is simulator stage progress; its elapsed-time
+and privileged-duration baselines show that apparent accuracy can come from
+episode timing rather than visual understanding. DROID has stronger natural
+task diversity in its full release, but the available 100-episode debug
+metadata does not itself provide the source groups or verified outcome labels
+needed for a trustworthy split. Do not infer that adding speech/drawing/action
+heads, cross-attention, or an LSTM will solve this data gate. First obtain a
+rights/privacy-cleared source slice with reliable labels, enough independent
+held-out scenes/buildings/people, and aligned causal inputs; only then compare
+the smallest path that answers a pre-registered question.
 
 ## Primary sources
 

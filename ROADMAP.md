@@ -4212,3 +4212,9 @@ conflict; only the official source should be considered. Keep
 `PROMISING_METADATA_ONLY; NOT_ADMITTED_FOR_FIT` pending privacy, exact-payload
 terms, group and label-support audits. No data was downloaded. See
 [`R2_DROID_SOURCE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_DROID_SOURCE_SCREEN_20261207.md).
+Follow-up against the exact official `droid_100` metadata schema found only
+`file_path` and `recording_folderpath` at episode level; scene/building/collector
+IDs and the raw nullable success label require a separately verified join.
+Treat this as a data-admission blocker: do not start multi-output fitting or
+architecture expansion until independent group splits and target validity are
+demonstrated.
