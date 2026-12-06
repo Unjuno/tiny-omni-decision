@@ -4199,3 +4199,16 @@ not visual Decision quality. Do not train multi-output branches on this source.
 The audit preserves per-example probabilities and uses expected random-choice
 accuracy for the uniform baseline. See
 [`R2_ROBOCASA365_PREPARE_COFFEE_DATA_QUALITY_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_PREPARE_COFFEE_DATA_QUALITY_20261207.md).
+
+**2026-12-07 R2 DROID metadata-only screen:** The pinned official DROID release
+is a promising natural video + language + proprioception + action source for a
+narrow multi-loss test: the paper reports collector-marked outcomes (76K
+successful plus ~16K unsuccessful attempts) and diverse buildings/scenes. It
+does not contain audio and the outcome label is retrospective. The official
+100-episode face-blurred RLDS debug subset lists 2,192,615,094 bytes; current C:
+headroom is insufficient to acquire it while preserving the 2 GiB reserve.
+The paper's CC BY 4.0 terms and a LeRobot conversion's Apache-2.0 card also
+conflict; only the official source should be considered. Keep
+`PROMISING_METADATA_ONLY; NOT_ADMITTED_FOR_FIT` pending privacy, exact-payload
+terms, group and label-support audits. No data was downloaded. See
+[`R2_DROID_SOURCE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_DROID_SOURCE_SCREEN_20261207.md).
