@@ -91,13 +91,16 @@ weighting is justified by this screen alone.
 
 ## Annotation concentration and privacy checks
 
-Eight consensus event rows have more than 100 `NumClassifications`; all eight
-exceed 600, with the largest at 701 classifications and 619 votes. These
-records remain included in the reported source statistics. The audit has not
-established why their counts are unusually high; before fitting, inspect the
-publisher schema and corresponding raw annotations to determine whether they
-reflect repeat classifications, aggregation behavior, or another valid
-source convention. Do not cap or remove them based on model performance.
+Eight consensus rows have more than 100 `NumClassifications`; all eight exceed
+600, with the largest at 701 classifications and 619 species votes. The source
+paper defines `NumClassifications` as the total number of users who classified
+that capture event, while `NumVotes` counts users selecting that species
+([Swanson et al., 2015](https://doi.org/10.1038/sdata.2015.26)). These are
+annotation-effort metadata, not duplicate species votes or evidence of a
+malformed aggregate. Keep them in the source statistics; do not cap or remove
+events based on this field or on model performance. This definition does not
+establish independence between users or explain the reason for unusually high
+review effort on these particular rows.
 
 Human is a publisher species label in 7,360 train and 2,491 validation
 consensus events. It appears in 61 train and 13 validation expert events.
