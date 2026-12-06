@@ -4360,3 +4360,17 @@ rights-cleared, group-disjoint adjudicated data over another model/fusion
 change. Stored predictions were read; no media, checkpoint, or GPU inference
 was used. Publisher validation labels and sealed audit remain unopened. See
 [`R2_SNAPSHOT_SERENGETI_PATHA_DEV_EXPERT_OVERLAP_20261207.md`](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_PATHA_DEV_EXPERT_OVERLAP_20261207.md).
+
+**2026-12-07 R2 iWildCam 2022 source-quality screen:** Official source
+metadata describes 201,399 WCS train images / 36,292 sequences from 323
+locations and count annotations for only 1,780 sequences. The sequence task
+is a promising temporal-image candidate, but per-label reliability,
+location-split integrity, and overlap with Snapshot Serengeti are unverified.
+WCS images require CDLA-Permissive 1.0, whose terms are accepted by exercising
+the rights; no agreement was accepted or data accessed. The full archive is
+169 GB, larger than current D: free space, and no bounded official subset path
+was verified. The pinned official repository contains no separate count-label
+CSV; it is inside the large archive. Keep `REVIEW_NOT_ADMITTED`; no fitting or
+test-label access.
+See [`R2_IWILDCAM_2022_SOURCE_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_IWILDCAM_2022_SOURCE_QUALITY_SCREEN_20261207.md)
+and its [machine-readable manifest](manifests/pretrained_reuse/iwildcam-2022-source-screen-20261207.json).
