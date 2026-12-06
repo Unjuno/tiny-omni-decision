@@ -43,7 +43,7 @@ EXPECTED_NATIVE_PATH_A_RECEIPTS = {
     "query_replay": "2a943cbbb5966ecee8c76b9d1cf6cd3fab108af4acfc95677beae51d3f7a0686",
     "attention_fit": "aaa1fe96a4be85a71ce146981c6b2e8b58e1308d91fc110e1ece6804b4d8048c",
     "lstm_fit": "47dde479c91ed82cdbf260686f0184ebdf95b53981b28248e0ad1ebf2c6b10c6",
-    "long_budget_fit": "645bedbe73ed508f8f4c4f636a41df6c8630cd996641c44ce2a87d31550250b",
+    "long_budget_fit": "645bedbe73ed508fad68c4f636a41df6c8630cd996641c44ce2a87d31550250b",
     "positive_support_fit": "b9594e4f6a7df9b78817f43db0d67561c2f473cdf82693124264abfbf9105342",
     "full_extent_fit": "f87f4194992a22d6b3bd2095d725725c6debfa35188c1c9b585ee6b0fbaf0a83",
 }
