@@ -128,7 +128,17 @@ and model XML; these are privileged labels and are not valid for RoboCasa365
 leaderboard training. The [composite-task catalog](https://robocasa.ai/docs/build/html/tasks/composite_tasks.html)
 describes the task sequence. Before fitting, screen this task's label balance,
 scene-group support, split disjointness, and media alignment. The current C:
-free space is about 2.29 GiB; acquiring even the
-450.6 MB archive would break the existing 2 GiB reserve before extraction or
-feature-cache costs. Therefore this archive has not been downloaded or
-admitted, and the data-quality gate remains open.
+free space is 2,451,464,192 bytes (about 2.28 GiB). The archive alone would
+reduce free space to about 1.86 GiB, roughly 140 MiB below the existing 2 GiB
+reserve; extraction and feature-cache costs are still unknown. Therefore this
+archive has not been downloaded or admitted, and the data-quality gate remains
+open.
+
+The public Box share page was read without retrieving archive bytes. It reports
+item ID `2142285676361`, ETag `3`, two stored versions, filename `lerobot.tar`,
+size `450590720`, and `canDownload=true`. ETag/version metadata is not a
+content hash, so it does not pin an immutable archive version. The observed
+fields are preserved at
+`C:\CodexArtifacts\pretrained-reuse-r2-local\robocasa365-get-toasted-bread-source-screen-20261207-attempt-01\source-metadata.json`
+(SHA-256 `449b1a142b688bc1cdc6ac620c995099a325c4f2e30aeadca279c6c58b583778`).
+The archive hash remains `UNKNOWN_NOT_DOWNLOADED`.

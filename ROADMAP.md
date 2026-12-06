@@ -4176,5 +4176,8 @@ not fit it for branch-specialization claims. The next temporal-task candidate
 is `GetToastedBread` (450,590,720 bytes), whose simulator states can support
 privileged subtask-label regeneration, but current C: headroom cannot preserve
 the 2 GiB reserve while acquiring/extracting it. It remains unacquired and
-unadmitted. No split or model run was made. See
+unadmitted. The public Box page reports item `2142285676361`, ETag `3`, and
+two versions; this is not an immutable content hash. Current free space is
+2,451,464,192 bytes, so acquiring the archive alone would go about 140 MiB
+below reserve. No split or model run was made. See
 [`R2_ROBOCASA365_ADDICECUBES_DATA_QUALITY_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_ADDICECUBES_DATA_QUALITY_20261207.md).
