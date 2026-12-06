@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "PASS_READ_ONLY_SITE_SUPPORT_AUDIT",
+  "source": "Urbansas MAVD subset; existing AV conjunction task corpus",
+  "source_corpus_sha256": "818bf4acc39695e23e4e7c3b27afcf8ee5809e220830b8f59e5e323e7d171a8b",
+  "source_summary_sha256": "66a79364391b28236397fe64b607475167996924ed5fa549934902db6b856abc",
+  "audit_script_sha256": "1faa680cb715dc9639d25962a6e725a12d8e6140e0691f69cb8dc2322b44ed37",
+  "result_sha256": "dd6b963268d35d95bc38814d47ad8ee3fa989f5eec2ade3477ec45fff3fcc427",
+  "decision_rows": 2160,
+  "unique_clips": 540,
+  "site_count": 4,
+  "positive_clip_support": {
+    "car": {"total": 350, "per_site": [147, 39, 104, 60]},
+    "bus": {"total": 96, "per_site": [39, 23, 12, 22]},
+    "motorbike": {"total": 60, "per_site": [46, 6, 7, 1]},
+    "truck": {"total": 18, "per_site": [10, 4, 0, 4]}
+  },
+  "media_opened": false,
+  "model_loaded": false,
+  "training_or_validation_run": false,
+  "gpu_used": false,
+  "report": "docs/pretrained_reuse/R2_MAVD_SITE_CLASS_SUPPORT_AUDIT_20261206.md",
+  "script": "scripts/audit_mavd_site_class_support.py"
+}
