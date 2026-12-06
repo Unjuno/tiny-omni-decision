@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "audit_id": "snapshot-serengeti-scale4x-fit-expert-overlap-20261206",
+  "status": "FIT_ONLY_METADATA_DIAGNOSTIC_NOT_REPRESENTATIVE_GOLD_EVALUATION",
+  "analysis_source_commit": "3beeb7abdb86dc9162d9d1dd2161dc74d37f6698",
+  "audit_script": "scripts/pretrained_reuse/audit_snapshot_serengeti_fit_cohort_expert_overlap.py",
+  "audit_script_sha256": "d88ee866fb2e4885d8dad9084b8b96f1343a03a0d07cb5782fcc9b37955374a5",
+  "inputs": {
+    "cohort_sha256": "6999f4c0c7ac13c0225d5cb8b28a7ac7db8afdcbb0792e41b4fe8dd394173724",
+    "consensus_sha256": "1cffda9c0dbc71596b1d258f569d1c0fc7f46e2bde2e95e9e0378d379b4c5180",
+    "expert_sha256": "87aa1191eec51049473fe47bfb313838d4a726589236cdd89620ae48634a9501"
+  },
+  "output": {
+    "path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/fit-label-expert-overlap-scale4x-attempt-01/results.json",
+    "sha256": "501fa9ce4c630be7d23e7cce9a0a923cf0f6dcb8cbbdcff277a922a702a952e9"
+  },
+  "scope": {
+    "selected_fit_events": 7931,
+    "selected_fit_sites": 143,
+    "expert_overlap_events": 76,
+    "impossible_expert_events": 2,
+    "comparable_species_set_events": 74,
+    "publisher_validation_labels_analyzed": false,
+    "model_predictions_used": false,
+    "media_opened": false,
+    "sealed_audit_used": false
+  },
+  "species_set_agreement": {
+    "exact_matches": 70,
+    "fraction": 0.9459459459459459,
+    "descriptive_wilson_95_interval": [
+      0.8690962359544764,
+      0.9787809878271253
+    ],
+    "matched_event_ids_sha256": "9f46fdef7b6d6c954fda767416231e041be3cc795c3a00c1a89a605a3e201982"
+  },
+  "count_bin_agreement": {
+    "shared_species_event_pairs": 78,
+    "exact_matches": 62,
+    "fraction": 0.7948717948717948,
+    "mismatches_consensus_to_expert": {
+      "1 -> 2": 1,
+      "10 -> 11-50": 1,
+      "11-50 -> 51+": 1,
+      "2 -> 1": 1,
+      "2 -> 3": 1,
+      "3 -> 4": 2,
+      "5 -> 6": 1,
+      "5 -> 7": 1,
+      "7 -> 10": 1,
+      "7 -> 6": 3,
+      "7 -> 9": 1,
+      "9 -> 10": 1,
+      "9 -> 8": 1
+    }
+  },
+  "limits": [
+    "Fit cohort is selected rather than probability sampled for label-quality estimation.",
+    "Count pairs are clustered within events; their binomial independence is not assumed.",
+    "Expert source rows are exposed development metadata; they are not a blind test.",
+    "Disagreements require image-level adjudication; none occurred in this audit.",
+    "The 76-event overlap is not directly comparable to the earlier 18-event overlap as an independent sample."
+  ]
+}

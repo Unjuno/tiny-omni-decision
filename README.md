@@ -4,9 +4,11 @@
 36-site development questions and matched optimizer-update budgets, a 4x
 fit-cohort improved presence-only and count-only point metrics; joint
 count's site-paired uncertainty still includes zero. The result is
-development-only, label-quality review is sparse, and DINOv2 source overlap
+development-only; a fit-only join found 76 expert-overlap events, but that
+selected cohort is not a representative label audit, and DINOv2 source overlap
 is unknown. This is a data-coverage diagnostic, not a product or four-modality
-quality claim. [Protocol, curves, paired comparison, and limits](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_DATA_TRAINING_20261206.md).
+quality claim. [Training comparison](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_DATA_TRAINING_20261206.md);
+[fit label-overlap audit](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_EXPERT_OVERLAP_20261206.md).
 
 **2026-12-01 audio/video shared-latent pilot:** Four-site development CV on
 540 MAVD clips found 85.79% Accuracy for joint cross-attention/GRU versus

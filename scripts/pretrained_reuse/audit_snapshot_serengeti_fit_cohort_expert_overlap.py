@@ -147,9 +147,12 @@ def run_audit(
     consensus_path: Path,
     expert_path: Path,
     output_path: Path,
+    *,
+    expected_cohort_sha256: str = COHORT_SHA256,
+    audit_id: str = "snapshot-serengeti-fit-cohort-expert-overlap-20261206",
 ) -> dict[str, Any]:
     expected = {
-        cohort_path: COHORT_SHA256,
+        cohort_path: expected_cohort_sha256,
         consensus_path: CONSENSUS_SHA256,
         expert_path: GOLD_SHA256,
     }
@@ -169,7 +172,7 @@ def run_audit(
     summary = summarize_fit_overlap(cohort, consensus_rows, expert_rows)
     report = {
         "schema_version": 1,
-        "audit_id": "snapshot-serengeti-fit-cohort-expert-overlap-20261206",
+        "audit_id": audit_id,
         "status": "FIT_ONLY_METADATA_DIAGNOSTIC_NOT_REPRESENTATIVE_GOLD_EVALUATION",
         "input_sha256": hashes,
         **summary,
@@ -185,10 +188,26 @@ def main() -> None:
     parser.add_argument("--consensus", type=Path, required=True)
     parser.add_argument("--expert", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--expected-cohort-sha256",
+        default=COHORT_SHA256,
+        help="Explicitly pin a different cohort while preserving the baseline default.",
+    )
+    parser.add_argument(
+        "--audit-id",
+        default="snapshot-serengeti-fit-cohort-expert-overlap-20261206",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
-            run_audit(args.cohort, args.consensus, args.expert, args.output),
+            run_audit(
+                args.cohort,
+                args.consensus,
+                args.expert,
+                args.output,
+                expected_cohort_sha256=args.expected_cohort_sha256,
+                audit_id=args.audit_id,
+            ),
             indent=2,
         )
     )
