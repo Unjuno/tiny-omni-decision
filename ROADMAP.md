@@ -4305,3 +4305,15 @@ uses VGGSound-sourced YouTube videos, and VGGSound also reserves underlying
 video copyrights to original owners despite its dataset-level CC BY 4.0 terms.
 This confirms no blanket raw-media permission; UnAV remains unadmitted and no
 external data or share page was accessed.
+
+**2026-12-07 R2 data-first BridgeData V2 screen:** Berkeley's CC BY 4.0
+BridgeData V2 provides video/depth, robot state/actions, language instructions,
+60,096 trajectories, 24 environments and 13 skills, but no audio. Pinned TFDS
+1.0.0 metadata lists 53,192 train examples / 1,024 shards (117.08 GB) and
+6,872 validation examples / 128 shards (15.40 GB), 32 fewer than the paper's
+60,096 trajectories; the discrepancy is unexplained. The record metadata does
+not establish operator or environment group isolation. With only about 2.29 GiB
+free on C:, a useful grouped subset is not feasible under the 2 GiB reserve.
+Keep as a future narrow movement/prediction candidate, not a current fit source
+or evidence for the four-modality goal. No media was acquired and no model or
+GPU was used. See [`R2_DATA_FIRST_FOLLOWUP_20261207.md`](docs/pretrained_reuse/R2_DATA_FIRST_FOLLOWUP_20261207.md).

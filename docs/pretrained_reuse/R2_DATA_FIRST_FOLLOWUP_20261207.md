@@ -8,9 +8,10 @@ cohorts as a substitute for independent, well-labeled data.
 
 This follow-up adds a source-level independence clarification for Hoi! and
 records how it affects the proposed shared-latent / modality-specific-loss
-design. It inspected publisher and paper text only. It did not download media,
-annotations, or model weights; perform training/evaluation; access a sealed
-audit; or change any existing data, run, checkpoint, or worktree.
+design. It also screens BridgeData V2 as a possible video/state/action/language
+source. It did not download media, annotations, or model weights; perform
+training/evaluation; access a sealed audit; or change any existing data, run,
+checkpoint, or worktree.
 
 ## Hoi!: rich targets, narrow demonstrator population
 
@@ -56,6 +57,45 @@ matched 179 groups to typed articulation labels; eight remained unmatched, and
 the 190 typed metadata entries do not reconcile with the publisher's 381-part
 claim. No media or sensor payload was acquired.
 
+## BridgeData V2: stronger motion-data coverage, not a current fit source
+
+The official Berkeley page states 60,096 trajectories (50,365 teleoperated and
+9,731 scripted), 24 environments, and 13 skills, with RGB/depth views, robot
+state/actions, and natural-language instructions. The paper says collection
+was at one institution, and the environment distribution is concentrated in
+seven toy kitchens. The project page states CC BY 4.0 for the data. These facts
+make it more relevant to movement and temporal prediction than the small
+single-skill RoboCasa365 archives, but they do not establish independent
+operator-held-out support or a calibrated supplied-option task. The source
+does not provide audio.
+
+The official TFDS release `bridge_dataset/1.0.0/dataset_info.json` was fetched
+as a 17,009-byte metadata file only and SHA-256 checked as
+`977f2efb2a4be1d839b0b67b9cae8f2007568a1da689ad170f1b72846dc54653`. It lists
+53,192 train examples in 1,024 shards (117,084,911,456 bytes) and 6,872
+validation examples in 128 shards (15,401,054,101 bytes). The TFDS total is
+60,064, which is 32 below the paper's 60,096 trajectories; the reason for this
+difference is unknown and must be resolved before coverage claims. The official
+raw download index lists 411 GB of demonstrations plus 30 GB of scripted data.
+Those byte and row counts do not establish scene/operator independence across
+the TFDS split; the record schema and its group keys still need a pinned audit.
+At the current 2.29 GiB C: headroom, acquiring a useful grouped subset and
+retaining the project's 2 GiB reserve is not feasible. No BridgeData payload,
+annotation, checkpoint, or model was accessed.
+
+**Disposition:** retain as a future narrow movement/prediction candidate, not
+as evidence for audio/video complementarity or the four-modality objective.
+Before admission, pin and inspect the exact record schema, task/instruction
+label provenance, environment/trajectory/collector identities, and train/val
+group overlap. A valid task would need video/state-only and joint controls,
+plus a well-defined option or action target and group-level uncertainty. Do
+not treat the TFDS example count as the number of independent samples.
+
+Primary sources: [Berkeley project page](https://rail-berkeley.github.io/bridgedata/),
+[CoRL 2023 paper](https://proceedings.mlr.press/v229/walke23a/walke23a.pdf),
+[official TFDS release metadata](https://rail.eecs.berkeley.edu/datasets/bridge_release/data/tfds/bridge_dataset/1.0.0/dataset_info.json),
+and [official raw download index](https://rail.eecs.berkeley.edu/datasets/bridge_release/data/).
+
 ## What this means for the proposed architecture
 
 Different output losses can encourage a shared representation to encode
@@ -84,10 +124,12 @@ specialization or quality.
 
 Keep existing validation and sealed-audit material closed to new selection.
 Continue metadata-first discovery for a rights-cleared task with independent
-human-verified labels and modality-necessity controls. In parallel, retain the
-RoboCasa VideoPrism result as a narrow temporal probe: its modest observed gain
-and 15 validation layout/style groups do not justify another architecture run.
-No new source clears admission in this follow-up, so no fit or media acquisition
-is authorized by the evidence here.
+human-verified labels and modality-necessity controls. BridgeData V2 expands the
+movement/task options but fails current group-identity, option-target and
+storage gates; retain it for a narrow future temporal/robot-action study only.
+The RoboCasa VideoPrism result remains a narrow temporal probe: its modest
+observed gain and 15 validation layout/style groups do not justify another
+architecture run. No new source clears admission in this follow-up, so no fit
+or media acquisition is authorized by the evidence here.
 
 The product's four-modality 95–98% aspiration remains open and unproven.
