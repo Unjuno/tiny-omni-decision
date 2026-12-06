@@ -1,3 +1,5 @@
+**2026-12-06 R2 BSD35K-CS attempt-08 final media validation:** The completed 28,590-row allowlisted train acquisition passed byte-hash, WAV/PCM, ID-set, uploader/media-identity fold, and manifest checks: 28,488 included clips, 102 explicit >30-second exclusions, 2,193 uploader proxies, and zero duplicate media/PCM across folds. Three exact-media groups carry conflicting publisher classes; two independent blind reviews and duplicate adjudication remain blank. Integrity is not label validation, so BSD35K-CS remains unadmitted for fitting. CPU-only, no DCASE evaluation or sealed data. [Report](docs/pretrained_reuse/R2_BSD35KCS_ATTEMPT08_FINAL_MEDIA_VALIDATION_20261206.md); [receipt](manifests/pretrained_reuse/bsd35kcs-attempt08-final-media-validation-20261206.json).
+
 **2026-12-06 R2 Hoi! video/force/tactile source screen:** The pinned public
 index shows 22 path-matched RGB/force/tactile recording groups across 18
 locations, but semantic targets, physical-object/person independence, and

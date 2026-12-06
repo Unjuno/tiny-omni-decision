@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "audit_id": "bsd35kcs-attempt08-final-media-validation-20261206",
+  "dataset": "BSD35K-CS allowlisted train candidate, attempt-08",
+  "status": "INTEGRITY_PASS_NOT_ADMITTED_FOR_FIT",
+  "run": {
+    "selected_examples": 28590,
+    "included_examples": 28488,
+    "duration_exclusions": 102,
+    "duration_exclusion_reason": "duration_exceeds_30_seconds",
+    "uploader_groups": 2193,
+    "classes": 23,
+    "license_counts": {
+      "CC0-1.0": 23139,
+      "CC-BY-4.0": 5349
+    }
+  },
+  "integrity": {
+    "validator_status": "PASS",
+    "unique_exact_file_hashes": 28458,
+    "unique_decoded_pcm_identities": 28457,
+    "cross_fold_exact_duplicate_groups": 0,
+    "cross_fold_pcm_duplicate_groups": 0,
+    "cross_class_exact_media_groups": 3,
+    "cross_class_pcm_groups": 3,
+    "blind_label_review_complete": false,
+    "fit_admitted": false
+  },
+  "selected_ids_sha256": "49fe387534754a61ece6713bedd4af9965c820de984fec6194231bcb97fd80cf",
+  "duration_exclusions_sha256": "f4ae6981702edad859c0d8ba420c23d6505fb96cd410d49ddf6ae5e5b5e7df7f",
+  "media_manifest_sha256": "1d497008cbe1c76f6dd2cebf570e5d45e731210fc52af93850f34e9923092497",
+  "payload_sha256_set": "b532e0693bd0d2cc4887bf847afc3479c00a7d60930063859fd227d399f757e5",
+  "validation_json_sha256": "47eb754ace0d2e4b166c8a95bd396c39c7c75ad6602345f61f76a5584c91d237",
+  "run_metadata_sha256": "81951c427361dd4e3b2851fb7d7fb79849ae22f569f0dc54c9452a43b5ff358b",
+  "bsd35kcs_metadata_zip_sha256": "b595129c00e65f098bee06aaf442ed454cb30430fadd28461bcdd6628b235a51",
+  "bsd10k_metadata_zip_sha256": "c090b97e5cdac221f867d5a970b0a8326833e57cfe586c5886494170b25413f1",
+  "validation_code_commit": "721dd0f0",
+  "started_at_local": "2026-12-06T09:09:32+09:00",
+  "finished_at_local": "2026-12-06T09:20:47+09:00",
+  "gpu_used": false,
+  "paid_compute_used": false,
+  "dcase_evaluation_accessed": false,
+  "sealed_evaluation_accessed": false,
+  "blind_review_ids_or_labels_published": false
+}
