@@ -4414,7 +4414,7 @@ probability target. Keep `REVIEW_NOT_ADMITTED_FOR_FIT`; do not add a branch or
 fit based on these frame counts. See
 [`R2_ROBOCASA365_DECISION_TASK_COHORT_SCREEN_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_DECISION_TASK_COHORT_SCREEN_20261207.md)
 and its [machine-readable manifest](manifests/pretrained_reuse/robocasa365-decision-task-cohort-screen-20261207.json).
-**2026-12-08 R2 VizWiz Path A integration:** The existing 20,523-row,
+**2026-12-07 R2 VizWiz Path A integration:** The existing 20,523-row,
 CC BY 4.0 image/question answerability task is now represented on this branch
 by its pinned annotation audit, grouped split, frozen DINOv2-S + DeBERTa-xsmall
 feature path, and a 563,588-parameter cross-attention/gated readout (93,302,276
@@ -4430,5 +4430,7 @@ review is pending; keep its separate answer key sealed until the response CSV
 is frozen. See [`R2_VIZWIZ_PATH_A_RESULT_20261129.md`](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RESULT_20261129.md),
 the [crowd-label audit](docs/pretrained_reuse/R2_VIZWIZ_CROWD_LABEL_QUALITY_20261129.md),
 and the [review protocol](docs/pretrained_reuse/R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
-The 2026-12-08 CPU reaggregation reproduced the saved analysis hash exactly;
-see [`R2_VIZWIZ_PATH_A_RECONCILIATION_20261208.md`](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RECONCILIATION_20261208.md).
+The 2026-12-07 CPU reaggregation reproduced the saved analysis hash exactly,
+and CPU checkpoint reload matched saved GPU probabilities within 3.3e-7
+maximum absolute error;
+see [`R2_VIZWIZ_PATH_A_RECONCILIATION_20261207.md`](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RECONCILIATION_20261207.md).
