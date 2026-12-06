@@ -109,3 +109,44 @@ source because the dataset-license declarations conflict and video rights are
 not resolved. Keep the R2 natural-AV gate open; do not fit, evaluate, or inspect
 the test labels/media until terms, source identity overlap, and the Decision
 target are resolved. No quality claim follows from this metadata-only screen.
+
+## 2026-12-07 official-paper data-quality follow-up
+
+This additive review used only the official project page and CVPR paper. The
+paper says the authors manually checked candidate videos for the presence of
+audio-visual events, then crowd-annotated category and start/end times. The
+annotation team checked the results and a separate crowdworker group checked
+them again. It reports 30,059 events in 10,790 videos, with multiple events in
+many videos, and says a multilabel strategy was used to balance the 3:1:1
+video split. This is materially better documented label construction than the
+single-author-per-item TRECVID candidate. The split CSV integrity and zero
+YouTube-ID overlap were already measured above.
+
+The paper does not report inter-annotator agreement statistics, and its
+authors' expectation that event boundaries are clear is not a measured
+reliability estimate. The data are dense AV event localization labels rather
+than supplied-option probabilities. A future Decision adaptation could ask a
+binary event-presence question at a fixed time/window, but must preserve
+co-occurring events and validate audio-only, video-only, aligned, shuffled and
+stale-input controls on video-disjoint groups. That adaptation is only a
+candidate protocol; no labels were converted and no model was evaluated.
+
+The official project page explicitly states CC BY 4.0 for the dataset and
+separately says original video copyright remains with video owners. This
+clarifies the official dataset-level statement but does not grant rights to
+retrieve or process each YouTube recording. The third-party Hugging Face
+mirror's conflicting CC BY-NC-SA declaration is not used. For product-directed
+work, keep the source **not admitted** until the exact official annotation or
+feature artifact scope and an admissible media/feature path are verified; no
+archive, feature, annotation or video payload was accessed in this follow-up.
+
+Official source snapshots fetched in memory on 2026-12-07 (no local copies):
+
+| Source | Bytes | SHA-256 |
+|---|---:|---|
+| [Official project page](https://unav100.github.io/) | 22,105 | `5BD98B889766C7CD5A4FF4E4DC2867E103C0CEA8E797971AEB3DCECF39CA1890` |
+| [CVPR 2023 paper PDF](https://openaccess.thecvf.com/content/CVPR2023/papers/Geng_Dense-Localizing_Audio-Visual_Events_in_Untrimmed_Videos_A_Large-Scale_Benchmark_and_CVPR_2023_paper.pdf) | 4,909,068 | `161AA79CF70023DA1DDAA43D0E3202FA78C66F94B5FA97B9D667E90172D362BE` |
+
+The disposition remains `REVIEW / NOT ADMITTED`; this follow-up strengthens
+the data-quality case but does not resolve underlying-media rights or prove
+that a compact pretrained-reuse readout can achieve product-quality Decisions.

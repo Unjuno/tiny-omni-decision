@@ -4284,3 +4284,14 @@ product-directed training/evaluation unless explicit compatible rights and a
 group-disjoint audit are established. Its evidence-linking controls remain a
 useful benchmark-design reference. See
 [`R2_ANCHOR_SOURCE_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_ANCHOR_SOURCE_QUALITY_SCREEN_20261207.md).
+
+**2026-12-07 R2 UnAV-100 data-quality follow-up:** The official CVPR paper
+documents manual AV-presence screening, crowd annotation, team review and a
+second crowdworker check; its fixed split is already verified video-ID-disjoint
+(6,489/2,134/2,167). It does not report inter-rater reliability, and its labels
+are event intervals rather than option probabilities. The official CC BY 4.0
+dataset statement does not transfer original YouTube-video copyrights; the
+third-party mirror is excluded. Keep `REVIEW / NOT ADMITTED` pending a rights-
+valid feature/media path and a predeclared binary event Decision protocol. No
+data payload or model was accessed. See
+[`R2_UNAV100_SOURCE_SCREEN_20261026.md`](docs/pretrained_reuse/R2_UNAV100_SOURCE_SCREEN_20261026.md).
