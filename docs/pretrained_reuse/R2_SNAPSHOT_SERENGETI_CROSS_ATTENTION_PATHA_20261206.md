@@ -76,9 +76,12 @@ support tables, and source limitations are in
   Its two-query scores are plumbing checks only and are not quality evidence.
 - Full extraction uses eight-event batches and twelve bounded HTTP workers in
   a fresh D-drive output. At the time of writing this section, this run is in
-  progress. Final elapsed time, actual transfer bytes/rate, GPU use, full
-  validation metrics, site-cluster uncertainty, and comparison conclusions
-  will be added only from completed artifacts.
+  progress. A remote connection reset ended the first process at 1,040 fit
+  events; per-event media/feature hashes were checked and the same attempt was
+  resumed with bounded retries. No event was silently skipped. Final elapsed
+  time, actual transfer bytes/rate, GPU use, full validation metrics,
+  site-cluster uncertainty, and comparison conclusions will be added only
+  from completed artifacts.
 
 ## Integrity and interpretation rules
 
