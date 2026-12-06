@@ -1,0 +1,201 @@
+{
+  "audit_id": "snapshot-serengeti-fit-development-spatial-proximity-20261206",
+  "coordinate_source": "Snapshot consensus LocationX/LocationY; UTM zone 36S, Arc1960",
+  "development_site_ids_sha256": "5c7a90fe138182d1b32a05ab73e4ceb422152fedb168002b8e02b5f73ab72170",
+  "fit_site_ids_sha256": "93292c3177d65b55a8868abc4bf3bf620026a1e7e3c5549ef4a46dc12de4e08d",
+  "input_sha256": {
+    "SnapshotSerengetiSplits_v0.json": "769281406407271a9f359c2d48013eb357c88d784f1533beb5ce85f7fcb20d7e",
+    "consensus_data.csv": "1cffda9c0dbc71596b1d258f569d1c0fc7f46e2bde2e95e9e0378d379b4c5180",
+    "pilot-cohort.json": "b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f"
+  },
+  "limits": [
+    "Spatial proximity is measured between site centroids and does not reveal camera viewing-angle or habitat identity overlap.",
+    "This is a diagnostic on the already-used fit/development split, not an independent quality evaluation.",
+    "Distances use source-provided projected coordinates; coordinate precision and within-site spread are reported separately."
+  ],
+  "schema_version": 1,
+  "spatial_summary": {
+    "all_fit_development_pairs_within_meters": {
+      "1000": 0,
+      "1500": 2,
+      "2000": 13,
+      "250": 0,
+      "500": 0
+    },
+    "development_site_count": 36,
+    "development_sites_with_nearest_fit_within_meters": {
+      "1000": 0,
+      "1500": 2,
+      "2000": 11,
+      "250": 0,
+      "500": 0
+    },
+    "distinct_coordinate_variants_by_site": 2,
+    "fit_development_site_overlap": 0,
+    "fit_site_count": 143,
+    "maximum_within_site_coordinate_spread_meters": 187.51533270642165,
+    "nearest_development_to_fit_meters": {
+      "maximum": 2992.0596584961336,
+      "median": 2166.268455078278,
+      "minimum": 1206.3598136542844,
+      "p25": 1933.8684048189696,
+      "p75": 2309.5418730229676
+    },
+    "nearest_fit_site_by_development_site": [
+      {
+        "development_site": "B06",
+        "distance_meters": 2170.9143235051906
+      },
+      {
+        "development_site": "B09",
+        "distance_meters": 2128.4665841868414
+      },
+      {
+        "development_site": "C05",
+        "distance_meters": 1820.4927904279104
+      },
+      {
+        "development_site": "C08",
+        "distance_meters": 1924.7454377137772
+      },
+      {
+        "development_site": "D02",
+        "distance_meters": 2025.8689493646918
+      },
+      {
+        "development_site": "D09",
+        "distance_meters": 1901.4207845713688
+      },
+      {
+        "development_site": "E06",
+        "distance_meters": 2342.4698503929567
+      },
+      {
+        "development_site": "E09",
+        "distance_meters": 2063.213997626034
+      },
+      {
+        "development_site": "E11",
+        "distance_meters": 2300.3660578264494
+      },
+      {
+        "development_site": "F06",
+        "distance_meters": 2992.0596584961336
+      },
+      {
+        "development_site": "F07",
+        "distance_meters": 1881.784525390726
+      },
+      {
+        "development_site": "G03",
+        "distance_meters": 2193.712036708556
+      },
+      {
+        "development_site": "G05",
+        "distance_meters": 2363.950084075381
+      },
+      {
+        "development_site": "G11",
+        "distance_meters": 1515.924140582239
+      },
+      {
+        "development_site": "H01",
+        "distance_meters": 2382.659228677068
+      },
+      {
+        "development_site": "H02",
+        "distance_meters": 2162.333924258693
+      },
+      {
+        "development_site": "I08",
+        "distance_meters": 1900.9158319083988
+      },
+      {
+        "development_site": "I13",
+        "distance_meters": 1965.358237065192
+      },
+      {
+        "development_site": "J01",
+        "distance_meters": 1936.9093938540336
+      },
+      {
+        "development_site": "J07",
+        "distance_meters": 2180.607484165823
+      },
+      {
+        "development_site": "J11",
+        "distance_meters": 2862.0373861988596
+      },
+      {
+        "development_site": "K02",
+        "distance_meters": 2030.8210162394912
+      },
+      {
+        "development_site": "K04",
+        "distance_meters": 2085.2304429007363
+      },
+      {
+        "development_site": "K07",
+        "distance_meters": 2225.8986949095415
+      },
+      {
+        "development_site": "K10",
+        "distance_meters": 1206.3598136542844
+      },
+      {
+        "development_site": "K12",
+        "distance_meters": 2874.6848522925084
+      },
+      {
+        "development_site": "L01",
+        "distance_meters": 2226.0271786301264
+      },
+      {
+        "development_site": "M11",
+        "distance_meters": 2192.1206627373413
+      },
+      {
+        "development_site": "N07",
+        "distance_meters": 2772.125899016854
+      },
+      {
+        "development_site": "N11",
+        "distance_meters": 2374.065289750895
+      },
+      {
+        "development_site": "Q09",
+        "distance_meters": 1851.0326847465444
+      },
+      {
+        "development_site": "Q11",
+        "distance_meters": 2337.0693186125222
+      },
+      {
+        "development_site": "Q12",
+        "distance_meters": 2064.4689389768014
+      },
+      {
+        "development_site": "S12",
+        "distance_meters": 2170.202985897863
+      },
+      {
+        "development_site": "T08",
+        "distance_meters": 2182.1212156981564
+      },
+      {
+        "development_site": "U12",
+        "distance_meters": 1415.9339673868976
+      }
+    ],
+    "publisher_train_only": true
+  },
+  "status": "TRAIN_ONLY_SPATIAL_SPLIT_DIAGNOSTIC_NOT_INDEPENDENT_EVALUATION",
+  "uses": {
+    "media": false,
+    "model_predictions": false,
+    "publisher_validation_labels": false,
+    "publisher_validation_sites": false,
+    "sealed_audit": false,
+    "species_or_behavior_labels": false
+  }
+}

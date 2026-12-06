@@ -61,6 +61,22 @@ label-noise conclusion. The read-only audit is reproducible with
 its [receipt](../../manifests/pretrained_reuse/snapshot-serengeti-fit-cohort-expert-overlap-20261206.json)
 pins all three input hashes.
 
+### Fit/development spatial proximity
+
+The fit and development sites are distinct and all 179 belong to the
+publisher's TRAIN sites. Using only the source-provided projected site
+coordinates (not class labels), the nearest fit-site centroid is 1.206 km from
+a development site; 2/36 development sites are within 1.5 km and 11/36 are
+within 2 km. Across all 143×36 fit/development site pairs, 13 are within 2 km.
+Two sites have multiple recorded coordinates; the maximum within-site spread
+is 188 m. This rules out exact site overlap and finds no centroid pair within
+1 km, but the 2-km proximity means similar habitat or local conditions could
+still transfer across the split. Centroid distance cannot establish camera
+view, habitat, or ecological independence. The audit used only fit/development
+site IDs and coordinates, not publisher-validation sites or labels; see the
+[reproducible script](../../scripts/pretrained_reuse/audit_snapshot_serengeti_fit_development_spatial_proximity.py)
+and [receipt](../../manifests/pretrained_reuse/snapshot-serengeti-fit-development-spatial-proximity-20261206.json).
+
 ## Model and fixed protocol
 
 - Image encoder: `facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056`,
@@ -167,6 +183,7 @@ events; quantify consensus uncertainty and empty/occluded/night subsets; check
 site and geographic-neighbor separation; and seek a source/checkpoint pair
 with auditable pretraining non-overlap. Keep those data-quality checks separate
 from tuning on this already-used development fold. The fit-cohort expert join
-is too small to replace that adjudication. Audio, temporal video, and sensor
-pathways remain untested; the broader Pretrained World Representation Reuse
-goal remains open.
+is too small to replace that adjudication, and site-held-out does not guarantee
+habitat-held-out at a 2-km scale. Audio, temporal video, and sensor pathways
+remain untested; the broader Pretrained World Representation Reuse goal
+remains open.

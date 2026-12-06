@@ -1156,6 +1156,25 @@
       "shared_count_pairs": 16,
       "exact_count_bin_matches": 12,
       "interpretation": "sparse nonrepresentative label diagnostic, not model evaluation"
+    },
+    "fit_development_spatial_proximity": {
+      "receipt": "manifests/pretrained_reuse/snapshot-serengeti-fit-development-spatial-proximity-20261206.json",
+      "receipt_sha256": "8575209e8dde35ff5eab87212649db796d6af8f3d960ea6c02d713de4a756c54",
+      "nearest_development_to_fit_meters": {
+        "maximum": 2992.0596584961336,
+        "median": 2166.268455078278,
+        "minimum": 1206.3598136542844,
+        "p25": 1933.8684048189696,
+        "p75": 2309.5418730229676
+      },
+      "development_sites_with_nearest_fit_within_meters": {
+        "1000": 0,
+        "1500": 2,
+        "2000": 11,
+        "250": 0,
+        "500": 0
+      },
+      "interpretation": "site centroids are disjoint but a third of development sites are within 2 km of a fit site; ecological/site-context similarity remains possible"
     }
   },
   "interpretation": {
