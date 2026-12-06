@@ -4116,3 +4116,15 @@ the two-loss candidate has an 8.63-point train/validation accuracy gap and
 validation ECE 0.070 versus 0.013 on train. Treat the apparent gain as narrow
 and overfit-prone; do not add capacity or tune this exposed validation. The
 reproducible audit and limits are in [RoboCasa data-quality audit](docs/pretrained_reuse/R2_ROBOCASA_PATHA_DATA_QUALITY_AUDIT_20261207.md).
+
+**2026-12-07 R2 expanded RoboCasa data and multi-output reconciliation:** The
+existing four-family simulation has 814 episodes and 695 raw scene groups,
+with zero reported group/media overlap; the fit used 548/137 train/validation
+groups. However, the audited three-way Y-axis option target is 100% neutral for
+all 1,698 NavigateKitchen train rows. The existing four-loss model slightly
+worsened action normalized-MAE (0.3249 vs 0.3189 action-only); its
+future-video macro MSE (0.6125) lost to macro persistence (0.4254), although
+NavigateKitchen improved on its own. Do not interpret the four heads as proven
+specialization. See the [data audit](docs/pretrained_reuse/R2_ROBOCASA_EXPANDED_DATA_QUALITY_AUDIT_20261207.md)
+and the input-hash-pinned external reconciliation at
+`C:\CodexArtifacts\pretrained-reuse-r2-local\robocasa-expanded-data-quality-audit-20261207-attempt-01\audit.json`.
