@@ -1,0 +1,105 @@
+{
+  "experiment_id": "robocasa-steam-microwave-temporal-stage-probe-v1",
+  "seed": 17,
+  "source": {
+    "dataset": "RoboCasa SteamInMicrowave pretrain human dataset",
+    "repository": "robocasa/robocasa",
+    "revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+    "archive_sha256": "3cd50388e7f37a32806ac25d5b7bff1414033868db47d7bedadcfaf04edbe8f4",
+    "license": "CC BY 4.0",
+    "split_manifest": "fresh-group-split-seed17.json",
+    "group_key": "layout_id:style_id",
+    "split_ids_sha256": {
+      "train": "0ba91cae72e6bf8ee5e3fe90a11555f7645a3c9050717fc7b87e6d1618ab498b",
+      "validation": "923d69b51483a3ef06f76b5ce5000781cc6d2c692fc58aa5c303e34aa4c7438b"
+    }
+  },
+  "frozen_video_encoder": {
+    "model": "google/videoprism-base-f16r288",
+    "revision": "be719a406d563b66f0ac969e7c94bab8e997c81a",
+    "implementation_commit": "c6eba0ece3dd49a24ffc44582966997a4a59f1d8",
+    "checkpoint_sha256": "61fa62eedbe4f8d4ba76a99a8b79abd0137426a4931c48204ab70446b6411f29",
+    "parameters": 114365184,
+    "runtime": "official JAX/Flax CPU implementation; encoder frozen",
+    "camera": "robot0_agentview_left",
+    "video_frames": 8,
+    "context_frames": 20,
+    "future_frames": 20,
+    "frame_rate_hz": 20,
+    "resize_short_side_center_crop": 288,
+    "per_frame_feature": "mean of the 256 spatial tokens for that frame; preserve the 8-frame order"
+  },
+  "inputs": {
+    "video_history": "8 sampled RGB frames from [max(0,q-20), q], inclusive; no frame after q",
+    "proprioception_history": "observation.state at the same 8 frame indices; 16 float values per frame",
+    "task_instruction": "retained as metadata; instruction-ID plus progress is a non-pretrained baseline only",
+    "future_action_or_state_features": "forbidden"
+  },
+  "targets": {
+    "primary": {
+      "name": "future_subtask_name",
+      "definition": "annotation.human.subtask_name at frame q+20",
+      "classes": [58, 59, 60, 61, 62, 63],
+      "loss": "multiclass cross entropy"
+    },
+    "auxiliary": {
+      "name": "future_gripper_state_transition",
+      "definition": "whether sign(action[11]) differs between q and q+20",
+      "loss": "binary cross entropy"
+    }
+  },
+  "controlled_candidates": [
+    "training-set class prior",
+    "diagnostic only: train-smoothed current-subtask-to-future-subtask transition table; not a product input",
+    "instruction-ID plus normalized episode progress MLP",
+    "proprioception-only LSTM",
+    "VideoPrism-only LSTM",
+    "video and proprioception concatenation plus LSTM",
+    "bidirectional video/proprioception cross-attention plus LSTM, primary loss only",
+    "same cross-attention model with primary and auxiliary losses"
+  ],
+  "training": {
+    "readout_only": true,
+    "encoder_or_projector_unfrozen": false,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "maximum_epochs": 120,
+    "early_stopping": {
+      "patience": 12,
+      "min_delta": 0.0001,
+      "selector": "validation macro NLL over the six fixed subtask classes"
+    },
+    "auxiliary_loss_weight": 1.0,
+    "device": "CPU"
+  },
+  "evaluation": {
+    "validation_only_for_selection": true,
+    "stage_persistence_baseline": {
+      "laplace_alpha": 1.0,
+      "uses_privileged_annotation": true,
+      "product_input": false
+    },
+    "report": [
+      "accuracy",
+      "balanced accuracy",
+      "NLL",
+      "macro NLL",
+      "multiclass Brier",
+      "ECE-15",
+      "per-class counts and metrics",
+      "paired group bootstrap for video/state/joint comparisons",
+      "shared-latent gradient cosine between primary and auxiliary losses"
+    ],
+    "bootstrap": {
+      "unit": "layout_id:style_id group",
+      "replicates": 2000,
+      "seed": 17,
+      "interval": "percentile 95%"
+    },
+    "sealed_or_target_split_access": false,
+    "additional_seed_search": false
+  },
+  "scope_limit": "single simulated kitchen task family; not audio, general language, or broad multimodal product evidence"
+}
