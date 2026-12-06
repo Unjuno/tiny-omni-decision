@@ -4251,3 +4251,14 @@ generated split. No images, publisher dev/test labels, or model were accessed.
 Keep `REVIEW_NOT_ADMITTED_FOR_MODEL_FIT` pending conflict review and a
 position-balanced, evaluator-aware evaluation design. See
 [`R2_NLVR_TRAIN_METADATA_QUALITY_AUDIT_20261207.md`](docs/pretrained_reuse/R2_NLVR_TRAIN_METADATA_QUALITY_AUDIT_20261207.md).
+
+**2026-12-07 R2 synchronized AV question-data screen:** MUSIC-AVQA is a close
+question + audio/video + supplied-choice task, but the publisher marks its
+dataset CC BY-NC 4.0 and underlying YouTube media rights are not established;
+the publisher also notes possible instrument/geography correlations. Tsinghua
+AVQA has manual multiple-choice labels and VGG-Sound/YouTube media, but the
+paper's row-random split and project page's per-video split field do not yet
+prove parent-video isolation, and the paper documents substantial answer
+bias in its initial data. Neither source is admitted for fitting. No
+annotations or media were opened. See
+[`R2_AVQA_SOURCE_DATA_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_AVQA_SOURCE_DATA_QUALITY_SCREEN_20261207.md).
