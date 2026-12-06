@@ -83,6 +83,11 @@ historically exposed. For an independent quality claim, obtain new
 rights-cleared source groups with adjudicated labels, or freeze a genuinely
 untouched group-level source before any model or task selection; retain the
 source's official validation/test and the project sealed audit as untouched.
+The fixed Path A development predictions overlap only 19 modelable expert
+questions across 14 sites, with no expert/consensus target disagreements;
+their sparse post-hoc scores are documented separately in
+[`R2_SNAPSHOT_SERENGETI_PATHA_DEV_EXPERT_OVERLAP_20261207.md`](R2_SNAPSHOT_SERENGETI_PATHA_DEV_EXPERT_OVERLAP_20261207.md)
+and must not be treated as a new evaluation.
 
 ## Reproduction and provenance
 

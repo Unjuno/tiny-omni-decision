@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "POSTHOC_TRAIN_DEVELOPMENT_EXPERT_OVERLAP_AUDIT",
+  "report": "docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_PATHA_DEV_EXPERT_OVERLAP_20261207.md",
+  "result_path_external": "D:\\CodexArtifacts\\snapshot-serengeti-site-screen-20261206\\patha-development-expert-overlap-20261207-attempt-03\\result.json",
+  "result_sha256": "e1cf4641d13d18d8dcf6de9016d147f14f2bcc0935a37f40388d34ff726b03f0",
+  "prediction_sha256": "e6c67ee17572dae25bfeda86a91c4671a98102c6421d305e8b89745bbf4f4b68",
+  "development_cohort_sha256": "6999f4c0c7ac13c0225d5cb8b28a7ac7db8afdcbb0792e41b4fe8dd394173724",
+  "source_sha256": {
+    "consensus": "1cffda9c0dbc71596b1d258f569d1c0fc7f46e2bde2e95e9e0378d379b4c5180",
+    "expert": "87aa1191eec51049473fe47bfb313838d4a726589236cdd89620ae48634a9501",
+    "all_images": "e6e130b76060d19f90fb28ef12ec81fb5a652ac894fa77f5142b2711455558ba",
+    "site_split": "769281406407271a9f359c2d48013eb357c88d784f1533beb5ce85f7fcb20d7e"
+  },
+  "modelable_expert_overlap_events": 19,
+  "evaluated_site_groups": 14,
+  "expert_consensus_disagreements": 0,
+  "accuracy_vs_expert": 0.9473684210526315,
+  "mean_brier_vs_expert": 0.08387712032852436,
+  "mean_nll_vs_expert": 0.2857836387204442,
+  "publisher_validation_labels_loaded": false,
+  "sealed_audit_loaded": false,
+  "selection_use_allowed": false,
+  "interpretation": "Sparse post-hoc overlap from the already-used internal development cohort; not an independent model evaluation or product quality claim."
+}

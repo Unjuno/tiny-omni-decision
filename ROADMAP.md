@@ -4345,3 +4345,18 @@ and an earlier label-support audit covered the fit sites. Do not use this
 subset to select another Path A checkpoint or claim blind generalization.
 The evidence lineage and requirements for any separately predeclared future
 study are recorded in the report's exposure reconciliation.
+
+**2026-12-07 R2 Snapshot Path A expert-overlap diagnostic:** A SHA-pinned
+post-hoc join of the saved joint presence predictions to the TRAIN expert
+table found only 19 modelable questions over 14 already-used development
+sites. The 2,048 prediction rows cover all 1,990 frozen development events,
+verified against the exact cohort hash. Expert and consensus targets matched
+on all 19; the selected checkpoint was chosen on consensus NLL from this same
+development cohort. The resulting
+18/19 accuracy is sparse, historically exposed diagnostic evidence, not a
+new evaluation or product-quality result. This does not provide enough
+independent gold coverage to judge Path A errors; prioritize new,
+rights-cleared, group-disjoint adjudicated data over another model/fusion
+change. Stored predictions were read; no media, checkpoint, or GPU inference
+was used. Publisher validation labels and sealed audit remain unopened. See
+[`R2_SNAPSHOT_SERENGETI_PATHA_DEV_EXPERT_OVERLAP_20261207.md`](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_PATHA_DEV_EXPERT_OVERLAP_20261207.md).
