@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "audit_id": "bbbd-video-sensor-quiz-source-screen-20261206",
+  "status": "NOT_ADMITTED_FOR_BROAD_MULTIMODAL_QUALITY_SELECTION",
+  "source": {
+    "name": "Brain, Body, and Behavior Dataset (BBBD)",
+    "publication_doi": "10.1038/s41597-026-07215-1",
+    "project_url": "https://bbbd.pythonanywhere.com/",
+    "retrieved_date": "2026-12-06",
+    "license": "CC-BY-4.0 for publisher-hosted downloadable files; attribution required",
+    "publisher_states_commercial_use": true,
+    "underlying_youtube_stimulus_media_rights": "UNRESOLVED",
+    "page_hashes_sha256": {
+      "home": "8cab676ade055511d341cffaeea40b99ffadbfdcec4cba0c24c659d92b4c018e",
+      "experiments": "eb746f8e6390239e5153463031219516fda68ce2d8652d17a977d76a4d80e859",
+      "stimuli": "25c0139ad74addfa69104eacfa0d3e9a019fdf91a7506052de4ad00b9645dd10",
+      "questionnaires": "03726f5ca897d41ef0c74afd0e25a97e011cbe589db51888de8f404f446b5f36",
+      "about": "0926a9787f7e3f045841562fe3f8bc064a2d085f7fc74aa6c10578cd5a708ba7"
+    },
+    "aggregate_tables": {
+      "experiments_csv_sha256": "a96ca0945c21b4a4949802567fdac7e609f7d90efd29d6c563aec346007344df",
+      "experiments_csv_bytes": 808,
+      "videos_by_experiment_csv_sha256": "35285f468889fd5393a8aa017bb3fe5635836410e1e928d83447dfa4746af545",
+      "videos_by_experiment_csv_bytes": 4674,
+      "video_experiment_rows": 25,
+      "unique_stimuli": 11
+    }
+  },
+  "study": {
+    "total_analyzed_participants": 178,
+    "experiments": 5,
+    "participants_by_experiment": [27, 31, 29, 43, 48],
+    "unique_video_stimuli": 11,
+    "shared_questions_per_repeated_stimulus": true,
+    "signals_resampled_hz": 128,
+    "quiz_question_types": ["pre_video_domain", "post_video_memory"],
+    "typical_questions_per_type_per_stimulus": "10-11",
+    "correct_option_position_in_reference_table": "option1",
+    "presentation_option_order_randomized": true
+  },
+  "decision": {
+    "broad_multimodal_quality_selection_admitted": false,
+    "possible_future_use": "narrow educational-memory or participant-specific sensor-conditioned decision diagnostic after rights and task/split gates",
+    "reasons": [
+      "Only 178 participants across five distinct protocols; largest single experiment has 48.",
+      "Only 11 stimulus/question groups recur across participants, so participant holdout is not unseen-video evaluation.",
+      "Dataset links to third-party YouTube audiovisual stimuli but does not establish rights for those source videos.",
+      "A canonical video-answer task and participant-specific response/correctness task have different target semantics."
+    ]
+  },
+  "access_scope": {
+    "public_pages_and_aggregate_csv_only": true,
+    "participant_level_records_or_signals": false,
+    "quiz_response_rows": false,
+    "stimulus_media": false,
+    "checkpoint_or_model": false,
+    "sealed_evaluation": false,
+    "training_or_inference": false,
+    "gpu_cloud_or_paid_compute": false
+  }
+}
