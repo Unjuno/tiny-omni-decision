@@ -68,11 +68,11 @@ any later split.
 The audit read `info.json`, `modality.json`, task and episode JSONL metadata,
 per-episode `ep_meta.json`, and parquet state/action/annotation columns
 directly from the tar. It compared scene IDs with the 12 local RoboCasa
-archives. The archive bytes were read for SHA-256; MP4 streams were not
-extracted, decoded, or individually inspected. No feature extraction, model
-fit, validation scoring, or GPU use occurred. No existing dataset, run,
-checkpoint, or artifact was changed. The archive and audit files were added
-only to the new attempt directory.
+archives. The archive bytes were read for SHA-256. A later six-clip visual
+spot check decoded selected MP4 members in memory; no full archive extraction
+or feature extraction occurred. No model fit, validation scoring, or GPU use
+occurred. No existing dataset, run, checkpoint, or artifact was changed. The
+archive and audit files were added only to the new attempt directory.
 
 C: had 2,459,721,728 bytes free after the archive and audit were written,
 about 2.29 GiB. The file was not extracted. Keep the 2 GiB free-space reserve;
@@ -91,3 +91,44 @@ preserving the 2 GiB reserve. Do not compensate by deleting retained runs or
 by weakening the reserve.
 
 This source screen does not close R2 or any four-modality quality gate.
+
+## Video content spot check
+
+To check that metadata-level validity corresponded to actual temporal visual
+content, decoded one episode from each instruction variant (`episode_000000`,
+2 cubes; `episode_000002`, 3 cubes) in each of the three registered cameras.
+PyAV decoded all 524 and 886 frames, respectively, at 20 fps and 256×256.
+Five evenly spaced frames per episode/camera were reviewed in a contact sheet.
+The clips contain non-static robot/environment interaction and different
+scene layouts; videos are present and decodable. This six-clip spot check is
+not a label-accuracy audit, pixel-level cube-count verification, or evidence
+that vision is necessary to answer a task. The instruction itself names the
+requested count, while the archive's per-frame task label remains constant.
+
+The contact sheet and its metadata are external, non-training QA artifacts:
+
+- `C:\CodexArtifacts\pretrained-reuse-r2-local\robocasa365-add-ice-cubes-video-sample-qa-20261207-attempt-01\sampled_frames_contact_sheet.jpg`
+  SHA-256 `de311c0fa1f5dfdbf51af0e34182876f0e2358b502601f47a1b4d5264183bb05`
+- `sampled_frames_metadata.json` SHA-256
+  `dd03c037fcc015c2ce05f5daae14aa3df775b87a556109a85868a5cbde3608ac`
+
+No archive, frames, or media were added to Git. No model was fit and no GPU
+was used.
+
+## Data-first next candidate
+
+The next stronger candidate is the pinned RoboCasa365 `GetToastedBread`
+composite-task pretraining archive (`pretrain/composite/GetToastedBread/20250731/lerobot.tar`,
+450,590,720 bytes). Its task description includes starting a toaster,
+waiting for the lever to pop, and moving the bread, which yields a more
+meaningful temporal-state target than a constant skill name. The official
+[subtask-label pipeline](https://robocasa.ai/docs/build/html/use_cases/subtask_annotations.html)
+can regenerate per-frame subtask labels from each episode's simulator states
+and model XML; these are privileged labels and are not valid for RoboCasa365
+leaderboard training. The [composite-task catalog](https://robocasa.ai/docs/build/html/tasks/composite_tasks.html)
+describes the task sequence. Before fitting, screen this task's label balance,
+scene-group support, split disjointness, and media alignment. The current C:
+free space is about 2.29 GiB; acquiring even the
+450.6 MB archive would break the existing 2 GiB reserve before extraction or
+feature-cache costs. Therefore this archive has not been downloaded or
+admitted, and the data-quality gate remains open.

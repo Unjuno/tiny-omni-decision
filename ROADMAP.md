@@ -4163,11 +4163,18 @@ gates pass. See
 
 **2026-12-07 R2 RoboCasa365 AddIceCubes data audit:** The 254,197,760-byte
 CC BY 4.0 pretraining archive was hash-verified and audited without extracting
-or decoding video. It contains 110 episodes, 107 `(layout, style)` groups,
+all videos. A six-clip spot check (two episodes, three camera views) decoded
+524/886 frames at 20 fps and confirmed non-static, valid video. It did not
+verify pixel-level labels or show that vision is necessary; the requested
+count is explicit in the instruction. It contains 110 episodes, 107
+`(layout, style)` groups,
 two task-description variants, and a constant `AddIceCubes` task-name label
 over all 70,752 rows. After excluding scene pairs present in 12 previously
 downloaded RoboCasa archives, 64 scene groups remain; this is still a single
 continuous-action skill dataset, not multi-output Decision supervision. Do
-not fit it for branch-specialization claims. No split or model run was made.
-See
+not fit it for branch-specialization claims. The next temporal-task candidate
+is `GetToastedBread` (450,590,720 bytes), whose simulator states can support
+privileged subtask-label regeneration, but current C: headroom cannot preserve
+the 2 GiB reserve while acquiring/extracting it. It remains unacquired and
+unadmitted. No split or model run was made. See
 [`R2_ROBOCASA365_ADDICECUBES_DATA_QUALITY_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_ADDICECUBES_DATA_QUALITY_20261207.md).
