@@ -1175,6 +1175,12 @@
         "500": 0
       },
       "interpretation": "site centroids are disjoint but a third of development sites are within 2 km of a fit site; ecological/site-context similarity remains possible"
+    },
+    "development_prediction_error_support_diagnostic": {
+      "receipt": "manifests/pretrained_reuse/snapshot-serengeti-development-error-support-20261206.json",
+      "receipt_sha256": "c74b901124d84e638dc350cbe457be1f067c699575e175d1f43e65148df53a66",
+      "full_external_artifact_sha256": "c207e8bf47d4f14a9132ab3918765c8110e0f623f06221121955676132d76f17",
+      "status": "descriptive only; development IDs were used for checkpoint selection"
     }
   },
   "interpretation": {

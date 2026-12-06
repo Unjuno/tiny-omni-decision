@@ -77,6 +77,42 @@ site IDs and coordinates, not publisher-validation sites or labels; see the
 [reproducible script](../../scripts/pretrained_reuse/audit_snapshot_serengeti_fit_development_spatial_proximity.py)
 and [receipt](../../manifests/pretrained_reuse/snapshot-serengeti-fit-development-spatial-proximity-20261206.json).
 
+### Saved prediction errors versus annotation support
+
+The saved single-task and joint development predictions were joined to the
+frozen consensus support fields without loading media or changing weights. The
+query IDs and prediction-file hashes were checked against the frozen cohort.
+Overall accuracy/NLL/Brier/ECE reproduce the original evaluator; grouped ECE
+uses the same 15 confidence bins. These are still checkpoint-selection
+development metrics, not independent validation.
+
+For positive presence queries, lower target-species vote support coincides
+with lower accuracy in both arms: in presence-only, `<10` votes gives 63.2%
+(n=68), `10–14` gives 87.0% (n=653), and `15+` gives 89.4% (n=303). The joint
+arm is 79.4%, 84.5%, and 88.1% in those same groups. This is consistent with
+weakly supported positive labels being harder, but species mix, site, and image
+visibility are confounded with vote support.
+
+For count queries, accuracy does not rise with vote support: count-only is
+73.8% for `<10` votes (n=65), 61.8% for `10–14` (n=629), and 60.1% for `15+`
+(n=298). The small low-vote group and differing species/count-bin composition
+make this non-causal; more votes are not equivalent to a correct count.
+Count-only accuracy is also 72.1% for events with 1–2 images (n=190) versus
+59.7% for 3-image events (n=802). That counterintuitive result calls for
+stratifying by species and count bin plus actual visual visibility; it does
+not show that fewer images help. Presence accuracy changes little between
+1–2 and 3-image events. For negative presence questions there is no
+species-specific vote count, so event classification count is only an
+annotation-effort proxy and cannot establish confidence in an absence label.
+
+This diagnostic narrows the data question: sparse positive-species votes are
+associated with harder presence decisions, while the count and image-count
+patterns are dominated or obscured by task composition. It does not isolate
+label noise from image difficulty. Full grouped Accuracy/NLL/Brier/ECE, counts,
+and hashes are in the [diagnostic receipt](../../manifests/pretrained_reuse/snapshot-serengeti-development-error-support-20261206.json);
+the [script](../../scripts/pretrained_reuse/diagnose_snapshot_serengeti_development_error_support.py)
+reuses only fixed predictions and the existing development metadata.
+
 ## Model and fixed protocol
 
 - Image encoder: `facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056`,

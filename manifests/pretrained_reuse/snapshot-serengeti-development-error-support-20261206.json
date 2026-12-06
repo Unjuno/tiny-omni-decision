@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "diagnostic_id": "snapshot-serengeti-development-error-support-20261206",
+  "status": "DEVELOPMENT_ONLY_DESCRIPTIVE_DIAGNOSTIC_NOT_CAUSAL",
+  "full_artifact_sha256": "c207e8bf47d4f14a9132ab3918765c8110e0f623f06221121955676132d76f17",
+  "source_hashes": {
+    "cohort_sha256": "b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f",
+    "consensus_sha256": "1cffda9c0dbc71596b1d258f569d1c0fc7f46e2bde2e95e9e0378d379b4c5180",
+    "run_config_sha256": "5a6031f1cfd187a4e289ac9403eec8d61fde5f6c44ee1c87c65da5d94140ea40"
+  },
+  "prediction_hashes": {
+    "count/count-development-predictions.json": "736ebe91e0d1591da8e163fe1ba4fab162aef9ae2a92f971e79e160c2105acef",
+    "joint/count-development-predictions.json": "f3cc092197748fd34655b8e82c1bc94679955302d7f2c219d44dddaf0042a67e",
+    "joint/presence-development-predictions.json": "a04a1fd67b893fba06d72c3d5a35ace5db55b2bdf142ba1575c37d9dce5cd1ea",
+    "presence/presence-development-predictions.json": "5cdcd8ecfeb7c617592f502a1c262d48163a7183f8616c49e1f59a3b147625d9"
+  },
+  "scope": {
+    "development_query_count": 3040,
+    "development_split_used_for_checkpoint_selection": true,
+    "media_opened": false,
+    "publisher_validation_labels_analyzed": false,
+    "sealed_audit_used": false,
+    "weights_or_training_changed": false
+  },
+  "support_definitions": {
+    "buckets": {
+      "images": "1-2, 3, 4+",
+      "species_votes": "<10, 10-14, 15+"
+    },
+    "image_count": "NumImages recorded for the capture event",
+    "negative_presence": "event-level NumClassifications proxy; absent species have no direct species vote count",
+    "positive_presence_and_count": "NumVotes for the queried species in publisher consensus metadata"
+  },
+  "metrics_by_arm_and_task": {
+    "count": {
+      "count": {
+        "overall": {
+          "accuracy": 0.6209677419354839,
+          "brier": 0.49155119259050756,
+          "ece_15_bins": 0.0462937453731654,
+          "n": 992,
+          "nll": 1.1265131977268754
+        },
+        "by_event_image_count": {
+          "1-2": {
+            "accuracy": 0.7210526315789474,
+            "brier": 0.39917351569705023,
+            "ece_15_bins": 0.08107197574878998,
+            "n": 190,
+            "nll": 0.9108370216681457
+          },
+          "3": {
+            "accuracy": 0.5972568578553616,
+            "brier": 0.5134361783882097,
+            "ece_15_bins": 0.04328432779508339,
+            "n": 802,
+            "nll": 1.1776085511572465
+          }
+        },
+        "by_target_species_vote_support": {
+          "10-14": {
+            "accuracy": 0.6184419713831478,
+            "brier": 0.4896583968471545,
+            "ece_15_bins": 0.05480716224694669,
+            "n": 629,
+            "nll": 1.1247400240265037
+          },
+          "15+": {
+            "accuracy": 0.6006711409395973,
+            "brier": 0.5163890179064041,
+            "ece_15_bins": 0.06900276238686286,
+            "n": 298,
+            "nll": 1.173985782644399
+          },
+          "<10": {
+            "accuracy": 0.7384615384615385,
+            "brier": 0.39599575533561093,
+            "ece_15_bins": 0.09344214705320508,
+            "n": 65,
+            "nll": 0.9260285200670546
+          }
+        },
+        "target_counts": {
+          "1": 581,
+          "10": 7,
+          "11-50": 66,
+          "2": 146,
+          "3": 67,
+          "4": 50,
+          "5": 39,
+          "6": 16,
+          "7": 8,
+          "8": 6,
+          "9": 6
+        },
+        "queries_without_target_species_vote_record": 0
+      }
+    },
+    "joint": {
+      "count": {
+        "overall": {
+          "accuracy": 0.6401209677419355,
+          "brier": 0.4784822929957193,
+          "ece_15_bins": 0.04066491410917333,
+          "n": 992,
+          "nll": 1.1058848246453241
+        },
+        "by_event_image_count": {
+          "1-2": {
+            "accuracy": 0.7368421052631579,
+            "brier": 0.3699962770048709,
+            "ece_15_bins": 0.0707479738091168,
+            "n": 190,
+            "nll": 0.8201984365137504
+          },
+          "3": {
+            "accuracy": 0.6172069825436409,
+            "brier": 0.5041834688539006,
+            "ece_15_bins": 0.044951164700146644,
+            "n": 802,
+            "nll": 1.1735661385418321
+          }
+        },
+        "by_target_species_vote_support": {
+          "10-14": {
+            "accuracy": 0.6422893481717011,
+            "brier": 0.47755817207132867,
+            "ece_15_bins": 0.048007059220479306,
+            "n": 629,
+            "nll": 1.1162799160562027
+          },
+          "15+": {
+            "accuracy": 0.610738255033557,
+            "brier": 0.5090751980180938,
+            "ece_15_bins": 0.055161340174659006,
+            "n": 298,
+            "nll": 1.1525357802612524
+          },
+          "<10": {
+            "accuracy": 0.7538461538461538,
+            "brier": 0.34716823706916816,
+            "ece_15_bins": 0.07349551595174351,
+            "n": 65,
+            "nll": 0.7914156358608823
+          }
+        },
+        "target_counts": {
+          "1": 581,
+          "10": 7,
+          "11-50": 66,
+          "2": 146,
+          "3": 67,
+          "4": 50,
+          "5": 39,
+          "6": 16,
+          "7": 8,
+          "8": 6,
+          "9": 6
+        },
+        "queries_without_target_species_vote_record": 0
+      },
+      "presence": {
+        "overall": {
+          "accuracy": 0.791015625,
+          "brier": 0.28373528939305526,
+          "ece_15_bins": 0.020476122910622504,
+          "n": 2048,
+          "nll": 0.4407374327216313
+        },
+        "by_event_image_count": {
+          "1-2": {
+            "accuracy": 0.7972972972972973,
+            "brier": 0.28257521766609667,
+            "ece_15_bins": 0.03861406539474522,
+            "n": 444,
+            "nll": 0.43473775890984295
+          },
+          "3": {
+            "accuracy": 0.7892768079800498,
+            "brier": 0.2840564065045081,
+            "ece_15_bins": 0.02401542919978242,
+            "n": 1604,
+            "nll": 0.44239819031043026
+          }
+        },
+        "by_target_species_vote_support": {
+          "10-14": {
+            "accuracy": 0.8453292496171516,
+            "brier": 0.22194141088063454,
+            "ece_15_bins": 0.08184096312997532,
+            "n": 653,
+            "nll": 0.3751376906499804
+          },
+          "15+": {
+            "accuracy": 0.8811881188118812,
+            "brier": 0.19520422282518884,
+            "ece_15_bins": 0.09455833714393892,
+            "n": 303,
+            "nll": 0.34569150277472843
+          },
+          "<10": {
+            "accuracy": 0.7941176470588235,
+            "brier": 0.3562519896943241,
+            "ece_15_bins": 0.18191381675355578,
+            "n": 68,
+            "nll": 0.6043204310905174
+          },
+          "event_classifications_10-14": {
+            "accuracy": 0.7704918032786885,
+            "brier": 0.2940047550762866,
+            "ece_15_bins": 0.09216411949181166,
+            "n": 488,
+            "nll": 0.43220408102153396
+          },
+          "event_classifications_15+": {
+            "accuracy": 0.6921641791044776,
+            "brier": 0.39051454492434573,
+            "ece_15_bins": 0.11350708821816233,
+            "n": 536,
+            "nll": 0.561401947809806
+          }
+        },
+        "target_counts": {
+          "no": 1024,
+          "yes": 1024
+        },
+        "queries_without_target_species_vote_record": 1024
+      }
+    },
+    "presence": {
+      "presence": {
+        "overall": {
+          "accuracy": 0.80322265625,
+          "brier": 0.27715798242299816,
+          "ece_15_bins": 0.034560282656457296,
+          "n": 2048,
+          "nll": 0.42868654045379406
+        },
+        "by_event_image_count": {
+          "1-2": {
+            "accuracy": 0.8018018018018018,
+            "brier": 0.27913064894785633,
+            "ece_15_bins": 0.029509743457441923,
+            "n": 444,
+            "nll": 0.4312480106617101
+          },
+          "3": {
+            "accuracy": 0.8036159600997507,
+            "brier": 0.2766119325869396,
+            "ece_15_bins": 0.04008265203817233,
+            "n": 1604,
+            "nll": 0.4279775050595824
+          }
+        },
+        "by_target_species_vote_support": {
+          "10-14": {
+            "accuracy": 0.8698315467075038,
+            "brier": 0.19444502144858286,
+            "ece_15_bins": 0.06956691070136028,
+            "n": 653,
+            "nll": 0.3359751767573368
+          },
+          "15+": {
+            "accuracy": 0.8943894389438944,
+            "brier": 0.16645812256140335,
+            "ece_15_bins": 0.09028925695041617,
+            "n": 303,
+            "nll": 0.30468911134148063
+          },
+          "<10": {
+            "accuracy": 0.6323529411764706,
+            "brier": 0.5126154697026685,
+            "ece_15_bins": 0.189875247723916,
+            "n": 68,
+            "nll": 0.8021627264681596
+          },
+          "event_classifications_10-14": {
+            "accuracy": 0.7950819672131147,
+            "brier": 0.28864630425714544,
+            "ece_15_bins": 0.08699701567653753,
+            "n": 488,
+            "nll": 0.42599789774244234
+          },
+          "event_classifications_15+": {
+            "accuracy": 0.6996268656716418,
+            "brier": 0.4001733011996297,
+            "ece_15_bins": 0.144985328748155,
+            "n": 536,
+            "nll": 0.566797395880993
+          }
+        },
+        "target_counts": {
+          "no": 1024,
+          "yes": 1024
+        },
+        "queries_without_target_species_vote_record": 1024
+      }
+    }
+  },
+  "limits": [
+    "Metrics are against the same exposed development consensus labels used for checkpoint selection.",
+    "Support strata are descriptive and confounded by species, target class, count bin, site, and image visibility.",
+    "NumVotes is a support indicator, not a probability that a label is correct.",
+    "Negative presence labels have no species-specific vote count; event classifications are only a proxy for annotation effort.",
+    "No uncertainty interval or causal claim is made for small strata."
+  ]
+}
