@@ -4066,3 +4066,14 @@ with the publisher's 381-part claim. The observed gripper support is below the
 provisional 200-group screen; seven human demonstrators and unresolved object
 identity/participant-use scope keep this a non-admitted candidate. No media,
 sensor payload, GPU, or fit was used. [Audit report and hashes](docs/pretrained_reuse/R2_HOI_CONFIRMED_INTERACTION_AUDIT_20261207.md).
+
+**2026-12-07 R2 heterogeneous-output data screen:** The pinned NVIDIA
+PhysicalAI augmented set aligns video, depth, robot/object state, and action,
+but its 1,000 trajectories descend from only 10 teleoperation demonstrations
+and one fixed-order stacking task; independent source groups are not identified
+in the publisher card. It has no audio or speech/drawing target. Do not count
+synthetic trajectories as independent support or use it to claim broad branch
+specialization. No payload was downloaded and no fit was run. This reinforces
+the current data-first gate: distinct modality-specific losses are only useful
+if the source provides independent, reliable, aligned target examples. See
+[`R2_PHYSICALAI_AUGMENTED_MULTIOUTPUT_SCREEN_20261207.md`](docs/pretrained_reuse/R2_PHYSICALAI_AUGMENTED_MULTIOUTPUT_SCREEN_20261207.md).
