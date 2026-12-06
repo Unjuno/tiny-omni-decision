@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "PASS_HOI_INSTANCE_SCHEMA_AUDIT_SCOPED",
+  "source": "Hoi! dataset",
+  "official_data_license": "CC BY 4.0",
+  "official_index_sha256": "736625d38c093ab45e8e414a5348121e7c33f9309ae10fc251bbe5e20a4fd609",
+  "official_code_revision": "timengelbracht/hoi-dataset-tools@f60ef1669859e2b3ac71743923292ccbedb0e1df",
+  "archive": {
+    "file_id": 53964,
+    "path": "wardrobe_2/leica/001/instance_annotations_3d.zip",
+    "bytes": 2362091,
+    "sha256": "219c5c0d94c0ecc742f6363e553c5687a248d2cecfc6715986ef0463428d682e"
+  },
+  "json_member_sha256": "541fbf5dd1950a8650299050d8d287a2e2f105d7380b3c22cb23a1e9d6e94d1b",
+  "result_sha256": "843e454278e43737cf7acccd694099ef9ab97e686b03e9966af0d1541b1cddd25",
+  "audit_script_sha256": "c45617d194403b59f2b568150a83b1eb6ec90522e25a13bdca9ab19e83116560",
+  "scope": {
+    "recording_location": "wardrobe_2",
+    "setup": "001",
+    "instances": 4,
+    "class_counts": {"prismatic": 4},
+    "numeric_axis_ground_truth": false,
+    "dynamic_state_fields": false,
+    "ply_point_clouds_opened": false,
+    "recorded_media_opened": false,
+    "checkpoint_loaded": false,
+    "model_or_gpu_run": false
+  },
+  "matched_av_sensor_groups": 22,
+  "matched_av_sensor_locations": 18,
+  "matched_av_sensor_bytes": 65713039258,
+  "media_or_sensor_archives_downloaded": false,
+  "hidden_challenge_split_opened": false,
+  "report": "docs/pretrained_reuse/R2_HOI_INSTANCE_LABEL_SCHEMA_FOLLOWUP_20261206.md",
+  "script": "scripts/audit_hoi_instance_annotation_zip.py"
+}
