@@ -4295,3 +4295,8 @@ third-party mirror is excluded. Keep `REVIEW / NOT ADMITTED` pending a rights-
 valid feature/media path and a predeclared binary event Decision protocol. No
 data payload or model was accessed. See
 [`R2_UNAV100_SOURCE_SCREEN_20261026.md`](docs/pretrained_reuse/R2_UNAV100_SOURCE_SCREEN_20261026.md).
+The candidate manifest was corrected in the same follow-up: its split label
+now reflects the verified video-ID partition, while ambiguous feature/media
+reuse and composite rights are `null` instead of allowed. Manifest validation
+returns `REVIEW` for the candidate and each component; no candidate catalog was
+changed.

@@ -150,3 +150,15 @@ Official source snapshots fetched in memory on 2026-12-07 (no local copies):
 The disposition remains `REVIEW / NOT ADMITTED`; this follow-up strengthens
 the data-quality case but does not resolve underlying-media rights or prove
 that a compact pretrained-reuse readout can achieve product-quality Decisions.
+
+### Candidate-manifest correction
+
+The prior candidate manifest overclaimed `media_redistribution_allowed: true`
+for the combined annotation/feature component and called the official split
+unverified despite the measured zero YouTube-ID overlap. The manifest now
+records video-ID-disjoint splits while retaining unknown scene/pretraining
+independence, and sets composite/commercial/training/redistribution decisions
+to unresolved where artifact scope is not pinned. The raw-video component
+remains `PER-SOURCE` with every permission unknown; project trust remains
+`review`. `validate-dataset-manifest` passes and reports the entire candidate
+and both source components as `REVIEW`. No allowlist or data catalog changed.
