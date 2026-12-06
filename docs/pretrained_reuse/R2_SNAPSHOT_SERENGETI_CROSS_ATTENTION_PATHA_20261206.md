@@ -1,102 +1,151 @@
 # Snapshot Serengeti frozen-feature cross-attention Path A
 
-## Scope and status
+## Result and scope
 
-This is a train-sites-only image-plus-text Decision pilot for the
-Pretrained World Representation Reuse roadmap. It tests one shared spatial
-cross-attention trunk with separate output losses for event-level species
-presence and crowd-derived count. This is a task-head experiment, not a
-four-modality or sensor-fusion result.
+Completed on 2026-12-06 as an exploratory, image-plus-English-text Decision
+pilot. It compares single-task and joint-task readouts over the same frozen
+features and internal development questions. The joint arm did not show a
+clear paired improvement over either single-task arm. All arms show development
+overfit after their selected epoch. No result promotes a product Teacher or
+supports a general-purpose 95–98% accuracy claim.
 
-Status on 2026-12-06: the deterministic cohort and event-level split are
-frozen; pinned DINOv2 and MiniLM load checks passed; extraction and training
-smokes passed. Full frozen-feature extraction is running on the fixed cohort.
-No quality result is claimed until all fit/development events are extracted,
-the three planned readout arms complete, and prediction/checkpoint integrity
-checks pass.
+This is not a video-temporal, audio, sensor, or four-modality evaluation. Each
+capture event contributes its available still images, whose spatial tokens are
+averaged; this removes temporal order.
 
-## Data and known limitations
+## Data provenance and quality limits
 
-The cohort uses only the publisher's train sites: 143 fit sites and 36
-development sites, seed 17. It contains 2,048 balanced binary presence queries
-and 992 auxiliary count queries per fold, spanning eight species. Events and
-media identities are site-disjoint across fit and development, and every
-event's images remain together. The exact cohort file SHA-256 is
-`b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f`.
+The frozen cohort uses publisher train sites only: 143 fit sites and 36
+internal development sites, seed 17. It contains 2,030 fit events / 5,300
+unique images and 1,990 development events / 5,106 unique images. The splits
+have zero site, event, or media identity overlap; all images belonging to an
+event stay together. Each fold has 2,048 balanced binary presence questions
+and 992 auxiliary 12-option count questions over eight species. The cohort
+file SHA-256 is
+`b82c49ba9027fefa6111f8c63c35793ada36bb84745067bc0d5f1ab2dd806e3f`.
 
-Presence negatives mean the selected species was absent from the event-level
-consensus record; no new human relabeling was performed. Count queries are
-included only when Dryad and LILA bins agree. That agreement is not independent
-ground truth, and the 12-bin count distribution is highly skewed. Count metrics
-are auxiliary and will not establish counting quality. Development is an
-internal holdout of publisher train sites, not a blind benchmark. DINOv2 LVD
-exact/near overlap with Snapshot Serengeti is UNKNOWN. The cohort rationale,
-support tables, and source limitations are in
-[`R2_SNAPSHOT_SERENGETI_MULTITASK_PILOT_COHORT_20261206.md`](R2_SNAPSHOT_SERENGETI_MULTITASK_PILOT_COHORT_20261206.md).
+Data quality is a material limitation, not a footnote. Presence labels come
+from publisher crowd consensus; we did not independently relabel the selected
+images. A “no” means the species is absent from that event-level consensus,
+not that a human verified every image. Counts are retained only when Dryad and
+LILA bins agree, but the two files are not independent ground truth. The count
+distribution is skewed and count performance is only an auxiliary signal.
+Human-tagged events are excluded. The bottom 12% is black-masked to reduce
+camera/time overlays, which may also hide animals near image edges. Quality
+and difficulty vary with visibility, blur, occlusion, night lighting, and
+empty events. The development fold is a site-held-out subset of the publisher
+training sites, not a blind external test, and it was used for checkpoint
+selection. Exact/near overlap between DINOv2 LVD-142M pretraining and Snapshot
+Serengeti is **UNKNOWN**.
 
-## Frozen representations and model comparison
+These facts prevent attributing the measured errors to model capacity alone.
+No claim is made that the cohort is a high-quality gold-standard benchmark.
 
-- Image: `facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056`,
-  22,056,576 frozen parameters; exact weight SHA-256
+## Model and fixed protocol
+
+- Image encoder: `facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056`,
+  22,056,576 frozen parameters; weight SHA-256
   `ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1`.
-- Text: `sentence-transformers/paraphrase-MiniLM-L3-v2@4ca70771034acceecb2e72475f72050fcdde4ddc`,
-  17,389,824 frozen parameters; exact weight SHA-256
+- Text encoder: `sentence-transformers/paraphrase-MiniLM-L3-v2@4ca70771034acceecb2e72475f72050fcdde4ddc`,
+  17,389,824 frozen parameters; weight SHA-256
   `cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433`.
-- For each capture event, use all its images, black-mask the bottom 12%, run
-  the pinned DINO processor, then average each of the 257 spatial tokens across
-  event frames. The cache keeps CLS plus 256 patch tokens in fp16. Raw images
-  are streamed in memory and not written to disk.
-- MiniLM embeds the fixed English question-plus-candidate strings. Species
-  names are mapped to readable English before encoding. Prompt templates are
-  fixed in the runner; no prompt search or validation-based wording selection.
-- The readout projects image and candidate tokens to width 128, uses four-head
-  cross-attention from each candidate to the event spatial tokens, and has
-  independent presence/count output heads. It has 231,682 trainable parameters.
-- Compare `presence` only, `count` only, and `joint` (equal-weight mean of the
-  two cross-entropy losses per update). Seed 17, 24 epochs, AdamW
-  `lr=1e-3`, `weight_decay=1e-4`; preserve every epoch, best validation
-  checkpoint, final checkpoint, and option probabilities. Selection is the
-  earliest strict minimum task macro-species validation NLL. The joint arm also
-  logs sampled cosine similarity between presence/count gradients on the
-  shared trunk, once per epoch.
+- For each event, process all images with the pinned DINO processor after
+  masking the bottom 12%, then average each of 257 spatial tokens across the
+  event images. Cache shape is `[257, 384]`, fp16. Raw JPEGs are streamed in
+  memory and none are saved to the feature output.
+- Fixed English question/candidate text embeddings; no prompt search.
+- Readout: shared width-128 image-to-option cross-attention, four heads, and
+  separate presence/count heads; 231,682 trainable parameters. Best checkpoint
+  is 933,440 bytes.
+- Seed 17, 24 epochs, AdamW `lr=1e-3`, `weight_decay=1e-4`; batch size 32 for
+  presence and 16 for count. Joint loss is the equal mean of the two task CE
+  losses per update. The joint sampler cycles the shorter count batches; the
+  realized extra query occurrences are recorded in the run artifact.
+- Select earliest strict minimum of mean task macro-species validation NLL.
+  Preserve best and final weights separately. Training CE is an epoch-aggregated
+  rolling metric, not a fixed-example generalization-gap estimate.
 
-## Staged execution log
+## Measured validation results
 
-- Initial extraction attempt stopped at the pinned cohort-hash gate before
-  reading media. It exposed a one-character SHA-256 transcription error in
-  the previous report/manifest; those two repository records were corrected
-  to the actual file hash above.
-- Sequential extraction attempt stopped after 43 fit events because measured
-  network throughput projected more than three hours. Its partial feature
-  files are retained under the local attempt-02 output and are not used for
-  model fitting.
-- Batched smoke attempt processed 2 fit + 2 development events (4 images),
-  produced finite `[257, 384]` fp16 features, and verified per-image hashes.
-  The 1-epoch CPU readout smoke completed all three arms and exact best reload.
-  Its two-query scores are plumbing checks only and are not quality evidence.
-- Full extraction uses eight-event batches and twelve bounded HTTP workers in
-  a fresh D-drive output. At the time of writing this section, this run is in
-  progress. A remote connection reset ended the first process at 1,040 fit
-  events; per-event media/feature hashes were checked and the same attempt was
-  resumed with bounded retries. No event was silently skipped. Final elapsed
-  time, actual transfer bytes/rate, GPU use, full validation metrics,
-  site-cluster uncertainty, and comparison conclusions will be added only
-  from completed artifacts.
+All numbers below use the same 36 development sites and fixed questions. The
+development split also selected the checkpoints, so these are exploratory
+selection-set scores.
 
-## Integrity and interpretation rules
+| Arm / selected epoch | Task | N | Accuracy | NLL | Brier | ECE | Macro-species Accuracy / NLL / Brier / ECE |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Presence-only / 6 | Presence | 2,048 | 0.8032 | 0.4287 | 0.2772 | 0.0346 | 0.8032 / 0.4287 / 0.2772 / 0.0772 |
+| Count-only / 15 | Count | 992 | 0.6210 | 1.1265 | 0.4916 | 0.0463 | 0.6182 / 1.1352 / 0.4948 / 0.1007 |
+| Joint / 13 | Presence | 2,048 | 0.7910 | 0.4407 | 0.2837 | 0.0205 | 0.7910 / 0.4407 / 0.2837 / 0.0649 |
+| Joint / 13 | Count | 992 | 0.6401 | 1.1059 | 0.4785 | 0.0407 | 0.6371 / 1.1148 / 0.4818 / 0.0927 |
 
-All fitted readouts use the same frozen train and internal development IDs,
-all candidate options, and exact pinned feature hashes. Do not inspect the
-publisher validation or sealed audit. DINO features were computed after
-site-disjoint splitting, but pretraining overlap remains unknown, so results
-cannot be described as contamination-free. The bottom-mask can remove animals
-near image edges. Multiple images from one capture event are one example group,
-not independent samples. Report site-grouped bootstrap uncertainty for
-presence-only versus joint predictions; the selected development split also
-serves model selection, so intervals are diagnostic, not blind confirmation.
+Presence-only balanced-prior baseline is 0.5000 accuracy / 0.6931 NLL /
+0.5000 Brier / 0.0000 ECE. Count fit-prior baseline is 0.5817 accuracy /
+1.4145 NLL / 0.5952 Brier / 0.0450 ECE; macro-species accuracy 0.5774 and
+NLL 1.4244. Thus readouts beat these simple baselines on the internal split,
+but the baselines do not correct label uncertainty or pretraining overlap.
 
-The result applies only to Snapshot Serengeti camera-trap presence/count
-decisions with text labels. It does not validate audio, video reasoning,
-continuous sensor inputs, temporal state, or 95–98% general-purpose Decision
-accuracy. A positive joint-task result would justify further data audits, not
-an Omni product promotion.
+The weakest presence species in the selected single-task arm is zebra
+(0.7344 accuracy); count is particularly weak on wildebeest (0.4915) and zebra
+(0.3554). Per-species accuracy/NLL/Brier/ECE for every arm are stored in
+`results.json` and this report’s machine-readable manifest.
+
+## Shared-task comparison and overfit
+
+Paired site bootstrap used 2,000 resamples of the 36 development sites, seed
+17, with paired differences defined as joint minus single-task. Presence:
+accuracy difference −1.19 percentage points, 95% interval [−2.89, +0.57];
+NLL difference +0.0118, interval [−0.0127, +0.0361]. Count: accuracy
+difference +1.90 points, interval [−0.44, +4.23]; NLL difference −0.0201,
+interval [−0.0591, +0.0137]. Each interval includes zero. The development set
+was used for model selection, so bootstrap intervals are diagnostic, not blind
+confirmation. Joint training modestly improves the count point estimates but
+does not establish a reliable gain; presence point estimates decline while
+ECE improves.
+
+Overfitting is visible in every arm. Presence-only training CE falls from
+about 0.396 at selected epoch 6 to 0.149 at epoch 24, while validation NLL
+rises from 0.4287 to about 0.5208. Count-only validation NLL is best at epoch
+15 (1.1352) and rises to about 1.2868 at epoch 24 as training CE continues
+down to about 0.736. Joint selected at epoch 13 (selector 0.7778); by epoch
+24 training CE falls to 0.259/0.788 for presence/count while validation
+macro-species NLL rises to about 0.5029/1.3155. Do not interpret the rolling
+training CE as a fixed-holdout gap.
+
+## Execution and integrity
+
+- Source commit: `b3bf1ce42fc3b0b21c7d50ba350195e0e8984873`.
+- Effective run config: `config.json`, SHA-256
+  `5a6031f1cfd187a4e289ac9403eec8d61fde5f6c44ee1c87c65da5d94140ea40`.
+- Feature manifest SHA-256:
+  `ffced0ed1dd4bf07c5c4dd4ac34c78eab2145b1532261517e97697f3686b7c47`.
+- Full frozen event-feature extraction completed for 4,020 events and 10,406
+  unique image paths; 7,645,642,329 bytes streamed, 793,966,080 feature bytes.
+  Feature verification checked hashes, shapes, dtype and finiteness. Extraction
+  used bounded batched requests and resumed the same attempt after a remote
+  connection reset; no event was silently skipped.
+- Training ran on an NVIDIA RTX 3080 Laptop 16 GB, CUDA 12.4, Python 3.11.9,
+  PyTorch 2.6.0+cu124, Transformers 5.6.2. It ran from 12:43:57.664 to
+  12:46:09.521 +09:00 (about 132 seconds), no cloud compute or cost. Extraction
+  was also local. The full configuration, per-example predictions, all
+  histories, initial/best/final weights, and their SHA-256 hashes are captured
+  by `snapshot-serengeti-cross-attention-patha-20261206.json`.
+- Publisher validation labels and sealed audit were not loaded. Legacy datasets,
+  Teacher artifacts, and unrelated runs were not modified.
+
+## Conclusion and next data work
+
+This run confirms that the frozen-feature Path A code can fit and evaluate a
+small image/text Decision readout on the selected Snapshot cohort. It does not
+show that cross-attention is clearly better than task-specific readouts, and
+all arms overfit this modest development split. The result is **not** evidence
+that more model capacity is the main bottleneck. Label reliability, visibility,
+site/species coverage, and DINO pretraining overlap remain unresolved.
+
+Before expanding the architecture or claiming broader quality, improve the
+data evidence: independently audit a stratified sample of difficult and easy
+events; quantify consensus uncertainty and empty/occluded/night subsets; check
+site and geographic-neighbor separation; and seek a source/checkpoint pair
+with auditable pretraining non-overlap. Keep those data-quality checks separate
+from tuning on this already-used development fold. Audio, temporal video, and
+sensor pathways remain untested; the broader Pretrained World Representation
+Reuse goal remains open.
