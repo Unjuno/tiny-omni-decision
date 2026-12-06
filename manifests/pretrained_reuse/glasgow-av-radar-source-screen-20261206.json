@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "audit_id": "glasgow-av-radar-source-screen-20261206",
+  "status": "NOT_ADMITTED_FOR_BROAD_QUALITY_SELECTION",
+  "source": {
+    "publisher": "University of Glasgow Enlighten Research Data",
+    "title": "Synergising Multi-Modal Data: Unveiling Audio-Visual and Radar Insights",
+    "doi": "10.5525/gla.researchdata.2109",
+    "url": "https://researchdata.gla.ac.uk/2109/",
+    "retrieved_date": "2026-12-06",
+    "record_http_status": 200,
+    "record_response_bytes": 51800,
+    "record_response_sha256": "57dc5052df3d27462b71aa09ecdbfef0f319be71e5ed1e46e52d4b51c11f8e71",
+    "dataset_license": "CC-BY-4.0 per publisher record",
+    "identifiable_av_media_controlled_access": true,
+    "approximate_bundle_bytes_decimal": 17000000000,
+    "data_access_request_required": true
+  },
+  "task": {
+    "type": "closed-vocabulary speech recognition",
+    "reported_labeled_samples": 800,
+    "speakers": 4,
+    "unique_words": 10,
+    "repetitions_per_speaker_word": 20,
+    "modalities": ["audio", "video", "uwb_radar"],
+    "speaker_is_independent_group": true,
+    "source_split_metadata_publicly_described": false,
+    "all_samples_are_independent": false
+  },
+  "published_system_result": {
+    "accuracy": 0.872,
+    "inference_milliseconds": 25.623,
+    "reproduced_here": false,
+    "source": "https://eprints.gla.ac.uk/352488/"
+  },
+  "decision": {
+    "broad_quality_selection_admitted": false,
+    "possible_future_use": "low-power speaker-held-out speech/radar diagnostic only, after access and split audit",
+    "reason": "Only four independent speakers and ten repeated lexical targets; controlled-access identifiable media and no public group-disjoint split description."
+  },
+  "accessed": {
+    "public_record_only": true,
+    "dataset_bundle": false,
+    "media_or_labels": false,
+    "sealed_or_public_evaluation_labels": false,
+    "checkpoint_or_model": false,
+    "access_request_or_personal_data_submission": false,
+    "training_or_inference": false,
+    "gpu_or_cloud": false
+  }
+}
