@@ -1,16 +1,15 @@
 from __future__ import annotations
 
 import numpy as np
-import torch
-
-from scripts.pretrained_reuse.train_snapshot_serengeti_cross_attention_patha import (
-    candidate_prompt,
-    prediction_metrics,
-    shared_gradient_cosine,
-)
+import pytest
 
 
 def test_candidate_prompts_bind_task_species_and_option() -> None:
+    pytest.importorskip("torch")
+    from scripts.pretrained_reuse.train_snapshot_serengeti_cross_attention_patha import (
+        candidate_prompt,
+    )
+
     assert candidate_prompt("presence", "gazellethomsons", "yes") == (
         "Question: Is a Thomson's gazelle visible in these camera-trap images? "
         "Candidate answer: yes."
@@ -19,6 +18,11 @@ def test_candidate_prompts_bind_task_species_and_option() -> None:
 
 
 def test_probability_metrics_include_species_macro_and_calibration() -> None:
+    pytest.importorskip("torch")
+    from scripts.pretrained_reuse.train_snapshot_serengeti_cross_attention_patha import (
+        prediction_metrics,
+    )
+
     rows = [
         {"species": "zebra", "options": ["no", "yes"], "target": "yes"},
         {"species": "buffalo", "options": ["no", "yes"], "target": "no"},
@@ -32,6 +36,11 @@ def test_probability_metrics_include_species_macro_and_calibration() -> None:
 
 
 def test_shared_gradient_cosine_detects_conflict() -> None:
+    torch = pytest.importorskip("torch")
+    from scripts.pretrained_reuse.train_snapshot_serengeti_cross_attention_patha import (
+        shared_gradient_cosine,
+    )
+
     parameter = torch.nn.Parameter(torch.tensor([1.0, 2.0]))
     loss_presence = parameter[0]
     loss_count = -parameter[0]

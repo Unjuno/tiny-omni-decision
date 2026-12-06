@@ -310,6 +310,12 @@ def train_arm(
     torch.save(initial, out / "initial.pt")
     best_task_probabilities: dict[str, np.ndarray] = {}
     start_time = time.perf_counter()
+    train_seconds = 0.0
+    evaluation_seconds = 0.0
+    update_count = 0
+    consumed_query_ids = {task: [] for task in active_tasks}
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
 
     for epoch in range(1, epochs + 1):
         model.train()
@@ -334,12 +340,18 @@ def train_arm(
         else:
             steps = len(batches_by_task[active_tasks[0]])
             steps_by_task = {active_tasks[0]: batches_by_task[active_tasks[0]]}
+        if device.type == "cuda":
+            torch.cuda.synchronize()
+        train_start = time.perf_counter()
         for step in range(steps):
             optimizer.zero_grad(set_to_none=True)
             losses = []
             losses_by_task = {}
             for task in active_tasks:
                 batch_indices = steps_by_task[task][step]
+                consumed_query_ids[task].extend(
+                    fit[task][index]["query_id"] for index in batch_indices
+                )
                 image, options, targets = batch_inputs(
                     fit[task], batch_indices, features, bank, task, device
                 )
@@ -371,7 +383,12 @@ def train_arm(
             ):
                 raise ValueError("non-finite gradient")
             optimizer.step()
+        if device.type == "cuda":
+            torch.cuda.synchronize()
+        train_seconds += time.perf_counter() - train_start
+        update_count += steps
 
+        evaluation_start = time.perf_counter()
         task_probabilities = {
             task: evaluate(
                 model, development[task], features, bank, task, device, batch_sizes[task]
@@ -382,6 +399,9 @@ def train_arm(
             task: prediction_metrics(development[task], task_probabilities[task])
             for task in active_tasks
         }
+        if device.type == "cuda":
+            torch.cuda.synchronize()
+        evaluation_seconds += time.perf_counter() - evaluation_start
         score = float(np.mean([task_metrics[task]["macro_species_nll"] for task in active_tasks]))
         row = {
             "epoch": epoch,
@@ -456,6 +476,30 @@ def train_arm(
         "final_checkpoint_sha256": sha256_file(out / "final.pt"),
         "best_reload_exact": reload_exact,
         "training_seconds": time.perf_counter() - start_time,
+        "train_step_seconds": train_seconds,
+        "validation_seconds": evaluation_seconds,
+        "optimizer_update_count": update_count,
+        "peak_vram_bytes": (
+            torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None
+        ),
+        "training_accounting": {
+            task: {
+                "consumed_query_occurrences": len(consumed_query_ids[task]),
+                "unique_query_ids": len({row["query_id"] for row in fit[task]}),
+                "repeated_query_occurrences": len(consumed_query_ids[task])
+                - len({row["query_id"] for row in fit[task]}) * epochs,
+                "unique_event_ids": len({row["event_id"] for row in fit[task]}),
+                "unique_site_ids": len({row["site_id"] for row in fit[task]}),
+                "unique_media_paths": len(
+                    {path for row in fit[task] for path in row["image_paths"]}
+                ),
+                "queries_by_species": {
+                    species: sum(row["species"] == species for row in fit[task])
+                    for species in sorted({row["species"] for row in fit[task]})
+                },
+            }
+            for task in active_tasks
+        },
         "prediction_files": [f"{task}-development-predictions.json" for task in active_tasks],
     }
     write_json(out / "result.json", result)

@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-import torch
-
-from scripts.pretrained_reuse.snapshot_serengeti_cross_attention_model import (
-    SnapshotCrossAttentionDecision,
-    trainable_parameter_count,
-)
+import pytest
 
 
 def test_shared_cross_attention_scores_options_and_backpropagates() -> None:
+    torch = pytest.importorskip("torch")
+    from scripts.pretrained_reuse.snapshot_serengeti_cross_attention_model import (
+        SnapshotCrossAttentionDecision,
+    )
+
     torch.manual_seed(17)
     model = SnapshotCrossAttentionDecision()
     image = torch.randn(2, 257, 384)
@@ -24,6 +24,11 @@ def test_shared_cross_attention_scores_options_and_backpropagates() -> None:
 
 
 def test_option_scores_are_permutation_equivariant() -> None:
+    torch = pytest.importorskip("torch")
+    from scripts.pretrained_reuse.snapshot_serengeti_cross_attention_model import (
+        SnapshotCrossAttentionDecision,
+    )
+
     torch.manual_seed(17)
     model = SnapshotCrossAttentionDecision().eval()
     image = torch.randn(1, 257, 384)
@@ -35,6 +40,12 @@ def test_option_scores_are_permutation_equivariant() -> None:
 
 
 def test_model_has_separate_task_heads_and_bounded_capacity() -> None:
+    pytest.importorskip("torch")
+    from scripts.pretrained_reuse.snapshot_serengeti_cross_attention_model import (
+        SnapshotCrossAttentionDecision,
+        trainable_parameter_count,
+    )
+
     model = SnapshotCrossAttentionDecision()
     assert set(model.output_heads) == {"presence", "count"}
     assert trainable_parameter_count(model) < 500_000
