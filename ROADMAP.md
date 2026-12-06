@@ -4439,3 +4439,13 @@ paper's benchmark deduplication does not establish Snapshot non-overlap; mark
 exact/near overlap `UNKNOWN`. Allow exploratory use only with this limit, and
 do not claim an uncontaminated evaluation. [Recheck](docs/pretrained_reuse/R1_DINOV2_SMALL_SNAPSHOT_OVERLAP_RECHECK_20261206.md);
 [receipt](manifests/pretrained_reuse/dinov2-small-snapshot-overlap-recheck-20261206.json).
+**2026-12-06 R2 Snapshot Serengeti image-question pilot cohort:** Built a
+seed-17 site-disjoint fit/development cohort from publisher TRAIN only, with
+eight species selected by fit support, 128 positive/negative presence queries
+per species per fold, and 12-bin count auxiliaries restricted to count labels
+that agree across files. Attempt 01's site concentration was fixed by
+site-stratified round-robin selection; attempt 02 has 2,030 fit / 1,990
+development events across 143 / 36 sites and 10,406 images. No model was fit;
+LVD-142M overlap remains UNKNOWN, and count labels are weak auxiliary targets.
+[Protocol](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_MULTITASK_PILOT_COHORT_20261206.md);
+[receipt](manifests/pretrained_reuse/snapshot-serengeti-multitask-pilot-cohort-20261206.json).

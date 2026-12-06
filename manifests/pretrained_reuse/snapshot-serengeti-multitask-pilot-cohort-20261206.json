@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "cohort_id": "snapshot-serengeti-image-question-multitask-pilot-v1",
+  "status": "TRAIN_ONLY_EVENT_LEVEL_COHORT_BUILT_NOT_FIT_ADMITTED",
+  "source_commit": "4be2700cc06ab9af58bf2274c00bd10801be440a",
+  "cohort_output_sha256": "b82c49ba9027feffa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f",
+  "cohort_builder_sha256": "b3024f75419aaf01aaee2854eddb5c9627dae0ebfa832876d33968de110f7fb6",
+  "seed": 17,
+  "site_split": {
+    "fit_sites": 143,
+    "development_sites": 36,
+    "fit_site_ids_sha256": "93292c3177d65b55a8868abc4bf3bf620026a1e7e3c5549ef4a46dc12de4e08d",
+    "development_site_ids_sha256": "5c7a90fe138182d1b32a05ab73e4ceb422152fedb168002b8e02b5f73ab72170"
+  },
+  "species_selected_from_fit_only": [
+    "wildebeest",
+    "zebra",
+    "gazellethomsons",
+    "buffalo",
+    "elephant",
+    "impala",
+    "giraffe",
+    "gazellegrants"
+  ],
+  "per_species_presence_queries": {
+    "fit_positive": 128,
+    "fit_negative": 128,
+    "development_positive": 128,
+    "development_negative": 128
+  },
+  "folds": {
+    "fit": {
+      "unique_events": 2030,
+      "unique_sites": 143,
+      "unique_images": 5300,
+      "presence_queries": 2048,
+      "count_queries": 992,
+      "event_ids_sha256": "4c4842c8e5fe05b57a7ee16ff5a99f579acd3c300c52463fa4b1e08d6ba832ca"
+    },
+    "development": {
+      "unique_events": 1990,
+      "unique_sites": 36,
+      "unique_images": 5106,
+      "presence_queries": 2048,
+      "count_queries": 992,
+      "event_ids_sha256": "7894755b21bb0f2298ab9553dbd1699030362ad6f5ccd8461c7517291dc9708b"
+    }
+  },
+  "source_hashes": {
+    "consensus_md5": "5ed2d32fd09127c178cf9dca8ccfd623",
+    "all_images_sha256": "e6e130b76060d19f90fb28ef12ec81fb5a652ac894fa77f5142b2711455558ba",
+    "site_split_sha256": "769281406407271a9f359c2d48013eb357c88d784f1533beb5ce85f7fcb20d7e",
+    "download_manifest_sha256": "bd2a8982f855284fedba075622596c1b8af817f612e087ba8bc74bd91b48667f"
+  },
+  "selection": {
+    "site_stratified_round_robin": true,
+    "count_rows_require_cross_file_agreement": true,
+    "count_bins": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11-50", "51+"],
+    "human_tagged_events_included": false
+  },
+  "leakage_checks": {
+    "fit_development_site_overlap": false,
+    "fit_development_event_overlap": false,
+    "publisher_validation_labels_used": false,
+    "sealed_audit_used": false,
+    "raw_media_saved": false,
+    "model_loaded": false,
+    "gpu_used": false
+  },
+  "limitations": [
+    "Internal development is from publisher train sites, not blind validation.",
+    "DINOv2 LVD-142M exact/near overlap is UNKNOWN.",
+    "Count labels are crowd metadata and cross-file agreement is not independent ground truth.",
+    "Single-frame label noise is addressed by grouping all images at capture-event level.",
+    "Camera/time overlays may be shortcuts; primary image preprocessing masks the bottom 12%, which may hide animals."
+  ]
+}
