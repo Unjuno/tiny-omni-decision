@@ -4432,3 +4432,10 @@ label noise and metadata shortcuts; the source remains unadmitted for fitting
 pending checkpoint overlap, event-level task design, and task-specific
 quality gates. No model/GPU was used. [Report](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_TRAIN_MEDIA_SAMPLE_ATTEMPT02_20261206.md);
 [receipt](manifests/pretrained_reuse/snapshot-serengeti-train-media-sample-attempt02-20261206.json).
+**2026-12-06 R1 DINOv2-small/Snapshot overlap recheck:** Existing pinned
+checkpoint license/runtime passes remain intact, but the public LVD-142M
+pretraining release has no complete file manifest for a Snapshot join. The
+paper's benchmark deduplication does not establish Snapshot non-overlap; mark
+exact/near overlap `UNKNOWN`. Allow exploratory use only with this limit, and
+do not claim an uncontaminated evaluation. [Recheck](docs/pretrained_reuse/R1_DINOV2_SMALL_SNAPSHOT_OVERLAP_RECHECK_20261206.md);
+[receipt](manifests/pretrained_reuse/dinov2-small-snapshot-overlap-recheck-20261206.json).

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "audit_id": "dinov2-small-snapshot-serengeti-overlap-recheck-20261206",
+  "status": "CHECKPOINT_LICENSE_RUNTIME_PASS_DATA_OVERLAP_UNKNOWN",
+  "model": {
+    "repo": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "parameters": 22056576,
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "declared_license": "Apache-2.0",
+    "existing_runtime_audit": "docs/pretrained_reuse/R1_DINOV2_SMALL_20261012.md"
+  },
+  "pretraining_data": {
+    "name": "LVD-142M",
+    "described_sources": [
+      "curated ImageNet-22k",
+      "ImageNet-1k train",
+      "Google Landmarks",
+      "fine-grained datasets",
+      "publicly crawled web images selected near curated seeds"
+    ],
+    "complete_file_manifest_available": false,
+    "snapshot_serengeti_exact_or_near_overlap": "UNKNOWN"
+  },
+  "conclusion": {
+    "exploratory_frozen_feature_use": "permitted with explicit limitation",
+    "uncontaminated_snapshot_evaluation_claim": false,
+    "publisher_validation_is_blind": false,
+    "model_or_gpu_run_performed": false,
+    "data_or_checkpoint_modified": false
+  },
+  "source": "docs/pretrained_reuse/R1_DINOV2_SMALL_SNAPSHOT_OVERLAP_RECHECK_20261206.md"
+}
