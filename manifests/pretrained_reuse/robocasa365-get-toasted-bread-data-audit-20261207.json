@@ -17,6 +17,17 @@
     "machine_report": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-get-toasted-bread-data-audit-20261207-attempt-01/quality-audit-v2.json",
     "machine_report_sha256": "c984261cd15de702a2ae488df3b0d42b583c1339cdf55106d36c72a65b16c2ac",
     "previous_local_archives_scanned": 14,
+    "prior_archive_inventory": {
+      "files_scanned": 14,
+      "exact_duplicate_archive_sha256": "9ca2f9e95a73382711273f885c496011e30629c2c4ee23f29168811b866ef74a",
+      "raw_episode_manifests_including_duplicate_and_target_role": 2276,
+      "raw_frame_rows_including_duplicate_and_target_role": 850337,
+      "union_scene_groups_including_target_role": 1221,
+      "episodes_excluding_duplicate_and_target_role": 1654,
+      "frame_rows_excluding_duplicate_and_target_role": 688867,
+      "scene_groups_excluding_target_role": 1211,
+      "exposure_reconciled_for_new_training": false
+    },
     "archive_members": 842,
     "episode_count": 103,
     "frame_count": 160526,

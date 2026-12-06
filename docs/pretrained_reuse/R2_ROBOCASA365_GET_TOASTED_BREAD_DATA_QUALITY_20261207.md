@@ -86,6 +86,23 @@ and task-description values are task-level metadata repeated over all frames;
 the field name alone does not prove independent per-frame annotation quality.
 The 160,526 rows must not be presented as 160,526 independent Decision labels.
 
+### Existing local RoboCasa archive context
+
+The 14 older local `.tar` files scanned for overlap contain 2,276 episode
+manifests, 850,337 rows, and a union of 1,221 raw `(layout_id, style_id)`
+groups before accounting for role and prior experiment exposure. This total
+includes an exact byte-identical duplicate of the PickPlaceCounterToStove
+pretraining archive (SHA-256
+`9ca2f9e95a73382711273f885c496011e30629c2c4ee23f29168811b866ef74a`) and a
+separate `target-human.tar` archive with 514 episodes in only 10 groups. If
+that target-role archive and the byte-identical duplicate are excluded, the
+remaining inventory is 1,654 episodes / 688,867 rows across 1,211 scene
+groups. This is a storage inventory, not a newly eligible training or
+validation corpus: several source tasks already have prior experiments, and
+their example-level usage/exposure must be reconciled before any reuse. Scene
+groups are deduplicated across task archives in the union count; row and episode
+totals are not independent-sample counts.
+
 ## Audit correction and reproducibility
 
 An earlier one-off `quality-audit.json` called its reward summary
