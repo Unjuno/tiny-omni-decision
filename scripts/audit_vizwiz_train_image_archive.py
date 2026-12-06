@@ -57,6 +57,7 @@ def audit_train_image_archive(
 
     identities: dict[str, ImageIdentity] = {}
     raw_paths: set[str] = set()
+    unlisted_members: set[str] = set()
     try:
         archive = zipfile.ZipFile(archive_path)
     except (OSError, zipfile.BadZipFile) as error:
@@ -77,13 +78,16 @@ def audit_train_image_archive(
             ):
                 raise ImageArchiveIntegrityError("archive contains an unsafe member path")
             filename = posixpath.basename(path)
+            if path in raw_paths:
+                raise ImageArchiveIntegrityError("archive contains duplicate member names")
+            raw_paths.add(path)
             if filename not in expected_filenames:
-                raise ImageArchiveIntegrityError("archive has an unlisted or non-train member")
-            if path in raw_paths or filename in identities:
+                unlisted_members.add(path)
+                continue
+            if filename in identities:
                 raise ImageArchiveIntegrityError("archive contains duplicate member names")
             if info.file_size <= 0 or info.file_size > MAX_IMAGE_BYTES:
                 raise ImageArchiveIntegrityError("archive member size is outside the allowed range")
-            raw_paths.add(path)
 
             digest = hashlib.sha256()
             payload = bytearray()
@@ -117,7 +121,10 @@ def audit_train_image_archive(
 
     missing = expected_filenames - identities.keys()
     if missing:
-        raise ImageArchiveIntegrityError("archive is missing expected train images")
+        details = []
+        names = ", ".join(sorted(missing)[:10])
+        details.append(f"missing train images ({len(missing)}): {names}")
+        raise ImageArchiveIntegrityError("archive member set differs: " + "; ".join(details))
     if len(identities) != len(expected_filenames):
         raise ImageArchiveIntegrityError("archive member count differs from annotations")
 
@@ -140,10 +147,13 @@ def audit_train_image_archive(
         },
     }
     summary = {
-        "schema_version": 1,
+        "schema_version": 2,
         "archive_sha256": actual_archive_sha256,
         "expected_train_images": len(expected_filenames),
         "decoded_train_images": len(identities),
+        "unannotated_archive_member_count": len(unlisted_members),
+        "unannotated_archive_members": sorted(unlisted_members),
+        "unannotated_archive_members_used": False,
         "corrupt_or_missing_images": 0,
         "exact_duplicate_group_count": len(duplicate_groups),
         "images_in_exact_duplicate_groups": sum(map(len, duplicate_groups)),

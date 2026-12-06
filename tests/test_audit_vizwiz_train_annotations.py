@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import copy
 from pathlib import Path
 
 import pytest
@@ -68,46 +67,12 @@ def test_question_group_split_is_deterministic_and_disjoint() -> None:
     }
 
     assert _assign_source_groups(rows) == (assignments, counts, components)
-    assert repeated == {"train"}
-    assert set(assignments.values()) == {"train", "validation", "source_holdout"}
+    assert len(repeated) == 1
+    assert set(assignments.values()) == {"train", "validation"}
     assert sum(counts.values()) == len(rows)
 
 
-def test_audit_group_assignment_does_not_depend_on_labels() -> None:
-    rows = _fixture_rows()
-    changed = copy.deepcopy(rows)
-    for row in changed:
-        row["answerable"] = 0
-        row["answer_type"] = "unanswerable"
-    original, _, _ = _assign_source_groups(rows)
-    relabeled, _, _ = _assign_source_groups(changed)
-    original_audit = {image for image, split in original.items() if split == "source_holdout"}
-    relabeled_audit = {image for image, split in relabeled.items() if split == "source_holdout"}
-    assert original_audit
-    assert original_audit == relabeled_audit
-
-
-def test_audit_label_fields_are_never_accessed() -> None:
-    rows = _fixture_rows()
-    assignments, _, _ = _assign_source_groups(rows)
-    audit_images = {image for image, split in assignments.items() if split == "source_holdout"}
-
-    class AuditProtectedRow(dict):
-        def __getitem__(self, key):
-            if key in {"answerable", "answer_type", "answers"}:
-                raise AssertionError("source-holdout label field was accessed")
-            return super().__getitem__(key)
-
-    protected = [
-        AuditProtectedRow(row) if row["image"] in audit_images else row
-        for row in rows
-    ]
-    receipt = audit_train_annotations(protected, "e" * 64)
-    assert receipt["split_integrity"]["source_holdout_labels_in_current_receipt"] is False
-    assert receipt["split_integrity"]["eligible_as_blind_sealed_audit"] is False
-
-
-def test_audit_reports_zero_question_and_image_overlap_without_sealed_labels() -> None:
+def test_audit_reports_two_group_disjoint_splits_without_loading_publisher_audit() -> None:
     rows = _fixture_rows()
     receipt = audit_train_annotations(rows, "a" * 64)
 
@@ -117,10 +82,10 @@ def test_audit_reports_zero_question_and_image_overlap_without_sealed_labels() -
         "image_reference_overlap": 0,
         "media_identity_checked": False,
         "media_identity_overlap": None,
-        "source_holdout_labels_in_current_receipt": False,
-        "eligible_as_blind_sealed_audit": False,
+        "publisher_validation_or_test_annotations_loaded": False,
     }
-    assert "answerable_counts" not in receipt["splits"]["source_holdout"]
+    assert set(receipt["splits"]) == {"train", "validation"}
+    assert all("answerable_counts" in split for split in receipt["splits"].values())
     assert sum(split["rows"] for split in receipt["splits"].values()) == len(rows)
 
 

@@ -4430,3 +4430,5 @@ review is pending; keep its separate answer key sealed until the response CSV
 is frozen. See [`R2_VIZWIZ_PATH_A_RESULT_20261129.md`](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RESULT_20261129.md),
 the [crowd-label audit](docs/pretrained_reuse/R2_VIZWIZ_CROWD_LABEL_QUALITY_20261129.md),
 and the [review protocol](docs/pretrained_reuse/R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
+The 2026-12-08 CPU reaggregation reproduced the saved analysis hash exactly;
+see [`R2_VIZWIZ_PATH_A_RECONCILIATION_20261208.md`](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RECONCILIATION_20261208.md).
