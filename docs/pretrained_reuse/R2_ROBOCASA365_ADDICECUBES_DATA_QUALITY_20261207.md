@@ -1,0 +1,93 @@
+# RoboCasa365 AddIceCubes data-quality audit — 2026-12-07
+
+## Decision
+
+`REJECT_FOR_MULTI_OUTPUT_DECISION_FIT`. The pinned archive is usable as a
+rights-cleared, single-skill action-demonstration source, but it does not
+provide distinct task-stage labels for separate output branches. All 70,752
+rows have the same `annotation.human.task_name` value (`AddIceCubes`). The
+only variation in task-description labels is the instruction to put two or
+three ice cubes in a blender. The action field is a 12-dimensional continuous
+vector, not a supplied-option Decision label. Do not claim this archive tests
+branch specialization or calibrated Decision quality.
+
+The screen is still useful for data planning: after conservatively excluding
+every `(layout_id, style_id)` scene pair present in the 12 RoboCasa tar
+archives already in the local artifact root, 64 of 107 scene pairs remain
+unseen relative to those local archives. No train/validation split was made,
+because the available labels do not support the intended multi-output task.
+This does not establish independence from all model pretraining or from any
+artifact outside that inventoried root.
+
+## Pinned source and local artifact
+
+- Official upstream: [`robocasa/robocasa` at
+  `8471065f52d088a0070d310c0d6ed599d099089e`](https://github.com/robocasa/robocasa/tree/8471065f52d088a0070d310c0d6ed599d099089e).
+- Dataset source key: `pretrain/composite/AddIceCubes/20250829/lerobot.tar`.
+- The official repository states that its assets and datasets are CC BY 4.0;
+  preserve attribution and asset notices.
+- Publisher Range response: 254,197,760 bytes (`application/x-tar`).
+- Local archive SHA-256:
+  `11007a89fde56d67ca6b19886dfa243c4a81636d521137a92ce497fd245a57f8`.
+- External attempt:
+  `C:\CodexArtifacts\pretrained-reuse-r2-local\robocasa365-add-ice-cubes-data-quality-screen-20261207-attempt-01\`.
+- Audit script SHA-256:
+  `d357349e6be7204143522660cd280901f1292c785ade685fbbdb9dc27b04602e`.
+- Machine audit SHA-256:
+  `508b93eea31eac7420dc9898f1080c943f0a692220522b258329ae4d55ec5e95`.
+- The audit scanned 12 previously downloaded RoboCasa tar archives from
+  `C:\CodexArtifacts\pretrained-reuse-r2-local\`. This included duplicate
+  archive copies and the previously downloaded OpenDrawer target archive;
+  excluding any scene pair found in any of them is conservative.
+
+## Dataset checks
+
+| Check | Result |
+|---|---:|
+| Tar members / summed member bytes | 899 / 253,530,143 |
+| Episode metadata / parquet / video presence | 110 / 110 / 110 |
+| Parquet rows | 70,752 |
+| Scene pairs (`layout_id:style_id`) | 107 |
+| Scene pairs in prior local RoboCasa archives | 43 |
+| Scene pairs remaining after that exclusion | 64 |
+| Episodes for “two ice cubes” / “three ice cubes” | 49 / 61 |
+| Scene pairs carrying those instructions | 47 / 61 |
+| Frame rows by task name | `AddIceCubes`: 70,752 |
+| Action vector | 12 dimensions; all finite |
+| Timestamp and frame-index checks | finite, strictly increasing timestamps; contiguous indices |
+| Video files | 330: 110 each for left, right, and eye-in-hand views |
+| Video member bytes | 172,452,218 |
+
+Three scene pairs have two episodes each; one scene pair occurs with both
+instruction variants. Thus episodes and frame rows must not be treated as
+independent groups, and the two instructions must remain together by scene in
+any later split.
+
+## Reproducibility, storage, and scope
+
+The audit read `info.json`, `modality.json`, task and episode JSONL metadata,
+per-episode `ep_meta.json`, and parquet state/action/annotation columns
+directly from the tar. It compared scene IDs with the 12 local RoboCasa
+archives. The archive bytes were read for SHA-256; MP4 streams were not
+extracted, decoded, or individually inspected. No feature extraction, model
+fit, validation scoring, or GPU use occurred. No existing dataset, run,
+checkpoint, or artifact was changed. The archive and audit files were added
+only to the new attempt directory.
+
+C: had 2,459,721,728 bytes free after the archive and audit were written,
+about 2.29 GiB. The file was not extracted. Keep the 2 GiB free-space reserve;
+the next archive is not safe to acquire until its full working footprint is
+known and enough additional space is available.
+
+## Next data gate
+
+Prioritize a fresh composite task with genuinely varying per-frame subtask
+labels and a task-valid output contract. Before another acquisition, verify
+its exact archive size and extraction/feature-cache budget, label support by
+scene, missingness, repeated instructions, and scene overlap with all prior
+local archives. The sampled complex RoboCasa365 composite archives checked by
+Range were 439–908 MB, which does not fit the current storage headroom while
+preserving the 2 GiB reserve. Do not compensate by deleting retained runs or
+by weakening the reserve.
+
+This source screen does not close R2 or any four-modality quality gate.

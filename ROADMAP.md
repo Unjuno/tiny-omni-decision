@@ -4160,3 +4160,14 @@ selected-task label support, and the new-release scene IDs remain unverified;
 no payload or model was accessed. Keep `NOT_ADMITTED_FOR_NEW_FIT` until those
 gates pass. See
 [`R2_ROBOCASA365_DATA_COVERAGE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_DATA_COVERAGE_SCREEN_20261207.md).
+
+**2026-12-07 R2 RoboCasa365 AddIceCubes data audit:** The 254,197,760-byte
+CC BY 4.0 pretraining archive was hash-verified and audited without extracting
+or decoding video. It contains 110 episodes, 107 `(layout, style)` groups,
+two task-description variants, and a constant `AddIceCubes` task-name label
+over all 70,752 rows. After excluding scene pairs present in 12 previously
+downloaded RoboCasa archives, 64 scene groups remain; this is still a single
+continuous-action skill dataset, not multi-output Decision supervision. Do
+not fit it for branch-specialization claims. No split or model run was made.
+See
+[`R2_ROBOCASA365_ADDICECUBES_DATA_QUALITY_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_ADDICECUBES_DATA_QUALITY_20261207.md).
