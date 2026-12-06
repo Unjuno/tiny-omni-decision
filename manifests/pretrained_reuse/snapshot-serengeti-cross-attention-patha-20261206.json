@@ -1181,6 +1181,12 @@
       "receipt_sha256": "c1a10170ee319774a4f2a1d17721b88c4982116cd4d9890e63ce561472735ac0",
       "full_external_artifact_sha256": "85a71acf593b1f1909a90e2097d3e8db324e69a747de2ccd653478903a5e0d12",
       "status": "descriptive only; development IDs were used for checkpoint selection"
+    },
+    "fit_cohort_coverage_diagnostic": {
+      "receipt": "manifests/pretrained_reuse/snapshot-serengeti-fit-cohort-coverage-20261206.json",
+      "receipt_sha256": "169c9cf821a623c2b9c7709909f1174f2a88f2a83c7bfd11b025dba9a98955fa",
+      "full_external_artifact_sha256": "074419ee95befd599004ee880e4e673d5fc8dc652a8556bc9cff270754368436",
+      "status": "fit-only source coverage; no quality claim"
     }
   },
   "interpretation": {

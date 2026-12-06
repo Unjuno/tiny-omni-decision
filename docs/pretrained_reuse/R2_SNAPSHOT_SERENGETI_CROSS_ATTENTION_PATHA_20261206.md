@@ -138,6 +138,34 @@ presence-only (42–77 queries). These small, compositionally different site
 groups are descriptive, not stable site rankings. The result supports auditing
 count-bin coverage and species/site composition before changing architecture.
 
+#### How much eligible training data did the pilot use?
+
+A separate train-only coverage audit compared the frozen fit cohort with the
+existing publisher-train metadata support screen. The cohort contains 2,030 of
+227,538 eligible events (0.89%) and 992 count queries out of 184,069
+cross-file-agreed species/event rows for its selected eight species (0.54%).
+The source screen has 47 species, while this pilot intentionally selects eight.
+These are metadata coverage ratios; they do not verify that every image is
+downloadable or prove that increasing coverage improves accuracy.
+
+The count-bin comparison was done within each selected species because the
+cohort balances species rather than mirroring source frequencies. Across the
+eight species, the unweighted mean share of bins 5–10 is 8.35% in selected fit
+queries versus 10.94% among eligible cross-file-agreed train rows; every
+selected species is below its corresponding source share. This makes the pilot
+sampling limitation measurable. It does not show that the source itself lacks
+these examples: the train metadata contains 28,795 such rows for the selected
+species, compared with 82 in this fit cohort. Source agreement remains a
+cross-file check, not independent ground truth.
+
+The next data-focused experiment should expand training examples from the
+already screened publisher-train sites, stratify count coverage within species,
+and keep the current development IDs/site groups fixed. It should first verify
+media availability, preserve event-level grouping, and record realized counts
+before model fitting. Do not use this selection-fold diagnostic as a blind
+quality result. See the [fit coverage receipt](../../manifests/pretrained_reuse/snapshot-serengeti-fit-cohort-coverage-20261206.json)
+and [audit script](../../scripts/pretrained_reuse/audit_snapshot_serengeti_fit_coverage.py).
+
 ## Model and fixed protocol
 
 - Image encoder: `facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056`,

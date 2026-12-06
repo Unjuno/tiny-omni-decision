@@ -1,0 +1,109 @@
+{
+  "audit_id": "snapshot-serengeti-fit-cohort-coverage-20261206",
+  "count_coverage": {
+    "all_eight_species_underrepresented_bins_5_to_10": true,
+    "bins_5_to_10_eligible_rows": 28795,
+    "bins_5_to_10_fit_fraction": 0.08266129032258064,
+    "bins_5_to_10_fit_queries": 82,
+    "bins_5_to_10_macro_share_eligible": 0.10942573071441761,
+    "bins_5_to_10_macro_share_fit": 0.08346867648627991,
+    "by_species": {
+      "buffalo": {
+        "eligible_agreed_train_rows": 10372,
+        "eligible_rows_bins_5_to_10": 1179,
+        "eligible_share_bins_5_to_10": 0.11367142306209024,
+        "fit_count_bins_5_to_10": 11,
+        "fit_count_queries": 123,
+        "fit_share_bins_5_to_10": 0.08943089430894309
+      },
+      "elephant": {
+        "eligible_agreed_train_rows": 7960,
+        "eligible_rows_bins_5_to_10": 381,
+        "eligible_share_bins_5_to_10": 0.0478643216080402,
+        "fit_count_bins_5_to_10": 5,
+        "fit_count_queries": 125,
+        "fit_share_bins_5_to_10": 0.04
+      },
+      "gazellegrants": {
+        "eligible_agreed_train_rows": 5112,
+        "eligible_rows_bins_5_to_10": 467,
+        "eligible_share_bins_5_to_10": 0.09135367762128326,
+        "fit_count_bins_5_to_10": 4,
+        "fit_count_queries": 126,
+        "fit_share_bins_5_to_10": 0.031746031746031744
+      },
+      "gazellethomsons": {
+        "eligible_agreed_train_rows": 25458,
+        "eligible_rows_bins_5_to_10": 3550,
+        "eligible_share_bins_5_to_10": 0.13944536098672322,
+        "fit_count_bins_5_to_10": 15,
+        "fit_count_queries": 127,
+        "fit_share_bins_5_to_10": 0.11811023622047244
+      },
+      "giraffe": {
+        "eligible_agreed_train_rows": 6238,
+        "eligible_rows_bins_5_to_10": 26,
+        "eligible_share_bins_5_to_10": 0.004168002564924655,
+        "fit_count_bins_5_to_10": 0,
+        "fit_count_queries": 127,
+        "fit_share_bins_5_to_10": 0.0
+      },
+      "impala": {
+        "eligible_agreed_train_rows": 7057,
+        "eligible_rows_bins_5_to_10": 855,
+        "eligible_share_bins_5_to_10": 0.12115629871050021,
+        "fit_count_bins_5_to_10": 11,
+        "fit_count_queries": 125,
+        "fit_share_bins_5_to_10": 0.088
+      },
+      "wildebeest": {
+        "eligible_agreed_train_rows": 69548,
+        "eligible_rows_bins_5_to_10": 14610,
+        "eligible_share_bins_5_to_10": 0.21007074250877092,
+        "fit_count_bins_5_to_10": 22,
+        "fit_count_queries": 121,
+        "fit_share_bins_5_to_10": 0.18181818181818182
+      },
+      "zebra": {
+        "eligible_agreed_train_rows": 52324,
+        "eligible_rows_bins_5_to_10": 7727,
+        "eligible_share_bins_5_to_10": 0.14767601865300817,
+        "fit_count_bins_5_to_10": 14,
+        "fit_count_queries": 118,
+        "fit_share_bins_5_to_10": 0.11864406779661017
+      }
+    },
+    "eligible_cross_file_agreed_rows_for_selected_species": 184069,
+    "fit_queries": 992,
+    "fraction": 0.005389283366563626
+  },
+  "fit_coverage": {
+    "eligible_train_events": 227538,
+    "fraction": 0.008921586723975776,
+    "selected_species_count": 8,
+    "source_species_count": 47,
+    "unique_events": 2030
+  },
+  "interpretation": "The pilot deliberately selects roughly equal positive counts per species and does not stratify count bins. Within each of the eight selected species, count bins 5-10 occupy a smaller share of the fit subset than of available cross-file-agreed train rows. This is a concrete coverage limitation of this pilot sampling design; it does not show that adding data will necessarily improve accuracy.",
+  "limits": [
+    "Dryad/LILA agreement is cross-file consistency, not independent ground truth.",
+    "Available support is metadata-derived and does not prove media availability.",
+    "The eight species were chosen from fit support and do not represent all 47 source species.",
+    "Model development and this cohort use a public source; no blind evaluation is implied."
+  ],
+  "schema_version": 1,
+  "scope": {
+    "media_opened": false,
+    "model_predictions_used": false,
+    "publisher_validation_labels_used": false,
+    "sealed_audit_used": false,
+    "weights_or_training_changed": false
+  },
+  "source": {
+    "full_external_audit_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/fit-coverage-audit-attempt-04/coverage.json",
+    "full_external_audit_sha256": "074419ee95befd599004ee880e4e673d5fc8dc652a8556bc9cff270754368436",
+    "full_train_support_sha256": "f2ff7fb6a886cf834d30549b04b01e080ecde144ef36cf4af8d6d1a577ea5684",
+    "selected_cohort_sha256": "b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f"
+  },
+  "status": "TRAIN_ONLY_COVERAGE_DIAGNOSTIC_NOT_QUALITY_ESTIMATE"
+}
