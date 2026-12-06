@@ -255,6 +255,52 @@ def shared_gradient_cosine(
     return float(torch.dot(flat_a, flat_b).div(norm).detach().cpu())
 
 
+def paired_site_bootstrap(
+    rows: list[dict[str, Any]],
+    probabilities_a: np.ndarray,
+    probabilities_b: np.ndarray,
+    *,
+    seed: int = 17,
+    repetitions: int = 2000,
+) -> dict[str, Any]:
+    if len(rows) != len(probabilities_a) or len(rows) != len(probabilities_b):
+        raise ValueError("paired bootstrap inputs have different row counts")
+    sites = sorted({row["site_id"] for row in rows})
+    if len(sites) < 2 or repetitions < 1:
+        raise ValueError("paired bootstrap needs at least two sites and one repetition")
+    indices_by_site = {
+        site: np.asarray([i for i, row in enumerate(rows) if row["site_id"] == site])
+        for site in sites
+    }
+    targets = np.asarray([row["options"].index(row["target"]) for row in rows])
+    correct_a = probabilities_a.argmax(axis=1) == targets
+    correct_b = probabilities_b.argmax(axis=1) == targets
+    nll_a = -np.log(np.maximum(probabilities_a[np.arange(len(rows)), targets], 1e-12))
+    nll_b = -np.log(np.maximum(probabilities_b[np.arange(len(rows)), targets], 1e-12))
+    rng = np.random.default_rng(seed)
+    accuracy_deltas = []
+    nll_deltas = []
+    for _ in range(repetitions):
+        sampled_sites = rng.choice(sites, size=len(sites), replace=True)
+        sample_indices = np.concatenate([indices_by_site[site] for site in sampled_sites])
+        accuracy_deltas.append(
+            float(correct_b[sample_indices].mean() - correct_a[sample_indices].mean())
+        )
+        nll_deltas.append(float(nll_b[sample_indices].mean() - nll_a[sample_indices].mean()))
+    return {
+        "cluster": "capture site",
+        "site_count": len(sites),
+        "repetitions": repetitions,
+        "seed": seed,
+        "delta_direction": "condition_b_minus_condition_a",
+        "accuracy_delta_percentile_95": np.quantile(accuracy_deltas, [0.025, 0.975]).tolist(),
+        "nll_delta_percentile_95": np.quantile(nll_deltas, [0.025, 0.975]).tolist(),
+        "accuracy_delta_mean": float(np.mean(accuracy_deltas)),
+        "nll_delta_mean": float(np.mean(nll_deltas)),
+        "selection_split_used_for_model_selection": True,
+    }
+
+
 @torch.inference_mode()
 def evaluate(
     model: SnapshotCrossAttentionDecision,
@@ -606,6 +652,26 @@ def main() -> None:
             epochs=1 if args.smoke else args.epochs,
             smoke=args.smoke,
         )
+    comparisons = {}
+    for task, baseline, candidate in (
+        ("presence", "presence", "joint"),
+        ("count", "count", "joint"),
+    ):
+        baseline_path = args.output / baseline / f"{task}-development-predictions.json"
+        candidate_path = args.output / candidate / f"{task}-development-predictions.json"
+        baseline_predictions = json.loads(baseline_path.read_text(encoding="utf-8"))
+        candidate_predictions = json.loads(candidate_path.read_text(encoding="utf-8"))
+        baseline_ids = [row["query_id"] for row in baseline_predictions]
+        candidate_ids = [row["query_id"] for row in candidate_predictions]
+        expected_ids = [row["query_id"] for row in development[task]]
+        if baseline_ids != candidate_ids or baseline_ids != expected_ids:
+            raise ValueError(f"paired query IDs/order mismatch for {task}")
+        probabilities_a = np.asarray([row["probabilities"] for row in baseline_predictions])
+        probabilities_b = np.asarray([row["probabilities"] for row in candidate_predictions])
+        comparisons[f"{task}_only_vs_joint"] = paired_site_bootstrap(
+            development[task], probabilities_a, probabilities_b
+        )
+    write_json(args.output / "paired-site-bootstrap.json", comparisons)
     write_json(args.output / "results.json", results)
     config["finished_at"] = datetime.now(UTC).isoformat()
     write_json(args.output / "config.json", config)

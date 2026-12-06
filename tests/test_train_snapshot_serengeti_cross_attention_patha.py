@@ -45,3 +45,33 @@ def test_shared_gradient_cosine_detects_conflict() -> None:
     loss_presence = parameter[0]
     loss_count = -parameter[0]
     assert shared_gradient_cosine(loss_presence, loss_count, [parameter]) == -1.0
+
+
+def test_site_bootstrap_is_paired_seeded_and_has_explicit_delta_direction() -> None:
+    pytest.importorskip("torch")
+    from scripts.pretrained_reuse.train_snapshot_serengeti_cross_attention_patha import (
+        paired_site_bootstrap,
+    )
+
+    rows = [
+        {
+            "site_id": "s1",
+            "options": ["no", "yes"],
+            "target": target,
+        }
+        for target in ("no", "yes")
+    ] + [
+        {
+            "site_id": "s2",
+            "options": ["no", "yes"],
+            "target": target,
+        }
+        for target in ("yes", "no")
+    ]
+    a = np.tile(np.asarray([[0.9, 0.1]]), (4, 1))
+    b = np.asarray([[0.9, 0.1], [0.1, 0.9], [0.1, 0.9], [0.9, 0.1]])
+    first = paired_site_bootstrap(rows, a, b, repetitions=20)
+    second = paired_site_bootstrap(rows, a, b, repetitions=20)
+    assert first == second
+    assert first["delta_direction"] == "condition_b_minus_condition_a"
+    assert first["accuracy_delta_percentile_95"] == [0.5, 0.5]

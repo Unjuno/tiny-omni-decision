@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
+import numpy as np
+import pytest
 from PIL import Image
 
 SCRIPT = (
@@ -57,3 +61,30 @@ def test_media_identity_cannot_belong_to_multiple_events_or_folds() -> None:
         assert "media identity reused" in str(exc)
     else:
         raise AssertionError("cross-fold image identity must fail closed")
+
+
+def test_resume_requires_a_matching_feature_receipt_and_hash(tmp_path: Path) -> None:
+    fold_dir = tmp_path / "fit"
+    fold_dir.mkdir()
+    row = {"event_id": "e1", "site_id": "s1", "image_paths": ["a.jpg"]}
+    features = np.zeros((257, 384), dtype=np.float16)
+    feature_path = fold_dir / "e1.npy"
+    np.save(feature_path, features, allow_pickle=False)
+    receipt = {
+        **row,
+        "feature_shape": [257, 384],
+        "feature_dtype": "float16",
+        "feature_sha256": hashlib.sha256(feature_path.read_bytes()).hexdigest(),
+        "media": [{"path": "a.jpg", "sha256": "x", "bytes": 1}],
+    }
+    (fold_dir / "e1.json").write_text(json.dumps(receipt), encoding="utf-8")
+
+    loaded = MODULE.load_existing_events(fold_dir, [row], resume=True)
+    assert list(loaded) == ["e1"]
+    with pytest.raises(FileExistsError):
+        MODULE.load_existing_events(fold_dir, [row], resume=False)
+
+    receipt["feature_sha256"] = "0" * 64
+    (fold_dir / "e1.json").write_text(json.dumps(receipt), encoding="utf-8")
+    with pytest.raises(ValueError, match="receipt failed validation"):
+        MODULE.load_existing_events(fold_dir, [row], resume=True)

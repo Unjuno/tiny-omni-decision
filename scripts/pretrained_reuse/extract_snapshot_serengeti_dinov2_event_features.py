@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import io
 import json
+import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -73,12 +74,26 @@ def validate_unique_media_ownership(folds: dict[str, list[dict[str, Any]]]) -> N
                     raise ValueError(f"media identity reused across events/folds: {path} ({prior})")
 
 
-def fetch_image(relative_path: str, *, timeout: float = 45.0) -> tuple[str, Image.Image, str, int]:
+def fetch_image(
+    relative_path: str, *, timeout: float = 45.0, retries: int = 5
+) -> tuple[str, Image.Image, str, int]:
     normalized = relative_path.replace("\\", "/")
     if normalized.startswith("/") or ".." in Path(normalized).parts:
         raise ValueError(f"unsafe media path: {relative_path}")
     url = IMAGE_BASE_URL + urllib.parse.quote(normalized, safe="/")
-    response = requests.get(url, timeout=timeout)
+    response = None
+    for attempt in range(retries):
+        try:
+            response = requests.get(url, timeout=timeout)
+            if response.status_code == 429 or response.status_code >= 500:
+                response.raise_for_status()
+            break
+        except requests.RequestException:
+            if attempt + 1 == retries:
+                raise
+            time.sleep(min(2**attempt, 16))
+    if response is None:
+        raise RuntimeError("media request ended without a response")
     response.raise_for_status()
     payload = response.content
     image = Image.open(io.BytesIO(payload))
@@ -86,6 +101,48 @@ def fetch_image(relative_path: str, *, timeout: float = 45.0) -> tuple[str, Imag
     if image.format != "JPEG":
         raise ValueError(f"expected JPEG media: {relative_path}")
     return relative_path, image.convert("RGB"), hashlib.sha256(payload).hexdigest(), len(payload)
+
+
+def load_existing_events(
+    fold_dir: Path, selected: list[dict[str, Any]], *, resume: bool
+) -> dict[str, dict[str, Any]]:
+    if not fold_dir.exists():
+        return {}
+    feature_files = {path.stem for path in fold_dir.glob("*.npy")}
+    receipt_files = {path.stem for path in fold_dir.glob("*.json")}
+    if feature_files != receipt_files:
+        raise ValueError(f"unpaired partial features/receipts in {fold_dir}")
+    if not feature_files:
+        return {}
+    if not resume:
+        raise FileExistsError(f"partial output exists; pass --resume to verify it: {fold_dir}")
+    rows_by_id = {row["event_id"]: row for row in selected}
+    if not feature_files <= set(rows_by_id):
+        raise ValueError(f"partial output has unexpected events in {fold_dir}")
+    records = {}
+    for event_id in sorted(feature_files):
+        path = fold_dir / f"{event_id}.npy"
+        record = json.loads((fold_dir / f"{event_id}.json").read_text(encoding="utf-8"))
+        row = rows_by_id[event_id]
+        if (
+            record.get("event_id") != event_id
+            or record.get("image_paths") != row["image_paths"]
+            or record.get("site_id") != row["site_id"]
+            or record.get("feature_sha256") != sha256_file(path)
+            or record.get("feature_shape") != [257, 384]
+            or record.get("feature_dtype") != "float16"
+            or [item.get("path") for item in record.get("media", [])] != row["image_paths"]
+        ):
+            raise ValueError(f"partial event receipt failed validation: {event_id}")
+        values = np.load(path, allow_pickle=False)
+        if (
+            values.shape != (257, 384)
+            or values.dtype != np.float16
+            or not np.isfinite(values).all()
+        ):
+            raise ValueError(f"partial feature file failed validation: {event_id}")
+        records[event_id] = record
+    return records
 
 
 def extract(args: argparse.Namespace) -> dict[str, Any]:
@@ -117,17 +174,24 @@ def extract(args: argparse.Namespace) -> dict[str, Any]:
         raise ValueError("DINOv2 encoder unexpectedly has trainable parameters")
 
     output = Path(args.output)
+    if output.exists() and not args.resume:
+        raise FileExistsError(f"output exists; use a fresh attempt or --resume: {output}")
+    if (output / "feature-extraction-manifest.json").exists():
+        raise FileExistsError("completed feature extraction is immutable")
     receipts: list[dict[str, Any]] = []
     total_bytes = 0
     for fold, rows in folds.items():
         selected = rows[: args.max_events_per_fold] if args.max_events_per_fold else rows
         fold_dir = output / fold
         fold_dir.mkdir(parents=True, exist_ok=True)
-        for row in selected:
-            if (fold_dir / f"{row['event_id']}.npy").exists() or (
-                fold_dir / f"{row['event_id']}.json"
-            ).exists():
-                raise FileExistsError(f"refusing to overwrite prior output: {row['event_id']}")
+        existing = load_existing_events(fold_dir, selected, resume=args.resume)
+        receipts.extend(
+            existing[row["event_id"]] for row in selected if row["event_id"] in existing
+        )
+        total_bytes += sum(
+            sum(item["bytes"] for item in record["media"]) for record in existing.values()
+        )
+        selected = [row for row in selected if row["event_id"] not in existing]
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             for start in range(0, len(selected), args.events_per_batch):
                 event_batch = selected[start : start + args.events_per_batch]
@@ -225,6 +289,7 @@ def main() -> None:
     parser.add_argument("--image-batch-size", type=int, default=16)
     parser.add_argument("--max-events-per-fold", type=int, default=0)
     parser.add_argument("--progress-every", type=int, default=1)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     if min(args.workers, args.events_per_batch, args.image_batch_size, args.progress_every) < 1:
         raise ValueError("worker, batch, and progress arguments must be positive")
