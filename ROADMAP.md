@@ -4137,3 +4137,14 @@ family but does not resolve ES validation power (two groups), AV alignment, or
 speaker-label gates. No rows were filtered and no fit was run. Keep AMI
 `REVIEW_NOT_ADMITTED`; see
 [`R2_AMI_VISIBILITY_BY_SOURCE_20261207.md`](docs/pretrained_reuse/R2_AMI_VISIBILITY_BY_SOURCE_20261207.md).
+
+**2026-12-07 R2 existing Spoken Palette Path A evidence:** The frozen
+speech-plus-generated-screen task reached 0.999895 Accuracy on 397 evaluation
+utterances from four held-out speaker groups; mean-replaced audio and replaced
+visual content fell to 0.249/0.250. This is controlled four-color grounding,
+not broad audio/image/video quality. The source validation and task evaluation
+are exposed development data, and the result's selected checkpoint is already
+near ceiling; do not use it to justify extra heads or cross-attention.
+Parameter count was 30.36M before quantization. Details and all provenance
+hashes are in
+[`R2_SPOKEN_PALETTE_AV_DECISION_20261122.md`](docs/pretrained_reuse/R2_SPOKEN_PALETTE_AV_DECISION_20261122.md).
