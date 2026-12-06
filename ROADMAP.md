@@ -4033,3 +4033,15 @@ readout. See [full protocol and outputs](docs/pretrained_reuse/R2_PHYSICALAI_FRE
 **2026-11-26 R2 Clotho-AQA publisher-validation transfer:** The one-shot, frozen question-only versus audio+question comparison completed on 244 exact-CC0 questions (61 audio assets, 59 uploader groups). Audio+question reached 65.98% Accuracy / 0.6171 NLL versus question-only 65.16% / 0.6226, but all paired uploader-bootstrap intervals include zero and the pre-registered 200-group floor was not met. Treat results as descriptive only; no training, fitting, checkpoint selection, or sealed-test access occurred. This does not establish reliable audio benefit or close R2. [Protocol](docs/pretrained_reuse/R2_CLOTHO_AQA_PUBLISHER_VAL_PROTOCOL_20261126.md), [results](docs/pretrained_reuse/R2_CLOTHO_AQA_PUBLISHER_VAL_RESULTS_20261126.md).
 
 **2026-11-26 R2 Clotho-AQA Path A runtime smoke:** Added a CPU-only WAV+question-to-typed-JSON runtime using the same pinned frozen MiniLM, EfficientAT, calibration and readout. On six fixed existing internal-validation clips, maximum saved-probability difference was `8.94e-8`; reversing `[No, Yes]` produced exact probability permutation. The task-only runtime has 19.40M parameters and 77.86 MB in its four checkpoint/normalization files, excluding tokenizer and runtime; its 6.03-second cold load and six-request mean latency are smoke measurements, not deployment guarantees. This is not four-modality quality or a product candidate; the underpowered external transfer remains inconclusive. [Runtime report](docs/pretrained_reuse/R2_CLOTHO_AQA_PATH_A_RUNTIME_20261126.md).
+
+**2026-12-07 R2 frozen VideoPrism temporal Decision probe:** A pinned 114.4M
+VideoPrism-B CPU feature extraction covered 3,045 train / 731 validation
+windows grouped by fresh RoboCasa layout/style identities. On this single
+simulated task family, validation-selected video/state cross-attention with a
+separate future gripper loss reached 87.69% six-class Accuracy and 0.426 macro
+NLL, versus 87.28% / 0.456 for feature concatenation; the paired 15-group
+bootstrap is inconclusive and ECE worsens. A privileged current-label
+persistence diagnostic reaches 86.46% and is not a product input. This is a
+narrow development probe, not broad multimodal quality evidence or promotion.
+The result argues for more source/task diversity before architecture search.
+[Protocol, curves, metrics, hashes and limits](docs/pretrained_reuse/R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md).

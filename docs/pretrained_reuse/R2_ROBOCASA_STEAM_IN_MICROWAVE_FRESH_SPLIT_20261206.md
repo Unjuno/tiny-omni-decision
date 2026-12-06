@@ -138,11 +138,10 @@ split and the pinned model/source hashes, verifies cross-split scene and media
 identities, preserves temporal per-frame features `[N, 8, 768]`, stores
 proprioception `[N, 8, 16]`, and writes targets for both outputs. CPU tests
 cover causal frame selection, immutable group membership, sample ordering, and
-future-target separation. Full feature extraction is running as a CPU-only
-process in a separate attempt directory. It does not modify the RoboCasa
-archive, model checkpoint, or earlier audit attempt. The extractor checks the
-frozen train/validation sample order and source hashes before writing its own
-cache.
+future-target separation. Full feature extraction completed in a CPU-only
+separate attempt directory. It did not modify the RoboCasa archive, model
+checkpoint, or earlier audit attempt. The extractor checked frozen sample
+order and source hashes before writing its cache.
 
 ## Registered shared-latent Decision comparison
 
@@ -176,6 +175,135 @@ movement, or broad multimodal decision quality because the admitted source has
 no paired audio or human-rated task-success labels. A successful
 cross-attention result would justify only this narrow temporal task, not the
 full proposed multimodal architecture.
+
+## Measured frozen-feature result
+
+The pinned VideoPrism checkpoint processed all 3,045 train and 731 validation
+windows on CPU in 4,267.426 seconds (71.12 minutes). It produced finite
+`[N,8,768]` frame features and `[N,8,16]` state windows. The feature cache is
+87,668,396 bytes, SHA-256
+`bcef0a745a5e0047b2f21159d36fa5b9ba0605d942335394a88b2f3b66df9f07`.
+The extraction metadata confirms train/validation order hashes match the
+frozen split, cross-split layout/style overlap is zero, and cross-split video
+SHA overlap is zero. It read no sealed or target split and updated no encoder
+parameters.
+
+The CPU readout experiment used seed 17, AdamW at 0.001, batch 64, maximum 120
+epochs, patience 12, and validation macro-NLL checkpoint selection. All
+variants used the same feature cache and train/validation IDs. Results below
+are validation results for six future subtask classes; the macro metrics
+weight classes equally, while Accuracy/NLL/Brier are sample-weighted.
+
+| Candidate | Selected epoch | Accuracy | Balanced Acc. | NLL | Macro NLL | Brier | Macro Brier | ECE-15 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Instruction ID + progress | 40 | 79.62% | 77.98% | 0.461 | 0.482 | 0.284 | 0.303 | 0.029 |
+| Proprioception-only LSTM | 12 | 83.31% | 79.01% | 0.411 | 0.505 | 0.237 | 0.301 | 0.040 |
+| VideoPrism-only LSTM | 8 | 82.76% | 73.84% | 0.459 | 0.542 | 0.247 | 0.324 | 0.060 |
+| Feature concatenation + LSTM | 3 | 87.28% | 77.71% | 0.329 | 0.456 | 0.179 | 0.261 | 0.018 |
+| Bidirectional cross-attention + LSTM, stage loss | 4 | 85.23% | 83.90% | 0.397 | 0.458 | 0.216 | 0.255 | 0.024 |
+| Same cross-attention, stage + gripper losses | 12 | 87.69% | 86.72% | 0.394 | 0.426 | 0.188 | 0.216 | 0.070 |
+| Train class prior | — | 24.35% | 16.67% | 1.645 | 2.055 | 0.797 | 0.869 | 0.005 |
+| Current-label transition diagnostic¹ | — | 86.46% | 72.06% | 0.421 | 0.687 | 0.233 | 0.441 | 0.012 |
+
+¹ The transition diagnostic reads the annotated stage at `q`; it is privileged
+and is not a product-input baseline. The feature models have no such label
+input. Its high sample accuracy shows that stage persistence is a strong
+property of this target and should temper claims about video understanding.
+
+The selected multitask cross-attention checkpoint is the best of these
+readouts on validation macro-NLL and balanced Accuracy. Its raw Accuracy is
+0.41 percentage points above simple concatenation, but cross-attention alone
+does not beat concatenation: stage-only cross-attention is 2.05 points lower
+in Accuracy and has nearly identical macro-NLL (0.458 vs 0.456). The auxiliary
+objective changes that result: relative to stage-only cross-attention, the
+multitask variant has +2.49 points Accuracy, +2.82 points balanced Accuracy,
+0.032 lower macro-NLL, and 0.039 lower macro-Brier. Its ECE is worse (0.070
+vs 0.024). The shared-latent gradient cosine was `+0.00369` on the fixed
+128-example train diagnostic batch: near orthogonal and not evidence of a
+strong conflict or strong alignment.
+
+Group-paired bootstrap used 2,000 resamples of the 15 validation
+layout/style groups (seed 17, percentile 95% interval). For Accuracy, the
+stage-only cross-attention difference was +2.42 points vs video-only
+(`[-1.67,+6.31]`) and +1.84 points vs state-only (`[-2.30,+5.15]`). The
+multitask-vs-stage-only difference was +2.49 points (`[-0.73,+6.24]`). Each
+interval includes zero. Stage-only cross-attention was -1.28 points against
+the privileged persistence diagnostic (`[-5.62,+2.33]`). These small-sample,
+validation-selected comparisons are uncertain, not a blind confirmation.
+
+| Future stage ID | Validation count | Multitask Accuracy | NLL | Brier |
+|---:|---:|---:|---:|---:|
+| 58 | 186 | 86.02% | 0.457 | 0.201 |
+| 59 | 131 | 75.57% | 0.873 | 0.387 |
+| 60 | 14 | 85.71% | 0.571 | 0.322 |
+| 61 | 178 | 94.38% | 0.182 | 0.097 |
+| 62 | 87 | 81.61% | 0.330 | 0.228 |
+| 63 | 135 | 97.04% | 0.143 | 0.060 |
+
+Stage 60 has only 14 validation examples. The auxiliary gripper branch reached
+90.01% Accuracy, 0.218 NLL, 0.141 Brier, and 0.033 ECE-15 on 731 examples
+(85 positive transitions); its high Accuracy partly reflects the 646 negative
+examples. This is a future event-prediction result, not action-generation
+quality.
+
+The largest selected readout has 135,528 trainable parameters and a 551,394
+byte checkpoint. Including frozen VideoPrism-B gives 114,500,712 resident
+parameters. The encoder and projector remained frozen; all training/evaluation
+used CPU. The readout comparison took 64.223 seconds. No paid compute was
+used. Host snapshot: Intel processor family/model reported by Windows as
+`Intel64 Family 6 Model 154`, 20 logical CPUs, 32 GiB RAM; 8.9 GB available at
+the later measurement. PyTorch 2.6.0+cu124 ran with the CPU device, NumPy 2.4.6,
+PyArrow 25.0.1, and PyAV 18.1.0. The isolated VideoPrism worker used its pinned
+JAX/Flax runtime on CPU.
+
+There is visible overfitting. For the selected candidates, final training
+Accuracy reached 97.50% (concat), 97.14% (stage-only cross-attention), and
+97.93% (multitask), with final train NLL 0.062, 0.079, and 0.054. After their
+best macro-NLL epochs, early stopping ran 15, 16, and 24 epochs respectively;
+final validation macro-NLL rose to 0.474, 0.550, and 0.691. The selected
+checkpoints were retained separately and were not overwritten by final
+weights. Accuracy at the final epoch can be higher while the selected
+probabilities are better calibrated under the fixed macro-NLL rule.
+
+### Reproduction and CI
+
+The config SHA-256 is
+`37c3398c87ca8dd9c8c39ef24fd46b0cf1a96162e8f8005978571d31d5ce11e3`; the
+feature metadata SHA-256 is
+`8c42f84343ea9c0688d9f0770d456ae349afacc3e2a5b4dbf95eca296d9e994e`; and the
+stage-persistence sidecar SHA-256 is
+`c47ba20557cd7480bab136273a898766688bf948d6f80801024e5bc8af3fbf35`. Training
+run metadata SHA-256 is
+`9b1a1dde0e5690491efdf4e4d4d869a6d1eaf7e1131258db4ee3235a25f44cdb5`.
+The sidecar preflight first correctly failed because the initial feature
+extractor version omitted episode lengths. A separate sidecar attempt added
+that metadata without changing the feature cache, and the repeated preflight
+passed sample order, source hash, future-target alignment, and frame-boundary
+checks.
+
+The first pushed commit's CI `Test` job failed at collection because the
+normal CI extra installs no PyTorch, while this model test imported it
+unconditionally. The test now uses `pytest.importorskip("torch")`, keeping
+model-specific tests outside minimal CI. The whole local suite passed after the
+pipeline correction: **2,953 passed, 11 skipped**. Ruff passed before the
+skip guard was added; rerun it on the final commit. Hosted CI for the fix
+commit must still be checked.
+
+External artifacts are preserved under
+`C:\CodexArtifacts\pretrained-reuse-r2-local\`:
+
+- `robocasa-videoprism-temporal-features-20261206-attempt-02/`
+- `robocasa-stage-persistence-20261207-attempt-02/`
+- `robocasa-temporal-decision-readouts-20261207-attempt-01/`
+
+This result is a narrow simulated video/state temporal Decision probe. It is
+not a quality pass for the desired text/image/audio/video model, and does not
+reach the 95–98% aspiration on a broad task battery. The evidence favors
+keeping the two-loss shared-latent cross-attention candidate for a future
+source-diverse replication, but the small group bootstrap, ECE increase,
+stage persistence, rare class, and single seed do not justify architecture
+promotion or more capacity. Next, improve source and task diversity before
+spending compute on wider model searches.
 
 ## Reproduction records
 

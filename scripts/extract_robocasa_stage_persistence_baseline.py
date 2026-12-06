@@ -97,6 +97,8 @@ def extract_stage_pairs(archive_path: Path, manifest_path: Path) -> dict[str, An
             result["split_ids_sha256"][split] = digest
             result["splits"][split] = {
                 "sample_ids": sample_ids,
+                "query_frames": [row["query_frame"] for row in rows],
+                "episode_lengths": [row["episode_length"] for row in rows],
                 "stage_at_query": current,
                 "future_stage": future,
             }

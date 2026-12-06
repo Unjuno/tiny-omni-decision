@@ -1174,3 +1174,10 @@ NLL.4133→.3983; random Accuracy and Brier worsen, so the combined prospective
 gate fails. Keep equal weights and close this coefficient comparison; no new
 runtime/Teacher promotion. The four-modality95–98% objective remains unmet.
 [Curves, paired intervals, all attempts and hashes](docs/pretrained_reuse/R2_AV_SLOT_WEIGHTS_RESULTS_20261015.md).
+
+2026-12-07: A pinned CPU VideoPrism-B feature probe compared temporal
+video/state baselines on a fresh RoboCasa layout/style split. The best
+validation-selected shared-latent model with separate next-stage and gripper
+losses scored 87.69% on this narrow six-class simulated task; uncertainty and
+task coverage do not support multimodal/product promotion. See the
+[protocol and complete result](docs/pretrained_reuse/R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md).

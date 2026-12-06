@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import numpy as np
-import torch
+import pytest
 
-from scripts.train_robocasa_temporal_decision_probe import (
+torch = pytest.importorskip("torch")
+
+from scripts.train_robocasa_temporal_decision_probe import (  # noqa: E402
     TemporalDecisionNet,
     _stage_persistence_probabilities,
 )

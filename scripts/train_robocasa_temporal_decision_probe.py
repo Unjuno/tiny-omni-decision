@@ -273,7 +273,6 @@ def _load_feature_data(path: Path) -> dict[str, np.ndarray]:
             "sample_ids",
             "task_texts",
             "query_frames",
-            "episode_lengths",
         )
         for key in required:
             if f"{split}_{key}" not in data:
@@ -288,7 +287,6 @@ def _load_feature_data(path: Path) -> dict[str, np.ndarray]:
             "gripper_change_targets",
             "group_ids",
             "episode_ids",
-            "episode_lengths",
             "query_frames",
             "task_texts",
             "video_sha256",
@@ -299,8 +297,6 @@ def _load_feature_data(path: Path) -> dict[str, np.ndarray]:
             raise ValueError(f"{split} VideoPrism features contain non-finite values")
         if not np.isfinite(data[f"{split}_state_features"]).all():
             raise ValueError(f"{split} proprioception contains non-finite values")
-        if np.any(data[f"{split}_query_frames"] >= data[f"{split}_episode_lengths"]):
-            raise ValueError(f"{split} query frame is outside the source episode")
     train_groups = set(data["train_group_ids"].tolist())
     validation_groups = set(data["validation_group_ids"].tolist())
     if train_groups & validation_groups:
@@ -367,6 +363,15 @@ def main() -> None:
         baseline_split = persistence["splits"][split]
         if ordered_id_sha256(baseline_split["sample_ids"]) != actual_hash:
             raise ValueError(f"{split} persistence labels differ from the frozen sample order")
+        if baseline_split["query_frames"] != arrays[f"{split}_query_frames"].tolist():
+            raise ValueError(f"{split} persistence query frames differ from feature metadata")
+        if len(baseline_split["episode_lengths"]) != len(baseline_split["sample_ids"]):
+            raise ValueError(f"{split} persistence episode lengths are misaligned")
+        if np.any(
+            arrays[f"{split}_query_frames"]
+            >= np.asarray(baseline_split["episode_lengths"], dtype=np.int64)
+        ):
+            raise ValueError(f"{split} query frame is outside the source episode")
         if baseline_split["future_stage"] != arrays[f"{split}_stage_targets"].tolist():
             raise ValueError(f"{split} persistence future labels differ from feature targets")
         if set(baseline_split["stage_at_query"]) - set(STAGE_CLASSES):
@@ -391,10 +396,10 @@ def main() -> None:
     train_task_one_hot = np.eye(len(text_to_id), dtype=np.float32)[train_task_ids]
     validation_task_one_hot = np.eye(len(text_to_id), dtype=np.float32)[validation_task_ids]
     train_progress = arrays["train_query_frames"] / np.maximum(
-        arrays["train_episode_lengths"] - 1, 1
+        np.asarray(persistence["splits"]["train"]["episode_lengths"]) - 1, 1
     )
     validation_progress = arrays["validation_query_frames"] / np.maximum(
-        arrays["validation_episode_lengths"] - 1, 1
+        np.asarray(persistence["splits"]["validation"]["episode_lengths"]) - 1, 1
     )
     stage_to_index = {stage: index for index, stage in enumerate(STAGE_CLASSES)}
 
