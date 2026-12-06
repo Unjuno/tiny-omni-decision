@@ -4262,3 +4262,13 @@ prove parent-video isolation, and the paper documents substantial answer
 bias in its initial data. Neither source is admitted for fitting. No
 annotations or media were opened. See
 [`R2_AVQA_SOURCE_DATA_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_AVQA_SOURCE_DATA_QUALITY_SCREEN_20261207.md).
+
+**2026-12-07 R2 TRECVID VQA source/data-quality screen:** NIST's TRECVID
+VQA is a strong supplied-choice task match: 500 training videos, four-choice
+questions, and 125 Audio + Multihop training items. However, each item has one
+annotator with no reported independent label confirmation; item-level media
+rights and cross-split source identity remain unverified; access requires
+TREC/TRECVID participation, and movie-domain testing requires a signed
+agreement. No application, agreement, data request, or dataset access was
+made. Keep `PROMISING_TASK_MATCH; NOT_ADMITTED_PENDING_ACCESS_AND_LABEL_GATES`.
+See [`R2_TRECVID_VQA_SOURCE_DATA_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_TRECVID_VQA_SOURCE_DATA_QUALITY_SCREEN_20261207.md).
