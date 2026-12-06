@@ -14,6 +14,8 @@ or four-modality quality claim. [Training comparison](docs/pretrained_reuse/R2_S
 [task-target comparison](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_TASK_LABEL_AGREEMENT_20261206.md).
 A local 10-event blind review packet (five discrepancies plus five same-task
 controls) is ready; human review remains pending ([protocol](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_FIT_LABEL_BLIND_REVIEW_PACKET_20261206.md)).
+The pinned scorer validates both complete reviewer sheets before opening the
+separate answer key and never changes labels ([scoring protocol](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_BLIND_REVIEW_SCORER_20261206.md)).
 
 **2026-12-01 audio/video shared-latent pilot:** Four-site development CV on
 540 MAVD clips found 85.79% Accuracy for joint cross-attention/GRU versus
