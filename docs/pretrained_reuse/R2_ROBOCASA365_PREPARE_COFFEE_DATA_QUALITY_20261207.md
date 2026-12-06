@@ -17,7 +17,7 @@ understands coffee preparation.
 - Archive audit SHA-256:
   `0c98e015307c3e381c03e1051bdfd0a589290f5e2e343ce7cef1e97e7e7791b7`
 - Corrected frozen split/metrics output SHA-256:
-  `8ae58f239de50173fece658e5aa984f1d3072f0808277b4be95b761e1672ac19`
+  `d3c14f8d12f0e475540c0ffa0728d571519918d4220aa85c0246863cc0e7fa22`
 - Exact video-hash comparison: 306 candidate MP4s, no internal duplicate, and
   no exact file-hash match against 6,198 media hashes in 13 prior local
   archives. This only excludes byte-identical media, not semantic duplicates.

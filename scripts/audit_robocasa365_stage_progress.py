@@ -151,6 +151,7 @@ def uniform_baseline_metrics(labels: list[str], classes: list[str]) -> dict[str,
             "macro_accuracy": 1.0 / len(classes),
             "per_class_recall": {label: 1.0 / len(classes) for label in classes},
             "ece15": None,
+            "reliability_bins": [],
             "accuracy_semantics": "expected accuracy of uniform random choice",
         }
     )

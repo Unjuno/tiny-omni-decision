@@ -52,6 +52,7 @@ def test_uniform_accuracy_uses_expected_random_choice_not_class_order_tie_break(
     assert metrics["accuracy"] == pytest.approx(0.25)
     assert metrics["macro_accuracy"] == pytest.approx(0.25)
     assert metrics["ece15"] is None
+    assert metrics["reliability_bins"] == []
     assert metrics["nll"] == pytest.approx(np.log(4))
     assert metrics["brier"] == pytest.approx(0.75)
-    assert np.allclose(metrics["reliability_bins"][0]["confidence"], 0.25)
+    assert metrics["mean_confidence"] == pytest.approx(0.25)
