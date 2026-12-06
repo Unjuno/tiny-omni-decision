@@ -5,10 +5,15 @@
 fit-cohort improved presence-only and count-only point metrics; joint
 count's site-paired uncertainty still includes zero. The result is
 development-only; a fit-only join found 76 expert-overlap events, but that
-selected cohort is not a representative label audit, and DINOv2 source overlap
-is unknown. This is a data-coverage diagnostic, not a product or four-modality
-quality claim. [Training comparison](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_DATA_TRAINING_20261206.md);
-[fit label-overlap audit](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_EXPERT_OVERLAP_20261206.md).
+selected cohort is not a representative label audit. At the actual fit-query
+grain, 71/74 presence and 25/27 count labels matched the source expert table;
+these small exposed subsets do not measure general label accuracy. DINOv2
+source overlap is unknown. This is a data-coverage diagnostic, not a product
+or four-modality quality claim. [Training comparison](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_DATA_TRAINING_20261206.md);
+[fit label-overlap audit](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_EXPERT_OVERLAP_20261206.md) and
+[task-target comparison](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_SCALE4X_TASK_LABEL_AGREEMENT_20261206.md).
+A local 10-event blind review packet (five discrepancies plus five same-task
+controls) is ready; human review remains pending ([protocol](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_FIT_LABEL_BLIND_REVIEW_PACKET_20261206.md)).
 
 **2026-12-01 audio/video shared-latent pilot:** Four-site development CV on
 540 MAVD clips found 85.79% Accuracy for joint cross-attention/GRU versus

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "audit_id": "snapshot-serengeti-fit-label-blind-review-packet-20261206-attempt03",
+  "status": "PACKET_READY_HUMAN_REVIEW_PENDING",
+  "source_commit": "7b24e021372c6f9fbe9995fde49adab7bb36aeea",
+  "builder": "scripts/pretrained_reuse/prepare_snapshot_serengeti_fit_expert_blind_review.py",
+  "builder_sha256": "fab6d29ef59f6ab8c91bb290954d0a722235882cca70efe6b8cee77ad0bb115f",
+  "inputs": {
+    "cohort_sha256": "6999f4c0c7ac13c0225d5cb8b28a7ac7db8afdcbb0792e41b4fe8dd394173724",
+    "consensus_sha256": "1cffda9c0dbc71596b1d258f569d1c0fc7f46e2bde2e95e9e0378d379b4c5180",
+    "expert_sha256": "87aa1191eec51049473fe47bfb313838d4a726589236cdd89620ae48634a9501",
+    "task_label_audit_sha256": "64adec7f824f6982cf1b40b0400f66409aa70a89a7fdfd8c85c369159cf2d762"
+  },
+  "selection": {
+    "fit_only": true,
+    "targeted_disagreements": 5,
+    "matched_controls": 5,
+    "controls_match_task_and_species": true,
+    "unique_events": 10,
+    "unique_sites": 10,
+    "unique_media_paths": 26,
+    "seed": 20261206,
+    "validation_or_sealed_audit_used": false,
+    "model_predictions_used": false
+  },
+  "media": {
+    "source": "official LILA Azure Snapshot Serengeti seasons 1-6 image host",
+    "http_200_and_content_length_verified": true,
+    "jpeg_decode_verified": true,
+    "bytes_downloaded": 14616041,
+    "raw_media_persisted": false,
+    "saved_derivative_pages": 10,
+    "exif_copied": false,
+    "bottom_fraction_masked": 0.12,
+    "attribution_license": "Snapshot Serengeti project page states images are CC BY 4.0; LILA metadata release is CDLA-Permissive"
+  },
+  "outputs": {
+    "packet_directory": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/fit-label-review-packet-attempt-03",
+    "packet_manifest_sha256": "eef59fad56fc3256df27951351b1d4017b3fd94c8ec8448b4104f1275e2b10ea",
+    "separate_answer_key_path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/fit-label-review-key-attempt-03/answer-key.json",
+    "answer_key_sha256": "4a844adde5ffe4e4ad8e8390a7f2d0f15cd02c78d7fb2ad77dc7c646829d1413",
+    "answer_key_in_git": false,
+    "raw_images_in_git": false
+  },
+  "limits": [
+    "The sample is targeted and not representative of dataset label quality.",
+    "Human review has not occurred; no labels have been adjudicated or changed.",
+    "The masked camera/date region may obscure relevant visual evidence.",
+    "This image task does not validate audio/video fusion or general Decision quality."
+  ]
+}

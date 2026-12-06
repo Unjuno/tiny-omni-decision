@@ -52,6 +52,117 @@ def _read_selected_rows(path: Path, selected_event_ids: set[str]) -> list[dict[s
     return selected_rows
 
 
+def _summarize_task_target_agreement(
+    fit_queries: list[dict[str, Any]],
+    consensus: dict[str, dict[str, str]],
+    expert: dict[str, dict[str, str]],
+    impossible: set[str],
+) -> dict[str, Any]:
+    """Compare the actual fit-query targets with source-expert targets."""
+    by_task: dict[str, dict[str, Any]] = {}
+    mismatches: list[dict[str, str]] = []
+    task_event_sites: dict[str, dict[str, str]] = defaultdict(dict)
+    fit_task_event_sites: dict[str, dict[str, str]] = defaultdict(dict)
+    species_event_sites: dict[str, dict[str, dict[str, str]]] = defaultdict(
+        lambda: defaultdict(dict)
+    )
+    seen_query_ids: set[str] = set()
+    for query in fit_queries:
+        task = query.get("task")
+        if task not in {"presence", "count"}:
+            continue
+        event_id = query["event_id"]
+        species = _canonical_species(query["species"])
+        query_id = query["query_id"]
+        if query_id in seen_query_ids:
+            raise ValueError(f"duplicate fit query ID: {query_id}")
+        seen_query_ids.add(query_id)
+        site_id = str(query["site_id"])
+        previous_site = fit_task_event_sites[task].setdefault(event_id, site_id)
+        if previous_site != site_id:
+            raise ValueError(f"fit event crosses sites in task queries: {event_id}")
+        task_stats = by_task.setdefault(
+            task,
+            {
+                "fit_queries": 0,
+                "expert_comparable_queries": 0,
+                "excluded_impossible_event_queries": 0,
+                "excluded_count_queries_without_shared_species": 0,
+                "compared_queries": 0,
+                "exact_matches": 0,
+                "mismatches": 0,
+                "by_species": {},
+            },
+        )
+        task_stats["fit_queries"] += 1
+        if event_id in impossible or event_id not in expert:
+            if event_id in impossible:
+                task_stats["excluded_impossible_event_queries"] += 1
+            continue
+        task_stats["expert_comparable_queries"] += 1
+        consensus_species = consensus.get(event_id, {})
+        if task == "presence":
+            source_target = "yes" if species in consensus_species else "no"
+            cohort_target = str(query["target"]).strip().casefold()
+            if cohort_target != source_target:
+                raise ValueError(f"presence target differs from consensus: {query['query_id']}")
+            expert_target = "yes" if species in expert[event_id] else "no"
+        else:
+            if species not in consensus_species or species not in expert[event_id]:
+                task_stats["excluded_count_queries_without_shared_species"] += 1
+                continue
+            cohort_target = str(query["target"]).strip()
+            source_target = consensus_species[species]
+            if cohort_target != source_target:
+                raise ValueError(f"count target differs from consensus: {query['query_id']}")
+            expert_target = expert[event_id][species]
+
+        stats = task_stats
+        task_event_sites[task][event_id] = site_id
+        species_event_sites[task][species][event_id] = site_id
+        species_stats = stats["by_species"].setdefault(
+            species, {"compared_queries": 0, "exact_matches": 0, "mismatches": 0}
+        )
+        exact = cohort_target == expert_target
+        stats["compared_queries"] += 1
+        stats["exact_matches"] += int(exact)
+        stats["mismatches"] += int(not exact)
+        species_stats["compared_queries"] += 1
+        species_stats["exact_matches"] += int(exact)
+        species_stats["mismatches"] += int(not exact)
+        if not exact:
+            mismatches.append(
+                {
+                    "query_id": query["query_id"],
+                    "task": task,
+                    "species": species,
+                    "cohort_target": cohort_target,
+                    "expert_target": expert_target,
+                }
+            )
+
+    for stats in by_task.values():
+        count = stats["compared_queries"]
+        stats["exact_match_fraction"] = stats["exact_matches"] / count if count else None
+    for task, stats in by_task.items():
+        stats["fit_unique_events"] = len(fit_task_event_sites[task])
+        stats["fit_unique_sites"] = len(set(fit_task_event_sites[task].values()))
+        stats["compared_unique_events"] = len(task_event_sites[task])
+        stats["compared_unique_sites"] = len(set(task_event_sites[task].values()))
+        for species, species_stats in stats["by_species"].items():
+            count = species_stats["compared_queries"]
+            species_stats["exact_match_fraction"] = (
+                species_stats["exact_matches"] / count if count else None
+            )
+            species_stats["compared_unique_events"] = len(
+                species_event_sites[task][species]
+            )
+            species_stats["compared_unique_sites"] = len(
+                set(species_event_sites[task][species].values())
+            )
+    return {"by_task": by_task, "mismatch_queries": mismatches}
+
+
 def summarize_fit_overlap(
     cohort: dict[str, Any],
     consensus_rows: list[dict[str, str]],
@@ -98,6 +209,9 @@ def summarize_fit_overlap(
         for species in set(consensus[event_id]) & set(expert[event_id])
     ]
     exact_count = sum(predicted == reference for predicted, reference in count_pairs)
+    task_target_agreement = _summarize_task_target_agreement(
+        selected_rows, consensus, expert, impossible
+    )
     pair_confusion = Counter(
         f"{predicted} -> {reference}" for predicted, reference in count_pairs
     )
@@ -129,6 +243,7 @@ def summarize_fit_overlap(
             "fraction": exact_count / len(count_pairs) if count_pairs else None,
             "confusion_pairs": dict(sorted(pair_confusion.items())),
         },
+        "task_target_agreement": task_target_agreement,
         "limits": [
             (
                 "Expert overlap is sparse and the cohort was selected for balanced "

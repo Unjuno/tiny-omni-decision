@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "audit_id": "snapshot-serengeti-scale4x-fit-expert-overlap-20261206-attempt-03",
+  "status": "FIT_TASK_TARGETS_COMPARED_TO_EXPOSED_SOURCE_EXPERT_LABELS_ONLY",
+  "source_commit": "7b24e021372c6f9fbe9995fde49adab7bb36aeea",
+  "audit_script": "scripts/pretrained_reuse/audit_snapshot_serengeti_fit_cohort_expert_overlap.py",
+  "audit_script_sha256": "ff722b071522a581a3a4a42ff044db1bbbf1ab7f9746c3c80a2de0eee126dc29",
+  "inputs": {
+    "cohort_sha256": "6999f4c0c7ac13c0225d5cb8b28a7ac7db8afdcbb0792e41b4fe8dd394173724",
+    "consensus_sha256": "1cffda9c0dbc71596b1d258f569d1c0fc7f46e2bde2e95e9e0378d379b4c5180",
+    "expert_sha256": "87aa1191eec51049473fe47bfb313838d4a726589236cdd89620ae48634a9501"
+  },
+  "output": {
+    "path": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/fit-label-expert-overlap-scale4x-attempt-03/results.json",
+    "sha256": "64adec7f824f6982cf1b40b0400f66409aa70a89a7fdfd8c85c369159cf2d762"
+  },
+  "scope": {
+    "fit_query_source": "frozen fit fold only",
+    "selected_fit_events": 7931,
+    "selected_fit_sites": 143,
+    "expert_overlap_events": 76,
+    "comparable_presence_unique_events": 74,
+    "comparable_presence_unique_sites": 48,
+    "comparable_count_unique_events": 27,
+    "comparable_count_unique_sites": 21,
+    "publisher_validation_labels_analyzed": false,
+    "model_predictions_used": false,
+    "media_opened": false,
+    "sealed_audit_used": false
+  },
+  "task_target_agreement": {
+    "presence": {
+      "fit_queries": 8192,
+      "fit_unique_events": 7931,
+      "expert_comparable_queries": 74,
+      "excluded_impossible_event_queries": 2,
+      "compared_queries": 74,
+      "compared_unique_events": 74,
+      "compared_unique_sites": 48,
+      "exact_matches": 71,
+      "mismatches": 3,
+      "exact_match_fraction": 0.9594594594594594,
+      "by_species": {
+        "buffalo": {"compared_queries": 11, "exact_matches": 11, "mismatches": 0},
+        "elephant": {"compared_queries": 8, "exact_matches": 8, "mismatches": 0},
+        "gazellegrants": {"compared_queries": 10, "exact_matches": 9, "mismatches": 1},
+        "gazellethomsons": {"compared_queries": 8, "exact_matches": 8, "mismatches": 0},
+        "giraffe": {"compared_queries": 4, "exact_matches": 4, "mismatches": 0},
+        "impala": {"compared_queries": 10, "exact_matches": 8, "mismatches": 2},
+        "wildebeest": {"compared_queries": 13, "exact_matches": 13, "mismatches": 0},
+        "zebra": {"compared_queries": 10, "exact_matches": 10, "mismatches": 0}
+      }
+    },
+    "count": {
+      "fit_queries": 3930,
+      "fit_unique_events": 3927,
+      "expert_comparable_queries": 30,
+      "excluded_impossible_event_queries": 2,
+      "excluded_count_queries_without_shared_species": 3,
+      "compared_queries": 27,
+      "compared_unique_events": 27,
+      "compared_unique_sites": 21,
+      "exact_matches": 25,
+      "mismatches": 2,
+      "exact_match_fraction": 0.9259259259259259,
+      "by_species": {
+        "buffalo": {"compared_queries": 7, "exact_matches": 6, "mismatches": 1},
+        "elephant": {"compared_queries": 2, "exact_matches": 2, "mismatches": 0},
+        "gazellegrants": {"compared_queries": 1, "exact_matches": 1, "mismatches": 0},
+        "gazellethomsons": {"compared_queries": 1, "exact_matches": 1, "mismatches": 0},
+        "giraffe": {"compared_queries": 2, "exact_matches": 2, "mismatches": 0},
+        "impala": {"compared_queries": 3, "exact_matches": 3, "mismatches": 0},
+        "wildebeest": {"compared_queries": 8, "exact_matches": 7, "mismatches": 1},
+        "zebra": {"compared_queries": 3, "exact_matches": 3, "mismatches": 0}
+      }
+    }
+  },
+  "limits": [
+    "Expert overlap is selected from the fit cohort and is not representative.",
+    "Per-species cells are small; agreement fractions are descriptive only.",
+    "Expert labels are exposed development data and not a blind reference test.",
+    "Query disagreements were not adjudicated against images.",
+    "This is input-label agreement, not model performance or four-modality quality."
+  ]
+}
