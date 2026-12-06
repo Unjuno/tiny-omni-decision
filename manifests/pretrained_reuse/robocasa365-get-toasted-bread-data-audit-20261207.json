@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED_FOR_MULTI_OUTPUT_DECISION_FIT",
+  "source": {
+    "publisher": "NVIDIA PhysicalAI Robotics Manipulation Kitchen Demos",
+    "dataset_revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "readme_sha256": "cca8c1790b36f1c0be28d74ae2e02f64487bc29abd281dffc9e1da073a793b87",
+    "license": "CC-BY-4.0",
+    "archive_path": "pretrain/composite/GetToastedBread/20250731/lerobot.tar",
+    "archive_bytes": 450406400,
+    "archive_sha256": "8f622963c5f44d2fc84f0cdfb162e75ceaff26198f2db87d0ec9463df486e84f",
+    "local_archive": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-get-toasted-bread-data-audit-20261207-attempt-01/source/lerobot.tar"
+  },
+  "audit": {
+    "audit_script": "scripts/audit_robocasa_dataset_archive.py",
+    "audit_script_sha256": "2fced7f8ccfb4b0574b811ffc38d3ee54efb693a6cf9fc782235b95ef11f1ac1",
+    "machine_report": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-get-toasted-bread-data-audit-20261207-attempt-01/quality-audit-v2.json",
+    "machine_report_sha256": "c984261cd15de702a2ae488df3b0d42b583c1339cdf55106d36c72a65b16c2ac",
+    "previous_local_archives_scanned": 14,
+    "archive_members": 842,
+    "episode_count": 103,
+    "frame_count": 160526,
+    "raw_scene_group_count": 98,
+    "scene_groups_overlapping_prior_local_archives": 39,
+    "fresh_scene_groups_relative_to_prior_local_archives": 59,
+    "fresh_groups_are_globally_unseen": false,
+    "camera_streams": {
+      "robot0_agentview_left": 103,
+      "robot0_agentview_right": 103,
+      "robot0_eye_in_hand": 103
+    },
+    "observation_state_dimensions": 16,
+    "action_dimensions": 12,
+    "exact_video_sha256_overlap_with_prior_archives": 0,
+    "task_description_value_counts": {
+      "Start the toaster. Once the lever pops up, take the bread to the plate on the dining counter.": 160526
+    },
+    "task_name_value_counts": {
+      "GetToastedBread": 160526
+    },
+    "reward_step_counts": {
+      "0.0": 158877,
+      "1.0": 1649
+    },
+    "done_step_counts": {
+      "false": 160423,
+      "true": 103
+    },
+    "episode_nonzero_reward_counts": {
+      "16": 102,
+      "17": 1
+    },
+    "checks_passed": [
+      "archive_sha256_matches_pinned_lfs_sha256",
+      "manifest_metadata_and_parquet_episode_ids_align",
+      "parquet_row_counts_match_episode_lengths",
+      "frame_count_matches_info_json",
+      "state_action_and_reward_values_are_finite",
+      "timestamps_strictly_increase_per_episode",
+      "frame_indices_are_contiguous_per_episode",
+      "each_episode_has_all_three_registered_camera_files",
+      "all_video_streams_have_unique_hashes_within_archive",
+      "no_exact_video_hash_overlap_with_prior_14_archives"
+    ]
+  },
+  "task_assessment": {
+    "video": true,
+    "image": true,
+    "audio": false,
+    "language_instruction": true,
+    "proprioceptive_state": true,
+    "continuous_action_target": true,
+    "independently_human_verified_stage_target": false,
+    "source_provides_option_probability_target": false,
+    "fresh_groups_below_provisional_200_group_screen": true,
+    "decision": "Do not use for the proposed shared-latent multi-output Decision fit. One task, repeated instruction/name labels, no audio, continuous-control targets, and only 59 scene groups fresh relative to inventoried local archives do not establish general Decision quality or four-modality benefit."
+  },
+  "execution": {
+    "archive_extracted": false,
+    "model_loaded": false,
+    "model_fitted": false,
+    "validation_scored": false,
+    "sealed_audit_accessed": false,
+    "gpu_used": false
+  }
+}

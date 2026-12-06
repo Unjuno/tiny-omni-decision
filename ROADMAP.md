@@ -4383,3 +4383,20 @@ cross-split isolation, or total/bounded subset size. Keep
 `REVIEW_NOT_ADMITTED`; no payload, model, or GPU was used. See
 [`R2_EGOSIGHT_SAMPLE_500H_SOURCE_QUALITY_SCREEN_20261207.md`](docs/pretrained_reuse/R2_EGOSIGHT_SAMPLE_500H_SOURCE_QUALITY_SCREEN_20261207.md)
 and its [machine-readable manifest](manifests/pretrained_reuse/egosight-sample-500h-source-screen-20261207.json).
+
+**2026-12-07 R2 RoboCasa365 GetToastedBread data-quality audit:** The
+CC BY 4.0 NVIDIA mirror archive was pinned at dataset revision
+`522e4ffa3bb9d9729f79b241c65fc9e589f2659c` and SHA-256 verified
+(`8f622963c5f44d2fc84f0cdfb162e75ceaff26198f2db87d0ec9463df486e84f`). It
+contains 103 episodes / 160,526 frames, 98 scene pairs, and three synchronized
+video views plus state and continuous actions; it has no audio. All frames
+repeat one task name and one instruction. Reward is positive on 1,649 frames
+and terminal `done` on 103. After excluding overlaps with 14 prior local
+archives, 59 scene groups remain, below the provisional 200-group screen.
+This is a narrow action/reward source, not general supplied-option Decision
+supervision. The earlier reward summary mislabeled episode-presence counts as
+unique-value counts; the corrected audit records per-frame frequencies. No
+split, model fit, validation, or GPU use occurred. Keep
+`REVIEW_NOT_ADMITTED_FOR_MULTI_OUTPUT_DECISION_FIT`; see
+[`R2_ROBOCASA365_GET_TOASTED_BREAD_DATA_QUALITY_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_GET_TOASTED_BREAD_DATA_QUALITY_20261207.md)
+and its [machine-readable manifest](manifests/pretrained_reuse/robocasa365-get-toasted-bread-data-audit-20261207.json).
