@@ -54,6 +54,36 @@ out of checkpoint selection. Do not add count or behavior losses based only on
 their availability: the separate quality audit found weaker count agreement
 and no expert behavior gold.
 
+### Reconciliation with prior Path A exposure
+
+This expert subset is **not a fresh independent evaluation cohort** for the
+existing Path A model. The prior Snapshot internal split assigned all 179
+publisher-TRAIN sites to 143 fit sites and 36 development sites, and the
+scale4x experiment used both groups (7,931 fit events and 1,990 development
+events). The expert audit also covers publisher TRAIN sites, so its 135
+modelable sites overlap that already-exposed site universe. The earlier
+fit-site expert coverage audit likewise examined the 143 fit sites. These
+lineages are recorded in:
+
+- `R2_SNAPSHOT_SERENGETI_INTERNAL_SITE_SPLIT_SUPPORT_20261206.md` at
+  `9d13acb8ae61d0598c3638299041ee3fb35d65b3`.
+- `R2_SNAPSHOT_SERENGETI_SCALE4X_DATA_TRAINING_20261206.md` at
+  `3beeb7abdb86dc9162d9d1dd2161dc74d37f6698`.
+- `R2_SNAPSHOT_SERENGETI_FIT_SITE_EXPERT_COVERAGE_20261206.md` at
+  `2f1aa65e48702c000dc5153e13178316aef15c48`.
+
+Consequently, the 97.60% figure is annotation agreement on a sparse,
+non-random TRAIN reference subset; it is neither model accuracy nor evidence
+that a new split from these same sites would be blind to prior development.
+Do not use it to select another Path A checkpoint or claim an independent
+generalization result. A new train-only study can still answer a separately
+predeclared question, but its site split and intended inference must be
+explicit, and comparisons to prior Path A results must be labeled as
+historically exposed. For an independent quality claim, obtain new
+rights-cleared source groups with adjudicated labels, or freeze a genuinely
+untouched group-level source before any model or task selection; retain the
+source's official validation/test and the project sealed audit as untouched.
+
 ## Reproduction and provenance
 
 - Base repository commit: `8aff7a784e65c7740c6e69f06601b777cbd88ccd`.

@@ -4339,3 +4339,9 @@ examples over 135 sites; support is highly uneven, and `otherBird` recall is
 events. These are label-concordance statistics, not model accuracy; official
 validation labels and sealed audit were not loaded. See
 [`R2_SNAPSHOT_SERENGETI_EXPERT_TRAIN_SUPPORT_20261207.md`](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_EXPERT_TRAIN_SUPPORT_20261207.md).
+This is not a new independent evaluation cohort: the prior Path A split and
+scale4x experiment already used all 179 TRAIN sites across fit/development,
+and an earlier label-support audit covered the fit sites. Do not use this
+subset to select another Path A checkpoint or claim blind generalization.
+The evidence lineage and requirements for any separately predeclared future
+study are recorded in the report's exposure reconciliation.
