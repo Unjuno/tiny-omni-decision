@@ -4045,3 +4045,12 @@ persistence diagnostic reaches 86.46% and is not a product input. This is a
 narrow development probe, not broad multimodal quality evidence or promotion.
 The result argues for more source/task diversity before architecture search.
 [Protocol, curves, metrics, hashes and limits](docs/pretrained_reuse/R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md).
+
+**2026-12-07 R2 data-first follow-up:** The Hoi! paper reports that its 3,048
+sequences were recorded by seven human demonstrators across four manipulation
+conditions. Its 381 objects may support an object-held-out physical-interaction
+study, but they are not 381 independent people; person-held-out support is
+seven groups. The source's published tasks do not establish a joint video +
+sensor inference requirement, so do not add branches or losses on this source
+yet. Continue metadata-first search for adequately grouped, human-verified
+targets; no fit or acquisition is admitted. [Data gates and implications](docs/pretrained_reuse/R2_DATA_FIRST_FOLLOWUP_20261207.md).
