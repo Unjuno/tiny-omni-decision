@@ -63,7 +63,7 @@ IDs and must not replace the primary condition after seeing scores.
 
 The machine cohort is stored outside Git at
 `D:\CodexArtifacts\snapshot-serengeti-site-screen-20261206\multitask-pilot-cohort-attempt-02\pilot-cohort.json`
-(SHA-256 `b82c49ba9027feffa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f`).
+(SHA-256 `b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f`).
 It includes per-query event/site IDs, media paths, options, targets, source
 hashes, task/class support, and overlap checks. Raw images were not part of
 this cohort build. No model, GPU, validation labels, or sealed audit was used.

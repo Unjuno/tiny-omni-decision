@@ -3,7 +3,7 @@
   "cohort_id": "snapshot-serengeti-image-question-multitask-pilot-v1",
   "status": "TRAIN_ONLY_EVENT_LEVEL_COHORT_BUILT_NOT_FIT_ADMITTED",
   "source_commit": "4be2700cc06ab9af58bf2274c00bd10801be440a",
-  "cohort_output_sha256": "b82c49ba9027feffa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f",
+  "cohort_output_sha256": "b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f",
   "cohort_builder_sha256": "b3024f75419aaf01aaee2854eddb5c9627dae0ebfa832876d33968de110f7fb6",
   "seed": 17,
   "site_split": {
