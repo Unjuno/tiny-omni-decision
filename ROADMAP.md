@@ -4330,3 +4330,12 @@ content. Keep the run exploratory, do not use it for product selection, and
 focus further AV work on stronger source identity and labeling. No fit or new
 media evaluation was run for this reconciliation; full provenance and metrics
 are in [`R2_MAVD_QUALITY_RECONCILIATION_20261207.md`](docs/pretrained_reuse/R2_MAVD_QUALITY_RECONCILIATION_20261207.md).
+
+**2026-12-07 R2 Snapshot Serengeti TRAIN expert-support audit:** Among 3,045
+valid expert-backed TRAIN events, consensus species sets match exactly in
+2,972 (97.60%). Removing any human-labeled event leaves 2,984 expert-backed
+examples over 135 sites; support is highly uneven, and `otherBird` recall is
+77.7% on the expert subset. The prior 4x Path A fit had only 18 expert-overlap
+events. These are label-concordance statistics, not model accuracy; official
+validation labels and sealed audit were not loaded. See
+[`R2_SNAPSHOT_SERENGETI_EXPERT_TRAIN_SUPPORT_20261207.md`](docs/pretrained_reuse/R2_SNAPSHOT_SERENGETI_EXPERT_TRAIN_SUPPORT_20261207.md).

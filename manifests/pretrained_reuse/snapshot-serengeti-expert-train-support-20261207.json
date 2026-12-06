@@ -1,0 +1,419 @@
+{
+  "input_sha256": {
+    "all_images": "e6e130b76060d19f90fb28ef12ec81fb5a652ac894fa77f5142b2711455558ba",
+    "consensus": "1cffda9c0dbc71596b1d258f569d1c0fc7f46e2bde2e95e9e0378d379b4c5180",
+    "gold_standard": "87aa1191eec51049473fe47bfb313838d4a726589236cdd89620ae48634a9501",
+    "site_split": "769281406407271a9f359c2d48013eb357c88d784f1533beb5ce85f7fcb20d7e"
+  },
+  "metrics": {
+    "exact_species_set_match_rate": 0.9760262725779967,
+    "exact_species_set_matches": 2972,
+    "human_events_excluded_from_modelable_overlap": 61,
+    "impossible_expert_events_excluded": 21,
+    "interpretation_limit": "Expert-overlap rows are a source subset, not a random sample or independent model evaluation; per-species counts describe annotation concordance, not model accuracy.",
+    "matched_train_events": 3066,
+    "modelable_expert_events": 2984,
+    "modelable_site_count": 135,
+    "species_support": {
+      "aardvark": {
+        "expert_positive_events": 3,
+        "expert_positive_sites": 3,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2981,
+        "tp": 3
+      },
+      "aardwolf": {
+        "expert_positive_events": 1,
+        "expert_positive_sites": 1,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2983,
+        "tp": 1
+      },
+      "baboon": {
+        "expert_positive_events": 20,
+        "expert_positive_sites": 12,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2964,
+        "tp": 20
+      },
+      "batEaredFox": {
+        "expert_positive_events": 0,
+        "expert_positive_sites": 0,
+        "fn": 0,
+        "fp": 1,
+        "positive_precision": 0.0,
+        "positive_recall": null,
+        "tn": 2983,
+        "tp": 0
+      },
+      "buffalo": {
+        "expert_positive_events": 206,
+        "expert_positive_sites": 48,
+        "fn": 6,
+        "fp": 2,
+        "positive_precision": 0.9900990099009901,
+        "positive_recall": 0.970873786407767,
+        "tn": 2776,
+        "tp": 200
+      },
+      "bushbuck": {
+        "expert_positive_events": 4,
+        "expert_positive_sites": 2,
+        "fn": 1,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 0.75,
+        "tn": 2980,
+        "tp": 3
+      },
+      "cheetah": {
+        "expert_positive_events": 5,
+        "expert_positive_sites": 4,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2979,
+        "tp": 5
+      },
+      "dikDik": {
+        "expert_positive_events": 5,
+        "expert_positive_sites": 4,
+        "fn": 0,
+        "fp": 3,
+        "positive_precision": 0.625,
+        "positive_recall": 1.0,
+        "tn": 2976,
+        "tp": 5
+      },
+      "eland": {
+        "expert_positive_events": 13,
+        "expert_positive_sites": 9,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2971,
+        "tp": 13
+      },
+      "elephant": {
+        "expert_positive_events": 67,
+        "expert_positive_sites": 38,
+        "fn": 1,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 0.9850746268656716,
+        "tn": 2917,
+        "tp": 66
+      },
+      "gazelleGrants": {
+        "expert_positive_events": 33,
+        "expert_positive_sites": 18,
+        "fn": 4,
+        "fp": 5,
+        "positive_precision": 0.8529411764705882,
+        "positive_recall": 0.8787878787878788,
+        "tn": 2946,
+        "tp": 29
+      },
+      "gazelleThomsons": {
+        "expert_positive_events": 156,
+        "expert_positive_sites": 21,
+        "fn": 1,
+        "fp": 3,
+        "positive_precision": 0.9810126582278481,
+        "positive_recall": 0.9935897435897436,
+        "tn": 2825,
+        "tp": 155
+      },
+      "giraffe": {
+        "expert_positive_events": 71,
+        "expert_positive_sites": 37,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2913,
+        "tp": 71
+      },
+      "guineaFowl": {
+        "expert_positive_events": 39,
+        "expert_positive_sites": 19,
+        "fn": 1,
+        "fp": 1,
+        "positive_precision": 0.9743589743589743,
+        "positive_recall": 0.9743589743589743,
+        "tn": 2944,
+        "tp": 38
+      },
+      "hare": {
+        "expert_positive_events": 1,
+        "expert_positive_sites": 1,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2983,
+        "tp": 1
+      },
+      "hartebeest": {
+        "expert_positive_events": 51,
+        "expert_positive_sites": 22,
+        "fn": 3,
+        "fp": 2,
+        "positive_precision": 0.96,
+        "positive_recall": 0.9411764705882353,
+        "tn": 2931,
+        "tp": 48
+      },
+      "hippopotamus": {
+        "expert_positive_events": 14,
+        "expert_positive_sites": 8,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2970,
+        "tp": 14
+      },
+      "hyenaSpotted": {
+        "expert_positive_events": 47,
+        "expert_positive_sites": 35,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2937,
+        "tp": 47
+      },
+      "impala": {
+        "expert_positive_events": 146,
+        "expert_positive_sites": 23,
+        "fn": 5,
+        "fp": 2,
+        "positive_precision": 0.986013986013986,
+        "positive_recall": 0.9657534246575342,
+        "tn": 2836,
+        "tp": 141
+      },
+      "jackal": {
+        "expert_positive_events": 3,
+        "expert_positive_sites": 3,
+        "fn": 1,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 0.6666666666666666,
+        "tn": 2981,
+        "tp": 2
+      },
+      "koriBustard": {
+        "expert_positive_events": 4,
+        "expert_positive_sites": 4,
+        "fn": 0,
+        "fp": 1,
+        "positive_precision": 0.8,
+        "positive_recall": 1.0,
+        "tn": 2979,
+        "tp": 4
+      },
+      "leopard": {
+        "expert_positive_events": 3,
+        "expert_positive_sites": 3,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2981,
+        "tp": 3
+      },
+      "lionFemale": {
+        "expert_positive_events": 16,
+        "expert_positive_sites": 8,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2968,
+        "tp": 16
+      },
+      "lionMale": {
+        "expert_positive_events": 1,
+        "expert_positive_sites": 1,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2983,
+        "tp": 1
+      },
+      "mongoose": {
+        "expert_positive_events": 5,
+        "expert_positive_sites": 4,
+        "fn": 1,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 0.8,
+        "tn": 2979,
+        "tp": 4
+      },
+      "ostrich": {
+        "expert_positive_events": 2,
+        "expert_positive_sites": 2,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2982,
+        "tp": 2
+      },
+      "otherBird": {
+        "expert_positive_events": 103,
+        "expert_positive_sites": 42,
+        "fn": 23,
+        "fp": 1,
+        "positive_precision": 0.9876543209876543,
+        "positive_recall": 0.7766990291262136,
+        "tn": 2880,
+        "tp": 80
+      },
+      "porcupine": {
+        "expert_positive_events": 6,
+        "expert_positive_sites": 4,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2978,
+        "tp": 6
+      },
+      "reedbuck": {
+        "expert_positive_events": 23,
+        "expert_positive_sites": 15,
+        "fn": 3,
+        "fp": 1,
+        "positive_precision": 0.9523809523809523,
+        "positive_recall": 0.8695652173913043,
+        "tn": 2960,
+        "tp": 20
+      },
+      "rhinoceros": {
+        "expert_positive_events": 1,
+        "expert_positive_sites": 1,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2983,
+        "tp": 1
+      },
+      "rodent": {
+        "expert_positive_events": 1,
+        "expert_positive_sites": 1,
+        "fn": 1,
+        "fp": 0,
+        "positive_precision": null,
+        "positive_recall": 0.0,
+        "tn": 2983,
+        "tp": 0
+      },
+      "secretaryBird": {
+        "expert_positive_events": 2,
+        "expert_positive_sites": 2,
+        "fn": 0,
+        "fp": 1,
+        "positive_precision": 0.6666666666666666,
+        "positive_recall": 1.0,
+        "tn": 2981,
+        "tp": 2
+      },
+      "serval": {
+        "expert_positive_events": 4,
+        "expert_positive_sites": 3,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2980,
+        "tp": 4
+      },
+      "topi": {
+        "expert_positive_events": 12,
+        "expert_positive_sites": 7,
+        "fn": 2,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 0.8333333333333334,
+        "tn": 2972,
+        "tp": 10
+      },
+      "vervetMonkey": {
+        "expert_positive_events": 1,
+        "expert_positive_sites": 1,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2983,
+        "tp": 1
+      },
+      "warthog": {
+        "expert_positive_events": 100,
+        "expert_positive_sites": 39,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2884,
+        "tp": 100
+      },
+      "waterbuck": {
+        "expert_positive_events": 1,
+        "expert_positive_sites": 1,
+        "fn": 0,
+        "fp": 0,
+        "positive_precision": 1.0,
+        "positive_recall": 1.0,
+        "tn": 2983,
+        "tp": 1
+      },
+      "wildebeest": {
+        "expert_positive_events": 1316,
+        "expert_positive_sites": 101,
+        "fn": 12,
+        "fp": 7,
+        "positive_precision": 0.9946605644546148,
+        "positive_recall": 0.9908814589665653,
+        "tn": 1661,
+        "tp": 1304
+      },
+      "zebra": {
+        "expert_positive_events": 726,
+        "expert_positive_sites": 98,
+        "fn": 3,
+        "fp": 1,
+        "positive_precision": 0.9986187845303868,
+        "positive_recall": 0.9958677685950413,
+        "tn": 2257,
+        "tp": 723
+      }
+    },
+    "train_consensus_events": 238162,
+    "train_expert_events": 3066,
+    "valid_expert_event_comparisons": 3045
+  },
+  "publisher_train_sites": 179,
+  "publisher_validation_sites_count_only": 46,
+  "schema_version": 1,
+  "sealed_audit_loaded": false,
+  "status": "TRAIN_ONLY_EXPERT_LABEL_SUPPORT_AUDIT",
+  "validation_labels_loaded": false
+}
