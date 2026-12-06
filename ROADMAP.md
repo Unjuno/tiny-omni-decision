@@ -4434,3 +4434,13 @@ The 2026-12-07 CPU reaggregation reproduced the saved analysis hash exactly,
 and CPU checkpoint reload matched saved GPU probabilities within 3.3e-7
 maximum absolute error;
 see [`R2_VIZWIZ_PATH_A_RECONCILIATION_20261207.md`](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_RECONCILIATION_20261207.md).
+
+**2026-12-07 R2 VizWiz train-label diagnostic:** A new aggregate-only audit
+of the frozen 15,392-row train split shows crowd majority support of 88.3%
+for the `unanswerable` answer type (10.5% ties, 1.2% conflicts), versus
+97.1–99.6% across answerable `other`, `yes/no`, and `number` types. This is
+not label adjudication or a reason to remove data; it strengthens the case to
+resolve visual observability and annotation ambiguity before changing model
+branches or losses. The blinded 60-item review remains unanswered and its key
+sealed. See
+[`R2_VIZWIZ_TRAIN_ANSWER_TYPE_VOTE_DISTRIBUTION_20261207.md`](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANSWER_TYPE_VOTE_DISTRIBUTION_20261207.md)
