@@ -4106,3 +4106,13 @@ subset exists, but no payload was downloaded because those data-quality and
 rights gates remain open. Keep this as a potential sensor/video auxiliary
 study, not Decision evidence or a four-modality pass. See the [source screen](docs/pretrained_reuse/R2_TOUCH_IN_THE_WILD_SOURCE_SCREEN_20261207.md)
 and [pinned metadata](docs/pretrained_reuse/R2_TOUCH_IN_THE_WILD_PINNED_TREE_20261207.json).
+
+**2026-12-07 R2 RoboCasa Path A data-quality recheck:** Recomputed counts and
+metrics from the frozen VideoPrism cache and existing readout history. Train/
+validation still have zero group/media overlap, but validation has only 15
+groups, subtask 60 has 14 validation windows, and the gripper auxiliary target
+is 85 positive versus 646 negative validation windows. At its selected epoch,
+the two-loss candidate has an 8.63-point train/validation accuracy gap and
+validation ECE 0.070 versus 0.013 on train. Treat the apparent gain as narrow
+and overfit-prone; do not add capacity or tune this exposed validation. The
+reproducible audit and limits are in [RoboCasa data-quality audit](docs/pretrained_reuse/R2_ROBOCASA_PATHA_DATA_QUALITY_AUDIT_20261207.md).
