@@ -4317,3 +4317,16 @@ free on C:, a useful grouped subset is not feasible under the 2 GiB reserve.
 Keep as a future narrow movement/prediction candidate, not a current fit source
 or evidence for the four-modality goal. No media was acquired and no model or
 GPU was used. See [`R2_DATA_FIRST_FOLLOWUP_20261207.md`](docs/pretrained_reuse/R2_DATA_FIRST_FOLLOWUP_20261207.md).
+
+**2026-12-07 R2 MAVD/Urbansas saved-result reconciliation:** Previously saved,
+four-site development CV predictions give 85.79% joint Accuracy but 79.66%
+balanced Accuracy and 13.67% ECE; truck recall is zero on 18 positives. Audio
+shuffling lowers Accuracy to 79.03%, while video shuffling leaves 84.21%.
+The labels encode class co-occurrence within a clip, not same-instance AV
+grounding; 126/663 selected audio labels are non-identifiable, and only four
+physical sites are represented. The existing PR #17 source screen also finds
+parent-session overlap and unresolved separation from upstream test/unpublished
+content. Keep the run exploratory, do not use it for product selection, and
+focus further AV work on stronger source identity and labeling. No fit or new
+media evaluation was run for this reconciliation; full provenance and metrics
+are in [`R2_MAVD_QUALITY_RECONCILIATION_20261207.md`](docs/pretrained_reuse/R2_MAVD_QUALITY_RECONCILIATION_20261207.md).
