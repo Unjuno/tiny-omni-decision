@@ -1,10 +1,16 @@
 # DROID source screen for shared multi-output Decision learning
 
-**Status: `PROMISING_METADATA_ONLY; NOT_ADMITTED_FOR_FIT`.** DROID is the
-strongest natural-data candidate found so far for a narrow test of a shared
-video/language/proprioception representation with distinct action and outcome
-losses. It is not an Omni benchmark and has no audio input. No dataset payload,
-checkpoint, or robot media was downloaded in this screen.
+**Status for the new `droid_100` debug bundle: `METADATA_ONLY; NOT_ADMITTED_FOR_NEW_FIT`.**
+DROID is a relevant natural video/language/proprioception/action source for
+narrow robot tasks, but it is not an Omni benchmark and has no audio input.
+Prior DROID task experiments already exist, as detailed below. No dataset
+payload, checkpoint, or robot media was downloaded in this screen.
+
+This status applies to the **newly inspected 100-episode debug release and a
+prospective new task**, not to all prior DROID work. A separate existing
+worktree already ran group-held-out DROID readouts on selected official train
+shards. Those results are reconciled below; do not repeat the download, feature
+extraction, or readout experiments described there.
 
 ## Pinned source evidence
 
@@ -71,6 +77,12 @@ verified. License permission alone does not close this gate.
 
 ## Candidate task if the gates pass
 
+The task below was already tested in the separate DROID fresh-shard worktree;
+the result does not support repeating that experiment. See
+[`R2_DROID_FRESH_SHARD_RECONCILIATION_20261207.md`](R2_DROID_FRESH_SHARD_RECONCILIATION_20261207.md).
+Any future use would need a materially different, independently justified
+target and new source groups, not a new seed or a re-fit on exposed validation.
+
 The most defensible first task is **collector-marked episode outcome
 forecasting** at a fixed, pre-registered observation cutoff. Inputs would be a
 causal prefix of one camera stream, the original instruction, and optionally
@@ -104,14 +116,20 @@ episode or scene counts as evidence that the planned held-out groups pass.
 
 ## Gate disposition and next work
 
-1. Keep the candidate at metadata-only status until privacy/use scope and the
-   source-term mismatch are resolved for the exact official payload.
+1. The official GCS source is the only source considered: its release record
+   states CC BY 4.0. The Apache-2.0 label seen on a derivative Hub conversion
+   does not grant rights to the official data or override its terms. Privacy
+   and residual-identification scope for the exact official payload remain
+   unverified.
 2. Preserve at least 2 GiB free on C:; do not acquire the 2.19 GB debug subset
-   with current headroom.
-3. If admitted later, first audit a bounded subset's label balance and group
-   structure; freeze a building-held-out split before feature extraction.
-4. Use it only for a task-specific auxiliary-loss experiment. Keep the broad
-   text/image/audio/video Decision objective open.
+   with current headroom. The previously selected 8.57 GB official shard set
+   and its feature/readout artifacts already exist; do not download them again.
+3. Treat the existing DROID next-action and early-outcome results as completed
+   negative/mixed development evidence, not as a reason to repeat DROID fusion.
+4. If a distinct DROID task is proposed later, first resolve the exact-source
+   metadata join, privacy/use scope, target validity, and held-out building/
+   scene support; require a new target that answers a specific open question.
+5. Keep the broad text/image/audio/video Decision objective open.
 
 ## Data-quality implication
 

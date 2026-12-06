@@ -4216,16 +4216,28 @@ does not contain audio and the outcome label is retrospective. The official
 100-episode face-blurred RLDS debug subset lists 2,192,615,094 bytes; current C:
 headroom is insufficient to acquire it while preserving the 2 GiB reserve.
 The paper's CC BY 4.0 terms and a LeRobot conversion's Apache-2.0 card also
-conflict; only the official source should be considered. Keep
-`PROMISING_METADATA_ONLY; NOT_ADMITTED_FOR_FIT` pending privacy, exact-payload
-terms, group and label-support audits. No data was downloaded. See
+conflict; only the official source should be considered. Keep the new
+`droid_100` debug bundle `METADATA_ONLY; NOT_ADMITTED_FOR_NEW_FIT` pending
+privacy, group and label-support checks. No data was downloaded in this screen. See
 [`R2_DROID_SOURCE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_DROID_SOURCE_SCREEN_20261207.md).
 Follow-up against the exact official `droid_100` metadata schema found only
 `file_path` and `recording_folderpath` at episode level; scene/building/collector
-IDs and the raw nullable success label require a separately verified join.
-Treat this as a data-admission blocker: do not start multi-output fitting or
-architecture expansion until independent group splits and target validity are
-demonstrated.
+IDs and the raw nullable success label require a separately verified join for
+that debug subset. Existing DROID work already used nine selected official
+train shards (425 recording groups) for a group-held-out next-action study:
+video+sensor remained near the train prior and did not beat sensor-only. Do not
+repeat those downloads/readouts or generalize the debug-schema limitation to
+the full source. Any new DROID task still needs independent groups, verified
+targets, and a reason video should improve over sensor/instruction controls.
+See [`R2_DROID_FRESH_SHARD_RECONCILIATION_20261207.md`](docs/pretrained_reuse/R2_DROID_FRESH_SHARD_RECONCILIATION_20261207.md).
+The separate 2026-11-13 1.0.1 metadata cohort found 1,586 raw
+`building + scene_id` tuples in a 10,000-record sample, but physical-scene
+independence remained UNKNOWN because the publisher manually consolidates raw
+scene IDs. The 2026-11-28 stratified metadata sample surfaced one frequent
+task wording (58 success / 53 failure records, 47 / 39 raw scene groups), but
+these are not verified physical groups and the status target is path-derived.
+Do not treat either count as fit-ready validation support or pool them with the
+1.0.0 experiments.
 
 **2026-12-07 R2 NLVR train metadata audit:** On the pinned synthetic NLVR
 train metadata, a position-only rule fit on grouped train rows reaches 84.42%
