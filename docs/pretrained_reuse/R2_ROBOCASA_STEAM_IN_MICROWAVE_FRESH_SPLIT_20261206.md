@@ -284,10 +284,14 @@ checks.
 The first pushed commit's CI `Test` job failed at collection because the
 normal CI extra installs no PyTorch, while this model test imported it
 unconditionally. The test now uses `pytest.importorskip("torch")`, keeping
-model-specific tests outside minimal CI. The whole local suite passed after the
-pipeline correction: **2,953 passed, 11 skipped**. Ruff passed before the
-skip guard was added; rerun it on the final commit. Hosted CI for the fix
-commit must still be checked.
+model-specific tests outside minimal CI. At the time of the fix, the whole
+local suite passed with **2,953 passed, 11 skipped**. The fix commit
+`6c3167a3f24d2d569a96a3e38c9b4543f271a600` subsequently passed its hosted CI
+`test` job (run [47670427422](https://github.com/Unjuno/tiny-omni-decision/actions/runs/47670427422/job/146148009080)).
+The later full local suite on the current continuation branch passed with
+3,028 passed and 11 skipped; Ruff also passed. This resolves the earlier
+pending-CI note only, and does not change the experiment's single-source,
+small-group or validation-selection limitations.
 
 External artifacts are preserved under
 `C:\CodexArtifacts\pretrained-reuse-r2-local\`:
