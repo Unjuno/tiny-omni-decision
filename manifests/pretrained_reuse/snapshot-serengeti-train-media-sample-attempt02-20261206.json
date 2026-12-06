@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "audit_id": "snapshot-serengeti-train-media-sample-attempt-02-20261206",
+  "status": "MEDIA_SAMPLE_PASSED_NOT_ADMITTED_FOR_FIT",
+  "source_commit": "2316cf55",
+  "source": {
+    "dataset": "Snapshot Serengeti LILA COCO v2.0 seasons 1-6",
+    "train_site_count": 179,
+    "validation_site_count": 46,
+    "eligible_exact_path_and_species_train_events": 227538,
+    "eligible_site_count": 179,
+    "site_split_sha256": "769281406407271a9f359c2d48013eb357c88d784f1533beb5ce85f7fcb20d7e",
+    "consensus_md5": "5ed2d32fd09127c178cf9dca8ccfd623",
+    "all_images_sha256": "e6e130b76060d19f90fb28ef12ec81fb5a652ac894fa77f5142b2711455558ba",
+    "lila_download_manifest_sha256": "bd2a8982f855284fedba075622596c1b8af817f612e087ba8bc74bd91b48667f"
+  },
+  "sample": {
+    "seed": 17017,
+    "selection": "round-robin site-stratified from exact-crosswalk human-excluded official-train events",
+    "selected_events": 16,
+    "selected_sites": 16,
+    "unique_images": 44,
+    "event_image_count_distribution": {
+      "1": 2,
+      "3": 14
+    },
+    "bytes_retrieved": 32605186,
+    "http_200_count": 44,
+    "declared_content_length_match_count": 44,
+    "jpeg_decode_count": 44,
+    "event_species_and_paths_exactly_match_source": true,
+    "human_tagged_events_included": 0,
+    "publisher_validation_labels_used_for_selection": false,
+    "publisher_validation_ids_used_for_selection": false,
+    "publisher_validation_metadata_in_archives_decoded_in_memory": true,
+    "sealed_audit_used": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "raw_media_persisted": false,
+    "fit_admitted": false
+  },
+  "local_artifacts": {
+    "directory": "D:/CodexArtifacts/snapshot-serengeti-site-screen-20261206/train-media-sample-attempt-02",
+    "output_manifest_sha256": "f61349048b8a5b8adbb1bd19a1483333b6c23d27204105f0f0dfcc2be49a572d",
+    "contact_sheet_without_labels_sha256": "9acdf115bedfdcd26c3700ad4cd635ceab1496631229a47c09350925e8f252b1",
+    "independent_blind_visual_label_review": false,
+    "embedded_camera_time_stamps_visible": true
+  },
+  "quality_limits": [
+    "Metadata crosswalk consistency is not independent per-frame label verification.",
+    "Species labels are capture-event/sequence-level; sampled events contain multiple images.",
+    "Public publisher validation and expert subset have been exposed by prior audits.",
+    "This image-only sample cannot validate audio/video fusion or general Omni quality.",
+    "Checkpoint pretraining overlap and deployment-rights obligations remain open."
+  ],
+  "fit_admission_gates_remaining": [
+    "pinned checkpoint license and pretraining-overlap audit",
+    "train-only task and target policy fixed at capture-event level",
+    "evaluation protocol that does not claim exposed validation as blind",
+    "task-specific quality threshold and documented limitation"
+  ]
+}
