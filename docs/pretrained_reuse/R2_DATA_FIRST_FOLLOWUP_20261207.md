@@ -77,11 +77,27 @@ validation examples in 128 shards (15,401,054,101 bytes). The TFDS total is
 60,064, which is 32 below the paper's 60,096 trajectories; the reason for this
 difference is unknown and must be resolved before coverage claims. The official
 raw download index lists 411 GB of demonstrations plus 30 GB of scripted data.
-Those byte and row counts do not establish scene/operator independence across
-the TFDS split; the record schema and its group keys still need a pinned audit.
-At the current 2.29 GiB C: headroom, acquiring a useful grouped subset and
-retaining the project's 2 GiB reserve is not feasible. No BridgeData payload,
-annotation, checkpoint, or model was accessed.
+The official TFDS catalog schema exposes `episode_metadata.file_path` and
+`episode_id` but no explicit scene, operator, or collection-session ID; it also
+contains language, four image views, state, actions, and reward. Thus the
+published metadata alone cannot certify group independence.
+
+For implementation context, the publicly available TFDS 1.0.0 builder at
+`kpertsch/bridge_rlds_builder` commit
+`f0d16c5a8384c1476aa1c274a9aef3a5f76cbada` (builder-file SHA-256
+`c80f41302fcbc088058db5a3bd418f19fe4ec12c2f8dc015e991798eff047eba`) stores
+the source path and episode index, then assigns files to train or validation
+from `/train/out.npy` versus `/val/out.npy` paths. The code does not group or
+assert operator/scene/session identity. This is a finding about that public
+conversion implementation, not proof of how Berkeley created its underlying
+split or that leakage necessarily occurs; without source-level identities,
+group independence remains unknown.
+
+At the current read-only storage check, C: has about 1.96 GiB free and D: about
+44.4 GiB. That is below the 2 GiB C: reserve and far below the complete TFDS
+shard footprint. A smaller subset may fit on D:, but the metadata does not yet
+allow a justified group-disjoint sample. No BridgeData payload, annotation,
+checkpoint, or model was accessed.
 
 **Disposition:** retain as a future narrow movement/prediction candidate, not
 as evidence for audio/video complementarity or the four-modality objective.
@@ -94,6 +110,8 @@ not treat the TFDS example count as the number of independent samples.
 Primary sources: [Berkeley project page](https://rail-berkeley.github.io/bridgedata/),
 [CoRL 2023 paper](https://proceedings.mlr.press/v229/walke23a/walke23a.pdf),
 [official TFDS release metadata](https://rail.eecs.berkeley.edu/datasets/bridge_release/data/tfds/bridge_dataset/1.0.0/dataset_info.json),
+the [official TFDS catalog schema](https://github.com/tensorflow/datasets/blob/master/docs/catalog/bridge.md),
+the [pinned public TFDS conversion builder](https://github.com/kpertsch/bridge_rlds_builder/blob/f0d16c5a8384c1476aa1c274a9aef3a5f76cbada/bridge_dataset/bridge_dataset_dataset_builder.py),
 and [official raw download index](https://rail.eecs.berkeley.edu/datasets/bridge_release/data/).
 
 ## What this means for the proposed architecture

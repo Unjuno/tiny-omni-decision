@@ -4308,12 +4308,17 @@ external data or share page was accessed.
 
 **2026-12-07 R2 data-first BridgeData V2 screen:** Berkeley's CC BY 4.0
 BridgeData V2 provides video/depth, robot state/actions, language instructions,
-60,096 trajectories, 24 environments and 13 skills, but no audio. Pinned TFDS
-1.0.0 metadata lists 53,192 train examples / 1,024 shards (117.08 GB) and
-6,872 validation examples / 128 shards (15.40 GB), 32 fewer than the paper's
-60,096 trajectories; the discrepancy is unexplained. The record metadata does
-not establish operator or environment group isolation. With only about 2.29 GiB
-free on C:, a useful grouped subset is not feasible under the 2 GiB reserve.
+60,096 trajectories, 24 environments and 13 skills, but no audio. The TFDS
+schema exposes only `file_path` / per-file `episode_id`, not explicit scene,
+operator, or session keys. A pinned public TFDS 1.0.0 conversion builder splits
+on `/train/out.npy` versus `/val/out.npy` paths without a group-identity check;
+this does not prove the Berkeley source split leaks, but it cannot certify
+group independence. TFDS metadata lists 53,192 train examples / 1,024 shards
+(117.08 GB) and 6,872 validation examples / 128 shards (15.40 GB), 32 fewer
+than the paper's 60,096 trajectories; the discrepancy is unexplained. Current
+free space is about 1.96 GiB on C: and 44.4 GiB on D:, below C:'s 2 GiB reserve
+and the full TFDS shard footprint. A justified group-safe subset has not been
+established.
 Keep as a future narrow movement/prediction candidate, not a current fit source
 or evidence for the four-modality goal. No media was acquired and no model or
 GPU was used. See [`R2_DATA_FIRST_FOLLOWUP_20261207.md`](docs/pretrained_reuse/R2_DATA_FIRST_FOLLOWUP_20261207.md).
