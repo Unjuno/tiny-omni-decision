@@ -121895,10 +121895,7 @@
       },
       "best_checkpoint_sha256": "02149c712363ba0745d0b248a5ff19c73d289df695065e1a880ac2da60a0965b",
       "final_checkpoint_sha256": "7f277818bf7e0257a4028e17d7993c7b06a585f4946610abd138f046f00d5a0f",
-      "best_reload_exact": true,
-      "prediction_files": [
-        "presence-development-predictions.json"
-      ]
+      "best_reload_exact": true
     },
     "count": {
       "optimizer_update_count": 1488,
@@ -121928,10 +121925,7 @@
       },
       "best_checkpoint_sha256": "00d5392eb49e1d688c372b2600cf46034fca650ac70f2349981084944047b424",
       "final_checkpoint_sha256": "ec60068ed8f702aa7c91e0c1686e1f735195cc91023380aac443fabea5e0e058",
-      "best_reload_exact": true,
-      "prediction_files": [
-        "count-development-predictions.json"
-      ]
+      "best_reload_exact": true
     },
     "joint": {
       "optimizer_update_count": 1536,
@@ -121979,11 +121973,7 @@
       },
       "best_checkpoint_sha256": "70093ad33a21803f30970a55cd5e71a4b1a2026c64373f510317de224e9994ea",
       "final_checkpoint_sha256": "5ba1c27de98da03db8a8a29e78af417fe5b6808fcc59bef9deb48bdfead823d5",
-      "best_reload_exact": true,
-      "prediction_files": [
-        "presence-development-predictions.json",
-        "count-development-predictions.json"
-      ]
+      "best_reload_exact": true
     }
   }
 }
