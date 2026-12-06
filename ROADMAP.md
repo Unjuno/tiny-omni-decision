@@ -4148,3 +4148,15 @@ near ceiling; do not use it to justify extra heads or cross-attention.
 Parameter count was 30.36M before quantization. Details and all provenance
 hashes are in
 [`R2_SPOKEN_PALETTE_AV_DECISION_20261122.md`](docs/pretrained_reuse/R2_SPOKEN_PALETTE_AV_DECISION_20261122.md).
+
+**2026-12-07 R2 RoboCasa365 data-coverage source screen:** The official
+`robocasa/robocasa` source at `8471065f52d088a0070d310c0d6ed599d099089e`
+states CC BY 4.0 for assets/datasets and registers 360 pretraining plus 50
+target task archives. Its overview reports 300 human pretraining tasks across
+2,500 kitchens and 60 MimicGen tasks. This is a promising data-first follow-up
+to the existing four-family result, where the NavigateKitchen action target
+was degenerate and four losses did not improve action error. Archive sizes,
+selected-task label support, and the new-release scene IDs remain unverified;
+no payload or model was accessed. Keep `NOT_ADMITTED_FOR_NEW_FIT` until those
+gates pass. See
+[`R2_ROBOCASA365_DATA_COVERAGE_SCREEN_20261207.md`](docs/pretrained_reuse/R2_ROBOCASA365_DATA_COVERAGE_SCREEN_20261207.md).
