@@ -1,6 +1,9 @@
 import numpy as np
 import pytest
-import torch
+
+pytest.importorskip("torch")
+
+import torch  # noqa: E402
 
 from tiny_omni_decision.vizwiz_path_a import (
     VizWizFusionReadout,
