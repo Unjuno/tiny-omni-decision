@@ -69,10 +69,23 @@ performance to visual grounding.
 
 The canonicalized audit reports 11 exact-sentence + canonical-scene keys with
 both labels; two also collide under the ordered three-box representation.
-Because the images were not inspected, these are structural contradictions in
-the metadata audit, not a final adjudication that source annotators were
-wrong. They must be manually resolved or excluded by a predeclared, group-level
-rule before a quality fit.
+The two ordered collisions were checked directly in the source JSONL. In each,
+the sentence and ordered `structured_rep` are exactly equal, while the two
+rows have opposite final labels and different single validators:
+
+| Source IDs | Sentence | Labels / recorded validators |
+|---|---|---|
+| `2938-1`, `2938-2` | “The bases of the three towers are all the same.” | true (`r7`) / false (`r5`) |
+| `2274-1`, `2274-2` | “There is 1 yellow block” | true (`r2`) / false (`r0`) |
+
+The pinned tree metadata reports three shared PNG Git blob IDs for each pair.
+This is direct evidence of unresolved annotation disagreement on repeated
+metadata-identical inputs; it is not enough to determine which label is
+correct. The other nine canonicalized collisions have differing ordered box
+representations and may depend on box order, so they must not be called label
+errors without semantic/image review. Before a quality fit, either obtain an
+independent adjudication or exclude the exact repeated-input pairs under a
+predeclared rule, then re-audit the source-group split.
 
 Each row has one recorded `evals` judgment, and all 12,410 judgments match the
 final `label`. That provides no inter-rater agreement estimate. Ten evaluator
