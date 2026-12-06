@@ -4218,3 +4218,16 @@ IDs and the raw nullable success label require a separately verified join.
 Treat this as a data-admission blocker: do not start multi-output fitting or
 architecture expansion until independent group splits and target validity are
 demonstrated.
+
+**2026-12-07 R2 NLVR train metadata audit:** On the pinned synthetic NLVR
+train metadata, a position-only rule fit on grouped train rows reaches 84.42%
+on the generated development split, versus 56.28% for the train-majority
+baseline. The official identifier suffix is original presentation position;
+this is a metadata shortcut diagnostic, not model quality, and the ID/order
+must be excluded from model inputs. The metadata audit also finds 11
+sentence/canonical-scene label conflicts (two on the same ordered structured
+scene), one validator judgment per row, and evaluator overlap across the
+generated split. No images, publisher dev/test labels, or model were accessed.
+Keep `REVIEW_NOT_ADMITTED_FOR_MODEL_FIT` pending conflict review and a
+position-balanced, evaluator-aware evaluation design. See
+[`R2_NLVR_TRAIN_METADATA_QUALITY_AUDIT_20261207.md`](docs/pretrained_reuse/R2_NLVR_TRAIN_METADATA_QUALITY_AUDIT_20261207.md).
