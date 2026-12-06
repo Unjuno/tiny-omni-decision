@@ -1146,7 +1146,17 @@
       "exact/near overlap of DINOv2 LVD-142M with Snapshot Serengeti",
       "independent correctness of event-level consensus on sampled items",
       "whether errors arise primarily from image visibility, label noise, cohort balance, or readout capacity"
-    ]
+    ],
+    "fit_cohort_expert_overlap": {
+      "receipt": "manifests/pretrained_reuse/snapshot-serengeti-fit-cohort-expert-overlap-20261206.json",
+      "receipt_sha256": "27c36ad20df988199c6645a8082e1c133584b3885bde835a8ddf21a6da1564a6",
+      "expert_overlap_events": 18,
+      "comparable_events": 17,
+      "exact_species_set_matches": 15,
+      "shared_count_pairs": 16,
+      "exact_count_bin_matches": 12,
+      "interpretation": "sparse nonrepresentative label diagnostic, not model evaluation"
+    }
   },
   "interpretation": {
     "development_split_used_for_checkpoint_selection": true,

@@ -22,7 +22,7 @@ have zero site, event, or media identity overlap; all images belonging to an
 event stay together. Each fold has 2,048 balanced binary presence questions
 and 992 auxiliary 12-option count questions over eight species. The cohort
 file SHA-256 is
-`b82c49ba9027fefa6111f8c63c35793ada36bb84745067bc0d5f1ab2dd806e3f`.
+`b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f`.
 
 Data quality is a material limitation, not a footnote. Presence labels come
 from publisher crowd consensus; we did not independently relabel the selected
@@ -40,6 +40,26 @@ Serengeti is **UNKNOWN**.
 
 These facts prevent attributing the measured errors to model capacity alone.
 No claim is made that the cohort is a high-quality gold-standard benchmark.
+
+### Fit-cohort expert-label overlap check
+
+To quantify how much label-quality evidence exists for the actual selected
+cohort, the pinned fit event IDs were joined against the already-public expert
+table and publisher consensus. Only fit event IDs were retained for analysis;
+no internal development labels, publisher validation labels, model predictions,
+or media were used. Of 2,030 fit events, only 18 had an expert record. One was
+marked impossible. The remaining 17 had exact event-level species-set agreement
+on 15 events (88.2%); among 16 shared species/event count pairs, 12 exact count
+bins agreed (75.0%). The Wilson interval for 15/17 is 65.7–96.7%, and is shown
+only to illustrate the uncertainty at this tiny sample size. Because expert
+coverage is sparse and the cohort was selected for balanced task questions,
+these fractions are not representative quality estimates. They do show that
+consensus labels in the fitted subset are not uniformly identical to expert
+records. The disagreements need image-level adjudication before drawing a
+label-noise conclusion. The read-only audit is reproducible with
+[`audit_snapshot_serengeti_fit_cohort_expert_overlap.py`](../../scripts/pretrained_reuse/audit_snapshot_serengeti_fit_cohort_expert_overlap.py);
+its [receipt](../../manifests/pretrained_reuse/snapshot-serengeti-fit-cohort-expert-overlap-20261206.json)
+pins all three input hashes.
 
 ## Model and fixed protocol
 
@@ -146,6 +166,7 @@ data evidence: independently audit a stratified sample of difficult and easy
 events; quantify consensus uncertainty and empty/occluded/night subsets; check
 site and geographic-neighbor separation; and seek a source/checkpoint pair
 with auditable pretraining non-overlap. Keep those data-quality checks separate
-from tuning on this already-used development fold. Audio, temporal video, and
-sensor pathways remain untested; the broader Pretrained World Representation
-Reuse goal remains open.
+from tuning on this already-used development fold. The fit-cohort expert join
+is too small to replace that adjudication. Audio, temporal video, and sensor
+pathways remain untested; the broader Pretrained World Representation Reuse
+goal remains open.

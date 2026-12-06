@@ -1,0 +1,52 @@
+{
+  "audit_id": "snapshot-serengeti-fit-cohort-expert-overlap-20261206",
+  "count_bin_agreement": {
+    "confusion_pairs": {
+      "1 -> 1": 7,
+      "11-50 -> 11-50": 2,
+      "11-50 -> 51+": 1,
+      "2 -> 2": 2,
+      "2 -> 3": 1,
+      "5 -> 5": 1,
+      "5 -> 6": 1,
+      "5 -> 7": 1
+    },
+    "exact_matches": 12,
+    "fraction": 0.75,
+    "shared_species_event_pairs": 16
+  },
+  "input_sha256": {
+    "pilot-cohort.json": "b82c49ba9027fefa6118f3c63c35793ada36bb84745067bc0d5f1ab2dd806e3f",
+    "consensus_data.csv": "1cffda9c0dbc71596b1d258f569d1c0fc7f46e2bde2e95e9e0378d379b4c5180",
+    "gold_standard_data.csv": "87aa1191eec51049473fe47bfb313838d4a726589236cdd89620ae48634a9501"
+  },
+  "limits": [
+    "Expert overlap is sparse and the cohort was selected for balanced model questions, not as a representative expert audit.",
+    "Observed fractions are not population estimates or model accuracy.",
+    "Expert rows are public/exposed development data, not blind evaluation.",
+    "Disagreements require image adjudication; none was performed.",
+    "Only fit-cohort event IDs were analyzed; other rows were ignored."
+  ],
+  "schema_version": 1,
+  "scope": {
+    "expert_overlap_events": 18,
+    "media_opened": false,
+    "model_predictions_used": false,
+    "publisher_validation_labels_analyzed": false,
+    "sealed_audit_used": false,
+    "selected_fit_events": 2030,
+    "selected_fit_sites": 143
+  },
+  "species_set_agreement": {
+    "comparable_events": 17,
+    "descriptive_wilson_95_interval": [
+      0.6566364940511412,
+      0.9671202262362074
+    ],
+    "exact_matches": 15,
+    "fraction": 0.8823529411764706,
+    "impossible_expert_events": 1,
+    "matched_event_ids_sha256": "d86944a87bd79542a1dbe4efdce7050d521b1a08107f9c781c7935bfc231fb61"
+  },
+  "status": "FIT_ONLY_METADATA_DIAGNOSTIC_NOT_REPRESENTATIVE_GOLD_EVALUATION"
+}
