@@ -28,12 +28,14 @@
   "comparison": {
     "baseline": "D:/CodexArtifacts/pretrained-reuse-r2-local/vizwiz-path-a-readout-20261129-attempt-03",
     "candidate": "D:/CodexArtifacts/pretrained-reuse-r2-local/vizwiz-path-a-crowd-soft-target-20261208-attempt-01",
-    "aggregate": "D:/CodexArtifacts/pretrained-reuse-r2-local/vizwiz-crowd-soft-target-comparison-20261208-attempt-01/comparison.json",
-    "aggregate_sha256": "1bc616f39c022cb2ce4f23fc863edbfff6daa654cecc0632b5886b99d5c1653e",
+    "aggregate": "D:/CodexArtifacts/pretrained-reuse-r2-local/vizwiz-crowd-soft-target-comparison-20261207-attempt-02/comparison.json",
+    "aggregate_sha256": "4d1245f67bd394814969b2f65ca8ec57130d0308916ea737a0655412d7ce396c",
     "validation_rows": 5131,
     "question_groups": 1169,
     "paired_group_bootstrap_repetitions": 2000,
-    "paired_group_bootstrap_seed": 17
+    "paired_group_bootstrap_seed": 17,
+    "crowd_vote_ece_15_baseline": 0.027464369929785303,
+    "crowd_vote_ece_15_candidate": 0.02332835461958134
   },
   "candidate_artifacts": {
     "result_json_sha256": "a4dc3f66672b8c23ccfa2684d20f3097ef5ee1746e5c2c3f41024a84c1f795c4",
@@ -41,7 +43,9 @@
     "final_checkpoint_sha256": "b794f07da4b8ee83524b967abe4838eab86aeecf27cca4a9fe1366b297d1150f",
     "validation_predictions_sha256": "7c7e90f8ec0866b3f44560a5ffef9f1c93b8e053f2f762adf997a967d337b560",
     "training_script_sha256": "5cb130a1177870bcb53850c633f6f3b76c0dee03e1eb21c823c7f9062b1645ea",
-    "comparison_script_sha256": "8f7fba6e8591e3b2b84371c70ea3d889a6c368af53e4e2a87310c0e228590da3"
+    "committed_training_entrypoint_sha256": "54e8ccbc777f85ff82ec00fd991cfbadc0ff5714f1235a81b94fcac5ebd1e587",
+    "crowd_target_helper_sha256": "10948936ea159300667381edbe809326509c67381429588f05651399c7d82bd7",
+    "comparison_script_sha256": "6acc2e61470cdae332eabf0fdf2f68868fce6cf246e95edbc1bf5a77d55898e9"
   },
   "compute": {
     "device": "CPU",
@@ -56,6 +60,10 @@
   "sealed_audit_accessed": false,
   "official_publisher_validation_or_test_loaded": false,
   "product_promotion": false,
+  "local_validation": {
+    "ruff_check_all": "PASS",
+    "pytest": "3075 passed, 11 skipped"
+  },
   "report": "docs/pretrained_reuse/R2_VIZWIZ_CROWD_SOFT_TARGET_20261207.md",
-  "report_sha256": "bb3132f5a9e0aabf513f407c5a06881e0ec49bcac6e819f9b3bfd5a8c8fe59fa"
+  "report_sha256": "7ac6f664ca7bd9cf2347b00ffe4f49a4aabc6295cc23c4a3e75dd48e18c312f9"
 }

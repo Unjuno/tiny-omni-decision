@@ -10,7 +10,7 @@ from typing import Any
 
 import numpy as np
 
-from tiny_omni_decision.vizwiz_path_a import classification_metrics
+from tiny_omni_decision.vizwiz_crowd_targets import crowd_vote_metrics
 
 BOOTSTRAP_REPETITIONS = 2_000
 BOOTSTRAP_SEED = 17
@@ -32,16 +32,46 @@ def _read_predictions(path: Path) -> list[dict[str, Any]]:
 
 
 def _metrics(probabilities: np.ndarray, targets: np.ndarray, crowd_votes: np.ndarray) -> dict:
-    predicted = probabilities[:, 1]
-    crowd_answerable = 1.0 - crowd_votes.astype(np.float64) / 10.0
-    ce = -(
-        crowd_answerable * np.log(np.clip(predicted, 1e-12, 1.0))
-        + (1.0 - crowd_answerable) * np.log(np.clip(1.0 - predicted, 1e-12, 1.0))
-    )
+    probs = np.asarray(probabilities, dtype=np.float64)
+    truth = np.asarray(targets, dtype=np.int64)
+    if (
+        probs.ndim != 2
+        or probs.shape[1] != 2
+        or truth.shape != (len(probs),)
+        or len(truth) == 0
+        or not np.isfinite(probs).all()
+        or np.any(probs < 0)
+        or not np.allclose(probs.sum(axis=1), 1.0, atol=1e-5)
+        or not np.isin(truth, [0, 1]).all()
+    ):
+        raise ValueError("invalid binary probability or target arrays")
+    predicted = probs.argmax(axis=1)
+    confidence = probs.max(axis=1)
+    correct = predicted == truth
+    ece = 0.0
+    for lower in np.linspace(0.0, 1.0, 16)[:-1]:
+        upper = lower + 1.0 / 15
+        selected = (confidence > lower) & (confidence <= upper)
+        if selected.any():
+            ece += selected.mean() * abs(correct[selected].mean() - confidence[selected].mean())
+    one_hot = np.eye(2, dtype=np.float64)[truth]
     return {
-        "publisher_binary": classification_metrics(probabilities, targets),
-        "crowd_vote_cross_entropy": float(ce.mean()),
-        "crowd_vote_brier": float(np.square(predicted - crowd_answerable).mean()),
+        "publisher_binary": {
+            "accuracy": float(correct.mean()),
+            "nll": float(
+                -np.log(np.clip(probs[np.arange(len(truth)), truth], 1e-12, 1.0)).mean()
+            ),
+            "brier": float(np.square(probs - one_hot).sum(axis=1).mean()),
+            "ece_15": float(ece),
+            "mean_confidence": float(confidence.mean()),
+            "answerable_accuracy": float((predicted[truth == 1] == 1).mean())
+            if np.any(truth == 1)
+            else None,
+            "unanswerable_accuracy": float((predicted[truth == 0] == 0).mean())
+            if np.any(truth == 0)
+            else None,
+        },
+        **crowd_vote_metrics(probs, crowd_votes),
     }
 
 

@@ -77,6 +77,7 @@ checkpoint files were not changed.
 | Unanswerable Accuracy | 45.63% | 47.87% | +2.24 pp |
 | Cross-entropy vs ten-vote answerable fraction | 0.48736 | 0.47730 | −0.01007 |
 | Brier vs ten-vote answerable fraction | 0.06759 | 0.06548 | −0.00211 |
+| ECE-15 vs ten-vote answerable fraction | 0.02746 | 0.02333 | −0.00414 |
 
 Paired bootstrap resampled 1,169 normalized-question groups with replacement
 for 2,000 replicates (seed 17). Candidate-minus-baseline 95% percentile intervals
@@ -118,9 +119,17 @@ already exposed internal development validation.
   `b794f07da4b8ee83524b967abe4838eab86aeecf27cca4a9fe1366b297d1150f`.
 - Candidate predictions SHA-256:
   `7c7e90f8ec0866b3f44560a5ffef9f1c93b8e053f2f762adf997a967d337b560`.
-- Comparison receipt SHA-256:
-  `1bc616f39c022cb2ce4f23fc863edbfff6daa654cecc0632b5886b99d5c1653e`.
+- Comparison receipt (attempt 02, NumPy-only reaggregation) SHA-256:
+  `4d1245f67bd394814969b2f65ca8ec57130d0308916ea737a0655412d7ce396c`.
 - Executable comparison script SHA-256:
-  `8f7fba6e8591e3b2b84371c70ea3d889a6c368af53e4e2a87310c0e228590da3`.
-- Tests: 9 focused tests passed; Ruff passed. The full project suite remains
-  to be run after the code is finalized.
+  `6acc2e61470cdae332eabf0fdf2f68868fce6cf246e95edbc1bf5a77d55898e9`.
+- NumPy-only crowd-target helper SHA-256:
+  `10948936ea159300667381edbe809326509c67381429588f05651399c7d82bd7`.
+- The originally executed trainer SHA-256 above includes the same target/metric
+  logic inline. For CPU-only CI, that logic was subsequently moved without
+  behavioral change to the NumPy-only helper; the committed trainer entrypoint
+  SHA-256 is `54e8ccbc777f85ff82ec00fd991cfbadc0ff5714f1235a81b94fcac5ebd1e587`.
+- The first CI attempt failed at test collection because the new tests imported
+  the optional PyTorch package. The target/metric helpers were moved to the
+  NumPy-only module, after which the full local suite passed: 3,075 passed,
+  11 skipped; `ruff check .` passed. CI for the corrective commit is pending.

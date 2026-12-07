@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from scripts.train_vizwiz_path_a import crowd_vote_metrics, soft_vote_targets
+from tiny_omni_decision.vizwiz_crowd_targets import crowd_vote_metrics, soft_vote_targets
 
 
 def test_soft_vote_targets_preserve_binary_option_order_and_fractional_consensus() -> None:
@@ -39,5 +39,5 @@ def test_crowd_vote_metrics_reward_probability_matching_observed_consensus() -> 
 def test_crowd_vote_metrics_reject_invalid_probabilities_or_votes() -> None:
     with pytest.raises(ValueError, match="invalid probabilities"):
         crowd_vote_metrics(np.asarray([[0.8, 0.3]]), np.asarray([2], dtype=np.int8))
-    with pytest.raises(ValueError, match="invalid probabilities"):
+    with pytest.raises(ValueError, match="vote counts"):
         crowd_vote_metrics(np.asarray([[0.8, 0.2]]), np.asarray([11], dtype=np.int8))
