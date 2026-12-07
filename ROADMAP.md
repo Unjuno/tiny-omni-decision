@@ -4478,7 +4478,10 @@ a new media-disjoint cohort. No model/data/checkpoint was changed. See the
 **2026-12-07 R2 FAIR-Play synchronized-AV source screen:** The pinned official
 CC BY 4.0 release has 1,871 roughly aligned audio/video clips collected by the
 authors, but paper support is one room and 20 volunteer performers. Official
-splits are random; alternate low-scene-overlap splits, consent scope, and a
+split indexes parse to 1,497/187/187 train/validation/test clip IDs each with
+zero within-fold overlap; their train lists nevertheless share 1,182–1,212 IDs
+across folds, and provide no performer/session/scene IDs. Thus group
+independence, alternate low-scene-overlap splits, consent scope, and a
 Decision-compatible target remain unverified. LFS metadata estimates 99.28
 GiB of media, beyond the current reserve-preserving subset budget. Only 1.39
 MB of split-index metadata was fetched; no audio/video payload or model was

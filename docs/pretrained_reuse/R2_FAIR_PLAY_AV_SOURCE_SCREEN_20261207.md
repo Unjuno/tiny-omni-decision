@@ -15,9 +15,9 @@ Decision target. It is not admitted for training or quality evaluation.
 
 This screen did not load a model, use the GPU, or download any video/audio
 payload. It fetched only Git metadata/LFS pointers and the official split-index
-files (30 small HDF5 files, 1,389,850 bytes total). The split HDF5 contents were
-not parsed. No new dataset task, negative-pair policy, or quality claim has
-been fixed.
+files (30 small HDF5 files, 1,389,850 bytes total). The split-index audit below
+parsed those HDF5 files without reading media. No new dataset task,
+negative-pair policy, or quality claim has been fixed.
 
 ## Pinned source and data shape
 
@@ -42,6 +42,27 @@ reserve would leave room for at most about 392 average-sized raw pairs before
 filesystem/working-copy overhead. This is only a capacity estimate; no media
 subset has been selected or acquired.
 
+## Official split-index audit — 2026-12-07
+
+The 30 pinned HDF5 indexes were parsed in an isolated `uv` environment
+(`h5py==3.14.0`, `numpy==2.4.6`); neither the base Python environment nor the
+repository dependencies were changed. Each file contains one `audio` dataset
+of path strings. Using the numeric filename stem as the clip ID, every one of
+the ten folds contains 1,497 train, 187 validation, and 187 test clips, with
+zero clip-ID overlap among those three partitions and no duplicate IDs within
+a partition. This verifies only the supplied clip split, not independence by
+performer, performance, session, or scene.
+
+Across the 45 pairs of official folds, the train lists share 1,182–1,212 clip
+IDs (mean 1,197.911 of 1,497). The folds are repeated random partitions of the
+same clip pool and cannot be combined or counted as 10 independent
+training/evaluation cohorts. The HDF5 indexes contain no performer, session,
+or scene identity fields, so group-held-out status remains `UNKNOWN`. The full
+result, including hashes for all 30 index files, is stored outside Git at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\fair-play-source-screen-20261207-attempt-01\split-index-audit.json`
+(SHA-256 `c030e18c132fbcbf31735271706eaac19b4bd1bcc1952863f8c6f9d01cd4170b`).
+No media payload or labels were opened; no model or GPU was used.
+
 ## Data-quality and task assessment
 
 The source is relevant to synchronized audio/video and temporal spatial
@@ -58,8 +79,8 @@ performances. That is useful group information but also a narrow environmental
 support ceiling. The ten official splits are explicitly random. The project
 README points to five third-party “PseudoBinaural” splits for reduced scene
 overlap, but their exact grouping, item coverage, and separation from the
-official files have not been verified. The 30 official split-index files are
-hash-pinned but unparsed, so no zero-overlap claim is made.
+official files have not been verified. Official clip-level split overlap is
+zero within each fold; performer/session/scene isolation remains unknown.
 
 The dataset repository declares CC BY 4.0 for FAIR-Play. The paper confirms
 volunteer performances and the source says the authors collected the data;
@@ -73,9 +94,10 @@ Keep FAIR-Play `REVIEW_NOT_ADMITTED` until all of the following are resolved:
 
 1. Review the exact consent/performance-use scope or otherwise establish a
    rights-cleared path for the media and derived model use.
-2. Parse the pinned official and candidate alternate split indexes; report
-   counts by performer, session, scene, and clip, and verify all such groups
-   are held out as required.
+2. Official clip-level splits are now parsed. Obtain a rights-cleared mapping
+   from clip IDs to performer/session/scene, then verify those groups are held
+   out; this cannot be established from the official indexes alone. Candidate
+   alternate splits also remain unverified.
 3. Choose a Decision-compatible target whose labels can be verified from the
    paired streams, and freeze its hard-negative construction before fitting.
 4. Establish enough independent groups after a storage-bounded subset is

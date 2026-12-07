@@ -1193,8 +1193,11 @@ frozen development data. The annotations are exposed, not a blind audit.
 
 FAIR-Play is a newly pinned synchronized-AV lead for a narrow spatial-audio
 auxiliary task, not a Decision-labeled dataset. Its authors report 20
-performers in one room and the official release has ten random splits; the
-rights/consent scope and performer-disjoint split remain unverified. The full
-media payload is about 99.28 GiB. Only split-index metadata was fetched; the
-media remains untouched and the candidate is not admitted for fitting. See
+performers in one room and the official release has ten random splits. Parsed
+indexes have 1,497/187/187 train/validation/test clip IDs per split and no
+within-split ID overlap, but cross-fold train lists share 1,182–1,212 IDs and
+contain no performer/session/scene IDs. Rights/consent and group independence
+remain unverified. The full media payload is about 99.28 GiB. Only split-index
+metadata was fetched; the media remains untouched and the candidate is not
+admitted for fitting. See
 [source screen](docs/pretrained_reuse/R2_FAIR_PLAY_AV_SOURCE_SCREEN_20261207.md).

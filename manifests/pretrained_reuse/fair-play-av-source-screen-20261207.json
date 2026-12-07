@@ -20,7 +20,27 @@
   "official_split_policy": "10 random splits; group isolation not established",
   "official_split_files_downloaded": 30,
   "official_split_files_total_bytes": 1389850,
-  "official_split_file_contents_parsed": false,
+  "official_split_file_contents_parsed": true,
+  "official_split_index_audit": {
+    "result_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\fair-play-source-screen-20261207-attempt-01\\split-index-audit.json",
+    "result_sha256": "c030e18c132fbcbf31735271706eaac19b4bd1bcc1952863f8c6f9d01cd4170b",
+    "parser_environment": "isolated uv: h5py==3.14.0, numpy==2.4.6",
+    "split_count": 10,
+    "per_split_clip_counts": {
+      "train": 1497,
+      "validation": 187,
+      "test": 187
+    },
+    "within_split_clip_id_overlap": 0,
+    "cross_fold_train_overlap": {
+      "pair_count": 45,
+      "min_clip_ids": 1182,
+      "max_clip_ids": 1212,
+      "mean_clip_ids": 1197.911
+    },
+    "group_identity_fields_present": false,
+    "performer_session_scene_disjointness": "UNKNOWN"
+  },
   "alternate_pseudobinaural_splits": "UNVERIFIED",
   "media_payload_downloaded": false,
   "annotations_or_decision_labels": "No supplied-choice Decision labels; derived task would require validation",
