@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "open-images-rights-cohort-label-support-100-20261208",
+  "status": "PILOT_DATA_SUPPORT_INSUFFICIENT_FOR_TASK_COHORT",
+  "source_commit": "0d18d56704ee0bbf463f92e97c324c460fc590e9",
+  "inputs": {
+    "rights_pilot_id": "open-images-train-rights-pilot-100-20261208",
+    "rights_summary_sha256": "dd23146cfac88015a0d447a077ebecdcbac48547a3e286c8e1872958a19ac58d",
+    "human_verified_train_labels_sha256": "f9bec2d40b4e12d67c9f726292b5db88285713267fc3dc6496ae72839b2fd9de"
+  },
+  "scope": {
+    "rights_pilot_rows": 100,
+    "pages_displaying_cc_by_2": 82,
+    "train_source_only": true,
+    "label_source_only": "verification",
+    "pixels_or_media_accessed": false,
+    "validation_or_test_accessed": false,
+    "fitting_or_model_evaluation": false
+  },
+  "results": {
+    "licensed_candidate_images_with_verified_labels": 82,
+    "verified_image_class_rows": 409,
+    "classes_with_both_label_sides": 36,
+    "classes_with_at_least_5_positive_and_5_negative_images": 6,
+    "classes_with_at_least_10_positive_and_10_negative_images": 0,
+    "classes_with_at_least_5_positive_and_5_negative_images_in_each_of_two_disjoint_splits": 0
+  },
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_open_images_rights_cohort_label_support.py",
+    "script_sha256": "9c54de93189dab988f9e8a8c244754eb0f93e4b28d1ba4c3bd7262e8aa321cde",
+    "tests": "tests/test_audit_open_images_rights_cohort_label_support.py",
+    "tests_sha256": "fa518364968f4f248a252dd9ca407adfb71bcc435513da899374e8b1c6668ce6",
+    "focused_tests_passed": 3,
+    "ruff": "passed"
+  },
+  "result_artifact": {
+    "path_outside_repository": "C:/CodexArtifacts/pretrained-reuse-r2/open-images-rights-pilot-20261208-attempt-02/label-support-result-v2.json",
+    "sha256": "14e37770a4491990f91637ddddea748d7dfb1cfebc5c58b627c19ea0943f6296"
+  },
+  "limitations": [
+    "This is the fixed 100-row coverage pilot, not a representative estimate of all Open Images TRAIN data.",
+    "A page-displayed CC BY 2.0 license does not prove uploader authority or clear privacy/publicity rights.",
+    "Missing Open Images verification rows are unknown, not verified negatives.",
+    "The pilot is too small for a binary task with five positive and five negative examples in each of two disjoint splits."
+  ],
+  "fit_admitted": false,
+  "gpu_used": false,
+  "model_loaded": false
+}

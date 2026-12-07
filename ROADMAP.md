@@ -1,3 +1,13 @@
+**2026-12-08 R2 Open Images pilot label-support check:** A pinned join of the
+82 TRAIN records whose pages displayed CC BY 2.0 against human-verified TRAIN
+labels found 409 image/class labels, but no class had 10 positive and 10
+negative images. Therefore no class can supply even five of each label in two
+disjoint splits. This is evidence that this 100-row pilot is too small for a
+useful Path A task; it does not estimate the full corpus. Missing labels remain
+unknown, rights remain uncleared, and no pixels or models were used. See the
+[support audit](docs/pretrained_reuse/R2_OPEN_IMAGES_RIGHTS_COHORT_LABEL_SUPPORT_100_20261208.md)
+and [manifest](manifests/pretrained_reuse/open-images-rights-cohort-label-support-100-20261208.json).
+
 **2026-12-08 R0 live refresh:** PR #15 remains draft/open at
 `583853d6`; `main` is `09246d7b`; the active research branch is clean and
 remote-synchronized. The RTX 3080 is occupied by Orbitune A2 training
