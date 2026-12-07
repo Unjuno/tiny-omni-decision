@@ -1,12 +1,19 @@
 **2026-12-08 R2 RoboCasa365 frozen Path A probe:** Reconciled the frozen
-five-task cohort against the prior four-task Path A source at both scene-group
-and selected encoded-video-hash level: zero overlap in 695 prior vs 243 new
-scene groups, and zero selected media-hash overlap. A CPU-only VideoPrism/state
-feature extraction is underway on the fixed 277-episode split; the registered
-readout comparison will test unimodal controls, fixed ensembling,
-cross-attention, and one shared-latent future-state auxiliary loss. This is a
-narrow simulated action-prediction probe with no audio or option-probability
-labels, not a four-modality quality result. See the
+five-task cohort against prior Path A data at scene-group and selected
+encoded-video-hash level: zero overlap across 695 prior vs 243 new scene
+groups. CPU-only VideoPrism/state extraction completed for 277 episodes
+(675 train / 156 validation queries). On the fixed 49-group validation, a
+fixed 50/50 state/video prediction ensemble reached 0.3121 task-macro
+normalized action MAE, vs 0.3235 state-only and 0.3183 cross-attention
+action-only; its paired interval vs cross-attention included zero. Adding a
+future-state auxiliary loss worsened action error (0.3322) and did not beat
+state persistence on its target. This is an exploratory seed-17 simulator
+action imitation result with only 8–14 validation scene groups per task,
+no language/audio/user-option inputs, and no calibrated Decision metric. The
+source is media-disjoint from prior local runs, not proven disjoint from
+VideoPrism pretraining or representative of real use. Data/target validity and
+broader held-out coverage remain open; this is not a four-modality quality
+result. See the
 [probe protocol](docs/pretrained_reuse/R2_ROBOCASA365_PATHA_ACTION_PROBE_20261208.md)
 and [identity manifest](manifests/pretrained_reuse/robocasa365-prior-patha-overlap-reconciliation-20261208.json).
 

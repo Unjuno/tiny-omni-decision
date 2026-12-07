@@ -393,7 +393,8 @@ def _train_one(
             "diagnostic_examples": len(diagnostic_indices),
             "diagnostic_unique_task_scene_groups": len(diagnostic_groups),
             "selection": (
-                "first sample per sorted scene group, up to ten groups per task; TRAIN only"
+                "first sample in extractor order per scene group, up to ten groups per task; "
+                "TRAIN only"
             ),
         }
     result = {
