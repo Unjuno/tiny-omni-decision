@@ -153,6 +153,39 @@ choice task with fixed options and appropriate unimodal controls. No claim is
 made about text/image/audio/video Decision accuracy, and continuous action MAE
 cannot be translated into the 95–98% target.
 
+An additional read-only label-support audit on the exact feature cache found
+that the 675 TRAIN query rows are not 675 independent action labels: they are
+three correlated windows from each of 225 episodes. Within-episode adjacent
+query action-vector cosine had a median of 0.918 for GetToastedBread (104
+pairs) and 0.806 pooled across all tasks (450 pairs). With action vectors
+rounded to 1e-5, GetToastedBread has 118 distinct vectors among 156 train rows
+(24.4% duplicate rows); validation has 24 distinct among 33 rows (27.3%
+duplicate rows). This suggests repeated/near-repeated controller commands
+inflate the apparent row count, but does not establish label errors.
+
+Several action dimensions have exactly zero variance over sampled query
+targets. In TRAIN, dimensions 0–4 are constant for ChooseRipeFruit,
+GetToastedBread, and SizeSorting; dimension 3 is constant for
+MultistepSteaming and PortionOnSize, and dimension 11 is also constant for
+PortionOnSize. In validation, dimensions 0–4 are constant for ChooseRipeFruit,
+GetToastedBread, and SizeSorting; dimensions 3 and 11 for MultistepSteaming;
+and dimensions 3 and 11 for PortionOnSize. The audit does not infer semantic
+names for these vector coordinates. These are fixed-cache support findings,
+not proof that the publisher's full action targets are invalid. They do mean
+the current regression metric partly rewards predicting dimensions that are
+constant for a task and that raw query count overstates distinct control
+variation. Future data admission should inspect the documented action schema,
+count independent episodes/groups and distinct target behaviors, and validate
+targets against task success or expert review before treating this as a
+Decision-quality dataset.
+
+The audit is reproducible with
+[`audit_robocasa365_action_label_support.py`](../../scripts/pretrained_reuse/audit_robocasa365_action_label_support.py);
+its machine-readable receipt is
+[`robocasa365-action-label-support-audit-20261208.json`](../../manifests/pretrained_reuse/robocasa365-action-label-support-audit-20261208.json).
+It verifies the feature-cache SHA, reads no raw media, performs no fitting,
+and refuses to overwrite an existing report.
+
 ### Training curve and reproducibility
 
 Each readout used seed 17 and early stopping on validation macro normalized

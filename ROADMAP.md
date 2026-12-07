@@ -16,6 +16,13 @@ broader held-out coverage remain open; this is not a four-modality quality
 result. See the
 [probe protocol](docs/pretrained_reuse/R2_ROBOCASA365_PATHA_ACTION_PROBE_20261208.md)
 and [identity manifest](manifests/pretrained_reuse/robocasa365-prior-patha-overlap-reconciliation-20261208.json).
+An additional SHA-bound audit of the fixed action cache found three highly
+similar query windows per episode (pooled adjacent action cosine median 0.806),
+24.4% duplicate rounded action vectors in GetToastedBread TRAIN, and several
+task/action coordinates with zero variance. This raises the effective-sample
+size and task-label contract as explicit data gates; it does not establish
+that source labels are wrong. See the [action-label support audit](docs/pretrained_reuse/R2_ROBOCASA365_PATHA_ACTION_PROBE_20261208.md#data-quality-and-limits)
+and [receipt](manifests/pretrained_reuse/robocasa365-action-label-support-audit-20261208.json).
 
 **2026-12-08 R2 RoboCasa365 five-task scene split:** Aggregating pinned audits
 for four screened pretraining tasks plus the unfit GetToastedBread TRAIN

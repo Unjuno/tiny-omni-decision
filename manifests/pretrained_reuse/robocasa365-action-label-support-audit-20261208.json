@@ -1,0 +1,57 @@
+{
+  "status": "PASS_ROBOCASA365_ACTION_LABEL_SUPPORT_AUDIT",
+  "date": "2026-12-08",
+  "source_commit": "3ad2e523abadf8d99df0543846e794b1046b7dcc",
+  "feature_archive": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-video-state-action-features-20261208-attempt-01/features/frozen-action-features.npz",
+    "sha256": "394d03063e984f09ac20fc1d7b84a4e9df4fe1e5ce8947c7da2443251707b966"
+  },
+  "feature_metadata": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-video-state-action-features-20261208-attempt-01/features/run-metadata.json",
+    "sha256": "623b245df498ace0e865a0aaeee7b685476a493428fd53e633db84a6145069cd"
+  },
+  "audit_script": {
+    "path": "scripts/pretrained_reuse/audit_robocasa365_action_label_support.py",
+    "sha256": "1dfaaff579160a25875ec007abe49d1f4b15e987ff72d3c787de68cc2d627a7b4"
+  },
+  "audit_output": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-action-label-support-audit-20261208-attempt-02/audit.json",
+    "sha256": "b02aa912aa0089a2cc900ba0181c52280c28ab1e9b0af37f94d7b0a91470d978"
+  },
+  "scope": {
+    "splits": ["train", "validation"],
+    "raw_media_read": false,
+    "model_fit": false,
+    "checkpoint_selection": false,
+    "sealed_or_target_split_read": false,
+    "duplicate_vector_rounding_decimals": 5,
+    "constant_dimension_threshold": 1e-8,
+    "query_dependence_measure": "median cosine across adjacent query action vectors within episode"
+  },
+  "findings": {
+    "train_samples": 675,
+    "train_episodes": 225,
+    "train_queries_per_episode": 3,
+    "train_adjacent_query_pairs": 450,
+    "train_pooled_adjacent_query_action_cosine_median": 0.8056239485740662,
+    "GetToastedBread_train_unique_action_vectors_rounded_1e-5": 118,
+    "GetToastedBread_train_samples": 156,
+    "GetToastedBread_validation_unique_action_vectors_rounded_1e-5": 24,
+    "GetToastedBread_validation_samples": 33,
+    "train_constant_dimensions_by_task": {
+      "ChooseRipeFruit": [0, 1, 2, 3, 4],
+      "GetToastedBread": [0, 1, 2, 3, 4],
+      "MultistepSteaming": [3],
+      "PortionOnSize": [3, 11],
+      "SizeSorting": [0, 1, 2, 3, 4]
+    },
+    "validation_constant_dimensions_by_task": {
+      "ChooseRipeFruit": [0, 1, 2, 3, 4, 11],
+      "GetToastedBread": [0, 1, 2, 3, 4, 11],
+      "MultistepSteaming": [3, 11],
+      "PortionOnSize": [3, 11],
+      "SizeSorting": [0, 1, 2, 3, 4]
+    }
+  },
+  "interpretation": "Sampled fixed-cache action labels contain repeated and highly correlated query targets, and some task-coordinate combinations have no observed variation. This warrants schema and target-validity review; it does not prove labels are wrong or invalidate the full source."
+}
