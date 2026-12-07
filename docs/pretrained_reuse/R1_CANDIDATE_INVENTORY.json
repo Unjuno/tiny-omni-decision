@@ -142,6 +142,36 @@
       ]
     },
     {
+      "id": "distilhubert",
+      "modality": [
+        "speech-audio"
+      ],
+      "model_revision": "ntu-spml/distilhubert@fa87d96265d6b7af66e112faff6ff44df419cec9",
+      "checkpoint_file": "model.safetensors",
+      "checkpoint_sha256": "77ad8f985c97750d8d27d6950c917800d80732a141370bf316058bded71a6cbe",
+      "checkpoint_bytes": 93973272,
+      "parameters": 23491968,
+      "license": "Apache-2.0 declared by pinned Hugging Face model card",
+      "license_allowed": true,
+      "license_status": "ALLOW",
+      "license_evidence": [
+        "https://huggingface.co/ntu-spml/distilhubert/tree/fa87d96265d6b7af66e112faff6ff44df419cec9"
+      ],
+      "passed_load": true,
+      "has_real_weights": true,
+      "runtime_supported": true,
+      "runtime_evidence": "Pinned safetensors SHA-256 verified; strict frozen AutoModel CPU load; synthetic 16kHz one-second forward returned finite [1,49,768] features in 0.099 seconds",
+      "task_quality_status": "No emotion task measured; LibriSpeech ASR pretraining only",
+      "decision": "Compact frozen speech representation candidate for a task-specific comparison; do not infer emotion quality from runtime success",
+      "parameter_tensor_bytes": 93973272,
+      "primary_citations": [
+        "https://huggingface.co/ntu-spml/distilhubert/tree/fa87d96265d6b7af66e112faff6ff44df419cec9",
+        "https://arxiv.org/abs/2110.01900"
+      ],
+      "report": "docs/pretrained_reuse/R1_DISTILHUBERT_RUNTIME_20261207.md",
+      "runtime_manifest": "manifests/pretrained_reuse/distilhubert-runtime-audit-20261207.json"
+    },
+    {
       "id": "efficientat-dymn04-as",
       "modality": [
         "environmental-audio"
@@ -785,8 +815,8 @@
       ]
     }
   ],
-  "incremental_update_date": "2026-11-23",
-  "incremental_update_scope": "append pinned LINE Japanese DistilBERT runtime audit, source-grouped task-specific derivative result, and one-time MASSIVE fixed-intent test result; preserve prior candidate records",
+  "incremental_update_date": "2026-12-07",
+  "incremental_update_scope": "append DistilHuBERT pinned CPU runtime audit and CREMA-D train-only vote-distribution audit; preserve prior candidate records",
   "additional_audit_updates": [
     {
       "date": "2026-11-02",
@@ -812,6 +842,11 @@
       "date": "2026-11-23",
       "scope": "one-time CPU evaluation of the frozen first-four-layer LINE DistilBERT plus fixed 60-way readout on pinned Japanese MASSIVE publisher test; 79.01% sample and 70.64% macro Accuracy; test now exposed",
       "report": "docs/pretrained_reuse/R2_LINE_DISTILBERT_MASSIVE_TEST_RESULT_20261123.md"
+    },
+    {
+      "date": "2026-12-07",
+      "scope": "pinned DistilHuBERT checkpoint SHA, Apache-2.0 metadata, strict CPU load and frozen finite feature forward; no emotion task data or GPU used",
+      "report": "docs/pretrained_reuse/R1_DISTILHUBERT_RUNTIME_20261207.md"
     }
   ]
 }

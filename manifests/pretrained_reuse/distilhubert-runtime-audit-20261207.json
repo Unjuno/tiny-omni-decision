@@ -1,0 +1,43 @@
+{
+  "architecture": {
+    "hidden_layers": 2,
+    "hidden_size": 768,
+    "model_type": "hubert",
+    "parameters": 23491968,
+    "trainable_parameters_after_freeze": 0
+  },
+  "candidate": "ntu-spml/distilhubert",
+  "data_used": false,
+  "gpu_used": false,
+  "license": "Apache-2.0",
+  "paired_av_encoder_budget": {
+    "audio_plus_video_encoder_parameters": 137857152,
+    "includes_fusion_or_decision_head": false,
+    "videoprism_b_parameters_from_prior_pinned_audit": 114365184
+  },
+  "pretraining_dataset": "LibriSpeech ASR",
+  "revision": "fa87d96265d6b7af66e112faff6ff44df419cec9",
+  "runtime": {
+    "device": "cpu",
+    "finite_output": true,
+    "forward_seconds": 0.09891140001127496,
+    "output_shape": [
+      1,
+      49,
+      768
+    ],
+    "python": "3.11.9",
+    "safetensors": "0.8.0",
+    "sample_duration_seconds": 1,
+    "sample_rate_hz": 16000,
+    "torch": "2.6.0+cu124",
+    "transformers": "5.6.2"
+  },
+  "training_performed": false,
+  "weights": {
+    "bytes": 93973272,
+    "file": "model.safetensors",
+    "sha256": "77ad8f985c97750d8d27d6950c917800d80732a141370bf316058bded71a6cbe",
+    "snapshot_path": "D:\\CodexArtifacts\\pretrained-reuse\\hf-cache\\models--ntu-spml--distilhubert\\snapshots\\fa87d96265d6b7af66e112faff6ff44df419cec9"
+  }
+}

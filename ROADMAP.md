@@ -55,6 +55,17 @@ AV. No held-out label summary or model fit was produced. See the [source/task sc
 and [train-label audit](manifests/pretrained_reuse/crema-d-train-label-audit-20261207.json)
 and [manifest](manifests/pretrained_reuse/crema-d-source-task-screen-20261207.json).
 
+**2026-12-07 R1 DistilHuBERT runtime audit:** Pinned
+`ntu-spml/distilhubert@fa87d96265d6b7af66e112faff6ff44df419cec9` declares
+Apache-2.0 and LibriSpeech ASR pretraining. The safetensors payload hash was
+verified; 23,491,968 frozen parameters loaded on CPU and returned finite
+`[1,49,768]` features. Paired with the already-audited 114.37M VideoPrism-B,
+the two encoders total 137.86M parameters before a lens/head. This is runtime
+only; CREMA-D emotion quality remains unmeasured and the source is not admitted
+for fitting. We did not use GPU or task data. See [runtime audit](docs/pretrained_reuse/R1_DISTILHUBERT_RUNTIME_20261207.md),
+[candidate inventory](docs/pretrained_reuse/R1_CANDIDATE_INVENTORY.json), and
+[machine receipt](manifests/pretrained_reuse/distilhubert-runtime-audit-20261207.json).
+
 **2026-12-07 R2 RoboMIND 1.x metadata-only screen:** Official Hub revision `e7ffe31d1fe983a42c3d7b79d192f554fc05b86e` declares Apache-2.0 but is access-gated and requires sharing account information. The Hub reports >1 TB, 107k trajectories, 479 tasks, video/state/action/language and no audio; operator/session group IDs, split overlap, and a validated supplied-option Decision target remain unknown. The paper's count includes 30,035 simulated trajectories, while current Hub per-embodiment counts sum to 107,877 and describe real-world data, so exact release counts need reconciliation. No account data was submitted, access accepted, payload or media opened, or fitting performed. This is a promising narrow robotics lead, not an admitted Path A corpus or evidence for audio/video fusion. See [screen](docs/pretrained_reuse/R2_ROBOMIND_V1_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/robomind-v1-source-task-screen-20261207.json).
 
 **2026-12-07 R2 NatSGLD source/task screen:** Pinned NatSGLD is a promising narrow speech+gesture HRI Decision source with LTL/action/object targets (1,204 metadata rows, 18 participants, 734 documented LTL sample rows; 1,204 listed videos totaling 0.928 GiB). Participant-disjoint splitting is possible in principle, but no official splits exist. It is not admitted: the publisher website restricts to research/non-commercial use and requires separate commercial licensing, while the repository MIT file does not clarify dataset/media scope. No media/sample archive was downloaded, no license accepted, no contact sent, and no model/GPU/training used. See [screen](docs/pretrained_reuse/R2_NATSGLD_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/natsgld-source-task-screen-20261207.json).
