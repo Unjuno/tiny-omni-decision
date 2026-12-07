@@ -78,6 +78,17 @@ requires pinned archive/asset provenance, license-scope check, ID-level split
 deduplication, and a fixed choice contract. See the [source/task screen](docs/pretrained_reuse/R2_CATER_SOURCE_TASK_SCREEN_20261207.md)
 and [manifest](manifests/pretrained_reuse/cater-source-task-screen-20261207.json).
 
+**2026-12-07 R2 CATER label-generation follow-up:** The pinned generator
+(`generate/gen_train_test.py`, Git blob `9c3b77ee4758828f8abe3fd38304d331f438fbc3`)
+defines distinct last-object-location, action-set, and event-order targets,
+but emits task lists separately and drops empty-label rows; absent rows cannot
+be treated as negatives when joining heads. Its default split is by video
+entry, without canonical scene grouping across task/camera variants. Six
+published static Box ZIP links for `all_actions` and `max2action` returned
+HTTP 404 to metadata-only HEAD requests. Keep CATER deferred as video-only
+temporal diagnostics; do not acquire or train until archive, asset-license,
+scene-overlap, and task-coverage gates pass. See the [updated screen](docs/pretrained_reuse/R2_CATER_SOURCE_TASK_SCREEN_20261207.md).
+
 **2026-12-07 R2 CLEVRER exposure inventory expansion:** A reproducible,
 identity-only scan of 1,785 metadata text files (569,635,117 bytes) under the
 safe-path CLEVRER artifact directories parsed 231,346 JSONL rows and found the

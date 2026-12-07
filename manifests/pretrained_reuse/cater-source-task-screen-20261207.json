@@ -29,7 +29,18 @@
     "published_format": "video_id and class(es) classification lists",
     "supplied_option_decision_contract_verified": false,
     "audio_or_sensor_stream": false,
-    "label_source": "programmatically generated task labels; exact label-generation parity not audited",
+    "label_source": "programmatically generated task labels; source code semantics audited but archive-level label parity not verified",
+    "label_generation_code": {
+      "path": "generate/gen_train_test.py",
+      "git_blob_sha": "9c3b77ee4758828f8abe3fd38304d331f438fbc3",
+      "bytes": 12575,
+      "localization_target": "final position of special spl object",
+      "action_presence_target": "set of shape/action labels; empty labels are omitted from task lists",
+      "ordering_target": "before/after/during; partial overlap maps to during",
+      "default_split_unit": "video entry",
+      "canonical_scene_grouping_verified": false,
+      "empty_task_rows_must_not_be_joined_as_negative": true
+    },
     "publisher_splits_described": ["train", "validation", "train_subsetT", "train_subsetV"]
   },
   "data_quality": {
@@ -45,6 +56,9 @@
   },
   "acquisition_and_execution": {
     "metadata_only": true,
+    "published_direct_box_links_checked_with_head": 6,
+    "direct_box_head_status_counts": {"404": 6},
+    "direct_box_head_checked_at": "2026-12-07",
     "archive_downloaded": false,
     "media_or_labels_opened": false,
     "model_loaded": false,

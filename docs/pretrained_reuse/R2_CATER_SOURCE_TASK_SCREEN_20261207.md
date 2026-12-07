@@ -65,6 +65,33 @@ Limits and unresolved facts:
 - This is a video-only source and supplies no audio or sensor stream. It cannot
   test the user's multi-input complementarity proposal.
 
+## Pinned label-generation code follow-up
+
+The official `generate/gen_train_test.py` at the pinned source revision has
+Git blob `9c3b77ee4758828f8abe3fd38304d331f438fbc3` (12,575 bytes). Its task
+semantics are distinct but task coverage is not row-complete:
+
+- `localize_dataset` labels the last position of the special `spl` object.
+- `actions_or_not_dataset` emits a set of shape/action labels. When that set
+  is empty, it writes an empty string.
+- `get_ordering` maps event intervals to `before`, `after`, or `during`; the
+  code defines partial overlap as `during`.
+- The generator derives task lists separately and then drops rows whose label
+  string is empty. A video missing from a task list must not be joined as a
+  negative example for that task.
+- The default split shuffles video entries; an alternate path uses publisher
+  train/validation filename lists. Neither path verifies a canonical scene
+  identity shared across task variants or camera-motion variants.
+
+This makes CATER a possible video-only test of shared temporal features for
+object-location and event-order heads. It does not test cross-modal losses or
+establish real-world video quality. The exact underlying scene-unit split,
+cross-variant duplication, label coverage counts, and task-asset license scope
+remain unverified. In addition, metadata-only `HEAD` requests to the six
+published static Box ZIP links for the `all_actions` and `max2action` videos,
+scenes, and lists all returned HTTP 404 on 2026-12-07. No alternate route or
+archive body was requested.
+
 An end-to-end project/artifact exposure reconciliation was not performed in
 this screen. Absence of an exposure finding here does not prove that CATER,
 similar rendered scenes, source assets, or their content are absent from prior
@@ -74,7 +101,8 @@ experiments or pretrained-model exposure.
 
 1. Obtain the exact archive inventory and verify hashes, source revision,
    license/NOTICE scope, and resulting storage footprint before fetching media.
-2. Parse training metadata only; compute variant-aware canonical scene/video
+2. Resolve the published archive links and exact asset provenance. Parse
+   training metadata only; compute variant-aware canonical scene/video
    identities and deduplicate across camera-motion and task variants.
 3. Freeze a group-disjoint train/validation split and a separately reserved
    evaluation set. Do not use publisher validation for repeated selection if
