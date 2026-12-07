@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "audit_id": "avatar-group-first-train-split-feasibility-20261208",
+  "audited_at": "2026-12-08",
+  "status": "TRAIN_ONLY_GROUP_FIRST_SPLIT_FEASIBILITY",
+  "source": {
+    "dataset": "mipal/AVATAR",
+    "revision": "a7f0146ff704799d044133e61137836cacc1c233",
+    "train_annotation_json_files": 19159,
+    "train_annotation_bytes": 214159851,
+    "train_annotation_tree_sha256": "4c17a0bdbd7d488bced018404ce71be5659d27273efcfdec9e1cdfffd16eb651",
+    "frozen_train_sidecar_sha256": "90adbf04450e0854fdb379dbcceb6aaa73790b205c08f1cf6c2cb786b6710a57",
+    "aggregate_receipt_sha256": "ead482facbbb0bd793172c590ca7b11d26dda6e7054a13ab3b7b928ee0a56605"
+  },
+  "frozen_post_pairing_partition": {
+    "choice_rows": 11995,
+    "source_groups": 2268,
+    "source_group_connected_components": 1,
+    "largest_source_group_component": 2268,
+    "candidate_asset_connected_components": 1,
+    "largest_candidate_asset_component": 11513
+  },
+  "group_first_partition": {
+    "seed": 17,
+    "fold_count": 5,
+    "algorithm": "full_integer(SHA256(str(seed) + NUL + source_group)) modulo fold_count",
+    "source_rows": 11995,
+    "source_groups": 2268,
+    "generated_choices": 11868,
+    "skipped_choices": 127,
+    "retained_fraction": 0.989412255106294,
+    "cross_fold_source_group_overlap": 0,
+    "cross_fold_candidate_asset_overlap": 0,
+    "folds": [
+      {"fold": 0, "source_rows": 2609, "source_groups": 464, "categories": 78, "generated": 2560, "skipped": 49},
+      {"fold": 1, "source_rows": 2281, "source_groups": 424, "categories": 77, "generated": 2252, "skipped": 29},
+      {"fold": 2, "source_rows": 2253, "source_groups": 434, "categories": 73, "generated": 2232, "skipped": 21},
+      {"fold": 3, "source_rows": 2421, "source_groups": 474, "categories": 76, "generated": 2403, "skipped": 18},
+      {"fold": 4, "source_rows": 2431, "source_groups": 472, "categories": 76, "generated": 2421, "skipped": 10}
+    ]
+  },
+  "scope_and_limits": {
+    "train_annotations_only": true,
+    "validation_or_test_read": false,
+    "media_read": false,
+    "model_or_gpu_used": false,
+    "training_or_quality_evaluation_performed": false,
+    "choice_rows_written": false,
+    "hard_negative_similarity_verified": false,
+    "both_modalities_required_task_established": false,
+    "source_video_rights_admitted_for_product": false
+  },
+  "implementation": {
+    "script": "scripts/audit_avatar_group_first_split.py",
+    "script_sha256": "4dde7b6473bf8a1727b0207a21ef02521296fea8a98c10422b77118e8be9267c",
+    "test_file": "tests/test_audit_avatar_group_first_split.py",
+    "test_file_sha256": "263bb266c7c294dd0c5ca04f90c4c6f6379dedbf61e475db16d102217ad03ef4"
+  }
+}

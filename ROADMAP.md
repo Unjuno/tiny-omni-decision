@@ -4995,6 +4995,19 @@ labels, imagery, model, GPU, or paid compute were used. See the
 [audit](docs/pretrained_reuse/R2_BIGEARTHNET_V2_PARENT_SCENE_SPLIT_AUDIT_20261208.md)
 and [manifest](manifests/pretrained_reuse/bigearthnet-v2-parent-scene-split-audit-20261208.json).
 
+**2026-12-08 R2 AVATAR TRAIN group-first split feasibility:** The frozen
+11,995-row post-pairing TRAIN choice table is one connected component across
+2,268 source groups and one across 11,513 candidate assets, so splitting these
+rows after option construction cannot produce independent folds. A seed-17
+five-fold partition made before pairing generated 11,868/11,995 (98.94%)
+eligible choices with 424–474 groups and 73–78 categories per fold; cross-fold
+source-group and candidate-asset overlap were both zero. This is TRAIN-only
+pipeline-feasibility evidence, not a fit or quality result; the task remains a
+constructed category match, hard-negative semantics are unverified, and
+underlying video rights remain unresolved. No media, validation/test data,
+model, GPU, or sealed audit was accessed. See [report](docs/pretrained_reuse/R2_AVATAR_GROUP_FIRST_TRAIN_SPLIT_FEASIBILITY_20261208.md)
+and [manifest](manifests/pretrained_reuse/avatar-group-first-train-split-feasibility-20261208.json).
+
 **2026-12-08 R2 365 Sound Actions TRAIN-label audit:** The pinned v2 label
 archive and all three rater files match publisher hashes; the corrected
 consensus reproduces with zero mismatches. Agreement is moderate (free-marginal
