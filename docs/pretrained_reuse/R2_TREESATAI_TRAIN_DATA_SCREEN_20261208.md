@@ -9,9 +9,11 @@ including 7,223 BI-source rows and 38,114 WEFL-source rows. This is a useful
 data candidate for a narrow sensor-fusion Decision task. It does not establish
 independent spatial support, label correctness, or useful multimodal gains.
 
-No Sentinel/airborne imagery, label or geometry member payload, publisher
-validation/test list, model, feature cache, or sealed audit was opened. No
-training, inference, or GPU work occurred.
+No Sentinel/airborne imagery, geometry member payload, publisher
+validation/test list, model, feature cache, or sealed audit was opened. The
+label JSON was streamed through an exact TRAIN filename allowlist; values for
+non-TRAIN keys were skipped without JSON decoding. No training, inference, or
+GPU work occurred.
 
 ## Pinned source and what was inspected
 
@@ -31,14 +33,13 @@ training, inference, or GPU work occurred.
   samples can be drawn within a polygon and are at least 20 m apart, while
   each patch is 60 m across. Consequently, WEFL rows can share a parent stand
   and overlapping image area.
-- `labels.zip` (581,109 bytes) and `geojson.zip` (8,067,442 bytes) were later
-  fetched from the same pinned record and verified against its published MD5
-  values. Their ZIP central directories only were inspected; no member payload
-  was extracted or read. `labels.zip` contains one undivided
-  `TreeSatBA_v9_60m_multi_labels.json`; `geojson.zip` contains three undivided
-  GeoJSON files (`bb_200m.GeoJSON`, `bb_60m.GeoJSON`, `p.GeoJSON`). The archive
-  member layout does not provide a clearly TRAIN-only label or geometry file,
-  so neither archive was used for label or spatial analysis. The publisher test
+- `labels.zip` (581,109 bytes) and `geojson.zip` (8,067,442 bytes) were fetched
+  from the same pinned record and verified against published MD5 values. The
+  ZIP member listings show one label JSON and three GeoJSON files, with no
+  split-specific names. The official record describes the label JSON as the
+  multi-label mapping for training patches. The label audit below used the
+  pinned TRAIN list as an exact key allowlist and skipped all other values
+  without decoding them. GeoJSON payloads remain unopened. The publisher test
   filename list, S1/S2 imagery, and aerial imagery were not fetched or opened.
 
 ## TRAIN filename audit
@@ -92,14 +93,43 @@ spatially blocked split from this file list.
    screen. R1 checkpoint compatibility and pretraining-overlap review must
    precede feature extraction.
 
-The small metadata archives do not resolve the TRAIN-only gate. In particular,
-their undivided member layout provides no safe evidence that reading a member
-would exclude publisher-test labels/geometries. A documented official filtering
-procedure keyed by `train_filenames.lst`, or a publisher-provided TRAIN-only
-export, is required before these contents can be analyzed.
+The exact TRAIN filename list resolves the label-key filter: only matching
+label values were decoded, and 5,044 non-TRAIN values were skipped. It does not
+resolve spatial grouping. The combined GeoJSON members remain unopened because
+their properties have not yet been shown to map unambiguously to TRAIN
+filenames without reading non-TRAIN geometries.
 
 The current evidence therefore supports further TRAIN-only spatial/label
 audit, not model fitting, checkpoint selection, or a broad quality claim.
+
+## TRAIN-only multi-label integrity audit
+
+The pinned `labels/TreeSatBA_v9_60m_multi_labels.json` mapping was scanned with
+the 45,337 exact TRAIN filenames as the only value-decoding allowlist. All
+45,337 TRAIN names matched; 5,044 other keys were skipped without decoding
+their values. No publisher test list or test metrics were opened or computed.
+
+Observed TRAIN-only findings:
+
+- Per-file label component counts after collapsing repeated genus names:
+  1: 17,567; 2: 18,313; 3: 7,617; 4: 1,619; 5: 203; 6: 18.
+- 1,548 rows repeat a genus across component entries. For genus support counts,
+  components were grouped by genus; no values were altered.
+- The values are described by the publisher as proportions, but 35 individual
+  components exceed 1 (maximum 2.0), 51 rows sum above 1.005, and 8,166 rows
+  sum below 0.995. The observed sum range is 0.005–2.0. No row was clipped or
+  renormalized. The `Fagus_sylvatica_8_29283_WEFL_NLF.tif` TRAIN example has a
+  raw `Fagus` component of 1.77931, illustrating why these cannot be treated
+  as calibrated probabilities as-is.
+- The Zenodo landing page mentions a v1.0.2 multi-label JSON bug fix, but the
+  pinned record API reports v1.0.1 and its versions endpoint lists v1.0.1 / v1.0.0
+  records only. A corrected v1.0.2 artifact was not identified or substituted.
+
+These findings are a data-contract blocker, not a model result. The sensor task
+remains unadmitted until the publisher clarifies the intended target semantics
+and provides a verifiable corrected revision or the anomaly is independently
+resolved. This report does not infer that every value outside [0,1] is an error;
+it records the contradiction with the publisher's proportion example.
 
 ## Reproduction
 
@@ -109,13 +139,17 @@ From the repository root:
 python scripts/pretrained_reuse/audit_treesatai_train_file_list.py `
   --train-list D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-metadata-screen-20261208-attempt-01\train_filenames.lst `
   --output D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-metadata-screen-20261208-attempt-01\aggregate-v2.json
+
+python -m scripts.pretrained_reuse.audit_treesatai_train_label_json `
+  --train-list D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-metadata-screen-20261208-attempt-01\train_filenames.lst `
+  --labels-zip D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-structure-audit-20261208-attempt-01\labels.zip `
+  --output D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-structure-audit-20261208-attempt-01\train-label-audit-v2.json
 ```
 
-The script enforces the official byte count, publisher MD5, and observed
-SHA-256; it rejects duplicates and unknown filename forms, writes a
-machine-readable report to a new path only, and explicitly does not call
-unique sample IDs independent groups. The external aggregate SHA-256 and
-metadata archive hashes are recorded in
+The scripts enforce the official byte counts, publisher MD5 values, and
+observed SHA-256 hashes; they reject duplicate/unknown filenames, refuse output
+overwrites, skip non-TRAIN label values without decoding, and explicitly do not
+call unique sample IDs independent groups. External audit hashes are recorded in
 [`treesatai-train-data-screen-20261208.json`](../../manifests/pretrained_reuse/treesatai-train-data-screen-20261208.json).
 
 The small CPU tests cover filename parsing, source counts, duplicate and

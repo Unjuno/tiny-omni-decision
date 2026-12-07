@@ -19,7 +19,9 @@
         "publisher_md5": "656f1b68ec9ab70afd02bb127b75bb24",
         "sha256": "dd2619479be89381d1f34a78a6fb63ea7e8a20a8892b31eeba08b1c5c6eaea9b",
         "member_listing_only": ["labels/TreeSatBA_v9_60m_multi_labels.json"],
-        "member_payload_extracted_or_read": false
+        "train_allowlist_scan_sha256": "7e804a23d50215991d1eec7b4f33b33d07d7dbbda77f0f51266cdd983e6e5292",
+        "member_payload_read": true,
+        "non_train_values_decoded": false
       },
       "geojson.zip": {
         "bytes": 8067442,
@@ -31,13 +33,15 @@
     }
   },
   "scope": {
-    "official_partition_read": "train_filenames.lst; labels/geometry ZIP central directories listed only",
+    "official_partition_read": "train_filenames.lst; labels read with TRAIN allowlist; geometry ZIP central directory only",
     "labels_archive_downloaded": true,
-    "labels_archive_member_payload_opened": false,
+    "labels_archive_member_payload_opened": true,
+    "label_values_decoded_only_for_train_allowlist": true,
+    "non_train_label_values_decoded": false,
     "geometry_archive_downloaded": true,
     "geometry_archive_member_payload_opened": false,
     "publisher_validation_or_test_list_opened": false,
-    "label_archive_opened": false,
+    "label_archive_opened": true,
     "geometry_archive_opened": false,
     "media_or_model_loaded": false,
     "sealed_audit_opened": false,
@@ -70,6 +74,20 @@
     },
     "WEFL_cleared_rows": 3701
   },
+  "train_label_audit": {
+    "train_keys": 45337,
+    "matched_train_label_records": 45337,
+    "missing_train_label_records": 0,
+    "non_train_values_skipped_without_decoding": 5044,
+    "multi_label_count_histogram_by_distinct_genus": {"1": 17567, "2": 18313, "3": 7617, "4": 1619, "5": 203, "6": 18},
+    "rows_with_duplicate_genus_components": 1548,
+    "rows_sum_below_0_995": 8166,
+    "rows_sum_above_1_005": 51,
+    "components_above_1": 35,
+    "maximum_component": 2.0,
+    "raw_sum_range": [0.005, 2.0],
+    "normalized_or_clipped": false
+  },
   "disposition": "PROMISING_SENSOR_DATA_NOT_ADMITTED_FOR_PATH_A_FIT",
   "required_next_gates": [
     "TRAIN-only parent stand or spatial group key",
@@ -83,6 +101,9 @@
   "external_artifacts": {
     "directory": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\treesatai-train-metadata-screen-20261208-attempt-01",
     "aggregate_file": "aggregate-v2.json",
-    "aggregate_sha256": "025474dae34ef1b4e0775fad3f7a3969d0a4d3560574c513e1b892f99b5d8e7b"
+    "aggregate_sha256": "025474dae34ef1b4e0775fad3f7a3969d0a4d3560574c513e1b892f99b5d8e7b",
+    "train_label_audit_directory": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\treesatai-train-structure-audit-20261208-attempt-01",
+    "train_label_audit_file": "train-label-audit-v2.json",
+    "train_label_audit_sha256": "7e804a23d50215991d1eec7b4f33b33d07d7dbbda77f0f51266cdd983e6e5292"
   }
 }
