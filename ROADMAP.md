@@ -4463,6 +4463,20 @@ validation ECE 0.070 versus 0.013 on train. Treat the apparent gain as narrow
 and overfit-prone; do not add capacity or tune this exposed validation. The
 reproducible audit and limits are in [RoboCasa data-quality audit](docs/pretrained_reuse/R2_ROBOCASA_PATHA_DATA_QUALITY_AUDIT_20261207.md).
 
+**2026-12-07 R2 shared-loss TRAIN gradient audit:** On the same frozen
+RoboCasa TRAIN data only, separate future-subtask and gripper-transition
+gradients across shared projection/attention/fusion/LSTM weights changed from
+mostly opposing at seed-17 initialization (group-mean cosine −0.112; 66/68
+groups negative) to modestly aligned at the already validation-selected
+checkpoint (group-mean +0.099; 18/68 negative). This is not a held-out quality
+result: the checkpoint was selected on only 15 exposed validation groups, and
+the target remains a single simulated task family with an imbalanced auxiliary
+label. It does not justify another fit or architecture promotion. Keep the
+data-quality gate primary; the next quality-bearing step remains a
+rights-cleared, source-diverse, independently grouped task with semantically
+validated distinct targets. See [TRAIN gradient audit](docs/pretrained_reuse/R2_ROBOCASA_TRAIN_GRADIENT_CONFLICT_AUDIT_20261207.md)
+and [machine-readable receipt](manifests/pretrained_reuse/robocasa-train-gradient-conflict-audit-20261207.json).
+
 **2026-12-07 R2 expanded RoboCasa data and multi-output reconciliation:** The
 existing four-family simulation has 814 episodes and 695 raw scene groups,
 with zero reported group/media overlap; the fit used 548/137 train/validation

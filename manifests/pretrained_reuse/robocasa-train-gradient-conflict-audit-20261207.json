@@ -1,0 +1,66 @@
+{
+  "format": "train_only_shared_weight_gradient_audit_v1",
+  "status": "PASS_TRAIN_ONLY_SHARED_WEIGHT_GRADIENT_DIAGNOSTIC",
+  "date": "2026-12-07",
+  "base_source_commit": "c082ec0bccd10555119f8e38595ea813729e26ff",
+  "task": "RoboCasa SteamInMicrowave future subtask + gripper transition",
+  "scope": {
+    "split": "train only",
+    "examples": 3045,
+    "groups": 68,
+    "group_key": "layout_id:style_id",
+    "auxiliary_positive": 340,
+    "auxiliary_negative": 2705,
+    "validation_examples_loaded": false,
+    "validation_labels_loaded": false,
+    "validation_features_loaded": false,
+    "sealed_audit_loaded": false,
+    "optimizer_updates": 0,
+    "gpu_used": false,
+    "cloud_cost_usd": 0
+  },
+  "inputs": {
+    "feature_sha256": "bcef0a745a5e0047b2f21159d36fa5b9ba0605d942335394a88b2f3b66df9f07",
+    "feature_metadata_sha256": "8c42f84343ea9c0688d9f0770d456ae349afacc3e2a5b4dbf95eca296d9e994e",
+    "train_sample_id_order_sha256": "0ba91cae72e6bf8ee5e3fe90a11555f7645a3c9050717fc7b87e6d1618ab498b",
+    "config_sha256": "37c3398c87ca8dd9c8c39ef24fd46b0cf1a96162e8f8005978571d31d5ce11e3",
+    "run_metadata_sha256": "9b1a1dde0e5690491efdfe4d4d869a6d1eaf7e1131258db4ee3235a25f44cdb5",
+    "selected_checkpoint_sha256": "d06434d356036bcfacb8054fd357750919a3034da9b37da07592ee9dd0d2048c",
+    "audit_script_sha256": "9b6ccb120a7c74d4fe26d511a21912e9d07d93b7b1619867490e471edf5760a2",
+    "detailed_result_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa-train-gradient-conflict-20261207-attempt-02/gradient-audit.json",
+    "detailed_result_sha256": "5706498a587e509d5d318f9417ad39deb5855bca9228d1f977c9d880576e4ee7"
+  },
+  "shared_weight_cosine": {
+    "meaning": "separate primary/auxiliary CE gradients over shared projection, attention, fusion, and LSTM parameters",
+    "seed17_initialization": {
+      "example_weighted": -0.126613810691767,
+      "group_mean": -0.11202534557698608,
+      "group_median": -0.11228214402527342,
+      "negative_group_fraction": 0.9705882352941176
+    },
+    "validation_selected_checkpoint_train_diagnostic": {
+      "selected_epoch": 12,
+      "selection": "validation macro NLL",
+      "example_weighted": 0.20473346528894626,
+      "group_mean": 0.0991844042909537,
+      "group_median": 0.0821054559002771,
+      "negative_group_fraction": 0.2647058823529412,
+      "per_module_group_mean": {
+        "video_projection": 0.10669849443718774,
+        "state_projection": 0.1303752424083461,
+        "video_to_state": 0.129530522244514,
+        "state_to_video": 0.1151498647705389,
+        "fusion": 0.09883836016835648,
+        "recurrent": 0.04975368575109416
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "pytorch": "2.6.0+cu124",
+    "device": "cpu",
+    "cuda_initialized": false,
+    "measured_gradient_section_seconds": 2.078057100006845
+  },
+  "interpretation": "The TRAIN-only gradients shift from mostly opposing at initialization to modestly aligned at the validation-selected checkpoint. This is not held-out quality evidence and does not justify another fit or architecture promotion; data remain one simulated task family with an imbalanced auxiliary label and only 15 validation groups."
+}
