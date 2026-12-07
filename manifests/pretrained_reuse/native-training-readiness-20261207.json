@@ -1,0 +1,35 @@
+{
+  "id": "native-training-readiness-20261207-attempt-01",
+  "status": "PASS_READINESS_AUDIT_TRAINING_NOT_ADMITTED",
+  "source_worktree": "snapshot-serengeti-image-decision-20261206",
+  "source_commit": "aef7e831b33575b3639d5a87cefff620cdeb0334",
+  "source_script_sha256": "e869b502f4168515fdecf7eef02fedaa4518cd5c0fe548d5d158e987dc9ba116",
+  "corpus_config_sha256": "e23b93c358a92e5063fa5cba4aad44569336d04b1edef1c1e5c6324dfb84ea6c",
+  "result_path": "C:/CodexArtifacts/pretrained-reuse-r2/native-training-readiness-20261207-attempt-01/result.json",
+  "result_sha256": "b5f13a9b18ef545700324b993439616700de0da29d6945b0839cc2b1609e25a1",
+  "runtime_seconds": 85.05373660000623,
+  "pinned_inputs": 536,
+  "training_updates": 0,
+  "gpu_used": false,
+  "cloud_cost": 0,
+  "model_loaded": false,
+  "sealed_audit_loaded": false,
+  "corpus_modified": false,
+  "train_question_rows": 100580,
+  "validation_question_rows": 24346,
+  "unique_question_candidate_pairs": 24950,
+  "long_budget_run": {
+    "updates": 32768,
+    "selected_step": 8192,
+    "presented_examples": 262144,
+    "unique_questions": 6656,
+    "repeated_presentations": 255488,
+    "unique_media_assets": 3114
+  },
+  "remaining_gates": [
+    "fresh source-held-out task where audio and video are paired on the same decision",
+    "independent validation groups and verified positive support for every selected label",
+    "increase unique source/question coverage before another repeated-corpus fit",
+    "resolve encoder-pretraining overlap and retain an untouched final audit"
+  ]
+}
