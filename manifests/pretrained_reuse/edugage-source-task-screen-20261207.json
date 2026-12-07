@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "screen_id": "edugage-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "EXPLORATORY_SENSOR_TASK_ONLY_NOT_ADMITTED_FOR_CORE_QUALITY_OR_M2",
+  "source": {
+    "name": "EduGage",
+    "publisher": "Georgia Institute of Technology / RMIT University",
+    "project_url": "https://zikangleng.github.io/edugage/",
+    "figshare_article_id": 32145994,
+    "doi": "10.6084/m9.figshare.32145994",
+    "version": 9,
+    "published": "2026-10-13T20:26:23Z",
+    "version_api_url": "https://api.figshare.com/v2/articles/32145994/versions/9",
+    "version_api_response_sha256_utf8": "E2BD4460CC9D55B7DB41CBD14D84E89C4D8E6E6D9B9D163E746682EA89F2DE9E",
+    "api_declared_bytes": 3278332198,
+    "api_declared_files": 194,
+    "rendered_publisher_license": "CC BY 4.0",
+    "api_license_id": null,
+    "license_metadata_note": "Rendered official Figshare page and publisher README state CC BY 4.0; version API license_id is null.",
+    "code_repository_revision": "73f9f44d948bd4849bb873508bab0d7d49654ded",
+    "code_license_file_present_at_revision": false
+  },
+  "task": {
+    "target": "ordinal participant self-report, 1-5, attention-difficulty during previous lecture minute",
+    "input_window_seconds": 44,
+    "labels": 699,
+    "external_distraction_x_excluded": true,
+    "label_limitations": [
+      "subjective self-report, not objective attention or learning outcome",
+      "scale use varies by participant",
+      "repeated windows are clustered within participants"
+    ],
+    "sensor_streams": ["EEG", "PPG", "IMU", "ECG", "EDA", "heart rate", "eye gaze", "temperature"],
+    "participant_video_input_in_release": false,
+    "external_lecture_video_stimuli": 8,
+    "external_video_source": "MIT Open Learning; separate rights and split audit required"
+  },
+  "groups_and_split": {
+    "independent_participants": 16,
+    "sessions_per_participant": 1,
+    "published_split": "participant-disjoint fixed 4-fold cross-validation",
+    "held_out_participants_per_fold": 4,
+    "quality_floor_examples": 1000,
+    "quality_floor_independent_groups": 200,
+    "example_floor_pass": false,
+    "independent_group_floor_pass": false,
+    "new_blind_audit_cohort_available": false
+  },
+  "selected_metadata_subset": {
+    "files_across_all_participants": 80,
+    "streams": ["engagement_log.csv", "ACC.csv", "GYRO.csv", "Polar_ECG.csv", "MARKERS.csv"],
+    "bytes": 652845710,
+    "gib": 0.608,
+    "metadata_only_estimate": true
+  },
+  "published_metrics_mean_sd": {
+    "sensor_free_peer_window_mean": {
+      "within_1_accuracy_pct": "53.47 ± 4.24",
+      "binary_accuracy_pct": "63.49 ± 8.01",
+      "binary_macro_f1_pct": "50.84 ± 5.31",
+      "mae": "1.05 ± 0.12"
+    },
+    "modality_aware_sensor_model": {
+      "within_1_accuracy_pct": "83.18 ± 6.78",
+      "binary_accuracy_pct": "70.96 ± 10.17",
+      "binary_macro_f1_pct": "62.90 ± 8.84",
+      "mae": "0.80 ± 0.20"
+    },
+    "source": "publisher-reported, not independently reproduced"
+  },
+  "pretrained_sensor_encoder": {
+    "id": "moment-1-small-sensor",
+    "revision": "AutonLab/MOMENT-1-small@411e288267f82cce86296dbe4d6c8bc533cc162f",
+    "parameters": 35337408,
+    "checkpoint_bytes": 151615328,
+    "license_status": "ALLOW",
+    "task_quality_status": "unmeasured",
+    "pretraining_overlap_status": "UNKNOWN"
+  },
+  "decision": {
+    "core_path_a_admitted": false,
+    "m2_video_sensor_admitted": false,
+    "product_quality_use_admitted": false,
+    "possible_future_use": "small exploratory sensor-only ordinal Decision probe after storage and raw-label contract gates pass; not a blind or generalization claim"
+  },
+  "acquisition_and_execution": {
+    "api_metadata_only": true,
+    "raw_files_downloaded": false,
+    "labels_or_signals_opened": false,
+    "lecture_videos_downloaded": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "sealed_audit_accessed": false,
+    "c_free_gib_at_screen": 1.52,
+    "preserved_working_reserve_gib": 2.0
+  },
+  "report": "docs/pretrained_reuse/R2_EDUGAGE_SOURCE_TASK_SCREEN_20261207.md"
+}
