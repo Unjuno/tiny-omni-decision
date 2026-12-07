@@ -1,3 +1,17 @@
+**2026-12-08 R2 TreeSatAI TRAIN-only data screen:** The pinned Zenodo v1.0.1
+record declares CC BY 4.0. Its TRAIN filename list has 45,337 unique rows:
+7,223 from BI ground-inventory points and 38,114 from WEFL stand polygons.
+The BI source is the stronger label stratum, but 20 filename label tokens are
+imbalanced and unique patch IDs do not identify independent stands or spatial
+blocks. The 60 m patches and 20 m WEFL sample spacing can overlap. Small label
+and geometry ZIPs were downloaded, but only their member listings were
+inspected; their undivided payloads were not opened because TRAIN-only
+selection is not established. No images, publisher test list, or model were
+opened. Keep this as a promising sensor task, not admitted for fitting, pending
+TRAIN-only spatial grouping, target audit, and R1 checkpoint exposure review.
+See [screen](docs/pretrained_reuse/R2_TREESATAI_TRAIN_DATA_SCREEN_20261208.md)
+and [manifest](manifests/pretrained_reuse/treesatai-train-data-screen-20261208.json).
+
 **2026-12-07 R2 AVCaps TRAIN caption-collision audit:** Pinned TRAIN-only
 captions show multi-positive collisions: 108 human audio-visual captions
 annotate 252 distinct clips (15.17% of 1,661 TRAIN records); audio and visual

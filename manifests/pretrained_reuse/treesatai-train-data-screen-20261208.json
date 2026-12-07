@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "screen_id": "treesatai-train-data-screen-20261208",
+  "screen_date": "2026-12-08",
+  "source": {
+    "publisher": "TreeSatAI Benchmark Archive",
+    "doi": "10.5281/zenodo.6780578",
+    "record_revision": "6780578",
+    "version": "1.0.1",
+    "license": "CC-BY-4.0",
+    "zenodo_api": "https://zenodo.org/api/records/6780578",
+    "train_file_url": "https://zenodo.org/api/records/6780578/files/train_filenames.lst/content",
+    "train_list_bytes": 1661374,
+    "train_list_md5": "a1a0148e8120b0268f76d2e98a68436f",
+    "train_list_sha256": "6c4db86a1a30498b3f59681e1fdb2a2a5c0c57e974434ff8a1bc7010ef3d1501",
+    "metadata_archives": {
+      "labels.zip": {
+        "bytes": 581109,
+        "publisher_md5": "656f1b68ec9ab70afd02bb127b75bb24",
+        "sha256": "dd2619479be89381d1f34a78a6fb63ea7e8a20a8892b31eeba08b1c5c6eaea9b",
+        "member_listing_only": ["labels/TreeSatBA_v9_60m_multi_labels.json"],
+        "member_payload_extracted_or_read": false
+      },
+      "geojson.zip": {
+        "bytes": 8067442,
+        "publisher_md5": "aa749718f3cb76c1dfc9cddc2ed201db",
+        "sha256": "c73d6143a2e635fb673924aea7015260c8ee00c5864da7a5a6702392f5c5d4d9",
+        "member_listing_only": ["geojson/bb_200m.GeoJSON", "geojson/bb_60m.GeoJSON", "geojson/p.GeoJSON"],
+        "member_payload_extracted_or_read": false
+      }
+    }
+  },
+  "scope": {
+    "official_partition_read": "train_filenames.lst; labels/geometry ZIP central directories listed only",
+    "labels_archive_downloaded": true,
+    "labels_archive_member_payload_opened": false,
+    "geometry_archive_downloaded": true,
+    "geometry_archive_member_payload_opened": false,
+    "publisher_validation_or_test_list_opened": false,
+    "label_archive_opened": false,
+    "geometry_archive_opened": false,
+    "media_or_model_loaded": false,
+    "sealed_audit_opened": false,
+    "gpu_or_training_used": false
+  },
+  "train_file_list_audit": {
+    "records": 45337,
+    "unique_filenames": 45337,
+    "parse_failures": 0,
+    "BI_rows": 7223,
+    "WEFL_rows": 38114,
+    "unique_source_sample_ids": 45337,
+    "source_sample_id_reuse": 0,
+    "independent_spatial_or_stand_groups": "UNKNOWN_NOT_PRESENT_IN_FILENAME_LIST",
+    "BI_genus_rows": {
+      "Abies": 115,
+      "Acer": 289,
+      "Alnus": 111,
+      "Betula": 242,
+      "Fagus": 1522,
+      "Fraxinus": 233,
+      "Larix": 244,
+      "Picea": 954,
+      "Pinus": 2532,
+      "Populus": 19,
+      "Prunus": 16,
+      "Pseudotsuga": 335,
+      "Quercus": 587,
+      "Tilia": 24
+    },
+    "WEFL_cleared_rows": 3701
+  },
+  "disposition": "PROMISING_SENSOR_DATA_NOT_ADMITTED_FOR_PATH_A_FIT",
+  "required_next_gates": [
+    "TRAIN-only parent stand or spatial group key",
+    "TRAIN-only target semantics and multi-label uncertainty audit",
+    "class support by independent spatial group for BI and WEFL separately",
+    "project train/calibration/development split from official TRAIN only",
+    "R1 checkpoint compatibility and pretraining-overlap review",
+    "frozen aerial-only, SAR-only, optical-only, and paired Decision controls"
+  ],
+  "report": "docs/pretrained_reuse/R2_TREESATAI_TRAIN_DATA_SCREEN_20261208.md",
+  "external_artifacts": {
+    "directory": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\treesatai-train-metadata-screen-20261208-attempt-01",
+    "aggregate_file": "aggregate-v2.json",
+    "aggregate_sha256": "025474dae34ef1b4e0775fad3f7a3969d0a4d3560574c513e1b892f99b5d8e7b"
+  }
+}
