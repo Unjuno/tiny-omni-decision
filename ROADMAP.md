@@ -1,3 +1,18 @@
+**2026-12-07 R2 CATER source/task screen:** Pinned `rohitgirdhar/CATER`
+revision `13a19643f1a2fb24e931df25abd74353e4f2fdcb` describes a synthetic,
+controllable video benchmark for compositional actions and long-term temporal
+reasoning; it provides train/validation lists and three task families. Its
+README states Apache-2.0 for CATER, but this metadata-only screen did not
+inspect the pre-generated bundle, verify archive hashes, reconcile duplicated
+scene IDs across four variants/camera-motion versions, or validate a
+supplied-option Decision adaptation. Synthetic labels may be precise, but
+these rendered scenes cannot substantiate real-world video quality or
+multimodal fusion. No files/media/labels were downloaded, opened, or used for
+fit. Keep it as a possible temporal architecture stress test only; admission
+requires pinned archive/asset provenance, license-scope check, ID-level split
+deduplication, and a fixed choice contract. See the [source/task screen](docs/pretrained_reuse/R2_CATER_SOURCE_TASK_SCREEN_20261207.md)
+and [manifest](manifests/pretrained_reuse/cater-source-task-screen-20261207.json).
+
 **2026-12-07 R2 CLEVRER exposure inventory expansion:** A reproducible,
 identity-only scan of 1,785 metadata text files (569,635,117 bytes) under the
 safe-path CLEVRER artifact directories parsed 231,346 JSONL rows and found the

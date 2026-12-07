@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "screen_id": "cater-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "REVIEW_NOT_ADMITTED_FOR_PATH_A_FIT",
+  "source": {
+    "name": "CATER: Compositional Actions and Temporal Reasoning",
+    "repository": "https://github.com/rohitgirdhar/CATER",
+    "source_revision": "13a19643f1a2fb24e931df25abd74353e4f2fdcb",
+    "revision_method": "git ls-remote HEAD",
+    "readme_url": "https://github.com/rohitgirdhar/CATER/blob/13a19643f1a2fb24e931df25abd74353e4f2fdcb/README.md",
+    "generation_readme_url": "https://github.com/rohitgirdhar/CATER/blob/13a19643f1a2fb24e931df25abd74353e4f2fdcb/generate/README.md",
+    "project_page": "https://rohitgirdhar.github.io/CATER/",
+    "paper": "https://arxiv.org/abs/1910.04744",
+    "project_license_claim": "Apache-2.0",
+    "pre_generated_archive_license_scope_verified": false,
+    "underlying_generator_license": "BSD-3-Clause software license for CLEVR generator",
+    "related_CLEVR_data_license": "CC BY 4.0 per official CLEVR project page"
+  },
+  "task": {
+    "modality": ["video"],
+    "domain": "synthetic rendered 3D scenes",
+    "intended_role": "controlled temporal reasoning architecture diagnostic",
+    "task_families": [
+      "atomic action presence",
+      "compositional action order",
+      "spatiotemporal localization"
+    ],
+    "published_format": "video_id and class(es) classification lists",
+    "supplied_option_decision_contract_verified": false,
+    "audio_or_sensor_stream": false,
+    "label_source": "programmatically generated task labels; exact label-generation parity not audited",
+    "publisher_splits_described": ["train", "validation", "train_subsetT", "train_subsetV"]
+  },
+  "data_quality": {
+    "temporal_reasoning_relevance": "high for controlled synthetic diagnostic",
+    "real_world_validity": "not established; synthetic scene domain",
+    "unique_scene_count": null,
+    "class_counts": null,
+    "archive_sizes_and_hashes": null,
+    "cross_variant_scene_overlap_checked": false,
+    "train_validation_group_overlap_checked": false,
+    "project_artifact_exposure": "not reconciled in this screen; prior or indirect exposure remains unknown",
+    "independent_human_groups": "not applicable to generated scenes; unique rendered-scene independence remains unverified"
+  },
+  "acquisition_and_execution": {
+    "metadata_only": true,
+    "archive_downloaded": false,
+    "media_or_labels_opened": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "sealed_audit_accessed": false,
+    "local_c_free_gib_approx": 1.5,
+    "gpu_status": "RTX 3080 occupied by a separate process at check"
+  },
+  "decision": {
+    "admitted_for_fit": false,
+    "possible_future_use": "synthetic temporal-reasoning stress test after exact archive and asset license verification, overlap audit, and fixed supplied-option task mapping",
+    "not_sufficient_for": [
+      "real-world video quality claim",
+      "audio/video complementarity claim",
+      "sensor/video fusion claim",
+      "general multimodal Decision quality claim"
+    ]
+  },
+  "report": "docs/pretrained_reuse/R2_CATER_SOURCE_TASK_SCREEN_20261207.md"
+}
