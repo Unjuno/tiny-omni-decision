@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "avcaps-flickr-rights-pilot-20261208",
+  "status": "MIXED_ITEM_LICENSES_SOURCE_NOT_ADMITTED",
+  "audit_date": "2026-12-08",
+  "scope": "Bounded metadata-only public Flickr page pilot for preregistered IDs from AVCaps TRAIN. No media, thumbnails, captions, validation/test, model, GPU, or sealed audit.",
+  "source": {
+    "dataset_record": "https://doi.org/10.5281/zenodo.14536325",
+    "dataset_revision": "Zenodo v1",
+    "train_annotation_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/avcaps-train-label-preflight-20261207-attempt-01/train_captions.json",
+    "train_annotation_sha256": "583ceb03a913d53e9483fcd1912783b5fa004fbeff35ec093a5190b2c2ac16ba",
+    "train_numeric_ids": 1661
+  },
+  "method": {
+    "sample_n": 20,
+    "selection": "Sort unique TRAIN numeric IDs by SHA256(UTF8('avcaps-flickr-rights-pilot-v1' + NUL + id)); select first 20 before any source-page requests.",
+    "ordered_sample_id_list_sha256": "d716606e98ef074c0c298ad794e9a1dccb4a192992412a661f76ec6428481862",
+    "request_pattern": "https://www.flickr.com/photo.gne?id={numeric_id}",
+    "extracted_fields": ["HTTP status", "canonical Flickr item ID", "item license URL", "SHA256 of owner ID"],
+    "unresolved_rule": "No matching canonical item ID or no explicit license URL is unresolved, regardless of HTTP 200.",
+    "media_requested": false,
+    "flickr_api_used": false,
+    "webscope_terms_accepted": false,
+    "captions_read": false,
+    "validation_test_or_sealed_audit_read": false,
+    "gpu_or_training_used": false
+  },
+  "sample": [
+    {"id":"8329319376","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by/2.0","owner_id_sha256":"99e55e00aea1238dc96acdb5818390efa18310d6f4833039749130caaf8311d8"},
+    {"id":"3731607668","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-nc/2.0","owner_id_sha256":"b4757f4b8b3fad7b42d5badccbe6f13684799550f05890a1024c7806e489cb61"},
+    {"id":"2840528985","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-nd/2.0","owner_id_sha256":"05023e384bd0e47646b528372cf6f0145078531936a8e23d8d0f3881ed894d83"},
+    {"id":"6884969066","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by/2.0","owner_id_sha256":"579b2206d40a7cce1edcfa99f31602b20b0da7b4096151cffb1c390b01bc37d2"},
+    {"id":"8073050335","http_status":200,"canonical_id_match":false,"license":null,"owner_id_sha256":null,"unresolved":"generic page response"},
+    {"id":"4592593030","http_status":200,"canonical_id_match":false,"license":null,"owner_id_sha256":null,"unresolved":"generic page response"},
+    {"id":"6091405815","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-nc/2.0","owner_id_sha256":"afa502b746391ccc3fa93216db1cd13606cd148d12bdd7b0265903c46d38f4ce"},
+    {"id":"12513787185","http_status":200,"canonical_id_match":false,"license":null,"owner_id_sha256":null,"unresolved":"generic page response"},
+    {"id":"4288132056","http_status":200,"canonical_id_match":false,"license":null,"owner_id_sha256":null,"unresolved":"generic page response"},
+    {"id":"14022514063","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by/2.0","owner_id_sha256":"57e3029f313bfc1ac92919470249add7d9b8673336adbf6ba495fffdb9da5710"},
+    {"id":"7887764754","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-nd/2.0","owner_id_sha256":"15938a6e70269435785f48745e5cddd49ea162598357ff113fbc73793ff38474"},
+    {"id":"6894565761","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-nc-nd/2.0","owner_id_sha256":"5c2269fa64c0f6004ea7564206ecf412a1e4d28bcdff998c41bc0e14f63b4a36"},
+    {"id":"9456384146","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-nd/2.0","owner_id_sha256":"d836ec7c61adca14dbc482d6451e7688df2292dce5950b1c4fac0e599068c869"},
+    {"id":"4760962392","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-nc-sa/2.0","owner_id_sha256":"b0227b9d3d9b08187284cf51f12e703eab27c97682297b2f473707fbf460b15e"},
+    {"id":"9344703427","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by/2.0","owner_id_sha256":"9642bf71909fab1341cb9dce6af7ef461888242c8fd10fba836c410b36ca4f48"},
+    {"id":"4116598037","http_status":200,"canonical_id_match":false,"license":null,"owner_id_sha256":null,"unresolved":"generic page response"},
+    {"id":"4015467653","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-sa/2.0","owner_id_sha256":"c34c4c98bf5791a265990cd8c2f3e8c713cb61057904cbb86baf63c997b96f76"},
+    {"id":"7995916217","http_status":200,"canonical_id_match":false,"license":null,"owner_id_sha256":null,"unresolved":"generic page response"},
+    {"id":"3457759630","http_status":200,"canonical_id_match":false,"license":null,"owner_id_sha256":null,"unresolved":"generic page response"},
+    {"id":"6134739139","http_status":200,"canonical_id_match":true,"license":"https://creativecommons.org/licenses/by-sa/2.0","owner_id_sha256":"44f4713e21310483634acb3d2d2df925a099d6e47367e4b43bd95d0d47ad4100"}
+  ],
+  "results": {
+    "pages_with_matching_item_id": 13,
+    "pages_unresolved_generic_response": 7,
+    "distinct_owner_id_hashes_among_resolved": 13,
+    "licenses": {
+      "cc_by_2_0": 4,
+      "cc_by_sa_2_0": 2,
+      "cc_by_nd_2_0": 3,
+      "cc_by_nc_2_0": 2,
+      "cc_by_nc_nd_2_0": 1,
+      "cc_by_nc_sa_2_0": 1,
+      "unresolved": 7
+    }
+  },
+  "limits": [
+    "A deterministic 20-ID pilot is not a census of all 1,661 TRAIN items.",
+    "A Flickr uploader's license declaration does not establish that the uploader owned all rights in the audiovisual recording.",
+    "This page-only audit did not inspect media content/type or prove the dataset asset exactly matches the Flickr item version.",
+    "Seven generic HTTP 200 pages were not treated as resolved sources.",
+    "No conclusion is made about training on CC BY-SA or CC BY-ND material; those variants require separate compatibility review."
+  ],
+  "disposition": "NOT_ADMITTED_FOR_MEDIA_ACQUISITION_OR_FIT",
+  "report": "docs/pretrained_reuse/R2_AVCAPS_FLICKR_RIGHTS_PILOT_20261208.md"
+}
