@@ -1,0 +1,31 @@
+{
+  "population": 1661,
+  "sample_size": 20,
+  "alpha": 0.05,
+  "assumption": "The fixed hash-selected sample is treated as exchangeable with a simple random sample without replacement; this is not a design-based interval.",
+  "results": {
+    "allowlisted_cc_by_only": {
+      "observed_in_sample": 4,
+      "one_sided_upper_95_population_count": 664,
+      "cdf_at_1000_eligible": 0.0002735339800521156
+    },
+    "by_or_by_sa_displayed_separately": {
+      "observed_in_sample": 6,
+      "one_sided_upper_95_population_count": 841,
+      "cdf_at_1000_eligible": 0.005862915179421821
+    },
+    "all_unresolved_assumed_allowlisted": {
+      "observed_in_sample": 11,
+      "one_sided_upper_95_population_count": 1229,
+      "cdf_at_1000_eligible": 0.39657944000261736
+    }
+  },
+  "limitations": [
+    "The sample was hash-selected, not drawn by a recorded random-number design.",
+    "The bound estimates page-route counts, not legal clearance or media rights.",
+    "The bound is for item counts, not independent uploader/source groups.",
+    "Unresolved rows are not rights evidence; that scenario is sensitivity only."
+  ],
+  "input_manifest": "manifests\\pretrained_reuse\\avcaps-flickr-rights-pilot-20261208.json",
+  "input_manifest_sha256": "e972dadf094d197bfefc1a91d42834979ffcb8951a12bc9f17dfa8ae96071351"
+}

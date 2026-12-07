@@ -1,3 +1,15 @@
+**2026-12-08 R2 AVCaps rights-route yield estimate:** An exact finite-
+population sensitivity calculation on the existing pre-query hash-selected
+20-ID TRAIN pilot gives a one-sided 95% upper count of 664/1,661 IDs displaying
+CC BY through the same public-page route (exchangeability assumed; not a
+design-based interval or legal clearance). Including CC BY-SA separately gives
+841; only by treating all seven unresolved pages as eligible does the bound
+reach 1,229. Do not extend the same page crawl or fit this source yet; first
+seek independent provenance for the seven ambiguous IDs and rights/group
+evidence. No new pages, captions, media, validation, model, GPU, or sealed audit
+were accessed. See [yield estimate](docs/pretrained_reuse/R2_AVCAPS_RIGHTS_YIELD_ESTIMATE_20261208.md)
+and [receipt](manifests/pretrained_reuse/avcaps-rights-yield-estimate-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 frozen Path A probe:** Reconciled the frozen
 five-task cohort against prior Path A data at scene-group and selected
 encoded-video-hash level: zero overlap across 695 prior vs 243 new scene
