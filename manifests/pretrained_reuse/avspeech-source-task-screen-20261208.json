@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "avspeech-source-task-screen-20261208",
+  "audit_date": "2026-12-08",
+  "status": "PROMISING_NARROW_AV_TEACHER_NOT_ADMITTED_FOR_DECISION",
+  "scope": "Official public page and paper only; no CSV, media, model, training, evaluation, or access request.",
+  "source": {
+    "name": "AVSpeech",
+    "official_page": "https://looking-to-listen.github.io/avspeech/download.html",
+    "paper": "https://arxiv.org/abs/1804.03619",
+    "paper_version": "arXiv v2",
+    "web_page_version": "unversioned; observed 2026-12-08",
+    "stated_release_license": "CC-BY-4.0",
+    "source_media_rights": "not independently established by the annotation-page statement"
+  },
+  "official_release_metadata": {
+    "train_videos_approx": 270000,
+    "test_videos_approx": 22000,
+    "train_csv_bytes_approx": 128000000,
+    "test_csv_bytes_approx": 9000000,
+    "fields": [
+      "youtube_id",
+      "segment_start",
+      "segment_end",
+      "target_face_center_x_at_segment_start",
+      "target_face_center_y_at_segment_start"
+    ],
+    "speaker_split": "publisher states train/test speakers are disjoint",
+    "video_files_in_release": false,
+    "uploader_disjointness": "unknown",
+    "csv_version_and_hash": "not published on inspected official page"
+  },
+  "task_fit": {
+    "original_task": "audio-visual speech separation conditioned on visible target speaker",
+    "both_modalities_task_rationale": "video identifies which visible speaker's signal to isolate from an audio mixture",
+    "native_supplied_option_decision": false,
+    "verified_negative_candidate_labels": false,
+    "direct_path_a_admission": false,
+    "potential_use": "narrow auxiliary teacher or controlled cross-modal speaker-cue stress test after rights/data gates"
+  },
+  "local_constraints": {
+    "C_free_gib_at_screen": 1.63,
+    "C_reserve_gib": 2.0,
+    "csv_downloaded": false,
+    "source_media_downloaded": false
+  },
+  "decision": {
+    "fit_allowed": false,
+    "evaluation_allowed": false,
+    "conditions": [
+      "item-level media rights and source identity resolved",
+      "source-group-disjoint split beyond speaker-only evidence",
+      "TRAIN annotation and face-point quality audit",
+      "human-verified positives and hard negatives for a frozen Decision contract",
+      "matched audio-only/video-only/paired controls",
+      "untouched independent audit and encoder overlap review",
+      "storage reserve restored before any acquisition"
+    ]
+  },
+  "report": "docs/pretrained_reuse/R2_AVSPEECH_SOURCE_TASK_SCREEN_20261208.md"
+}
