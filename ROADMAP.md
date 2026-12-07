@@ -18,6 +18,21 @@ quality. No payload or model was downloaded or run. Keep both as
 the [source/task screen](docs/pretrained_reuse/R2_OBJECTFOLDER_SOURCE_TASK_SCREEN_20261207.md)
 and [manifest](manifests/pretrained_reuse/objectfolder-source-screen-20261207.json).
 
+**2026-12-07 R2 ObjectFolder 2.0 data-quality follow-up:** A pinned official
+benchmark defines seven-class material choice from vision, impact audio,
+touch, or fusion, with a publisher-reported random object split and 96.60%
+FENet fusion Accuracy. Those are reference results, not this project's
+measurements. The split does not establish family/category independence, and
+the benchmark repository declares no code license; its linked Dropbox archive
+is not admitted. ObjectFolder 2.0 IDs 101–1000 map to 855 ABO and 45 Google
+Scanned Objects, with 855/855 ABO metadata joins. This is a promising narrow
+data lead, not training-ready: finish family/category and shortcut audits,
+preserve per-source license attribution, and budget the 3.10 GB/100-object
+shards plus extraction/rendering before a new grouped split and Path A fit.
+No payload, media, GPU, or training was used. See the updated
+[source/task audit](docs/pretrained_reuse/R2_OBJECTFOLDER_SOURCE_TASK_SCREEN_20261207.md)
+and [machine-readable gate](manifests/pretrained_reuse/objectfolder-source-screen-20261207.json).
+
 **2026-12-07 R2 shared-latent multi-output follow-up:** The existing frozen-
 feature RoboCasa probe already tests the proposed pattern: one video/state
 cross-attention + LSTM latent feeds separate future-subtask and future-gripper

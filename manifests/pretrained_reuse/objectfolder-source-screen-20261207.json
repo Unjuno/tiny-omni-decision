@@ -30,6 +30,29 @@
     "listed_mesh_sources": ["ABO", "3D Model Haven", "YCB", "Google Scanned Objects"],
     "data_character": "synthetic implicit multisensory representations"
   },
+  "objectfolder_2_task_followup": {
+    "benchmark_repository_revision": "e19af7d2a81d7830a01be63a01c99816dc237bec",
+    "benchmark_repository_license": "NONE_DECLARED",
+    "benchmark_data_archive_license": "UNKNOWN; linked through Dropbox, not admitted",
+    "task": "seven-class material classification from vision, impact audio, touch, or fusion",
+    "publisher_split": "random object-level 800/100/100; not reused",
+    "publisher_reference_fenet_accuracy_percent": {
+      "vision": 92.25,
+      "touch": 75.89,
+      "audio": 95.80,
+      "fusion": 96.60
+    },
+    "publisher_reference_only": true,
+    "objectfolder_2_ids_101_1000_source_counts": {
+      "ABO": 855,
+      "Google_Scanned_Objects": 45
+    },
+    "abo_source_metadata_join": "855/855 pairs matched",
+    "preliminary_family_grouping": "834 brand+model-number groups among 848 rows with model numbers; nine repeated groups cover 22 records; not a complete family audit",
+    "object_shard_101_200_compressed_bytes": 3099053334,
+    "payload_downloaded": false,
+    "admission": "CONDITIONAL_DATA_LEAD_NOT_ADMITTED_FOR_TRAINING"
+  },
   "local_resources_at_screen": {
     "C_free_bytes_approx": 1568620544,
     "D_free_bytes_approx": 43515994112
@@ -46,7 +69,11 @@
     "establish object-family groups and resulting independent group count",
     "resolve storage-feasible subset without silently changing task or split",
     "define a valid fixed task and matched unimodal/joint controls",
-    "for ObjectFolder 2.0, reconcile source mesh lineage and licenses per asset"
+    "for ObjectFolder 2.0, reconcile source mesh lineage and licenses per asset",
+    "review category/family groups and possible material-label shortcuts",
+    "define a fixed material-choice Decision contract and matched unimodal/fusion controls",
+    "establish a bounded archive, extraction, rendering, and feature-cache plan",
+    "implement independently; do not use the unlicensed publisher code or Dropbox benchmark archive"
   ],
   "report": "docs/pretrained_reuse/R2_OBJECTFOLDER_SOURCE_TASK_SCREEN_20261207.md"
 }
