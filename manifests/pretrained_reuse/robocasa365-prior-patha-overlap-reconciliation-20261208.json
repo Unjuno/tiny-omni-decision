@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-prior-patha-overlap-reconciliation-20261208",
+  "status": "PASS_SCENE_AND_MEDIA_IDENTITY_RECONCILIATION",
+  "prior": {
+    "dataset_revision": "e1e5355827e76b937255d252d053017e9a225bbd",
+    "scene_groups": 695,
+    "tasks": [
+      "CloseBlenderLid",
+      "LoadDishwasher",
+      "NavigateKitchen",
+      "StirVegetables"
+    ],
+    "split_sha256": "dc6b9ffbd8afd28e7a32e21e83292f45be878948a8d70cf187893ee8c27b347d",
+    "receipt_sha256": "0489a6765ad72110edb4678a8d5e7d9d1b1b59549814d6fe920f6cbb9cc19476"
+  },
+  "candidate": {
+    "dataset_revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "scene_groups": 243,
+    "episodes": 277,
+    "tasks": [
+      "ChooseRipeFruit",
+      "GetToastedBread",
+      "MultistepSteaming",
+      "PortionOnSize",
+      "SizeSorting"
+    ],
+    "split_sha256": "e058665a2f2065e82c48769d99cb5d7884ff4ba45fefcef86a6e7c6fac375722",
+    "receipt_sha256": "46ecba65c3e90d4b3d490e4f10e50d22ebefb135ff5b1d15513c9de14e17e3cc"
+  },
+  "overlap": {
+    "scene_group_count": 0,
+    "prior_candidate_video_sha256_count": 0,
+    "candidate_cross_task_video_sha256_count": 0,
+    "candidate_video_assets_by_task": {
+      "ChooseRipeFruit": 153,
+      "GetToastedBread": 189,
+      "MultistepSteaming": 174,
+      "PortionOnSize": 165,
+      "SizeSorting": 150
+    }
+  },
+  "reproduction": {
+    "script": "scripts/pretrained_reuse/reconcile_robocasa365_patha_overlap.py",
+    "external_result": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-five-task-union-20261208-attempt-06/patha-identity-reconciliation.json",
+    "external_result_sha256": "9af4f37ea5eb796698b7f40cbc4270804b25a8fdfc9ddf370adcaff777b70f05"
+  },
+  "limits": [
+    "Scene and exact encoded-video identity only; this does not establish independence from pretraining corpora or all historical experiments.",
+    "No held-out model scores or labels were used in this reconciliation.",
+    "The RoboCasa365 cohort contains no audio or supplied-option probability labels."
+  ]
+}

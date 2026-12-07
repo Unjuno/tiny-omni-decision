@@ -1,3 +1,15 @@
+**2026-12-08 R2 RoboCasa365 frozen Path A probe:** Reconciled the frozen
+five-task cohort against the prior four-task Path A source at both scene-group
+and selected encoded-video-hash level: zero overlap in 695 prior vs 243 new
+scene groups, and zero selected media-hash overlap. A CPU-only VideoPrism/state
+feature extraction is underway on the fixed 277-episode split; the registered
+readout comparison will test unimodal controls, fixed ensembling,
+cross-attention, and one shared-latent future-state auxiliary loss. This is a
+narrow simulated action-prediction probe with no audio or option-probability
+labels, not a four-modality quality result. See the
+[probe protocol](docs/pretrained_reuse/R2_ROBOCASA365_PATHA_ACTION_PROBE_20261208.md)
+and [identity manifest](manifests/pretrained_reuse/robocasa365-prior-patha-overlap-reconciliation-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 five-task scene split:** Aggregating pinned audits
 for four screened pretraining tasks plus the unfit GetToastedBread TRAIN
 archive yields 243 unique scene groups absent from the same 14 prior local
