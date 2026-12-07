@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "source_revision": "open-images-train-metadata-2018_04-plus-human-labels-v5",
+  "status": "candidate_for_rights_and_label_review_not_admitted_for_fitting",
+  "source_urls": {
+    "image_metadata": "https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv",
+    "human_verified_labels": "https://storage.googleapis.com/openimages/v5/train-annotations-human-imagelabels-boxable.csv",
+    "class_names": "https://storage.googleapis.com/openimages/v5/class-descriptions-boxable.csv",
+    "license_documentation": "https://github.com/openimages/dataset/blob/main/READMEV2.md"
+  },
+  "inputs": {
+    "train-image-metadata.csv": {
+      "bytes": 638407721,
+      "sha256": "05f3d68dbbb03728d1a37e51479f4f35c062b871e1a6cae8c4cefbe0e0c80ed0"
+    },
+    "train-human-verified-labels.csv": {
+      "bytes": 376764810,
+      "sha256": "f9bec2d40b4e12d67c9f726292b5db88285713267fc3dc6496ae72839b2fd9de"
+    },
+    "class-descriptions-boxable-v5.csv": {
+      "bytes": 12011,
+      "sha256": "2fa47fb1b87e71c90b9fbbee2dc1184eb8c59601bb811ea4424b200653cedff8e"
+    }
+  },
+  "aggregate": {
+    "path_outside_repository": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\open-images-data-first-screen-20261207-attempt-03\\aggregate-author-group-result.json",
+    "sha256": "e28a7844a57b9a329c4a0058b4c8245944403e9e1c8da55539a16e3283cdc80a"
+  },
+  "scope": {
+    "official_source_split": "train",
+    "publisher_validation_or_test_opened": false,
+    "project_sealed_audit_opened": false,
+    "image_pixels_downloaded_or_viewed": false,
+    "human_verification_labels_used_for_support": true,
+    "crowdsource_verification_labels_used_for_support": false,
+    "machine_labels_used_for_support": false,
+    "images_used_for_training": false
+  },
+  "findings": {
+    "train_metadata_images": 1743042,
+    "unique_original_md5_assets": 1743042,
+    "uploader_profile_groups": 77023,
+    "images_missing_uploader_profile": 0,
+    "human_verification_rows": 8659710,
+    "human_verified_positive_rows": 6448791,
+    "human_verified_negative_rows": 2210919,
+    "crowdsource_verification_rows_excluded": 337085,
+    "classes_with_at_least_200_uploader_groups_per_label_side": 437,
+    "image_metadata_declared_license_distribution": {
+      "cc_by_2.0": 1743042
+    },
+    "duplicate_or_conflicting_verified_image_class_rows": 0,
+    "conflicting_labels_for_exact_md5_assets": 0
+  },
+  "unresolved_gates": [
+    "The official dataset source disclaims per-image license warranties; verify rights and attribution on every selected image's original landing page before acquisition or fitting.",
+    "Official documentation says human verification may miss true labels; audit the quality of negative labels before using them as clean absence targets.",
+    "Uploader profile groups are content-source split groups, not independent annotation-rater identities.",
+    "Run perceptual near-duplicate checks only after media can lawfully be accessed."
+  ]
+}

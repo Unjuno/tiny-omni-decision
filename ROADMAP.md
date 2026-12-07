@@ -1,3 +1,12 @@
+**2026-12-07 R2 Open Images data-first screen:** TRAIN-only metadata exposes
+1.743M image records with 8.660M human-verification labels and 77,023 uploader
+profile groups; 437 classes retain at least 200 source groups per label side.
+This is promising volume, not admission: the publisher disclaims per-image
+license warranties and states human verification can miss true labels. No
+pixels were opened, and the source remains blocked from fitting pending
+per-image rights and negative-label quality checks. See the [source screen](docs/pretrained_reuse/R2_OPEN_IMAGES_TRAIN_LABEL_SOURCE_SCREEN_20261207.md)
+and [manifest](manifests/pretrained_reuse/open-images-train-label-source-screen-20261207.json).
+
 **2026-12-07 20:25 JST R0 live refresh:** The dedicated worktree is clean at
 `7d415818119bf8ee3d1d231d3b3af4c3718a4d5b`, matching its upstream branch.
 The RTX 3080 is occupied by the separate Orbitune run (PID 4528; 27% GPU
