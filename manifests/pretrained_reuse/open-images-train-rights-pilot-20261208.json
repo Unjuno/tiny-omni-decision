@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "audit_id": "open-images-train-rights-pilot-20261208",
+  "status": "rights_gate_open_not_admitted_for_fitting",
+  "source_branch_head_before_pilot": "e07291e65897762efabf52fb8264493615201587",
+  "source_urls": {
+    "train_metadata": "https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv?generation=1526567626302755",
+    "dataset_rights_statement": "https://github.com/openimages/dataset/blob/main/READMEV2.md",
+    "license_deed": "https://creativecommons.org/licenses/by/2.0/deed.en"
+  },
+  "input": {
+    "basename": "train-image-metadata.csv",
+    "bytes": 638407721,
+    "sha256": "05f3d68dbbb03728d1a37e51479f4f35c062b871e1a6cae8c4cefbe0e0c80ed0",
+    "gcs_generation": "1526567626302755",
+    "train_rows": 1743042,
+    "declared_cc_by_2_rows": 1743042,
+    "uploader_groups": 77023
+  },
+  "selection": {
+    "seed": 17,
+    "sample_size": 20,
+    "unique_uploader_groups": 20,
+    "rule": "Minimum SHA-256 rank of seed:ImageID per uploader, then take 20 lowest ranks; exact metadata license CC BY 2.0 only",
+    "sample_sha256": "6bd5cd1bca6bf6ed85facd2f73e1fb57b427fcffb80e2aa23ebe65114b769344"
+  },
+  "landing_page_results": {
+    "page_shows_cc_by_2": 15,
+    "unavailable_landing_page_http_404": 4,
+    "http_200_without_machine_readable_cc_license": 1,
+    "results_sha256": "eea85019c4775959864c91adc1286dc8429ef5f4a34d3791c38f53cf9df82588"
+  },
+  "artifacts": {
+    "local_directory": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\open-images-rights-pilot-20261208-attempt-01",
+    "retained_html_receipt": {
+      "file": "sample-01.html",
+      "bytes": 480212,
+      "sha256": "34f5f9f806691b268337260a91719a296c94cd9a419482c36b3fdb27872e2926"
+    }
+  },
+  "limitations": [
+    "20-row rights pilot is not a population-rate estimate",
+    "visible license link does not prove the uploader owns all rights",
+    "privacy, publicity, and moral rights were not reviewed",
+    "five of twenty pages did not expose a usable matching CC BY 2.0 link",
+    "no model, pixels, validation, test, or sealed-audit data used"
+  ],
+  "media_downloaded": false,
+  "gpu_used": false,
+  "model_loaded": false,
+  "fit_admitted": false
+}

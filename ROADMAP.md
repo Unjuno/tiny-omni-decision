@@ -1,3 +1,15 @@
+**2026-12-08 R2 Open Images per-item rights pilot:** A seed-17 deterministic
+sample of 20 TRAIN records from distinct uploader groups was selected from
+hash-pinned metadata. Fifteen Flickr pages exposed CC BY 2.0, four returned
+404, and one exposed no machine-readable CC license. This small sample is not
+a population estimate and a visible license does not prove uploader ownership
+or clear privacy/publicity rights. Open Images remains not admitted for
+fitting; every chosen asset would need item-level rights/attribution and
+group-disjoint split checks. Only metadata and landing-page HTML were fetched;
+no image media, labels, model, GPU, or evaluation data was used. See
+[rights pilot](docs/pretrained_reuse/R2_OPEN_IMAGES_TRAIN_RIGHTS_PILOT_20261208.md)
+and [manifest](manifests/pretrained_reuse/open-images-train-rights-pilot-20261208.json).
+
 **2026-12-08 R2 Open Images TRAIN negative-label consistency follow-up:** A
 hash-pinned CPU audit joined explicit in-house negative image/class labels to
 human-drawn or human-verified TRAIN boxes. It found 0 box overlaps among
