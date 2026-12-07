@@ -33,6 +33,21 @@ No payload, media, GPU, or training was used. See the updated
 [source/task audit](docs/pretrained_reuse/R2_OBJECTFOLDER_SOURCE_TASK_SCREEN_20261207.md)
 and [machine-readable gate](manifests/pretrained_reuse/objectfolder-source-screen-20261207.json).
 
+**2026-12-07 R2 ObjectFolder class/source audit:** Reparsed the pinned
+`objects.csv` as headerless records and verified its SHA-256. In IDs 101–1000,
+all 45 Polycarbonate objects are Google Scanned Objects; the 855 ABO objects
+have zero Polycarbonate and contain only nine Plastic objects. The 1,000-row
+metadata has just 20 Plastic and 38 Steel objects overall. This makes source,
+material, and class support unsuitable for a representative fusion-quality
+claim; the publisher's 96.60% aggregate is not adopted. This supersedes the
+earlier description of ObjectFolder 2.0 as a conditional quality-fit lead.
+Keep the dataset out of quality training unless a source-balanced,
+family/category-grouped cohort with adequate per-class support can be proven.
+The audit used the 67,378-byte metadata file in memory; no media or model
+payload was downloaded or opened, and no GPU or training was used. See the
+[data-quality audit](docs/pretrained_reuse/R2_OBJECTFOLDER_SOURCE_TASK_SCREEN_20261207.md)
+and [updated manifest](manifests/pretrained_reuse/objectfolder-source-screen-20261207.json).
+
 **2026-12-07 R2 shared-latent multi-output follow-up:** The existing frozen-
 feature RoboCasa probe already tests the proposed pattern: one video/state
 cross-attention + LSTM latent feeds separate future-subtask and future-gripper

@@ -47,11 +47,45 @@
       "ABO": 855,
       "Google_Scanned_Objects": 45
     },
+    "objectfolder_2_ids_101_1000_material_counts": {
+      "Wood": 601,
+      "Iron": 107,
+      "Ceramic": 93,
+      "Polycarbonate": 45,
+      "Glass": 24,
+      "Steel": 21,
+      "Plastic": 9
+    },
+    "objectfolder_2_ids_101_1000_material_by_source": {
+      "ABO": {
+        "Wood": 601,
+        "Iron": 107,
+        "Ceramic": 93,
+        "Glass": 24,
+        "Steel": 21,
+        "Plastic": 9,
+        "Polycarbonate": 0
+      },
+      "Google_Scanned_Objects": {
+        "Polycarbonate": 45,
+        "all_other_materials": 0
+      }
+    },
+    "objectfolder_2_ids_1_1000_material_counts": {
+      "Wood": 622,
+      "Iron": 113,
+      "Ceramic": 112,
+      "Polycarbonate": 69,
+      "Steel": 38,
+      "Glass": 26,
+      "Plastic": 20
+    },
+    "source_material_confounding": "All 45 Polycarbonate objects in clean IDs 101-1000 are GSO; all nine Plastic objects are ABO.",
     "abo_source_metadata_join": "855/855 pairs matched",
     "preliminary_family_grouping": "834 brand+model-number groups among 848 rows with model numbers; nine repeated groups cover 22 records; not a complete family audit",
     "object_shard_101_200_compressed_bytes": 3099053334,
     "payload_downloaded": false,
-    "admission": "CONDITIONAL_DATA_LEAD_NOT_ADMITTED_FOR_TRAINING"
+    "admission": "NOT_ADMITTED_FOR_REPRESENTATIVE_FUSION_QUALITY_FIT_SOURCE_MATERIAL_CONFOUNDING"
   },
   "local_resources_at_screen": {
     "C_free_bytes_approx": 1568620544,

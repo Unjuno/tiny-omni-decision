@@ -91,13 +91,23 @@ The audit of the official pinned `objects.csv`
 (`3c6cd8930b2dcbadb6d94dadf2745c956bdcd236`; SHA-256
 `5565b7e8f739194616d5f276e49b6e3bbf34f447f2a07b79ad02b1c23d8b1557`)
 found that IDs 101–1000 comprise 855 ABO objects and 45 Google Scanned
-Objects. The first 100 are reused from ObjectFolder 1.0 and have different,
+Objects. Their material counts are Wood 601, Iron 107, Ceramic 93,
+Polycarbonate 45, Glass 24, Steel 21, and Plastic 9. The 45 Polycarbonate
+objects are all Google Scanned Objects; the 855 ABO objects contain no
+Polycarbonate examples. All nine Plastic objects are ABO. Thus source
+collection and material are strongly confounded in this clean 900-object
+subset. A model could exploit source/rendering differences, and there is no
+cross-source Polycarbonate support with which to test source-invariant
+generalization. The first 100 are reused from ObjectFolder 1.0 and have different,
 not-yet-reconciled mesh lineage, so they should be excluded from an initial
 clean cohort. The 855 ABO source item/marketplace pairs joined to the official
 ABO listings metadata with no misses. A first-pass brand/model-number grouping
 found 834 groups among 848 objects with model numbers, including nine repeated
 groups covering 22 records. This is not a complete product-family mapping;
 category, name, dimensions, and visual duplicates still need group review.
+Across the full 1,000-object metadata, material counts are Wood 622, Iron 113,
+Ceramic 112, Polycarbonate 69, Steel 38, Glass 26, and Plastic 20. The rare
+the smallest classes have only 20–38 objects before family clustering.
 
 Rights and usable-data constraints remain separate gates. The ObjectFolder
 2.0 page declares CC BY 4.0 and calls out upstream mesh terms; the audited ABO
@@ -115,22 +125,24 @@ payload, benchmark archive, media, or weights were downloaded or opened. A
 full extraction/render/cache budget and family/category-grouped split are not
 yet verified. Therefore ObjectFolder 2.0 is a **conditional data lead for a
 narrow material/sensor decision task**, but is still **not admitted for
-training**. It can test image/audio/tactile evidence and fusion; it cannot by
-itself establish video quality, real-sensor robustness, or broad Omni Decision
-performance.
+training for a quality claim**. It can still support a deliberately limited
+implementation smoke after rights and storage gates, but its present class
+imbalance, source/material confounding, and incomplete family audit make it
+unsuitable for a representative fusion-quality result. It cannot establish
+video quality, real-sensor robustness, or broad Omni Decision performance.
 
 ## Decision and next gate
 
 Do not download, fit, or claim R2 quality from ObjectFolder-Real. The
 data shape supports the user's separate-output-loss hypothesis, but current
 rights, group count, storage, and task-contract evidence do not justify a fit.
-The next gate for ObjectFolder 2.0 is to finish family/category group review,
-verify exact source terms and a bounded acquisition/render plan, and define a
-fixed material-choice task with matched image-only, audio-only, touch-only,
-and joint conditions. Split by source asset and reviewed family/category
-groups before feature extraction. Do not use the publisher's exposed split or
-reuse its results for model selection. Do not treat 1,000 synthetic object
-IDs as 1,000 independent real-world objects.
+Do not fit or promote a material-fusion model from this candidate as a quality
+result. Reconsider only if an adequately sized, source-balanced, family- and
+category-grouped cohort can be assembled under verified per-asset terms. Any
+future diagnostic must report per-material and per-source results and compare
+matched image-only, audio-only, touch-only, and joint conditions. Do not use
+the publisher's exposed split or reuse its results for model selection. Do not
+treat 1,000 synthetic object IDs as 1,000 independent real-world objects.
 
 This follow-up changes only this report, its source-screen manifest, and the
 Roadmap entry. No existing dataset, run, checkpoint, model artifact, legacy
