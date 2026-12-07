@@ -64,12 +64,21 @@
       "sha256": "fb0e382700d32c0d9adc0c6815292215a36bcf912f2657048862c91e3bd2b317",
       "fetched_for_hash_only": true,
       "rows_parsed": false
+    },
+    "train_response_audit": {
+      "path": "finishedResponses.csv",
+      "size_bytes": 22128564,
+      "git_blob_sha1": "aa3f2d9cd65eeccd65c3ea643bed42e0d41c3d29",
+      "in_memory_only": true,
+      "train_rows_aggregated": 154439,
+      "nontrain_label_values_used_by_aggregation": false,
+      "report_manifest": "manifests/pretrained_reuse/crema-d-train-label-audit-20261207.json"
     }
   },
   "quality_evidence": {
     "perceived_label_schema_reconciled": false,
-    "label_schema_mismatch": "Paper says five target emotions plus No Emotion; README and pinned tabulation code call response code N Neutral.",
-    "provisional_perceived_code_map": "Treat N as no_emotion, not actor-intended NEU; confirm from TRAIN response records before constructing labels.",
+    "perceived_label_semantic_map": "Provisional only: five expressed emotions plus no_emotion; response code N is mapped to no_emotion per the paper, distinct from actor-intended filename code NEU.",
+    "source_naming_mismatch": "README and pinned tabulation code call response code N Neutral; preserve this upstream mismatch in derived artifacts.",
     "krippendorff_alpha_all_emotion_labels": 0.42,
     "krippendorff_alpha_at_least_80_percent_agreement": 0.79,
     "mean_rater_reference_correlation_audio_only": 0.62,
@@ -84,14 +93,17 @@
     "media_inventory_reconciled": false,
     "local_storage_reserve_satisfied": false,
     "media_downloaded": false,
-    "split_labels_opened": false,
+    "split_labels_opened": true,
+    "train_only_response_labels_audited": true,
+    "validation_or_evaluation_label_values_accessed": false,
+    "sealed_audit_accessed": false,
     "model_or_gpu_used": false,
     "training_or_evaluation_performed": false
   },
   "limits": [
     "Only 91 independent actor groups limit person-held-out uncertainty.",
     "This is an acted English speech emotion-perception task, not general emotion understanding.",
-    "Perceived-label semantics conflict between the paper and README; do not train until reconciled on train-only rows.",
+    "The source tabulation names response code N Neutral although the paper's response options imply no_emotion; retain the mismatch and verify the exact paper/schema mapping before fitting.",
     "TFDS supplies audio only; an audiovisual split must be separately verified by actor.",
     "ODbL/DbCL model artifact implications are unresolved."
   ]

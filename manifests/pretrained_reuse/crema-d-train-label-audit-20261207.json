@@ -1,0 +1,115 @@
+{
+  "preflight": {
+    "actor_split": {
+      "algorithm": "SHA256('crema-d-av-actor-split-v1|seed17|' + actor_id), 64/9/18 actors",
+      "evaluation_is_sealed": false,
+      "splits": {
+        "evaluation": {
+          "actor_id_sha256": "0cad519decaabf2b3437e32ab21499f6ff49f8a0f5ced73e2dce75187d9c5ced",
+          "actors": 18,
+          "clip_stem_sha256": "924cb1a5d3161ef2d033b0eca83acc44e75b07d6537d2852cef9cd220e9250ef",
+          "clips": 1470
+        },
+        "train": {
+          "actor_id_sha256": "afa23991930caa197bdf2470b90e850e87cc485a16b896440d1a1df9ce65d515",
+          "actors": 64,
+          "clip_stem_sha256": "dece3152f6a241e26b86995e8eff9328f4d943d435013d85e8a8c4d4158f8de9",
+          "clips": 5235
+        },
+        "validation": {
+          "actor_id_sha256": "9f9a202a3431c6fa897014bbc773be06e3fe737fef67fe19d81b5c45791f6377",
+          "actors": 9,
+          "clip_stem_sha256": "659d9c517ad3e557f07585bff9c69538f8394e5075e1faf6576a3ff394cc3c84",
+          "clips": 737
+        }
+      }
+    },
+    "git_tree_sha": "7b9c2b0c33f2fd9f8077d0d32b8616ec81422965",
+    "paired_media_inventory": {
+      "actor_groups": 91,
+      "audio_wav": 7442,
+      "matched_stems": 7442,
+      "unmatched_stems": 0,
+      "video_flash": 7442
+    },
+    "source_revision": "1658cd342dff90010aa843eaeebd53610a08b1dc"
+  },
+  "response_source": {
+    "git_blob_sha1": "aa3f2d9cd65eeccd65c3ea643bed42e0d41c3d29",
+    "path": "finishedResponses.csv",
+    "persisted_locally": false,
+    "size_bytes": 22128564
+  },
+  "train_only_label_audit": {
+    "label_code_counts_by_query_type": {
+      "1": {
+        "A": 7419,
+        "D": 6733,
+        "F": 6532,
+        "H": 3377,
+        "N": 22140,
+        "S": 5232
+      },
+      "2": {
+        "A": 7273,
+        "D": 8692,
+        "F": 6605,
+        "H": 8737,
+        "N": 13458,
+        "S": 6691
+      },
+      "3": {
+        "A": 7409,
+        "D": 8572,
+        "F": 8738,
+        "H": 7997,
+        "N": 13343,
+        "S": 5491
+      }
+    },
+    "nontrain_rows_skipped_before_label_access": 65249,
+    "per_clip_rater_support_and_disagreement": {
+      "1": {
+        "clips_with_at_least_8_ratings": 5213,
+        "clips_with_votes": 5235,
+        "mean_majority_vote_share": 0.6235486602965116,
+        "mean_vote_entropy_bits": 1.2495267391016085,
+        "ratings_per_clip_max": 12,
+        "ratings_per_clip_median_upper": 10,
+        "ratings_per_clip_min": 6
+      },
+      "2": {
+        "clips_with_at_least_8_ratings": 5213,
+        "clips_with_votes": 5235,
+        "mean_majority_vote_share": 0.6942362429038694,
+        "mean_vote_entropy_bits": 1.0349123255675396,
+        "ratings_per_clip_max": 12,
+        "ratings_per_clip_median_upper": 10,
+        "ratings_per_clip_min": 6
+      },
+      "3": {
+        "clips_with_at_least_8_ratings": 5216,
+        "clips_with_votes": 5235,
+        "mean_majority_vote_share": 0.7200899774108963,
+        "mean_vote_entropy_bits": 0.9481016989825538,
+        "ratings_per_clip_max": 12,
+        "ratings_per_clip_median_upper": 10,
+        "ratings_per_clip_min": 6
+      }
+    },
+    "query_type_meaning": {
+      "1": "voice_only",
+      "2": "face_only",
+      "3": "audio_visual"
+    },
+    "rows_seen_for_group_filter": 219688,
+    "rows_without_actor_id_skipped": 0,
+    "scope": {
+      "nontrain_label_values_used_by_aggregation": false,
+      "raw_response_text_or_clip_ids_emitted": false,
+      "train_actor_groups_only": true
+    },
+    "train_actor_groups_with_responses": 64,
+    "train_response_rows": 154439
+  }
+}

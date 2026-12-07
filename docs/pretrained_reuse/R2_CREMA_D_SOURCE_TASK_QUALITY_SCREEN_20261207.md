@@ -15,10 +15,14 @@ use implications of the upstream data terms need a specific review before
 training or distributing a model.
 
 The official aggregate-vote CSV was fetched into process memory to compute a
-SHA-256, but its rows were not parsed and no split-specific labels were read.
-No video/audio media, model, hidden evaluation labels, or sealed audit was
-accessed. No dataset file was persisted locally. No training or GPU work was
-performed.
+SHA-256, but its rows were not parsed. A separate audit downloaded the pinned
+22,128,564-byte `finishedResponses.csv` into process memory, verified its Git
+blob SHA-1, and aggregated perceived labels only after filtering to the 64
+predeclared TRAIN actors. The held-out rows were present in the source bytes,
+but their label fields were not accessed by the aggregation logic and no
+validation/evaluation label summary was produced. No media, model, hidden
+evaluation labels, or sealed audit was accessed. No dataset file was persisted
+locally. No training or GPU work was performed.
 
 ## Pinned release and provenance
 
@@ -80,13 +84,27 @@ separated, no final newline) are:
 
 This is a preflight split, not an untouched sealed audit: the public paper and
 filename conventions are already known. Keep the evaluation labels and media
-out of iterative development if this task is admitted. The CSV label schema
-still needs a train-only audit before defining the output classes. In
-particular, the paper says raters could choose one of five expressed emotions
-or “No Emotion”; do not equate that perception label with the actor's intended
-`NEU` filename code without verifying the vote-table mapping. The paper also
-reports three intensity levels only for one sentence; intensity should not be
-promoted to a general target based on this data.
+out of iterative development if this task is admitted. The TRAIN-only vote
+schema audit found six response codes in all three query modes; `N` is the
+largest category in TRAIN. The paper says raters choose five expressed
+emotions or “No Emotion”, while the pinned tabulator names `N` “Neutral”. We
+therefore provisionally interpret `N` as `no_emotion`, never as the actor's
+intended `NEU`; the source-level naming mismatch remains documented. The
+train-only audit verifies the code values and their support, but cannot by
+itself resolve the semantics; retain this provisional mapping until the
+dataset's original response form/codebook is checked. The paper also reports
+three intensity levels only for one sentence; intensity should not be promoted
+to a general target based on this data.
+
+The pinned TRAIN response audit covered 154,439 ratings from all 64 TRAIN
+actors. Each of the 5,235 train clips had ratings in voice-only, face-only,
+and AV modes. Per clip/mode, support ranged from 6–12 votes (upper median 10);
+5,213 voice clips, 5,213 face clips, and 5,216 AV clips had at least 8 votes.
+Mean per-clip majority-vote share was 0.624 for voice, 0.694 for face, and
+0.720 for AV; mean vote entropy was 1.250, 1.035, and 0.948 bits respectively.
+These are descriptive TRAIN-label statistics, not model scores or a reason to
+drop ambiguous clips. Exact class counts and hashes are in the
+[train-label audit manifest](../../manifests/pretrained_reuse/crema-d-train-label-audit-20261207.json).
 
 ## Task and label quality
 
@@ -97,10 +115,12 @@ raters selected one of five target emotions or “No Emotion,” while the pinne
 README and vote-tabulation code label the six response codes `A,D,F,H,N,S` as
 anger, disgust, fear, happy, neutral, and sad. The paper's definition implies
 that `N` is “No Emotion”; the tabulation's “Neutral” naming appears to be a
-semantic labeling error. Treat `N` as `no_emotion` provisionally, distinct
-from actor-intended `NEU`, and confirm the code values from TRAIN responses
-before building targets. The candidate output is five perceived emotions plus
-`no_emotion`, not a neutral-expression classifier. A total of 2,443 crowd
+semantic labeling error. The TRAIN-only audit confirms that all six codes
+occur in every query mode, and supports provisionally treating `N` as
+`no_emotion`, distinct from actor-intended `NEU`. The original response form
+or codebook still needs checking before target construction. The candidate
+output is five perceived emotions plus `no_emotion`, not a neutral-expression
+classifier. A total of 2,443 crowd
 raters each judged 90 clips: 30
 voice-only, 30 face-only, and 30 audiovisual. The repository says 95% of clips
 have more than seven ratings. It records ratings separately by presentation
@@ -108,8 +128,8 @@ mode and provides aggregated vote counts and response-level data.
 
 The candidate target contract is to predict the **crowd-perceived emotion
 distribution** for an acted clip, using five expressed-emotion classes plus a
-`no_emotion` option if the train-only code check confirms the paper's schema.
-It does not
+`no_emotion` option if the original response form/codebook confirms the paper's
+schema. It does not
 establish the actor's actual internal emotional state. A valid
 multitask design could use modality-specific vote distributions as separate
 loss targets, while a matched fusion comparison predicts the AV-vote
@@ -145,9 +165,9 @@ and describe results as a narrow acted-speech task.
 2. Ensure at least the preserved local storage reserve after staging the
    minimum matched audio/video subset; avoid a full multi-format 7.55 GB clone
    if a hash-pinned official AV subset can be justified.
-3. Reconcile the perceived `N` response code against the train-only raw
-   response records and preserve the paper's “No Emotion” meaning; do not map
-   it to actor-intended `NEU`.
+3. Preserve the train-only audit's provisional map `N=no_emotion`, never
+   actor-intended `NEU`; retain the source naming mismatch in any derived
+   labels and evaluation report.
 4. Build a metadata-only actor/clip inventory and hash a deterministic
    actor-disjoint train/validation/evaluation split before opening evaluation
    votes. Reconcile the 7,442 publisher count with the TFDS builder's four
