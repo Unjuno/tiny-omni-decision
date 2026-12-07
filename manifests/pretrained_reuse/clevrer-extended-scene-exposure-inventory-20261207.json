@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "inventory_id": "clevrer-extended-scene-exposure-inventory-20261207",
+  "source_revision": "MIT-IBM/CLEVRER@98b842082ba4f7c18b6b9e3f39145871782a65ef",
+  "scope": {
+    "artifact_root": "C:\\CodexArtifacts\\pretrained-reuse-r2",
+    "directory_name_filter": "top-level directory name contains clevrer",
+    "file_extensions": [".jsonl", ".json", ".csv", ".tsv", ".txt"],
+    "excluded_top_level_receipt_prefix": "clevrer-train-exposure-inventory-",
+    "excluded_path_component_tokens": ["test", "sealed", "audit", "holdout", "eval", "evaluation"],
+    "validation_paths_included_as_prior_exposure": true,
+    "media_opened": false,
+    "label_metrics_computed": false,
+    "test_sealed_audit_holdout_evaluation_paths_opened": false
+  },
+  "result": {
+    "metadata_file_count": 1785,
+    "metadata_bytes_read": 569635117,
+    "jsonl_rows_parsed": 231346,
+    "malformed_jsonl_lines": 0,
+    "unique_train_scene_ids_seen": 7163,
+    "new_scene_ids_vs_2026_11_04_count": 0,
+    "baseline_scene_ids_missing_count": 0,
+    "remaining_count_upper_bound": 2837,
+    "all_seen_scene_ids_present_in_2026_11_04_inventory": true
+  },
+  "baseline_summary_sha256": "13434a06917f52a3d118e8d84c1cc7d627d51ded6362fcbc0d4a35382d35d575",
+  "external_summary": {
+    "path": "C:\\CodexArtifacts\\pretrained-reuse-r2\\clevrer-train-exposure-inventory-20261207-attempt-03\\summary.json",
+    "sha256": "538e87abdfb2410f7b0060fd58a657854bf5e4eb63e796a44857a731934a85b0",
+    "metadata_inventory_sha256": "0791ce22f4d8b3d3c7ea39fcfa9640340e87b0e24ee88280157ae0e79c39244d"
+  },
+  "reproduction_script_sha256": "2b81deee66e8db92c5421ef2cd7356d532b5468496a04a5cc62b445c0a564c81",
+  "superseded_attempts": {
+    "attempt_01": "Preserved, but its source scan included the baseline summary itself; superseded by corrected final run.",
+    "attempt_02": "Preserved, but prior inventory receipt directories were included; excluded from final evidence."
+  },
+  "interpretation": "The unseen count is an upper bound, not verified unused data or a fresh audit pool.",
+  "report": "docs/pretrained_reuse/R2_CLEVRER_EXTENDED_SCENE_EXPOSURE_INVENTORY_20261207.md"
+}

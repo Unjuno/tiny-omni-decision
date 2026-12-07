@@ -1,3 +1,17 @@
+**2026-12-07 R2 CLEVRER exposure inventory expansion:** A reproducible,
+identity-only scan of 1,785 metadata text files (569,635,117 bytes) under the
+safe-path CLEVRER artifact directories parsed 231,346 JSONL rows and found the
+same 7,163 scene IDs as the prior inventory, with zero additional or missing
+IDs. Inventory receipts were excluded from the source scan; attempts 01/02 are
+preserved but superseded due self-inclusion risk. The remaining 2,837 are still
+only an upper bound, not proven unused data; source history outside this
+artifact tree remains unaccounted for. No media, test, sealed, audit, holdout,
+or evaluation paths were opened. Keep CLEVRER closed to new fitting until full
+receipt reconciliation establishes an independent pool.
+See the [expanded inventory](docs/pretrained_reuse/R2_CLEVRER_EXTENDED_SCENE_EXPOSURE_INVENTORY_20261207.md),
+[manifest](manifests/pretrained_reuse/clevrer-extended-scene-exposure-inventory-20261207.json),
+and [reproduction script](scripts/audit_clevrer_exposure_inventory_extended.py).
+
 **2026-12-07 R2 VizWiz-QualityIssues data-rights gate:** The official page
 describes five crowd votes per image and publishes train/validation quality
 annotations, but states no license for that separate annotation layer. The
