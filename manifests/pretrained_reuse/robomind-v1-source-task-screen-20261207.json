@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "screen_id": "robomind-v1-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "PROMISING_ROBOTICS_DATA_NOT_ADMITTED_FOR_PATH_A_FIT",
+  "source": {
+    "name": "RoboMIND 1.x",
+    "publisher": "X-Humanoid / RoboMIND team",
+    "dataset_repository": "https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND",
+    "dataset_revision": "e7ffe31d1fe983a42c3d7b79d192f554fc05b86e",
+    "pinned_readme_sha256": "84f510133a9b3ba372a41e45dcca9637a7a1e17c1e7c0df1e2c2e80361376c271",
+    "declared_license": "Apache-2.0",
+    "access_gate": "auto; requires authenticated acceptance and sharing Hugging Face account information",
+    "declared_size_category": "n>1T",
+    "paper_license_scope": "CC BY-NC-ND applies to the paper; not assumed to govern the separate dataset",
+    "has_audio": false,
+    "modalities": ["multi-view RGB video", "robot proprioception/state", "action", "task language"],
+    "publisher_claims": {
+      "trajectories_approx": 107000,
+      "tasks": 479,
+      "object_classes": 96,
+      "embodiments": 4,
+      "detailed_language_annotations_approx": 10000,
+      "failure_demonstrations_approx": 5000
+    },
+    "reported_count_discrepancy": {
+      "paper_real_world_by_embodiment_total": 77482,
+      "paper_simulated_trajectories": 30035,
+      "hub_card_per_embodiment_total": 107877,
+      "resolution": "UNKNOWN; likely release/version accounting differs"
+    }
+  },
+  "quality_gate": {
+    "project_minimum_examples": 1000,
+    "project_minimum_independent_groups": 200,
+    "candidate_examples": "publisher reports about 107k trajectories; not independently audited",
+    "independent_groups": "UNKNOWN; task count is not a group count",
+    "group_disjoint_splits_verified": false,
+    "label_provenance": "10k detailed language annotations reportedly Gemini-proposed and manually revised; reviewer count and inter-rater reliability unknown",
+    "supplied_option_decision_target": false,
+    "modality_necessity_verified": false,
+    "product_quality_pass_eligible": false,
+    "blocking_reasons": [
+      "no fixed, validated supplied-option Decision target",
+      "operator/session/site group counts and split overlap unavailable in public card",
+      "access gate requires sharing account information; no approval or acceptance",
+      "full dataset exceeds local storage capacity",
+      "no audio stream; cannot support joint audio-video claims"
+    ]
+  },
+  "acquisition": {
+    "payload_downloaded": false,
+    "annotation_rows_opened": false,
+    "split_ids_opened": false,
+    "media_opened": false,
+    "features_extracted": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "access_terms_accepted": false,
+    "personal_information_submitted": false
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOMIND_V1_SOURCE_TASK_SCREEN_20261207.md"
+}
