@@ -5,6 +5,19 @@ utilization, 8,259/16,384 MiB VRAM used). C: has 1.46 GiB free, below the
 preserved 2 GiB reserve; D: has 40.52 GiB free. No Tiny Omni GPU work or data
 download was started. See [live audit](docs/pretrained_reuse/R0_LIVE_AUDIT_20261207_2025JST.md).
 
+**2026-12-07 R2 ObjectFolder source/task screen:** ObjectFolder-Real has a
+well-aligned impact audio/video event with measured force and strike-location
+targets, but its inspected official page does not state a license and lists
+only 100 physical objects. The first ten-object audio archive is 36.37 GB,
+leaving only 6.66 GiB on D: before extraction/features; the 44.63 GB tactile
+archive alone exceeds D:'s available space. ObjectFolder 2.0 lists 1,000
+synthetic multisensory objects and CC BY 4.0, while requiring review of
+licenses for its source meshes; it is not evidence of real sensor
+quality. No payload or model was downloaded or run. Keep both as
+`NOT_ADMITTED` pending rights, grouping, storage and task-contract gates; see
+the [source/task screen](docs/pretrained_reuse/R2_OBJECTFOLDER_SOURCE_TASK_SCREEN_20261207.md)
+and [manifest](manifests/pretrained_reuse/objectfolder-source-screen-20261207.json).
+
 **2026-12-07 R2 shared-latent multi-output follow-up:** The existing frozen-
 feature RoboCasa probe already tests the proposed pattern: one video/state
 cross-attention + LSTM latent feeds separate future-subtask and future-gripper

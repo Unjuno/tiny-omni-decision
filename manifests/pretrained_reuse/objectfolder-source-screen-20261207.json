@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "screen_date": "2026-12-07",
+  "candidate": "ObjectFolder-Real and ObjectFolder 2.0",
+  "disposition": "PROMISING_MULTISENSORY_TASK_SHAPE_NOT_ADMITTED_FOR_PRODUCT_FIT",
+  "official_sources": {
+    "objectfolder_real": "https://objectfolder.stanford.edu/objectfolder-real-download.html",
+    "objectfolder_2": "https://www.objectfolder.org/objectfolder2-0-download",
+    "objectfolder_2_paper": "https://openaccess.thecvf.com/content/CVPR2023/papers/Gao_The_ObjectFolder_Benchmark_Multisensory_Learning_With_Neural_and_Real_Objects_CVPR_2023_paper.pdf"
+  },
+  "real_data": {
+    "listed_physical_objects": 100,
+    "impact_recordings_per_object": "30-50",
+    "impact_event_modalities": ["audio", "video"],
+    "impact_targets": ["striking_location", "measured_contact_force_profile"],
+    "tactile_alignment": "corresponding surface points, separately recorded contacts",
+    "explicit_data_license_on_inspected_official_page": false,
+    "archive_head_content_lengths_bytes": {
+      "audio_data_1_10.tar.gz": 36367088523,
+      "tactile_data_1_10.tar.gz": 44625518714,
+      "videos_1_100.tar.gz": 1152282673
+    },
+    "max_object_disjoint_groups_before_family_collapse": 100
+  },
+  "objectfolder_2": {
+    "officially_described_object_count": 1000,
+    "first_100_duplicate_objectfolder_1": true,
+    "official_page_license_statement": "CC BY 4.0",
+    "underlying_mesh_license_review_required": true,
+    "listed_mesh_sources": ["ABO", "3D Model Haven", "YCB", "Google Scanned Objects"],
+    "data_character": "synthetic implicit multisensory representations"
+  },
+  "local_resources_at_screen": {
+    "C_free_bytes_approx": 1568620544,
+    "D_free_bytes_approx": 43515994112
+  },
+  "actions": {
+    "payload_downloaded": false,
+    "media_or_labels_opened": false,
+    "checkpoint_loaded": false,
+    "gpu_used": false,
+    "training_or_evaluation_run": false
+  },
+  "admission_gates": [
+    "clarify license scope for ObjectFolder-Real recordings",
+    "establish object-family groups and resulting independent group count",
+    "resolve storage-feasible subset without silently changing task or split",
+    "define a valid fixed task and matched unimodal/joint controls",
+    "for ObjectFolder 2.0, reconcile source mesh lineage and licenses per asset"
+  ],
+  "report": "docs/pretrained_reuse/R2_OBJECTFOLDER_SOURCE_TASK_SCREEN_20261207.md"
+}
