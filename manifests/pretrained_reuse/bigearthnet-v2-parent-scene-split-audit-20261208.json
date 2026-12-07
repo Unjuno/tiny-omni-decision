@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "source_revision": "BigEarthNet-v2.0.0",
+  "status": "not_admitted_for_quality_fit_public_split_leaks_parent_scenes",
+  "source_urls": {
+    "publisher": "https://bigearth.net/",
+    "zenodo_record": "https://zenodo.org/records/10891137",
+    "metadata": "https://zenodo.org/records/10891137/files/metadata.parquet?download=1"
+  },
+  "metadata": {
+    "path_outside_repository": "D:\\CodexArtifacts\\pretrained-reuse-r2\\bigearthnet-v2-metadata-screen-20261208\\metadata.parquet",
+    "bytes": 3616349,
+    "sha256": "408911df2da7092da9ecc72071972a808ec486ba09f6cb048f7716793d14ded6",
+    "rows": 480038,
+    "columns_read": ["patch_id", "split"],
+    "publisher_validation_or_test_labels_read": false,
+    "sealed_audit_read": false,
+    "imagery_read_or_downloaded": false
+  },
+  "publisher_facts": {
+    "paired_sentinel_1_and_2_patches": 549488,
+    "sentinel_2_parent_tiles": 115,
+    "sentinel_1_scenes_claimed": 312,
+    "land_cover_labels": 19,
+    "label_type": "multi-label CORINE land cover",
+    "declared_license": "Community Data License Agreement – Permissive, Version 1.0"
+  },
+  "observed": {
+    "rows_by_split": {
+      "train": 237871,
+      "validation": 122342,
+      "test": 119825
+    },
+    "unique_parent_s2_scenes_by_split": {
+      "train": 115,
+      "validation": 111,
+      "test": 100
+    },
+    "parent_s2_scene_overlap_by_split_pair": {
+      "train__validation": 111,
+      "train__test": 100,
+      "validation__test": 100
+    },
+    "validation_scenes_all_overlap_train": true,
+    "test_scenes_all_overlap_train": true
+  },
+  "decision": "Do not use the publisher split to estimate generalization to unseen Sentinel-2 parent scenes. A new scene-grouped split would have only 115 optical parent scenes, below the project's provisional 200-group screen. Keep as a possible narrow SAR/optical land-cover task only; it does not address audio-video or general multimodal Decision quality.",
+  "resource_policy": {
+    "media_downloaded": false,
+    "model_loaded": false,
+    "training_or_inference_run": false,
+    "gpu_used": false,
+    "paid_compute_used": false
+  }
+}

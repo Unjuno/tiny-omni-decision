@@ -4967,3 +4967,13 @@ fell. Independent human label review remains necessary. See the
 [comparison report](docs/pretrained_reuse/R2_VIZWIZ_CROWD_SOFT_TARGET_20261207.md)
 and [manifest](manifests/pretrained_reuse/vizwiz-crowd-soft-target-comparison-20261207.json).
 
+**2026-12-08 R2 BigEarthNet v2 parent-scene split audit:** The pinned
+metadata-only audit finds all 111 validation and 100 test Sentinel-2 parent
+scenes also in train, despite distinct patch IDs. A scene-grouped split would
+have at most the publisher's 115 optical tiles, below the provisional
+200-group screen. Keep BigEarthNet out of quality fitting on the public split;
+it remains only a narrow SAR/optical land-cover lead. No labels, imagery,
+model, GPU, or paid compute were used. See the
+[audit](docs/pretrained_reuse/R2_BIGEARTHNET_V2_PARENT_SCENE_SPLIT_AUDIT_20261208.md)
+and [manifest](manifests/pretrained_reuse/bigearthnet-v2-parent-scene-split-audit-20261208.json).
+
