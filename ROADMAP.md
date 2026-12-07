@@ -4621,3 +4621,14 @@ README/API metadata were read. No account data, payload or model was accessed.
 Keep as an exploratory lead, not admitted for quality-pass training; see the
 [source screen](docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_100H_SOURCE_TASK_SCREEN_20261207.md)
 and [manifest](manifests/pretrained_reuse/wake-egocentric-100h-source-screen-20261207.json).
+**2026-12-07 R2 HubEgo-100K metadata-only screen:** Pinned public card revision
+`2cd099f4db2b36d26b9c01aca4784c17a30753f2` reports 30,120 hours of RGB+IMU
+from 24,333 contributors and declares CC BY 4.0, but files are gated. Its
+timed action steps are model-written and explicitly not human-checked; no
+validated supplied-option Decision target, group-disjoint benchmark, or audio
+exists in the public evidence. It is a promising temporal video/IMU source,
+not admitted for Decision fitting or quality claims. No account data, payload,
+annotations, splits, or media were accessed; no model/GPU was used. See the
+[source/task screen](docs/pretrained_reuse/R2_HUBEGO_100K_SOURCE_TASK_SCREEN_20261207.md)
+and [manifest](manifests/pretrained_reuse/hubego-100k-source-task-screen-20261207.json).
+

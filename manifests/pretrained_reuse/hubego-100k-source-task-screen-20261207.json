@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "screen_id": "hubego-100k-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "PROMISING_VIDEO_IMU_PRETRAINING_SOURCE_NOT_ADMITTED_FOR_DECISION_FIT",
+  "source": {
+    "name": "HubEgo-100K releases 1-3",
+    "publisher": "Hub Data, Inc.",
+    "dataset_repository": "https://huggingface.co/datasets/HubLabs/HubEgo-100K",
+    "dataset_revision": "2cd099f4db2b36d26b9c01aca4784c17a30753f2",
+    "pinned_readme_sha256": "7857e71b38b386b61a92ea4f0a79a3610b6dd4f986a98a97507a3b23a975276a",
+    "pinned_readme_bytes": 20387,
+    "declared_license": "CC-BY-4.0",
+    "access_gate": "auto; requires form with name, organization, country, and intended use",
+    "reported_hours": 30120,
+    "reported_episodes": 216372,
+    "reported_contributors": 24333,
+    "modalities": ["egocentric RGB video", "IMU sensor time series", "task text", "action annotations"],
+    "has_audio": false,
+    "annotation_note": "Timed action steps are model-written and explicitly not human-checked; general label provenance and agreement are not established."
+  },
+  "quality_gate": {
+    "project_minimum_examples": 1000,
+    "project_minimum_independent_groups": 200,
+    "candidate_examples": "216,372 episodes reported by publisher; not independently audited for task quality",
+    "independent_groups": "24,333 contributors reported; usable task support and group-disjoint split not audited",
+    "group_keys_available_in_card": ["contributor_id", "recording_id", "segment_index"],
+    "group_disjoint_splits_verified": false,
+    "label_provenance": "Timed steps are model-written and unverified by humans; quality/reviewer agreement not reported",
+    "supplied_option_decision_target": false,
+    "modality_necessity_verified": false,
+    "product_quality_pass_eligible": false,
+    "blocking_reasons": [
+      "dataset files are gated and access has not been accepted",
+      "no validated supplied-option Decision target or benchmark split",
+      "timed action-step annotations are not human-checked and broader label QA is unspecified",
+      "no audio or other output modalities needed to test the proposed multi-output setup",
+      "contributor/recording grouping and duplicate/sensor flags require permitted metadata audit"
+    ]
+  },
+  "acquisition": {
+    "pinned_public_readme_fetched": true,
+    "payload_downloaded": false,
+    "annotation_rows_opened": false,
+    "split_ids_opened": false,
+    "media_opened": false,
+    "features_extracted": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "access_terms_accepted": false,
+    "personal_information_submitted": false
+  },
+  "report": "docs/pretrained_reuse/R2_HUBEGO_100K_SOURCE_TASK_SCREEN_20261207.md"
+}
