@@ -11,8 +11,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import torch
-from transformers import AutoImageProcessor, AutoModel, AutoTokenizer
 
 from scripts.audit_vizwiz_publisher_validation import (
     PINNED_DEVELOPMENT_VALIDATION_JSONL_SHA256,
@@ -31,21 +29,6 @@ from scripts.audit_vizwiz_publisher_validation_media import (
 from scripts.audit_vizwiz_train_annotations import (
     _answerability_vote_summary,
     normalize_text,
-)
-from scripts.extract_vizwiz_frozen_features import (
-    DINO_REVISION,
-    DINO_SHA256,
-    TEXT_REVISION,
-    TEXT_SHA256,
-    _encode_split_rows,
-    _extract_image_features,
-    _extract_question_features,
-)
-from scripts.train_vizwiz_path_a import _evaluate
-from tiny_omni_decision.vizwiz_path_a import (
-    VizWizFusionReadout,
-    classification_metrics,
-    image_derangement,
 )
 
 PINNED_PAIRED_CHECKPOINT_SHA256 = (
@@ -99,6 +82,8 @@ def _summarize_predictions(
     rows: list[dict[str, Any]],
     strata: dict[str, np.ndarray],
 ) -> dict[str, Any]:
+    from tiny_omni_decision.vizwiz_path_a import classification_metrics
+
     targets = np.asarray([row["answerable"] for row in rows], dtype=np.int64)
     result: dict[str, Any] = {
         "overall": classification_metrics(probabilities, targets),
@@ -176,6 +161,24 @@ def evaluate_once(
     image_batch_size: int = 8,
     text_batch_size: int = 16,
 ) -> dict[str, Any]:
+    import torch
+    from transformers import AutoImageProcessor, AutoModel, AutoTokenizer
+
+    from scripts.extract_vizwiz_frozen_features import (
+        DINO_REVISION,
+        DINO_SHA256,
+        TEXT_REVISION,
+        TEXT_SHA256,
+        _encode_split_rows,
+        _extract_image_features,
+        _extract_question_features,
+    )
+    from scripts.train_vizwiz_path_a import _evaluate
+    from tiny_omni_decision.vizwiz_path_a import (
+        VizWizFusionReadout,
+        image_derangement,
+    )
+
     if output_dir.exists():
         raise FileExistsError(f"refusing to overwrite evaluation: {output_dir}")
     repository_root = Path(__file__).resolve().parents[1]
