@@ -8,21 +8,21 @@ were voice/face `0.258–0.297`, voice/AV `0.199–0.228`, and face/AV
 `0.052–0.062`; same-clip cross-mode rater overlap was zero. This supports
 distinct perceived-emotion supervision by input mode on these 64 TRAIN actors,
 not separate generated-output capability or model quality. No held-out labels,
-media, model, GPU, or sealed audit were used. Fitting remains blocked by
-small actor support, unresolved label semantics/licensing, and task scope. See
+media, model, GPU, or sealed audit were used. The pinned README and processing
+code map `N` to Neutral. Fitting remains blocked by small actor support,
+license/weight scope, and task scope. See
 the [audit](docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md),
 [manifest](manifests/pretrained_reuse/crema-d-first-response-mode-target-results-20261207.json),
 and [reproduction script](scripts/audit_crema_d_train_mode_targets_first_response.py).
 
 **2026-12-07 R2 CREMA-D repeat-item rule follow-up:** The original CREMA-D
 paper documents three repeated items per modality; the first rating enters
-the dataset and the later presentation is only a consistency check. This gives
-a principled candidate rule for the two repeated `(actor, clip, modality)`
-keys found in TRAIN, but the published cleaned CSV still contains them and
-the pinned processor does not canonicalize that key. Do not silently discard
-the later row or build targets until TRAIN-only row ordering and assignment
-provenance verify these exact cases. No non-TRAIN labels, media, model, or GPU
-were accessed. See the [follow-up](docs/pretrained_reuse/R2_CREMA_D_REPEATED_ITEM_RULE_20261207.md).
+the dataset and the later presentation is only a consistency check. A separate
+TRAIN-only aggregate applies this rule using the documented original log
+position without editing the publisher CSV. The exact assignment slots for
+the two residual duplicate pairs remain unconfirmed, so fitting is withheld.
+See the [protocol follow-up](docs/pretrained_reuse/R2_CREMA_D_REPEATED_ITEM_RULE_20261207.md)
+and [measured target audit](docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md).
 
 **2026-12-07 R2 CATER source/task screen:** Pinned `rohitgirdhar/CATER`
 revision `13a19643f1a2fb24e931df25abd74353e4f2fdcb` describes a synthetic,

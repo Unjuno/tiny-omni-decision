@@ -37,6 +37,14 @@
   "estimator": {
     "name": "unbiased squared L2 distance of per-clip six-code vote distributions",
     "code_order": ["A", "D", "F", "H", "N", "S"],
+    "code_meanings": {
+      "A": "Anger",
+      "D": "Disgust",
+      "F": "Fear",
+      "H": "Happy",
+      "N": "Neutral",
+      "S": "Sad"
+    },
     "pairs": {
       "voice_only__face_only": {
         "clips": 5235,
@@ -96,7 +104,7 @@
     "fit_admitted": false,
     "remaining_gates": [
       "actor-group validation has only 9 actors",
-      "N-code semantics and dataset/model-weight license implications unresolved",
+      "dataset/model-weight license implications unresolved",
       "residual duplicate rows' exact assignment slots not publisher-confirmed"
     ]
   },

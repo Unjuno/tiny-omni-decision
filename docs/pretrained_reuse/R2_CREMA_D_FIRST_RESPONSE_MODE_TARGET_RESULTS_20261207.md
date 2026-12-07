@@ -76,6 +76,17 @@ intended its cleaned file to contain the remaining duplicates.
 - No target row was edited in the source; repeat resolution was applied only
   in memory for this separately named diagnostic.
 
+## Label-code clarification
+
+The pinned [dataset README](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/README.md)
+maps vote code `N` to Neutral. The pinned
+[`tabulateVotesV2.r`](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/tabulateVotesV2.r)
+preserves the `A,D,F,H,N,S` emotion-code order and names the fifth output
+column `NeutralMeanResp`. The original paper includes neutral among the six
+target categories. The earlier uncertainty about `N` is therefore resolved
+for this pinned source; this does not resolve licensing or validation-size
+limits.
+
 ## Interpretation and remaining gates
 
 The result supports the data-side hypothesis that input-mode changes can
@@ -90,7 +101,7 @@ CREMA-D is still a single subjective emotion-perception task with 64 TRAIN,
 quality, temporal reasoning beyond short acted clips, or the user's proposed
 speech/drawing/motion/prediction multi-output architecture. The validation
 group count is small, so any future fitted result would need wide uncertainty
-and explicit actor-level controls. The `N` code semantics, source/data/model
-weight license implications, and whether these two cleaned-table residuals
-match the intended repeat assignment positions still need source-level
-confirmation. No CREMA-D fitting is admitted by this audit.
+and explicit actor-level controls. Source/data/model-weight license
+implications and whether these two cleaned-table residuals match the intended
+repeat assignment slots still need source-level confirmation. No CREMA-D
+fitting is admitted by this audit.
