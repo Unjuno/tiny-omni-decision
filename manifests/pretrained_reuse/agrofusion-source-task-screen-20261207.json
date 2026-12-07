@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "screen_id": "agrofusion-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "REVIEW_NOT_ADMITTED_FOR_FITTING",
+  "source": {
+    "name": "AgroFusion",
+    "doi": "10.5281/zenodo.21641411",
+    "version": "1.1",
+    "published": "2026-07-28",
+    "archive": {
+      "name": "AgroFusion.zip",
+      "listed_size_bytes": null,
+      "listed_size_human": "787.1 MB",
+      "md5": "b76782eed3f51855cafd8f969c491c1d",
+      "downloaded": false
+    },
+    "code": {
+      "repository": "https://github.com/stemauro/agrofusion",
+      "tag": "v0.1.1",
+      "commit": "f4e994fbaa41e6a23bf57e1ee654809ecbcbdc75"
+    }
+  },
+  "rights_statements": {
+    "zenodo_dataset": "CC BY 4.0",
+    "pinned_repository_dataset": "CC BY 4.0",
+    "pinned_repository_code": "MIT",
+    "upstream_component_scope_resolved": false,
+    "interpretation": "Publisher statements recorded; component-level rights and separately fetched LUCAS photo scope require verification."
+  },
+  "data_shape": {
+    "zenodo_observations": 211483,
+    "observations_by_year": {
+      "2018": 107642,
+      "2022": 103841
+    },
+    "pinned_readme_claim": "approximately 65K validated LUCAS points",
+    "count_reconciliation": "UNKNOWN; counts may refer to different units or filtering stages",
+    "modalities": [
+      "LUCAS field photographs",
+      "LUCAS land-cover and land-use labels",
+      "Sentinel-1 time series",
+      "Sentinel-2 time series",
+      "Landsat-8 time series",
+      "ERA5-Land",
+      "DEM",
+      "soil properties",
+      "AlphaEarth annual embeddings"
+    ],
+    "audio_or_video": false,
+    "decision_contract": "multiclass land-cover/land-use classification in baseline notebook; calibrated supplied-option task not established",
+    "unique_physical_locations": null,
+    "independent_group_count": null,
+    "split_generation_provenance": "UNKNOWN",
+    "2018_2022_location_overlap": "UNKNOWN",
+    "label_provenance_and_ambiguity": "UNKNOWN pending observation-type and agreement audit",
+    "per_modality_completeness": "UNKNOWN"
+  },
+  "split_inventory": {
+    "release_archive_tables": [
+      "class_balanced_split.csv",
+      "ecoregion_split.csv",
+      "temporal_split.csv"
+    ],
+    "pinned_git_tag_split_csv_bytes": 0,
+    "populated_release_split_rows_accessed": false,
+    "group_overlap_checked": false
+  },
+  "storage": {
+    "zenodo_archive_human_size": "787.1 MB",
+    "pinned_dvc_lock_example": "2018 cardinal-view photo output approximately 160 GB decimal",
+    "photo_archive_downloaded": false
+  },
+  "quality_gate": {
+    "minimum_examples_for_quality_pass": 1000,
+    "minimum_independent_groups_for_quality_pass": 200,
+    "eligible_examples_verified": false,
+    "independent_groups_verified": false,
+    "product_quality_evaluation_eligible": false,
+    "possible_use": "narrow agriculture image and satellite/environmental time-series task after data, split, label, leakage and storage gates pass"
+  },
+  "acquisition": {
+    "archive_range_request": "HTTP 403",
+    "range_request_bypassed": false,
+    "archive_body_downloaded": false,
+    "label_rows_opened": false,
+    "tensor_arrays_opened": false,
+    "photos_downloaded": false,
+    "models_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_AGROFUSION_SOURCE_TASK_SCREEN_20261207.md"
+}
