@@ -5030,3 +5030,13 @@ model, GPU, training, evaluation, or sealed audit was accessed. See
 [label audit](docs/pretrained_reuse/R2_365_SOUND_ACTIONS_LABEL_AUDIT_20261208.md)
 and [manifest](manifests/pretrained_reuse/365-sound-actions-label-audit-20261208.json).
 
+**2026-12-08 R2 numeric synthetic TRAIN semantic-label audit:** An independent
+label-blind CPU oracle derived answers from question/state/options for all
+8,192 rows (1,024 states, eight task types); every stored target matched,
+including all 211 filtered-min cases with no qualifying item. Option reversal
+preserved every derived answer. This supports internal label consistency only,
+not real-world task quality or model performance, and does not close R2 source
+admission. No validation/test/sealed-audit rows, model, GPU, or training were
+used. See [audit](docs/pretrained_reuse/R2_NUMERIC_TRAIN_SEMANTIC_LABEL_AUDIT_20261208.md)
+and [manifest](manifests/pretrained_reuse/numeric-train-semantic-label-audit-20261208.json).
+

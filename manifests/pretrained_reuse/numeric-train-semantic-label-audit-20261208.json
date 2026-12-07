@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "numeric-train-semantic-label-audit-20261208",
+  "status": "PASS_SEMANTIC_LABELS_MATCH",
+  "audit_date": "2026-12-08",
+  "scope": "Independent semantic consistency audit of the pinned synthetic numeric TRAIN corpus only; no validation, calibration, test, sealed audit, model, predictions, training, GPU, or media access.",
+  "source_commit": "885590af7f971ee57b94233a51f97835c7bd36af",
+  "input_path": "C:/CodexArtifacts/pretrained-reuse-r2/condition-relevance-corpus-01/numeric_train.jsonl",
+  "input_sha256": "c34b0d5ff04707b5af059f0886117583efd59808f5ec217fd995333aab644f9d",
+  "result_path": "C:/CodexArtifacts/pretrained-reuse-r2/numeric-train-semantic-audit-20261208-attempt-02/result.json",
+  "method": {
+    "answer_oracle_inputs": ["question", "state", "options"],
+    "stored_target_hidden_until_derivation_complete": true,
+    "tie_handling": "all tied extrema are valid answers",
+    "filtered_min_none_handling": "explicit none option is correct when no item passes the risk threshold",
+    "option_order_invariance": "rederive answer after reversing all options"
+  },
+  "corpus": {
+    "split": "train",
+    "rows": 8192,
+    "distinct_states": 1024,
+    "semantic_task_count": 8,
+    "option_order_invariance_rows_checked": 8192,
+    "unique_semantic_answer_rows": 8192,
+    "ambiguous_tie_rows": 0,
+    "target_matches": 8192,
+    "target_mismatch_rows": 0,
+    "unsupported_or_unparseable_rows": 0,
+    "filtered_min_no_qualifier_rows": 211,
+    "filtered_min_no_qualifier_target_matches": 211,
+    "by_task": {
+      "count:risk_not_exceed": {"rows": 1024, "unique_states": 1024, "distinct_questions": 201, "threshold_range": [0, 200], "target_matches": 1024},
+      "extremum:cost:largest": {"rows": 1024, "unique_states": 1024, "distinct_questions": 1, "target_matches": 1024},
+      "extremum:cost:smallest": {"rows": 1024, "unique_states": 1024, "distinct_questions": 1, "target_matches": 1024},
+      "extremum:risk:largest": {"rows": 1024, "unique_states": 1024, "distinct_questions": 1, "target_matches": 1024},
+      "extremum:risk:smallest": {"rows": 1024, "unique_states": 1024, "distinct_questions": 1, "target_matches": 1024},
+      "extremum:time:largest": {"rows": 1024, "unique_states": 1024, "distinct_questions": 1, "target_matches": 1024},
+      "extremum:time:smallest": {"rows": 1024, "unique_states": 1024, "distinct_questions": 1, "target_matches": 1024},
+      "filter_min_cost:risk_not_exceed": {"rows": 1024, "unique_states": 1024, "distinct_questions": 201, "threshold_range": [0, 200], "no_qualifier_rows": 211, "no_qualifier_target_matches": 211, "target_matches": 1024}
+    }
+  },
+  "artifacts_changed": false,
+  "optimizer_updates": 0,
+  "gpu_used": false,
+  "sealed_audit_loaded": false,
+  "limits": [
+    "The data are synthetic structured-state examples; label consistency does not establish real-world data quality or task utility.",
+    "No model performance was measured.",
+    "This audit does not close the ROADMAP R2 source admission or multimodal quality gates."
+  ]
+}
