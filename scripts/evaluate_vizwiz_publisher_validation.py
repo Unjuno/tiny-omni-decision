@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import json
+import platform
 import time
 import zipfile
 from datetime import UTC, datetime
@@ -437,6 +439,33 @@ def evaluate_once(
         "device": str(device),
         "batch_sizes": {"images": image_batch_size, "text": text_batch_size},
         "trainable_parameters": sum(parameter.numel() for parameter in readout.parameters()),
+        "frozen_encoder_parameters": sum(
+            parameter.numel()
+            for model in (dino, text_encoder)
+            for parameter in model.parameters()
+        ),
+        "loaded_model_parameters": sum(
+            parameter.numel()
+            for model in (dino, text_encoder, readout)
+            for parameter in model.parameters()
+        ),
+        "quantization": "none",
+        "model_dtypes": {
+            "dino": str(next(dino.parameters()).dtype),
+            "text_encoder": str(next(text_encoder.parameters()).dtype),
+            "readout": str(next(readout.parameters()).dtype),
+        },
+        "environment": {
+            "python": platform.python_version(),
+            "torch": importlib.metadata.version("torch"),
+            "transformers": importlib.metadata.version("transformers"),
+            "numpy": importlib.metadata.version("numpy"),
+            "pillow": importlib.metadata.version("Pillow"),
+            "cuda_runtime": torch.version.cuda,
+            "gpu_name": (
+                torch.cuda.get_device_name(device) if device.type == "cuda" else None
+            ),
+        },
         "matched": {
             **_summarize_predictions(probabilities, validation_rows, strata),
             "mean_question_gate": float(gates[:, 0].mean()),
