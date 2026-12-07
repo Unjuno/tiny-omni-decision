@@ -1,3 +1,13 @@
+**2026-12-07 R2 CREMA-D repeat-item rule follow-up:** The original CREMA-D
+paper documents three repeated items per modality; the first rating enters
+the dataset and the later presentation is only a consistency check. This gives
+a principled candidate rule for the two repeated `(actor, clip, modality)`
+keys found in TRAIN, but the published cleaned CSV still contains them and
+the pinned processor does not canonicalize that key. Do not silently discard
+the later row or build targets until TRAIN-only row ordering and assignment
+provenance verify these exact cases. No non-TRAIN labels, media, model, or GPU
+were accessed. See the [follow-up](docs/pretrained_reuse/R2_CREMA_D_REPEATED_ITEM_RULE_20261207.md).
+
 **2026-12-07 R2 CATER source/task screen:** Pinned `rohitgirdhar/CATER`
 revision `13a19643f1a2fb24e931df25abd74353e4f2fdcb` describes a synthetic,
 controllable video benchmark for compositional actions and long-term temporal
