@@ -1,3 +1,17 @@
+**2026-12-07 R2 MotorSense source/data-quality screen:** Complete pagination of
+the pinned public Hub tree resolves the apparent inventory discrepancy: 370
+recording directories and 885,215,118,517 declared bytes, consistent with the
+publisher's 370 / ~0.9 TB description. The data remain unadmitted: the dataset
+card says `license: other` while the paper points to research-use terms not
+present in the inspected card/docs; smartphone participant IDs are absent;
+Aria participants cross action train/validation; and the supplied MotorSense
+checkpoints were pretrained on all recordings including validation. Project
+page target counts are twice card/paper counts and the per-hand counting unit
+is unverified; total duration also conflicts (100 h vs 70.4 h). No validation
+labels, annotations, media, signals, checkpoint payload, GPU, or model fit
+were accessed. See the [screen](docs/pretrained_reuse/R2_MOTORSENSE_SOURCE_DATA_QUALITY_SCREEN_20261207.md)
+and [manifest](manifests/pretrained_reuse/motorsense-source-data-quality-screen-20261207.json).
+
 **2026-12-07 R2 NLVR publisher-dev leakage screen:** The pinned publisher dev
 split has zero shared presentation-parent IDs with train but overlaps 822 exact
 PNG Git blobs, 102 normalized sentences, and 145 canonical structured scenes;

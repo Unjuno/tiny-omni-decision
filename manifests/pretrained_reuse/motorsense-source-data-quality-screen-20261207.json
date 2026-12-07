@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "screen_id": "motorsense-source-data-quality-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "REVIEW_NOT_ADMITTED_FOR_PATH_A_FIT",
+  "source": {
+    "name": "MotorSense",
+    "dataset_revision": "3fec7844694f692a11d2818735aec535a001b7f7",
+    "dataset_card_sha256": "c91d2cd304d6861576bb688f567c84820951857fd278fa3d8df005e099425f2e",
+    "dataset_card_bytes": 4269,
+    "dataset_declared_license": "other",
+    "exact_dataset_terms": "UNKNOWN; paper points to research-use terms in appendix/release, but exact text was absent from pinned public card and inspected data documentation",
+    "code_revision": "536180c611834ae81a8dea14716896284057da77",
+    "code_license": "MIT; applies to repository code, not dataset or checkpoints by inference",
+    "data_documentation_path": "docs/DATA.md",
+    "data_documentation_sha256": "932ba7d47a95a9721f96318ef75ea1bd0889ae081cde3e26d942e049512925bc",
+    "data_documentation_bytes": 7226,
+    "dataset_tree": {
+      "pages_enumerated": 45,
+      "files": 1864,
+      "directories": 376,
+      "recording_directories": 370,
+      "declared_file_bytes": 885215118517,
+      "prior_partial_listing_resolved": "A single page exposed only 122 recording directories / 491575189507 bytes; complete pagination resolves this to 370 / 885215118517."
+    },
+    "reported_recordings": {
+      "aria_gen1": 18,
+      "aria_gen2": 19,
+      "smartphone": 333,
+      "total": 370,
+      "reported_hours": {
+        "dataset_card_and_data_docs": 70.4,
+        "project_page_and_paper": 100.0,
+        "smartphone_hours_data_docs": 38.4,
+        "smartphone_hours_paper": 68.0,
+        "difference_hours": 29.6,
+        "reconciliation": "UNKNOWN"
+      },
+      "smartphone_participant_identity": "not attributed"
+    },
+    "reported_targets": {
+      "action_project_page_segments": 10418,
+      "action_card_paper_segments": 5209,
+      "action_train_segments": 3584,
+      "action_train_recordings": 65,
+      "action_validation_segments": 1625,
+      "action_validation_recordings": 20,
+      "contact_project_page_intervals": 9400,
+      "contact_card_paper_intervals": 4700,
+      "contact_train_recordings": 45,
+      "contact_validation_recordings": 12,
+      "counting_unit_reconciliation": "UNKNOWN; the factor-of-two difference may be per-hand expansion but was not verified from annotation rows"
+    },
+    "pretraining_validation_exposure": "Pinned data documentation states MotorSense pretraining uses all recordings, including action/contact validation recordings, without labels. Released MotorSense-pretrained checkpoints are therefore not clean for these held-out recordings.",
+    "checkpoint_metadata_only": [
+      {
+        "path": "checkpoints/motorsense_hiera_b16_ep150.pt",
+        "bytes": 216323988,
+        "advertised_sha256": "5917ce8ae33ca8fd8d17db4883069a9673a76b80c908196b23268703c56a63d3",
+        "local_hash_verified": false,
+        "license": "UNKNOWN"
+      },
+      {
+        "path": "checkpoints/motorsense_resnet50_f3_ep140.pt",
+        "bytes": 112674294,
+        "advertised_sha256": "e70e1db8d9c90ab65464a65e4a2219128882b26093671d08a3523e3264dae39e",
+        "local_hash_verified": false,
+        "license": "UNKNOWN"
+      }
+    ],
+    "modalities": {
+      "usable_payloads_listed": ["video", "EMG", "IMU", "timestamps", "hand boxes"],
+      "audio": "Mentioned on project/paper description, not listed in pinned dataset card's released file layout; not admitted as an input",
+      "text": "Action verb/noun annotations, not a general natural-language input benchmark"
+    }
+  },
+  "quality_gate": {
+    "task_type": "Temporal action recognition and per-hand contact prediction; no calibrated supplied-option Decision contract",
+    "human_verified_labels": "UNKNOWN; annotation rows were not read",
+    "recording_split_reported": true,
+    "participant_disjoint": false,
+    "aria_participant_overlap": "Same participants can contribute action recordings to both train and validation",
+    "smartphone_participant_groups": "UNKNOWN; identities not attributed",
+    "supplied_checkpoint_validation_media_exposure": true,
+    "both_video_and_sensor_necessity_measured": false,
+    "product_quality_pass_eligible": false,
+    "blocking_reasons": [
+      "dataset card declares only license 'other'; exact use and distribution terms were not present in inspected release documentation",
+      "checkpoint weight terms are unknown and advertised hashes were not locally verified",
+      "dataset card/data docs report 70.4 hours while project page/paper report 100 hours; the smartphone component differs by 29.6 hours",
+      "action split is recording-held-out but Aria participant identities cross train/validation",
+      "smartphone participant identities are not attributed, preventing a verified person-held-out split",
+      "released MotorSense pretraining includes validation recordings, contaminating those media for strict held-out evaluation",
+      "project page counts are exactly twice card/paper counts and annotation-row count units remain unresolved",
+      "no row-level annotation quality or modality-necessity audit was performed",
+      "no general supplied-option Decision target or broad multimodal benchmark is provided"
+    ]
+  },
+  "acquisition": {
+    "hub_tree_metadata_pages_read": 45,
+    "dataset_card_read": true,
+    "data_documentation_read": true,
+    "dataset_view_train_preview_rows_rendered": true,
+    "validation_label_rows_read": false,
+    "annotation_payload_downloaded_or_opened": false,
+    "split_payload_downloaded_or_opened": false,
+    "media_or_signal_payload_downloaded_or_opened": false,
+    "checkpoint_payload_downloaded_or_loaded": false,
+    "features_extracted": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "access_terms_accepted": false,
+    "contact_sent": false
+  },
+  "report": "docs/pretrained_reuse/R2_MOTORSENSE_SOURCE_DATA_QUALITY_SCREEN_20261207.md"
+}
