@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_ROWS_RECONCILED_PROVENANCE_RULE_UNRESOLVED",
+  "source_revision": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+  "source_tree_sha": "7b9c2b0c33f2fd9f8077d0d32b8616ec81422965",
+  "train_actor_id_sha256": "afa23991930caa197bdf2470b90e850e87cc485a16b896440d1a1df9ce65d515",
+  "clean_response_file": {
+    "path": "finishedResponses.csv",
+    "size_bytes": 22128564,
+    "git_blob_sha1": "aa3f2d9cd65eeccd65c3ea643bed42e0d41c3d29",
+    "sha256": "5eab9668f6adc2666b0179ae80553a50a5172dbc9812e582cd0ffa7bc0dd237e",
+    "train_rows": 154439,
+    "nontrain_rows_skipped_before_label_access": 65249
+  },
+  "repeat_inclusive_response_file": {
+    "path": "finishedResponsesWithRepeatWithPractice.csv",
+    "size_bytes": 25828543,
+    "git_blob_sha1": "6394e9762fc86f481b66378f54b7f158f55011b4",
+    "sha256": "3295d229a11db5addb3e222f1a3b885cc87b28deaf1e2950daeb42f86f6b952e",
+    "train_rows": 170011,
+    "nontrain_rows_skipped_before_label_access": 71646,
+    "unidentifiable_asset_rows_skipped_before_label_access": 14640
+  },
+  "duplicate_reconciliation": {
+    "duplicate_keys": 2,
+    "clean_rows": 4,
+    "repeat_inclusive_rows": 5,
+    "all_clean_rows_match_repeat_inclusive_source": true,
+    "first_position_present_for_each_key": true,
+    "later_repeat_with_different_response_keys": 1,
+    "rows_selected_or_removed": false,
+    "raw_identifiers_or_response_codes_emitted": false
+  },
+  "execution": {
+    "training_performed": false,
+    "media_accessed": false,
+    "validation_or_evaluation_labels_accessed": false,
+    "sealed_audit_accessed": false,
+    "gpu_used": false,
+    "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\crema-d-repeat-response-reconciliation-20261207-attempt-01\\result.json",
+    "receipt_sha256": "255522e3c9bbf760c351a56dd185276561c66a8640618d51788d6ff0a17e718c"
+  },
+  "analysis_code_sha256": "cd208579d40f53572a21857557cf181150c5db24669e1f9990f2891925c20ad6",
+  "test_code_sha256": "c97d6022ba0a8c30ffdd2f6ebf929ae20c68505f22e83fd194d13074ff3251a9",
+  "interpretation_limits": [
+    "Table correspondence does not establish the publisher's cleaning rule.",
+    "No record was silently dropped, selected, or relabeled.",
+    "CREMA-D remains blocked for mode-target analysis and fitting."
+  ]
+}

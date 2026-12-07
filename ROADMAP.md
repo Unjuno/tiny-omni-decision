@@ -1,3 +1,14 @@
+**2026-12-07 R2 CREMA-D repeat-response follow-up:** At pinned source revision
+`1658cd342dff90010aa843eaeebd53610a08b1dc`, both TRAIN duplicate keys found in
+`finishedResponses.csv` match rows in the publisher's repeat-inclusive table;
+the first-position response is present in both clean-table keys, and one later
+repeat differs. This narrows the source of the duplicates but does not resolve
+why the described cleaned export retains them or authorize dropping rows.
+CREMA-D remains blocked for mode-target analysis/fitting; no labels outside
+the fixed TRAIN actor groups, media, model, or GPU were accessed. See the
+[reconciliation report](docs/pretrained_reuse/R2_CREMA_D_TRAIN_REPEAT_RESPONSE_RECONCILIATION_20261207.md)
+and [manifest](manifests/pretrained_reuse/crema-d-train-repeat-response-reconciliation-20261207.json).
+
 **2026-12-07 R2 CREMA-D TRAIN target-difference gate:** A fixed actor-grouped
 TRAIN-only audit intended to test whether voice-only, face-only, and AV inputs
 have distinct vote-distribution targets stopped before calculating target
