@@ -3,18 +3,153 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from scripts.analyze_vizwiz_path_a_predictions import _read_predictions, _sha256
-from tiny_omni_decision.vizwiz_path_a import (
-    classification_metrics,
-    group_macro_metrics,
-    grouped_bootstrap_delta,
-)
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _read_predictions(path: Path) -> tuple[list[dict[str, Any]], np.ndarray, np.ndarray]:
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    if not rows:
+        raise ValueError(f"empty prediction file: {path}")
+    probabilities = np.asarray([row["probabilities"] for row in rows], dtype=np.float64)
+    targets = np.asarray(
+        [1 if row["target"] == "answerable" else 0 for row in rows], dtype=np.int64
+    )
+    return rows, probabilities, targets
+
+
+def classification_metrics(
+    probabilities: np.ndarray, targets: np.ndarray
+) -> dict[str, float | None]:
+    probs = np.asarray(probabilities, dtype=np.float64)
+    truth = np.asarray(targets, dtype=np.int64)
+    if (
+        probs.ndim != 2
+        or probs.shape[1] != 2
+        or truth.shape != (len(probs),)
+        or not len(truth)
+        or not np.isfinite(probs).all()
+        or np.any(probs < 0)
+        or not np.allclose(probs.sum(axis=1), 1.0, atol=1e-5)
+        or not np.isin(truth, [0, 1]).all()
+    ):
+        raise ValueError("invalid binary probability or target arrays")
+    prediction = probs.argmax(axis=1)
+    confidence = probs.max(axis=1)
+    correct = prediction == truth
+    ece = 0.0
+    for lower in np.linspace(0.0, 1.0, 16)[:-1]:
+        upper = lower + 1.0 / 15
+        mask = (confidence > lower) & (confidence <= upper)
+        if mask.any():
+            ece += mask.mean() * abs(correct[mask].mean() - confidence[mask].mean())
+    one_hot = np.eye(2, dtype=np.float64)[truth]
+    return {
+        "accuracy": float(correct.mean()),
+        "nll": float(-np.log(np.clip(probs[np.arange(len(truth)), truth], 1e-12, 1.0)).mean()),
+        "brier": float(np.square(probs - one_hot).sum(axis=1).mean()),
+        "ece_15": float(ece),
+        "mean_confidence": float(confidence.mean()),
+        "answerable_accuracy": float((prediction[truth == 1] == 1).mean())
+        if np.any(truth == 1)
+        else None,
+        "unanswerable_accuracy": float((prediction[truth == 0] == 0).mean())
+        if np.any(truth == 0)
+        else None,
+    }
+
+
+def group_macro_metrics(
+    probabilities: np.ndarray, targets: np.ndarray, groups: np.ndarray
+) -> dict[str, float | int]:
+    probs = np.asarray(probabilities, dtype=np.float64)
+    truth = np.asarray(targets, dtype=np.int64)
+    group_ids = np.asarray(groups)
+    if group_ids.shape != truth.shape:
+        raise ValueError("question group IDs and targets have different shapes")
+    classification_metrics(probs, truth)
+    unique = np.unique(group_ids)
+    accuracies, nlls = [], []
+    for group in unique:
+        selected = group_ids == group
+        group_targets = truth[selected]
+        group_probs = probs[selected]
+        accuracies.append(float((group_probs.argmax(axis=1) == group_targets).mean()))
+        nlls.append(
+            float(
+                -np.log(
+                    np.clip(
+                        group_probs[np.arange(len(group_targets)), group_targets], 1e-12, 1.0
+                    )
+                ).mean()
+            )
+        )
+    return {
+        "rows": int(len(truth)),
+        "question_groups": int(len(unique)),
+        "macro_group_accuracy": float(np.mean(accuracies)),
+        "macro_group_nll": float(np.mean(nlls)),
+        "groups_accuracy_at_or_below_50pct": int(
+            np.sum(np.asarray(accuracies) <= 0.5)
+        ),
+    }
+
+
+def grouped_bootstrap_delta(
+    first: np.ndarray,
+    second: np.ndarray,
+    targets: np.ndarray,
+    groups: np.ndarray,
+    *,
+    seed: int = 17,
+    repetitions: int = 1000,
+) -> dict[str, object]:
+    a = np.asarray(first, dtype=np.float64)
+    b = np.asarray(second, dtype=np.float64)
+    truth = np.asarray(targets, dtype=np.int64)
+    group_ids = np.asarray(groups)
+    if a.shape != b.shape or a.shape != (len(truth), 2) or group_ids.shape != truth.shape:
+        raise ValueError("bootstrap arrays have inconsistent shapes")
+    unique = np.unique(group_ids)
+    if len(unique) < 2 or repetitions < 1:
+        raise ValueError("bootstrap needs multiple groups and positive repetitions")
+    group_rows = [np.flatnonzero(group_ids == key) for key in unique]
+    rng = np.random.default_rng(seed)
+    accuracy_deltas, nll_deltas = [], []
+    for _ in range(repetitions):
+        row_indices = np.concatenate(
+            [group_rows[index] for index in rng.integers(0, len(group_rows), size=len(group_rows))]
+        )
+        sample_targets = truth[row_indices]
+        accuracy_deltas.append(
+            (a[row_indices].argmax(axis=1) == sample_targets).mean()
+            - (b[row_indices].argmax(axis=1) == sample_targets).mean()
+        )
+        rows = np.arange(len(sample_targets))
+        nll_a = -np.log(np.clip(a[row_indices][rows, sample_targets], 1e-12, 1.0)).mean()
+        nll_b = -np.log(np.clip(b[row_indices][rows, sample_targets], 1e-12, 1.0)).mean()
+        nll_deltas.append(nll_a - nll_b)
+    return {
+        "group_count": int(len(unique)),
+        "repetitions": repetitions,
+        "seed": seed,
+        "accuracy_delta_mean": float(np.mean(accuracy_deltas)),
+        "accuracy_delta_ci95": [float(x) for x in np.quantile(accuracy_deltas, [0.025, 0.975])],
+        "nll_delta_mean": float(np.mean(nll_deltas)),
+        "nll_delta_ci95": [float(x) for x in np.quantile(nll_deltas, [0.025, 0.975])],
+    }
 
 CONDITIONS = ("text_only", "image_only", "paired")
 OPTION_ORDER = ["unanswerable", "answerable"]

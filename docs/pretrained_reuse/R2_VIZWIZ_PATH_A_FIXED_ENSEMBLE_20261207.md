@@ -43,6 +43,8 @@ summaries.
 
 - Script: `scripts/analyze_vizwiz_path_a_fixed_ensemble.py`.
 - Tests: `tests/test_analyze_vizwiz_path_a_fixed_ensemble.py`.
+- The posthoc reader and metric functions use NumPy only; CI does not need the
+  model-training PyTorch dependency to collect or run these tests.
 - Input prediction SHA-256 values and result hash are recorded in
   [`vizwiz-fixed-ensemble-20261207.json`](../../manifests/pretrained_reuse/vizwiz-fixed-ensemble-20261207.json).
 - Local result: `D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-fixed-ensemble-20261207-attempt-01\result.json`.
