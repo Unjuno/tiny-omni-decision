@@ -223,6 +223,43 @@ its machine-readable receipt is
 It verifies the feature-cache SHA, reads no raw media, performs no fitting,
 and refuses to overwrite an existing report.
 
+### TRAIN-only event-sampling comparison
+
+To estimate how much event coverage is available without touching validation,
+a separate deterministic sampler audit processed TRAIN episode actions only.
+It compared the current three evenly spaced queries with a candidate that
+greedily picks up to three target frames to cover base-motion activity,
+control-mode transitions and gripper-close transitions, then fills any
+remaining slots with current uniform positions. The number of queries per
+episode stays at three.
+
+On TRAIN, event-aware coverage reached every episode where each event existed:
+GetToastedBread base-motion/control-mode/gripper transitions 52/52 each,
+MultistepSteaming all three 48/48 each, PortionOnSize all three 46/46 each,
+ChooseRipeFruit gripper transitions 43/43, and SizeSorting gripper transitions
+36/36. Under the uniform policy, the corresponding coverage was 0/52 for all
+three GetToastedBread event types, 15/48 base motion and 2/48 for each of the
+other two MultistepSteaming event types, 45/46 base motion but 0/46 for
+PortionOnSize mode and gripper transitions, 1/43 ChooseRipeFruit gripper
+transitions, and 0/36 SizeSorting gripper transitions.
+
+This is evidence of sampling coverage only, not better action quality. The
+event-aware policy is target-label-conditioned and deliberately oversamples
+rare event frames; its distribution cannot be used for validation or
+checkpoint selection. Any later training comparison must freeze this policy
+on TRAIN, keep evaluation sampling independent of target labels, use
+type-appropriate metrics for categorical control mode, and obtain new
+group-disjoint validation data first. The screened 243 fresh scene groups
+have all already been assigned to the existing TRAIN/validation split, so this
+cohort contains zero new unexposed validation groups. No model was trained or
+evaluated in this audit.
+
+Reproduction code and its SHA-bound receipt are
+[audit_robocasa365_train_event_sampling.py](../../scripts/pretrained_reuse/audit_robocasa365_train_event_sampling.py)
+and [robocasa365-train-event-sampling-audit-20261208.json](../../manifests/pretrained_reuse/robocasa365-train-event-sampling-audit-20261208.json).
+The script verifies source archive hashes, group identity and equality of the
+previously cached TRAIN target labels to source Parquet values.
+
 ### Training curve and reproducibility
 
 Each readout used seed 17 and early stopping on validation macro normalized

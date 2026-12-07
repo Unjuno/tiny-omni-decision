@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-train-event-sampling-audit-20261208",
+  "status": "PASS_TRAIN_ONLY_ACTION_EVENT_SAMPLING_AUDIT",
+  "source_commit": "0126e7ae3c7f25e7fa1f9afff9ccf5caaef8e6ef",
+  "reproduction": {
+    "script": "scripts/pretrained_reuse/audit_robocasa365_train_event_sampling.py",
+    "script_sha256": "cdba67ed49b2d8a8a5dce8e96e045615337382cac77d00ad93153933f8e47175",
+    "external_output": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-train-event-sampling-audit-20261208-attempt-01/audit.json",
+    "external_output_sha256": "6222e60e2e5f0f45c2de025354f257be49641f1252d130b62ec476d89b4a5237"
+  },
+  "inputs": {
+    "feature_archive_sha256": "394d03063e984f09ac20fc1d7b84a4e9df4fe1e5ce8947c7da2443251707b966",
+    "feature_metadata_sha256": "623b245df498ace0e865a0aaeee7b685476a493428fd53e633db84a6145069cd",
+    "archive_receipt_sha256": "46ecba65c3e90d4b3d490e4f10e50d22ebefb135ff5b1d15513c9de14e17e3cc",
+    "frozen_scene_split_sha256": "e058665a2f2065e82c48769d99cb5d7884ff4ba45fefcef86a6e7c6fac375722"
+  },
+  "scope": {
+    "train_sample_ids": 675,
+    "train_episodes": 225,
+    "train_scene_groups": 194,
+    "validation_arrays_read": false,
+    "validation_labels_used": false,
+    "model_fit": false,
+    "video_decoded": false,
+    "sealed_or_target_split_read": false
+  },
+  "policies": {
+    "uniform": "Current three deterministic evenly spaced query frames per episode.",
+    "event_aware_candidate": "Greedily select up to three q+20 target frames covering base_motion_active, control_mode_transition and gripper_close_transition, then fill from current uniform query positions."
+  },
+  "train_event_episode_recall": {
+    "ChooseRipeFruit": {
+      "eligible_gripper_transition_episodes": 43,
+      "uniform_covered": 1,
+      "event_aware_covered": 43
+    },
+    "GetToastedBread": {
+      "eligible_base_motion_episodes": 52,
+      "uniform_covered_base_motion": 0,
+      "event_aware_covered_base_motion": 52,
+      "eligible_control_mode_transition_episodes": 52,
+      "uniform_covered_control_mode_transition": 0,
+      "event_aware_covered_control_mode_transition": 52,
+      "eligible_gripper_transition_episodes": 52,
+      "uniform_covered_gripper_transition": 0,
+      "event_aware_covered_gripper_transition": 52
+    },
+    "MultistepSteaming": {
+      "eligible_episodes_per_event": 48,
+      "uniform_covered_base_motion": 15,
+      "uniform_covered_control_mode_transition": 2,
+      "uniform_covered_gripper_transition": 2,
+      "event_aware_covered_all_three_events": 48
+    },
+    "PortionOnSize": {
+      "eligible_episodes_per_event": 46,
+      "uniform_covered_base_motion": 45,
+      "uniform_covered_control_mode_transition": 0,
+      "uniform_covered_gripper_transition": 0,
+      "event_aware_covered_all_three_events": 46
+    },
+    "SizeSorting": {
+      "eligible_gripper_transition_episodes": 36,
+      "uniform_covered": 0,
+      "event_aware_covered": 36
+    }
+  },
+  "interpretation": "This TRAIN-only sampling simulation shows event coverage can increase while retaining three queries per episode. It intentionally changes the event distribution and provides no evidence of model-quality improvement. It is not suitable for validation or checkpoint selection.",
+  "fresh_group_limit": {
+    "screened_fresh_unique_scene_groups": 243,
+    "already_partitioned_train_plus_existing_validation": 243,
+    "new_unexposed_validation_groups_in_this_cohort": 0
+  }
+}

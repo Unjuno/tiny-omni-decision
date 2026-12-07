@@ -29,6 +29,14 @@ This is a query-coverage limitation, so the recorded readout scores should not
 be interpreted as full-trajectory action coverage. See the [data analysis](docs/pretrained_reuse/R2_ROBOCASA365_PATHA_ACTION_PROBE_20261208.md#data-quality-and-limits),
 [label-support receipt](manifests/pretrained_reuse/robocasa365-action-label-support-audit-20261208.json),
 and [source-frame reconciliation](manifests/pretrained_reuse/robocasa365-query-action-coverage-audit-20261208.json).
+An additional TRAIN-only sampler simulation retained three queries per episode
+and raised coverage to every eligible episode for base-motion, control-mode
+and gripper transitions, compared with many misses under uniform sampling.
+Because it selects using target labels, this is only a training-candidate
+coverage audit, not a quality result or validation policy. All 243 fresh
+scene groups in this cohort are already assigned to the exposed split; there
+are no new held-out groups here. See the
+[TRAIN-only comparison](manifests/pretrained_reuse/robocasa365-train-event-sampling-audit-20261208.json).
 
 **2026-12-08 R2 RoboCasa365 five-task scene split:** Aggregating pinned audits
 for four screened pretraining tasks plus the unfit GetToastedBread TRAIN
