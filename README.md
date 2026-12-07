@@ -1183,8 +1183,10 @@ task coverage do not support multimodal/product promotion. See the
 [protocol and complete result](docs/pretrained_reuse/R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md).
 
 VizWiz Path A's official publisher-validation annotations have now received a
-metadata-only audit. Image filenames are disjoint, but question text overlaps
-both train and development validation, and unanswerable prevalence is higher
-than in the frozen development data. The annotations are exposed, not a blind
-audit; image-byte overlap and fixed-model external scoring remain pending.
+data and media-identity audit. Although image filenames are disjoint, exact
+image bytes overlap: 130 publisher-validation rows share media with frozen
+train and 27 with frozen development validation. The fixed-model external
+assessment is therefore blocked; no model score was produced. Question text
+also overlaps both splits, and unanswerable prevalence is higher than in the
+frozen development data. The annotations are exposed, not a blind audit.
 [Audit and source hashes](docs/pretrained_reuse/R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md).

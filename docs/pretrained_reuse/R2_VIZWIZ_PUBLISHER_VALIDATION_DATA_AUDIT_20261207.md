@@ -2,12 +2,13 @@
 
 ## Scope
 
-This is a CPU-only metadata audit of the official VizWiz publisher validation
-annotations against the frozen Path A train and development-validation files.
-It did not load image pixels, the publisher test annotation, any sealed-audit
-data, or a model. It did not train, select, or change a checkpoint. The
-publisher validation annotations have now been opened and summarized, so they
-must not be described as blind in future work. No model score is reported.
+This is a CPU-only data-integrity audit of the official VizWiz publisher
+validation annotations and images against the frozen Path A train and
+development-validation files. It did not load the publisher test annotation,
+any sealed-audit data, or a model. It did not train, select, or change a
+checkpoint. The publisher validation annotations have now been opened and
+summarized, so they must not be described as blind in future work. No model
+score is reported.
 
 The publisher lists 4,319 validation image/question pairs and licenses this
 work under CC BY 4.0. The validation image archive is 3,488,913,457 bytes;
@@ -40,9 +41,9 @@ The summary JSON SHA-256 is
 The Path A development split contains 15,392 train and 5,131 development
 validation rows from the official publisher training records. The new official
 publisher validation contains 4,319 rows and 4,319 distinct image filenames.
-No image filename appears in either frozen development split. This is a
-filename/ID check only: exact image-byte overlap remains unknown because the
-validation image archive was not downloaded or hashed.
+No image filename appears in either frozen development split. A subsequent
+byte-level audit (recorded below) found substantial exact-media overlap despite
+the disjoint filenames.
 
 Normalized question text is reused across these partitions:
 
@@ -79,17 +80,45 @@ report classwise metrics and calibration, alongside aggregate accuracy. The
 larger official validation set is useful as an exposed external assessment,
 but it is not a blind audit and its question-text overlap must be disclosed.
 
+## Exact-media overlap follow-up — 2026-12-07
+
+The pinned validation image archive was downloaded over HTTPS with the pinned
+ETag and exact size. Its SHA-256 is
+`7cc829c1fbcbc9ffd0a895f9df33d4b365557289c037a578ea9f812e41422469`.
+Images were read and decoded directly from the ZIP; pixels were not extracted
+to disk. The validation-to-train exact JPEG-byte audit found:
+
+| Set | Validation rows whose image bytes occur in set | Distinct shared image hashes |
+|---|---:|---:|
+| Entire official publisher train image archive | 157 | 149 |
+| Frozen Path A train (15,392 rows) | 130 | 123 |
+| Frozen Path A development validation (5,131 rows) | 27 | 26 |
+
+The 157 validation rows have no filename overlap with the frozen splits. This
+is a concrete example of why filename-based partition checks are insufficient.
+Since Path A consumes image/question pairs, repeated image content across
+splits contaminates the proposed external assessment even when the question
+differs. The fixed evaluator's exact-hash gate rejects the assessment, and it
+was not run. No checkpoint selection or tuning used these results.
+
+Pinned media artifacts are outside Git under
+`D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-publisher-validation-audit-20261207-attempt-01`:
+
+| Artifact | SHA-256 |
+|---|---|
+| Download receipt | `e97baba369e1e7d5ca862843a36c9dc8fe483100aaedb1c03ea89e18b861c32b` |
+| Media-overlap summary | `6e45293108222e798bab652585f54eee11c8cd8566cd259a97c577b3ccc2d417` |
+| Validation filename-to-image-hash manifest | `c792a4ec7a8915db4f0a32826c453f56776be98bc83e8e63909fd7e05b0abd47` |
+
 ## Decision and limits
 
 - Keep the existing selected Path A checkpoint and all legacy results intact.
 - Do not use this metadata audit to tune or select a new model.
-- If external model scoring proceeds, evaluate the already-selected checkpoint
-  once with the frozen preprocessing and report all publisher-validation rows,
-  answerability class metrics, crowd-vote status, and the predeclared
-  seen/unseen-question strata. This will be an exposed assessment, not a blind
-  final test.
-- Before claiming zero media overlap, retrieve and hash validation images
-  against the frozen train/development image-identity manifest.
+- Do not score this publisher validation with the frozen Path A checkpoint:
+  157 rows share exact media with frozen train/development, and the annotations
+  and aggregate properties are already exposed. A future independent
+  assessment needs a newly sourced, media-disjoint cohort and a predeclared
+  split protocol.
 - The audit does not establish 95–98% quality, multi-modality, or general
   Decision performance. It only characterizes this narrow visual
   answerability dataset and its split/label properties.

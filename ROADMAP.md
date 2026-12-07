@@ -4465,3 +4465,12 @@ annotations are now exposed and must not be treated as a blind audit. Keep the
 selected checkpoint fixed and disclose these properties in any one-time
 external assessment. See
 [`R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md`](docs/pretrained_reuse/R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md).
+
+**2026-12-07 R2 VizWiz exact-media integrity follow-up:** Hashing the official
+publisher-validation image archive found exact JPEG-byte overlap in 157 of
+4,319 rows: 130 rows overlap frozen Path A train and 27 overlap its development
+validation, despite zero filename overlap. The fixed-model external assessment
+was correctly blocked by the media-hash gate and was not run. This publisher
+validation is not eligible for Path A scoring; future external evidence needs
+a new media-disjoint cohort. No model/data/checkpoint was changed. See the
+[audit with pinned artifact hashes](docs/pretrained_reuse/R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md).
