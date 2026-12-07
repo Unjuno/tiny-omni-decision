@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "screen_id": "bbbd-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "REVIEW_ONLY_NOT_ADMITTED_FOR_VIDEO_SENSOR_DECISION",
+  "source": {
+    "name": "Brain, Body, and Behavior Dataset",
+    "publisher": "City College of New York / City University of New York",
+    "project_url": "https://bbbd.pythonanywhere.com/",
+    "zenodo_record_id": 24024314,
+    "doi": "10.5281/zenodo.24024314",
+    "version": "1.2",
+    "zenodo_api_url": "https://zenodo.org/api/records/24024314",
+    "zenodo_api_response_sha256_utf8": "9A147AA446AB465DAAD19987C8C73C3F6DDBAB53B2F85424D40B5E6BCD2C10D3",
+    "license": "CC BY 4.0",
+    "license_id": "cc-by-4.0",
+    "data_collection_irb_and_consent": "CUNY IRB approval and participant informed consent are reported by publisher",
+    "stimulus_video_rights": "UNKNOWN; external YouTube videos are not included in the licensed BBBD physiological archives"
+  },
+  "inventory": {
+    "archive_count": 5,
+    "total_archive_bytes": 24244784925,
+    "archives": [
+      {"experiment": 1, "name": "experiment1.zip", "bytes": 893194864, "md5": "10ee25a12247cbf3247453af886e4ea3"},
+      {"experiment": 2, "name": "experiment2.zip", "bytes": 4544057121, "md5": "bdecf4cac89bf9440cf766cf5adec75f"},
+      {"experiment": 3, "name": "experiment3.zip", "bytes": 6296694769, "md5": "2c2d306b9b98d73c4181e1e27b9f000f"},
+      {"experiment": 4, "name": "experiment4.zip", "bytes": 5466045891, "md5": "545395d1b5fbe9bd02b4b45ac0afe9eb"},
+      {"experiment": 5, "name": "experiment5.zip", "bytes": 7044792280, "md5": "4702cbf271f875318be51e2f4e6df067"}
+    ],
+    "recordings_inventory_url": "https://bbbd.pythonanywhere.com/static/data/recordings.csv",
+    "recordings_inventory_bytes": 87597,
+    "recordings_inventory_sha256_utf8": "A5ABE3203795731C163969D0E038B1F173C874A76B8B52AB28752074FF1ABEF0",
+    "recordings_inventory_rows": 1457,
+    "raw_payloads_downloaded": false
+  },
+  "experiments": [
+    {"experiment": 1, "participants": 27, "recordings": 263, "conditions": ["attentive", "distracted"], "stimuli": 5, "eeg": 0, "ecg": 0, "gaze": 263},
+    {"experiment": 2, "participants": 31, "recordings": 310, "conditions": ["attentive", "distracted"], "stimuli": 5, "eeg": 291, "ecg": 310, "gaze": 302},
+    {"experiment": 3, "participants": 29, "recordings": 338, "conditions": ["attentive", "distracted"], "stimuli": 6, "eeg": 332, "ecg": 321, "gaze": 323},
+    {"experiment": 4, "participants": 43, "recordings": 258, "conditions": ["attentive_untested", "attentive_tested"], "stimuli": 6, "eeg": 256, "ecg": 258, "gaze": 252},
+    {"experiment": 5, "participants": 48, "recordings": 288, "conditions": ["attentive", "intervention"], "stimuli": 3, "eeg": 279, "ecg": 288, "gaze": 288}
+  ],
+  "grouping": {
+    "participants_total": 178,
+    "participants_are_disjoint_across_experiments": true,
+    "participant_ids_restart_per_experiment": true,
+    "required_group_key": ["experiment", "subject"],
+    "official_train_validation_test_split": false,
+    "largest_single_experiment_groups": 48,
+    "provisional_quality_floor_groups": 200,
+    "quality_floor_group_pass": false
+  },
+  "task_and_modality": {
+    "released_model_input_modalities": ["EEG", "ECG", "EOG", "respiration", "gaze", "pupil", "head position"],
+    "recorded_audio_input": false,
+    "participant_video_input": false,
+    "stimulus_videos_in_archive": false,
+    "quiz_questionnaires_available": true,
+    "quiz_contract": "stimulus-specific multiple-choice memory questions; options randomized at presentation; v1.2 scoring rules include exact choice-order handling for experiments 4/5",
+    "condition_labels_are_experimental_manipulations": true,
+    "video_dependent_target_rights_resolved": false
+  },
+  "known_quality_and_integrity_notes": [
+    "Task and modality sets differ across the five experiments; do not pool rows as one task.",
+    "Experiment 4/5 contain a documented non-physiological 16 Hz EEG artifact.",
+    "Participant-grouped evaluation is feasible by (experiment, subject), but each task cohort is small.",
+    "External stimulus rights are not covered by the CC BY 4.0 license of the released BBBD files."
+  ],
+  "decision": {
+    "core_path_a_admitted": false,
+    "video_sensor_fusion_admitted": false,
+    "audio_video_task_admitted": false,
+    "possible_future_use": "experiment-specific sensor plus questionnaire probe only, with participant-grouped split and explicit non-blind exploratory limits"
+  },
+  "acquisition_and_execution": {
+    "metadata_only": true,
+    "recordings_csv_metadata_fetched": true,
+    "physiology_payload_downloaded": false,
+    "questionnaire_response_rows_opened": false,
+    "video_stimuli_downloaded": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "sealed_audit_accessed": false,
+    "c_free_gib_at_screen": 1.51
+  },
+  "report": "docs/pretrained_reuse/R2_BBBD_SOURCE_TASK_SCREEN_20261207.md"
+}
