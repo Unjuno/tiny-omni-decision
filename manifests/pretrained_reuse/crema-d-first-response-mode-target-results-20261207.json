@@ -148,5 +148,6 @@
     "test_sha256": "d26592ab71016445a1dc0badf6b331442ade522a755a8da05a60be6bee6bf544",
     "command_template": "python -m scripts.audit_crema_d_train_mode_targets_first_response --output <new-empty-output-path>"
   },
-  "report": "docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md"
+  "report": "docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md",
+  "label_semantics_note": "Source-native response code N is named Neutral by the pinned README and vote tabulator. The original paper describes the sixth crowd response option as No Emotion. The original response form/codebook linking the displayed wording to stored N was not retrieved, so the natural-language equivalence remains unresolved. Preserve N as the native class; do not relabel it no_emotion or conflate it with actor-intended NEU."
 }

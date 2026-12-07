@@ -54,7 +54,7 @@
   "interpretation_limits": [
     "The official response file is described as repeat-cleaned; this observed duplicate-key conflict is unresolved.",
     "No recommendation to drop or relabel records follows from the audit.",
-    "Stored code N semantics and ODbL/DbCL model-distribution implications remain unresolved.",
+    "Source-native response code N is named Neutral by the pinned README/tabulator, while the paper describes the sixth crowd option as No Emotion; their semantic equivalence remains unresolved. Preserve N; do not relabel it no_emotion or actor-intended NEU. ODbL/DbCL model-distribution implications remain unresolved.",
     "No fit or modality-specific loss comparison is justified by this receipt."
   ]
 }

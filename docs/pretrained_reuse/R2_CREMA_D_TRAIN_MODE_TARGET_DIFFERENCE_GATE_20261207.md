@@ -78,8 +78,11 @@ and [pinned processing script](https://github.com/CheyneyComputerScience/CREMA-D
 
 Do not construct training targets or fit this source from the duplicate
 records until the repeat-vote rule is verified against the publisher's
-processing provenance. The stored `N` code's mapping remains unresolved, and
-the ODbL/DbCL implications for distributing model weights remain under review.
+processing provenance. The source-native output label `N` is named “Neutral” by its README and
+tabulator, while the paper describes the corresponding survey option as “No
+Emotion”; the form-to-code semantic equivalence remains unresolved. Do not
+relabel `N` or conflate it with actor-intended `NEU`. The ODbL/DbCL
+implications for distributing model weights remain under review.
 The 64 TRAIN actors are not independent test groups, and no held-out labels,
 media, model, GPU, or sealed audit were accessed. No training or source-license
 agreement was initiated.

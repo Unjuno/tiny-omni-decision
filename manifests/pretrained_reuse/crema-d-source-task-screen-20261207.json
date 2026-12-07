@@ -77,8 +77,8 @@
   },
   "quality_evidence": {
     "perceived_label_schema_reconciled": false,
-    "perceived_label_semantic_map": "The primary paper defines five expressed emotions plus a No Emotion response option but does not map stored response code N to that option. N-to-no_emotion is an unresolved hypothesis, distinct from actor-intended filename code NEU. Original response form/codebook remains unverified, so do not construct targets yet.",
-    "source_naming_mismatch": "README and pinned tabulation code call response code N Neutral, while the primary paper specifies No Emotion as the sixth response option; preserve this upstream mismatch in derived artifacts.",
+    "perceived_label_semantic_map": "Source-native response code N is named Neutral by the pinned README and vote tabulator. The original paper describes the sixth crowd response option as No Emotion. The original response form/codebook linking the displayed wording to stored N was not retrieved, so the natural-language equivalence remains unresolved. Preserve N as the native class; do not relabel it no_emotion or conflate it with actor-intended NEU.",
+    "source_naming_mismatch": "Source-native response code N is named Neutral by the pinned README and vote tabulator. The original paper describes the sixth crowd response option as No Emotion. The original response form/codebook linking the displayed wording to stored N was not retrieved, so the natural-language equivalence remains unresolved. Preserve N as the native class; do not relabel it no_emotion or conflate it with actor-intended NEU.",
     "krippendorff_alpha_all_emotion_labels": 0.42,
     "krippendorff_alpha_at_least_80_percent_agreement": 0.79,
     "mean_rater_reference_correlation_audio_only": 0.62,
@@ -103,7 +103,7 @@
   "limits": [
     "Only 91 independent actor groups limit person-held-out uncertainty.",
     "This is an acted English speech emotion-perception task, not general emotion understanding.",
-    "The source tabulation names response code N Neutral although the primary paper specifies No Emotion as the sixth response option; the paper does not map the stored code to that option. Retain the mismatch and verify the raw response-to-code conversion against the original form/codebook before fitting.",
+    "Source-native response code N is named Neutral by the pinned README and vote tabulator. The original paper describes the sixth crowd response option as No Emotion. The original response form/codebook linking the displayed wording to stored N was not retrieved, so the natural-language equivalence remains unresolved. Preserve N as the native class; do not relabel it no_emotion or conflate it with actor-intended NEU.",
     "TFDS supplies audio only; an audiovisual split must be separately verified by actor.",
     "ODbL/DbCL model artifact implications are unresolved."
   ]

@@ -104,6 +104,8 @@ hard-label ambiguity, not model accuracy. Nominal Krippendorff alpha was
 pinned receipt was rerun to a new attempt path and matches the fixed
 source/split counts. No held-out labels or GPU were used.
 
+**2026-12-07 R2 CREMA-D label-semantics correction:** Reconciled the pinned README and vote tabulator with the original paper after an earlier follow-up overstated that the `N` meaning was fully resolved. The source pipeline explicitly names its fifth native output class `Neutral`, while the paper describes the survey response option as “No Emotion”; the original response form/codebook was not recovered. Preserve raw/source class `N`; do not relabel it to `no_emotion` or actor-intended `NEU`. This corrects interpretation only: it does not change TRAIN statistics, resolve the repeated-response provenance issue, or admit the source for fitting. See the [correction](docs/pretrained_reuse/R2_CREMA_D_LABEL_SEMANTICS_CORRECTION_20261207.md).
+
 **2026-12-07 R2 CREMA-D repeat-item rule follow-up:** The original CREMA-D
 paper documents three repeated items per modality; the first rating enters
 the dataset and the later presentation is only a consistency check. A separate
@@ -270,14 +272,13 @@ rows were not parsed. A second metadata-only reconciliation verified 7,442
 one-to-one AudioWAV/VideoFlash filename pairs across 91 actors, with zero
 unmatched stems. A deterministic 64/9/18 actor split is recorded as a
 preflight only (5,235/737/1,470 clips); it is neither sealed nor admitted for
-fitting. A label-semantic discrepancy remains: the paper describes five
-perceived-emotion choices plus “No Emotion,” while the README and vote
-tabulation code name response code `N` “Neutral.” A pinned TRAIN-only audit
-verified all six response codes across voice/face/AV and found 154,439 TRAIN
-ratings; `N` is the largest class. The paper defines a “No Emotion” response
-option but does not map stored code `N` to it; `N` → `no_emotion` remains an
-unverified hypothesis, distinct from actor-intended `NEU`. The original
-response form/codebook conversion is still unverified. Per-clip vote support is
+fitting. A label-semantic discrepancy remains: the README and vote tabulator
+name source code `N` “Neutral”, while the paper describes the crowd response
+option as “No Emotion”; the original form/codebook linking the words to stored
+`N` was not recovered. Keep `N` source-native and distinct from actor-intended
+`NEU`; do not relabel it. The numeric TRAIN audit remains unchanged. See the
+[label-semantics correction](docs/pretrained_reuse/R2_CREMA_D_LABEL_SEMANTICS_CORRECTION_20261207.md).
+Per-clip vote support is
 6–12 (median 10); average majority shares are 0.624 voice / 0.694 face / 0.720
 AV. No held-out label summary or model fit was produced. See the [source/task screen](docs/pretrained_reuse/R2_CREMA_D_SOURCE_TASK_QUALITY_SCREEN_20261207.md)
 and [train-label audit](manifests/pretrained_reuse/crema-d-train-label-audit-20261207.json)

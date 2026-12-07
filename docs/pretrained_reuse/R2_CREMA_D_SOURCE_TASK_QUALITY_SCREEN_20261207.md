@@ -86,19 +86,19 @@ This is a preflight split, not an untouched sealed audit: the public paper and
 filename conventions are already known. Keep the evaluation labels and media
 out of iterative development if this task is admitted. The TRAIN-only vote
 schema audit found six response codes in all three query modes; `N` is the
-largest category in TRAIN. The primary paper explicitly says raters choose
-anger, disgust, fear, happy, or sad, with “No Emotion” as the alternative;
-the pinned README and vote tabulator instead name response code `N`
-“Neutral”. The paper defines the response option but does not map stored code
-`N` to it. Treat `N` → `no_emotion` only as an unresolved hypothesis, distinct
-from actor-intended filename code `NEU`. The original response form or
-codebook was not retrieved, and the upstream naming mismatch must remain
-visible in derived data and documentation. Do not reinterpret `N` as an
-actor-neutral target or train until the conversion from raw response code to
-the paper's response-option semantics is independently checked against the
-source form/codebook. The paper also reports
-three intensity levels only for one sentence; intensity should not be promoted
-to a general target based on this data.
+largest category in TRAIN. The pinned README and vote tabulator explicitly use
+response code `N` for the source-native output category named “Neutral”. The primary paper's survey
+protocol, however, says raters selected anger, disgust, fear, happy, sad, or
+“No Emotion”; the original form/codebook that links its displayed option to the
+stored code was not recovered. Therefore the code-level target is known as
+`N`, but the natural-language equivalence between `N`/“Neutral” and “No
+Emotion” remains unresolved. Preserve `N` as the source-native class in any
+reproduction; do not silently rename it `no_emotion`, conflate it with the
+actor-intended filename code `NEU`, or claim a neutral-expression target. This
+semantic mismatch is documented in the
+[label-semantics correction](R2_CREMA_D_LABEL_SEMANTICS_CORRECTION_20261207.md).
+The paper also reports three intensity levels only for one sentence; intensity
+should not be promoted to a general target based on this data.
 
 The pinned TRAIN response audit covered 154,439 ratings from all 64 TRAIN
 actors. Each of the 5,235 train clips had ratings in voice-only, face-only,
@@ -114,18 +114,14 @@ drop ambiguous clips. Exact class counts and hashes are in the
 
 The source reports 7,442 acted clips from 91 actors (48 men, 43 women, ages
 20–74), 12 fixed sentences, six intended emotion categories, and four acted
-intensity codes. There is a material label-schema mismatch: the paper says
-raters selected one of five target emotions or “No Emotion,” while the pinned
-README and vote-tabulation code label the six response codes `A,D,F,H,N,S` as
-anger, disgust, fear, happy, neutral, and sad. The paper defines “No Emotion”
-as a response option but does not identify which stored code represents it;
-the tabulation's “Neutral” naming therefore cannot be resolved from the paper
-alone. The TRAIN-only audit confirms that all six codes occur in every query
-mode. Because the original response form or codebook has not been retrieved,
-the mapping from stored codes to response options is unresolved and no target
-mapping is cleared for construction. The candidate
-output is five perceived emotions plus `no_emotion`, not a neutral-expression
-classifier. A total of 2,443 crowd
+intensity codes. There is a material label-schema mismatch: the pinned README
+and vote processor name source response code `N` “Neutral”, while the paper
+describes the sixth crowd-response option as “No Emotion”. The source-native six-code
+label set is explicit (`A,D,F,H,N,S`), but the original form/codebook linking
+the screen wording to the stored `N` is unavailable. Keep `N` as the native
+class and do not relabel it as `no_emotion` or actor-intended `NEU`; the
+semantic alias remains unresolved. The TRAIN-only audit confirms all six
+native codes occur in every query mode. A total of 2,443 crowd
 raters each judged 90 clips: 30
 voice-only, 30 face-only, and 30 audiovisual. The repository says 95% of clips
 have more than seven ratings. It records ratings separately by presentation
@@ -170,10 +166,9 @@ and describe results as a narrow acted-speech task.
 2. Ensure at least the preserved local storage reserve after staging the
    minimum matched audio/video subset; avoid a full multi-format 7.55 GB clone
    if a hash-pinned official AV subset can be justified.
-3. Preserve the upstream naming mismatch. Treat `N=no_emotion` as an
-   unresolved hypothesis, never an established map or actor-intended `NEU`;
-   the conversion from original response form to raw response code is still
-   unverified. Retain the mismatch in derived labels.
+3. Preserve the upstream naming mismatch. Keep `N` as the source-native class;
+   do not relabel it `no_emotion` or actor-intended `NEU`. The conversion from
+   the original response form's wording to the stored code remains unverified.
 4. Build a metadata-only actor/clip inventory and hash a deterministic
    actor-disjoint train/validation/evaluation split before opening evaluation
    votes. Reconcile the 7,442 publisher count with the TFDS builder's four

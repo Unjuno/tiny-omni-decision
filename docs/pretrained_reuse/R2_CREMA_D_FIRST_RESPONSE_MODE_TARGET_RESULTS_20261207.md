@@ -107,14 +107,17 @@ intended its cleaned file to contain the remaining duplicates.
 
 ## Label-code clarification
 
-The pinned [dataset README](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/README.md)
-maps vote code `N` to Neutral. The pinned
+The pinned README and
 [`tabulateVotesV2.r`](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/tabulateVotesV2.r)
-preserves the `A,D,F,H,N,S` emotion-code order and names the fifth output
-column `NeutralMeanResp`. The original paper includes neutral among the six
-target categories. The earlier uncertainty about `N` is therefore resolved
-for this pinned source; this does not resolve licensing or validation-size
-limits.
+name source response code `N` “Neutral” and place it in the fifth output
+column. The original paper's survey-protocol text instead says the rater could
+select one of five emotions or “No Emotion”. The stored output class is
+therefore explicit as source-native `N`; its exact natural-language equivalence
+to the form option remains unresolved because the original form/codebook was
+not retrieved. This is distinct from the actor-intended `NEU` filename code.
+Retain `N` without relabeling in any replication. See the [label-semantics
+correction](R2_CREMA_D_LABEL_SEMANTICS_CORRECTION_20261207.md). Licensing and
+validation-size limits also remain open.
 
 ## Interpretation and remaining gates
 
