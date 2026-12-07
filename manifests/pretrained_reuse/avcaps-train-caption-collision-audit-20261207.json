@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "avcaps-train-caption-collision-audit-20261207-attempt-01",
+  "status": "TRAIN_MULTI_POSITIVE_COLLISIONS_CONFIRMED_SOURCE_NOT_ADMITTED",
+  "source": {
+    "revision": "zenodo:14536325:v1:2024-12-20",
+    "split": "train_only",
+    "url": "https://zenodo.org/api/records/14536325/files/train_captions.json/content",
+    "bytes": 1586387,
+    "sha256": "583ceb03a913d53e9483fcd1912783b5fa004fbeff35ec093a5190b2c2ac16ba",
+    "video_records": 1661
+  },
+  "method": {
+    "normalization": "Unicode NFKC, casefold, Unicode word-token sequence",
+    "duplicate_captions_within_clip_counted_once": true,
+    "raw_caption_text_written_to_output": false
+  },
+  "caption_fields": {
+    "audio_captions": {
+      "unique_normalized_captions": 4438,
+      "caption_keys_shared_across_clips": 154,
+      "caption_video_associations_for_shared_keys": 431,
+      "distinct_affected_video_records": 374,
+      "max_positive_video_count_for_one_caption": 22
+    },
+    "visual_captions": {
+      "unique_normalized_captions": 5807,
+      "caption_keys_shared_across_clips": 136,
+      "caption_video_associations_for_shared_keys": 370,
+      "distinct_affected_video_records": 313,
+      "max_positive_video_count_for_one_caption": 11
+    },
+    "audio_visual_captions": {
+      "unique_normalized_captions": 5974,
+      "caption_keys_shared_across_clips": 108,
+      "caption_video_associations_for_shared_keys": 292,
+      "distinct_affected_video_records": 252,
+      "max_positive_video_count_for_one_caption": 10
+    },
+    "GPT_AV_captions": {
+      "unique_normalized_captions": 4982,
+      "caption_keys_shared_across_clips": 1,
+      "caption_video_associations_for_shared_keys": 2,
+      "distinct_affected_video_records": 2,
+      "max_positive_video_count_for_one_caption": 2
+    }
+  },
+  "target_contract": {
+    "known_positive": "video explicitly annotated with the caption",
+    "unannotated_pair": "unknown",
+    "unknown_may_be_used_as_negative": false,
+    "all_known_positives_must_be_preserved": true
+  },
+  "external_output": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/avcaps-train-caption-collision-audit-20261207-attempt-01/audit.json",
+    "sha256": "a96f48f2ee0bb7e20019f9b0614c66a48f6683b674edceec048d1db9698d0707"
+  },
+  "access": {
+    "validation_or_test_captions": false,
+    "media": false,
+    "sealed_audit": false,
+    "model_or_gpu": false,
+    "training_or_evaluation": false,
+    "cloud_compute_or_cost": false
+  },
+  "report": "docs/pretrained_reuse/R2_AVCAPS_TRAIN_COLLISION_AUDIT_20261207.md"
+}

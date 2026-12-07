@@ -1,3 +1,13 @@
+**2026-12-07 R2 AVCaps TRAIN caption-collision audit:** Pinned TRAIN-only
+captions show multi-positive collisions: 108 human audio-visual captions
+annotate 252 distinct clips (15.17% of 1,661 TRAIN records); audio and visual
+collisions affect 374 and 313 clips. A caption-annotated clip is positive;
+unannotated pairs remain unknown unless independently adjudicated. Preserve
+every known positive and never sample it as a distractor. This does not admit
+AVCaps media or fitting: source-item rights and uploader-independent groups
+remain unresolved. See [audit](docs/pretrained_reuse/R2_AVCAPS_TRAIN_COLLISION_AUDIT_20261207.md)
+and [receipt](manifests/pretrained_reuse/avcaps-train-caption-collision-audit-20261207.json).
+
 **2026-12-07 R2 AVCaps audio–visual data screen:** Official TRAIN captions
 provide modality-specific audio, visual, and joint descriptions for the same
 1,661 clips, making this a promising representation-learning candidate. The
