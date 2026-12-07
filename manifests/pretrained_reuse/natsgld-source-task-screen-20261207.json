@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "screen_id": "natsgld-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "repository": "https://github.com/sneheshs/natsgld",
+    "branch": "main",
+    "commit": "5c4b50eb857db2c854ea8c90c627756004fb6f98",
+    "official_project_page": "https://www.snehesh.com/natsgld/",
+    "files": {
+      "README.md": {
+        "git_blob_sha1": "9234b678876c16ef49c3c9087a60e7ec36168321",
+        "size_bytes": 14672
+      },
+      "LICENSE": {
+        "git_blob_sha1": "315c2c7fd0f3673f5e5ae05b59d7257bc52bb1c7",
+        "size_bytes": 1073
+      },
+      "data/natsgld_metadata_v1.1.csv": {
+        "git_blob_sha1": "5476664c6f0ab58f6a75ed7bd28c53fc8ff6965d",
+        "size_bytes": 112529
+      },
+      "data/states_and_features/natsgld_LTL_v1.0_sample.npz": {
+        "git_blob_sha1": "30dbd48108831a48d743a5d1e8a37e8a64658aea",
+        "size_bytes": 13335154
+      },
+      "data/states_and_features/natsgld_states_and_features_v1.0_sample.npz": {
+        "git_blob_sha1": "0adae5afbf6f13d002a3ac3fd9df5b4b40f6b944",
+        "size_bytes": 9359696
+      }
+    }
+  },
+  "task_fit": {
+    "candidate_task": "interpret/select a robot action from paired speech and gesture",
+    "modalities_documented": ["audio", "video", "gesture keypoints", "text transcript"],
+    "documented_targets": ["LTL formula", "ground-truth action", "ground-truth object", "demonstration trajectory"],
+    "documented_ltl_sample_rows": 734,
+    "metadata_rows": 1204,
+    "participant_ids": 18,
+    "listed_mp4_count": 1204,
+    "listed_mp4_bytes": 996824257,
+    "official_split_files_found": false,
+    "participant_disjoint_split_possible_in_principle": true,
+    "limits": [
+      "This is a narrow HRI task source, not general multimodal Decision evidence.",
+      "No split or label mapping has been frozen.",
+      "Media and annotations include human recordings and require privacy/rights review."
+    ]
+  },
+  "license_gate": {
+    "publisher_page_scope": "non-commercial and research use; commercial licensing requires separate contact",
+    "repository_license_file": "MIT License",
+    "dataset_media_scope_resolved": false,
+    "license_accepted": false,
+    "maintainer_contacted": false,
+    "decision": "Do not use for product-directed training until dataset/media rights scope is explicitly clarified."
+  },
+  "acquisition": {
+    "metadata_csv_fetched_into_memory_for_aggregate_counts": true,
+    "metadata_saved_to_disk": false,
+    "sample_npz_downloaded": false,
+    "media_downloaded": false,
+    "model_or_gpu_used": false,
+    "training_run_started": false
+  },
+  "reconsideration_gates": [
+    "Explicit dataset/media license compatibility with intended product use",
+    "Frozen participant-disjoint split with group-overlap audit",
+    "Fixed task/label mapping and modality availability verification",
+    "Validation-only model selection and a separately protected audit set"
+  ],
+  "report": "docs/pretrained_reuse/R2_NATSGLD_SOURCE_TASK_SCREEN_20261207.md"
+}
