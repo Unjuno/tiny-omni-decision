@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "dataset_id": "robocasa-expanded-four-family-simulation",
+  "status": "RECONCILED_EXPOSED_DEVELOPMENT_PREDICTIONS",
+  "source_report_commit": "6a69ee5993104fe54384a227a52cdb568148493e",
+  "synthesis_commit": "69467afc7304769efb3a01ca3fa81fa5f6e6a2e9",
+  "training_source_commit": "1d6319dbf0313703ecb9a04d5c9c8b583ffc4139",
+  "ensemble_runner_source_commit": "7b6f4a792fcaf2fde08221f89f1571775d7b064b",
+  "result_artifact": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-expanded-multitask-ensemble-20261202-attempt-01\\result.json",
+  "result_sha256": "7c37b0541d37f741b074199ab3b2d42e63384e3594817658039935d921dc8133",
+  "ensemble_prediction_artifact": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-expanded-multitask-ensemble-20261202-attempt-01\\equal-weight-ensemble-predictions.jsonl",
+  "ensemble_prediction_sha256": "af2af3035a404a29a66101251595d9137613140bdd3a9f6a0ebe73e83066c7aa",
+  "validation": {
+    "records": 3001,
+    "scene_groups": 137,
+    "records_sha256": "ab2f026862794c229b83d2d9459e20be27a1fdfaa0cb801db13838b80d67330a",
+    "exposure": "already used for checkpoint selection and prior diagnostics; not blind"
+  },
+  "arms": {
+    "cross_attention_multitask": {
+      "best_epoch": 31,
+      "prediction_sha256": "0b622d7f8d12e6beda0fc3694e51b42c9675063d6e9338074d77a4a27e943bf4",
+      "macro_normalized_action_mae": 0.3249,
+      "macro_normalized_future_state_mae": 0.1932,
+      "stage": {
+        "count": 2177,
+        "accuracy": 0.8810289389067524,
+        "nll": 0.7872843682851417,
+        "brier": 0.21550125191157685,
+        "ece_15": 0.10187483075219789
+      }
+    },
+    "late_fusion_multitask": {
+      "best_epoch": 19,
+      "prediction_sha256": "fd0fcff8624ab69ec651e5145de0fd2186802fa122a589a8794d7a7573923aec",
+      "macro_normalized_action_mae": 0.3478,
+      "macro_normalized_future_state_mae": 0.2428,
+      "stage": {
+        "count": 2177,
+        "accuracy": 0.8787322002756086,
+        "nll": 0.7658779695692148,
+        "brier": 0.22157334614613164,
+        "ece_15": 0.10057538462325241
+      }
+    },
+    "fixed_equal_weight_ensemble": {
+      "weights": [0.5, 0.5],
+      "outputs_averaged": ["action", "future_state", "stage_probabilities"],
+      "validation_records": 3001,
+      "macro_normalized_action_mae": 0.3210,
+      "macro_normalized_future_state_mae": 0.1964,
+      "stage": {
+        "count": 2177,
+        "accuracy": 0.8865411116214975,
+        "nll": 0.5946210686144572,
+        "brier": 0.19235989495743158,
+        "ece_15": 0.07243153824788187
+      }
+    },
+    "matched_action_only_cross_attention": {
+      "best_epoch": 20,
+      "macro_normalized_action_mae": 0.3189
+    }
+  },
+  "paired_scene_group_bootstrap": {
+    "replicates": 10000,
+    "seed": 17,
+    "interval": "percentile 95%",
+    "ensemble_minus_cross_attention_action_mae": {
+      "estimate": -0.003846066771595269,
+      "interval": [-0.006388967049065497, -0.0013815522980301642]
+    },
+    "ensemble_minus_late_fusion_action_mae": {
+      "estimate": -0.026748379152267354,
+      "interval": [-0.029406055487827765, -0.02411501703066754]
+    },
+    "ensemble_minus_action_only_bootstrap": "not recorded"
+  },
+  "stage_label_coverage": {
+    "records": 2177,
+    "task_families": ["LoadDishwasher", "StirVegetables"],
+    "task_family_count_with_stage_labels": 2,
+    "total_task_family_count": 4,
+    "labels_are_simulator_derived": true
+  },
+  "interpretation": {
+    "ensemble_improves_stage_probability_metrics_vs_both_multitask_arms_on_exposed_validation": true,
+    "ensemble_beats_action_only_action_mae": false,
+    "evidence_that_auxiliary_losses_cause_gain": false,
+    "evidence_for_general_omni_quality": false,
+    "new_training_or_inference_performed": false,
+    "product_promotion": false
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA_EXPANDED_DATA_QUALITY_AUDIT_20261207.md"
+}

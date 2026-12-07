@@ -4136,9 +4136,14 @@ groups. However, the audited three-way Y-axis option target is 100% neutral for
 all 1,698 NavigateKitchen train rows. The existing four-loss model slightly
 worsened action normalized-MAE (0.3249 vs 0.3189 action-only); its
 future-video macro MSE (0.6125) lost to macro persistence (0.4254), although
-NavigateKitchen improved on its own. Do not interpret the four heads as proven
-specialization. See the [data audit](docs/pretrained_reuse/R2_ROBOCASA_EXPANDED_DATA_QUALITY_AUDIT_20261207.md)
-and the input-hash-pinned external reconciliation at
+NavigateKitchen improved on its own. A saved fixed 50:50 ensemble of two
+multi-output readouts reached action MAE 0.3210 and stage NLL/ECE 0.5946/0.0724,
+but it still did not beat action-only on MAE, and stage labels cover only two
+of four task families. Checkpoint-selection validation was already exposed.
+Do not interpret the heads or ensemble as proven specialization or product
+quality. See the [data audit](docs/pretrained_reuse/R2_ROBOCASA_EXPANDED_DATA_QUALITY_AUDIT_20261207.md),
+the [hash-pinned ensemble reconciliation](manifests/pretrained_reuse/robocasa-multitask-ensemble-reconciliation-20261207.json),
+and the input-hash-pinned external data reconciliation at
 `C:\CodexArtifacts\pretrained-reuse-r2-local\robocasa-expanded-data-quality-audit-20261207-attempt-01\audit.json`.
 
 **2026-12-07 R2 AMI visibility stratification:** The existing development

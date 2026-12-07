@@ -57,6 +57,42 @@ rescore the models.
 | Cross-attention, action + state + video + stage losses | 31 | 0.3249 | Stage Accuracy 88.10%, ECE-15 0.102; future-video macro-task normalized MSE 0.6125 |
 | Late-fusion, four losses | 19 | 0.3478 | Stage Accuracy 87.87%, ECE-15 0.101; future-video macro-task normalized MSE 0.6316 |
 
+### Saved 50:50 multi-output ensemble
+
+A separate fixed ensemble of the two existing multi-output readouts was
+reconciled from its saved predictions. The ensemble averages action,
+future-state, and stage outputs; it does not average the future-video target.
+All comparisons use the same already-exposed 3,001 validation windows / 137
+scene groups. There was no refit, model reload, checkpoint selection, or new
+inference.
+
+| Readout | Macro action normalized MAE ↓ | Macro future-state normalized MAE ↓ | Stage Accuracy ↑ | Stage NLL ↓ | Stage Brier ↓ | Stage ECE-15 ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Cross-attention multi-output | 0.3249 | 0.1932 | 0.8810 | 0.7873 | 0.2155 | 0.1019 |
+| Late-fusion multi-output | 0.3478 | 0.2428 | 0.8787 | 0.7659 | 0.2216 | 0.1006 |
+| Fixed 50:50 ensemble | **0.3210** | 0.1964 | **0.8865** | **0.5946** | **0.1924** | **0.0724** |
+
+Paired scene-group bootstrap over 10,000 resamples (seed 17) puts ensemble
+minus cross-attention action MAE at −0.00385 (95% percentile interval
+−0.00639 to −0.00138), and ensemble minus late-fusion at −0.02675
+(−0.02941 to −0.02412). These are exploratory intervals on validation that
+selected the checkpoints. The ensemble still does not beat the matched
+action-only control (0.3189 MAE). Its stage calibration improves on this
+cohort, but stage labels exist for only 2 of the 4 task families (2,177 of
+3,001 rows) and are simulator-derived. The ensemble therefore does not show
+that separate losses improve the main action Decision or that the heads
+generalize. It also combines two readouts, so it costs more runtime/parameters
+than either alone.
+
+The result JSON SHA-256 is
+`7c37b0541d37f741b074199ab3b2d42e63384e3594817658039935d921dc8133`; the saved
+ensemble-prediction SHA-256 is
+`af2af3035a404a29a66101251595d9137613140bdd3a9f6a0ebe73e83066c7aa`. The
+result records the frozen validation-record hash
+`ab2f026862794c229b83d2d9459e20be27a1fdfaa0cb801db13838b80d67330a` and both
+arm prediction hashes. Full machine-readable values and source paths are in
+[`robocasa-multitask-ensemble-reconciliation-20261207.json`](../../manifests/pretrained_reuse/robocasa-multitask-ensemble-reconciliation-20261207.json).
+
 The multi-output readout was slightly worse than action-only on the shared
 action measure. Its future-video macro error (0.6125) was worse than the
 macro-averaged persistence baseline (0.4254): it was worse on three families
