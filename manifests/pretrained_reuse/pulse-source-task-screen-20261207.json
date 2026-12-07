@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "screen_id": "pulse-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "RESEARCH_ONLY_NOT_ELIGIBLE_FOR_PRODUCT_FIT_OR_QUALITY_PASS",
+  "source": {
+    "name": "PULSE: A Synchronized Five-Modality Dataset for Sensorimotor Coordination in Long-Horizon Daily Activities",
+    "publisher": "PULSE authors / SCUT HAI",
+    "dataset_repository": "https://huggingface.co/datasets/velvet-pine-22/PULSE",
+    "dataset_revision": "4317a10eb6bb6b5af2b9512660221b1fe6d451cb",
+    "pinned_readme_sha256": "1c812aee7a69f5fb0564bdd92e37bc2bd89cde218c9ef50bcd7a417d6c6da3d0",
+    "companion_code_repository": "https://huggingface.co/velvet-pine-22/PULSE-code",
+    "companion_code_revision": "dffbc1ff694d20cd4ccbe0831ef7d76a508fda9c",
+    "license": "CC BY-NC 4.0",
+    "additional_use_restrictions": [
+      "no commercial redeployment",
+      "no participant re-identification",
+      "no covert worker surveillance or biometric identification without freely given consent"
+    ],
+    "code_license": "MIT; applies to companion benchmark code, not dataset content"
+  },
+  "data_shape": {
+    "volunteers_total": 40,
+    "volunteers_with_dense_annotations": 36,
+    "recordings_total": 337,
+    "annotated_recordings": 282,
+    "dense_action_segments": 7356,
+    "sensor_modalities": ["motion_capture", "surface_emg", "eye_tracking", "imu", "finger_pressure"],
+    "sensor_timebase_hz": 100,
+    "auxiliary_video": true,
+    "video_has_audio": false,
+    "all_five_streams_task_recordings": 198,
+    "estimated_sensor_bundle_gb": 10,
+    "estimated_raw_mocap_gb": 12,
+    "estimated_video_gb": 63,
+    "released_benchmark": "T1-T7: scene/action recognition, grasp anticipation, missing-modality robustness, tactile/grasp state, pressure prediction, EMG-to-hand-pose reconstruction",
+    "supplied_option_calibrated_decision_task": false
+  },
+  "quality_gate": {
+    "project_minimum_examples": 1000,
+    "project_minimum_independent_groups": 200,
+    "candidate_examples": 7356,
+    "independent_annotated_volunteer_groups": 36,
+    "group_floor_pass": false,
+    "split_group_overlap_audited": false,
+    "label_generation": "VLM initial segmentation followed by human segment-by-segment confirmation/correction",
+    "independent_reviewer_reliability_reported": false,
+    "temporal_boundary_resolution_seconds": 1,
+    "systematic_missingness": true,
+    "product_quality_pass_eligible": false
+  },
+  "acquisition": {
+    "payload_downloaded": false,
+    "annotation_rows_opened": false,
+    "fold_ids_opened": false,
+    "media_opened": false,
+    "features_extracted": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_PULSE_SOURCE_TASK_SCREEN_20261207.md"
+}

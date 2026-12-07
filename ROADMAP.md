@@ -4515,3 +4515,15 @@ independence is unverified, and the published test is not a blind tuning set.
 No labels, embeddings, test IDs, or media were downloaded/opened. Keep
 `REVIEW_NOT_ADMITTED`; see the [screen](docs/pretrained_reuse/R2_AVMIT_SOURCE_DATA_QUALITY_SCREEN_20261207.md)
 and [pinned manifest](manifests/pretrained_reuse/avmit-source-screen-20261207.json).
+
+**2026-12-07 R2 PULSE sensorimotor source screen:** The pinned dataset
+revision `4317a10eb6bb6b5af2b9512660221b1fe6d451cb` has five synchronized
+100 Hz sensor streams, auxiliary silent first-person video, and 7,356
+human-reviewed temporal action segments. The release is CC BY-NC 4.0 and only
+36 volunteers have dense labels, so it is research-only and below the
+200-independent-group quality gate; it is not eligible for product fitting or
+promotion. Systematic sensor missingness, VLM-first annotations, one-second
+boundaries, and rare classes also limit claims. Metadata only was inspected;
+no dataset payload, model, GPU, training, evaluation, or sealed audit was
+accessed. See the [source/task screen](docs/pretrained_reuse/R2_PULSE_SOURCE_TASK_SCREEN_20261207.md)
+and [pinned manifest](manifests/pretrained_reuse/pulse-source-task-screen-20261207.json).
