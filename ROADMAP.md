@@ -16,6 +16,20 @@ must be driven by data with distinct aligned targets and independent groups.
 See the [RoboCasa result](docs/pretrained_reuse/R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md)
 and [Sound Actions gate](docs/pretrained_reuse/R2_365_SOUND_ACTIONS_SOURCE_TASK_SCREEN_20261207.md).
 
+**2026-12-07 R2 CREMA-D fixed human-vote mixture:** On the pinned TRAIN-only
+first-response labels for 5,235 clips / 64 actors, a pre-fixed 50:50 mixture
+of voice-only and face-only human vote distributions was farther from the
+independent audiovisual vote distribution than face-only alone: unbiased
+squared-L2 `0.06604` vs. `0.05738`; paired actor-bootstrap difference
+`+0.00866`, 95% interval `[+0.00296,+0.01435]` (10,000 seed-17 draws, shared
+actor samples). This suggests a simple average of the two human distributions
+does not reproduce AV judgments on this narrow acted-emotion TRAIN sample; it
+does not measure model fusion or justify separate heads. No media, model,
+held-out labels, or GPU was used. CREMA-D fitting remains blocked by other
+source/task/model gates. See the [diagnostic](docs/pretrained_reuse/R2_CREMA_D_TRAIN_HUMAN_MIX_20261207.md),
+[manifest](manifests/pretrained_reuse/crema-d-train-human-mix-20261207.json),
+and [reproduction script](scripts/audit_crema_d_train_human_mix.py).
+
 **2026-12-07 R2 CREMA-D TRAIN first-response target audit:** Applied the
 original-paper rule that only a rater's first presentation contributes to the
 main vote target, retaining the earliest documented log position within each

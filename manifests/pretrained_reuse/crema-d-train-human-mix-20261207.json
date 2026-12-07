@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "experiment_id": "crema-d-train-human-mix-20261207",
+  "status": "TRAIN_ONLY_FIXED_HUMAN_TARGET_DIAGNOSTIC",
+  "source": {
+    "repository": "CheyneyComputerScience/CREMA-D",
+    "revision": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "response_git_blob_sha1": "aa3f2d9cd65eeccd65c3ea643bed42e0d41c3d29",
+    "response_sha256": "5eab9668f6adc2666b0179ae80553a50a5172dbc9812e582cd0ffa7bc0dd237e"
+  },
+  "scope": {
+    "split": "TRAIN",
+    "clips": 5235,
+    "actor_groups": 64,
+    "nontrain_labels_or_rater_ids_accessed": false,
+    "media_or_model_loaded": false,
+    "gpu_used": false,
+    "training_or_checkpoint_selection": false
+  },
+  "estimator": {
+    "name": "unbiased squared-L2 distance between vote distributions",
+    "ensemble_weights": {
+      "voice_only": 0.5,
+      "face_only": 0.5
+    },
+    "weights_selected_from_data": false,
+    "cross_mode_same_clip_rater_overlap": 0,
+    "paired_actor_bootstrap": {
+      "seed": 17,
+      "repetitions": 10000,
+      "common_actor_draws_for_conditions": true
+    }
+  },
+  "results": {
+    "face_only_to_audio_visual": {
+      "actor_macro_mean": 0.057380635320738095,
+      "ci95": [0.05204464278644617, 0.06279349045839384]
+    },
+    "fixed_mix_to_audio_visual": {
+      "actor_macro_mean": 0.06604262961994894,
+      "ci95": [0.06200914269670072, 0.07003864111948657]
+    },
+    "mix_minus_face_only": {
+      "actor_macro_mean": 0.008661994299210853,
+      "paired_ci95": [0.0029580068245811477, 0.014348084681378777]
+    }
+  },
+  "result_sha256": "8b3fd8d4e00e70583edb7a13815829738159570122c5f4d00635d332b264b01f",
+  "script_sha256": "ba86dae229c74aa5770b465bb8011c28f030039be62de763d6760b6960ad8b95",
+  "test_sha256": "3a1841779f076e4aeedf9fc29287d195b9830377175253b7bb22e4284fcf227c",
+  "limitations": [
+    "This is a human-label distribution diagnostic, not model accuracy.",
+    "It does not establish learned fusion, separate branch benefit, or product quality.",
+    "CREMA-D is a subjective acted-emotion task and fitting remains blocked by other gates."
+  ]
+}
