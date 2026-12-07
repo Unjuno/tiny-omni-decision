@@ -84,3 +84,34 @@ This packet is not an independent evaluation or a model result. The visual
 observability gate remains open until a reviewer completes the blind form; if
 no independent reviewer is available, record the gate as `UNKNOWN` and do not
 use the packet's sampling strata as model-selection data.
+
+## Supplementary AI-only blind screen — 2026-12-07
+
+One AI assistant completed a single-pass visual review of the same 60
+train-only image/question cards, using only the displayed question and image.
+The reviewer did not see per-item publisher labels or crowd votes before the
+response file was frozen and hashed. The response file is kept outside Git at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\vizwiz-train-observability-review-20261207-attempt-01\responses.csv`
+with SHA-256
+`f2f643b46ba7abbf10e3e7884e9004bda3887a81af6bbee33c7078b426466a8a`.
+Only after that hash was fixed was it compared with the separately held key;
+the key's SHA-256 matched the recorded
+`6ee1c899213991371fd2581aeee57fb188aa6cedd0c034c2027ee4e313b58a38`.
+
+| Measure | Count |
+|---|---:|
+| Visual answerability: answerable / unanswerable / unclear | 19 / 21 / 20 |
+| Question-image relation: relevant / not relevant / unclear | 41 / 13 / 6 |
+| Image quality: clear / blurred / misframed / occluded / privacy-redacted / other | 16 / 25 / 10 / 1 / 1 / 7 |
+| Definite AI judgment matching publisher binary label | 28 / 40 (70%) |
+
+The comparison is descriptive only: the 60 items were deliberately stratified,
+not sampled to estimate population rates, and a single model-assisted reviewer
+is not an independent human adjudication. Eighteen items had a 5–5 crowd vote
+tie in the key; among the 16 with an unanswerable crowd majority, the reviewer
+called 10 unanswerable and 6 unclear. This supports preserving uncertainty and
+reviewing visual observability, not relabeling or dropping examples. No
+publisher validation/test or sealed-audit labels were used. The independent
+human-review gate remains `UNKNOWN`, and the AI judgments were not used for
+training, checkpoint selection, or benchmark claims. Aggregate receipt:
+[`vizwiz-blinded-observability-review-20261207.json`](../../manifests/pretrained_reuse/vizwiz-blinded-observability-review-20261207.json).

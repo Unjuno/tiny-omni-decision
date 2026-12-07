@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-07",
+  "source": {
+    "dataset": "VizWiz publisher TRAIN only",
+    "packet_manifest_sha256": "bd09b583a617576b67ef58ee6562b95080520adab6a1e3fa373e16545aa4e758",
+    "train_split_sha256": "7526cfeec4dd6c35ffec18816a421ea1ecb1fb12a6ca364c5b97834fc6230738",
+    "review_design": "60 preselected stratified image/question cards; no publisher validation/test or sealed-audit labels"
+  },
+  "reviewer": {
+    "type": "single AI-assistant reviewer",
+    "method": "single-pass visual judgment from question and image",
+    "blindness": "per-item publisher labels and crowd votes were not opened until the response file was frozen and hashed",
+    "independent_human_review": false
+  },
+  "response_artifact": {
+    "path_outside_repository": "D:/CodexArtifacts/pretrained-reuse-r2-local/vizwiz-train-observability-review-20261207-attempt-01/responses.csv",
+    "rows": 60,
+    "sha256": "f2f643b46ba7abbf10e3e7884e9004bda3887a81af6bbee33c7078b426466a8a"
+  },
+  "private_key": {
+    "sha256_verified_after_response_freeze": "6ee1c899213991371fd2581aeee57fb188aa6cedd0c034c2027ee4e313b58a38"
+  },
+  "results": {
+    "visual_answerability": {
+      "answerable": 19,
+      "unanswerable": 21,
+      "unclear": 20
+    },
+    "question_image_relevance": {
+      "relevant": 41,
+      "not_relevant": 13,
+      "unclear": 6
+    },
+    "image_quality": {
+      "clear": 16,
+      "blurred": 25,
+      "misframed": 10,
+      "occluded": 1,
+      "privacy_redacted": 1,
+      "other": 7
+    },
+    "definite_ai_judgments": 40,
+    "definite_judgments_matching_publisher_label": 28,
+    "exact_match_fraction": 0.7,
+    "items_with_crowd_tie_5_of_10": 18,
+    "items_with_unanswerable_crowd_majority": 16,
+    "among_unanswerable_crowd_majority_ai_unanswerable": 10,
+    "among_unanswerable_crowd_majority_ai_unclear": 6,
+    "among_unanswerable_crowd_majority_ai_answerable": 0
+  },
+  "interpretation": {
+    "sample_is_prevalence_representative": false,
+    "single_ai_review_is_independent_adjudication": false,
+    "labels_changed": false,
+    "rows_removed": false,
+    "used_for_training_or_checkpoint_selection": false,
+    "human_visual_observability_gate": "UNKNOWN",
+    "limitation": "Descriptive, model-assisted screening only; counts do not estimate population rates or model performance."
+  }
+}
