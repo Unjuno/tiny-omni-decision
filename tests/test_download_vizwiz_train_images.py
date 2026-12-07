@@ -57,6 +57,7 @@ def test_interrupted_download_resumes_at_exact_offset(tmp_path):
         output_path=output,
         expected_bytes=len(payload),
         etag=etag,
+        source_url="https://example.test/val.zip",
         reserve_bytes=0,
         chunk_bytes=4,
         opener=open_response,
@@ -66,6 +67,18 @@ def test_interrupted_download_resumes_at_exact_offset(tmp_path):
     assert result.http_responses == 2
     assert result.sha256 == hashlib.sha256(payload).hexdigest()
     assert all(request.get_header("If-match") == etag for request, _ in requests)
+    assert all(request.full_url == "https://example.test/val.zip" for request, _ in requests)
+
+
+def test_download_requires_https_url(tmp_path):
+    with pytest.raises(ValueError, match="HTTPS"):
+        download_archive(
+            output_path=tmp_path / "archive.zip.partial",
+            expected_bytes=1,
+            etag='"pinned"',
+            source_url="http://example.test/archive.zip",
+            reserve_bytes=0,
+        )
 
 
 @pytest.mark.parametrize(

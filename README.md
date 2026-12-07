@@ -1181,3 +1181,10 @@ validation-selected shared-latent model with separate next-stage and gripper
 losses scored 87.69% on this narrow six-class simulated task; uncertainty and
 task coverage do not support multimodal/product promotion. See the
 [protocol and complete result](docs/pretrained_reuse/R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md).
+
+VizWiz Path A's official publisher-validation annotations have now received a
+metadata-only audit. Image filenames are disjoint, but question text overlaps
+both train and development validation, and unanswerable prevalence is higher
+than in the frozen development data. The annotations are exposed, not a blind
+audit; image-byte overlap and fixed-model external scoring remain pending.
+[Audit and source hashes](docs/pretrained_reuse/R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md).

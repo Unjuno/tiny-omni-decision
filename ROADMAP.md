@@ -4453,3 +4453,15 @@ resolve visual observability and annotation ambiguity before changing model
 branches or losses. The blinded 60-item review remains unanswered and its key
 sealed. See
 [`R2_VIZWIZ_TRAIN_ANSWER_TYPE_VOTE_DISTRIBUTION_20261207.md`](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_ANSWER_TYPE_VOTE_DISTRIBUTION_20261207.md)
+
+**2026-12-07 R2 VizWiz publisher-validation data audit:** A pinned CPU-only
+metadata review found zero image-filename overlap with the frozen Path A
+development splits, but 1,546 publisher-validation rows reuse a normalized
+train question and 747 reuse a development-validation question. The
+question-only training-majority baseline is 68.33% accuracy / 52.01% balanced
+accuracy; publisher validation also has a 5.1-point larger unanswerable share.
+Image-byte overlap and external model performance remain unmeasured. The
+annotations are now exposed and must not be treated as a blind audit. Keep the
+selected checkpoint fixed and disclose these properties in any one-time
+external assessment. See
+[`R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md`](docs/pretrained_reuse/R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md).

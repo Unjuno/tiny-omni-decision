@@ -55,6 +55,7 @@ def download_archive(
     output_path: Path,
     expected_bytes: int = IMAGE_ARCHIVE_BYTES,
     etag: str = IMAGE_ARCHIVE_ETAG,
+    source_url: str = IMAGE_ARCHIVE_URL,
     max_retries: int = 5,
     reserve_bytes: int = DEFAULT_DISK_RESERVE_BYTES,
     chunk_bytes: int = 1 << 20,
@@ -62,11 +63,13 @@ def download_archive(
     opener: Callable[..., object] = urllib.request.urlopen,
     sleep: Callable[[float], None] = time.sleep,
 ) -> DownloadResult:
-    """Download from the fixed official URL, preserving valid partial bytes."""
+    """Download one pinned HTTPS archive, preserving valid partial bytes."""
     if expected_bytes <= 0 or chunk_bytes <= 0 or max_retries < 0:
         raise ValueError("archive size/chunk must be positive and retries nonnegative")
     if not etag or etag.startswith("W/"):
         raise ValueError("a strong, non-empty ETag is required")
+    if not source_url.startswith("https://"):
+        raise ValueError("archive source must use HTTPS")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     initial_size = output_path.stat().st_size if output_path.exists() else 0
@@ -86,7 +89,7 @@ def download_archive(
         headers = {"If-Match": etag, "Accept-Encoding": "identity"}
         if offset:
             headers["Range"] = f"bytes={offset}-{expected_bytes - 1}"
-        request = urllib.request.Request(IMAGE_ARCHIVE_URL, headers=headers)
+        request = urllib.request.Request(source_url, headers=headers)
         try:
             response = opener(request, timeout=timeout_seconds)
             responses += 1
@@ -176,6 +179,12 @@ def main() -> None:
         help="use a fresh attempt's .zip.partial path",
     )
     parser.add_argument("--reserve-gib", type=float, default=20.0)
+    parser.add_argument("--source-url", default=IMAGE_ARCHIVE_URL)
+    parser.add_argument("--expected-bytes", type=int, default=IMAGE_ARCHIVE_BYTES)
+    parser.add_argument("--etag", default=IMAGE_ARCHIVE_ETAG)
+    parser.add_argument(
+        "--last-modified", default="Tue, 31 Dec 2019 10:52:34 GMT"
+    )
     args = parser.parse_args()
     if args.output.suffix.casefold() != ".partial":
         parser.error("--output must end in .partial")
@@ -186,13 +195,16 @@ def main() -> None:
     result = download_archive(
         output_path=args.output,
         reserve_bytes=int(args.reserve_gib * 1024**3),
+        source_url=args.source_url,
+        expected_bytes=args.expected_bytes,
+        etag=args.etag,
     )
     args.output.replace(final_path)
     receipt = {
         **asdict(result),
         "path": str(final_path),
-        "source_url": IMAGE_ARCHIVE_URL,
-        "last_modified": "Tue, 31 Dec 2019 10:52:34 GMT",
+        "source_url": args.source_url,
+        "last_modified": args.last_modified,
     }
     with receipt_path.open("x", encoding="utf-8") as stream:
         json.dump(receipt, stream, indent=2, sort_keys=True)
