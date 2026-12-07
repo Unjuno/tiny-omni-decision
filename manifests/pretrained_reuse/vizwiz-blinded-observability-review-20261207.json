@@ -52,10 +52,15 @@
   "interpretation": {
     "sample_is_prevalence_representative": false,
     "single_ai_review_is_independent_adjudication": false,
+    "known_ai_visual_miss": {
+      "review_id": "review-411857c8ee7a",
+      "description": "The question asks for a page number that is visibly present, but the frozen AI response marks the item unanswerable.",
+      "response_was_edited_after_unblinding": false
+    },
     "labels_changed": false,
     "rows_removed": false,
     "used_for_training_or_checkpoint_selection": false,
     "human_visual_observability_gate": "UNKNOWN",
-    "limitation": "Descriptive, model-assisted screening only; counts do not estimate population rates or model performance."
+    "limitation": "Descriptive, model-assisted screening only; counts do not estimate population rates or model performance. At least one clear AI reviewer miss was observed after unblinding."
   }
 }

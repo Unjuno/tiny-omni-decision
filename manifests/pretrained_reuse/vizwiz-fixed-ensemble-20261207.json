@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "POSTHOC_EXPOSED_VALIDATION_DIAGNOSTIC",
+  "source_commit": "00993f92b19dfed1060a5076a23254dde40dc8ac",
+  "method": "Arithmetic mean of saved text_only, image_only, and paired probability vectors; fixed 1/3 weights",
+  "input_rows": 5131,
+  "question_groups": 1169,
+  "option_order": ["unanswerable", "answerable"],
+  "input_prediction_sha256": {
+    "text_only": "d098d532399fcdb71345f4f2b0edce212a304bb8436ef469d8ea4997971cb692",
+    "image_only": "0aa0b0eefcdd79e3bd9f49ea8b1c89753a2a6337c4e66f33d11765fb3138dce6",
+    "paired": "392f94f9d041cbecc029a0c2a745e81197ca635440d5531f006ad9d21a493a7f"
+  },
+  "local_result": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\vizwiz-fixed-ensemble-20261207-attempt-01\\result.json",
+  "local_result_sha256": "dbc6cb18cb3f628be31cd5fee631422fefa839ad24c7c2cedb6044ad515705d",
+  "row_weighted_metrics": {
+    "text_only": {
+      "accuracy": 0.7306567920483337,
+      "nll": 0.561099594373701,
+      "brier": 0.3777349567780073,
+      "ece_15": 0.02162548808460463,
+      "unanswerable_accuracy": 0.0007230657989877079
+    },
+    "image_only": {
+      "accuracy": 0.7865913077372831,
+      "nll": 0.45892239862458245,
+      "brier": 0.2968954161601202,
+      "ece_15": 0.010212583596235704,
+      "unanswerable_accuracy": 0.4410701373825018
+    },
+    "paired": {
+      "accuracy": 0.7984798284934711,
+      "nll": 0.43465956831972746,
+      "brier": 0.2811101994339055,
+      "ece_15": 0.007857384400115904,
+      "unanswerable_accuracy": 0.45625451916124365
+    },
+    "fixed_equal_probability_mean": {
+      "accuracy": 0.7885402455661664,
+      "nll": 0.4573073933917349,
+      "brier": 0.29440610571866316,
+      "ece_15": 0.03977182488299205,
+      "unanswerable_accuracy": 0.3065798987707881
+    }
+  },
+  "ensemble_minus_paired_question_group_bootstrap": {
+    "seed": 17,
+    "repetitions": 1000,
+    "accuracy_delta_mean": -0.01003233591165138,
+    "accuracy_delta_ci95": [-0.018538776235713116, -0.0014906039353106309],
+    "nll_delta_ci95": [0.014814479063513998, 0.029183556068909617]
+  },
+  "limitations": [
+    "Internal validation was used for checkpoint selection; this is exposed development data, not independent evaluation.",
+    "Fixed posthoc ensemble weights were not tuned; do not use the result for promotion.",
+    "All three readouts used the same binary target; distinct modality-specific losses were not evaluated.",
+    "This result does not establish that other ensemble or fusion architectures cannot help."
+  ],
+  "training_or_inference_performed": false,
+  "sealed_audit_opened": false,
+  "labels_changed_or_rows_removed": false
+}

@@ -4646,3 +4646,15 @@ the classification archive is 288 GB, and the source has no audio. Public
 validation labels were opened for aggregate quality auditing and are exposed;
 the challenge test remains unopened. Keep `PROMISING_VIDEO_TRAINING_SOURCE_NOT_ADMITTED_FOR_PATH_A_FIT` pending group identity, label quality, and feasible bounded acquisition. No media/model/GPU/fit was used. See [source screen](docs/pretrained_reuse/R2_CAP_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/cap-source-task-screen-20261207.json).
 
+**2026-12-07 R2 fixed VizWiz ensemble diagnostic:** A CPU-only arithmetic
+mean with predeclared 1/3 weights over the existing text-only, image-only, and
+paired saved predictions scored 78.85% Accuracy / 0.4573 NLL / 0.2944 Brier /
+0.0398 ECE on the already selection-exposed 5,131-row internal validation;
+paired alone remains better at 79.85% / 0.4347 / 0.2811 / 0.0079. This is a
+posthoc diagnostic, not an independent quality claim; all three branches had
+the same binary target, so modality-specific losses remain untested. A known
+AI visual-review miss was recorded without changing the frozen response.
+See [ensemble report](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_FIXED_ENSEMBLE_20261207.md),
+[result manifest](manifests/pretrained_reuse/vizwiz-fixed-ensemble-20261207.json),
+and [review note](docs/pretrained_reuse/R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
+

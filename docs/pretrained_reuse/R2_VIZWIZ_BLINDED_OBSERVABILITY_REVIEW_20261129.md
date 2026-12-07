@@ -115,3 +115,10 @@ publisher validation/test or sealed-audit labels were used. The independent
 human-review gate remains `UNKNOWN`, and the AI judgments were not used for
 training, checkpoint selection, or benchmark claims. Aggregate receipt:
 [`vizwiz-blinded-observability-review-20261207.json`](../../manifests/pretrained_reuse/vizwiz-blinded-observability-review-20261207.json).
+
+A subsequent audit found at least one clear reviewer miss: card
+`review-411857c8ee7a` asks for a page number and the page number is visibly
+present, but the frozen AI response says `unanswerable`. The response was not
+edited after unblinding. This is direct evidence that the 70% agreement figure
+must not be treated as a reviewer accuracy estimate or as evidence that a
+publisher label is wrong.
