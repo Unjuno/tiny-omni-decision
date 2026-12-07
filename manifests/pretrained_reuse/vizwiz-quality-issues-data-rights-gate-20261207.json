@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "gate_id": "vizwiz-quality-issues-data-rights-gate-20261207",
+  "status": "REVIEW_NOT_ADMITTED_FOR_JOIN_OR_FIT",
+  "reviewed_at": "2026-12-07",
+  "sources": {
+    "official_quality_issues_page": "https://vizwiz.org/tasks-and-datasets/image-quality-issues/",
+    "official_vqa_page": "https://vizwiz.org/tasks-and-datasets/vqa/",
+    "code_repository": "https://github.com/chiutaiyin/VizWiz-QualityIssues",
+    "code_revision": "736265e64805685d8595bc43c01364e8e51efae2"
+  },
+  "quality_issues_data": {
+    "images_total": 39181,
+    "train_images": 23431,
+    "validation_images": 7750,
+    "test_images": 8000,
+    "votes_per_image": 5,
+    "official_page_license_statement": "not found",
+    "data_license_status": "UNKNOWN",
+    "test_labels_publicly_released": false
+  },
+  "code_license": {
+    "license": "MIT",
+    "applies_to": "repository software and documentation",
+    "annotation_data_rights_granted": false
+  },
+  "vqa_license": {
+    "license": "CC BY 4.0",
+    "scope": "VizWiz-VQA task data per its own official page",
+    "quality_issues_annotation_scope_explicitly_included": false
+  },
+  "data_access": {
+    "quality_annotations_downloaded": false,
+    "quality_annotations_joined": false,
+    "vqa_publisher_validation_or_test_labels_accessed": false,
+    "quality_issues_validation_or_test_labels_accessed": false,
+    "images_or_sealed_audit_accessed": false,
+    "model_or_gpu_used": false
+  },
+  "report": "docs/pretrained_reuse/R2_VIZWIZ_QUALITY_ISSUES_DATA_RIGHTS_GATE_20261207.md"
+}
