@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "screen_id": "365-sound-actions-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "EXPLORATORY_ONLY_NOT_ELIGIBLE_FOR_QUALITY_PASS",
+  "source": {
+    "name": "365 Sound Actions",
+    "publisher": "fourMs Lab, University of Oslo",
+    "doi": "10.5281/zenodo.23971067",
+    "record_id": 23971067,
+    "version": 2,
+    "published": "2026-11-05",
+    "data_collection": "2022-01-01/2022-12-31",
+    "license": "CC BY 4.0",
+    "license_scope": "Publisher states the dataset is CC BY 4.0; recordings are described as made by the named recordist.",
+    "video_revision_note": "Version 2 preserves phone timing at 60 fps for 357 files; seven vary around 59/61 fps; file 030 remains 25 fps. Version 1 resampled to 25 fps."
+  },
+  "data_shape": {
+    "audio_video_pairs": 365,
+    "stills": 365,
+    "recordists": 1,
+    "independent_raters": 3,
+    "target": "sound-producing event perceptual shape: impulsive, sustained, iterative",
+    "consensus_counts": {
+      "impulsive": 126,
+      "iterative": 125,
+      "sustained": 83,
+      "no_majority": 31
+    },
+    "official_split": "none verified",
+    "recordist_groups": 1,
+    "independent_action_object_day_groups": "UNKNOWN; metadata overlap not audited",
+    "derived_task_contract": "three supplied options mapped from publisher sound-shape categories; not an official calibrated Decision benchmark",
+    "temporal_semantics": "Some clips contain multiple operations; single atomic-event assumption is invalid for some files."
+  },
+  "label_integrity": {
+    "rater_files_present": true,
+    "consensus_rule": "majority vote; unknown when fewer than two of three agree",
+    "version_2_correction_history": "39 consensus cells across 35 items corrected; publisher supplies label-corrections.csv and correct-labels.py",
+    "payload_hashes_verified": false,
+    "individual_label_payloads_opened": false
+  },
+  "inventory": {
+    "audio_archive_human_size": "325.9 MB",
+    "audio_archive_md5": "61a43a32e1ea8a69399a82ef7e25bcec",
+    "video_archive_human_size": "1.9 GB",
+    "video_archive_md5": "300fd4c64d367482bbbff59ab6b1d1ca",
+    "still_archive_human_size": "84.4 MB",
+    "still_archive_md5": "3d1b7bdc5ca985f105c97dfccc2ae20a",
+    "labels_archive_human_size": "58.3 kB",
+    "labels_archive_md5": "b60d7f2e82e3791dc23880841ba3dfef",
+    "exact_payload_sha256": "NOT_FETCHED"
+  },
+  "quality_gate": {
+    "minimum_examples_for_quality_pass": 1000,
+    "minimum_independent_groups_for_quality_pass": 200,
+    "example_count_pass": false,
+    "independent_group_count_pass": false,
+    "quality_pass_eligible": false,
+    "possible_use": "low-power, single-recordist exploratory audio/video sound-shape diagnostic only"
+  },
+  "acquisition": {
+    "payload_downloaded": false,
+    "labels_opened": false,
+    "media_opened": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_365_SOUND_ACTIONS_SOURCE_TASK_SCREEN_20261207.md"
+}
