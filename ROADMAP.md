@@ -4699,3 +4699,14 @@ See [ensemble report](docs/pretrained_reuse/R2_VIZWIZ_PATH_A_FIXED_ENSEMBLE_2026
 [result manifest](manifests/pretrained_reuse/vizwiz-fixed-ensemble-20261207.json),
 and [review note](docs/pretrained_reuse/R2_VIZWIZ_BLINDED_OBSERVABILITY_REVIEW_20261129.md).
 
+**2026-12-07 R2 AVATAR data-quality follow-up:** A read-only CPU audit of the
+frozen cross-source choice corpus confirmed zero train/validation overlap for
+query assets and source groups and exact feature-cache asset coverage. It also
+confirmed sparse validation category support (62/80 target categories; minimum
+3 examples), repeated video candidate assets (maximum reuse 66), and zero-padded
+audio windows in about 18% of rows. Keep the 89.79% joint result scoped to the
+constructed category-match task; it is not general AV quality evidence. Before
+using this route to drive architecture changes, improve category balance,
+distractor hardness, candidate-aware uncertainty, and independent task
+coverage. See [the audit](docs/pretrained_reuse/R2_AVATAR_CROSS_SOURCE_DATA_QUALITY_20261207.md).
+
