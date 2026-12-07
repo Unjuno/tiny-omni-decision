@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "PUBLISHER_DEV_NOT_VALID_AS_INDEPENDENT_VISUAL_QUALITY_EVIDENCE",
+  "source_revision": "18924841aa96d519cfb8584f0945350f07a6d860",
+  "publisher_dev": {
+    "size_bytes": 813215,
+    "git_blob_sha1": "e9dd8318fa537aff7e22a57ea968f96f38756564",
+    "sha256": "0d312c3d7309393c0e36d286c70b884fb276819699e9f8f2bcea2854ad46537b",
+    "rows": 989,
+    "parent_groups": 267,
+    "labels": {"true": 547, "false": 442},
+    "exact_sentence_structure_keys": 987,
+    "opposite_label_exact_keys": 0
+  },
+  "train": {
+    "rows": 12410,
+    "parent_groups": 3163,
+    "opposite_label_exact_sentence_structure_keys": 11,
+    "metadata_sha256": "4232e234aa1a9765206c578e60b370230d9ec07517a2b0d8973acc0176c399e2",
+    "tree_sha": "59c841ba74f0182b85c428e97f6f4b69c8846ffd"
+  },
+  "train_dev_overlap": {
+    "parent_ids": 0,
+    "normalized_sentences": 102,
+    "canonical_structured_representations": 145,
+    "exact_image_git_blob_ids": 822
+  },
+  "train_fitted_position_only_rule": {
+    "position_to_label": {"0": "true", "1": "true", "2": "false", "3": "false"},
+    "correct_dev_rows": 917,
+    "dev_rows": 989,
+    "accuracy": 0.9271991911021233
+  },
+  "post_quarantine_train_support": {
+    "quarantined_parent_groups": ["2274", "2938"],
+    "rows": 12402,
+    "independent_components": 1604,
+    "position_label_component_support": {
+      "0": {"false": 184, "true": 1454},
+      "1": {"false": 185, "true": 1453},
+      "2": {"false": 1303, "true": 338},
+      "3": {"false": 1326, "true": 315}
+    },
+    "minimum_support_per_position_label_cell": 184,
+    "two_hundred_groups_per_cell_feasible": false,
+    "two_hundred_per_cell_is_existing_roadmap_requirement": false
+  },
+  "dev_images_tree": {
+    "tree_sha": "813aaa079d180ec7e7dd102e13fd9db30346e2a1",
+    "file_sha256": "43cd59c1a2a61ac5775c797d42e29c9f2ad83333ccd773bc2eb8bd8a779193f1",
+    "size_bytes": 1317858,
+    "image_payloads_downloaded": false
+  },
+  "receipt": {
+    "path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\nlvr-publisher-dev-data-audit-20261207-attempt-01\\audit-reproduced-03.json",
+    "sha256": "18f1a5ea34727d10c55b7ee4848637394b11231c569fdbd5c801752d9a5af7d8"
+  },
+  "access_and_execution": {
+    "public_test_accessed": false,
+    "publisher_dev_labels_accessed": true,
+    "model_or_gpu_used": false,
+    "training_performed": false,
+    "sealed_audit_accessed": false
+  },
+  "analysis_code_sha256": "d45f4a6849d15f9c621ec83dabfef832964c408de22bf330c9f13191e36aeeb8",
+  "test_code_sha256": "58619834b6113855c05b8bd2105542b98b3c101499cbda80fa9b2f4a580ef9a8"
+}

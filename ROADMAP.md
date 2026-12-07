@@ -1,3 +1,13 @@
+**2026-12-07 R2 NLVR publisher-dev leakage screen:** The pinned publisher dev
+split has zero shared presentation-parent IDs with train but overlaps 822 exact
+PNG Git blobs, 102 normalized sentences, and 145 canonical structured scenes;
+a train-fitted position-only rule reaches 92.72% on the 989 dev rows. The
+source dev labels are now exposed and are not a blind evaluation. After
+quarantining the two exact train conflicts, only 184 independent components
+support the rarest position/label cell. Do not fit/select on publisher dev or
+claim visual reasoning from it. See the [audit](docs/pretrained_reuse/R2_NLVR_PUBLISHER_DEV_LEAKAGE_20261207.md)
+and [manifest](manifests/pretrained_reuse/nlvr-publisher-dev-leakage-20261207.json).
+
 **2026-12-07 R2 NLVR exact TRAIN label-conflict audit:** The two contradictory
 publisher TRAIN pairs previously found are exact same-text/same-structure and
 all six pinned image permutations are byte-identical within each pair; each
