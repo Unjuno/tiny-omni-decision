@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "screen_id": "crema-d-repeat-source-first-response-recheck-20261208",
+  "screened_at": "2026-12-08",
+  "status": "TRAIN_ONLY_FIRST_RESPONSE_SOURCE_MATCHED_FIT_NOT_ADMITTED",
+  "source": {
+    "repository": "https://github.com/CheyneyComputerScience/CREMA-D",
+    "revision": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "tree_sha": "7b9c2b0c33f2fd9f8077d0d32b8616ec81422965",
+    "files": {
+      "finishedResponses.csv": {
+        "bytes": 22128564,
+        "git_blob_sha1": "aa3f2d9cd65eeccd65c3ea643bed42e0d41c3d29",
+        "sha256": "5eab9668f6adc2666b0179ae80553a50a5172dbc9812e582cd0ffa7bc0dd237e"
+      },
+      "finishedResponsesWithRepeatWithPractice.csv": {
+        "bytes": 25828543,
+        "git_blob_sha1": "6394e9762fc86f481b66378f54b7f158f55011b4",
+        "sha256": "3295d229a11db5addb3e222f1a3b885cc87b28deaf1e2950daeb42f86f6b952e"
+      }
+    }
+  },
+  "split": {
+    "unit": "actor id from clip stem",
+    "train_actor_groups": 64,
+    "train_actor_id_sha256": "afa23991930caa197bdf2470b90e850e87cc485a16b896440d1a1df9ce65d515",
+    "train_clips_with_all_three_modes": 5235,
+    "train_first_response_votes": 154437,
+    "nontrain_response_and_participant_fields_used": false,
+    "nontrain_labels_emitted": false
+  },
+  "repeat_crosscheck": {
+    "clean_duplicate_keys": 2,
+    "extra_rows_not_used_as_target_votes": 2,
+    "conflicting_duplicate_keys": 1,
+    "clean_duplicate_keys_matching_repeat_source_earliest_position": 2,
+    "all_row_identity_conditions_enforced": true,
+    "source_rows_modified": false
+  },
+  "metric": {
+    "name": "actor-macro unbiased squared L2 distance between per-clip six-code vote distributions",
+    "pairs": {
+      "voice_only__face_only": {
+        "mean": 0.2771471441322983,
+        "actor_bootstrap_ci95": [0.2589435013875308, 0.2960631014495316]
+      },
+      "voice_only__audio_visual": {
+        "mean": 0.21327819598530895,
+        "actor_bootstrap_ci95": [0.19853599870310237, 0.2285734071055417]
+      },
+      "face_only__audio_visual": {
+        "mean": 0.057380635320738095,
+        "actor_bootstrap_ci95": [0.05204464278644617, 0.06279349045839384]
+      }
+    },
+    "bootstrap": {
+      "cluster": "TRAIN actor",
+      "seed": 17,
+      "repetitions": 10000,
+      "interval": "percentile 2.5th and 97.5th percentiles"
+    }
+  },
+  "execution": {
+    "validation_or_evaluation_labels_used": false,
+    "media_or_model_loaded": false,
+    "gpu_used": false,
+    "training_performed": false,
+    "sealed_audit_accessed": false,
+    "full_response_csv_payloads_transferred_and_hash_verified": true,
+    "nontrain_label_fields_semantically_read": false,
+    "source_base_commit": "a57b8976ab87bc63a10ade19561a70f7a637a6d9",
+    "script": "scripts/audit_crema_d_first_response_mode_targets.py",
+    "script_sha256": "8b245f0319e842e9ee3e868e5d0b6b6906e8b908b350ed25aa713f48ddc9b02b",
+    "tests": "tests/test_audit_crema_d_first_response_mode_targets.py",
+    "tests_sha256": "eec4bcb5f852cc65925cd5e1ff096f9bd93cdd1dd475271b1be44b089f9697a6",
+    "focused_tests_passed": 5,
+    "ruff_passed": true,
+    "receipt_path": "D:/CodexArtifacts/pretrained-reuse-world-representation/crema-d-first-response-targets-20261208-attempt-01/result.json",
+    "receipt_sha256": "7a6d9cf8dc50a855d5e3c84a0f3074e97c76a7375bd96aa98b2f2f836e904e37"
+  },
+  "decision": {
+    "supports": [
+      "the first-response rule agrees with the pinned repeat-inclusive source for both remaining duplicate keys",
+      "mode-specific human vote distributions differ on this narrow acted-emotion TRAIN corpus"
+    ],
+    "does_not_support": [
+      "model performance improvement from separate heads, losses, cross-attention, or ensembling",
+      "general multimodal Decision quality",
+      "speech, drawing, action, or predictive multi-output capability"
+    ],
+    "fit_admitted": false,
+    "remaining_gates": [
+      "CREMA-D ODbL/DbCL model-distribution implications remain unresolved",
+      "validation has only nine actor groups",
+      "native N label wording remains unresolved",
+      "the publisher has not mapped these two retained duplicate keys to exact repeated-item assignment slots"
+    ]
+  },
+  "report": "docs/pretrained_reuse/R2_CREMA_D_REPEAT_SOURCE_FIRST_RESPONSE_RECHECK_20261208.md"
+}

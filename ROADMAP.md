@@ -175,6 +175,22 @@ the two residual duplicate pairs remain unconfirmed, so fitting is withheld.
 See the [protocol follow-up](docs/pretrained_reuse/R2_CREMA_D_REPEATED_ITEM_RULE_20261207.md)
 and [measured target audit](docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md).
 
+**2026-12-08 R2 CREMA-D repeat-source recheck:** A pinned TRAIN-only
+cross-check found that both residual duplicate keys in `finishedResponses.csv`
+match the earliest source-position rows in
+`finishedResponsesWithRepeatWithPractice.csv`; one later row has a different
+emotion code. A 10,000-draw actor bootstrap reconfirmed the mode-specific
+human-target differences across 5,235 TRAIN clips. This improves provenance
+confidence for the first-response aggregation but does not identify the
+publisher's exact assignment slots, change the dataset, or establish model
+quality. The existing shared-latent/two-head RoboCasa result remains uncertain
+(15 validation scene groups; Accuracy interval crosses zero and ECE worsened).
+The evidence supports retaining that small architecture as an experimental
+baseline, not expanding it to a larger branch tree or claiming ensemble gains.
+CREMA-D fitting remains unadmitted pending license, label-semantics, and
+validation-size gates. See the [recheck](docs/pretrained_reuse/R2_CREMA_D_REPEAT_SOURCE_FIRST_RESPONSE_RECHECK_20261208.md)
+and [receipt](manifests/pretrained_reuse/crema-d-repeat-source-first-response-recheck-20261208.json).
+
 **2026-12-07 R2 CATER source/task screen:** Pinned `rohitgirdhar/CATER`
 revision `13a19643f1a2fb24e931df25abd74353e4f2fdcb` describes a synthetic,
 controllable video benchmark for compositional actions and long-term temporal
