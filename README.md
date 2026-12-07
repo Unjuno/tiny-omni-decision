@@ -1,5 +1,11 @@
 # Tiny Omni Decision
 
+**2026-12-08 binding TRAIN label audit:** An independent oracle recomputed
+all 8,192 frozen synthetic 40-choice targets from question, state, and visible
+options; all matched, including after option reversal. This verifies internal
+label consistency only, not real-world or multimodal quality. No model/GPU or
+non-TRAIN split was used. [Audit and limits](docs/pretrained_reuse/R2_BINDING_TRAIN_SEMANTIC_LABEL_AUDIT_20261208.md).
+
 **2026-12-08 AVPS-360 frozen-feature Path A probe:** On six room-held-out
 folds over 2,606 source-TRAIN sector Decisions, video-only features were
 stronger than audio-only and late additive fusion; fusion did not improve on

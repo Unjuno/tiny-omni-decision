@@ -1,3 +1,14 @@
+**2026-12-08 R2 binding TRAIN semantic-label audit:** A label-blind oracle
+recomputed 8,192 frozen synthetic 40-choice targets from question, state, and
+displayed options; all matched under original and reversed option order. This
+confirms internal label consistency only. It does not establish natural or
+multimodal quality and does not close source admission. The shared-latent,
+multi-output proposal still needs rights-cleared paired observations and
+independently verified targets for each output task before a multimodal
+multi-loss experiment. See
+[audit](docs/pretrained_reuse/R2_BINDING_TRAIN_SEMANTIC_LABEL_AUDIT_20261208.md)
+and [manifest](manifests/pretrained_reuse/binding-train-semantic-label-audit-20261208.json).
+
 **2026-12-08 R2 AVPS-360 Path A measured probe:** A fixed eight-sector
 source-to-region Decision was built from 2,606 examples across 49 source-TRAIN
 recordings and evaluated with leave-one-room-out folds on frozen VideoPrism / DyMN

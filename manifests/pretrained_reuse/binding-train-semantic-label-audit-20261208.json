@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "binding-train-semantic-label-audit-20261208",
+  "status": "PASS_SEMANTIC_LABELS_MATCH",
+  "audit_date": "2026-12-08",
+  "source_commit": "61a8b797f959b24edcfc71a2bc73251f252810cf",
+  "input_path": "C:/CodexArtifacts/pretrained-reuse-r2/condition-relevance-corpus-01/binding_train.jsonl",
+  "input_sha256": "89f1f2dff2a3ea1bdddc8a488fab454889a3a04cc803e34962937597db3b91e1",
+  "result_path": "C:/CodexArtifacts/pretrained-reuse-r2/binding-train-semantic-audit-20261208-attempt-01/result.json",
+  "result_sha256": "101e64205a562f7264268762c8e61cf051b8718e7a77b613a8b2b616ce67f17a",
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_binding_train_semantics.py",
+    "script_sha256": "b1b42b4cc31c02f3c7c103055f5fb47dcb6d100cb8419e3e8bea0952ca6b660e",
+    "tests": "tests/test_audit_binding_train_semantics.py",
+    "tests_sha256": "60c8a7fea06e486bef0cd134db201a2acc179d679653a14b30e4bd8b46fe0419",
+    "focused_tests_passed": 4,
+    "ruff": "passed"
+  },
+  "method": {
+    "answer_oracle_inputs": ["question", "state", "displayed_options"],
+    "stored_target_hidden_until_derivation_complete": true,
+    "option_order_invariance": "derive answer again after reversing all options"
+  },
+  "corpus": {
+    "split": "train",
+    "rows": 8192,
+    "distinct_states": 512,
+    "semantic_task_count": 4,
+    "rows_per_field": 2048,
+    "question_strings_per_field": 6,
+    "option_order_invariance_rows_checked": 8192,
+    "target_matches": 8192,
+    "target_mismatch_rows": 0
+  },
+  "artifacts_changed": false,
+  "optimizer_updates": 0,
+  "gpu_used": false,
+  "sealed_audit_loaded": false,
+  "limits": [
+    "The corpus is synthetic structured-state text; internal label consistency is not real-world or multimodal quality.",
+    "No model performance was measured.",
+    "This does not close the ROADMAP R2 source admission gate."
+  ]
+}
