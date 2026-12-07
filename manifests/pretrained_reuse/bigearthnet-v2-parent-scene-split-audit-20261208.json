@@ -25,6 +25,22 @@
     "label_type": "multi-label CORINE land cover",
     "declared_license": "Community Data License Agreement – Permissive, Version 1.0"
   },
+  "source_license_gate": {
+    "repository_allowlist": ["CC0-1.0", "CC-BY-4.0", "MIT", "Apache-2.0", "BSD-3-Clause"],
+    "declared_license_on_allowlist": false,
+    "terms_accepted": false
+  },
+  "publisher_archive_sizes_bytes": {
+    "sentinel_1": 54439153171,
+    "sentinel_2": 63251710377,
+    "reference_maps": 282391301
+  },
+  "local_storage_at_audit": {
+    "checked_at": "2026-12-08",
+    "C_free_GiB_approx": 1.28,
+    "D_free_GiB_approx": 38.12,
+    "D_has_space_for_either_full_image_archive": false
+  },
   "observed": {
     "rows_by_split": {
       "train": 237871,
@@ -44,7 +60,7 @@
     "validation_scenes_all_overlap_train": true,
     "test_scenes_all_overlap_train": true
   },
-  "decision": "Do not use the publisher split to estimate generalization to unseen Sentinel-2 parent scenes. A new scene-grouped split would have only 115 optical parent scenes, below the project's provisional 200-group screen. Keep as a possible narrow SAR/optical land-cover task only; it does not address audio-video or general multimodal Decision quality.",
+  "decision": "Do not admit or acquire this source under current gates. The publisher split leaks parent Sentinel-2 scenes, the 115 available optical scenes are below the provisional 200-group screen, the declared CDLA-Permissive-1.0 license is not on the repository allowlist and was not accepted, and neither 54.4 GB nor 63.3 GB image archive fits on D:. It remains a conceptual narrow SAR/optical land-cover task, not audio-video or general multimodal Decision evidence.",
   "resource_policy": {
     "media_downloaded": false,
     "model_loaded": false,

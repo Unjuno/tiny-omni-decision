@@ -6,8 +6,11 @@ Do not use the publisher's patch split to claim generalization to unseen
 Sentinel-2 scenes. In the pinned metadata, every validation and test parent
 scene also occurs in train. A newly grouped split would have at most 115
 Sentinel-2 parent scenes, below the project's provisional 200-group screening
-threshold. Keep this as a possible narrow SAR/optical land-cover task, not as
-evidence for audio-video Decision quality or a general Omni model.
+threshold. The publisher declares CDLA-Permissive-1.0, outside this
+repository's current explicit source-license allowlist, and no license terms
+were accepted. The full S1 and S2 archives also exceed current D: free space.
+Do not admit or acquire this source under current gates; it cannot establish
+audio-video Decision quality or a general Omni model.
 
 ## Source and method
 
@@ -45,12 +48,18 @@ exact same patch IDs occur across splits. It can still make the public split
 measure interpolation within known acquisitions rather than generalization to
 unseen acquisitions.
 
-The source may support a narrowly defined multisensor classification study:
-paired SAR and optical observations of land cover. It does not supply the
-audio/video signals, action/decision options, or verified joint-input
-necessity needed for the broader project target. The official publisher's 115
-optical parent scenes also leave too few independent scene groups for the
-current provisional screening threshold. No data was admitted for fitting.
+The source could in principle support a narrowly defined multisensor
+classification study: paired SAR and optical observations of land cover. It
+does not supply the audio/video signals, action/decision options, or verified
+joint-input necessity needed for the broader project target. Its declared
+CDLA-Permissive-1.0 is not included in the repository's `KNOWN_PERMISSIVE`
+allowlist, and no terms were accepted. The Zenodo API lists a 54,439,153,171
+byte S1 archive, a 63,251,710,377 byte S2 archive, and 282,391,301 byte
+reference-map archive; the two image archives alone total about 109.9 GiB.
+At this check, D: had about 38.12 GiB free and C: about 1.28 GiB, below the
+preserved 2 GiB reserve. No bounded publisher-supported media subset path was
+verified. These independent license, storage, and group-split issues keep the
+source out of fitting.
 
 ## Scope and limits
 
@@ -66,3 +75,5 @@ current provisional screening threshold. No data was admitted for fitting.
 - The screen does not prove the dataset unusable for every task. It rejects
   the published split for a previously unseen-scene quality claim and records
   the small number of available parent optical scenes as a constraint.
+- The declared CDLA license is outside the code's explicit source-license
+  allowlist; this screen did not accept terms or acquire media.
