@@ -6,6 +6,7 @@ import pytest
 
 from scripts.audit_crema_d_train_mode_targets_first_response import (
     first_response_rows,
+    summarize_modes,
 )
 
 
@@ -62,3 +63,41 @@ def test_nontrain_rater_and_label_are_not_inspected() -> None:
     assert summary["nontrain_rows_skipped_before_rater_or_label_access"] == 1
     assert summary["train_rows_before_repeat_resolution"] == 0
     assert actors == set()
+
+
+def test_vote_agreement_metrics_report_clip_level_ambiguity() -> None:
+    rows: list[dict[str, str]] = []
+    # Clip one has a tied two-way plurality in every mode. Clip two is unanimous.
+    for actor, clip_name, labels in (
+        ("1001", "DFA_ANG_XX", ("A", "S")),
+        ("1002", "DFA_HAP_XX", ("H", "H")),
+    ):
+        for mode_index, mode in enumerate(("1", "2", "3")):
+            for rater_index, label in enumerate(labels):
+                rows.append(
+                    _row(
+                        actor=actor,
+                        clip=clip_name,
+                        participant=f"rater-{mode_index}-{rater_index}",
+                        mode=mode,
+                        pos=str(10 + len(rows)),
+                        label=label,
+                    )
+                )
+
+    result = summarize_modes(
+        rows,
+        {"1001", "1002"},
+        bootstrap_repetitions=20,
+        expected_clips=2,
+    )
+
+    agreement = result["annotator_agreement_per_clip_mode"]
+    assert agreement["voice_only"]["clips_with_tied_plurality"] == 1
+    assert agreement["voice_only"]["clips_with_unique_plurality"] == 1
+    assert agreement["voice_only"]["unanimous_clips"] == 1
+    assert agreement["voice_only"]["clips_with_majority_vote_share_at_least_0_70"] == 1
+    assert agreement["voice_only"]["mean_majority_vote_share_clip_macro"] == 0.75
+    assert agreement["voice_only"]["mean_normalized_vote_entropy"] == pytest.approx(
+        0.5 / 2.584962500721156
+    )

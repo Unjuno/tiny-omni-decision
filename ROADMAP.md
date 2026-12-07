@@ -14,6 +14,12 @@ license/weight scope, and task scope. See
 the [audit](docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md),
 [manifest](manifests/pretrained_reuse/crema-d-first-response-mode-target-results-20261207.json),
 and [reproduction script](scripts/audit_crema_d_train_mode_targets_first_response.py).
+The same TRAIN-only votes show lower annotator concentration for voice-only
+(mean clip-macro majority share `0.624`, normalized entropy `0.483`) than
+face-only (`0.694`, `0.400`) or audio-visual (`0.720`, `0.367`); this flags
+hard-label ambiguity, not model accuracy. The pinned receipt was rerun to a
+new attempt path and matches the fixed source/split counts. No held-out labels
+or GPU were used.
 
 **2026-12-07 R2 CREMA-D repeat-item rule follow-up:** The original CREMA-D
 paper documents three repeated items per modality; the first rating enters

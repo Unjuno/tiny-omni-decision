@@ -51,6 +51,28 @@ corpus, not a validation or audit interval.
 - No raw IDs, clip names, response labels, or individual vote records were
   written to the receipt.
 
+## TRAIN label agreement and ambiguity
+
+The same first-response TRAIN vote rows were also summarized per clip and
+mode. This measures annotation concentration, not model accuracy. Mean
+clip-macro majority share was `0.624` for voice-only, `0.694` for face-only,
+and `0.720` for audio-visual. Mean normalized six-class vote entropy was
+`0.483`, `0.400`, and `0.367`, respectively (0 is unanimous; 1 is maximally
+spread over six labels). Voice-only had 463/5,235 clips with a tied plurality
+and 207 unanimous clips; face-only had 322 ties and 653 unanimous clips;
+audio-visual had 292 ties and 719 unanimous clips. Each clip had 6–12 votes,
+so these summaries retain the varying support rather than treating the vote
+share as equally precise for every item.
+
+The labels are less concentrated for voice-only in this TRAIN split, which
+is a material data-quality limitation for any hard-label audio objective. At
+the same time, the between-mode target-distribution differences remain, so
+the result is not explained by equal targets with only a modality change.
+These are descriptive summaries of exposed TRAIN annotations: they do not
+identify whether disagreement reflects ambiguous performances, annotator
+reliability, or audio quality, and cannot establish model capability or
+multimodal fusion benefit.
+
 The primary study states that three clips in each mode were repeated for
 consistency and that the first rating contributes to the dataset, while the
 later rating checks consistency ([Cao et al., 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4313618/)).
@@ -66,11 +88,11 @@ intended its cleaned file to contain the remaining duplicates.
 - Script: [`audit_crema_d_train_mode_targets_first_response.py`](../../scripts/audit_crema_d_train_mode_targets_first_response.py).
 - Focused tests: [`test_audit_crema_d_train_mode_targets_first_response.py`](../../tests/test_audit_crema_d_train_mode_targets_first_response.py), plus the prior mode-target and repeat-reconciliation tests.
 - Reproduction command: `python -m scripts.audit_crema_d_train_mode_targets_first_response --output <new-empty-output-path>`.
-- Script SHA-256: `b56d20270c82136276023f5768434e4688fefeba7b78118987c1c2cf1a17dd70`.
-- Test SHA-256: `130d38f4b27ad15ff5c03c6cfb4b92bedfadab8fdc807b76f2ef6cc31980c03d`.
+- Script SHA-256: `69d3ce66e6c84408f2cee940cfb5a356a7db8b02c3699f5c45e9c5309af8a356`.
+- Test SHA-256: `f546b9a9cf2edbc41b284dbabfcebfd3ba9d47804bd86b5c5b1f0885f0c331d6`.
 - External aggregate receipt:
-  `D:\CodexArtifacts\pretrained-reuse-r2-local\crema-d-train-mode-target-first-response-20261207-attempt-01\result.json`
-  (SHA-256 `7EA129B082638A849ABB45244449C9CDF980A47A193A53B24C9D1B9EF3726FC8`).
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\crema-d-train-mode-target-first-response-20261207-attempt-02\result.json`
+  (SHA-256 `C3F535DAAA77F4012DA6C22E4DE75517AB34FD35D962257F906ED72C8D795F91`).
 - No validation/evaluation target labels, media, model weights, GPU, or sealed
   audit were accessed. No model fitting occurred.
 - No target row was edited in the source; repeat resolution was applied only

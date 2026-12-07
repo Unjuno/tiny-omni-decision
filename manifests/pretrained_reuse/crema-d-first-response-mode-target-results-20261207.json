@@ -81,6 +81,35 @@
       "voice_only": {"min": 6, "median": 10, "max": 12, "clips_with_at_least_8_votes": 5213},
       "face_only": {"min": 6, "median": 10, "max": 12, "clips_with_at_least_8_votes": 5213},
       "audio_visual": {"min": 6, "median": 10, "max": 12, "clips_with_at_least_8_votes": 5216}
+    },
+    "annotator_agreement_per_clip_mode": {
+      "voice_only": {
+        "mean_majority_vote_share_clip_macro": 0.6235625528032405,
+        "median_majority_vote_share": 0.6,
+        "clips_with_unique_plurality": 4772,
+        "clips_with_tied_plurality": 463,
+        "clips_with_majority_vote_share_at_least_0_70": 2067,
+        "unanimous_clips": 207,
+        "mean_normalized_vote_entropy": 0.48335529893084
+      },
+      "face_only": {
+        "mean_majority_vote_share_clip_macro": 0.6942327697771824,
+        "median_majority_vote_share": 0.7,
+        "clips_with_unique_plurality": 4913,
+        "clips_with_tied_plurality": 322,
+        "clips_with_majority_vote_share_at_least_0_70": 2840,
+        "unanimous_clips": 653,
+        "mean_normalized_vote_entropy": 0.4003615383341446
+      },
+      "audio_visual": {
+        "mean_majority_vote_share_clip_macro": 0.7200899774108943,
+        "median_majority_vote_share": 0.7272727272727273,
+        "clips_with_unique_plurality": 4943,
+        "clips_with_tied_plurality": 292,
+        "clips_with_majority_vote_share_at_least_0_70": 3151,
+        "unanimous_clips": 719,
+        "mean_normalized_vote_entropy": 0.36677580379524244
+      }
     }
   },
   "execution": {
@@ -91,8 +120,8 @@
     "training_performed": false,
     "validation_evaluation_performed": false,
     "sealed_audit_accessed": false,
-    "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\crema-d-train-mode-target-first-response-20261207-attempt-01\\result.json",
-    "receipt_sha256": "7EA129B082638A849ABB45244449C9CDF980A47A193A53B24C9D1B9EF3726FC8"
+    "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\crema-d-train-mode-target-first-response-20261207-attempt-02\\result.json",
+    "receipt_sha256": "C3F535DAAA77F4012DA6C22E4DE75517AB34FD35D962257F906ED72C8D795F91"
   },
   "decision": {
     "supports": "input-mode-specific human target distributions for this narrow emotion-perception task",
@@ -110,9 +139,9 @@
   },
   "reproduction": {
     "script": "scripts/audit_crema_d_train_mode_targets_first_response.py",
-    "script_sha256": "b56d20270c82136276023f5768434e4688fefeba7b78118987c1c2cf1a17dd70",
+    "script_sha256": "69d3ce66e6c84408f2cee940cfb5a356a7db8b02c3699f5c45e9c5309af8a356",
     "tests": "tests/test_audit_crema_d_train_mode_targets_first_response.py",
-    "test_sha256": "130d38f4b27ad15ff5c03c6cfb4b92bedfadab8fdc807b76f2ef6cc31980c03d",
+    "test_sha256": "f546b9a9cf2edbc41b284dbabfcebfd3ba9d47804bd86b5c5b1f0885f0c331d6",
     "command_template": "python -m scripts.audit_crema_d_train_mode_targets_first_response --output <new-empty-output-path>"
   },
   "report": "docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md"

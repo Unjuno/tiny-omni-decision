@@ -150,12 +150,28 @@ def summarize_modes(
     by_pair: dict[str, list[float]] = {PAIR_NAMES[pair]: [] for pair in PAIRS}
     shared_raters = {PAIR_NAMES[pair]: 0 for pair in PAIRS}
     support: dict[str, list[int]] = {mode: [] for mode in MODALITIES.values()}
+    majority_shares: dict[str, list[float]] = {mode: [] for mode in MODALITIES.values()}
+    normalized_entropies: dict[str, list[float]] = {mode: [] for mode in MODALITIES.values()}
+    tied_pluralities: dict[str, int] = {mode: 0 for mode in MODALITIES.values()}
+    unanimous_clips: dict[str, int] = {mode: 0 for mode in MODALITIES.values()}
+    majority_at_least_70: dict[str, int] = {mode: 0 for mode in MODALITIES.values()}
     for clip in clips:
         for mode in MODALITIES.values():
             key = (clip, mode)
             if key not in votes:
                 raise ValueError(f"TRAIN clip lacks vote mode {mode}")
-            support[mode].append(sum(votes[key].values()))
+            counts = np.asarray([votes[key].get(label, 0) for label in EMOTIONS], dtype=np.float64)
+            count = int(counts.sum())
+            shares = counts / count
+            support[mode].append(count)
+            majority_share = float(shares.max())
+            majority_shares[mode].append(majority_share)
+            normalized_entropies[mode].append(
+                float(-sum(p * np.log2(p) for p in shares if p > 0) / np.log2(len(EMOTIONS)))
+            )
+            tied_pluralities[mode] += int(np.count_nonzero(counts == counts.max()) > 1)
+            unanimous_clips[mode] += int(majority_share == 1.0)
+            majority_at_least_70[mode] += int(majority_share >= 0.70)
         actor_id = clip[:4]
         for mode_a, mode_b in PAIRS:
             pair_name = PAIR_NAMES[(mode_a, mode_b)]
@@ -208,6 +224,18 @@ def summarize_modes(
                 "clips_with_at_least_8_votes": sum(value >= 8 for value in values),
             }
             for mode, values in support.items()
+        },
+        "annotator_agreement_per_clip_mode": {
+            mode: {
+                "mean_majority_vote_share_clip_macro": float(np.mean(majority_shares[mode])),
+                "median_majority_vote_share": float(np.median(majority_shares[mode])),
+                "clips_with_unique_plurality": len(clips) - tied_pluralities[mode],
+                "clips_with_tied_plurality": tied_pluralities[mode],
+                "clips_with_majority_vote_share_at_least_0_70": majority_at_least_70[mode],
+                "unanimous_clips": unanimous_clips[mode],
+                "mean_normalized_vote_entropy": float(np.mean(normalized_entropies[mode])),
+            }
+            for mode in MODALITIES.values()
         },
         "class_vote_counts_by_mode": {
             mode: {label: global_counts[mode][label] for label in EMOTIONS}
