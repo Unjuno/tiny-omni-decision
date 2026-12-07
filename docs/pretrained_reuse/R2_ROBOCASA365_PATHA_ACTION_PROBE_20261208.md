@@ -68,6 +68,9 @@ pretraining corpus of VideoPrism or any other external model.
   early stopping after 15 epochs without at least 1e-4 macro normalized-MAE
   improvement. Best weights are selected only by the fixed validation split.
 - No encoder weights are updated; no sealed/target split is accessed.
+- For the selected auxiliary-head model, action-loss vs future-state-loss
+  gradient cosine is measured at the shared latent on a fixed TRAIN-only
+  diagnostic of at most ten scene groups per task.
 
 The action-plus-state model uses an equal sum of action Smooth-L1 loss and
 future-state-delta MSE. It is a deliberately small test of whether a second,

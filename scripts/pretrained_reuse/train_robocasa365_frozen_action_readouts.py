@@ -79,7 +79,7 @@ class ActionWorldReadout(nn.Module):
 
     def forward(
         self, video: torch.Tensor, state: torch.Tensor, task_ids: torch.Tensor
-    ) -> tuple[torch.Tensor, torch.Tensor | None]:
+    ) -> tuple[torch.Tensor, torch.Tensor | None, torch.Tensor]:
         if self.mode == "video_only":
             sequence = self.video_projection(video)
         elif self.mode == "state_only":
@@ -108,7 +108,7 @@ class ActionWorldReadout(nn.Module):
         latent = self.recurrent(torch.cat((sequence, task), dim=-1))[0][:, -1]
         action = self.action_head(latent)
         future_state = self.future_state_head(latent) if self.future_state_head else None
-        return action, future_state
+        return action, future_state, latent
 
 
 def _standardizers(
@@ -178,7 +178,7 @@ def _predict(
     with torch.no_grad():
         for start in range(0, len(data["task_indices"]), batch_size):
             stop = start + batch_size
-            action, state = model(
+            action, state, _latent = model(
                 data["video"][start:stop],
                 data["state"][start:stop],
                 data["task_indices"][start:stop],
@@ -291,7 +291,7 @@ def _train_one(
         losses = []
         for start in range(0, len(order), batch_size):
             indices = torch.as_tensor(order[start : start + batch_size], device=device)
-            action_prediction, state_prediction = model(
+            action_prediction, state_prediction, _latent = model(
                 train_tensors["video"][indices],
                 train_tensors["state"][indices],
                 train_tensors["task_indices"][indices],
@@ -354,10 +354,53 @@ def _train_one(
         for index in range(len(TASK_ORDER))
         if np.any(task == index)
     }
+    gradient_cosine: dict[str, Any] | None = None
+    if auxiliary:
+        diagnostic_indices: list[int] = []
+        diagnostic_groups: set[str] = set()
+        for task_index in range(len(TASK_ORDER)):
+            task_indices = np.flatnonzero(train["task_indices"] == task_index)
+            seen_task_groups: set[str] = set()
+            for index in task_indices:
+                group = str(train["groups"][index])
+                if group in seen_task_groups:
+                    continue
+                seen_task_groups.add(group)
+                diagnostic_indices.append(int(index))
+                diagnostic_groups.add(group)
+                if len(seen_task_groups) >= 10:
+                    break
+        diagnostic = torch.as_tensor(diagnostic_indices, device=device)
+        model.eval()
+        action_logits, state_logits, latent = model(
+            train_tensors["video"][diagnostic],
+            train_tensors["state"][diagnostic],
+            train_tensors["task_indices"][diagnostic],
+        )
+        action_loss = F.smooth_l1_loss(
+            action_logits, train_tensors["action"][diagnostic]
+        )
+        state_loss = F.mse_loss(
+            state_logits, train_tensors["future_state_delta"][diagnostic]
+        )
+        action_gradient = torch.autograd.grad(action_loss, latent, retain_graph=True)[0]
+        state_gradient = torch.autograd.grad(state_loss, latent)[0]
+        cosine = F.cosine_similarity(
+            action_gradient.reshape(1, -1), state_gradient.reshape(1, -1)
+        ).item()
+        gradient_cosine = {
+            "action_loss_vs_future_state_loss_cosine_at_shared_latent": float(cosine),
+            "diagnostic_examples": len(diagnostic_indices),
+            "diagnostic_unique_task_scene_groups": len(diagnostic_groups),
+            "selection": (
+                "first sample per sorted scene group, up to ten groups per task; TRAIN only"
+            ),
+        }
     result = {
         "variant": variant,
         "mode": mode,
         "auxiliary_future_state_loss": auxiliary,
+        "shared_latent_gradient_cosine": gradient_cosine,
         "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad),
         "best_epoch": best_epoch,
         "epochs_completed": len(history),
@@ -407,6 +450,9 @@ def main() -> None:
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     if metadata.get("status") != "PASS_FROZEN_VIDEO_STATE_ACTION_FEATURE_EXTRACTION":
         raise ValueError("training requires the complete frozen feature extraction")
+    required_metadata = {"feature_file_sha256", "unique_media", "samples_by_task"}
+    if required_metadata - set(metadata):
+        raise ValueError("feature metadata is missing required identity or task-count fields")
     feature_path = args.features.resolve(strict=True)
     if sha256_file(feature_path) != metadata["feature_file_sha256"]:
         raise ValueError("feature cache hash differs from its extraction metadata")
