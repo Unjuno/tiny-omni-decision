@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "audit_id": "365-sound-actions-label-audit-20261208",
+  "audited_at": "2026-12-08",
+  "status": "PINNED_TRAINING_LABELS_AUDITED_EXPLORATORY_ONLY",
+  "source": {
+    "name": "365 Sound Actions",
+    "doi": "10.5281/zenodo.23971067",
+    "record_id": 23971067,
+    "version": 2,
+    "license": "CC BY 4.0",
+    "file_sha256": {
+      "sound-actions-labels.zip": "c08d18a856c3ef10879e7a7c4b6b95d5ddc05f1f878670ee309013440e4ad601",
+      "README.md": "9aa763e114d398f87bf16e5c3df0738f3fdcb6c53f863b710ee22be1496b1c94",
+      "overview.csv": "6e1307f24b696ef8079374db1f4102dbf1b1028a1024d0b714316dbc919a2de5",
+      "SHA256SUMS.txt": "9648b000cfff5e9295ec59ae39346486e68362733d9fe89cfbd68e1d94bffec0",
+      "LICENSE.txt": "c517ddfa462d4ee86c5f5ddc13ebfd3476c8e881f83558e7b1d4bf19ea99ae63",
+      "aggregate_audit.json": "7a00a49166f3d01dc29c56ba79ec0e2d7c03a3b8289390083c3151fb20890641"
+    }
+  },
+  "data_quality": {
+    "items": 365,
+    "independent_raters": 3,
+    "recordists": 1,
+    "publisher_consensus_counts": {
+      "impulsive": 126,
+      "iterative": 125,
+      "sustained": 83,
+      "unknown_no_majority": 31
+    },
+    "largest_vote_group_counts": {
+      "unanimous": 158,
+      "two_of_three": 176,
+      "no_majority": 31
+    },
+    "free_marginal_kappa_including_unknown": 0.4581430745814332,
+    "nominal_krippendorff_alpha_excluding_abstentions": 0.3967010001708674,
+    "publisher_consensus_mismatches_after_correction_rule": 0,
+    "stale_consensus_correction_cells": 39,
+    "items_with_corrections": 35,
+    "label_archive_member_hashes_match_publisher": true
+  },
+  "scope_and_limits": {
+    "media_downloaded_or_opened": false,
+    "model_loaded_or_gpu_used": false,
+    "training_or_model_evaluation_performed": false,
+    "sealed_audit_accessed": false,
+    "official_split": false,
+    "both_modalities_required_label": false,
+    "quality_pass_eligible": false,
+    "reason": "Single recordist, 365 examples, moderate rater agreement, 31 no-majority items, no official group-disjoint split, and no modality-specific/joint labels."
+  },
+  "implementation": {
+    "audit_script": "scripts/audit_365_sound_actions_labels.py",
+    "audit_script_sha256": "47a70e133278fbe1acfc32acc94c7a30c0fed404c2f83fa1fbb315dfca7fd288",
+    "test_file": "tests/test_audit_365_sound_actions_labels.py",
+    "test_file_sha256": "6646b82251a9da68257236fcf6328f0fd2763d950e2861a070584847a993aff8"
+  }
+}

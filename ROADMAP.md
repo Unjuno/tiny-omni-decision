@@ -4995,3 +4995,15 @@ labels, imagery, model, GPU, or paid compute were used. See the
 [audit](docs/pretrained_reuse/R2_BIGEARTHNET_V2_PARENT_SCENE_SPLIT_AUDIT_20261208.md)
 and [manifest](manifests/pretrained_reuse/bigearthnet-v2-parent-scene-split-audit-20261208.json).
 
+**2026-12-08 R2 365 Sound Actions TRAIN-label audit:** The pinned v2 label
+archive and all three rater files match publisher hashes; the corrected
+consensus reproduces with zero mismatches. Agreement is moderate (free-marginal
+kappa 0.458; Krippendorff alpha 0.397), and 31/365 items have no majority.
+Because all recordings come from one recordist, there is no official
+group-disjoint split, and the labels are not modality-specific, keep the source
+exploratory only; it cannot establish both-modality necessity or product
+quality. Only the small label archive and metadata were audited; no media,
+model, GPU, training, evaluation, or sealed audit was accessed. See
+[label audit](docs/pretrained_reuse/R2_365_SOUND_ACTIONS_LABEL_AUDIT_20261208.md)
+and [manifest](manifests/pretrained_reuse/365-sound-actions-label-audit-20261208.json).
+
