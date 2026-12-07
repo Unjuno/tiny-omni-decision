@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "promising_modality_specific_labels_not_admitted_pending_asset_rights_and_group_split",
+  "source_revision": "zenodo:14536325:v1:2024-12-20",
+  "source_urls": {
+    "dataset_record": "https://doi.org/10.5281/zenodo.14536325",
+    "paper": "https://cris.tuni.fi/portalfiles/portal/151635043/AVCaps_An_Audio-Visual_Dataset_With_Modality-Specific_Captions.pdf",
+    "vidor_project": "https://xdshang.github.io/docs/vidor.html"
+  },
+  "inputs": {
+    "train_captions.json": {
+      "bytes": 1586387,
+      "publisher_md5": "d9103cd694e4d170a3522e948afdcce6",
+      "sha256": "583ceb03a913d53e9483fcd1912783b5fa004fbeff35ec093a5190b2c2ac16ba",
+      "official_url": "https://zenodo.org/api/records/14536325/files/train_captions.json/content"
+    }
+  },
+  "aggregate": {
+    "path_outside_repository": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\avcaps-train-label-preflight-20261207-attempt-01\\aggregate.json",
+    "sha256": "7fd86ff4628d0f012df1aaa100da32b370a85cf4625757d22ed7c531c2963a31",
+    "train_id_order_sha256": "152b4205a3930213066f72951fa0be79c12cfc63ff8850f5948fb4b8d503529e"
+  },
+  "license": {
+    "dataset_record_declares": "CC-BY-4.0",
+    "paper_describes_source_videos_as": "Creative Commons licensed VidOR/Flickr clips",
+    "underlying_asset_license_by_id_verified": false,
+    "status": "unresolved_for_media_use"
+  },
+  "scope": {
+    "caption_split_opened": "train_only",
+    "validation_caption_file_opened": false,
+    "test_caption_file_opened": false,
+    "video_or_audio_media_downloaded_or_viewed": false,
+    "model_or_checkpoint_loaded": false,
+    "gpu_training_or_evaluation_started": false,
+    "sealed_audit_opened": false
+  },
+  "findings": {
+    "train_records": 1661,
+    "unique_video_ids": 1661,
+    "video_id_length_counts": {
+      "10": 1536,
+      "11": 125
+    },
+    "caption_counts": {
+      "audio_captions": {
+        "total": 4719,
+        "normalized_unique": 4445,
+        "min_per_video": 1,
+        "max_per_video": 5
+      },
+      "visual_captions": {
+        "total": 6077,
+        "normalized_unique": 5807,
+        "min_per_video": 1,
+        "max_per_video": 5
+      },
+      "audio_visual_captions": {
+        "total": 6185,
+        "normalized_unique": 5974,
+        "min_per_video": 1,
+        "max_per_video": 5
+      },
+      "GPT_AV_captions": {
+        "total": 4983,
+        "normalized_unique": 4982,
+        "min_per_video": 3,
+        "max_per_video": 3
+      }
+    },
+    "records_with_unexpected_schema_or_empty_caption": 0,
+    "uploader_source_join_verified": false,
+    "uploader_overlap_between_published_splits_verified": false,
+    "unique_underlying_source_assets_verified": false
+  },
+  "unresolved_gates": [
+    "Map each TRAIN video ID to YFCC/Flickr source metadata and its exact license variant before media use.",
+    "Recover uploader/source identities and create an independent group split; the published split is random by clip.",
+    "Define multi-positive targets because multiple captions can be valid for one clip.",
+    "Audit caption truth and modality specificity, especially generated targets and visual bias in joint captions.",
+    "Do not treat caption retrieval quality as evidence of generic multimodal decision accuracy."
+  ]
+}
