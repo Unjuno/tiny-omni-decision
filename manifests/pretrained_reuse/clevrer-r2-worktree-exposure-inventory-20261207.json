@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "inventory_id": "clevrer-r2-worktree-exposure-inventory-20261207",
+  "status": "PASS_TARGETED_WORKTREE_METADATA_SCAN",
+  "source_revision": "MIT-IBM/CLEVRER@98b842082ba4f7c18b6b9e3f39145871782a65ef",
+  "scope": "Selected local R2 worktrees only; test(s)/sealed/audit(s)/holdout(s)/heldout/eval(s)/evaluation(s)/blind/testdata path components and virtual environments/package directories are excluded. No media, metrics, model weights, or protected split files opened.",
+  "worktree_count": 9,
+  "selected_worktrees": {
+    "C:\\CodexWorktrees\\clevrer-coverage-1024": {
+      "commit": "e914ba220ba1dbbb0822af4933db79638354f364",
+      "dirty_entry_count": 0,
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "C:\\CodexWorktrees\\clevrer-synthetic-av-followup-20261022": {
+      "commit": "6b2ae96d47727ea9c83cdee7dc2fde57abae8e53",
+      "dirty_entry_count": 0,
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "C:\\CodexWorktrees\\pretrained-reuse-data-next-20261202": {
+      "commit": "882f21be8911dbaa9dbe6d1c2163031f3d2dcb41",
+      "dirty_entry_count": 4,
+      "status_sha256": "b8859b9b6f9febb8ab07b5e131856aa19b7379df69792c7b23c4e5eac5b778b5"
+    },
+    "C:\\CodexWorktrees\\pretrained-reuse-omni": {
+      "commit": "87ed587ee847b83531b6be186f8694685124b731",
+      "dirty_entry_count": 5,
+      "status_sha256": "c5c98f573f0142b9ce36709d7057a195b98c2597446adc416ff3415757294fe5"
+    },
+    "C:\\CodexWorktrees\\pretrained-reuse-world-representation-20261206": {
+      "commit": "5f6c5185ba086df76d423c6099987b98291ad570",
+      "dirty_entry_count": 4,
+      "status_sha256": "e812d57d2713d388f2c80f0f8398cf7a9e6e17f3bafc3114cdc1bb1bbfafd7ab"
+    },
+    "C:\\CodexWorktrees\\r2-clevrer-fresh-reasoning-20261021": {
+      "commit": "016face5ece2dd11835af641b1759104e1646a1a",
+      "dirty_entry_count": 0,
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "C:\\CodexWorktrees\\r2-path-a-recent-results-20261110": {
+      "commit": "83da30566f3a27eeae752f5d5c59f1f838551492",
+      "dirty_entry_count": 0,
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "C:\\CodexWorktrees\\textfree-video-coverage": {
+      "commit": "74e2094c51af6a8738dd67d42d018442b979cd75",
+      "dirty_entry_count": 0,
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "C:\\CodexWorktrees\\textfree-video-coverage-v2": {
+      "commit": "7b13057a38e7d84019d802129c70ee5350185db7",
+      "dirty_entry_count": 10,
+      "status_sha256": "dd805f2ade8ac503296e27d81c49a8627531b6fc38dbbdac1830beb9e1ac35a9"
+    }
+  },
+  "result": {
+    "metadata_file_count": 10051,
+    "metadata_bytes_read": 343094887,
+    "jsonl_rows_parsed": 702,
+    "malformed_jsonl_lines": 0,
+    "unique_train_scene_ids_seen": 256,
+    "new_ids_vs_corrected_artifact_inventory": 0,
+    "remaining_count_upper_bound": 2837,
+    "optimizer_updates": 0,
+    "gpu_used": false,
+    "sealed_audit_loaded": false
+  },
+  "native_train_corpus": {
+    "path": "data/frozen/native-common-v1/train.jsonl",
+    "sha256": "d279ca44c6ff8e619529805be21675a8b4088fdcc476c7bb04649abdb5e60ebb",
+    "clevrer_train_scene_count": 256,
+    "worktree_ids_match_native_corpus_ids": true
+  },
+  "artifact_inventory_summary": {
+    "path": "C:\\CodexArtifacts\\pretrained-reuse-r2\\clevrer-train-exposure-inventory-20261207-attempt-04\\summary.json",
+    "sha256": "2326178df15ac42e48d8e5f81cfaf173bdef03e3a7982bcfca16a3da16e359f8"
+  },
+  "external_summary": {
+    "path": "C:\\CodexArtifacts\\pretrained-reuse-r2\\clevrer-r2-worktree-exposure-inventory-20261207-attempt-03\\summary.json",
+    "sha256": "640df53983194b2364bf17fb72a553649ccb51fb29aa1d02a858b26763b4b14b"
+  },
+  "reproduction_script_sha256": "a2a91ebf29b579894930148a3858bb7996d79bba679013f1784091ca3b561d2a",
+  "invalidated_prior_attempt": "attempt-01 included tests/fixtures; preserved but excluded from evidence. Earlier attempt-03 was also replaced after excluding test and environment/package paths.",
+  "limitations": "Nine selected worktrees only; not all registered worktrees, all local artifacts, source history, or data outside the scanned trees. No media, protected split paths, metrics, weights, or sealed audit were read.",
+  "report": "docs/pretrained_reuse/R2_CLEVRER_WORKTREE_EXPOSURE_FOLLOWUP_20261207.md"
+}

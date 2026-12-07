@@ -5,18 +5,52 @@
   "scope": {
     "artifact_root": "C:\\CodexArtifacts\\pretrained-reuse-r2",
     "directory_name_filter": "top-level directory name contains clevrer",
-    "file_extensions": [".jsonl", ".json", ".csv", ".tsv", ".txt"],
+    "file_extensions": [
+      ".jsonl",
+      ".json",
+      ".csv",
+      ".tsv",
+      ".txt"
+    ],
     "excluded_top_level_receipt_prefix": "clevrer-train-exposure-inventory-",
-    "excluded_path_component_tokens": ["test", "sealed", "audit", "holdout", "eval", "evaluation"],
+    "excluded_path_component_tokens": [
+      "test",
+      "tests",
+      "sealed",
+      "audit",
+      "audits",
+      "holdout",
+      "holdouts",
+      "heldout",
+      "eval",
+      "evals",
+      "evaluation",
+      "evaluations",
+      "blind",
+      "testdata",
+      "env",
+      "venv",
+      "site-packages"
+    ],
+    "pruned_directories": [
+      ".git",
+      ".venv",
+      "venv",
+      "env",
+      "feature-env",
+      "site-packages",
+      "node_modules",
+      "__pycache__"
+    ],
     "validation_paths_included_as_prior_exposure": true,
     "media_opened": false,
     "label_metrics_computed": false,
     "test_sealed_audit_holdout_evaluation_paths_opened": false
   },
   "result": {
-    "metadata_file_count": 1785,
-    "metadata_bytes_read": 569635117,
-    "jsonl_rows_parsed": 231346,
+    "metadata_file_count": 1449,
+    "metadata_bytes_read": 564127424,
+    "jsonl_rows_parsed": 230944,
     "malformed_jsonl_lines": 0,
     "unique_train_scene_ids_seen": 7163,
     "new_scene_ids_vs_2026_11_04_count": 0,
@@ -26,14 +60,15 @@
   },
   "baseline_summary_sha256": "13434a06917f52a3d118e8d84c1cc7d627d51ded6362fcbc0d4a35382d35d575",
   "external_summary": {
-    "path": "C:\\CodexArtifacts\\pretrained-reuse-r2\\clevrer-train-exposure-inventory-20261207-attempt-03\\summary.json",
-    "sha256": "538e87abdfb2410f7b0060fd58a657854bf5e4eb63e796a44857a731934a85b0",
-    "metadata_inventory_sha256": "0791ce22f4d8b3d3c7ea39fcfa9640340e87b0e24ee88280157ae0e79c39244d"
+    "path": "C:\\CodexArtifacts\\pretrained-reuse-r2\\clevrer-train-exposure-inventory-20261207-attempt-04\\summary.json",
+    "sha256": "2326178df15ac42e48d8e5f81cfaf173bdef03e3a7982bcfca16a3da16e359f8",
+    "metadata_inventory_sha256": "5134e44b3c183b9e147a0a2824805e8bfcbe80230d8708b1fc434a4d4cf97f89"
   },
-  "reproduction_script_sha256": "2b81deee66e8db92c5421ef2cd7356d532b5468496a04a5cc62b445c0a564c81",
-  "superseded_attempts": {
-    "attempt_01": "Preserved, but its source scan included the baseline summary itself; superseded by corrected final run.",
-    "attempt_02": "Preserved, but prior inventory receipt directories were included; excluded from final evidence."
+  "reproduction_script_sha256": "475a432874fc3251220866a51287b79e26c11f310b0dd6cdd8686a167ca25f91",
+  "invalidated_attempts": {
+    "attempt_01": "Preserved, not used: included the baseline summary in its source scan.",
+    "attempt_02": "Preserved, not used: included prior inventory receipt directories.",
+    "attempt_03": "Preserved, invalidated: path filter missed tests/ and environment/package test files; no benchmark metrics or sealed/evaluation labels were used."
   },
   "interpretation": "The unseen count is an upper bound, not verified unused data or a fresh audit pool.",
   "report": "docs/pretrained_reuse/R2_CLEVRER_EXTENDED_SCENE_EXPOSURE_INVENTORY_20261207.md"

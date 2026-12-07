@@ -149,19 +149,7 @@ HTTP 404 to metadata-only HEAD requests. Keep CATER deferred as video-only
 temporal diagnostics; do not acquire or train until archive, asset-license,
 scene-overlap, and task-coverage gates pass. See the [updated screen](docs/pretrained_reuse/R2_CATER_SOURCE_TASK_SCREEN_20261207.md).
 
-**2026-12-07 R2 CLEVRER exposure inventory expansion:** A reproducible,
-identity-only scan of 1,785 metadata text files (569,635,117 bytes) under the
-safe-path CLEVRER artifact directories parsed 231,346 JSONL rows and found the
-same 7,163 scene IDs as the prior inventory, with zero additional or missing
-IDs. Inventory receipts were excluded from the source scan; attempts 01/02 are
-preserved but superseded due self-inclusion risk. The remaining 2,837 are still
-only an upper bound, not proven unused data; source history outside this
-artifact tree remains unaccounted for. No media, test, sealed, audit, holdout,
-or evaluation paths were opened. Keep CLEVRER closed to new fitting until full
-receipt reconciliation establishes an independent pool.
-See the [expanded inventory](docs/pretrained_reuse/R2_CLEVRER_EXTENDED_SCENE_EXPOSURE_INVENTORY_20261207.md),
-[manifest](manifests/pretrained_reuse/clevrer-extended-scene-exposure-inventory-20261207.json),
-and [reproduction script](scripts/audit_clevrer_exposure_inventory_extended.py).
+**2026-12-07 R2 CLEVRER exposure inventory correction and worktree follow-up:** The first expanded artifact scan was invalidated after review found that `tests/` and environment/package test files were not excluded. Those metadata-only reads did not access benchmark metrics, evaluation labels, or sealed-audit data. Corrected attempt-04 excludes those paths and inventories 1,449 files / 564,127,424 bytes / 230,944 JSONL rows: it finds the same 7,163 TRAIN scene IDs as the 2026-11-04 receipt, zero new or missing IDs, and leaves 2,837 only as an upper bound. A corrected scan of nine selected R2 worktrees found 256 scene IDs, exactly matching the pinned native common corpus, with zero IDs beyond attempt-04. This does not cover all 242 registered worktrees or all external history. Preserve the invalidated receipts, use only corrected receipts, and keep CLEVRER closed to new fitting; no fresh pool is established. No media, metrics, weights, protected evaluation paths, or sealed audit were opened; no GPU was used. See the [corrected artifact inventory](docs/pretrained_reuse/R2_CLEVRER_EXTENDED_SCENE_EXPOSURE_INVENTORY_20261207.md), [worktree follow-up](docs/pretrained_reuse/R2_CLEVRER_WORKTREE_EXPOSURE_FOLLOWUP_20261207.md), and their [artifact manifest](manifests/pretrained_reuse/clevrer-extended-scene-exposure-inventory-20261207.json) and [worktree manifest](manifests/pretrained_reuse/clevrer-r2-worktree-exposure-inventory-20261207.json).
 
 **2026-12-07 R2 VizWiz-QualityIssues data-rights gate:** The official page
 describes five crowd votes per image and publishes train/validation quality

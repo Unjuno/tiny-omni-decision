@@ -13,7 +13,15 @@ from typing import Any
 PINNED_SOURCE = (
     "MIT-IBM/CLEVRER@98b842082ba4f7c18b6b9e3f39145871782a65ef"
 )
-BLOCKED_COMPONENTS = {"test", "sealed", "audit", "holdout", "eval", "evaluation"}
+BLOCKED_COMPONENTS = {
+    "test", "tests", "sealed", "audit", "audits", "holdout", "holdouts",
+    "heldout", "eval", "evals", "evaluation", "evaluations", "blind", "testdata",
+    "env", "venv", "site-packages",
+}
+EXCLUDED_DIRECTORY_NAMES = {
+    ".git", ".venv", "venv", "env", "feature-env", "site-packages",
+    "node_modules", "__pycache__",
+}
 TEXT_SUFFIXES = {".csv", ".json", ".jsonl", ".tsv", ".txt"}
 INVENTORY_RECEIPT_PREFIX = "clevrer-train-exposure-inventory-"
 SCENE_PATTERN = re.compile(
@@ -73,12 +81,15 @@ def _inventory(root: Path) -> tuple[list[dict[str, Any]], set[int], int, int, in
             or "clevrer" not in top.name.lower()
             or is_inventory_receipt_dir(top)
             or path_is_excluded(top)
+            or top.name.lower() in EXCLUDED_DIRECTORY_NAMES
         ):
             continue
         for current, directories, names in os.walk(top, onerror=lambda _error: None):
             current_path = Path(current)
             directories[:] = [
-                name for name in directories if not path_is_excluded(current_path / name)
+                name for name in directories
+                if name.lower() not in EXCLUDED_DIRECTORY_NAMES
+                and not path_is_excluded(current_path / name)
             ]
             files.extend(
                 current_path / name
@@ -141,7 +152,8 @@ def audit(root: Path, baseline_path: Path) -> dict[str, Any]:
         "schema_version": 1,
         "scope": (
             "Metadata text under CLEVRER-named top-level artifact directories; "
-            "path components test/sealed/audit/holdout/eval/evaluation are excluded. "
+            "test(s)/sealed/audit(s)/holdout(s)/heldout/eval(s)/evaluation(s)/blind/testdata "
+            "path components and virtual-environment/package directories are excluded. "
             "No media payloads or metric values are analyzed."
         ),
         "source_revision": PINNED_SOURCE,

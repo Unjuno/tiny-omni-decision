@@ -13,7 +13,9 @@ from scripts.audit_clevrer_exposure_inventory_extended import (
     "path",
     [
         Path("sample/test/train.jsonl"),
+        Path("sample/tests/fixtures/clevrer-questions.json"),
         Path("sample/sealed-data/rows.jsonl"),
+        Path("sample/audits/scene-ids.json"),
         Path("sample/fresh-audit/manifest.json"),
         Path("sample/clevrer-holdout-01/train.jsonl"),
         Path("sample/model-evaluation/train.jsonl"),
@@ -25,6 +27,12 @@ def test_excludes_protected_split_paths(path: Path) -> None:
 
 def test_keeps_validation_path_in_exposure_inventory() -> None:
     assert not path_is_excluded(Path("sample/validation/rows.jsonl"))
+
+
+def test_excludes_package_test_data_and_virtual_environments() -> None:
+    assert path_is_excluded(
+        Path("clevrer-run/feature-env/Lib/site-packages/numpy/tests/data/x.csv")
+    )
 
 
 def test_receipt_directory_is_outside_source_scan_by_contract() -> None:
