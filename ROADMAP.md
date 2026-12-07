@@ -12,6 +12,21 @@ the source has no calibrated supplied-option Decision target. Keep
 were accessed and no model/GPU was used. See the [screen](docs/pretrained_reuse/R2_OPENMARCIE_SOURCE_TASK_SCREEN_20261207.md)
 and [manifest](manifests/pretrained_reuse/openmarcie-source-task-screen-20261207.json).
 
+**2026-12-07 R2 EMMA/Delfys data-first screen:** The MIT-listed Kaggle v11
+inventory has 90 source videos plus 90 mask videos (six system folders × 15
+recordings), versus the EMMA paper's 75-video/five-system description. The
+Kaggle detail API sums to 916,207,881 bytes while its search listing says
+739,921,248 bytes. Each system/configuration cell has only five numbered
+recordings; no official group split or independent repeat-level split was
+found in the metadata. EMMA's physics/temporal multi-output objective is a
+strong conceptual match, but these small controlled videos cannot support a
+general Decision or audio/video-fusion claim; audio rover/drone examples are
+separate external samples, not in this Delfys inventory. Keep
+`REVIEW_NOT_ADMITTED_FOR_PATH_A_FIT` until the source counts, group split, and
+label provenance are reconciled. Metadata only: no dataset payload, labels,
+media, model, or GPU accessed. See the [screen](docs/pretrained_reuse/R2_EMMA_DELFYS_SOURCE_DATA_AUDIT_20261207.md)
+and [manifest](manifests/pretrained_reuse/emma-delfys-source-data-audit-20261207.json).
+
 **2026-12-07 R2 RoboMIND 1.x metadata-only screen:** Official Hub revision `e7ffe31d1fe983a42c3d7b79d192f554fc05b86e` declares Apache-2.0 but is access-gated and requires sharing account information. The Hub reports >1 TB, 107k trajectories, 479 tasks, video/state/action/language and no audio; operator/session group IDs, split overlap, and a validated supplied-option Decision target remain unknown. The paper's count includes 30,035 simulated trajectories, while current Hub per-embodiment counts sum to 107,877 and describe real-world data, so exact release counts need reconciliation. No account data was submitted, access accepted, payload or media opened, or fitting performed. This is a promising narrow robotics lead, not an admitted Path A corpus or evidence for audio/video fusion. See [screen](docs/pretrained_reuse/R2_ROBOMIND_V1_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/robomind-v1-source-task-screen-20261207.json).
 
 **2026-12-07 R2 NatSGLD source/task screen:** Pinned NatSGLD is a promising narrow speech+gesture HRI Decision source with LTL/action/object targets (1,204 metadata rows, 18 participants, 734 documented LTL sample rows; 1,204 listed videos totaling 0.928 GiB). Participant-disjoint splitting is possible in principle, but no official splits exist. It is not admitted: the publisher website restricts to research/non-commercial use and requires separate commercial licensing, while the repository MIT file does not clarify dataset/media scope. No media/sample archive was downloaded, no license accepted, no contact sent, and no model/GPU/training used. See [screen](docs/pretrained_reuse/R2_NATSGLD_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/natsgld-source-task-screen-20261207.json).

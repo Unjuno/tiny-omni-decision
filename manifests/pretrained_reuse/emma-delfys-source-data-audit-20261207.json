@@ -1,0 +1,52 @@
+{
+  "audit_date": "2026-12-07",
+  "status": "REVIEW_NOT_ADMITTED_FOR_PATH_A_FIT",
+  "source": {
+    "name": "Delfys / Physical Parameter Prediction",
+    "publisher": "Jaswar on Kaggle",
+    "slug": "jaswar/physical-parameter-prediction",
+    "current_version": 11,
+    "last_updated": "2024-11-13T19:59:45.367Z",
+    "declared_license": "MIT",
+    "metadata_inventory_sha256": "80d04fb5df8956477a08e28d9ae0c5381b1afac8f910f9a3be76f6214655687a",
+    "metadata_inventory_entries": 181,
+    "media_video_files": 90,
+    "mask_video_files": 90,
+    "parameter_metadata_files": 1,
+    "file_inventory_bytes": 916207881,
+    "search_api_total_bytes": 739921248,
+    "paper_reported_video_count": 75,
+    "paper_reported_system_count": 5,
+    "inventory_experiment_folders": [
+      "dropped_ball",
+      "free_fall",
+      "led",
+      "pendulum",
+      "sliding_block",
+      "torricelli"
+    ],
+    "recordings_per_experiment_folder": 15,
+    "recordings_per_observed_setting": 5
+  },
+  "code": {
+    "repository": "https://github.com/ImpactLabASU/EMMA-CVPR2026",
+    "observed_revision": "06971b6d948b75f2f404a58a917385a1bf8375f9",
+    "declared_license": "MIT"
+  },
+  "gates": {
+    "source_count_reconciled": false,
+    "independent_group_ids_verified": false,
+    "group_split_reproducible": false,
+    "label_provenance_verified": false,
+    "synchronized_audio_video_payload": false,
+    "supports_general_decision_claim": false,
+    "payload_downloaded": false,
+    "training_or_inference_performed": false
+  },
+  "reasons": [
+    "Kaggle metadata lists 90 video recordings across six folders while EMMA describes 75 videos across five standard systems.",
+    "Kaggle search aggregate size differs from the paginated file inventory by 176286633 bytes.",
+    "Only five numbered recordings per observed system/configuration cell; independent repeat and session identities are unknown.",
+    "The video dataset inventory is not synchronized audio/video and does not support the project's broad multimodal Decision quality claim."
+  ]
+}
