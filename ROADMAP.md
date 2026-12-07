@@ -4632,3 +4632,14 @@ annotations, splits, or media were accessed; no model/GPU was used. See the
 [source/task screen](docs/pretrained_reuse/R2_HUBEGO_100K_SOURCE_TASK_SCREEN_20261207.md)
 and [manifest](manifests/pretrained_reuse/hubego-100k-source-task-screen-20261207.json).
 
+**2026-12-07 R2 CAP public train/validation metadata audit:** Pinned Visym CAP
+`8a04fd865667cd80c661e552e260ea0de8ab41d5` declares CC BY 4.0 and consented
+video, with 512 fine labels and 780 collectors. Public metadata has 828,436
+train / 104,677 validation instances, zero exact-ID or video-UUID-prefix
+overlap, and 1,677 duplicate truth rows with no conflicting targets. Only 490
+classes occur in train and 485 in validation (minimum validation support 1).
+Collector/person/session disjointness and inter-rater reliability are unknown;
+the classification archive is 288 GB, and the source has no audio. Public
+validation labels were opened for aggregate quality auditing and are exposed;
+the challenge test remains unopened. Keep `PROMISING_VIDEO_TRAINING_SOURCE_NOT_ADMITTED_FOR_PATH_A_FIT` pending group identity, label quality, and feasible bounded acquisition. No media/model/GPU/fit was used. See [source screen](docs/pretrained_reuse/R2_CAP_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/cap-source-task-screen-20261207.json).
+

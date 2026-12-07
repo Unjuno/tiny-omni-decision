@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "screen_id": "cap-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "PROMISING_VIDEO_TRAINING_SOURCE_NOT_ADMITTED_FOR_PATH_A_FIT",
+  "source": {
+    "name": "Consented Activities of People (CAP)",
+    "publisher": "Visym Labs",
+    "repository": "https://github.com/visym/cap",
+    "revision": "8a04fd865667cd80c661e552e260ea0de8ab41d5",
+    "readme_sha256": "389ddc8720ecdd8735de2cde4ac655e3f2a895414e7f83ce37c6351d492ad99c",
+    "declared_license": "CC-BY-4.0",
+    "declared_clips": 1454540,
+    "declared_fine_labels": 512,
+    "declared_coarse_labels": 144,
+    "declared_collectors": 780,
+    "declared_countries": 33,
+    "modalities": ["video", "temporal activity labels", "actor bounding boxes"],
+    "has_audio": false,
+    "annotation_provenance": "Collector records and annotates during capture; may correct labels; submitted items reviewed. Inter-rater reliability and review coverage not reported."
+  },
+  "public_train_validation_audit": {
+    "trainvalset_split_json_sha256": "247d212ffd40b9e3e78986c24080865206235f56dcec7f20a172314c709f10da",
+    "trainvalset_split_json_bytes": 48077762,
+    "trainvalset_truth_csv_sha256": "4ec19615a87cff5753a40742e6a95ce7ae6c2ab35c63907074ebaddfc06d1cb8",
+    "trainvalset_truth_csv_bytes": 70719946,
+    "train": {
+      "listed_instances": 828436,
+      "unique_ids": 826876,
+      "unique_video_uuid_prefixes": 175261,
+      "observed_classes": 490,
+      "class_support_min_median_max": [9, 1324, 13166]
+    },
+    "validation": {
+      "listed_instances": 104677,
+      "unique_ids": 104560,
+      "unique_video_uuid_prefixes": 21779,
+      "observed_classes": 485,
+      "class_support_min_median_max": [1, 170, 1464]
+    },
+    "exact_id_overlap": 0,
+    "video_uuid_prefix_overlap": 0,
+    "repeated_truth_rows": 1677,
+    "conflicting_duplicate_labels": 0,
+    "collector_person_session_group_disjointness": "UNKNOWN",
+    "public_validation_labels_opened_for_aggregate_audit": true,
+    "sealed_test_accessed": false
+  },
+  "quality_gate": {
+    "decision_target": "video activity recognition only; no supplied-option calibrated Decision target",
+    "path_a_fit_admitted": false,
+    "reasons": [
+      "collector/person/session disjointness is not established",
+      "only 490 of 512 fine labels appear in train and validation support is highly imbalanced",
+      "inter-rater agreement and review coverage are not reported",
+      "the 288 GB classification archive exceeds current storage capacity",
+      "validation labels are publicly exposed and cannot be described as blind",
+      "video-only source cannot establish joint audio/video or broader multimodal quality"
+    ]
+  },
+  "acquisition": {
+    "source_code_and_public_train_validation_metadata_downloaded": true,
+    "train_validation_label_metadata_opened": true,
+    "media_downloaded": false,
+    "sealed_test_opened": false,
+    "features_extracted": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "temporary_clone_removed_after_hashing": true
+  },
+  "report": "docs/pretrained_reuse/R2_CAP_SOURCE_TASK_SCREEN_20261207.md"
+}
