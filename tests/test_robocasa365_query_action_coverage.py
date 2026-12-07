@@ -6,10 +6,14 @@ import json
 import tarfile
 
 import numpy as np
-import pyarrow as pa
-import pyarrow.parquet as pq
+import pytest
 
-from scripts.pretrained_reuse.audit_robocasa365_query_action_coverage import audit_query_coverage
+pa = pytest.importorskip("pyarrow")
+pq = pytest.importorskip("pyarrow.parquet")
+
+from scripts.pretrained_reuse.audit_robocasa365_query_action_coverage import (  # noqa: E402
+    audit_query_coverage,
+)
 
 
 def _tar_bytes(members: dict[str, bytes]) -> bytes:
