@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "qivd-source-task-screen-20261208",
+  "status": "RESEARCH_LEAD_NOT_ADMITTED_FOR_PRODUCT_FIT",
+  "audit_date": "2026-12-08",
+  "scope": "Public source/license metadata and Hub viewer-preview audit; sample question/answer rows were displayed, but no complete annotation archive, video/media, training, quality evaluation, model/checkpoint, or sealed audit was accessed.",
+  "qivd": {
+    "official_page": "https://www.qualcomm.com/developer/software/qualcomm-interactive-video-dataset-qivd",
+    "page_metadata_date": "2026-11-10",
+    "observed_date": "2026-12-08",
+    "download_page": "https://www.qualcomm.com/developer/software/qualcomm-interactive-video-dataset-qivd/downloads",
+    "publisher_paper": "https://openreview.net/pdf?id=I3dPEvbp8o",
+    "pinned_hub_revision": "c5376ab0b9fd3643545a1503413aee64f26ba22a",
+    "card_license": "other",
+    "card_split": {
+      "name": "train",
+      "rows": 2900
+    },
+    "declared_modalities": [
+      "text",
+      "video"
+    ],
+    "video_contains_audio": true,
+    "publisher_qa_pairs": 2900,
+    "answer_timestamp_targets": 2900,
+    "audio_visual_category_examples": 22,
+    "audio_visual_category_fraction": 0.0075862069,
+    "question_audio_has_text_transcript": true,
+    "contributor_or_session_group_fields_exposed": false,
+    "official_group_disjoint_split_exposed": false,
+    "official_site_total_questions_field": 1661,
+    "category_counts_sum": 2900,
+    "count_inconsistency_resolved": false,
+    "viewer_sample_rows_accessed": true,
+    "annotation_archive_downloaded": false,
+    "repository_size_display": "888 MB"
+  },
+  "license": {
+    "agreement_type": "Research Use",
+    "source_url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/qvid-dataset-research-license-mar-27-2025.pdf",
+    "sha256": "3759feaceba7b5c73336388b342622d8cb5c46283d5e8f41d0662a50be200128",
+    "bytes": 166211,
+    "inspected": true,
+    "agreement_acceptance": false,
+    "research_use_is_internal_nonprofit_only": true,
+    "commercial_use_of_data_or_results_permitted_under_this_agreement": false,
+    "product_license_route_advertised": true,
+    "product_license_terms_inspected": false
+  },
+  "admission": {
+    "product_fit": false,
+    "quality_evaluation": false,
+    "reasons": [
+      "Research Use agreement excludes Commercial Use of both data and results",
+      "Only 22 Audio-Visual category items, insufficient for independent group-level joint-input quality evaluation",
+      "No contributor/session group keys or official group-disjoint split in inspected schema",
+      "Text transcript is supplied, so audio contribution needs direct input-ablation evidence",
+      "Current task is free-form QA without verified supplied-option distractors",
+      "publisher page reports 1661 total questions while paper and category counts report 2900"
+    ]
+  },
+  "retrieved_artifact": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/qivd-license-audit-20261208-attempt-01/license.pdf",
+    "bytes": 166211,
+    "sha256": "3759feaceba7b5c73336388b342622d8cb5c46283d5e8f41d0662a50be200128"
+  },
+  "gpu_used": false,
+  "training_started": false,
+  "quality_evaluation_started": false,
+  "sealed_audit_accessed": false,
+  "existing_artifacts_modified": false,
+  "report": "docs/pretrained_reuse/R2_QIVD_SOURCE_TASK_SCREEN_20261208.md"
+}
