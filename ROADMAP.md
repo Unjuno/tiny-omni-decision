@@ -1,3 +1,13 @@
+**2026-12-07 R2 NLVR exact TRAIN label-conflict audit:** The two contradictory
+publisher TRAIN pairs previously found are exact same-text/same-structure and
+all six pinned image permutations are byte-identical within each pair; each
+pair has opposite labels and one validator per item. The representative images
+and structures support `true` for both statements, but neither label was
+changed. Quarantine both complete presentation-parent groups (8 rows) before
+any future fit. The position-only shortcut and absent writer IDs still keep
+the generated dev score exploratory; see the [image-level audit](docs/pretrained_reuse/R2_NLVR_EXACT_TRAIN_LABEL_CONFLICTS_20261207.md)
+and [manifest](manifests/pretrained_reuse/nlvr-exact-train-label-conflicts-20261207.json).
+
 **2026-12-07 R2 CREMA-D repeat-response follow-up:** At pinned source revision
 `1658cd342dff90010aa843eaeebd53610a08b1dc`, both TRAIN duplicate keys found in
 `finishedResponses.csv` match rows in the publisher's repeat-inclusive table;

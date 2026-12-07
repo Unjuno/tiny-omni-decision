@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "EXACT_TRAIN_IMAGE_LABEL_CONFLICTS_CONFIRMED",
+  "source": {
+    "repository": "lil-lab/nlvr",
+    "revision": "18924841aa96d519cfb8584f0945350f07a6d860",
+    "publisher_split": "train",
+    "train_metadata_sha256": "4232e234aa1a9765206c578e60b370230d9ec07517a2b0d8973acc0176c399e2",
+    "train_tree_metadata_sha256": "5fa9a75f59d80d592ded36dc5c7208674f0ca9c6e18740cbd8c81d4c3a61ef2e"
+  },
+  "exact_conflicts": [
+    {
+      "source_ids": ["2274-1", "2274-2"],
+      "parent_id": "2274",
+      "labels": ["true", "false"],
+      "validator_counts": [1, 1],
+      "sentence_and_structured_rep_equal": true,
+      "all_six_pinned_image_blob_sequences_equal": true,
+      "representative_image_sha256": "6a1f33252f95fe384f321636865c17cd3f44318542c92b75697a4a4ea6987af8",
+      "structured_rep_semantics": "true"
+    },
+    {
+      "source_ids": ["2938-1", "2938-2"],
+      "parent_id": "2938",
+      "labels": ["true", "false"],
+      "validator_counts": [1, 1],
+      "sentence_and_structured_rep_equal": true,
+      "all_six_pinned_image_blob_sequences_equal": true,
+      "representative_image_sha256": "64369873906a16e2f04450f03475be2577193715f76b9103107026a211fae651",
+      "structured_rep_semantics": "true"
+    }
+  ],
+  "recommended_quarantine": {
+    "whole_parent_groups": ["2274", "2938"],
+    "groups": 2,
+    "rows": 8,
+    "labels_changed": false
+  },
+  "access_and_execution": {
+    "publisher_train_metadata_accessed": true,
+    "publisher_train_images_accessed": true,
+    "publisher_development_or_test_accessed": false,
+    "evaluation_labels_accessed": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_performed": false,
+    "sealed_audit_accessed": false,
+    "local_receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\nlvr-conflict-image-audit-20261207-attempt-01\\audit-confirmed.json",
+    "local_receipt_sha256": "f9a849e936652be43596a51cf689276193ce220f3614dc155cc3c1392ce0fe9a"
+  },
+  "analysis_code_sha256": "374f55450bf6d05b03af653b00a4efafd81a8d39c4b0367290ac52c5796bcf6fa",
+  "test_code_sha256": "a797c58c07f5255642ec4d602a5f64734d0bcb8bcda780e2ab29276f9f7512c7",
+  "interpretation_limits": [
+    "This confirms two exact conflicts only; it does not validate all source labels.",
+    "No conflict was relabeled; both complete parent groups are to be quarantined.",
+    "The generated development split remains exploratory due the position shortcut and validator overlap."
+  ]
+}
