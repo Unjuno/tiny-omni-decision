@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "screen_id": "c2smsfloods-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "EXPLORATORY_ONLY_NOT_ELIGIBLE_FOR_PRODUCT_QUALITY_EVALUATION",
+  "source": {
+    "name": "Cloud to Street - Microsoft Flood and Clouds Dataset",
+    "doi": "10.34911/rdnt.oz32gz",
+    "version": "1.0",
+    "public_prefix": "s3://radiant-mlhub/c2smsfloods/",
+    "valid_dates": "2016-08-12/2020-10-22",
+    "files": {
+      "README.md": {
+        "size_bytes": 1308,
+        "sha256": "8980cc6973f9b6ca809a2a014aad58fdbd175e9bda225dc8a71315681319f593"
+      },
+      "Documentation.pdf": {
+        "size_bytes": 216014,
+        "sha256": "a973114dab0c73f58b31f3799b9bb37b61251c7a9254e51059bebc8512d7b53f"
+      },
+      "ms-dataset_README.pdf": {
+        "size_bytes": 231687,
+        "sha256": "7e4dfad9645aa5cf35fb7a95bbeae99fcce90dc18ba77a3bfed317c3267380b8"
+      },
+      "data-processing.pdf": {
+        "size_bytes": 73602,
+        "sha256": "8f179dbecae3e4d5ee88d5c0bb71b79daa72fbb04fbc3df13fcc442d8fae0a3b"
+      }
+    }
+  },
+  "license": {
+    "canonical_readme": "CC BY 4.0",
+    "canonical_doi_rights_uri": "https://creativecommons.org/licenses/by/4.0/",
+    "aws_registry": "CC-BY-4.0",
+    "technical_pdf_text": "Creative Commons Attribution-ShareAlike 4.0 (CC BY-4.0)",
+    "discrepancy": "The technical PDF spells out ShareAlike while giving the CC BY-4.0 acronym; canonical README, DOI metadata and AWS registry say CC BY 4.0.",
+    "interpretation": "Record discrepancy; do not make a legal determination."
+  },
+  "data_shape": {
+    "paired_examples": 900,
+    "sensor_chips": 1800,
+    "chip_shape": [512, 512],
+    "event_groups": 18,
+    "group_key": "event UUID directory",
+    "modalities": ["Sentinel-1 SAR", "Sentinel-2 optical"],
+    "targets": ["Sentinel-1 water mask", "Sentinel-2 water mask", "Sentinel-2 cloud/shadow mask"],
+    "timing": "near-coincident; sensor-specific labels because acquisition time and detectable water differ",
+    "annotation_method": "UNKNOWN in official technical documentation",
+    "inter_annotator_agreement": "UNKNOWN",
+    "independent_field_ground_truth": "UNKNOWN"
+  },
+  "storage_inventory": {
+    "method": "read-only S3 ListObjectsV2 pagination; keys and object sizes only",
+    "prefix": "c2smsfloods/",
+    "objects": 61203,
+    "bytes": 10738985356,
+    "gib_binary": 10.0,
+    "includes_documentation_and_baseline_notebook": true,
+    "media_or_label_objects_read": false
+  },
+  "quality_gate": {
+    "roadmap_min_examples_for_pass": 1000,
+    "roadmap_min_independent_groups_for_pass": 200,
+    "example_count_pass": false,
+    "group_count_pass": false,
+    "product_quality_evaluation_eligible": false,
+    "possible_use": "low-power exploratory sensor-task diagnostic only after a predeclared event split, target contract, train-only label audit, timing audit and encoder-overlap review"
+  },
+  "acquisition": {
+    "dataset_objects_downloaded": false,
+    "labels_or_masks_opened": false,
+    "models_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_C2S_MS_FLOODS_SOURCE_TASK_SCREEN_20261207.md"
+}
