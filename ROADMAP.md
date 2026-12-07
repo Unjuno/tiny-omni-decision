@@ -1,3 +1,15 @@
+**2026-12-08 R2 AVPS-360 Path A measured probe:** A fixed eight-sector
+source-to-region Decision was built from 2,606 examples across 49 source-TRAIN
+recordings and evaluated with leave-one-room-out folds on frozen VideoPrism / DyMN
+features. Video-only expected sector occupancy was 0.384, versus 0.295 for
+additive audio-video fusion and 0.150 for audio-only. Fusion underperformed
+video-only across the reported OOF metrics; audio and fusion had strong
+train/heldout room divergence. Keep architecture expansion gated on
+rights-cleared, independent-room data and stronger targets. This does not
+support general multimodal quality or product promotion. See
+[Path A results](docs/pretrained_reuse/R2_AVPS360_SECTOR_PATH_A_RESULTS_20261208.md)
+and its run manifest.
+
 **2026-12-08 R1 AVPS-360 train-only annotation preflight:** The pinned
 Zenodo v2.0 MIT annotation file matches all 49 frozen STARSS23 TRAIN recordings
 and adds 123 sound-producing-person tracks, 9,050 active track-frames, and

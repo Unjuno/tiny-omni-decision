@@ -1,0 +1,69 @@
+{
+  "experiment": "avps360-fixed-sector-path-a-v1",
+  "source_commit": "14b6e18e4f60827eceb4f53dd47e9397c0af5177",
+  "status": "development_only_grouped_cross_validation",
+  "task": "five-second audio/video plus class query to eight fixed azimuth-sector probabilities",
+  "source_scope": "49 source-TRAIN STARSS23 recordings with AVPS-360 annotations; six rooms",
+  "split_policy": "leave-one-room-out; no recording/room crosses folds",
+  "examples": 2606,
+  "unique_recordings": 49,
+  "unique_video_assets": 49,
+  "unique_windows": 1679,
+  "corpus_result_sha256": "15e85da40f95c8f5ad40c5dbd588b844b85c1ecf94b291055c4ac4988c96b1cc",
+  "corpus_examples_sha256": "1f6d0dfc6288066d42106a933e57fd0bacef3145fce4b86b932f6531605b69b1",
+  "video_features_sha256": "257a11a297aa79f2c509b2ca7cda67e4583545da454dc88fdfa6ab4930c46748",
+  "audio_features_sha256": "0d6aee00ded4db333f0e38b1d7cbee28cc70171683a4f487563cd102a17f9729",
+  "evaluation": {
+    "seed": 17,
+    "epochs": 100,
+    "optimizer": "full-batch Adam",
+    "learning_rate": 0.01,
+    "weight_decay": 0.0001,
+    "checkpoint_selection": false,
+    "calibration": false,
+    "modality_shuffle": false,
+    "device": "CPU",
+    "elapsed_seconds": 149.70806969999103,
+    "gpu_used": false,
+    "cloud_used": false
+  },
+  "results": {
+    "audio_only": {
+      "expected_sector_occupancy": 0.14953571733118934,
+      "nll_soft_target": 6.212988193767884,
+      "brier_soft_target": 1.2978700811168824,
+      "ece_10bin_soft_target": 0.6330352863245019
+    },
+    "video_only": {
+      "expected_sector_occupancy": 0.3838753863600371,
+      "nll_soft_target": 2.6570701864857815,
+      "brier_soft_target": 0.85807034461593,
+      "ece_10bin_soft_target": 0.35221338658626056
+    },
+    "audio_video": {
+      "expected_sector_occupancy": 0.29542770374504834,
+      "nll_soft_target": 7.080827679962088,
+      "brier_soft_target": 1.1177621617075435,
+      "ece_10bin_soft_target": 0.5647928097889335
+    }
+  },
+  "paired_room_bootstrap": {
+    "replicates": 5000,
+    "groups": 6,
+    "audio_video_minus_video_expected_occupancy": -0.08905251079431949,
+    "percentile_95_interval": [-0.13796471877021443, -0.040274145182460086],
+    "interpretation": "Fragile grouped diagnostic with six rooms; not a blind or population-level estimate"
+  },
+  "output_files": {
+    "result_json_sha256": "0eb33944012e71715adadbd3b095cb739b58d2479cce1026a1223d9cbdc92a0a",
+    "oof_predictions_jsonl_sha256": "be562c2130289cbaeb75c175d504039ab64b8a1e70d32e71a6c04b92b13bbcb9"
+  },
+  "limitations": [
+    "Six source-TRAIN rooms only; not blind or product evidence",
+    "Prior schema exploration parsed full development annotation JSON; source rows must be treated as exposed",
+    "Clapping support is only nine examples",
+    "Fusion underperformed the frozen video-only head",
+    "Audio and fusion show substantial room shift and train/heldout NLL divergence",
+    "No sealed audit or AVPS evaluation annotations were opened"
+  ]
+}
