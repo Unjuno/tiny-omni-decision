@@ -43,10 +43,11 @@ rows were not parsed. A second metadata-only reconciliation verified 7,442
 one-to-one AudioWAV/VideoFlash filename pairs across 91 actors, with zero
 unmatched stems. A deterministic 64/9/18 actor split is recorded as a
 preflight only (5,235/737/1,470 clips); it is neither sealed nor admitted for
-fitting. A blocking target-data discrepancy remains: the paper describes five
-perceived-emotion choices plus “No Emotion,” while the README maps vote code
-`N` to “Neutral.” Reconcile this using only train-group response records before
-defining labels. See the [source/task screen](docs/pretrained_reuse/R2_CREMA_D_SOURCE_TASK_QUALITY_SCREEN_20261207.md)
+fitting. A label-semantic discrepancy remains: the paper describes five
+perceived-emotion choices plus “No Emotion,” while the README and vote
+tabulation code name response code `N` “Neutral.” Provisionally interpret `N`
+as `no_emotion`, not actor-intended `NEU`; verify using only train-group
+responses before constructing labels. See the [source/task screen](docs/pretrained_reuse/R2_CREMA_D_SOURCE_TASK_QUALITY_SCREEN_20261207.md)
 and [manifest](manifests/pretrained_reuse/crema-d-source-task-screen-20261207.json).
 
 **2026-12-07 R2 RoboMIND 1.x metadata-only screen:** Official Hub revision `e7ffe31d1fe983a42c3d7b79d192f554fc05b86e` declares Apache-2.0 but is access-gated and requires sharing account information. The Hub reports >1 TB, 107k trajectories, 479 tasks, video/state/action/language and no audio; operator/session group IDs, split overlap, and a validated supplied-option Decision target remain unknown. The paper's count includes 30,035 simulated trajectories, while current Hub per-embodiment counts sum to 107,877 and describe real-world data, so exact release counts need reconciliation. No account data was submitted, access accepted, payload or media opened, or fitting performed. This is a promising narrow robotics lead, not an admitted Path A corpus or evidence for audio/video fusion. See [screen](docs/pretrained_reuse/R2_ROBOMIND_V1_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/robomind-v1-source-task-screen-20261207.json).

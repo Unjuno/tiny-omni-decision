@@ -92,20 +92,24 @@ promoted to a general target based on this data.
 
 The source reports 7,442 acted clips from 91 actors (48 men, 43 women, ages
 20–74), 12 fixed sentences, six intended emotion categories, and four acted
-intensity codes. There is a material label-schema conflict: the paper says
+intensity codes. There is a material label-schema mismatch: the paper says
 raters selected one of five target emotions or “No Emotion,” while the pinned
-README describes the aggregated vote codes `A,D,F,H,N,S` as anger, disgust,
-fear, happy, neutral, and sad. In particular, paper-level “No Emotion” and
-actor-intended `NEU` are not interchangeable. Reconcile the pinned response
-processing code and train-only vote/response rows before assigning output
-class names. Until then, “six options” means six codes only, not six verified
-perceived-emotion classes. A total of 2,443 crowd raters each judged 90 clips: 30
+README and vote-tabulation code label the six response codes `A,D,F,H,N,S` as
+anger, disgust, fear, happy, neutral, and sad. The paper's definition implies
+that `N` is “No Emotion”; the tabulation's “Neutral” naming appears to be a
+semantic labeling error. Treat `N` as `no_emotion` provisionally, distinct
+from actor-intended `NEU`, and confirm the code values from TRAIN responses
+before building targets. The candidate output is five perceived emotions plus
+`no_emotion`, not a neutral-expression classifier. A total of 2,443 crowd
+raters each judged 90 clips: 30
 voice-only, 30 face-only, and 30 audiovisual. The repository says 95% of clips
 have more than seven ratings. It records ratings separately by presentation
 mode and provides aggregated vote counts and response-level data.
 
-After label mapping is verified, a candidate target contract is to predict
-the **crowd-perceived emotion distribution** for an acted clip. It does not
+The candidate target contract is to predict the **crowd-perceived emotion
+distribution** for an acted clip, using five expressed-emotion classes plus a
+`no_emotion` option if the train-only code check confirms the paper's schema.
+It does not
 establish the actor's actual internal emotional state. A valid
 multitask design could use modality-specific vote distributions as separate
 loss targets, while a matched fusion comparison predicts the AV-vote
@@ -141,13 +145,16 @@ and describe results as a narrow acted-speech task.
 2. Ensure at least the preserved local storage reserve after staging the
    minimum matched audio/video subset; avoid a full multi-format 7.55 GB clone
    if a hash-pinned official AV subset can be justified.
-3. Build a metadata-only actor/clip inventory and hash a deterministic
+3. Reconcile the perceived `N` response code against the train-only raw
+   response records and preserve the paper's “No Emotion” meaning; do not map
+   it to actor-intended `NEU`.
+4. Build a metadata-only actor/clip inventory and hash a deterministic
    actor-disjoint train/validation/evaluation split before opening evaluation
    votes. Reconcile the 7,442 publisher count with the TFDS builder's four
    excluded file names and both modalities' actual file availability.
-4. Predeclare whether the target is perceived-emotion soft probabilities or
+5. Predeclare whether the target is perceived-emotion soft probabilities or
    intended-emotion classification. Use no demographic attributes as inputs.
-5. Freeze paired/unimodal/shuffled-input controls, question/options, losses,
+6. Freeze paired/unimodal/shuffled-input controls, question/options, losses,
    metrics, calibration, and actor-clustered bootstrap before model selection.
 
 If admitted, start with frozen pretrained audio/video features and a small
@@ -162,6 +169,7 @@ quality pass.
 
 - [Official CREMA-D repository](https://github.com/CheyneyComputerScience/CREMA-D/tree/1658cd342dff90010aa843eaeebd53610a08b1dc)
 - [Pinned README](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/README.md)
+- [Pinned vote tabulation code](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/tabulateVotesV2.r)
 - [Pinned license file](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/LICENSE.txt)
 - [Pinned TensorFlow Datasets builder](https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/audio/crema_d.py)
 - [TensorFlow Datasets CREMA-D catalog](https://www.tensorflow.org/datasets/catalog/crema_d)

@@ -68,7 +68,8 @@
   },
   "quality_evidence": {
     "perceived_label_schema_reconciled": false,
-    "label_schema_conflict": "paper: five target emotions plus No Emotion; pinned README: A,D,F,H,N,S mapped to anger, disgust, fear, happy, neutral, sad",
+    "label_schema_mismatch": "Paper says five target emotions plus No Emotion; README and pinned tabulation code call response code N Neutral.",
+    "provisional_perceived_code_map": "Treat N as no_emotion, not actor-intended NEU; confirm from TRAIN response records before constructing labels.",
     "krippendorff_alpha_all_emotion_labels": 0.42,
     "krippendorff_alpha_at_least_80_percent_agreement": 0.79,
     "mean_rater_reference_correlation_audio_only": 0.62,
