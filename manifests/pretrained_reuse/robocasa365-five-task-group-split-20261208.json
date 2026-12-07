@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-five-task-union-data-screen-20261208",
+  "status": "GROUP_SPLIT_FEASIBLE_CANDIDATE_NOT_ADMITTED_FOR_FIT",
+  "source_commit": "6facffe12a3be980b45d3f11bc0b21da79be7608",
+  "dataset": {
+    "publisher": "NVIDIA PhysicalAI Robotics Manipulation Kitchen Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC-BY-4.0",
+    "readme_sha256": "cca8c1790b36f1c0be28d74ae2e02f64487bc29abd281dffc9e1da073a793b87"
+  },
+  "inputs": {
+    "four_task_collection_audit_sha256": "8fdcbd84d7315b6b119dc2bb17e93fa039373e4c5c0e4086437987774a8f4cd4",
+    "get_toasted_bread_audit_sha256": "c984261cd15de702a2ae488df3b0d42b583c1339cdf55106d36c72a65b16c2ac",
+    "five_task_receipt_sha256": "46ecba65c3e90d4b3d490e4f10e50d22ebefb135ff5b1d15513c9de14e17e3cc",
+    "prior_local_archive_inventory_count": 14,
+    "prior_inventory_identity_match": true
+  },
+  "tasks": [
+    "ChooseRipeFruit",
+    "MultistepSteaming",
+    "PortionOnSize",
+    "SizeSorting",
+    "GetToastedBread"
+  ],
+  "counts": {
+    "candidate_raw_scene_groups": 460,
+    "candidate_groups_overlapping_prior": 217,
+    "fresh_unique_scene_groups": 243,
+    "fresh_scene_group_memberships_in_multiple_tasks": 25,
+    "train_scene_groups": 194,
+    "validation_scene_groups": 49,
+    "fresh_episodes": 277,
+    "train_episodes": 225,
+    "validation_episodes": 52,
+    "unique_video_sha256_count": 1572,
+    "exact_video_sha256_overlap_across_candidate_tasks": 0
+  },
+  "split": {
+    "seed": 17,
+    "validation_fraction": 0.2,
+    "rule": "Sort fresh scene groups by SHA-256 rank of seed:scene-group; first ceil(20%) validation, remainder train",
+    "train_validation_group_overlap": 0,
+    "full_group_list_path_outside_repository": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-five-task-union-20261208-attempt-02/group-split-and-audit.json",
+    "full_group_list_sha256": "e058665a2f2065e82c48769d99cb5d7884ff4ba45fefcef86a6e7c6fac375722",
+    "canonical_split_sha256": "9afcd483248ecf37eb549e4bdbdcd95039163201c30bde0c9b3fda80ad5ba09d"
+  },
+  "implementation": {
+    "script": "scripts/pretrained_reuse/prepare_robocasa365_five_task_split.py",
+    "script_sha256": "21c661dc813771c90f15119cef8231f74f1062b797cd269b509d752be540c2a8",
+    "tests": "tests/test_prepare_robocasa365_five_task_split.py",
+    "tests_sha256": "d09342f56ff4d44354daa61a47f21533ad42bd27377470637b232bc3acb7a2af",
+    "focused_tests_passed": 3,
+    "ruff": "passed"
+  },
+  "limitations": [
+    "Fresh groups are relative to the 14 inventoried prior local archives only.",
+    "Each task has only 8 to 14 validation scene groups.",
+    "MultistepSteaming instruction support is sparse.",
+    "No audio or supplied-option probability labels are present.",
+    "GetToastedBread simulator-derived stage labels were not generated.",
+    "No direct combined Parquet reparse was performed because pyarrow is absent from available local environments.",
+    "No model or feature extraction was run; fitting remains gated on per-task support review."
+  ],
+  "media_or_model_loaded": false,
+  "gpu_used": false,
+  "fit_admitted": false
+}

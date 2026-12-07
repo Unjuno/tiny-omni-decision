@@ -1,3 +1,17 @@
+**2026-12-08 R2 RoboCasa365 five-task scene split:** Aggregating pinned audits
+for four screened pretraining tasks plus the unfit GetToastedBread TRAIN
+archive yields 243 unique scene groups absent from the same 14 prior local
+archives. A seed-17, scene-group-first split has 194 TRAIN groups / 225
+episodes and 49 validation groups / 52 episodes; exact video hashes do not
+overlap across tasks. This clears only a provisional cohort-size screen. Each
+task has 8–14 validation groups, MultistepSteaming instruction support is
+sparse, and the source has no audio or supplied-option probability labels.
+The direct combined Parquet audit could not run because local environments lack
+pyarrow; no environment change was made. Keep as a candidate for a controlled
+pilot, not admitted for fitting. See the
+[split audit](docs/pretrained_reuse/R2_ROBOCASA365_FIVE_TASK_GROUP_SPLIT_20261208.md)
+and [manifest](manifests/pretrained_reuse/robocasa365-five-task-group-split-20261208.json).
+
 **2026-12-08 R2 Open Images pilot label-support check:** A pinned join of the
 82 TRAIN records whose pages displayed CC BY 2.0 against human-verified TRAIN
 labels found 409 image/class labels, but no class had 10 positive and 10
