@@ -48,9 +48,10 @@ fitting. A label-semantic discrepancy remains: the paper describes five
 perceived-emotion choices plus “No Emotion,” while the README and vote
 tabulation code name response code `N` “Neutral.” A pinned TRAIN-only audit
 verified all six response codes across voice/face/AV and found 154,439 TRAIN
-ratings; `N` is the largest class. The paper supports interpreting `N` as
-`no_emotion`, distinct from actor-intended `NEU`; the original response
-form/codebook conversion is still unverified. Per-clip vote support is
+ratings; `N` is the largest class. The paper defines a “No Emotion” response
+option but does not map stored code `N` to it; `N` → `no_emotion` remains an
+unverified hypothesis, distinct from actor-intended `NEU`. The original
+response form/codebook conversion is still unverified. Per-clip vote support is
 6–12 (median 10); average majority shares are 0.624 voice / 0.694 face / 0.720
 AV. No held-out label summary or model fit was produced. See the [source/task screen](docs/pretrained_reuse/R2_CREMA_D_SOURCE_TASK_QUALITY_SCREEN_20261207.md)
 and [train-label audit](manifests/pretrained_reuse/crema-d-train-label-audit-20261207.json)

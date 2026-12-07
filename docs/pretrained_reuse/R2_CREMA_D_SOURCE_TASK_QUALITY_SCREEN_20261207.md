@@ -89,12 +89,13 @@ schema audit found six response codes in all three query modes; `N` is the
 largest category in TRAIN. The primary paper explicitly says raters choose
 anger, disgust, fear, happy, or sad, with “No Emotion” as the alternative;
 the pinned README and vote tabulator instead name response code `N`
-“Neutral”. The paper therefore supports mapping perceived response `N` to
-`no_emotion`, distinct from actor-intended filename code `NEU`. The original
-response form itself was not retrieved, and the upstream naming mismatch must
-remain visible in derived data and documentation. Do not reinterpret `N` as
-an actor-neutral target or train until the conversion from raw response code
-to the paper's response-option semantics is independently checked against the
+“Neutral”. The paper defines the response option but does not map stored code
+`N` to it. Treat `N` → `no_emotion` only as an unresolved hypothesis, distinct
+from actor-intended filename code `NEU`. The original response form or
+codebook was not retrieved, and the upstream naming mismatch must remain
+visible in derived data and documentation. Do not reinterpret `N` as an
+actor-neutral target or train until the conversion from raw response code to
+the paper's response-option semantics is independently checked against the
 source form/codebook. The paper also reports
 three intensity levels only for one sentence; intensity should not be promoted
 to a general target based on this data.
@@ -116,12 +117,13 @@ The source reports 7,442 acted clips from 91 actors (48 men, 43 women, ages
 intensity codes. There is a material label-schema mismatch: the paper says
 raters selected one of five target emotions or “No Emotion,” while the pinned
 README and vote-tabulation code label the six response codes `A,D,F,H,N,S` as
-anger, disgust, fear, happy, neutral, and sad. The paper's definition implies
-that perceived `N` is “No Emotion”; the tabulation's “Neutral” naming is
-inconsistent with that description. The TRAIN-only audit confirms that all
-six codes occur in every query mode. Because the original response form or
-codebook has not been retrieved, this paper-supported mapping is not yet
-cleared for target construction. The candidate
+anger, disgust, fear, happy, neutral, and sad. The paper defines “No Emotion”
+as a response option but does not identify which stored code represents it;
+the tabulation's “Neutral” naming therefore cannot be resolved from the paper
+alone. The TRAIN-only audit confirms that all six codes occur in every query
+mode. Because the original response form or codebook has not been retrieved,
+the mapping from stored codes to response options is unresolved and no target
+mapping is cleared for construction. The candidate
 output is five perceived emotions plus `no_emotion`, not a neutral-expression
 classifier. A total of 2,443 crowd
 raters each judged 90 clips: 30
@@ -168,9 +170,10 @@ and describe results as a narrow acted-speech task.
 2. Ensure at least the preserved local storage reserve after staging the
    minimum matched audio/video subset; avoid a full multi-format 7.55 GB clone
    if a hash-pinned official AV subset can be justified.
-3. Preserve the paper-supported map `N=no_emotion`, never actor-intended
-   `NEU`; the conversion from original response form to raw response code is
-   still unverified. Retain the source naming mismatch in derived labels.
+3. Preserve the upstream naming mismatch. Treat `N=no_emotion` as an
+   unresolved hypothesis, never an established map or actor-intended `NEU`;
+   the conversion from original response form to raw response code is still
+   unverified. Retain the mismatch in derived labels.
 4. Build a metadata-only actor/clip inventory and hash a deterministic
    actor-disjoint train/validation/evaluation split before opening evaluation
    votes. Reconcile the 7,442 publisher count with the TFDS builder's four
