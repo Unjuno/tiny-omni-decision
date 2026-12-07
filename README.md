@@ -1,5 +1,13 @@
 # Tiny Omni Decision
 
+**2026-12-08 AVPS-360 data preflight:** The pinned annotation set matches 49
+frozen STARSS23 training recordings and supplies 123 sound-producing-person
+tracks. It is a conditional lead for narrow audio-visual source localization,
+not a general multimodal quality result; masks cannot define negative
+distractors. An exploratory whole-development-JSON parse exposed non-allowlisted
+annotations in memory, which are excluded from all future blind evaluation.
+[Counts, provenance, and limits](docs/pretrained_reuse/R1_AVPS360_TRAIN_DATA_PREFLIGHT_20261208.md).
+
 **2026-10-25 CoGenT-B one-time audit:** A frozen image+question decision
 probe reached 57.90% Accuracy on 15,000 held-out CLEVR-CoGenT-B images and
 responded measurably to image content versus gray/shuffled controls. Results

@@ -1,0 +1,22 @@
+{
+  "source": "AVPS-360 development annotations",
+  "record_id": "23400590",
+  "version": "2.0",
+  "doi": "10.5281/zenodo.22688483",
+  "url": "https://zenodo.org/api/records/23400590/files/AVPS-360_dev_annotations.json/content",
+  "license": "MIT",
+  "file": "AVPS-360_dev_annotations.json",
+  "size_bytes": 66607669,
+  "md5": "6111d0b81187e795fe70df024d1c1c7d",
+  "sha256": "d2e983115998e8258fe9697387f641bdb97beaec99853fd4babf942ea282c8d9",
+  "project_split": "docs/pretrained_reuse/starss23-splits-v1/train.jsonl",
+  "project_split_sha256": "571c2b537a809b2f92c9289fd932c20e0169ca1c0e38f4dc0f4c6ad6ef2ac978",
+  "audit_script_sha256": "3367e3998f667d99391c2fd95a1b64a671e5c9a94f8fb2041f984b6cb9ce62aa",
+  "audit_result_sha256": "9eb2fa449134e1e712993b76b9a837a809411907760afff7ee863a7ac70be7dc",
+  "allowed_recording_count": 49,
+  "evaluation_annotations_downloaded": false,
+  "raw_media_read": false,
+  "raw_data_tracked_in_git": false,
+  "guarded_parser_decoded_non_allowlisted_annotations": false,
+  "exploratory_whole_json_parse_disclosure": "The initial schema exploration used json.loads on the complete development JSON before the guarded parser existed. Non-allowlisted labels were not aggregated or used for fitting/model selection and must be treated as exposed, not blind."
+}

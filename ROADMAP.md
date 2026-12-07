@@ -1,3 +1,17 @@
+**2026-12-08 R1 AVPS-360 train-only annotation preflight:** The pinned
+Zenodo v2.0 MIT annotation file matches all 49 frozen STARSS23 TRAIN recordings
+and adds 123 sound-producing-person tracks, 9,050 active track-frames, and
+9,035 visible masks. It is a conditional candidate for a narrow audio-visual
+source-to-region Decision task; mask absence is not a negative, mask-derived
+distractors are prohibited, and class support is highly imbalanced. The
+annotation file was downloaded to the external artifact store, not Git. During
+initial schema exploration the full development JSON was parsed in memory;
+non-allowlisted labels were not aggregated or used for fitting/selection and
+must be treated as exposed, not blind. The separate AVPS evaluation-annotation
+file remains unopened. No model, media, GPU, quality evaluation, or sealed
+audit was used. See [train-only data preflight](docs/pretrained_reuse/R1_AVPS360_TRAIN_DATA_PREFLIGHT_20261208.md)
+and [source pin](manifests/pretrained_reuse/avps360-train-only-source-pin-20261208.json).
+
 **2026-12-08 R2 Open Images per-item rights pilot:** A seed-17 deterministic
 sample of 20 TRAIN records from distinct uploader groups was selected from
 hash-pinned metadata. Fifteen Flickr pages exposed CC BY 2.0, four returned
