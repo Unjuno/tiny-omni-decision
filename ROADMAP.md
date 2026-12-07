@@ -17,6 +17,15 @@ multi-loss experiment. See
 [audit](docs/pretrained_reuse/R2_BINDING_TRAIN_SEMANTIC_LABEL_AUDIT_20261208.md)
 and [manifest](manifests/pretrained_reuse/binding-train-semantic-label-audit-20261208.json).
 
+**2026-12-08 R2 Open Images per-item rights pilot, expanded to 100:** A
+seed-17 sample covered 100 distinct TRAIN uploader groups. Pages showed CC BY
+2.0 for 82, a different CC license for 3, returned 404 for 14, and lacked a
+machine-readable license for 1. This is not a population estimate or rights
+clearance; the publisher disclaims item-level license warranties and pixels
+remain unopened. Do not admit the source to fitting based on this pilot. See
+[report](docs/pretrained_reuse/R2_OPEN_IMAGES_TRAIN_RIGHTS_PILOT_100_20261208.md)
+and [manifest](manifests/pretrained_reuse/open-images-train-rights-pilot-100-20261208.json).
+
 **2026-12-08 R2 AVPS-360 Path A measured probe:** A fixed eight-sector
 source-to-region Decision was built from 2,606 examples across 49 source-TRAIN
 recordings and evaluated with leave-one-room-out folds on frozen VideoPrism / DyMN

@@ -12,6 +12,12 @@ options; all matched, including after option reversal. This verifies internal
 label consistency only, not real-world or multimodal quality. No model/GPU or
 non-TRAIN split was used. [Audit and limits](docs/pretrained_reuse/R2_BINDING_TRAIN_SEMANTIC_LABEL_AUDIT_20261208.md).
 
+**2026-12-08 Open Images rights pilot:** A seed-17 TRAIN sample of 100 distinct
+uploader groups had 82 Flickr pages showing CC BY 2.0, 3 showing a different
+license, 14 returning 404, and 1 without a machine-readable license link. A
+visible page license is not legal clearance; the image cohort remains excluded
+from fitting. No image pixels were downloaded. [Results and limits](docs/pretrained_reuse/R2_OPEN_IMAGES_TRAIN_RIGHTS_PILOT_100_20261208.md).
+
 **2026-12-08 AVPS-360 frozen-feature Path A probe:** On six room-held-out
 folds over 2,606 source-TRAIN sector Decisions, video-only features were
 stronger than audio-only and late additive fusion; fusion did not improve on

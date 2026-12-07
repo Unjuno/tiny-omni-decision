@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "open-images-train-rights-pilot-100-20261208",
+  "status": "RIGHTS_GATE_OPEN_NOT_ADMITTED_FOR_FITTING",
+  "audit_date": "2026-12-08",
+  "source_commit": "1fc3968342d13d3b47bcdacd20b664f49f73d1ad",
+  "source": {
+    "dataset": "Open Images TRAIN",
+    "metadata_url": "https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv?generation=1526567626302755",
+    "metadata_sha256": "05f3d68dbbb03728d1a37e51479f4f35c062b871e1a6cae8c4cefbe0e0c80ed0",
+    "metadata_bytes": 638407721,
+    "official_readme_revision": "077282972acd0ad8628f1526760ad239a38a8a97",
+    "official_readme_sha256": "5040cb31f94bcdabf687f23f6ec35925f86123359783fd1270ada9bd0cd4f5ab",
+    "official_readme_url": "https://github.com/openimages/dataset/blob/077282972acd0ad8628f1526760ad239a38a8a97/READMEV2.md",
+    "license_deed_url": "https://creativecommons.org/licenses/by/2.0/deed.en"
+  },
+  "selection": {
+    "seed": 17,
+    "rows": 100,
+    "unique_uploader_groups": 100,
+    "selection_rule": "Minimum SHA-256 rank of seed:ImageID per uploader profile, ordered across the pinned metadata candidate pool; first 20 were previously audited, next 80 were newly checked.",
+    "cohort_sample_sha256": "66ffcc661c35d99a79e0f5669f5dac6109bd9cc45b263e11ac817c752742ca25",
+    "prior_20_sample_sha256": "6bd5cd1bca6bf6ed85facd2f73e1fb57b427fcffb80e2aa23ebe65114b769344",
+    "prior_20_result_sha256": "eea85019c4775959864c91adc1286dc8429ef5f4a34d3791c38f53cf9df82588",
+    "incremental_80_sample_sha256": "cc28517116f8d5f259d4627d7a4825e789a2279f1e9ae7a5866c4b2ff8bb0a54",
+    "incremental_80_result_sha256": "6eb4127054b9686b73f67105b8e81c5241052ab214d4521d0785b82fd05413ec",
+    "aggregate_result_sha256": "32431bac5669614836f59fc1fc2999a16ad5a41738b8e4dc1bfc3376b887aefa"
+  },
+  "page_results": {
+    "page_shows_cc_by_2": 82,
+    "page_shows_different_cc_license": 3,
+    "unavailable_landing_page_http_404": 14,
+    "http_200_without_machine_readable_cc_license": 1,
+    "checked": 100,
+    "matching_cc_by_2_fraction": 0.82
+  },
+  "implementation": {
+    "aggregator_script": "scripts/pretrained_reuse/aggregate_open_images_rights_pilot.py",
+    "aggregator_script_sha256": "e3ac7255371ac7956b182adf027be8189c51a8301e7081b181fb802d800d1d6e",
+    "tests": "tests/test_aggregate_open_images_rights_pilot.py",
+    "tests_sha256": "c9f8d911116f06e986dc13ed5de1c4e20d3a9093637823dd40e210fafc78965f",
+    "focused_tests_passed": 3,
+    "ruff": "passed"
+  },
+  "artifact_directory": "C:/CodexArtifacts/pretrained-reuse-r2/open-images-rights-pilot-20261208-attempt-02",
+  "row_level_urls_or_identifiers_committed": false,
+  "media_downloaded": false,
+  "gpu_used": false,
+  "model_loaded": false,
+  "fit_admitted": false,
+  "limitations": [
+    "The deterministic 100-row pilot is not a population-rate estimate.",
+    "A displayed license does not prove uploader ownership or clear privacy/publicity rights.",
+    "No labels or pixels were used for sample selection; no image pixels were accessed.",
+    "This is image-only evidence and does not establish audio-video or four-modality performance."
+  ]
+}
