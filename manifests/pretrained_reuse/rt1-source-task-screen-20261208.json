@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "screen_date": "2026-12-08",
+  "candidate": "google-deepmind/open_x_embodiment:fractal20220817_data",
+  "decision": "NOT_ADMITTED_FOR_PATH_A_FIT_OR_MULTI_OUTPUT_QUALITY_CLAIMS",
+  "repository_revision": "4189cffa9e837eb183fb0f6ab08d94d8430ec3fe",
+  "dataset_revision": "TFDS 0.1.0",
+  "evidence": {
+    "dataset_info": {
+      "url": "https://storage.googleapis.com/gresearch/robotics/fractal20220817_data/0.1.0/dataset_info.json",
+      "bytes": 15367,
+      "sha256": "1c6770c91636a1f765e474f0b9cd3d44f93b031473a0356903ff32a6675c7bd3"
+    },
+    "features": {
+      "url": "https://storage.googleapis.com/gresearch/robotics/fractal20220817_data/0.1.0/features.json",
+      "bytes": 27596,
+      "sha256": "7e02025e596cabd8d4e4afd6f2486b2110f22c0e42a9aa259d441cf5d538a684"
+    },
+    "open_x_embodiment_sheet_export": {
+      "url": "https://docs.google.com/spreadsheets/d/1rPBD77tk60AEIGZrGSODwyyzs5FgCU9Uz3h-3_t2A9g/export?format=csv&gid=0",
+      "bytes": 79343,
+      "sha256": "4ce8a8d63d6845552426abd047cb78fb7b1bf14234ee1aadb8a109763c2bb7f5",
+      "revision": "unversioned live sheet; observed 2026-12-08"
+    }
+  },
+  "publisher_metadata": {
+    "split": "train only",
+    "tfds_episode_count": 87212,
+    "spreadsheet_episode_count": 73499,
+    "unresolved_count_difference": 13713,
+    "shards": 1024,
+    "bytes": 119258547932,
+    "modalities": ["rgb_video", "language_instruction", "robot_state", "robot_action"],
+    "metadata_group_fields": ["task_family", "location", "environment", "object_family"],
+    "independent_source_or_session_group_id": false,
+    "provided_action_options": false,
+    "repository_declared_license": "CC-BY-4.0 for non-software materials; source-specific scope unresolved"
+  },
+  "accessed": {
+    "public_readme": true,
+    "public_spreadsheet_metadata": true,
+    "tfds_metadata_json": true,
+    "dataset_payload": false,
+    "robot_media": false,
+    "model_or_checkpoint": false,
+    "evaluation_or_sealed_audit": false,
+    "gpu": false
+  },
+  "blocking_gates": [
+    "episode count discrepancy must be reconciled",
+    "source-specific rights scope must be verified",
+    "independent group identifiers and unused group-held-out validation must be established",
+    "Decision-compatible candidate action contract must be validated"
+  ],
+  "report": "docs/pretrained_reuse/R2_RT1_SOURCE_TASK_SCREEN_20261208.md"
+}
