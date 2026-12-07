@@ -20,6 +20,16 @@ cross-session speaker overlap exclude it from product fitting; no payload was
 accessed. See the [EasyCom screen](docs/pretrained_reuse/R2_EASYCOM_SOURCE_TASK_SCREEN_20261208.md)
 and [manifest](manifests/pretrained_reuse/easycom-source-screen-20261208.json).
 
+**2026-12-08 R2 OV-AVEBench source/task screen:** The pinned official CVPR 2025
+paper describes 24,800 YouTube-derived clips with human-checked one-second
+audio-visual event labels; the task directly tests whether synchronized audio
+and video describe the same event. However, the official code repository has no
+declared license, the inspected paper/repo do not grant rights to the underlying
+videos, and no source-uploader-disjoint split is documented. Keep
+`NOT_ADMITTED_FOR_PRODUCT_FITTING`; no payload or evaluation labels were read.
+See [screen](docs/pretrained_reuse/R2_OV_AVE_BENCH_SOURCE_TASK_SCREEN_20261208.md)
+and [manifest](manifests/pretrained_reuse/ov-ave-bench-source-screen-20261208.json).
+
 **2026-12-08 R1 AVPS-360 train-only annotation preflight:** The pinned
 Zenodo v2.0 MIT annotation file matches all 49 frozen STARSS23 TRAIN recordings
 and adds 123 sound-producing-person tracks, 9,050 active track-frames, and

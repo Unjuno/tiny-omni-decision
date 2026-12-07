@@ -14,6 +14,12 @@ speaker, face and pose targets, but is CC BY-NC 4.0, includes identifiable
 people, and its release is 70.8 GB. It is not admitted for product fitting;
 no payload was accessed. [Source/task screen](docs/pretrained_reuse/R2_EASYCOM_SOURCE_TASK_SCREEN_20261208.md).
 
+**2026-12-08 OV-AVEBench data lead:** Its 24,800 videos have manually checked
+one-second audio-visual event labels and the task intrinsically tests cross-modal
+agreement. The official repo/paper do not establish a dataset license or source-
+group-disjoint split, so it is not admitted for fitting. No data payload or
+evaluation labels were accessed. [Source/task screen](docs/pretrained_reuse/R2_OV_AVE_BENCH_SOURCE_TASK_SCREEN_20261208.md).
+
 **2026-12-08 AVPS-360 data preflight:** The pinned annotation set matches 49
 frozen STARSS23 training recordings and supplies 123 sound-producing-person
 tracks. It is a conditional lead for narrow audio-visual source localization,
