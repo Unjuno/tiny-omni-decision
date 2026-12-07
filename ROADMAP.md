@@ -4474,3 +4474,14 @@ was correctly blocked by the media-hash gate and was not run. This publisher
 validation is not eligible for Path A scoring; future external evidence needs
 a new media-disjoint cohort. No model/data/checkpoint was changed. See the
 [audit with pinned artifact hashes](docs/pretrained_reuse/R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md).
+
+**2026-12-07 R2 FAIR-Play synchronized-AV source screen:** The pinned official
+CC BY 4.0 release has 1,871 roughly aligned audio/video clips collected by the
+authors, but paper support is one room and 20 volunteer performers. Official
+splits are random; alternate low-scene-overlap splits, consent scope, and a
+Decision-compatible target remain unverified. LFS metadata estimates 99.28
+GiB of media, beyond the current reserve-preserving subset budget. Only 1.39
+MB of split-index metadata was fetched; no audio/video payload or model was
+used. Keep `REVIEW_NOT_ADMITTED`; this does not justify another fusion branch.
+See the [pinned source/data-quality screen](docs/pretrained_reuse/R2_FAIR_PLAY_AV_SOURCE_SCREEN_20261207.md)
+and [machine-readable manifest](manifests/pretrained_reuse/fair-play-av-source-screen-20261207.json).

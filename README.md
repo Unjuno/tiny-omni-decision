@@ -1190,3 +1190,11 @@ assessment is therefore blocked; no model score was produced. Question text
 also overlaps both splits, and unanswerable prevalence is higher than in the
 frozen development data. The annotations are exposed, not a blind audit.
 [Audit and source hashes](docs/pretrained_reuse/R2_VIZWIZ_PUBLISHER_VALIDATION_DATA_AUDIT_20261207.md).
+
+FAIR-Play is a newly pinned synchronized-AV lead for a narrow spatial-audio
+auxiliary task, not a Decision-labeled dataset. Its authors report 20
+performers in one room and the official release has ten random splits; the
+rights/consent scope and performer-disjoint split remain unverified. The full
+media payload is about 99.28 GiB. Only split-index metadata was fetched; the
+media remains untouched and the candidate is not admitted for fitting. See
+[source screen](docs/pretrained_reuse/R2_FAIR_PLAY_AV_SOURCE_SCREEN_20261207.md).
