@@ -91,6 +91,31 @@ used, no training/evaluation ran, and no sealed audit was accessed.
    unchanged. Do not add fusion/gating complexity unless joint input improves
    a predeclared proper score over matched single-modality controls.
 
+## Follow-up acquisition decision — 2026-12-07
+
+A bounded transfer was started to check whether a small synchronized-media
+probe could concretely support separate output objectives. It was stopped
+before decoding any media when the source/task audit showed that it has only
+one shared three-class sound-shape target for audio and video. It has no
+separate speech, action, or future-prediction targets, so it cannot test the
+proposed distinct-output-loss hypothesis. The one-recordist and small-group
+limitations also remain.
+
+The assistant-started transfer was stopped after 159,383,552 bytes of the
+325,905,634-byte audio archive had been written. That partial file was
+preserved outside Git at
+`D:\\CodexArtifacts\\pretrained-reuse-r2-local\\sound-actions-av-path-a-20261207-attempt-01\\source\\sound-actions-audio.zip`;
+its SHA-256 is
+`6a776e7441a95e97cbb8324f185586edeadb6be412fbc87c3250c49163cd7596`. The
+publisher checksum was not verified, the video archive was not started, and
+no media was extracted, decoded, or viewed. A machine-readable stop record is
+at `D:\\CodexArtifacts\\pretrained-reuse-r2-local\\sound-actions-av-path-a-20261207-attempt-01\\acquisition-stop-record.json`.
+
+No model, GPU, training run, existing corpus, checkpoint, or legacy worktree
+was changed. Do not resume this partial transfer for the multi-output study;
+reconsider the source only for the separate, low-power audio/video sound-shape
+question described above.
+
 ## References
 
 - [Zenodo v2 record and README](https://zenodo.org/records/23971067)
