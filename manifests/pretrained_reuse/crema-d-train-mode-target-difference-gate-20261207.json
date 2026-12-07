@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "BLOCKED_SOURCE_RESPONSE_DUPLICATES",
+  "source_revision": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+  "source_tree_sha": "7b9c2b0c33f2fd9f8077d0d32b8616ec81422965",
+  "response_path": "finishedResponses.csv",
+  "analysis_code_sha256": "81daca649095f637481311d0f298850b0ebb3f1e2d0b645c06138b91936c80af",
+  "test_code_sha256": "93a2eb3cc962ee0e6104cc971a42a6ed93339ec21cdefb3189a412d0801f24d8",
+  "response_size_bytes": 22128564,
+  "response_git_blob_sha1": "aa3f2d9cd65eeccd65c3ea643bed42e0d41c3d29",
+  "response_sha256": "5eab9668f6adc2666b0179ae80553a50a5172dbc9812e582cd0ffa7bc0dd237e",
+  "split": {
+    "algorithm": "SHA256(crema-d-av-actor-split-v1|seed17|actor_id), 64/9/18 actors",
+    "train_actors": 64,
+    "train_clips": 5235,
+    "train_actor_id_sha256": "afa23991930caa197bdf2470b90e850e87cc485a16b896440d1a1df9ce65d515"
+  },
+  "scope": {
+    "train_response_rows": 154439,
+    "nontrain_rows_skipped_before_label_access": 65249,
+    "nontrain_label_values_used": false,
+    "raw_clip_or_participant_identifiers_emitted": false,
+    "media_model_gpu_or_sealed_audit_accessed": false,
+    "training_performed": false
+  },
+  "duplicate_audit_aggregate_only": {
+    "duplicate_keys": 2,
+    "extra_rows": 2,
+    "same_emotion_code_rows": 1,
+    "different_emotion_code_rows": 1,
+    "same_session_rows": 2,
+    "different_field__pos": 2,
+    "different_field__ans": 1,
+    "different_field__numTries": 1,
+    "different_field__respEmo": 1,
+    "different_field__respLevel": 1,
+    "different_field__ttr": 1,
+    "different_field__unheaded_overflow": 2
+  },
+  "mode_target_difference": "NOT_COMPUTED",
+  "local_aggregate_result": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\crema-d-train-mode-target-difference-20261207-attempt-01\\result.json",
+  "local_aggregate_result_sha256": "77fff5f515f345df7b33a35cbc73c9a8f4aa10d56cee33da93c977ff3ed4c1ca",
+  "interpretation_limits": [
+    "The official response file is described as repeat-cleaned; this observed duplicate-key conflict is unresolved.",
+    "No recommendation to drop or relabel records follows from the audit.",
+    "Stored code N semantics and ODbL/DbCL model-distribution implications remain unresolved.",
+    "No fit or modality-specific loss comparison is justified by this receipt."
+  ]
+}

@@ -1,3 +1,13 @@
+**2026-12-07 R2 CREMA-D TRAIN target-difference gate:** A fixed actor-grouped
+TRAIN-only audit intended to test whether voice-only, face-only, and AV inputs
+have distinct vote-distribution targets stopped before calculating target
+distances. The pinned publisher response file had two repeated
+`(participant, clip, query mode)` keys; one repeated pair has different
+emotion codes, despite the publisher describing the file as repeat-cleaned.
+No records were dropped or relabeled. This is a concrete unresolved data
+integrity issue, not evidence for modality-specific losses. See [audit report](docs/pretrained_reuse/R2_CREMA_D_TRAIN_MODE_TARGET_DIFFERENCE_GATE_20261207.md)
+and [aggregate manifest](manifests/pretrained_reuse/crema-d-train-mode-target-difference-gate-20261207.json).
+
 **2026-12-07 R2 OpenMarcie source/task screen:** OpenMarcie is a promising
 narrow synchronized video/instrumental-audio/wearable-sensor source with
 action, caption, and alignment objectives (36 reported participants). Kaggle
