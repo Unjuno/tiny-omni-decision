@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "text-train-corpus-quality-audit-20261208",
+  "status": "PASS_ROW_INTEGRITY_WITH_LEGACY_POSITION_SKEW_WARNING",
+  "audit_date": "2026-12-08",
+  "scope": "Read-only structural audit of frozen Text TRAIN payloads only; no validation, calibration, transfer, sealed audit, model, predictions, training, GPU, or corpus mutation.",
+  "source_commit": "e87c5ac47f794acb6b23be88750c1d3ebc807b05",
+  "source_config": "configs/pretrained_reuse/native_language_cache_v1.json",
+  "source_config_sha256": "daacb73079945d62c357f5d006817e15bfcff0c8893f5e32116053ede4d801c5",
+  "data_root": "C:/CodexArtifacts/pretrained-reuse-r2/condition-relevance-corpus-01",
+  "method": {
+    "row_identity": "NFKC-casefold-whitespace-normalized state, question, and sorted option texts",
+    "state_identity": "SHA256 of canonical JSON parsed from each state object/string",
+    "target_position": "exact options.index(target), stratified by option count and task",
+    "independence_warning": "Rows are clustered by state/group; no row-wise significance test is reported."
+  },
+  "corpora": {
+    "binding_train.jsonl": {
+      "sha256": "89f1f2dff2a3ea1bdddc8a488fab454889a3a04cc803e34962937597db3b91e1",
+      "rows": 8192,
+      "unique_states": 512,
+      "unique_question_strings": 24,
+      "option_counts": {"40": 8192},
+      "task_or_field_counts": {"color": 2048, "count": 2048, "shape": 2048, "texture": 2048},
+      "target_position_min_max": {"min": 156, "max": 260, "expected_each_if_uniform": 204.8},
+      "duplicate_normalized_options": 0,
+      "missing_exact_target": 0,
+      "duplicate_normalized_rows": 0,
+      "source_counts": {"condition_relevance_v1": 8192}
+    },
+    "numeric_train.jsonl": {
+      "sha256": "c34b0d5ff04707b5af059f0886117583efd59808f5ec217fd995333aab644f9d",
+      "rows": 8192,
+      "unique_states": 1024,
+      "unique_question_strings": 408,
+      "option_counts": {"4": 6144, "5": 2048},
+      "task_or_field_counts": {
+        "numeric:count": 1024,
+        "numeric:extremum:cost:maximum": 1024,
+        "numeric:extremum:cost:minimum": 1024,
+        "numeric:extremum:risk:maximum": 1024,
+        "numeric:extremum:risk:minimum": 1024,
+        "numeric:extremum:time:maximum": 1024,
+        "numeric:extremum:time:minimum": 1024,
+        "numeric:filter_min_cost": 1024
+      },
+      "target_position_counts": {
+        "4": [1517, 1545, 1519, 1563],
+        "5": [391, 402, 406, 435, 414]
+      },
+      "duplicate_normalized_options": 0,
+      "missing_exact_target": 0,
+      "duplicate_normalized_rows": 0,
+      "source_counts": {"programmatic_decision_v1": 8192}
+    },
+    "legacy_train.jsonl": {
+      "sha256": "a6d363fe4349432ecaf2a29465ee166e7f53ddf577d930884afaa0327df0814c",
+      "rows": 2048,
+      "unique_states": 1090,
+      "unique_question_strings": 1142,
+      "option_counts": {"2": 412, "3": 31, "4": 1025, "5": 577, "6": 3},
+      "task_counts": {"choice": 396, "conditional_selection": 128, "count": 128, "extremum": 512, "noul": 412, "score": 216, "temporal_order": 256},
+      "source_counts": {"curriculum": 1024, "original": 1024},
+      "target_position_counts": {
+        "2": [200, 212],
+        "3": [10, 12, 9],
+        "4": [312, 220, 265, 228],
+        "5": [141, 120, 112, 113, 91],
+        "6": [1, 1, 0, 0, 0, 1]
+      },
+      "task_stratified_target_positions": {
+        "choice_4": [96, 50, 23, 9],
+        "choice_5": [85, 63, 31, 5, 7],
+        "extremum_4": [144, 102, 128, 138]
+      },
+      "duplicate_normalized_options": 0,
+      "missing_exact_target": 0,
+      "duplicate_normalized_rows": 0
+    }
+  },
+  "totals": {
+    "rows": 18432,
+    "unique_canonical_states": 2626,
+    "within_corpus_duplicate_rows": 0,
+    "cross_corpus_state_overlap": 0,
+    "normalization_collisions_with_conflicting_targets": 0,
+    "native_media_assets": 0
+  },
+  "findings": [
+    "All frozen Text TRAIN payload hashes match the cache configuration pins.",
+    "Binding and numeric target positions are descriptively close to uniform when conditioned on option count.",
+    "Legacy target positions are task-dependent and show a marked skew in the choice task; this is a data-generation warning, not proof of a model shortcut.",
+    "The corpus is synthetic structured-state data and does not establish natural multimodal quality or broad external validity."
+  ],
+  "limits": [
+    "No validation, calibration, transfer, or sealed-audit rows were opened.",
+    "No model scores or predictions were inspected, and no training or tuning was performed.",
+    "No independent human semantic review of labels was performed in this audit.",
+    "No row-wise significance test is reported because rows cluster by state/group."
+  ],
+  "artifacts_changed": false,
+  "optimizer_updates": 0,
+  "gpu_used": false
+}
