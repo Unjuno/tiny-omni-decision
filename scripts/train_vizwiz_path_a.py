@@ -76,6 +76,55 @@ def _validate_rows(rows: dict[str, np.ndarray], expected_rows: int) -> None:
         raise ValueError("feature rows contain an unknown crowd status")
 
 
+def soft_vote_targets(crowd_unanswerable_votes: np.ndarray) -> np.ndarray:
+    """Return [unanswerable, answerable] crowd-vote proportions for each row."""
+    votes = np.asarray(crowd_unanswerable_votes)
+    if (
+        votes.ndim != 1
+        or not np.issubdtype(votes.dtype, np.integer)
+        or not np.isin(votes, np.arange(11)).all()
+    ):
+        raise ValueError("crowd vote counts must be a 1-D integer array in [0, 10]")
+    unanswerable = votes.astype(np.float32) / 10.0
+    return np.column_stack((unanswerable, 1.0 - unanswerable))
+
+
+def crowd_vote_metrics(probabilities: np.ndarray, crowd_votes: np.ndarray) -> dict[str, float]:
+    """Score probability of answerable against the train-only vote proportion."""
+    probs = np.asarray(probabilities, dtype=np.float64)
+    votes = np.asarray(crowd_votes)
+    if (
+        probs.ndim != 2
+        or probs.shape[1] != 2
+        or votes.shape != (len(probs),)
+        or not np.isfinite(probs).all()
+        or np.any(probs < 0)
+        or not np.allclose(probs.sum(axis=1), 1.0, atol=1e-5)
+        or not np.issubdtype(votes.dtype, np.integer)
+        or not np.isin(votes, np.arange(11)).all()
+    ):
+        raise ValueError("invalid probabilities or crowd vote counts")
+    target = 1.0 - votes.astype(np.float64) / 10.0
+    predicted = probs[:, 1]
+    cross_entropy = -(
+        target * np.log(np.clip(predicted, 1e-12, 1.0))
+        + (1.0 - target) * np.log(np.clip(1.0 - predicted, 1e-12, 1.0))
+    )
+    brier = np.square(predicted - target)
+    ece = 0.0
+    for lower in np.linspace(0.0, 1.0, 16)[:-1]:
+        upper = lower + 1.0 / 15
+        selected = (predicted > lower) & (predicted <= upper)
+        if selected.any():
+            ece += selected.mean() * abs(predicted[selected].mean() - target[selected].mean())
+    return {
+        "crowd_vote_cross_entropy": float(cross_entropy.mean()),
+        "crowd_vote_brier": float(brier.mean()),
+        "crowd_vote_ece_15": float(ece),
+        "mean_crowd_answerable_vote_fraction": float(target.mean()),
+    }
+
+
 def _evaluate(
     model: VizWizFusionReadout,
     *,
@@ -112,6 +161,7 @@ def _train_mode(
     output: Path,
     sample_weights: np.ndarray | None = None,
     sampling_policy: str = "row_uniform",
+    soft_targets: np.ndarray | None = None,
 ) -> tuple[VizWizFusionReadout, list[dict[str, Any]], int, np.ndarray, np.ndarray]:
     torch.manual_seed(SEED)
     model = VizWizFusionReadout().to(device)
@@ -119,6 +169,20 @@ def _train_mode(
         model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY
     )
     target_train = torch.as_tensor(train_rows["target"], device=device)
+    soft_target_train = (
+        torch.as_tensor(soft_targets, device=device) if soft_targets is not None else None
+    )
+    if soft_target_train is not None and (
+        soft_target_train.shape != (len(target_train), 2)
+        or not torch.isfinite(soft_target_train).all()
+        or torch.any(soft_target_train < 0)
+        or not torch.allclose(
+            soft_target_train.sum(dim=1),
+            torch.ones_like(soft_target_train[:, 0]),
+            atol=1e-6,
+        )
+    ):
+        raise ValueError("soft targets must be finite two-class probability rows")
     weights_train = (
         torch.as_tensor(sample_weights, device=device) if sample_weights is not None else None
     )
@@ -145,7 +209,12 @@ def _train_mode(
             q = question_features[question_index]
             image = image_features[image_index]
             logits, _ = model(q, image, mode=mode)
-            per_example_loss = F.cross_entropy(logits, target_train[index], reduction="none")
+            if soft_target_train is None:
+                per_example_loss = F.cross_entropy(logits, target_train[index], reduction="none")
+            else:
+                per_example_loss = -(
+                    soft_target_train[index] * F.log_softmax(logits, dim=-1)
+                ).sum(dim=1)
             if weights_train is None:
                 loss = per_example_loss.mean()
             else:
@@ -293,6 +362,11 @@ def main() -> None:
         choices=("row_uniform", "question_group_uniform"),
         default="row_uniform",
     )
+    parser.add_argument(
+        "--target-policy",
+        choices=("publisher_binary", "crowd_vote_soft"),
+        default="publisher_binary",
+    )
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite run: {args.output}")
@@ -332,9 +406,16 @@ def main() -> None:
         raise ValueError("feature-cache question groups overlap across splits")
     if args.sampling_policy == "question_group_uniform" and args.modes != ["paired"]:
         raise ValueError("question-group weighting is a paired-mode-only comparison")
+    if args.target_policy == "crowd_vote_soft" and args.modes != ["paired"]:
+        raise ValueError("crowd_vote_soft is restricted to the paired-mode comparison")
     sample_weights = (
         equal_group_sample_weights(train_rows["question_group_sha256"])
         if args.sampling_policy == "question_group_uniform"
+        else None
+    )
+    train_soft_targets = (
+        soft_vote_targets(train_rows["crowd_unanswerable_votes"])
+        if args.target_policy == "crowd_vote_soft"
         else None
     )
 
@@ -360,6 +441,7 @@ def main() -> None:
             output=args.output,
             sample_weights=sample_weights,
             sampling_policy=args.sampling_policy,
+            soft_targets=train_soft_targets,
         )
         _write_predictions(
             args.output / f"{mode}-validation-predictions.jsonl",
@@ -374,6 +456,9 @@ def main() -> None:
             "best_checkpoint_sha256": _sha256_file(args.output / f"{mode}-best.pt"),
             "final_checkpoint_sha256": _sha256_file(args.output / f"{mode}-final.pt"),
             "validation": classification_metrics(probabilities, validation_rows["target"]),
+            "validation_against_crowd_votes": crowd_vote_metrics(
+                probabilities, validation_rows["crowd_unanswerable_votes"]
+            ),
             "validation_by_crowd_status": _metrics_by_group(
                 probabilities, validation_rows, "crowd_status", CROWD_STATUSES
             ),
@@ -503,6 +588,7 @@ def main() -> None:
         "weight_decay": WEIGHT_DECAY,
         "selector": "minimum internal-validation NLL for the requested evidence modes",
         "sampling_policy": args.sampling_policy,
+        "target_policy": args.target_policy,
         "modes": args.modes,
         "sampling_accounting": {
             "question_groups": int(len(unique_groups)),

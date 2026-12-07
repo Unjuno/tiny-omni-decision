@@ -4710,3 +4710,18 @@ using this route to drive architecture changes, improve category balance,
 distractor hardness, candidate-aware uncertainty, and independent task
 coverage. See [the audit](docs/pretrained_reuse/R2_AVATAR_CROSS_SOURCE_DATA_QUALITY_20261207.md).
 
+**2026-12-07 R2 VizWiz crowd-soft-target comparison:** To test the data-noise
+hypothesis without changing rows or features, a separate seed-17 paired Path A
+readout trained on ten-vote soft targets for eight epochs. On the already
+selection-exposed internal validation, hard-label Accuracy/NLL/Brier remained
+essentially unchanged; answerable Accuracy was 91.62%, unanswerable Accuracy
+47.87%, and hard ECE worsened from 0.00786 to 0.01846. Against the validation
+crowd-vote proportions, cross-entropy improved 0.48736→0.47730 and Brier
+0.06759→0.06548; 2,000 question-group paired bootstrap intervals favored the
+soft candidate for those crowd metrics. This is one exposed-validation
+diagnostic, not independent truth or a model promotion. Best checkpoint was
+epoch 3; binary NLL then rose through epoch 8 while training objective loss
+fell. Independent human label review remains necessary. See the
+[comparison report](docs/pretrained_reuse/R2_VIZWIZ_CROWD_SOFT_TARGET_20261207.md)
+and [manifest](manifests/pretrained_reuse/vizwiz-crowd-soft-target-comparison-20261207.json).
+
