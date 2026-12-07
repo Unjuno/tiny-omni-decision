@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "r0-live-audit-20261208-0551jst",
+  "observed_at": "2026-12-08T05:51:52+09:00",
+  "repository": "Unjuno/tiny-omni-decision",
+  "worktree_branch": "codex/pretrained-reuse-world-representation-20261206",
+  "worktree_commit": "7de308629a2ef5bd4e3677832c67e6d0401361bb",
+  "worktree_matches_origin": true,
+  "origin_main": "09246d7b1821662a6b1eba47fc08c43f9dc3863c",
+  "roadmap_branch": "docs/pretrained-reuse-roadmap-20261010",
+  "roadmap_branch_head": "583853d6bea34f3da424c8b8e7adfcd8e8e84af6",
+  "roadmap_pull_request": {
+    "number": 15,
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "registered_worktrees": 242,
+  "local": {
+    "os": "Windows",
+    "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "gpu_memory_total_mib": 16384,
+    "gpu_memory_used_mib": 8259,
+    "gpu_utilization_percent": 24,
+    "gpu_temperature_c": 60,
+    "gpu_power_w": 60.46,
+    "c_free_bytes": 1364258816,
+    "c_free_gib": 1.2705
+  },
+  "live_external_processes": [
+    {"pid": 4528, "role": "Orbitune A2 training", "modified": false},
+    {"pid": 4080, "role": "Orbitune A2 launcher", "modified": false},
+    {"pid": 5980, "role": "Orbitune idle-train supervisor", "modified": false},
+    {"pid": 22496, "role": "Orbitune idle-train worker", "modified": false},
+    {"pid": 15736, "role": "Orbitune training monitor", "modified": false}
+  ],
+  "actions": {
+    "processes_stopped": 0,
+    "gpu_jobs_started": 0,
+    "datasets_or_checkpoints_changed": false,
+    "legacy_worktrees_modified": false
+  },
+  "report": "docs/pretrained_reuse/R0_LIVE_AUDIT_20261208_0551JST.md",
+  "limits": [
+    "Point-in-time local/remote observation only.",
+    "The active GPU is occupied by unrelated Orbitune training; no new training was started.",
+    "C: free space is below the preserved 2 GiB reserve."
+  ]
+}

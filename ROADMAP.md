@@ -1,3 +1,11 @@
+**2026-12-08 R0 live refresh:** PR #15 remains draft/open at
+`583853d6`; `main` is `09246d7b`; the active research branch is clean and
+remote-synchronized. The RTX 3080 is occupied by Orbitune A2 training
+(8,259 MiB used, 24% utilization), and C: has 1.27 GiB free, below the
+preserved 2 GiB reserve. No process was stopped and no new GPU job was started.
+See [live snapshot](docs/pretrained_reuse/R0_LIVE_AUDIT_20261208_0551JST.md)
+and [machine receipt](manifests/pretrained_reuse/r0-live-audit-20261208-0551jst.json).
+
 **2026-12-08 R2 binding TRAIN semantic-label audit:** A label-blind oracle
 recomputed 8,192 frozen synthetic 40-choice targets from question, state, and
 displayed options; all matched under original and reversed option order. This

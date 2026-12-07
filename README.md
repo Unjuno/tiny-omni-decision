@@ -1,5 +1,11 @@
 # Tiny Omni Decision
 
+**2026-12-08 R0 live refresh:** PR #15 remains draft/open at `583853d6`;
+`main` is `09246d7b`, and this research branch is clean and current with its
+remote. The RTX 3080 is in use by Orbitune A2 (8,259 MiB / 16 GiB at 24% GPU
+utilization); C: has 1.27 GiB free, below the 2 GiB reserve. Existing processes
+were left untouched and no new GPU work was started. [Snapshot](docs/pretrained_reuse/R0_LIVE_AUDIT_20261208_0551JST.md).
+
 **2026-12-08 binding TRAIN label audit:** An independent oracle recomputed
 all 8,192 frozen synthetic 40-choice targets from question, state, and visible
 options; all matched, including after option reversal. This verifies internal
