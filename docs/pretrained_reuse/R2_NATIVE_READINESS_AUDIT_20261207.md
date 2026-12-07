@@ -97,6 +97,33 @@ does not establish that data quantity alone caused a general quality gain.
 All run-wide totals, selected-step accounting, hashes, and bootstrap protocol
 are preserved in the correction record.
 
+### Input-specific decision and observation coverage
+
+A second CPU-only audit joined each saved sampler prefix back to the exact
+frozen training rows and verified the receipt's selected and run-wide counts.
+It defines a distinct decision input by `(modality, observation ID, NFKC /
+casefold / whitespace-normalized question, sorted normalized option set)`;
+option order is ignored. Every distinct sample ID in the selected pools maps
+to a distinct decision input under this definition, and identical inputs do
+not have conflicting targets.
+
+| Selected arm | Best step | Presentations | Distinct decision inputs | Unique observations | Unique media assets | CLEVRER decisions / scenes |
+|---|---:|---:|---:|---:|---:|---:|
+| Center crop, repeat pool | 8,192 | 65,536 | 6,656 | 5,107 | 3,114 | 512 / 256 |
+| Center crop, fresh pool | 8,192 | 65,536 | 12,800 | 8,417 | 5,385 | 512 / 256 |
+| Full extent, repeat pool | 12,288 | 98,304 | 6,656 | 5,107 | 3,114 | 512 / 256 |
+| Full extent, fresh pool | 4,096 | 32,768 | 12,800 | 8,417 | 5,385 | 512 / 256 |
+
+The fresh pool therefore provides about 1.92× as many distinct input-specific
+Decision rows and adds about 65% more observation IDs and 73% more media assets,
+but contributes no additional CLEVRER decisions or scenes. The increased
+coverage was in CLEVR-4, Lombard, STARSS, and text sources. The negative Video
+NLL result is especially important: this factorial study changed unique coverage
+outside Video while the Video pool remained fixed at 256 scenes. It cannot
+answer whether adding independent, high-quality Video data improves Video
+quality. Full source-by-source counts and pinned inputs are in the
+[decision coverage receipt](../../manifests/pretrained_reuse/native-decision-coverage-audit-20261207.json).
+
 On the same exposed validation, the selected attention readout had 30.71%
 macro accuracy / 1.6865 macro NLL at step 1,792; LSTM had 30.19% / 1.6967 at
 step 1,536. The 32,768-update attention run selected step 8,192 at 37.42% /
@@ -121,10 +148,13 @@ or ensembles.
 ## Decision and next gate
 
 The immediate bottleneck is **task/source/label validity and independent group
-support**, not raw row count alone. The fresh-pool result shows higher unique
-coverage by itself did not improve Accuracy; data quality, label support,
-sampling mixture and task validity still need to be separated. This does not
-prove data is the only bottleneck. No fresh, source-held-out task where audio
+support**, not raw row count alone. The corrected full-extent comparison shows
+that the fresh pool improved fixed-endpoint macro Accuracy but worsened macro
+NLL and Video NLL; its validation-selected checkpoint had lower Accuracy.
+Because Video stayed at 256 scenes in every arm, the comparison did not test
+increasing unique Video coverage. Data quality, label support, sampling
+mixture and task validity still need to be separated. This does not prove data
+is the only bottleneck. No fresh, source-held-out task where audio
 and video are paired on the same Decision is admitted. The next fit gate remains
 closed until all of the following are
 available: a newly admitted paired task with rights and source identities

@@ -12,6 +12,13 @@
     "tracked_config_sha256": "7758008edcfcedee819a6ed15b1f546f865568b2bfb56cc57a42ac2202138cb5",
     "correction": "result and config identify center-crop fresh; tracked_config_sha256 belongs to full-extent fresh attempt 04"
   },
+  "decision_coverage_followup": {
+    "manifest": "manifests/pretrained_reuse/native-decision-coverage-audit-20261207.json",
+    "audit_json_path": "C:/CodexArtifacts/pretrained-reuse-r2/native-decision-coverage-audit-20261207-attempt-04.json",
+    "audit_json_sha256": "329a1363e79787fa679751aff8a2d1500953c815a859d3469b9a600fd69de1ea",
+    "script_sha256": "46f1a13de24a30cbaf77a473f3a9a7a69baf7e9316eb157f3df04ea915c3e980",
+    "finding": "Fresh pool has 12,800 distinct input-specific decisions versus 6,656 in repeat pool, but all arms retain 512 CLEVRER decisions from 256 scenes."
+  },
   "correction_summary": [
     "The 7a6a config / c93da result is center-crop fresh, not full-extent fresh.",
     "The full-extent fresh run is native-full-extent-fresh-long-fit-04 with config SHA 7758008edcfcedee819a6ed15b1f546f865568b2bfb56cc57a42ac2202138cb5.",

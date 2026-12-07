@@ -1,0 +1,457 @@
+{
+  "id": "native-decision-coverage-audit-20261207",
+  "status": "PASS_PINNED_SAMPLER_AND_INPUT_SPECIFIC_DECISION_ACCOUNTING",
+  "audit_type": "read-only CPU reconciliation of saved sampler prefixes against frozen training rows",
+  "source_commit": "dcfdf9c7fe4a22817d93e64a28e08700ca91f04b",
+  "script_sha256": "46f1a13de24a30cbaf77a473f3a9a7a69baf7e9316eb157f3df04ea915c3e980",
+  "audit_json_path": "C:/CodexArtifacts/pretrained-reuse-r2/native-decision-coverage-audit-20261207-attempt-04.json",
+  "audit_json_sha256": "329a1363e79787fa679751aff8a2d1500953c815a859d3469b9a600fd69de1ea",
+  "corpus_train_sha256": "d279ca44c6ff8e619529805be21675a8b4088fdcc476c7bb04649abdb5e60ebb",
+  "corpus_rows": 100580,
+  "normalization": "Unicode NFKC, casefold, collapse whitespace; option order ignored",
+  "decision_identity": [
+    "modality",
+    "observation",
+    "normalized question",
+    "sorted normalized option set"
+  ],
+  "runtime_seconds": 5.28335790001438,
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cells": {
+    "center_repeat": {
+      "run_directory": "native-long-budget-fit-01",
+      "source_commit": "8756a09f582554c0321ed5ece71846d6b19469cd",
+      "config_sha256": "19e4a1f005856684950fb229a12d757768eb7369787ad08b40b3f85de2ba3e45",
+      "result_sha256": "645bedbe73ed508fad68c4f636a41df6c8630cd996641c44ce2a87d31550250b",
+      "sampling_sha256": "267c2144c4bb3045e1bbc2365c83618306a086a9014f3ac7e44ac1e19bcc11bf",
+      "best_step": 8192,
+      "selected": {
+        "presentations": 65536,
+        "distinct_ids": 6656,
+        "repeated_presentations": 58880,
+        "unique_decision_inputs": 6656,
+        "unique_observations": 5107,
+        "source_counts": {
+          "clevr4": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1880
+          },
+          "clevrer": {
+            "decision_ids": 512,
+            "unique_decision_inputs": 512,
+            "unique_observations": 256
+          },
+          "lombard": {
+            "decision_ids": 1024,
+            "unique_decision_inputs": 1024,
+            "unique_observations": 929
+          },
+          "starss": {
+            "decision_ids": 1024,
+            "unique_decision_inputs": 1024,
+            "unique_observations": 838
+          },
+          "text:condition_relevance_v1": {
+            "decision_ids": 683,
+            "unique_decision_inputs": 683,
+            "unique_observations": 382
+          },
+          "text:curriculum": {
+            "decision_ids": 497,
+            "unique_decision_inputs": 497,
+            "unique_observations": 127
+          },
+          "text:original": {
+            "decision_ids": 186,
+            "unique_decision_inputs": 186,
+            "unique_observations": 184
+          },
+          "text:programmatic_decision_v1": {
+            "decision_ids": 682,
+            "unique_decision_inputs": 682,
+            "unique_observations": 511
+          }
+        }
+      },
+      "endpoint": {
+        "presentations": 262144,
+        "distinct_ids": 6656,
+        "repeated_presentations": 255488,
+        "unique_decision_inputs": 6656,
+        "unique_observations": 5107,
+        "source_counts": {
+          "clevr4": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1880
+          },
+          "clevrer": {
+            "decision_ids": 512,
+            "unique_decision_inputs": 512,
+            "unique_observations": 256
+          },
+          "lombard": {
+            "decision_ids": 1024,
+            "unique_decision_inputs": 1024,
+            "unique_observations": 929
+          },
+          "starss": {
+            "decision_ids": 1024,
+            "unique_decision_inputs": 1024,
+            "unique_observations": 838
+          },
+          "text:condition_relevance_v1": {
+            "decision_ids": 683,
+            "unique_decision_inputs": 683,
+            "unique_observations": 382
+          },
+          "text:curriculum": {
+            "decision_ids": 497,
+            "unique_decision_inputs": 497,
+            "unique_observations": 127
+          },
+          "text:original": {
+            "decision_ids": 186,
+            "unique_decision_inputs": 186,
+            "unique_observations": 184
+          },
+          "text:programmatic_decision_v1": {
+            "decision_ids": 682,
+            "unique_decision_inputs": 682,
+            "unique_observations": 511
+          }
+        }
+      }
+    },
+    "center_fresh": {
+      "run_directory": "native-coverage-long-fresh-fit-01",
+      "source_commit": "cb68d786e15d94152960e20db7081de11b94fa24",
+      "config_sha256": "7a6a026d82a121187ef3f252846c7c1b4101f141ca2790e880147b78445a2cae",
+      "result_sha256": "c93da50addd7e92760cfe1878b126c2fcf8953612d8afd2d106d86d9cec779bf",
+      "sampling_sha256": "ce0acd5067d22cc844f8fd16beb67a22bbb4213e9956f3a8158dc888543dba8b",
+      "best_step": 8192,
+      "selected": {
+        "presentations": 65536,
+        "distinct_ids": 12800,
+        "repeated_presentations": 52736,
+        "unique_decision_inputs": 12800,
+        "unique_observations": 8417,
+        "source_counts": {
+          "clevr4": {
+            "decision_ids": 4096,
+            "unique_decision_inputs": 4096,
+            "unique_observations": 3405
+          },
+          "clevrer": {
+            "decision_ids": 512,
+            "unique_decision_inputs": 512,
+            "unique_observations": 256
+          },
+          "lombard": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1675
+          },
+          "starss": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1323
+          },
+          "text:condition_relevance_v1": {
+            "decision_ids": 1366,
+            "unique_decision_inputs": 1366,
+            "unique_observations": 485
+          },
+          "text:curriculum": {
+            "decision_ids": 994,
+            "unique_decision_inputs": 994,
+            "unique_observations": 128
+          },
+          "text:original": {
+            "decision_ids": 372,
+            "unique_decision_inputs": 372,
+            "unique_observations": 363
+          },
+          "text:programmatic_decision_v1": {
+            "decision_ids": 1364,
+            "unique_decision_inputs": 1364,
+            "unique_observations": 782
+          }
+        }
+      },
+      "endpoint": {
+        "presentations": 262144,
+        "distinct_ids": 12800,
+        "repeated_presentations": 249344,
+        "unique_decision_inputs": 12800,
+        "unique_observations": 8417,
+        "source_counts": {
+          "clevr4": {
+            "decision_ids": 4096,
+            "unique_decision_inputs": 4096,
+            "unique_observations": 3405
+          },
+          "clevrer": {
+            "decision_ids": 512,
+            "unique_decision_inputs": 512,
+            "unique_observations": 256
+          },
+          "lombard": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1675
+          },
+          "starss": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1323
+          },
+          "text:condition_relevance_v1": {
+            "decision_ids": 1366,
+            "unique_decision_inputs": 1366,
+            "unique_observations": 485
+          },
+          "text:curriculum": {
+            "decision_ids": 994,
+            "unique_decision_inputs": 994,
+            "unique_observations": 128
+          },
+          "text:original": {
+            "decision_ids": 372,
+            "unique_decision_inputs": 372,
+            "unique_observations": 363
+          },
+          "text:programmatic_decision_v1": {
+            "decision_ids": 1364,
+            "unique_decision_inputs": 1364,
+            "unique_observations": 782
+          }
+        }
+      }
+    },
+    "full_repeat": {
+      "run_directory": "native-full-extent-fit-01",
+      "source_commit": "ce705f8087692358bf32ca86dfcbe0162b66564a",
+      "config_sha256": "d59429a49b63a4c835fb44630cb84d769935844ceeb19be6dc4fa81fd653cee2",
+      "result_sha256": "f87f4194992a22d6b3bd2095d725725c6debfa35188c1c9b585ee6b0fbaf0a83",
+      "sampling_sha256": "267c2144c4bb3045e1bbc2365c83618306a086a9014f3ac7e44ac1e19bcc11bf",
+      "best_step": 12288,
+      "selected": {
+        "presentations": 98304,
+        "distinct_ids": 6656,
+        "repeated_presentations": 91648,
+        "unique_decision_inputs": 6656,
+        "unique_observations": 5107,
+        "source_counts": {
+          "clevr4": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1880
+          },
+          "clevrer": {
+            "decision_ids": 512,
+            "unique_decision_inputs": 512,
+            "unique_observations": 256
+          },
+          "lombard": {
+            "decision_ids": 1024,
+            "unique_decision_inputs": 1024,
+            "unique_observations": 929
+          },
+          "starss": {
+            "decision_ids": 1024,
+            "unique_decision_inputs": 1024,
+            "unique_observations": 838
+          },
+          "text:condition_relevance_v1": {
+            "decision_ids": 683,
+            "unique_decision_inputs": 683,
+            "unique_observations": 382
+          },
+          "text:curriculum": {
+            "decision_ids": 497,
+            "unique_decision_inputs": 497,
+            "unique_observations": 127
+          },
+          "text:original": {
+            "decision_ids": 186,
+            "unique_decision_inputs": 186,
+            "unique_observations": 184
+          },
+          "text:programmatic_decision_v1": {
+            "decision_ids": 682,
+            "unique_decision_inputs": 682,
+            "unique_observations": 511
+          }
+        }
+      },
+      "endpoint": {
+        "presentations": 262144,
+        "distinct_ids": 6656,
+        "repeated_presentations": 255488,
+        "unique_decision_inputs": 6656,
+        "unique_observations": 5107,
+        "source_counts": {
+          "clevr4": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1880
+          },
+          "clevrer": {
+            "decision_ids": 512,
+            "unique_decision_inputs": 512,
+            "unique_observations": 256
+          },
+          "lombard": {
+            "decision_ids": 1024,
+            "unique_decision_inputs": 1024,
+            "unique_observations": 929
+          },
+          "starss": {
+            "decision_ids": 1024,
+            "unique_decision_inputs": 1024,
+            "unique_observations": 838
+          },
+          "text:condition_relevance_v1": {
+            "decision_ids": 683,
+            "unique_decision_inputs": 683,
+            "unique_observations": 382
+          },
+          "text:curriculum": {
+            "decision_ids": 497,
+            "unique_decision_inputs": 497,
+            "unique_observations": 127
+          },
+          "text:original": {
+            "decision_ids": 186,
+            "unique_decision_inputs": 186,
+            "unique_observations": 184
+          },
+          "text:programmatic_decision_v1": {
+            "decision_ids": 682,
+            "unique_decision_inputs": 682,
+            "unique_observations": 511
+          }
+        }
+      }
+    },
+    "full_fresh": {
+      "run_directory": "native-full-extent-fresh-long-fit-04",
+      "source_commit": "dbdb2a89c39d41d6c351c2b7be471bdb13e2d259",
+      "config_sha256": "7758008edcfcedee819a6ed15b1f546f865568b2bfb56cc57a42ac2202138cb5",
+      "result_sha256": "dcc2190da3167d5fdaa2f30bb166a999d3ae0104d5a08e55cc1181f855c0df54",
+      "sampling_sha256": "ce0acd5067d22cc844f8fd16beb67a22bbb4213e9956f3a8158dc888543dba8b",
+      "best_step": 4096,
+      "selected": {
+        "presentations": 32768,
+        "distinct_ids": 12800,
+        "repeated_presentations": 19968,
+        "unique_decision_inputs": 12800,
+        "unique_observations": 8417,
+        "source_counts": {
+          "clevr4": {
+            "decision_ids": 4096,
+            "unique_decision_inputs": 4096,
+            "unique_observations": 3405
+          },
+          "clevrer": {
+            "decision_ids": 512,
+            "unique_decision_inputs": 512,
+            "unique_observations": 256
+          },
+          "lombard": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1675
+          },
+          "starss": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1323
+          },
+          "text:condition_relevance_v1": {
+            "decision_ids": 1366,
+            "unique_decision_inputs": 1366,
+            "unique_observations": 485
+          },
+          "text:curriculum": {
+            "decision_ids": 994,
+            "unique_decision_inputs": 994,
+            "unique_observations": 128
+          },
+          "text:original": {
+            "decision_ids": 372,
+            "unique_decision_inputs": 372,
+            "unique_observations": 363
+          },
+          "text:programmatic_decision_v1": {
+            "decision_ids": 1364,
+            "unique_decision_inputs": 1364,
+            "unique_observations": 782
+          }
+        }
+      },
+      "endpoint": {
+        "presentations": 262144,
+        "distinct_ids": 12800,
+        "repeated_presentations": 249344,
+        "unique_decision_inputs": 12800,
+        "unique_observations": 8417,
+        "source_counts": {
+          "clevr4": {
+            "decision_ids": 4096,
+            "unique_decision_inputs": 4096,
+            "unique_observations": 3405
+          },
+          "clevrer": {
+            "decision_ids": 512,
+            "unique_decision_inputs": 512,
+            "unique_observations": 256
+          },
+          "lombard": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1675
+          },
+          "starss": {
+            "decision_ids": 2048,
+            "unique_decision_inputs": 2048,
+            "unique_observations": 1323
+          },
+          "text:condition_relevance_v1": {
+            "decision_ids": 1366,
+            "unique_decision_inputs": 1366,
+            "unique_observations": 485
+          },
+          "text:curriculum": {
+            "decision_ids": 994,
+            "unique_decision_inputs": 994,
+            "unique_observations": 128
+          },
+          "text:original": {
+            "decision_ids": 372,
+            "unique_decision_inputs": 372,
+            "unique_observations": 363
+          },
+          "text:programmatic_decision_v1": {
+            "decision_ids": 1364,
+            "unique_decision_inputs": 1364,
+            "unique_observations": 782
+          }
+        }
+      }
+    }
+  },
+  "limits": [
+    "Distinct decision records do not guarantee label correctness or source independence.",
+    "Observation IDs are corpus identities, not proof of independent people or scenes.",
+    "Development validation is exposed; this audit does not establish generalization.",
+    "No model, feature payload, validation prediction, or sealed audit was loaded."
+  ],
+  "optimizer_updates": 0,
+  "gpu_used": false,
+  "sealed_audit_loaded": false,
+  "legacy_artifacts_modified": false
+}

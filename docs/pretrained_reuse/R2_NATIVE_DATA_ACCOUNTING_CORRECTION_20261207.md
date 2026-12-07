@@ -67,6 +67,22 @@ validation was already exposed and informed checkpoint selection; these
 results are diagnostic, not a blind quality claim or proof that data quantity
 is the only cause.
 
+## Input-specific unique coverage
+
+A follow-up CPU audit joined the sampler prefixes back to the pinned 100,580
+training rows. It identified a decision input by modality, observation ID,
+NFKC/casefold/whitespace-normalized question, and sorted normalized option
+set. Under this explicit rule, each distinct ID is a unique decision input,
+and duplicate normalized inputs have no target conflicts. At selected steps,
+repeat-pool arms contain 6,656 decision inputs / 5,107 observation IDs / 3,114
+media assets, while fresh-pool arms contain 12,800 / 8,417 / 5,385. Every arm
+has the same 512 CLEVRER decision rows from 256 scenes; the additional fresh
+coverage is from non-video sources. The complete source-by-source result and
+input hashes are in the companion decision-coverage manifest and audit JSON.
+This confirms the sampler's distinct rows are meaningful input-specific
+decisions, but it also shows these runs do not test a larger independent Video
+pool.
+
 ## Scope
 
 This is a read-only reconciliation of existing receipts and saved validation
