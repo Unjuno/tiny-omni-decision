@@ -1,3 +1,17 @@
+**2026-12-07 R2 OpenMarcie source/task screen:** OpenMarcie is a promising
+narrow synchronized video/instrumental-audio/wearable-sensor source with
+action, caption, and alignment objectives (36 reported participants). Kaggle
+lists the four parts as CC BY-SA 4.0, separate from the code's Apache-2.0
+license; model/share-alike implications remain unresolved. The paper claims
+subject-disjoint evaluation, but the pinned code expects external `train`/
+`val` feature folders and does not publish/assert participant splits. Kaggle
+search and detail APIs disagree on total bytes (591.29 vs 765.38 GB), and
+current local free storage is insufficient. Released audio has voice removed;
+the source has no calibrated supplied-option Decision target. Keep
+`REVIEW_NOT_ADMITTED_FOR_PATH_A_FIT`; no dataset payload, annotations, or media
+were accessed and no model/GPU was used. See the [screen](docs/pretrained_reuse/R2_OPENMARCIE_SOURCE_TASK_SCREEN_20261207.md)
+and [manifest](manifests/pretrained_reuse/openmarcie-source-task-screen-20261207.json).
+
 **2026-12-07 R2 RoboMIND 1.x metadata-only screen:** Official Hub revision `e7ffe31d1fe983a42c3d7b79d192f554fc05b86e` declares Apache-2.0 but is access-gated and requires sharing account information. The Hub reports >1 TB, 107k trajectories, 479 tasks, video/state/action/language and no audio; operator/session group IDs, split overlap, and a validated supplied-option Decision target remain unknown. The paper's count includes 30,035 simulated trajectories, while current Hub per-embodiment counts sum to 107,877 and describe real-world data, so exact release counts need reconciliation. No account data was submitted, access accepted, payload or media opened, or fitting performed. This is a promising narrow robotics lead, not an admitted Path A corpus or evidence for audio/video fusion. See [screen](docs/pretrained_reuse/R2_ROBOMIND_V1_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/robomind-v1-source-task-screen-20261207.json).
 
 **2026-12-07 R2 NatSGLD source/task screen:** Pinned NatSGLD is a promising narrow speech+gesture HRI Decision source with LTL/action/object targets (1,204 metadata rows, 18 participants, 734 documented LTL sample rows; 1,204 listed videos totaling 0.928 GiB). Participant-disjoint splitting is possible in principle, but no official splits exist. It is not admitted: the publisher website restricts to research/non-commercial use and requires separate commercial licensing, while the repository MIT file does not clarify dataset/media scope. No media/sample archive was downloaded, no license accepted, no contact sent, and no model/GPU/training used. See [screen](docs/pretrained_reuse/R2_NATSGLD_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/natsgld-source-task-screen-20261207.json).

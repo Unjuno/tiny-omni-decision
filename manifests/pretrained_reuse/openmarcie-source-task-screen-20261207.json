@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "screen_id": "openmarcie-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "REVIEW_NOT_ADMITTED_FOR_PATH_A_FIT",
+  "source": {
+    "name": "OpenMarcie",
+    "publisher": "OpenMarcie authors / DFKI, RPTU, Korea University",
+    "project_page": "https://hymalaidfki.github.io/OpenMarcieCVPR/",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2026/papers/Bello_OpenMarcie_Dataset_for_Multimodal_Action_Recognition_in_Industrial_Environments_CVPR_2026_paper.pdf",
+    "code_repository": "https://github.com/HymalaiDFKI/OpenMarcie",
+    "code_revision": "fd72cf1ff11961520aafebc1f52587fd5bc2e74f",
+    "pinned_readme_sha256": "df4fb37d5c792a0457fb38cc2b06a6cd5ff1fe636d128be433c270ec1ed2c2c6",
+    "pinned_license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+    "code_license": "Apache-2.0",
+    "dataset_declared_license": "CC BY-SA 4.0 (Kaggle uploader metadata for all four parts)",
+    "dataset_license_scope_and_model_share_alike_implications": "UNKNOWN; not independently clarified",
+    "paper_reports_signed_participant_ethics_agreements": true,
+    "reported_size": "37+ hours; 36 participants; 8 data types; 200+ channels",
+    "participants": {
+      "total_reported": 36,
+      "bicycle_scenario": 12,
+      "printer_scenario_valid": 24,
+      "independent_groups_verified": false
+    },
+    "modalities": ["video", "instrumental/environmental audio", "IMU and wearable sensors", "text annotations"],
+    "audio_scope": "Only instrumental components are released after voice removal; no speech-generation or natural-speech input target",
+    "reported_tasks": ["multi-label activity recognition", "open-vocabulary captioning", "cross-modal alignment"],
+    "reported_metric_contract": "Macro F1, caption similarity, retrieval; not calibrated supplied-option Decision metrics",
+    "annotation_provenance": {
+      "scenario_a": "Manual exocentric-view verb/object/tool annotation per paper",
+      "scenario_b": "Observer narration, Whisper transcription, and DeepSeek/GPT conversion to hard labels; independent inter-rater audit not established"
+    },
+    "kaggle_parts": [
+      {"name": "OpenMarcieA_Main", "ref": "openmarciea/openmarciea-again", "current_version": 14, "view_api_bytes": 197089042550, "search_api_bytes": 139274818467},
+      {"name": "OpenMarcieB1", "ref": "hymalaibello/openmarciescenariobpart1", "current_version": 15, "view_api_bytes": 171173429024, "search_api_bytes": 131915306620},
+      {"name": "OpenMarcieB2", "ref": "openmarciebpart2/openmarcieb2", "current_version": 14, "view_api_bytes": 214184101020, "search_api_bytes": 171538118613},
+      {"name": "OpenMarcieB3", "ref": "openmarcie3/openmarcieb3", "current_version": 11, "view_api_bytes": 182935259074, "search_api_bytes": 148562565029}
+    ],
+    "view_api_total_bytes": 765381831668,
+    "search_api_total_bytes": 591290808729,
+    "size_discrepancy_bytes": 174091022939,
+    "size_discrepancy_resolution": "UNKNOWN; no payload downloaded",
+    "publisher_says_vol1_scenario_a_is_stored_in_part_b3": true
+  },
+  "quality_gate": {
+    "project_minimum_examples": 1000,
+    "project_minimum_independent_groups": 200,
+    "participant_groups_reported": 36,
+    "paper_claims_subject_disjoint_benchmark": true,
+    "subject_split_ids_verified": false,
+    "released_code_generates_or_asserts_subject_grouped_split": false,
+    "decision_target_with_supplied_options": false,
+    "modality_necessity_verified": false,
+    "product_quality_pass_eligible": false,
+    "blocking_reasons": [
+      "dataset is not a calibrated supplied-option Decision benchmark",
+      "36 participants are below the provisional 200-independent-group screen",
+      "paper subject-disjoint split cannot be reproduced from public code/metadata reviewed",
+      "CC BY-SA data terms' implications for model weights/product release remain unresolved",
+      "Kaggle APIs disagree on total corpus size by 174091022939 bytes",
+      "reported full corpus exceeds local free storage",
+      "audio has speech removed and no drawing/image-generation target exists"
+    ]
+  },
+  "acquisition": {
+    "code_repository_cloned": true,
+    "code_repository_bytes": 393252,
+    "dataset_file_metadata_pages_read": 1,
+    "dataset_payload_downloaded": false,
+    "annotation_rows_opened": false,
+    "split_ids_opened": false,
+    "media_opened": false,
+    "features_extracted": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "access_terms_accepted": false,
+    "credentials_used": false,
+    "personal_information_submitted": false
+  },
+  "report": "docs/pretrained_reuse/R2_OPENMARCIE_SOURCE_TASK_SCREEN_20261207.md"
+}
