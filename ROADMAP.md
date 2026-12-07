@@ -1,3 +1,21 @@
+**2026-12-07 R2 shared-latent multi-output follow-up:** The existing frozen-
+feature RoboCasa probe already tests the proposed pattern: one video/state
+cross-attention + LSTM latent feeds separate future-subtask and future-gripper
+heads with distinct losses. Relative to stage-only cross-attention, the
+two-loss variant measured 87.69% vs. 85.23% Accuracy and 0.426 vs. 0.458
+macro-NLL, but ECE worsened from 0.024 to 0.070; a 2,000-replicate bootstrap
+over only 15 validation scene groups gave a +2.49 pp Accuracy difference with
+95% interval `[-0.73,+6.24]`. Treat this as narrow, uncertain simulated-task
+evidence, not proof that separate branches generalize or justify architecture
+promotion. A pinned 365 Sound Actions label audit found only one shared
+audio/video sound-shape target, 31 no-majority items, and one recordist, so it
+cannot test distinct output-loss specialization; an assistant-started media
+transfer was stopped before decoding and its partial file was preserved
+externally. Do not train on that candidate for this question. Next admission
+must be driven by data with distinct aligned targets and independent groups.
+See the [RoboCasa result](docs/pretrained_reuse/R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md)
+and [Sound Actions gate](docs/pretrained_reuse/R2_365_SOUND_ACTIONS_SOURCE_TASK_SCREEN_20261207.md).
+
 **2026-12-07 R2 CREMA-D TRAIN first-response target audit:** Applied the
 original-paper rule that only a rater's first presentation contributes to the
 main vote target, retaining the earliest documented log position within each
