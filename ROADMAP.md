@@ -1,3 +1,19 @@
+**2026-12-07 R2 CREMA-D TRAIN first-response target audit:** Applied the
+original-paper rule that only a rater's first presentation contributes to the
+main vote target, retaining the earliest documented log position within each
+TRAIN `(clip, mode, rater)` key. This resolved two duplicate keys (2 later rows;
+one conflicting response) in the TRAIN-only aggregation. Across 5,235 clips,
+actor-bootstrap 95% intervals for unbiased squared-L2 mode-target differences
+were voice/face `0.258–0.297`, voice/AV `0.199–0.228`, and face/AV
+`0.052–0.062`; same-clip cross-mode rater overlap was zero. This supports
+distinct perceived-emotion supervision by input mode on these 64 TRAIN actors,
+not separate generated-output capability or model quality. No held-out labels,
+media, model, GPU, or sealed audit were used. Fitting remains blocked by
+small actor support, unresolved label semantics/licensing, and task scope. See
+the [audit](docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md),
+[manifest](manifests/pretrained_reuse/crema-d-first-response-mode-target-results-20261207.json),
+and [reproduction script](scripts/audit_crema_d_train_mode_targets_first_response.py).
+
 **2026-12-07 R2 CREMA-D repeat-item rule follow-up:** The original CREMA-D
 paper documents three repeated items per modality; the first rating enters
 the dataset and the later presentation is only a consistency check. This gives

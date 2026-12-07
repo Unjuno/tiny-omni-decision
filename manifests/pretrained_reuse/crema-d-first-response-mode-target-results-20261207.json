@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "screen_id": "crema-d-first-response-mode-target-results-20261207",
+  "screened_at": "2026-12-07",
+  "status": "TRAIN_ONLY_MODE_TARGET_DIFFERENCES_MEASURED_FIT_NOT_ADMITTED",
+  "source": {
+    "repository": "https://github.com/CheyneyComputerScience/CREMA-D",
+    "revision": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "tree_sha": "7b9c2b0c33f2fd9f8077d0d32b8616ec81422965",
+    "response_file": "finishedResponses.csv",
+    "response_file_bytes": 22128564,
+    "response_file_git_blob_sha1": "aa3f2d9cd65eeccd65c3ea643bed42e0d41c3d29",
+    "response_file_sha256": "5eab9668f6adc2666b0179ae80553a50a5172dbc9812e582cd0ffa7bc0dd237e",
+    "repeat_rule": "original paper: first rating contributes to dataset; later repeated item is consistency-only",
+    "position_field_semantics": "publisher README identifies pos as original log-file order"
+  },
+  "split": {
+    "split_unit": "actor id extracted from TRAIN clip stem",
+    "train_actors": 64,
+    "train_actor_id_sha256": "afa23991930caa197bdf2470b90e850e87cc485a16b896440d1a1df9ce65d515",
+    "train_clips": 5235,
+    "nontrain_rows_skipped_before_label_or_rater_access": 65249,
+    "validation_or_evaluation_labels_used": false
+  },
+  "repeat_resolution": {
+    "policy": "minimum pos per (TRAIN clip, modality, rater), requiring exactly one session per key",
+    "input_rows": 154439,
+    "output_first_response_rows": 154437,
+    "duplicate_keys": 2,
+    "later_rows_excluded": 2,
+    "keys_with_later_response_disagreeing_with_first": 1,
+    "same_position_duplicates_fail_closed": true,
+    "cross_session_duplicate_keys_fail_closed": true,
+    "source_rows_modified": false,
+    "raw_identifiers_or_individual_labels_emitted": false
+  },
+  "estimator": {
+    "name": "unbiased squared L2 distance of per-clip six-code vote distributions",
+    "code_order": ["A", "D", "F", "H", "N", "S"],
+    "pairs": {
+      "voice_only__face_only": {
+        "clips": 5235,
+        "mean_actor_macro": 0.2771471441322983,
+        "mean_clip_macro": 0.27710391439669896,
+        "actor_bootstrap_seed": 17,
+        "actor_bootstrap_repetitions": 1000,
+        "actor_bootstrap_ci95": [0.2584191148339283, 0.2965999933327856],
+        "same_clip_shared_rater_count": 0,
+        "independent_vote_estimator_valid": true
+      },
+      "voice_only__audio_visual": {
+        "clips": 5235,
+        "mean_actor_macro": 0.21327819598530895,
+        "mean_clip_macro": 0.21334534514781106,
+        "actor_bootstrap_seed": 17,
+        "actor_bootstrap_repetitions": 1000,
+        "actor_bootstrap_ci95": [0.1985415875754293, 0.22793989362120404],
+        "same_clip_shared_rater_count": 0,
+        "independent_vote_estimator_valid": true
+      },
+      "face_only__audio_visual": {
+        "clips": 5235,
+        "mean_actor_macro": 0.057380635320738095,
+        "mean_clip_macro": 0.05733748339117214,
+        "actor_bootstrap_seed": 17,
+        "actor_bootstrap_repetitions": 1000,
+        "actor_bootstrap_ci95": [0.052064075297116846, 0.062265550097007634],
+        "same_clip_shared_rater_count": 0,
+        "independent_vote_estimator_valid": true
+      }
+    },
+    "vote_support_per_clip_mode": {
+      "voice_only": {"min": 6, "median": 10, "max": 12, "clips_with_at_least_8_votes": 5213},
+      "face_only": {"min": 6, "median": 10, "max": 12, "clips_with_at_least_8_votes": 5213},
+      "audio_visual": {"min": 6, "median": 10, "max": 12, "clips_with_at_least_8_votes": 5216}
+    }
+  },
+  "execution": {
+    "data_analysis_scope": "TRAIN actors only",
+    "media_opened": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_performed": false,
+    "validation_evaluation_performed": false,
+    "sealed_audit_accessed": false,
+    "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\crema-d-train-mode-target-first-response-20261207-attempt-01\\result.json",
+    "receipt_sha256": "7EA129B082638A849ABB45244449C9CDF980A47A193A53B24C9D1B9EF3726FC8"
+  },
+  "decision": {
+    "supports": "input-mode-specific human target distributions for this narrow emotion-perception task",
+    "does_not_support": [
+      "general multimodal Decision quality",
+      "separate output modalities such as speech/drawing/motion",
+      "a model accuracy or fusion benefit claim"
+    ],
+    "fit_admitted": false,
+    "remaining_gates": [
+      "actor-group validation has only 9 actors",
+      "N-code semantics and dataset/model-weight license implications unresolved",
+      "residual duplicate rows' exact assignment slots not publisher-confirmed"
+    ]
+  },
+  "reproduction": {
+    "script": "scripts/audit_crema_d_train_mode_targets_first_response.py",
+    "script_sha256": "b56d20270c82136276023f5768434e4688fefeba7b78118987c1c2cf1a17dd70",
+    "tests": "tests/test_audit_crema_d_train_mode_targets_first_response.py",
+    "test_sha256": "130d38f4b27ad15ff5c03c6cfb4b92bedfadab8fdc807b76f2ef6cc31980c03d",
+    "command_template": "python -m scripts.audit_crema_d_train_mode_targets_first_response --output <new-empty-output-path>"
+  },
+  "report": "docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md"
+}
