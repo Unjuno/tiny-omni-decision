@@ -150,4 +150,12 @@ observed gain and 15 validation layout/style groups do not justify another
 architecture run. No new source clears admission in this follow-up, so no fit
 or media acquisition is authorized by the evidence here.
 
+The subsequent FAIR-Play split-index audit confirms clip-level partitions but
+does not provide performer/session/scene identities; its cross-fold random
+splits are not independent cohorts. AVMIT is a stronger label-quality lead
+(three trained-rater judgments on 57,177 AV clips), but its raw Moments in Time
+video access and rights scope are unresolved, source-video group independence
+is unknown, and the curated test set is already published. Neither source is
+admitted for fitting or model selection; see their individual pinned screens.
+
 The product's four-modality 95–98% aspiration remains open and unproven.

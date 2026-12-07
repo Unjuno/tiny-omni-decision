@@ -1201,3 +1201,10 @@ remain unverified. The full media payload is about 99.28 GiB. Only split-index
 metadata was fetched; the media remains untouched and the candidate is not
 admitted for fitting. See
 [source screen](docs/pretrained_reuse/R2_FAIR_PLAY_AV_SOURCE_SCREEN_20261207.md).
+
+AVMIT is a more task-aligned audio/video lead: its paper reports 57,177 clips
+with three trained-rater judgments each and a published 960-clip test set.
+However, raw video requires separate Moments in Time access, the upstream
+video-use scope and source-group splits are unknown, and the public test is
+not a blind tuning target. No labels, features, or media were downloaded; the
+source remains unadmitted. [Data-quality screen](docs/pretrained_reuse/R2_AVMIT_SOURCE_DATA_QUALITY_SCREEN_20261207.md).

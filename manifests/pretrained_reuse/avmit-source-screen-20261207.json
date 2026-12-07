@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "dataset_id": "audiovisual-moments-in-time",
+  "status": "PROMISING_AV_LABELS_REVIEW_NOT_ADMITTED_FOR_FIT_OR_EVALUATION",
+  "paper_doi": "10.1371/journal.pone.0301098",
+  "zenodo_record": 8253350,
+  "zenodo_doi": "10.5281/zenodo.8253350",
+  "zenodo_version": "1",
+  "zenodo_published": "2023-08-16",
+  "zenodo_api_sha256": "e62208c733d41ed8b223efd6dc8e49ddcac5719086ea998e2b13d394961dd3e5",
+  "zenodo_api_artifact": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\avmit-source-screen-20261207-attempt-01\\record.json",
+  "zenodo_api_license_id": "cc-by",
+  "zenodo_html_license_display": "Creative Commons Attribution 1.0 Generic",
+  "license_scope_for_underlying_moments_in_time_video": "UNKNOWN",
+  "mit_video_access_requires_separate_request": true,
+  "paper_reported_video_count": 57177,
+  "ratings_per_video": 3,
+  "trained_rater_pool": 11,
+  "published_test_set_count": 960,
+  "published_test_set_class_count": 16,
+  "source_video_group_identity": "UNKNOWN",
+  "train_validation_audit_group_disjointness": "NOT_ESTABLISHED",
+  "files": [
+    {
+      "name": "video_ratings.csv",
+      "bytes": 6867402,
+      "md5": "9817e7adaaa8aa7d2384823b9d618e7e",
+      "downloaded": false
+    },
+    {
+      "name": "test_set.csv",
+      "bytes": 121081,
+      "md5": "b78453da858755f889cadcf9b0300e22",
+      "published_test_labels_opened": false,
+      "downloaded": false
+    },
+    {
+      "name": "AVMIT_VGGish_VGG16.tar",
+      "bytes": 498708480,
+      "md5": "11c523793f702c98c41fb5b30a6d7fee",
+      "downloaded": false,
+      "exact_checkpoint_revision": "UNKNOWN"
+    },
+    {
+      "name": "AVMIT_YamNet_EffNetB0.tar",
+      "bytes": 2063124480,
+      "md5": "45c51034fb418eb0bbfdae2d17afb29b",
+      "downloaded": false,
+      "exact_checkpoint_revision": "UNKNOWN"
+    }
+  ],
+  "labels_or_media_opened": false,
+  "model_loaded": false,
+  "gpu_used": false,
+  "access_request_submitted": false,
+  "report": "docs/pretrained_reuse/R2_AVMIT_SOURCE_DATA_QUALITY_SCREEN_20261207.md"
+}

@@ -4488,3 +4488,13 @@ MB of split-index metadata was fetched; no audio/video payload or model was
 used. Keep `REVIEW_NOT_ADMITTED`; this does not justify another fusion branch.
 See the [pinned source/data-quality screen](docs/pretrained_reuse/R2_FAIR_PLAY_AV_SOURCE_SCREEN_20261207.md)
 and [machine-readable manifest](manifests/pretrained_reuse/fair-play-av-source-screen-20261207.json).
+
+**2026-12-07 R2 AVMIT source/data-quality screen:** The pinned Zenodo v1
+record documents 57,177 audiovisual clips with three trained-rater judgments
+per clip and a published 960-clip/16-class test set. This is a promising
+narrow AV Decision-label source, but MIT raw-video access requires a separate
+request, rights for the upstream videos are unresolved, source-group split
+independence is unverified, and the published test is not a blind tuning set.
+No labels, embeddings, test IDs, or media were downloaded/opened. Keep
+`REVIEW_NOT_ADMITTED`; see the [screen](docs/pretrained_reuse/R2_AVMIT_SOURCE_DATA_QUALITY_SCREEN_20261207.md)
+and [pinned manifest](manifests/pretrained_reuse/avmit-source-screen-20261207.json).
