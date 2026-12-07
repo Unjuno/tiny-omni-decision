@@ -35,8 +35,10 @@ have distinct vote-distribution targets stopped before calculating target
 distances. The pinned publisher response file had two repeated
 `(participant, clip, query mode)` keys; one repeated pair has different
 emotion codes, despite the publisher describing the file as repeat-cleaned.
-No records were dropped or relabeled. This is a concrete unresolved data
-integrity issue, not evidence for modality-specific losses. See [audit report](docs/pretrained_reuse/R2_CREMA_D_TRAIN_MODE_TARGET_DIFFERENCE_GATE_20261207.md)
+No records were dropped or relabeled. Read-only inspection of the pinned
+publisher processor and vote tabulator found no canonical-row rule that
+resolves the conflict. This is a concrete unresolved data integrity issue, not
+evidence for modality-specific losses. See [audit report](docs/pretrained_reuse/R2_CREMA_D_TRAIN_MODE_TARGET_DIFFERENCE_GATE_20261207.md)
 and [aggregate manifest](manifests/pretrained_reuse/crema-d-train-mode-target-difference-gate-20261207.json).
 
 **2026-12-07 R2 OpenMarcie source/task screen:** OpenMarcie is a promising

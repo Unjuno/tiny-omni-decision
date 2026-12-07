@@ -38,6 +38,17 @@
     "different_field__unheaded_overflow": 2
   },
   "mode_target_difference": "NOT_COMPUTED",
+  "pinned_publisher_code_review": {
+    "source_revision": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "read_only": true,
+    "canonical_duplicate_response_rule_found": false,
+    "observed_behavior": "The response processor reads the purportedly cleaned table and filters slow first responses; the vote tabulator groups ratings by clip and query mode without resolving repeated participant/query rows.",
+    "training_or_label_mutation": false,
+    "sources": [
+      "https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/processFinishedResponses.R",
+      "https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/tabulateVotesV2.r"
+    ]
+  },
   "local_aggregate_result": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\crema-d-train-mode-target-difference-20261207-attempt-01\\result.json",
   "local_aggregate_result_sha256": "77fff5f515f345df7b33a35cbc73c9a8f4aa10d56cee33da93c977ff3ed4c1ca",
   "interpretation_limits": [

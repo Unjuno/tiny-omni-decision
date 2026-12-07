@@ -39,6 +39,16 @@ repeated and practice responses removed, and the pinned processing script
 expects that cleaned input. The TRAIN-only finding conflicts with that stated
 data contract; it does not establish which record should be retained.
 
+An additional read-only inspection of the same pinned publisher code does not
+resolve the conflict. `processFinishedResponses.R` reads the purportedly clean
+CSV and filters slow first responses; it does not reconcile duplicate
+participant/clip/mode keys. `tabulateVotesV2.r` then groups ratings by clip and
+query mode when computing vote summaries, without identifying a canonical row
+for a repeated participant/query. The published processing path therefore
+does not establish which conflicting rating should be used. No rows were
+removed or reinterpreted in this project. See the [pinned response processor](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/processFinishedResponses.R)
+and [vote aggregation code](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/tabulateVotesV2.r).
+
 The raw CSV was held in memory only. The output contains aggregate counts and
 hashes only:
 `D:\CodexArtifacts\pretrained-reuse-r2-local\crema-d-train-mode-target-difference-20261207-attempt-01\result.json`
