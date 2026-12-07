@@ -5040,3 +5040,16 @@ admission. No validation/test/sealed-audit rows, model, GPU, or training were
 used. See [audit](docs/pretrained_reuse/R2_NUMERIC_TRAIN_SEMANTIC_LABEL_AUDIT_20261208.md)
 and [manifest](manifests/pretrained_reuse/numeric-train-semantic-label-audit-20261208.json).
 
+**2026-12-08 R2 CAP collector-split correction:** The official WACV 2023
+supplement explicitly says CAP's recommended 80/10/10 split partitions
+collector IDs and assigns every collector's videos to one split, correcting
+the earlier characterization that the publisher's collector split policy was
+unknown. Record-level overlap still cannot be recomputed from the previously
+audited GitHub tables. The official AWS `train/` prefix contains only the full
+308.7 GB clip archive and 414.9 GB padded archive, with no smaller train shard;
+no payload was fetched. CAP remains a promising **video-only** source but is
+not admitted for another fit: validation is exposed, group IDs were not
+independently joined, and it does not satisfy the current synchronized AV
+both-input-required gate. See the [split/access follow-up](docs/pretrained_reuse/R2_CAP_COLLECTOR_SPLIT_FOLLOWUP_20261208.md)
+and [manifest](manifests/pretrained_reuse/cap-collector-split-followup-20261208.json).
+

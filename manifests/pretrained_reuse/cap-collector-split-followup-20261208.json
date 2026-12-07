@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "cap-collector-split-followup-20261208",
+  "status": "PUBLISHER_ASSERTS_COLLECTOR_DISJOINT_SPLIT_BOUNDED_TRAIN_PAYLOAD_UNAVAILABLE",
+  "audit_date": "2026-12-08",
+  "scope": "Read-only public source and metadata follow-up; no video object, evaluation labels, model, features, GPU inference, training, or sealed test accessed.",
+  "source_commit": "5da3a7b5debf88354c01676c2d15907e98ccf87b",
+  "cap_repository": {
+    "url": "https://github.com/visym/cap",
+    "revision": "8a04fd865667cd80c661e552e260ea0de8ab41d5",
+    "declared_license": "CC-BY-4.0"
+  },
+  "split_evidence": {
+    "source": "Official WACV 2023 supplemental PDF, Appendix B.5 Recommended Splits",
+    "url": "https://openaccess.thecvf.com/content/WACV2023/supplemental/Byrne_Fine-Grained_Activities_of_WACV_2023_supplemental.pdf",
+    "publisher_claim": "random 80/10/10 partition of collector IDs; all videos from each collector assigned to the same split; collector IDs disjoint across train/validation/test; splits included in release metadata",
+    "record_level_collector_ids_available_in_previously_audited_github_tables": false,
+    "independent_overlap_recomputed": false,
+    "interpretation": "publisher's split policy is explicit; direct item-level overlap verification remains unavailable"
+  },
+  "task_quality": {
+    "task": "video-only fine-grained activity classification",
+    "publisher_claims": [
+      "activities are visually grounded and at most 3 seconds",
+      "subjects consented for the public dataset release",
+      "submitted videos are reviewed",
+      "task design targets motion-critical fine-grained distinctions"
+    ],
+    "known_limits": [
+      "train and validation labels are publicly exposed",
+      "prior audit found only 490 of 512 fine classes in train and validation class support from 1 to 1464",
+      "inter-rater agreement and quantified review coverage are not reported",
+      "paper discusses actor, sequence, center, and consent biases",
+      "consent description is framed around visual-AI research; commercial product development scope is not established by inspected evidence",
+      "video-only task does not establish joint AV or sensor quality"
+    ]
+  },
+  "s3_listing": {
+    "url": "https://consented-activities-of-people.s3.us-west-2.amazonaws.com/?list-type=2&prefix=train%2F&delimiter=%2F&max-keys=25",
+    "observed_at": "2026-12-08",
+    "response_body_utf8_sha256": "9bfd4cd839f96bcef6054e91ddd42f98481d4d24db49d6a0d5bbf48e6dcf0a41",
+    "train_objects": [
+      {
+        "key": "train/cap_classification_clip.tar.gz",
+        "bytes": 308736485473,
+        "etag": "ca39e49a488d8601f0ddbde089d258b2-9202"
+      },
+      {
+        "key": "train/cap_classification_pad.tar.gz",
+        "bytes": 414871950280,
+        "etag": "c07c2115dd5eb4b2aa58d0c0ff6d9092-6183"
+      }
+    ],
+    "smaller_train_payload_object_found": false,
+    "payload_downloaded": false
+  },
+  "admission": {
+    "video_only_source": "PROMISING_NOT_ADMITTED_FOR_NEW_PATH_A_FIT",
+    "path_a_fit_admitted": false,
+    "reasons": [
+      "no bounded train payload object is exposed in the official S3 train prefix",
+      "full training archive exceeds available local storage by a wide margin",
+      "record-level collector ID overlap cannot be independently recomputed from audited metadata",
+      "public validation labels are exposed and cannot serve as a new blind model-selection cohort",
+      "does not satisfy the current synchronized AV both-input-required task gate"
+    ]
+  },
+  "artifacts_changed": false,
+  "gpu_used": false,
+  "training_started": false,
+  "sealed_audit_accessed": false,
+  "report": "docs/pretrained_reuse/R2_CAP_COLLECTOR_SPLIT_FOLLOWUP_20261208.md"
+}
