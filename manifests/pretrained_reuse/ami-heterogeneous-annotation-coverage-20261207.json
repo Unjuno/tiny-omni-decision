@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "status": "REJECT_THIS_ES_SPLIT_FOR_MULTIOUTPUT_EVALUATION",
+  "source": {
+    "url": "https://groups.inf.ed.ac.uk/ami/corpus/annotationpresent.shtml",
+    "table_version": "manual annotation v1.6",
+    "pinned_html_sha256": "0bc08fa2a6c722f88ee72c8a432b57037bb5114dac4f1dfd81e1922d611fa19e",
+    "availability_flags": ["dialogue acts", "head movement"],
+    "current_page_matches_pinned_html": true,
+    "automatic_dialogue_act_meetings_listed_by_source": ["ES2003", "ES2011"]
+  },
+  "split_roster": {
+    "path": "docs/pretrained_reuse/AMI_ES_SCENARIO_ROSTER_20261029.json",
+    "sha256": "c2f844eab813446cf95e1d3ca3fc50e8ef0fbcffac3c168a4cf05c13aef652bb",
+    "team_counts": {"train": 11, "development": 2, "evaluation": 2},
+    "submeetings_per_team": 4,
+    "total_submeetings": 60
+  },
+  "joint_target_coverage": {
+    "train": {
+      "teams_with_both": 2,
+      "teams_total": 11,
+      "team_ids": ["ES2008", "ES2009"],
+      "submeetings_with_both": 8,
+      "submeetings_total": 44
+    },
+    "development": {
+      "teams_with_both": 1,
+      "teams_total": 2,
+      "team_ids": ["ES2003"],
+      "submeetings_with_both": 2,
+      "submeetings_total": 8,
+      "dialogue_act_annotation_type": "automatic per official source note"
+    },
+    "evaluation": {
+      "teams_with_both": 0,
+      "teams_total": 2,
+      "team_ids": [],
+      "submeetings_with_both": 0,
+      "submeetings_total": 8
+    }
+  },
+  "method_scope": {
+    "metadata_only": true,
+    "annotation_values_opened": false,
+    "audio_or_video_opened": false,
+    "model_loaded_or_fitted": false,
+    "sealed_audit_accessed": false
+  },
+  "unresolved": [
+    "layer-specific license scope for dialogue-act and head-movement annotations",
+    "individual recording rights and participant-use scope",
+    "annotation quality and target alignment"
+  ],
+  "report": "docs/pretrained_reuse/R2_AMI_HETEROGENEOUS_ANNOTATION_COVERAGE_20261207.md"
+}

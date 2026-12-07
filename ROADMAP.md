@@ -4408,6 +4408,17 @@ speaker-label gates. No rows were filtered and no fit was run. Keep AMI
 `REVIEW_NOT_ADMITTED`; see
 [`R2_AMI_VISIBILITY_BY_SOURCE_20261207.md`](docs/pretrained_reuse/R2_AMI_VISIBILITY_BY_SOURCE_20261207.md).
 
+**2026-12-07 R2 AMI heterogeneous annotation coverage gate:** The official
+dialogue-act/head-movement availability table was intersected with the frozen
+ES scenario roster. Joint coverage is 8/44 train submeetings across 2/11
+teams, 2/8 development submeetings across 1/2 teams, and 0/8 evaluation
+submeetings across 0/2 teams. The only development team with both flags
+(ES2003) has automatic dialogue-act annotations per the official source note.
+Reject this ES split for multi-output evaluation; do not fit a model from it.
+Layer-specific annotation/media rights remain unresolved. See the
+[coverage gate](docs/pretrained_reuse/R2_AMI_HETEROGENEOUS_ANNOTATION_COVERAGE_20261207.md)
+and [machine-readable counts](manifests/pretrained_reuse/ami-heterogeneous-annotation-coverage-20261207.json).
+
 **2026-12-07 R2 existing Spoken Palette Path A evidence:** The frozen
 speech-plus-generated-screen task reached 0.999895 Accuracy on 397 evaluation
 utterances from four held-out speaker groups; mean-replaced audio and replaced
