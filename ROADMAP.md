@@ -1,3 +1,16 @@
+**2026-12-08 R2 Open Images TRAIN negative-label consistency follow-up:** A
+hash-pinned CPU audit joined explicit in-house negative image/class labels to
+human-drawn or human-verified TRAIN boxes. It found 0 box overlaps among
+2,210,919 explicit negatives, and 4,402,994 exact positive-label/box pairs as
+a join sanity check. The separate Crowdsource source has 337,085 rows but no
+overlapping image/class keys with in-house verification, so it cannot
+corroborate those labels item by item. This is partial label-coherence
+evidence, not proof negatives are exhaustive or correct; per-image rights and
+uploader-group split gates remain open, so do not fit. No image, validation,
+sealed audit, model, or GPU was used. See [audit](docs/pretrained_reuse/R2_OPEN_IMAGES_TRAIN_NEGATIVE_LABEL_CONSISTENCY_20261208.md),
+[manifest](manifests/pretrained_reuse/open-images-train-negative-label-consistency-20261208.json),
+and the two focused CPU audit scripts/tests.
+
 **2026-12-08 R2 RT-1 source/task metadata screen:** The pinned OXE/TFDS metadata exposes 87,212 episodes in one TRAIN split and no source/operator/session/scene group ID; the live OXE sheet lists 73,499, an unresolved 13,713-episode discrepancy. Video+instruction-to-action could support distinct action and future-state heads, but the 111.08 GiB release, source-specific rights scope, group-safe validation, and supplied-option conversion remain unresolved. No payload, model, GPU, or evaluation data was accessed. Do not acquire or fit until those gates pass. See [screen](docs/pretrained_reuse/R2_RT1_SOURCE_TASK_SCREEN_20261208.md) and [manifest](manifests/pretrained_reuse/rt1-source-task-screen-20261208.json).
 
 **2026-12-08 R2 AVSpeech source/task fit screen:** The official page lists 270k train and 22k test videos, a speaker-disjoint split, CC BY 4.0, and CSV rows with YouTube ID, segment times and target-face center. The paper's target is audio-visual speech separation conditioned on a visible speaker, which is a plausible narrow cross-modal teacher task. It is not a supplied-option Decision dataset: it lacks verified negative candidate faces, and media/source rights, uploader groups, and encoder overlap remain unresolved. The 137 MB CSVs were not downloaded while C: is below reserve; no media, model, labels, GPU or evaluation was used. Keep it outside fitting until those gates and a human-verified Decision adaptation pass. See [screen](docs/pretrained_reuse/R2_AVSPEECH_SOURCE_TASK_SCREEN_20261208.md) and [manifest](manifests/pretrained_reuse/avspeech-source-task-screen-20261208.json).

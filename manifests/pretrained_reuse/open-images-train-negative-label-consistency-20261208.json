@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "audit_id": "open-images-train-negative-label-consistency-20261208",
+  "status": "partial_label_coherence_pass_rights_gate_open_not_admitted_for_fitting",
+  "source_branch_head_before_audit": "7abfd3fa9bb34c67bb71e7d681898778fd8d99a1",
+  "split_scope": "TRAIN only",
+  "source_urls": {
+    "human_image_labels": "https://storage.googleapis.com/openimages/v5/train-annotations-human-imagelabels-boxable.csv",
+    "human_boxes": "https://storage.googleapis.com/openimages/2018_04/train/train-annotations-bbox.csv?generation=1524991948750220",
+    "annotation_documentation": "https://storage.googleapis.com/openimages/web/download_v5.html"
+  },
+  "inputs": {
+    "train-human-verified-labels.csv": {
+      "bytes": 376764810,
+      "sha256": "f9bec2d40b4e12d67c9f726292b5db88285713267fc3dc6496ae72839b2fd9de"
+    },
+    "train-annotations-bbox.csv": {
+      "generation": "1524991948750220",
+      "bytes": 1194033454,
+      "sha256": "0646f6a18872519da5eb89a6420d23c1202bfb44c62f89bea8d1621817234309"
+    }
+  },
+  "source_rows": {
+    "human_image_labels": {
+      "verification": 8659710,
+      "crowdsource-verification": 337085
+    },
+    "human_boxes": {
+      "xclick": 13050532,
+      "activemil": 1559697
+    }
+  },
+  "findings": {
+    "explicit_inhouse_negative_unique_image_class_pairs": 2210919,
+    "negative_pairs_with_human_box": 0,
+    "inhouse_positive_unique_image_class_pairs": 6448791,
+    "positive_pairs_with_human_box": 4402994,
+    "positive_box_pairs_xclick": 3751839,
+    "positive_box_pairs_activemil": 1551606,
+    "exact_verification_crowdsource_image_class_overlap": 0
+  },
+  "interpretation": {
+    "same_image_class_human_box_against_explicit_negative": "none found",
+    "crowdsource_rows_corroborate_inhouse_rows_on_identical_keys": false,
+    "proves_all_negative_labels_correct": false,
+    "missing_annotation_means_negative": false,
+    "image_rights_cleared": false,
+    "fit_admitted": false
+  },
+  "artifacts": {
+    "local_directory": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\open-images-label-consistency-20261208-attempt-01",
+    "cross_source_aggregate": {
+      "file": "cross-source-agreement.json",
+      "sha256": "84c0cb33fbfaec812cb30ec52a13d47c00e7a36101b9e91b972424e61d2244b8"
+    },
+    "negative_box_aggregate": {
+      "file": "negative-box-conflicts.json",
+      "sha256": "98006e629a034f84ccf3a92aa0670901bfeda03baa3f0f7247efc7921d7b6f5a"
+    }
+  },
+  "code": {
+    "cross_source_script": "scripts/pretrained_reuse/audit_open_images_cross_source_agreement.py",
+    "box_consistency_script": "scripts/pretrained_reuse/audit_open_images_negative_box_conflicts.py",
+    "tests": [
+      "tests/test_audit_open_images_cross_source_agreement.py",
+      "tests/test_audit_open_images_negative_box_conflicts.py"
+    ]
+  },
+  "sealed_audit_accessed": false,
+  "validation_test_accessed": false,
+  "media_downloaded": false,
+  "model_loaded": false,
+  "gpu_used": false
+}
