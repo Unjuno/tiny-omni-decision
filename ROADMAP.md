@@ -37,7 +37,8 @@ TFDS release is audio-only, so AV work needs a separate actor-disjoint media
 manifest. The upstream ODbL + Database Contents License terms and the 91-actor
 support require review for product model distribution; full LFS media is
 about 7.55 GB, and C: currently has under 2 GiB free. Keep
-`REVIEW_NARROW_AV_CANDIDATE`; no media or split labels were accessed. The
+`REVIEW_NARROW_AV_CANDIDATE`; no media or held-out split-label values were
+accessed. The
 upstream aggregate-vote CSV was fetched in-memory only to compute its SHA-256;
 rows were not parsed. A second metadata-only reconciliation verified 7,442
 one-to-one AudioWAV/VideoFlash filename pairs across 91 actors, with zero
@@ -47,9 +48,9 @@ fitting. A label-semantic discrepancy remains: the paper describes five
 perceived-emotion choices plus “No Emotion,” while the README and vote
 tabulation code name response code `N` “Neutral.” A pinned TRAIN-only audit
 verified all six response codes across voice/face/AV and found 154,439 TRAIN
-ratings; `N` is the largest class, but the codebook meaning is not conclusively
-settled. Provisionally interpret `N` as `no_emotion`, not actor-intended `NEU`,
-until the original response form/codebook is checked. Per-clip vote support is
+ratings; `N` is the largest class. The paper supports interpreting `N` as
+`no_emotion`, distinct from actor-intended `NEU`; the original response
+form/codebook conversion is still unverified. Per-clip vote support is
 6–12 (median 10); average majority shares are 0.624 voice / 0.694 face / 0.720
 AV. No held-out label summary or model fit was produced. See the [source/task screen](docs/pretrained_reuse/R2_CREMA_D_SOURCE_TASK_QUALITY_SCREEN_20261207.md)
 and [train-label audit](manifests/pretrained_reuse/crema-d-train-label-audit-20261207.json)
