@@ -132,4 +132,5 @@ already exposed internal development validation.
 - The first CI attempt failed at test collection because the new tests imported
   the optional PyTorch package. The target/metric helpers were moved to the
   NumPy-only module, after which the full local suite passed: 3,075 passed,
-  11 skipped; `ruff check .` passed. CI for the corrective commit is pending.
+  11 skipped; `ruff check .` passed. Corrective commit
+  `46a1d9032ea330731e9e327ba419c48896380702` passed GitHub Actions CI run #6246.
