@@ -1,3 +1,10 @@
+**2026-12-07 20:25 JST R0 live refresh:** The dedicated worktree is clean at
+`7d415818119bf8ee3d1d231d3b3af4c3718a4d5b`, matching its upstream branch.
+The RTX 3080 is occupied by the separate Orbitune run (PID 4528; 27% GPU
+utilization, 8,259/16,384 MiB VRAM used). C: has 1.46 GiB free, below the
+preserved 2 GiB reserve; D: has 40.52 GiB free. No Tiny Omni GPU work or data
+download was started. See [live audit](docs/pretrained_reuse/R0_LIVE_AUDIT_20261207_2025JST.md).
+
 **2026-12-07 R2 shared-latent multi-output follow-up:** The existing frozen-
 feature RoboCasa probe already tests the proposed pattern: one video/state
 cross-attention + LSTM latent feeds separate future-subtask and future-gripper
