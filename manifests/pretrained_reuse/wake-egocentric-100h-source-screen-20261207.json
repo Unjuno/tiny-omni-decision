@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "screen_id": "wake-egocentric-100h-source-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "NOT_ADMITTED_FOR_QUALITY_PASS_METADATA_ONLY",
+  "source": {
+    "name": "Wake Egocentric 100h",
+    "publisher": "Wake Inc.",
+    "repository": "https://huggingface.co/datasets/wake-inc/egocentric-100h",
+    "revision": "35923b0fc580096905f7df16ee4359b37008965c",
+    "pinned_readme_sha256": "3532ba73f902c154e5b1a3421c02bb27acfd68f6ce3bbd3903c08d2ff5e20d70",
+    "license": "Apache-2.0",
+    "hub_gated_status": "auto",
+    "readme_access_claim": "public; no account required",
+    "page_access_claim": "agree to share Hugging Face information",
+    "access_discrepancy_resolved": false
+  },
+  "publisher_reported_data_shape": {
+    "hours": 100.3,
+    "episodes": 926,
+    "frames": 10832086,
+    "tasks": 160,
+    "contributors": 448,
+    "countries": 44,
+    "capture_devices": 54,
+    "modalities": ["egocentric_video", "imu"],
+    "audio": false,
+    "robot_state_or_action_labels": false,
+    "estimated_export_bytes": 527074459941,
+    "estimated_export_gib": 491,
+    "imu_sampled_frames": 10695325,
+    "episode_level_task_decision_benchmark": false
+  },
+  "quality_gate": {
+    "minimum_examples": 1000,
+    "minimum_independent_groups": 200,
+    "episode_examples_claimed": 926,
+    "episode_count_floor_pass": false,
+    "independent_contributor_groups_verified": false,
+    "task_distribution_audited": false,
+    "annotation_quality_audited": false,
+    "group_disjoint_validation_test_split_available": false,
+    "product_quality_pass_eligible": false
+  },
+  "acquisition": {
+    "pinned_readme_and_api_metadata_only": true,
+    "parquet_or_episode_metadata_opened": false,
+    "labels_opened": false,
+    "media_or_sensor_values_opened": false,
+    "account_details_submitted": false,
+    "terms_accepted": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_100H_SOURCE_TASK_SCREEN_20261207.md"
+}

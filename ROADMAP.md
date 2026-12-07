@@ -4538,3 +4538,15 @@ details, and the full export is 1.41 TB. No request or payload access was made.
 Do not acquire until a user-authorized metadata audit can verify a compact,
 group-disjoint task cohort. See the [metadata-only screen](docs/pretrained_reuse/R2_EGOATLAS_SOURCE_TASK_SCREEN_20261207.md)
 and [manifest](manifests/pretrained_reuse/ego-atlas-source-task-screen-20261207.json).
+
+**2026-12-07 R2 Wake Egocentric 100h screen:** At pinned revision
+`35923b0fc580096905f7df16ee4359b37008965c`, the Apache-2.0 card reports
+video+IMU, 448 contributors and 926 episodes. Episode count is below the
+1,000-example gate; no independent validation split is advertised, audio and
+measured robot state/actions are absent, and task labels are not a calibrated
+Decision benchmark. The repository API says access is gated while the README
+says no account is needed; this conflict remains unresolved. Only the pinned
+README/API metadata were read. No account data, payload or model was accessed.
+Keep as an exploratory lead, not admitted for quality-pass training; see the
+[source screen](docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_100H_SOURCE_TASK_SCREEN_20261207.md)
+and [manifest](manifests/pretrained_reuse/wake-egocentric-100h-source-screen-20261207.json).
