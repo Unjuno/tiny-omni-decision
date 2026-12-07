@@ -9,7 +9,7 @@ including 7,223 BI-source rows and 38,114 WEFL-source rows. This is a useful
 data candidate for a narrow sensor-fusion Decision task. It does not establish
 independent spatial support, label correctness, or useful multimodal gains.
 
-No Sentinel/airborne imagery, geometry member payload, publisher
+No Sentinel/airborne imagery, non-TRAIN geometry, publisher
 validation/test list, model, feature cache, or sealed audit was opened. The
 label JSON was streamed through an exact TRAIN filename allowlist; values for
 non-TRAIN keys were skipped without JSON decoding. No training, inference, or
@@ -93,14 +93,16 @@ spatially blocked split from this file list.
    screen. R1 checkpoint compatibility and pretraining-overlap review must
    precede feature extraction.
 
-The exact TRAIN filename list resolves the label-key filter: only matching
-label values were decoded, and 5,044 non-TRAIN values were skipped. It does not
-resolve spatial grouping. The combined GeoJSON members remain unopened because
-their properties have not yet been shown to map unambiguously to TRAIN
-filenames without reading non-TRAIN geometries.
+The exact TRAIN filename list and each GeoJSON feature's `SPLIT` / `IMG_ID`
+fields resolve the train-only spatial filter. Only feature geometries marked
+`train` and matching a TRAIN filename were decoded; all 5,044 non-TRAIN
+geometries were skipped. The geometry contains `ID`, `IMG_ID`, `SOURCE`,
+`YEAR`, `SPLIT`, and class-description fields, but no parent stand/polygon ID.
+Therefore the audit can enforce patch-overlap groups, not same-stand grouping.
 
-The current evidence therefore supports further TRAIN-only spatial/label
-audit, not model fitting, checkpoint selection, or a broad quality claim.
+The current evidence still does not admit model fitting or checkpoint
+selection: label semantics/version and parent-stand independence remain
+unresolved, and no pretrained sensor checkpoint has passed R1 review.
 
 ## TRAIN-only multi-label integrity audit
 
@@ -131,6 +133,35 @@ and provides a verifiable corrected revision or the anomaly is independently
 resolved. This report does not infer that every value outside [0,1] is an error;
 it records the contradiction with the publisher's proportion example.
 
+## TRAIN-only GeoJSON and overlap-group audit
+
+The official `geojson.zip` hash and exact member list were verified. Each
+FeatureCollection has 50,381 features and EPSG:25832 coordinates. The parser
+reads `SPLIT` and `IMG_ID` to select features; it materializes geometry only
+when `SPLIT == "train"` and the `IMG_ID` stem exactly matches a name in the
+pinned TRAIN list. For the other 5,044 features, geometry values are skipped
+without JSON decoding. All three members matched all 45,337 TRAIN filenames.
+
+The registered TRAIN feature properties are the same 14 fields in each
+member: `AKL`, `BT_BOT`, `BT_DEU`, `BT_ENG`, `BT_GEN`, `ID`, `IMG_ID`,
+`SOURCE`, `SPLIT`, `YEAR`, `l0`, `l1`, `l2`, and `l3`. There is no parent
+stand/polygon identifier, so we cannot claim same-stand independence from this
+archive.
+
+Positive-area intersection of actual TRAIN patch bounding boxes yields:
+
+| Patch extent | Connected overlap groups | TRAIN samples in groups >1 | Largest group |
+|---|---:|---:|---:|
+| 60.8 m (observed) | 36,239 | 15,064 | 23 |
+| 200 m | 11,025 | 40,367 | 525 |
+
+The 60.8 m observed box width is retained from geometry rather than rounded to
+the nominal 60 m. These are overlap components, not parent stands. The
+publisher TEST geometries were not decoded, so no cross-split overlap claim is
+made. Any project split using this candidate must keep each TRAIN overlap
+component together; a product-quality claim would still need parent-stand
+grouping or a clearly stated limitation.
+
 ## Reproduction
 
 From the repository root:
@@ -144,6 +175,11 @@ python -m scripts.pretrained_reuse.audit_treesatai_train_label_json `
   --train-list D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-metadata-screen-20261208-attempt-01\train_filenames.lst `
   --labels-zip D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-structure-audit-20261208-attempt-01\labels.zip `
   --output D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-structure-audit-20261208-attempt-01\train-label-audit-v2.json
+
+python -m scripts.pretrained_reuse.audit_treesatai_train_geojson `
+  --train-list D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-metadata-screen-20261208-attempt-01\train_filenames.lst `
+  --geojson-zip D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-structure-audit-20261208-attempt-01\geojson.zip `
+  --output D:\CodexArtifacts\pretrained-reuse-r2-local\treesatai-train-structure-audit-20261208-attempt-01\train-geojson-audit-v3.json
 ```
 
 The scripts enforce the official byte counts, publisher MD5 values, and
@@ -152,6 +188,7 @@ overwrites, skip non-TRAIN label values without decoding, and explicitly do not
 call unique sample IDs independent groups. External audit hashes are recorded in
 [`treesatai-train-data-screen-20261208.json`](../../manifests/pretrained_reuse/treesatai-train-data-screen-20261208.json).
 
-The small CPU tests cover filename parsing, source counts, duplicate and
-unknown-row rejection, spatial-independence caution, hash enforcement, and
-JSON serialization. No image or label payload is stored in Git.
+The small CPU tests cover filename parsing, train-only label value skipping,
+train-only geometry selection, overlap grouping, duplicate and unknown-row
+rejection, hash enforcement, and JSON serialization. No media or raw label
+payload is stored in Git.

@@ -39,10 +39,12 @@
     "label_values_decoded_only_for_train_allowlist": true,
     "non_train_label_values_decoded": false,
     "geometry_archive_downloaded": true,
-    "geometry_archive_member_payload_opened": false,
+    "geometry_archive_member_payload_opened": true,
+    "geometry_decoded_only_for_exact_train_allowlist_and_split": true,
+    "non_train_geometry_values_decoded": false,
     "publisher_validation_or_test_list_opened": false,
     "label_archive_opened": true,
-    "geometry_archive_opened": false,
+    "geometry_archive_opened": true,
     "media_or_model_loaded": false,
     "sealed_audit_opened": false,
     "gpu_or_training_used": false
@@ -88,9 +90,24 @@
     "raw_sum_range": [0.005, 2.0],
     "normalized_or_clipped": false
   },
+  "train_geojson_audit": {
+    "members": 3,
+    "features_per_member": 50381,
+    "train_features_per_member": 45337,
+    "non_train_geometries_skipped_without_decoding_per_member": 5044,
+    "all_train_filenames_matched_all_members": true,
+    "crs": "EPSG:25832",
+    "train_property_keys": ["AKL", "BT_BOT", "BT_DEU", "BT_ENG", "BT_GEN", "ID", "IMG_ID", "SOURCE", "SPLIT", "YEAR", "l0", "l1", "l2", "l3"],
+    "parent_stand_or_polygon_id_present": false,
+    "patch_overlap_components": {
+      "60m_bbox_observed_60_8m": {"groups": 36239, "samples_in_non_singleton_groups": 15064, "largest_group": 23},
+      "200m_bbox": {"groups": 11025, "samples_in_non_singleton_groups": 40367, "largest_group": 525}
+    },
+    "test_geometry_decoded": false
+  },
   "disposition": "PROMISING_SENSOR_DATA_NOT_ADMITTED_FOR_PATH_A_FIT",
   "required_next_gates": [
-    "TRAIN-only parent stand or spatial group key",
+    "publisher parent-stand key or explicit acceptance of overlap-only grouping limitations",
     "TRAIN-only target semantics and multi-label uncertainty audit",
     "class support by independent spatial group for BI and WEFL separately",
     "project train/calibration/development split from official TRAIN only",
@@ -104,6 +121,8 @@
     "aggregate_sha256": "025474dae34ef1b4e0775fad3f7a3969d0a4d3560574c513e1b892f99b5d8e7b",
     "train_label_audit_directory": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\treesatai-train-structure-audit-20261208-attempt-01",
     "train_label_audit_file": "train-label-audit-v2.json",
-    "train_label_audit_sha256": "7e804a23d50215991d1eec7b4f33b33d07d7dbbda77f0f51266cdd983e6e5292"
+    "train_label_audit_sha256": "7e804a23d50215991d1eec7b4f33b33d07d7dbbda77f0f51266cdd983e6e5292",
+    "train_geojson_audit_file": "train-geojson-audit-v3.json",
+    "train_geojson_audit_sha256": "d15820e69d466c0c55f73a713667708382d22401090fe4044d3f8001d0327f13"
   }
 }

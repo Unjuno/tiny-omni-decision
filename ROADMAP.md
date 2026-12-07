@@ -5,11 +5,13 @@ The BI source is the stronger label stratum, but 20 filename label tokens are
 imbalanced and unique patch IDs do not identify independent stands or spatial
 blocks. The 60 m patches and 20 m WEFL sample spacing can overlap. The label
 JSON was filtered by exact TRAIN filenames: all 45,337 had labels, while
-non-TRAIN values were skipped. In the pinned v1.0.1 labels, 35 components
-exceed 1 and 51 rows sum above 1.005; no values were normalized. GeoJSON,
-images, and publisher test list remain unopened. Keep this promising sensor
-task out of fitting pending label-semantics/version resolution, TRAIN-only
-spatial grouping, and R1 checkpoint exposure review.
+non-TRAIN values were skipped. In pinned v1.0.1, 35 label components exceed 1
+and 51 rows sum above 1.005; no values were normalized. Exact TRAIN GeoJSON
+matching found 60.8 m patch overlap groups covering 15,064 samples and 200 m
+overlap groups covering 40,367; no parent-stand ID exists in the features.
+Keep this promising sensor task out of fitting pending label-semantics/version
+resolution, explicit overlap-only split limitations, and R1 checkpoint
+exposure review.
 See [screen](docs/pretrained_reuse/R2_TREESATAI_TRAIN_DATA_SCREEN_20261208.md)
 and [manifest](manifests/pretrained_reuse/treesatai-train-data-screen-20261208.json).
 
