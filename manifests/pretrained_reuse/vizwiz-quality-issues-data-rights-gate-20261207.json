@@ -17,7 +17,7 @@
     "votes_per_image": 5,
     "official_page_license_statement": "not found",
     "data_license_status": "UNKNOWN",
-    "test_labels_publicly_released": false
+    "test_label_visibility": "AMBIGUOUS_FROM_OFFICIAL_PAGE; NOT_ACCESSED"
   },
   "code_license": {
     "license": "MIT",
@@ -32,6 +32,7 @@
   "data_access": {
     "quality_annotations_downloaded": false,
     "quality_annotations_joined": false,
+    "quality_issues_test_label_file_opened": false,
     "vqa_publisher_validation_or_test_labels_accessed": false,
     "quality_issues_validation_or_test_labels_accessed": false,
     "images_or_sealed_audit_accessed": false,

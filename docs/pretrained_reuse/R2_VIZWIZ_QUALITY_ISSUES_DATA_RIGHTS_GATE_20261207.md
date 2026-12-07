@@ -14,7 +14,10 @@ establish permission for the separate quality-annotation layer.
   describes 39,181 images, 23,431 training / 7,750 validation / 8,000 test
   images, five crowd votes per image, quality-flaw categories, and
   recognizability labels. It says quality annotations are public for train and
-  validation and hidden for test. The page has no license statement.
+  validation and hidden for test, but also lists an evaluation CSV named
+  `VizWiz_quality_issues_train_val_test.csv`. Test-label visibility is therefore
+  ambiguous from the page alone. The page has no license statement. No CSV was
+  opened to resolve the ambiguity.
 - The pinned source code repository is
   `chiutaiyin/VizWiz-QualityIssues@736265e64805685d8595bc43c01364e8e51efae2`.
   Its [README](https://github.com/chiutaiyin/VizWiz-QualityIssues/blob/736265e64805685d8595bc43c01364e8e51efae2/README.md)
@@ -43,7 +46,8 @@ The repository's existing train-only pixel-statistic report is a proxy, not a
 human quality label. No annotations from the quality-issues dataset were
 downloaded or joined for this gate. No validation/test quality labels, VQA
 publisher validation/test labels, images, model, GPU, or sealed-audit material
-were accessed.
+were accessed. The status of any publicly downloadable quality-issues test
+annotations is `UNKNOWN`; do not fetch or inspect them.
 
 ## Next admissible action
 

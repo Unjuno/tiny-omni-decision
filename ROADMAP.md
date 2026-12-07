@@ -2,10 +2,12 @@
 describes five crowd votes per image and publishes train/validation quality
 annotations, but states no license for that separate annotation layer. The
 pinned repository's MIT license is for software; the separate VizWiz-VQA CC
-BY 4.0 notice does not explicitly extend to QualityIssues. Do not download,
-join, or fit those labels until their terms are established. No quality
-annotation, validation/test label, image, model, GPU, or sealed-audit data was
-accessed. See the [rights gate](docs/pretrained_reuse/R2_VIZWIZ_QUALITY_ISSUES_DATA_RIGHTS_GATE_20261207.md)
+BY 4.0 notice does not explicitly extend to QualityIssues. The page also
+contradicts itself on test-label visibility: it says test labels are hidden but
+lists a train/val/test CSV. Do not download, join, or fit these labels, and do
+not inspect any test-label file, until the data rights and split visibility are
+established. No quality annotation, validation/test label, image, model, GPU,
+or sealed-audit data was accessed. See the [rights gate](docs/pretrained_reuse/R2_VIZWIZ_QUALITY_ISSUES_DATA_RIGHTS_GATE_20261207.md)
 and [manifest](manifests/pretrained_reuse/vizwiz-quality-issues-data-rights-gate-20261207.json).
 
 **2026-12-07 R2 BBBD source/task screen:** Zenodo v1.2 and the official recording inventory identify 178 people across five distinct experiments, with only 27–48 participants per task and 1,457 recording rows. Released physiology/questionnaire files are CC BY 4.0, but stimulus videos are external YouTube assets absent from the archive, their individual rights are unresolved, and no audio or participant-video stream is released. Conditions, modalities, and quiz protocols differ by experiment; pooling them would misstate support. No single task reaches the provisional 200-group floor, no participant labels/signals or media were opened, and no payload was downloaded. Keep review-only for video/sensor decisions; see the [screen](docs/pretrained_reuse/R2_BBBD_SOURCE_TASK_SCREEN_20261207.md) and [manifest](manifests/pretrained_reuse/bbbd-source-task-screen-20261207.json).
