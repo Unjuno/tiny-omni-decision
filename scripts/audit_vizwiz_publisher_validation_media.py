@@ -52,7 +52,7 @@ def audit_validation_media(
     receipt_path: Path,
     validation_json_path: Path,
     train_identities_path: Path,
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     if (
         receipt.get("source_url") != VAL_IMAGE_URL
@@ -86,7 +86,7 @@ def audit_validation_media(
         validation_identity["image_id_to_sha256"],
         train_identity["image_id_to_sha256"],
     )
-    return {
+    summary = {
         "source_url": VAL_IMAGE_URL,
         "archive_bytes": receipt["bytes"],
         "archive_etag": receipt["etag"],
@@ -98,6 +98,10 @@ def audit_validation_media(
         ],
         **result,
     }
+    validation_identity["publisher_validation_json_sha256"] = (
+        PINNED_VALIDATION_JSON_SHA256
+    )
+    return summary, validation_identity
 
 
 def main() -> None:
@@ -107,10 +111,11 @@ def main() -> None:
     parser.add_argument("--publisher-val-json", type=Path, required=True)
     parser.add_argument("--train-identities-json", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--identities-output", type=Path, required=True)
     args = parser.parse_args()
-    if args.output.exists():
-        raise FileExistsError(f"refusing to overwrite media audit: {args.output}")
-    result = audit_validation_media(
+    if args.output.exists() or args.identities_output.exists():
+        raise FileExistsError("refusing to overwrite media-audit outputs")
+    summary, identities = audit_validation_media(
         archive_path=args.archive,
         receipt_path=args.receipt,
         validation_json_path=args.publisher_val_json,
@@ -118,7 +123,11 @@ def main() -> None:
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
-        json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    args.identities_output.parent.mkdir(parents=True, exist_ok=True)
+    args.identities_output.write_text(
+        json.dumps(identities, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
 
 
