@@ -50,6 +50,30 @@ step 32,768. These counts must not be conflated: the available receipt does
 not provide a separate unique-ID count at the selected step. Do not infer it
 from the run-wide total.
 
+A separate, already-completed 32,768-update 2x2 coverage/preprocessing study
+used the same 24,346 validation IDs (SHA-256
+`db7d0f1d09319a48a7725ed36ccb515cdcc85a409f019400cf0062be38768f30`), seed,
+initial readout, optimizer schedule and selector. The fresh-coverage arm's
+21 configured input pins were rehashed in this audit; its run receipt and
+sampling-plan hashes match the frozen config. Comparing fresh coverage with
+the matched full-extent repeat arm:
+
+| Arm | Unique questions / repeated presentations | Unique media assets | Best step | Macro Accuracy | Macro NLL | Macro Brier | Macro ECE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full-extent, repeat pool | 6,656 / 255,488 | 3,114 | 12,288 | 38.76% | 1.6735 | 0.7174 | 0.1354 |
+| Full-extent, fresh pool | 12,800 / 249,344 | 5,385 | 8,192 | 36.38% | 1.6591 | 0.7215 | 0.1322 |
+
+The fresh pool nearly doubled unique questions (+6,144; 6.62% to 12.73% of
+nominal train rows) and increased unique assets by 2,271, but selected Accuracy
+fell 2.38 percentage points. NLL improved by 0.0144 and ECE by 0.0031, while
+Brier worsened by 0.0041. This is mixed evidence, not a clean accuracy gain
+from more unique data and not a capacity limit. Both runs select on the same
+exposed validation; selected-step unique consumption is not separately
+available. The fresh arm receipt is `c93da50addd7e92760cfe1878b126c2fcf8953612d8afd2d106d86d9cec779bf`,
+its config is `7a6a026d82a121187ef3f252846c7c1b4101f141ca2790e880147b78445a2cae`,
+and its sampling plan is
+`ce0acd5067d22cc844f8fd16beb67a22bbb4213e9956f3a8158dc888543dba8b`.
+
 On the same exposed validation, the selected attention readout had 30.71%
 macro accuracy / 1.6865 macro NLL at step 1,792; LSTM had 30.19% / 1.6967 at
 step 1,536. The 32,768-update attention run selected step 8,192 at 37.42% /
@@ -73,11 +97,13 @@ or ensembles.
 
 ## Decision and next gate
 
-The immediate bottleneck is **verified unique task/source coverage and label
-support**, not evidence that the shared latent needs another output branch.
-This audit does not prove that data is the only bottleneck. It also found no
-fresh, source-held-out task where audio and video are paired on the same
-Decision. The next fit gate remains closed until all of the following are
+The immediate bottleneck is **task/source/label validity and independent group
+support**, not raw row count alone. The fresh-pool result shows higher unique
+coverage by itself did not improve Accuracy; data quality, label support,
+sampling mixture and task validity still need to be separated. This does not
+prove data is the only bottleneck. No fresh, source-held-out task where audio
+and video are paired on the same Decision is admitted. The next fit gate remains
+closed until all of the following are
 available: a newly admitted paired task with rights and source identities
 resolved; independent groups and positive support for every selected label;
 materially higher unique question/media consumption without hidden repetition;

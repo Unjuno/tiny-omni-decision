@@ -26,6 +26,26 @@
     "repeated_presentations": 255488,
     "unique_media_assets": 3114
   },
+  "fresh_coverage_run": {
+    "source_commit": "cb68d786e15d94152960e20db7081de11b94fa24",
+    "config_sha256": "7a6a026d82a121187ef3f252846c7c1b4101f141ca2790e880147b78445a2cae",
+    "tracked_config_sha256": "7758008edcfcedee819a6ed15b1f546f865568b2bfb56cc57a42ac2202138cb5",
+    "result_sha256": "c93da50addd7e92760cfe1878b126c2fcf8953612d8afd2d106d86d9cec779bf",
+    "sampling_sha256": "ce0acd5067d22cc844f8fd16beb67a22bbb4213e9956f3a8158dc888543dba8b",
+    "validation_ids_sha256": "db7d0f1d09319a48a7725ed36ccb515cdcc85a409f019400cf0062be38768f30",
+    "updates": 32768,
+    "selected_step": 8192,
+    "presented_examples": 262144,
+    "unique_questions": 12800,
+    "repeated_presentations": 249344,
+    "unique_media_assets": 5385,
+    "macro_accuracy": 0.36380113494011956,
+    "macro_nll": 1.6590777315039529,
+    "macro_brier": 0.7215155250019697,
+    "macro_ece": 0.1322430629966344,
+    "sealed_audit_loaded": false,
+    "quality_result_is_selection_exposed": true
+  },
   "remaining_gates": [
     "fresh source-held-out task where audio and video are paired on the same decision",
     "independent validation groups and verified positive support for every selected label",

@@ -1,0 +1,53 @@
+{
+  "id": "jcre3-source-task-screen-20261207",
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": "https://github.com/riken-grp/J-CRe3/tree/ca6f5e86a4939f60158ea2999ffab6bea6924527",
+  "source_revision": "ca6f5e86a4939f60158ea2999ffab6bea6924527",
+  "task_fit": "Japanese dialogue audio plus egocentric video with phrase-to-object annotations; candidate multi-choice referent Decision is only a proposal",
+  "license_evidence": {
+    "dataset_readme": "CC BY-SA 4.0",
+    "paper_header": "CC BY-NC 4.0",
+    "scope_resolution": "UNKNOWN",
+    "product_reuse_admitted": false
+  },
+  "split_counts": {
+    "train_dialogues": 75,
+    "validation_dialogues": 9,
+    "test_dialogues": 9,
+    "train_direct_references": 1383,
+    "validation_direct_references": 92,
+    "train_validation_scenario_id_overlap": 0,
+    "train_date_prefix_count": 8,
+    "validation_date_prefix_count": 5,
+    "validation_recording_date_prefixes_seen_in_train": 5,
+    "source_metadata": [
+      {
+        "path": "id/train.id",
+        "git_blob_sha1": "ade44f3c10db9c71cbc3b9b47d041d6d79946a9a"
+      },
+      {
+        "path": "id/valid.id",
+        "git_blob_sha1": "5e50f49f35125f6c1b2c64de7d8504ddc29e28a5"
+      }
+    ]
+  },
+  "group_integrity": {
+    "actor_count": 5,
+    "stable_actor_ids_released": false,
+    "one_lab": true,
+    "each_actor_pair_recorded_on_different_day_per_maintainer": true,
+    "actor_disjoint_split_verified": false,
+    "official_validation_independent": false
+  },
+  "temporal_integrity": {
+    "timestamps_use_video_clock": true,
+    "dropped_frame_av_misalignment_possible": true,
+    "post_request_robot_gaze_or_grasp_can_reveal_target": true
+  },
+  "archive_size_bytes": null,
+  "test_labels_accessed": false,
+  "test_split_metadata_opened": false,
+  "media_downloaded": false,
+  "data_admitted": false,
+  "next_gate": "train-only recording-day/actor-pair audit, license scope resolution, pre-response option design and AV alignment audit; stop if a defensible independent split is impossible"
+}
