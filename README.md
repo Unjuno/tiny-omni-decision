@@ -4,8 +4,10 @@
 frozen STARSS23 training recordings and supplies 123 sound-producing-person
 tracks. It is a conditional lead for narrow audio-visual source localization,
 not a general multimodal quality result; masks cannot define negative
-distractors. An exploratory whole-development-JSON parse exposed non-allowlisted
-annotations in memory, which are excluded from all future blind evaluation.
+distractors. All 9,122 class-track frames matched the audio source ID, class,
+and 100 ms timestamp exactly. An exploratory whole-development-JSON parse
+exposed non-allowlisted annotations in memory, which are excluded from future
+blind evaluation.
 [Counts, provenance, and limits](docs/pretrained_reuse/R1_AVPS360_TRAIN_DATA_PREFLIGHT_20261208.md).
 
 **2026-10-25 CoGenT-B one-time audit:** A frozen image+question decision

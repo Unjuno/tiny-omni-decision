@@ -3,9 +3,9 @@
 ## Decision
 
 **Conditional data candidate for a narrow audio-visual source-to-region
-Decision task. Not admitted as a general Omni quality benchmark and not yet
-used for model fitting.** This preflight validates label coverage and basic
-alignment only. It does not measure model quality.
+Decision task. The train-only audio/video annotation alignment gate passes;
+general quality and independent validation gates remain open.** It is not a
+general Omni quality benchmark and has not been used for model fitting.
 
 ## Pinned source and scope
 
@@ -70,6 +70,25 @@ The single-source counts are candidate support counts, not independent
 examples: adjacent frames from a recording are correlated. Any future split
 must group by recording/room and must not randomly split frames or tracks.
 
+## Audio/video annotation identity and timing join
+
+On the same exact 49-recording TRAIN allowlist, each active AVPS sound-class
+track-frame was joined to the original STARSS23 annotation using all three
+keys: recording-local `source_idx`, class ID, and exact 100 ms tick parsed from
+the AVPS frame filename. **All 9,122 class-track-frame labels matched exactly
+(100%); there were zero unmatched labels and zero source-index-0 person tracks.**
+No one-second rounding or tolerance was applied. There are 9,050 distinct
+track-frame positions with at least one class; the 9,122 count includes
+multi-class track-frames. The archive was hash-checked, and the script opened
+only the 49 manifest-listed `dev-train` CSV members. This establishes
+annotation identity/timing consistency, not that both modalities are needed
+for prediction, not model accuracy, and not generalization to new rooms.
+
+Alignment script SHA-256:
+`e55fc9d8e81898983cbe5eab68f5f2f8c755ace5dbec3b0acce37d9a16446f65`.
+Machine result SHA-256:
+`2e6274b02664fa9969d2e2dbf57d2f021330ade1bcde94c3ad86ae81e7d57fc8`.
+
 ## Data quality and task boundary
 
 - The source labels a visible person only when that person is producing a
@@ -101,7 +120,8 @@ The machine result (SHA-256
 `9eb2fa449134e1e712993b76b9a837a809411907760afff7ee863a7ac70be7dc`)
 is stored outside Git at:
 
-`C:/CodexArtifacts/pretrained-reuse-r2/avps-360-train-only-preflight-attempt-01/train-only-result.json`
+`C:/CodexArtifacts/pretrained-reuse-r2/avps-360-train-only-preflight-attempt-01/`
+(`train-only-result.json` and `alignment-result.json`)
 
 The raw 66.6 MB annotation file and all media remain outside Git. No model was
 loaded, no training/evaluation was run, and no GPU, cloud compute, or sealed

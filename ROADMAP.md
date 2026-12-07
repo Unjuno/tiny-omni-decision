@@ -1,9 +1,12 @@
 **2026-12-08 R1 AVPS-360 train-only annotation preflight:** The pinned
 Zenodo v2.0 MIT annotation file matches all 49 frozen STARSS23 TRAIN recordings
 and adds 123 sound-producing-person tracks, 9,050 active track-frames, and
-9,035 visible masks. It is a conditional candidate for a narrow audio-visual
-source-to-region Decision task; mask absence is not a negative, mask-derived
-distractors are prohibited, and class support is highly imbalanced. The
+9,035 visible masks. All 9,122 per-class track-frames match the STARSS23
+training annotations exactly on recording-local source ID, class, and 100 ms
+timestamp. It is a conditional candidate for a narrow audio-visual
+source-to-region Decision task; this does not prove both-input necessity or
+model quality. Mask absence is not a negative, mask-derived distractors are
+prohibited, and class support is highly imbalanced. The
 annotation file was downloaded to the external artifact store, not Git. During
 initial schema exploration the full development JSON was parsed in memory;
 non-allowlisted labels were not aggregated or used for fitting/selection and
