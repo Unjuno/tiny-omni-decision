@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-query-action-coverage-audit-20261208",
+  "status": "PASS_ROBOCASA365_QUERY_ACTION_SOURCE_RECONCILIATION",
+  "source_commit": "a8b1e3b5af2a2c261bf61064c96dbd2acd658d3d",
+  "reproduction": {
+    "script": "scripts/pretrained_reuse/audit_robocasa365_query_action_coverage.py",
+    "script_sha256": "ca5508dccc5c4ab8dc103d69805afb4847ce4381af150b7879145a8313fcd807",
+    "external_output": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-query-action-coverage-audit-20261208-attempt-01/audit.json",
+    "external_output_sha256": "0ea9855ff5de9b91886b6e045a18c6f9757dc5baa5291dd406ba9d546a28e799"
+  },
+  "inputs": {
+    "feature_archive_sha256": "394d03063e984f09ac20fc1d7b84a4e9df4fe1e5ce8947c7da2443251707b966",
+    "feature_metadata_sha256": "623b245df498ace0e865a0aaeee7b685476a493428fd53e633db84a6145069cd",
+    "archive_receipt_sha256": "46ecba65c3e90d4b3d490e4f10e50d22ebefb135ff5b1d15513c9de14e17e3cc",
+    "modality_json_sha256_all_five_tasks": "59589093ca5f946ed06328319cb43d0609492dbd6c583b1c2617803ae3e473fb"
+  },
+  "scope": {
+    "selected_episodes_reconciled": 277,
+    "train_episodes": 225,
+    "validation_episodes": 52,
+    "videos_decoded": false,
+    "models_fit": false,
+    "sealed_or_target_split_read": false,
+    "query_target_index": "query_frame + 20",
+    "query_target_source_values_verified_exact": true
+  },
+  "action_schema": {
+    "0:4": "base_motion",
+    "4:5": "control_mode (categorical)",
+    "5:8": "end_effector_position",
+    "8:11": "end_effector_rotation",
+    "11:12": "gripper_close"
+  },
+  "findings": {
+    "GetToastedBread": {
+      "train_full_frame_base_motion_active_fraction": 0.17,
+      "validation_full_frame_base_motion_active_fraction": 0.173,
+      "sampled_query_base_motion_active_fraction_train_and_validation": 0.0,
+      "full_frames_contain_both_control_modes": true,
+      "sampled_query_control_mode": "-1 only",
+      "sampled_query_rows_fraction_of_frames_train": 0.0019,
+      "sampled_query_rows_fraction_of_frames_validation": 0.0018
+    },
+    "PortionOnSize": {
+      "train_full_frame_gripper_close_positive_fraction": 0.5983,
+      "validation_full_frame_gripper_close_positive_fraction": 0.5982,
+      "sampled_validation_query_gripper_close_positive_count": 0,
+      "sampled_validation_query_count": 27
+    }
+  },
+  "interpretation": "The existing three uniform queries per episode miss some action components/events present in the same selected source trajectories. This limits this probe's action-coverage interpretation; it is not evidence that those source behaviors or labels are absent. A new TRAIN-designed sampling protocol and separately frozen grouped validation are required before another fit."
+}

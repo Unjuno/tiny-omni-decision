@@ -21,8 +21,14 @@ similar query windows per episode (pooled adjacent action cosine median 0.806),
 24.4% duplicate rounded action vectors in GetToastedBread TRAIN, and several
 task/action coordinates with zero variance. This raises the effective-sample
 size and task-label contract as explicit data gates; it does not establish
-that source labels are wrong. See the [action-label support audit](docs/pretrained_reuse/R2_ROBOCASA365_PATHA_ACTION_PROBE_20261208.md#data-quality-and-limits)
-and [receipt](manifests/pretrained_reuse/robocasa365-action-label-support-audit-20261208.json).
+that source labels are wrong. Exact comparison against all frames in the same
+277 selected episodes further found that the three uniform queries miss
+GetToastedBread base-motion and control-mode events present in the source
+streams, and miss all sampled PortionOnSize validation gripper-close events.
+This is a query-coverage limitation, so the recorded readout scores should not
+be interpreted as full-trajectory action coverage. See the [data analysis](docs/pretrained_reuse/R2_ROBOCASA365_PATHA_ACTION_PROBE_20261208.md#data-quality-and-limits),
+[label-support receipt](manifests/pretrained_reuse/robocasa365-action-label-support-audit-20261208.json),
+and [source-frame reconciliation](manifests/pretrained_reuse/robocasa365-query-action-coverage-audit-20261208.json).
 
 **2026-12-08 R2 RoboCasa365 five-task scene split:** Aggregating pinned audits
 for four screened pretraining tasks plus the unfit GetToastedBread TRAIN

@@ -179,6 +179,43 @@ count independent episodes/groups and distinct target behaviors, and validate
 targets against task success or expert review before treating this as a
 Decision-quality dataset.
 
+The publisher `modality.json` resolves those coordinate ranges: action[0:4] is
+`base_motion`, action[4] is the categorical `control_mode`, action[5:8] is
+end-effector position, action[8:11] is end-effector rotation, and action[11]
+is `gripper_close`. All five locally pinned task archives carry the same
+`modality.json` SHA-256
+`59589093ca5f946ed06328319cb43d0609492dbd6c583b1c2617803ae3e473fb`.
+Thus the current 12D Smooth-L1/regression head and normalized MAE mix
+continuous motion with an encoded categorical control mode. A future action
+benchmark should score those targets with type-appropriate losses/metrics,
+rather than treating every coordinate as a continuous scalar.
+
+More importantly, an exact archive-to-cache reconciliation compared the three
+sampled `q+20` targets with every action frame in the same 277 selected
+episodes (no videos decoded). Each query target represents only about
+0.18–0.74% of selected episode frames, depending on task/split. For
+GetToastedBread, full-frame base motion is active on 17.0% of TRAIN rows and
+17.3% of validation rows, but **none** of the sampled query targets has active
+base motion; the full streams contain both control-mode values, while all
+sampled query targets have mode `-1`. For PortionOnSize, gripper-close takes
+both values on 59.8% of TRAIN full frames and 60.0% of validation full frames,
+but the sampled validation target is `-1` in all 27 queries. This directly
+shows that the sparse uniform query policy can miss meaningful action modes
+and events. It is a sampling/coverage limitation of this probe, not evidence
+that the publisher omitted those behaviors. Therefore, its score is not a
+reliable measure of full-trajectory action coverage, especially for those
+events. Do not fix this by reusing the exposed validation for tuning: design a
+new frame/segment sampling protocol on training data, then freeze a new
+group-disjoint validation cohort before another fit.
+
+The source-frame reconciliation script and report are
+[`audit_robocasa365_query_action_coverage.py`](../../scripts/pretrained_reuse/audit_robocasa365_query_action_coverage.py)
+and [`robocasa365-query-action-coverage-audit-20261208.json`](../../manifests/pretrained_reuse/robocasa365-query-action-coverage-audit-20261208.json).
+It verifies all five archive hashes, action schema hashes, selected group and
+episode IDs, and exact equality between cached targets and the source Parquet
+frame at `q+20`. It processed 277 episodes, 225 train and 52 validation, and
+did not fit a model or read sealed/target data.
+
 The audit is reproducible with
 [`audit_robocasa365_action_label_support.py`](../../scripts/pretrained_reuse/audit_robocasa365_action_label_support.py);
 its machine-readable receipt is
