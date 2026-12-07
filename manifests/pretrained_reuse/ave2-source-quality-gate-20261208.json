@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-08",
+  "status": "PROMISING_DIAGNOSTIC_NOT_ADMITTED",
+  "scope": "Pinned public metadata-only source and data-quality screen; no dataset access request, payload download, fitting, or evaluation.",
+  "source": {
+    "repository": "ali-vosoughi/ave-2",
+    "revision": "d88d7d988de62c6d2f0d6a213a703641207b2a58",
+    "card_path": "README.md",
+    "card_blob": "dd9c7a4565dc5ebe45e51b2041a87485dc4160e4",
+    "access": "manual_gate_individually_reviewed",
+    "annotation_license": "CC-BY-4.0",
+    "media_rights": "separate_per_asset_terms_required"
+  },
+  "counts": {
+    "train_clips": 554564,
+    "train_youtube_ids": 187816,
+    "eval_clips": 15574,
+    "eval_youtube_ids": 5266,
+    "train_eval_youtube_id_overlap": 0,
+    "card_declared_train_eval_bytes": 2026464780,
+    "current_hub_train_eval_json_shard_bytes": 2143081685,
+    "metadata_size_discrepancy_bytes": 116616905,
+    "eval_file_bytes": 59352747,
+    "repository_tree_bytes": 240474327485,
+    "media_parts": 5,
+    "media_part_total_bytes": 238328167547
+  },
+  "label_quality": {
+    "dimensions": [
+      "temporal_alignment",
+      "spatial_coherence",
+      "contextual_relevance",
+      "physical_causality",
+      "sound_source_visibility"
+    ],
+    "score_scale": "0-10",
+    "primary_annotations": "machine_generated",
+    "generators": ["LTU-AS", "LLaVA-Next", "Mistral"],
+    "human_review": "stratified_blinded_three_rater_pilot; larger_scale_validation_incomplete"
+  },
+  "local_storage_at_audit": {
+    "C_free_gib": 1.63,
+    "D_free_gib": 38.11,
+    "preserved_C_reserve_gib": 2.0,
+    "payload_downloaded": false
+  },
+  "decision": {
+    "training_admitted": false,
+    "evaluation_admitted": false,
+    "metadata_access_requested": false,
+    "personal_information_submitted": false,
+    "conditions": [
+      "explicit user approval of gated terms and granted access",
+      "human-audit protocol and target reliability review",
+      "source-group and duplicate audit",
+      "per-asset media rights and encoder pretraining overlap review",
+      "fixed supplied-option Decision contract and untouched independent audit"
+    ]
+  },
+  "primary_sources": [
+    "https://huggingface.co/datasets/ali-vosoughi/ave-2/blob/d88d7d988de62c6d2f0d6a213a703641207b2a58/README.md",
+    "https://avva-curation.github.io/AVVA-curation/",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ]
+}
