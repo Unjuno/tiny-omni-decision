@@ -5,7 +5,9 @@ paper describes a random clip split and does not establish uploader-disjoint
 groups; the record's CC BY 4.0 declaration does not by itself resolve rights
 for each underlying VidOR/Flickr video. No media was acquired and no model was
 fit. Keep it outside fitting pending per-asset rights, source-group joins, and
-a multi-positive task contract. See the [screen](docs/pretrained_reuse/R2_AVCAPS_SOURCE_TASK_SCREEN_20261207.md)
+a multi-positive task contract. The official YFCC route requires a Webscope
+agreement and lists a roughly 15 GB metadata archive; bounded public query
+export was not verified. See the [screen](docs/pretrained_reuse/R2_AVCAPS_SOURCE_TASK_SCREEN_20261207.md)
 and [TRAIN-only manifest](manifests/pretrained_reuse/avcaps-train-label-source-screen-20261207.json).
 
 **2026-12-07 R2 Open Images data-first screen:** TRAIN-only metadata exposes

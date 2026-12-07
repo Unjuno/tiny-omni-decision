@@ -24,7 +24,18 @@
     "dataset_record_declares": "CC-BY-4.0",
     "paper_describes_source_videos_as": "Creative Commons licensed VidOR/Flickr clips",
     "underlying_asset_license_by_id_verified": false,
-    "status": "unresolved_for_media_use"
+    "status": "unresolved_for_media_use",
+    "official_yfcc_metadata_route": {
+      "source_url": "https://multimediacommons.wordpress.com/yfcc100m-core-dataset/",
+      "archive_size_compressed_approx_gb": 15,
+      "webscope_access_status_as_checked": "page_states_access_is_not_currently_offered",
+      "license_agreement_required": true,
+      "archive_downloaded": false,
+      "agreement_accepted": false,
+      "public_browser_page": "https://multimediacommons.wordpress.com/yfcc100m-browser/",
+      "metadata_query_export_verified": false,
+      "notes": "The advertised www.yfcc100m.org route resolved to a domain-for-sale page; alternate search.mmcommons.org metadata-only HTTP request timed out. These observations do not prove permanent unavailability."
+    }
   },
   "scope": {
     "caption_split_opened": "train_only",
@@ -74,7 +85,7 @@
     "unique_underlying_source_assets_verified": false
   },
   "unresolved_gates": [
-    "Map each TRAIN video ID to YFCC/Flickr source metadata and its exact license variant before media use.",
+    "Obtain an authorized, bounded YFCC metadata query/export and map each TRAIN video ID to uploader/source and exact license before media use; do not accept Webscope terms on the user's behalf.",
     "Recover uploader/source identities and create an independent group split; the published split is random by clip.",
     "Define multi-positive targets because multiple captions can be valid for one clip.",
     "Audit caption truth and modality specificity, especially generated targets and visual bias in joint captions.",
