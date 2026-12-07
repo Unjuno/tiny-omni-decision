@@ -28,6 +28,7 @@ EXPECTED_EXAMPLES_SHA256 = (
 CLASS_IDS = sorted(CLASS_NAMES)
 CLASS_TO_SLOT = {class_id: slot for slot, class_id in enumerate(CLASS_IDS)}
 ARMS = ("audio_only", "video_only", "audio_video")
+FUSION_CONTROLS = ("audio_video_audio_shuffled", "audio_video_video_shuffled")
 EPOCHS = 100
 LEARNING_RATE = 0.01
 WEIGHT_DECAY = 1e-4
@@ -48,6 +49,16 @@ def _predict(arm: str, audio: np.ndarray, video: np.ndarray, slots: np.ndarray,
     if arm in {"video_only", "audio_video"}:
         logits += np.einsum("nsd,nd->ns", video, parameters["video"][slots], optimize=True)
     return _softmax(logits)
+
+
+def _within_class_permutation(class_ids: np.ndarray, seed: int) -> np.ndarray:
+    """Shuffle rows without changing the source-class/query distribution."""
+    rng = np.random.default_rng(seed)
+    permutation = np.arange(len(class_ids))
+    for class_id in np.unique(class_ids):
+        indices = np.flatnonzero(class_ids == class_id)
+        permutation[indices] = rng.permutation(indices)
+    return permutation
 
 
 def _metrics(probabilities: np.ndarray, targets: np.ndarray, class_ids: np.ndarray) -> dict:
@@ -174,29 +185,69 @@ def _group_bootstrap(predictions: dict[str, dict[str, tuple]], rooms: list[str])
     contrasts = {
         "audio_video_minus_audio_only": ("audio_video", "audio_only"),
         "audio_video_minus_video_only": ("audio_video", "video_only"),
+        "audio_video_minus_audio_shuffled": (
+            "audio_video", "audio_video_audio_shuffled"
+        ),
+        "audio_video_minus_video_shuffled": (
+            "audio_video", "audio_video_video_shuffled"),
     }
     result = {"groups": rooms, "replicates": BOOTSTRAP_REPLICATES, "contrasts": {}}
     for name, (left, right) in contrasts.items():
         deltas = []
+        point_left = []
+        point_right = []
+        for arm, output in ((left, point_left), (right, point_right)):
+            all_probs = np.concatenate([predictions[arm][room][0] for room in rooms])
+            all_targets = np.concatenate([predictions[arm][room][1] for room in rooms])
+            output.extend(_bootstrap_metric_sums(all_probs, all_targets).tolist())
+        point_delta = np.asarray(point_left) - np.asarray(point_right)
+        point_count = point_left[-1]
+        point_delta = point_delta[:4] / point_count
         for _ in range(BOOTSTRAP_REPLICATES):
             sampled = rng.choice(rooms, size=len(rooms), replace=True)
-            left_values = []
-            right_values = []
+            left_values = np.zeros(5, dtype=np.float64)
+            right_values = np.zeros(5, dtype=np.float64)
             for room in sampled:
                 lprob, targets = predictions[left][room]
                 rprob, _ = predictions[right][room]
-                idx = np.arange(len(targets))
-                left_values.extend(targets[idx, lprob.argmax(axis=1)])
-                right_values.extend(targets[idx, rprob.argmax(axis=1)])
-            deltas.append(float(np.mean(left_values) - np.mean(right_values)))
+                left_values += _bootstrap_metric_sums(lprob, targets)
+                right_values += _bootstrap_metric_sums(rprob, targets)
+            deltas.append(left_values[:4] / left_values[-1] - right_values[:4] / right_values[-1])
+        intervals = np.percentile(np.asarray(deltas), [2.5, 97.5], axis=0)
         result["contrasts"][name] = {
-            "mean_delta_expected_sector_occupancy": float(np.mean(deltas)),
-            "percentile_95_interval": [float(x) for x in np.percentile(deltas, [2.5, 97.5])],
+            "point_delta": {
+                metric: float(value)
+                for metric, value in zip(
+                    ("expected_sector_occupancy", "nll_soft_target", "brier_soft_target",
+                     "top1_mode_accuracy"),
+                    point_delta,
+                    strict=True,
+                )
+            },
+            "percentile_95_intervals": {
+                metric: [float(intervals[0, index]), float(intervals[1, index])]
+                for index, metric in enumerate(
+                    ("expected_sector_occupancy", "nll_soft_target", "brier_soft_target",
+                     "top1_mode_accuracy")
+                )
+            },
             "interpretation_limit": (
                 "Six room clusters only; developmental diagnostic, not a blind audit."
             ),
         }
     return result
+
+
+def _bootstrap_metric_sums(probabilities: np.ndarray, targets: np.ndarray) -> np.ndarray:
+    rows = np.arange(len(targets))
+    predicted = probabilities.argmax(axis=1)
+    return np.asarray([
+        targets[rows, predicted].sum(),
+        -np.sum(targets * np.log(np.clip(probabilities, 1e-12, 1.0))),
+        np.square(probabilities - targets).sum(),
+        np.count_nonzero(predicted == targets.argmax(axis=1)),
+        len(targets),
+    ], dtype=np.float64)
 
 
 def run_evaluation(corpus_dir: Path, output_dir: Path) -> dict:
@@ -248,12 +299,13 @@ def run_evaluation(corpus_dir: Path, output_dir: Path) -> dict:
     room_index = {room: np.asarray([i for i, ex in enumerate(examples) if ex["room"] == room])
                   for room in rooms}
     oof_predictions = {arm: {} for arm in ARMS}
+    oof_control_predictions = {control: {} for control in FUSION_CONTROLS}
     fold_records = []
     history_records = []
     parameter_counts = {}
     start_time = time.perf_counter()
 
-    for heldout_room in rooms:
+    for fold_index, heldout_room in enumerate(rooms):
         test_indices = room_index[heldout_room]
         train_indices = np.concatenate([room_index[room] for room in rooms if room != heldout_room])
         if set(examples[i]["recording"] for i in train_indices) & set(
@@ -295,17 +347,46 @@ def run_evaluation(corpus_dir: Path, output_dir: Path) -> dict:
                 "heldout_room_metrics": test_metrics,
             }
             oof_predictions[arm][heldout_room] = (test_predictions, targets[test_indices])
+            if arm == "audio_video":
+                local_classes = class_ids[test_indices]
+                audio_permutation = _within_class_permutation(
+                    local_classes, seed=17000 + fold_index
+                )
+                video_permutation = _within_class_permutation(
+                    local_classes, seed=18000 + fold_index
+                )
+                audio_shuffled = _predict(
+                    "audio_video", a_test[audio_permutation], v_test,
+                    slots[test_indices], params,
+                )
+                video_shuffled = _predict(
+                    "audio_video", a_test, v_test[video_permutation],
+                    slots[test_indices], params,
+                )
+                for control, probabilities in (
+                    ("audio_video_audio_shuffled", audio_shuffled),
+                    ("audio_video_video_shuffled", video_shuffled),
+                ):
+                    fold.setdefault("controls", {})[control] = _metrics(
+                        probabilities, targets[test_indices], local_classes
+                    )
+                    oof_control_predictions[control][heldout_room] = (
+                        probabilities, targets[test_indices]
+                    )
             history_records.append({"heldout_room": heldout_room, "arm": arm, "history": history})
             parameter_counts[arm] = sum(int(value.size) for value in params.values())
         fold_records.append(fold)
 
     oof_metrics = {}
     prediction_rows = []
-    for arm in ARMS:
+    for arm in (*ARMS, *FUSION_CONTROLS):
+        source_predictions = (
+            oof_predictions[arm] if arm in ARMS else oof_control_predictions[arm]
+        )
         probs = np.zeros((len(examples), 8), dtype=np.float64)
         for room in rooms:
             indices = room_index[room]
-            probs[indices] = oof_predictions[arm][room][0]
+            probs[indices] = source_predictions[room][0]
         oof_metrics[arm] = _metrics(probs, targets, class_ids)
         for index, example in enumerate(examples):
             prediction_rows.append({
@@ -332,6 +413,16 @@ def run_evaluation(corpus_dir: Path, output_dir: Path) -> dict:
         }
         for arm in ARMS
     }
+    predictions_by_arm_room.update({
+        control: {
+            room: (
+                oof_control_predictions[control][room][0],
+                oof_control_predictions[control][room][1],
+            )
+            for room in rooms
+        }
+        for control in FUSION_CONTROLS
+    })
     bootstrap = _group_bootstrap(predictions_by_arm_room, rooms)
     output_dir.mkdir(parents=True, exist_ok=False)
     predictions_path = output_dir / "oof-predictions.jsonl"
@@ -359,6 +450,9 @@ def run_evaluation(corpus_dir: Path, output_dir: Path) -> dict:
         "split_policy": "leave one of six rooms out; all recordings in a room stay together",
         "folds": fold_records,
         "oof_metrics": oof_metrics,
+        "fusion_control_metrics": {
+            control: oof_metrics[control] for control in FUSION_CONTROLS
+        },
         "paired_room_bootstrap": bootstrap,
         "training": {
             "seed": 17,
@@ -385,6 +479,7 @@ def run_evaluation(corpus_dir: Path, output_dir: Path) -> dict:
             "audio_only": True,
             "video_only": True,
             "audio_video_late_fusion": True,
+            "fusion_audio_video_shuffled_within_class": True,
             "audio_video_shuffle": False,
             "best_checkpoint_selected": False,
             "sealed_audit_loaded": False,

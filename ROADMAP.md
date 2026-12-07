@@ -10,6 +10,16 @@ support general multimodal quality or product promotion. See
 [Path A results](docs/pretrained_reuse/R2_AVPS360_SECTOR_PATH_A_RESULTS_20261208.md)
 and its run manifest.
 
+Same-weight, class-stratified validation shuffling then found no measurable
+paired-audio contribution (expected-occupancy delta −0.0009, six-room 95%
+interval [−0.0183,+0.0161]), while shuffling video reduced expected occupancy
+by 0.0580 (interval [+0.0165,+0.1042]). This task therefore does not meet the
+R2 “both-input-required” gate. EasyCom is a promising multi-target data lead,
+but its CC BY-NC 4.0 terms, identifiable people, 70.8 GB release, and unknown
+cross-session speaker overlap exclude it from product fitting; no payload was
+accessed. See the [EasyCom screen](docs/pretrained_reuse/R2_EASYCOM_SOURCE_TASK_SCREEN_20261208.md)
+and [manifest](manifests/pretrained_reuse/easycom-source-screen-20261208.json).
+
 **2026-12-08 R1 AVPS-360 train-only annotation preflight:** The pinned
 Zenodo v2.0 MIT annotation file matches all 49 frozen STARSS23 TRAIN recordings
 and adds 123 sound-producing-person tracks, 9,050 active track-frames, and

@@ -3,10 +3,16 @@
 **2026-12-08 AVPS-360 frozen-feature Path A probe:** On six room-held-out
 folds over 2,606 source-TRAIN sector Decisions, video-only features were
 stronger than audio-only and late additive fusion; fusion did not improve on
-video alone. Audio/fusion showed large room shift, so prioritize new
-rights-cleared room coverage and better source targets before testing more
-fusion architecture. This is development evidence, not a blind benchmark.
+video alone. Same-weight shuffling found no detectable paired-audio benefit,
+but shuffling video reduced the score. Prioritize new rights-cleared room
+coverage and tasks that require both inputs before testing more fusion
+architecture. This is development evidence, not a blind benchmark.
 [Results and limits](docs/pretrained_reuse/R2_AVPS360_SECTOR_PATH_A_RESULTS_20261208.md).
+
+**2026-12-08 EasyCom data lead:** It supplies aligned audio, video, speech,
+speaker, face and pose targets, but is CC BY-NC 4.0, includes identifiable
+people, and its release is 70.8 GB. It is not admitted for product fitting;
+no payload was accessed. [Source/task screen](docs/pretrained_reuse/R2_EASYCOM_SOURCE_TASK_SCREEN_20261208.md).
 
 **2026-12-08 AVPS-360 data preflight:** The pinned annotation set matches 49
 frozen STARSS23 training recordings and supplies 123 sound-producing-person

@@ -1,0 +1,45 @@
+{
+  "source": "facebookresearch/EasyComDataset",
+  "source_revision": "91b0ff14d7bc495e984879cf8ef271769c195f4e",
+  "source_revision_date": "2023-12-04",
+  "readme_git_blob_sha1": "723e8975ce4b6a12b0381a833bd58ce73984f771",
+  "license_git_blob_sha1": "e395ca3e2cdebf48a6375a3c1022d10caabba7db",
+  "release": "v1.0.0",
+  "release_asset_count": 33,
+  "release_total_bytes": 70804612309,
+  "license": "CC BY-NC 4.0",
+  "recommended_split": {
+    "train_sessions": [1, 2, 3, 5, 6, 7, 8, 9],
+    "validation_sessions": [4, 12],
+    "evaluation_sessions": [10, 11],
+    "speaker_disjointness_across_sessions": "UNKNOWN"
+  },
+  "modalities_and_targets": [
+    "six-channel egocentric microphone audio",
+    "egocentric video",
+    "human annotated speech transcription and voice activity",
+    "target-of-speech participant/group/none labels",
+    "face and head bounding boxes with participant IDs",
+    "tracked participant 6-DOF pose"
+  ],
+  "duration_high_quality_seconds": 19091,
+  "decision": "NOT_ADMITTED_FOR_PRODUCT_FITTING",
+  "reasons": [
+    "CC BY-NC 4.0 is incompatible with product-directed model development",
+    "media includes identifiable conversation, faces, transcripts, and pose",
+    "privacy/publicity rights are not established by the inspected README/license",
+    "70.8 GB compressed release is not justified for a currently inadmissible source",
+    "speaker disjointness across official session splits is not established"
+  ],
+  "accessed": {
+    "readme": true,
+    "license": true,
+    "git_metadata": true,
+    "release_metadata": true,
+    "dataset_payload": false,
+    "audio_video_or_personal_media": false,
+    "model_or_gpu": false,
+    "evaluation_labels": false,
+    "sealed_audit": false
+  }
+}

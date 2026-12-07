@@ -73,6 +73,32 @@ Fusion was better than audio-only on top-1 mode accuracy, expected occupancy,
 and Brier, but worse on NLL and ECE. Therefore this run does not support the
 claim that simple late addition yields useful cross-modal complementarity.
 
+## Same-weight paired-input shuffle controls
+
+The fusion arm's already-fit weights were kept fixed. In each held-out room,
+audio features or video features were independently permuted *within the
+sound-class query*; targets, query class, room, and the other modality stayed
+fixed. Seeds were `17000 + fold_index` for audio and `18000 + fold_index` for
+video. No refitting or checkpoint selection was done. This directly tests
+whether that fixed fused readout uses the paired feature stream; it does not
+measure the value of a different fusion architecture.
+
+| Fixed fusion input | Expected occupancy | NLL | Brier | 10-bin ECE |
+|---|---:|---:|---:|---:|
+| Correctly paired | 0.2954 | 7.0808 | 1.1178 | 0.5648 |
+| Audio shuffled within class | 0.2963 | 6.9844 | 1.1184 | 0.5666 |
+| Video shuffled within class | 0.2374 | 8.9670 | 1.2461 | 0.6259 |
+
+A 5,000-replicate paired bootstrap over six room groups (seed 1700) gives
+correct-pair minus audio-shuffled expected-occupancy delta `-0.0009`, 95%
+percentile interval `[-0.0183, +0.0161]`; its NLL delta is `+0.0965`, interval
+`[-0.1324, +0.2503]`. Both intervals include zero. For video, the expected-
+occupancy delta is `+0.0580`, interval `[+0.0165, +0.1042]`; NLL delta is
+`-1.8862`, interval `[-2.1858, -1.5101]`. Thus this fitted model relies on the
+visual feature, while audio contributes no detectable paired information on
+this task/split. This is not evidence that audio is universally unhelpful; it
+shows this target/data construction does not establish a need for both inputs.
+
 The room-cluster paired bootstrap (5,000 resamples of six rooms) estimated
 expected-occupancy deltas of +0.1486 for fusion versus audio-only (percentile
 95% interval +0.0896 to +0.2276), and -0.0891 for fusion versus video-only
@@ -134,6 +160,14 @@ cross-attention; the simple fused head regressed against video-only.
   `0eb33944012e71715adadbd3b095cb739b58d2479cce1026a1223d9cbdc92a0a`.
 - OOF predictions JSONL SHA-256:
   `be562c2130289cbaeb75c175d504039ab64b8a1e70d32e71a6c04b92b13bbcb9`.
+- The added same-weight shuffle-control rerun is saved separately at
+  `C:\CodexArtifacts\pretrained-reuse-r2\avps360-sector-path-a-v1-attempt-03`.
+  Its result JSON SHA-256 is
+  `ce82d932062f245f001b082b3f71e81971ef0d0006229acc726a0b156a25e84f` and its
+  OOF predictions SHA-256 is
+  `d432e00ceb1ae8f4393761084cabb8807f50f886ebffd4272be3fdb147f6fb56`.
+  It used the same frozen corpus and training conditions, with the added
+  same-weight paired-shuffle controls. CPU runtime was 159.8 seconds.
 - The output directory and all predictions remain in the external artifact
   store; no media, model weights, or large feature arrays are added to Git.
 - The separate AVPS evaluation annotation file remained unopened, and no sealed

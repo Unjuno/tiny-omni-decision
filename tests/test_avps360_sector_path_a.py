@@ -3,10 +3,12 @@ from pathlib import Path
 
 import numpy as np
 
+import scripts.evaluate_avps360_sector_path_a as path_a
 from scripts.evaluate_avps360_sector_path_a import (
     _metrics,
     _normalize,
     _predict,
+    _within_class_permutation,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,3 +66,38 @@ def test_normalization_statistics_use_training_rows_only():
     train_b, _ = _normalize(train, test_b, (0,))
 
     assert np.array_equal(train_a, train_b)
+
+
+def test_counterfactual_feature_permutation_preserves_class_distribution():
+    class_ids = np.asarray([0, 0, 1, 1, 1, 4])
+    permutation = _within_class_permutation(class_ids, seed=17)
+
+    assert np.array_equal(class_ids, class_ids[permutation])
+    assert np.array_equal(permutation, _within_class_permutation(class_ids, seed=17))
+    assert sorted(permutation.tolist()) == list(range(len(class_ids)))
+
+
+def test_group_bootstrap_reports_paired_metrics_for_modality_shuffle_controls(monkeypatch):
+    monkeypatch.setattr(path_a, "BOOTSTRAP_REPLICATES", 20)
+    target = np.eye(8, dtype=np.float64)[[0, 1]]
+    good = target.copy()
+    bad = np.roll(target, 1, axis=1)
+    predictions = {
+        arm: {
+            "room-a": (probabilities, target),
+            "room-b": (probabilities, target),
+        }
+        for arm, probabilities in {
+            "audio_video": good,
+            "audio_only": bad,
+            "video_only": bad,
+            "audio_video_audio_shuffled": bad,
+            "audio_video_video_shuffled": bad,
+        }.items()
+    }
+
+    result = path_a._group_bootstrap(predictions, ["room-a", "room-b"])
+
+    contrast = result["contrasts"]["audio_video_minus_video_shuffled"]
+    assert contrast["point_delta"]["expected_sector_occupancy"] > 0
+    assert "nll_soft_target" in contrast["percentile_95_intervals"]

@@ -54,6 +54,28 @@
     "percentile_95_interval": [-0.13796471877021443, -0.040274145182460086],
     "interpretation": "Fragile grouped diagnostic with six rooms; not a blind or population-level estimate"
   },
+  "same_weight_shuffle_control_rerun": {
+    "output_dir": "C:\\CodexArtifacts\\pretrained-reuse-r2\\avps360-sector-path-a-v1-attempt-03",
+    "epochs": 100,
+    "training_conditions_changed": false,
+    "shuffles": "within class inside each held-out room; same fitted fusion weights; no refit",
+    "seed_audio_shuffle": "17000 + fold_index",
+    "seed_video_shuffle": "18000 + fold_index",
+    "paired_room_bootstrap": {
+      "replicates": 5000,
+      "seed": 1700,
+      "groups": 6,
+      "correct_minus_audio_shuffled_expected_occupancy": -0.000874,
+      "correct_minus_audio_shuffled_expected_occupancy_95_interval": [-0.018325, 0.016052],
+      "correct_minus_video_shuffled_expected_occupancy": 0.058011,
+      "correct_minus_video_shuffled_expected_occupancy_95_interval": [0.016488, 0.104197]
+    },
+    "runtime_seconds": 159.76200859999517,
+    "device": "CPU",
+    "gpu_used": false,
+    "result_json_sha256": "ce82d932062f245f001b082b3f71e81971ef0d0006229acc726a0b156a25e84f",
+    "oof_predictions_jsonl_sha256": "d432e00ceb1ae8f4393761084cabb8807f50f886ebffd4272be3fdb147f6fb56"
+  },
   "output_files": {
     "result_json_sha256": "0eb33944012e71715adadbd3b095cb739b58d2479cce1026a1223d9cbdc92a0a",
     "oof_predictions_jsonl_sha256": "be562c2130289cbaeb75c175d504039ab64b8a1e70d32e71a6c04b92b13bbcb9"
