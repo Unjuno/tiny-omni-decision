@@ -34,6 +34,9 @@ from scripts.audit_vizwiz_train_annotations import (
 PINNED_PAIRED_CHECKPOINT_SHA256 = (
     "28bc2edfd806c670f5120947f7038c993eb2c4b69c724cdd7f2a9a5403d01c69"
 )
+PINNED_ENCODER_REFERENCE_METADATA_SHA256 = (
+    "ec953b65ff8f62b07bc81a6aabfb5bbdf11f2a991bddc418ed72935fd02c299d"
+)
 ALLOWED_TEXT_HEAD_KEYS = {
     "classifier.bias",
     "classifier.weight",
@@ -44,6 +47,33 @@ ALLOWED_TEXT_HEAD_KEYS = {
 
 def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_encoder_reference_metadata(
+    metadata: dict[str, Any],
+    dino_component_hashes: dict[str, str],
+    text_component_hashes: dict[str, str],
+) -> None:
+    expected = {
+        "dino": {
+            "repo": "facebook/dinov2-small",
+            "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+            "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        },
+        "text": {
+            "repo": "MoritzLaurer/deberta-v3-xsmall-zeroshot-v1.1-all-33",
+            "revision": "262ae02f29173eec1c250f90804dc7edc677dcff",
+            "weights_sha256": "56b89067a4e60362f498f39b7067020911618fad37d64fa23a5f959a04fd4080",
+        },
+    }
+    for name, pins in expected.items():
+        actual = metadata.get(name, {})
+        if any(actual.get(key) != value for key, value in pins.items()):
+            raise ValueError(f"reference {name} checkpoint metadata differs from pin")
+    if metadata["dino"].get("non_weight_file_sha256") != dino_component_hashes:
+        raise ValueError("DINOv2 processor/config files differ from feature reference")
+    if metadata["text"].get("non_weight_file_sha256") != text_component_hashes:
+        raise ValueError("DeBERTa tokenizer/config files differ from feature reference")
 
 
 def _question_strata(
@@ -150,6 +180,7 @@ def evaluate_once(
     validation_json_path: Path,
     validation_identities_path: Path,
     train_identities_path: Path,
+    encoder_reference_metadata_path: Path,
     train_jsonl_path: Path,
     development_jsonl_path: Path,
     media_audit_summary_path: Path,
@@ -169,6 +200,7 @@ def evaluate_once(
         DINO_SHA256,
         TEXT_REVISION,
         TEXT_SHA256,
+        _component_hashes,
         _encode_split_rows,
         _extract_image_features,
         _extract_question_features,
@@ -206,6 +238,16 @@ def evaluate_once(
         raise ValueError("DINOv2 weight hash mismatch")
     if sha256_file(text_model_path / "model.safetensors") != TEXT_SHA256:
         raise ValueError("DeBERTa weight hash mismatch")
+    if (
+        sha256_file(encoder_reference_metadata_path)
+        != PINNED_ENCODER_REFERENCE_METADATA_SHA256
+    ):
+        raise ValueError("encoder reference metadata hash mismatch")
+    validate_encoder_reference_metadata(
+        _load_json(encoder_reference_metadata_path),
+        _component_hashes(dino_model_path),
+        _component_hashes(text_model_path),
+    )
     identities = _load_json(validation_identities_path)
     image_hashes_by_filename = identities.get("image_id_to_sha256")
     if not isinstance(image_hashes_by_filename, dict):
@@ -391,6 +433,7 @@ def evaluate_once(
         "text_revision": TEXT_REVISION,
         "text_weights_sha256": TEXT_SHA256,
         "paired_checkpoint_sha256": PINNED_PAIRED_CHECKPOINT_SHA256,
+        "encoder_reference_metadata_sha256": PINNED_ENCODER_REFERENCE_METADATA_SHA256,
         "device": str(device),
         "batch_sizes": {"images": image_batch_size, "text": text_batch_size},
         "trainable_parameters": sum(parameter.numel() for parameter in readout.parameters()),
@@ -425,6 +468,7 @@ def main() -> None:
     parser.add_argument("--publisher-val-json", type=Path, required=True)
     parser.add_argument("--validation-identities", type=Path, required=True)
     parser.add_argument("--train-identities", type=Path, required=True)
+    parser.add_argument("--encoder-reference-metadata", type=Path, required=True)
     parser.add_argument("--train-jsonl", type=Path, required=True)
     parser.add_argument("--development-jsonl", type=Path, required=True)
     parser.add_argument("--media-audit-summary", type=Path, required=True)
@@ -442,6 +486,7 @@ def main() -> None:
         validation_json_path=args.publisher_val_json,
         validation_identities_path=args.validation_identities,
         train_identities_path=args.train_identities,
+        encoder_reference_metadata_path=args.encoder_reference_metadata,
         train_jsonl_path=args.train_jsonl,
         development_jsonl_path=args.development_jsonl,
         media_audit_summary_path=args.media_audit_summary,
