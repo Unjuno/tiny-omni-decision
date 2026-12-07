@@ -1,0 +1,54 @@
+{
+  "audit_date": "2026-12-07",
+  "status": "REVIEW_NARROW_AV_CANDIDATE",
+  "source": {
+    "name": "CREMA-D",
+    "repository": "CheyneyComputerScience/CREMA-D",
+    "revision": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "license_database": "ODbL-1.0",
+    "license_contents": "DbCL-1.0",
+    "declared_clips": 7442,
+    "actors": 91,
+    "fixed_sentences": 12,
+    "emotion_classes": 6,
+    "crowd_raters": 2443,
+    "ratings_per_rater": 90,
+    "rating_modes": ["voice_only", "face_only", "audio_visual"],
+    "independent_group_key": "actor_id_from_filename_prefix",
+    "official_audio_only_split_grouping": "actor-disjoint",
+    "av_specific_split_verified": false,
+    "full_git_lfs_clone_estimate": "about 7.55 GB (upstream README; exact byte count not reconciled)",
+    "upstream_vote_table": {
+      "path": "processedResults/summaryTable.csv",
+      "size_bytes": 449048,
+      "sha256": "fb0e382700d32c0d9adc0c6815292215a36bcf912f2657048862c91e3bd2b317",
+      "fetched_for_hash_only": true,
+      "rows_parsed": false
+    }
+  },
+  "quality_evidence": {
+    "krippendorff_alpha_all_emotion_labels": 0.42,
+    "krippendorff_alpha_at_least_80_percent_agreement": 0.79,
+    "mean_rater_reference_correlation_audio_only": 0.62,
+    "mean_rater_reference_correlation_video_only": 0.72,
+    "mean_rater_reference_correlation_audio_visual": 0.75,
+    "ratings_are_subjective_perceived_emotion_not_internal_ground_truth": true,
+    "acted_speech": true
+  },
+  "gates": {
+    "dataset_and_contents_license_reviewed_for_model_distribution": false,
+    "actor_disjoint_av_split_manifest_frozen": false,
+    "media_inventory_reconciled": false,
+    "local_storage_reserve_satisfied": false,
+    "media_downloaded": false,
+    "split_labels_opened": false,
+    "model_or_gpu_used": false,
+    "training_or_evaluation_performed": false
+  },
+  "limits": [
+    "Only 91 independent actor groups limit person-held-out uncertainty.",
+    "This is an acted English speech emotion-perception task, not general emotion understanding.",
+    "TFDS supplies audio only; an audiovisual split must be separately verified by actor.",
+    "ODbL/DbCL model artifact implications are unresolved."
+  ]
+}
