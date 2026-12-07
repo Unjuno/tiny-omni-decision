@@ -17,6 +17,46 @@
     "independent_group_key": "actor_id_from_filename_prefix",
     "official_audio_only_split_grouping": "actor-disjoint",
     "av_specific_split_verified": false,
+    "pinned_git_tree_sha": "7b9c2b0c33f2fd9f8077d0d32b8616ec81422965",
+    "metadata_only_media_pointer_inventory": {
+      "entries": 22326,
+      "sha256": "64816b3999d12f8b928e001f29d5d6aae5b3dfbb7437b096218682c17b73703d",
+      "media_payload_hashed": false
+    },
+    "paired_av_inventory": {
+      "video_flash_entries": 7442,
+      "audio_wav_entries": 7442,
+      "matched_stems": 7442,
+      "unmatched_stems": 0,
+      "actor_groups": 91,
+      "clips_per_actor_min": 76,
+      "clips_per_actor_max": 82
+    },
+    "preflight_actor_split": {
+      "algorithm": "sort actors by SHA256('crema-d-av-actor-split-v1|seed17|' + actor_id); 64 train, 9 validation, 18 evaluation",
+      "status": "preflight_only_not_sealed_or_admitted",
+      "hash_encoding": "sorted IDs joined with LF, UTF-8, no trailing LF",
+      "splits": {
+        "train": {
+          "actors": 64,
+          "clips": 5235,
+          "actor_id_sha256": "afa23991930caa197bdf2470b90e850e87cc485a16b896440d1a1df9ce65d515",
+          "clip_stem_sha256": "dece3152f6a241e26b86995e8eff9328f4d943d435013d85e8a8c4d4158f8de9"
+        },
+        "validation": {
+          "actors": 9,
+          "clips": 737,
+          "actor_id_sha256": "9f9a202a3431c6fa897014bbc773be06e3fe737fef67fe19d81b5c45791f6377",
+          "clip_stem_sha256": "659d9c517ad3e557f07585bff9c69538f8394e5075e1faf6576a3ff394cc3c84"
+        },
+        "evaluation": {
+          "actors": 18,
+          "clips": 1470,
+          "actor_id_sha256": "0cad519decaabf2b3437e32ab21499f6ff49f8a0f5ced73e2dce75187d9c5ced",
+          "clip_stem_sha256": "924cb1a5d3161ef2d033b0eca83acc44e75b07d6537d2852cef9cd220e9250ef"
+        }
+      }
+    },
     "full_git_lfs_clone_estimate": "about 7.55 GB (upstream README; exact byte count not reconciled)",
     "upstream_vote_table": {
       "path": "processedResults/summaryTable.csv",
@@ -27,6 +67,8 @@
     }
   },
   "quality_evidence": {
+    "perceived_label_schema_reconciled": false,
+    "label_schema_conflict": "paper: five target emotions plus No Emotion; pinned README: A,D,F,H,N,S mapped to anger, disgust, fear, happy, neutral, sad",
     "krippendorff_alpha_all_emotion_labels": 0.42,
     "krippendorff_alpha_at_least_80_percent_agreement": 0.79,
     "mean_rater_reference_correlation_audio_only": 0.62,
@@ -48,6 +90,7 @@
   "limits": [
     "Only 91 independent actor groups limit person-held-out uncertainty.",
     "This is an acted English speech emotion-perception task, not general emotion understanding.",
+    "Perceived-label semantics conflict between the paper and README; do not train until reconciled on train-only rows.",
     "TFDS supplies audio only; an audiovisual split must be separately verified by actor.",
     "ODbL/DbCL model artifact implications are unresolved."
   ]

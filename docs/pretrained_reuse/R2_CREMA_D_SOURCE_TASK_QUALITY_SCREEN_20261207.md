@@ -24,6 +24,11 @@ performed.
 
 - Official repository: `CheyneyComputerScience/CREMA-D`
 - Observed `master` revision: `1658cd342dff90010aa843eaeebd53610a08b1dc`
+- Pinned Git tree SHA: `7b9c2b0c33f2fd9f8077d0d32b8616ec81422965`
+- Metadata-only media pointer inventory: 22,326 entries, SHA-256
+  `64816b3999d12f8b928e001f29d5d6aae5b3dfbb7437b096218682c17b73703d`.
+  The digest covers sorted UTF-8 compact JSON rows `(path, Git blob SHA,
+  pointer-file bytes)`; it does not hash the LFS media contents.
 - README SHA-256: `bf3d3a070bf3dfb8eaceb0378fdb007388796bd24924e71fb17d0f65564136da`
 - `LICENSE.txt` SHA-256: `e76747a4efa4b338914bb3f930b5d3d3c3ac15b886bbaf897f6a19731f987f8`
 - `.gitattributes` SHA-256: `ae26013bdbb0fb66858ff1676930823a82839a7ca95c4f24c367d477cf5898d7`
@@ -50,18 +55,58 @@ release, but that does not supply a verified split for a future audiovisual
 manifest. At this check C: had 2,084,024,320 bytes free, below the preserved
 2 GiB reserve, and D: had 43,784,278,016 bytes free. No media was acquired.
 
+The pinned official Git tree contains exactly 7,442 `VideoFlash` and 7,442
+`AudioWAV` entries. Their 7,442 filename stems match one-to-one, with zero
+unmatched pairs. The paths identify 91 actor groups with 76–82 recordings per
+actor. The same GitHub tree inventory has 7,442 `AudioMP3` entries. This is a
+metadata-level join; no LFS media object was fetched. The paper says 20 of the
+7,462 intended actor/sentence/emotion clips could not be extracted; the
+published 7,442 inventory reconciles to its stated released count.
+
+Before reading any vote table or media, a deterministic actor split was
+generated from this pinned filename inventory for a future *development*
+experiment: sort actor IDs by the SHA-256 of
+`crema-d-av-actor-split-v1|seed17|<actor_id>`, then assign 64 actors to train,
+9 to validation, and 18 to evaluation. The resulting clip counts are 5,235 /
+737 / 1,470. All 91 actor groups and all 7,442 paired stems are assigned
+exactly once. Hashes of sorted actor IDs and sorted clip stems (UTF-8, newline
+separated, no final newline) are:
+
+| Split | Actors | Paired clips | Actor-ID SHA-256 | Clip-stem SHA-256 |
+|---|---:|---:|---|---|
+| Train | 64 | 5,235 | `afa23991930caa197bdf2470b90e850e87cc485a16b896440d1a1df9ce65d515` | `dece3152f6a241e26b86995e8eff9328f4d943d435013d85e8a8c4d4158f8de9` |
+| Validation | 9 | 737 | `9f9a202a3431c6fa897014bbc773be06e3fe737fef67fe19d81b5c45791f6377` | `659d9c517ad3e557f07585bff9c69538f8394e5075e1faf6576a3ff394cc3c84` |
+| Evaluation | 18 | 1,470 | `0cad519decaabf2b3437e32ab21499f6ff49f8a0f5ced73e2dce75187d9c5ced` | `924cb1a5d3161ef2d033b0eca83acc44e75b07d6537d2852cef9cd220e9250ef` |
+
+This is a preflight split, not an untouched sealed audit: the public paper and
+filename conventions are already known. Keep the evaluation labels and media
+out of iterative development if this task is admitted. The CSV label schema
+still needs a train-only audit before defining the output classes. In
+particular, the paper says raters could choose one of five expressed emotions
+or “No Emotion”; do not equate that perception label with the actor's intended
+`NEU` filename code without verifying the vote-table mapping. The paper also
+reports three intensity levels only for one sentence; intensity should not be
+promoted to a general target based on this data.
+
 ## Task and label quality
 
 The source reports 7,442 acted clips from 91 actors (48 men, 43 women, ages
 20–74), 12 fixed sentences, six intended emotion categories, and four acted
-intensity codes. A total of 2,443 crowd raters each judged 90 clips: 30
+intensity codes. There is a material label-schema conflict: the paper says
+raters selected one of five target emotions or “No Emotion,” while the pinned
+README describes the aggregated vote codes `A,D,F,H,N,S` as anger, disgust,
+fear, happy, neutral, and sad. In particular, paper-level “No Emotion” and
+actor-intended `NEU` are not interchangeable. Reconcile the pinned response
+processing code and train-only vote/response rows before assigning output
+class names. Until then, “six options” means six codes only, not six verified
+perceived-emotion classes. A total of 2,443 crowd raters each judged 90 clips: 30
 voice-only, 30 face-only, and 30 audiovisual. The repository says 95% of clips
 have more than seven ratings. It records ratings separately by presentation
 mode and provides aggregated vote counts and response-level data.
 
-This supports a specific target contract: predict the **crowd-perceived
-emotion distribution** for an acted clip, with six supplied emotion options.
-It does not establish the actor's actual internal emotional state. A valid
+After label mapping is verified, a candidate target contract is to predict
+the **crowd-perceived emotion distribution** for an acted clip. It does not
+establish the actor's actual internal emotional state. A valid
 multitask design could use modality-specific vote distributions as separate
 loss targets, while a matched fusion comparison predicts the AV-vote
 distribution from audio-only, video-only, and paired inputs. Soft vote targets
