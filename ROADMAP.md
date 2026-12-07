@@ -78,6 +78,16 @@ requires pinned archive/asset provenance, license-scope check, ID-level split
 deduplication, and a fixed choice contract. See the [source/task screen](docs/pretrained_reuse/R2_CATER_SOURCE_TASK_SCREEN_20261207.md)
 and [manifest](manifests/pretrained_reuse/cater-source-task-screen-20261207.json).
 
+**2026-12-07 R2 Flickr8k Audio/image candidate screen:** MIT SLS lists 40,000
+spoken captions for 8,000 images and a 4.2 GB audio archive under CC BY-SA.
+The audio archive omits images and original text captions; the linked Flickr8k
+source says it cannot republish the images for copyright reasons. Speaker-group
+support and an image/speaker-disjoint split are unverified. Keep this as a
+promising audio-image task shape, not an admitted source; do not download until
+audio-model license obligations and per-image rights are resolved. See the
+[source screen](docs/pretrained_reuse/R2_FLICKR8K_AUDIO_IMAGE_SOURCE_SCREEN_20261207.md)
+and [machine-readable gate](manifests/pretrained_reuse/flickr8k-audio-image-source-screen-20261207.json).
+
 **2026-12-07 R2 CATER label-generation follow-up:** The pinned generator
 (`generate/gen_train_test.py`, Git blob `9c3b77ee4758828f8abe3fd38304d331f438fbc3`)
 defines distinct last-object-location, action-set, and event-order targets,

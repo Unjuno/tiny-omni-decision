@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "status": "PROMISING_TASK_SHAPE_NOT_ADMITTED_PENDING_LAYER_RIGHTS_AND_SPLIT_AUDIT",
+  "audio_source": {
+    "publisher": "MIT SLS",
+    "url": "https://sls.csail.mit.edu/downloads/flickraudio/index.cgi",
+    "reported_audio_caption_count": 40000,
+    "reported_image_count": 8000,
+    "archive_size_bytes_approx": 4200000000,
+    "publisher_md5": "9d078f1f150c26e864aa64d1d733779a",
+    "license_claim": "CC BY-SA 4.0",
+    "audio_release_includes_images": false,
+    "audio_release_includes_original_text_captions": false,
+    "speaker_count_verified_from_primary_source": false,
+    "speaker_disjoint_split_verified": false
+  },
+  "associated_flickr8k_source": {
+    "url": "https://hockenmaier.cs.illinois.edu/data.html",
+    "images_republished_by_source": false,
+    "source_rights_statement": "Flickr images are not republished for copyright reasons; links are provided.",
+    "item_level_image_rights_verified": false,
+    "original_caption_rights_and_join_verified": false
+  },
+  "task": {
+    "candidate": "spoken-caption-to-image supplied-option ranking",
+    "possible_auxiliary_target": "aligned text caption, only if separately licensed and ID-verified",
+    "modalities": ["audio", "image", "text"],
+    "video_or_sensor": false,
+    "task_contract_frozen": false,
+    "independent_image_groups": 8000,
+    "option_shortcut_audit": false
+  },
+  "acquisition": {
+    "metadata_only": true,
+    "archive_downloaded": false,
+    "media_or_labels_opened": false,
+    "model_loaded_or_fitted": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false
+  },
+  "blocking_gates": [
+    "CC BY-SA model-artifact compatibility unresolved",
+    "individual Flickr image rights unresolved",
+    "original caption rights and exact joins unresolved",
+    "speaker identity and grouped split support unknown",
+    "audio archive exceeds current C: free space"
+  ],
+  "report": "docs/pretrained_reuse/R2_FLICKR8K_AUDIO_IMAGE_SOURCE_SCREEN_20261207.md"
+}
