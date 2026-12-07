@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "native-long-text-cache-recheck-20261208",
+  "status": "PASS_TOKEN_COVERAGE_NOT_FULL_CONTEXT_EQUIVALENCE",
+  "audit_date": "2026-12-08",
+  "scope": "Read-only structural recheck of already-saved frozen text-token cache; no model inference, labels, predictions, checkpoint selection, training, GPU, or sealed audit.",
+  "supersedes_as_current_blocker": {
+    "report": "docs/pretrained_reuse/R2_NATIVE_READINESS_AUDIT_20261207.md",
+    "item": "lossless handling of long text states and language token/query cache",
+    "reason": "An earlier pinned cache run completed and its saved spans and feature banks were revalidated here."
+  },
+  "source_run": {
+    "source_commit": "6a075d08601fa1076d2ca9ebe51f6da74420de06",
+    "result_status": "PASS_NATIVE_LANGUAGE_CACHE",
+    "optimizer_updates": 0,
+    "quality_evaluated": false,
+    "sealed_audit_loaded": false,
+    "config_sha256": "daacb73079945d62c357f5d006817e15bfcff0c8893f5e32116053ede4d801c5",
+    "run_implementation_sha256": {
+      "src/tiny_omni_decision/native_language.py": "3f5426a35b4b67b13fe3851c758742519b8b5577ba7a286ca20b6976ad009070",
+      "scripts/capture_native_language.py": "9fc16c2b1c110160f4c39af26795596063ef3d966982fc3867f2cc061e11cc5f",
+      "scripts/native_language_cache.py": "ef2fece1c9b2b268a79e700390832e55741017766f35f49eed4a38d48358729c"
+    },
+    "current_branch_implementation": {
+      "src/tiny_omni_decision/native_language.py": "f0b659ad53ebd27e1edfcb1a4c9b3531cca7225b5551966da4ee83616da5d4e7",
+      "source_lines_identical_to_run_version": true,
+      "byte_hash_difference_explanation": "line-ending representation"
+    },
+    "profile": {
+      "model": "pinned DeBERTa-v3-xsmall",
+      "window_content_tokens": 510,
+      "overlap_content_tokens": 32,
+      "special_tokens_per_window": 2,
+      "truncation": false,
+      "output_overlap_deduplicated": true
+    }
+  },
+  "recheck": {
+    "states": 4382,
+    "queries": 22328,
+    "persisted_spans_match_implementation": true,
+    "total_token_rows_reconstructed": true,
+    "long_state_feature_values_finite": true,
+    "long_state_threshold_total_tokens_inclusive_of_specials": 512,
+    "max_total_tokens": 824,
+    "by_split": {
+      "train": {
+        "states": 2626,
+        "long_states": 28,
+        "windows": 2654,
+        "feature_rows": 375078,
+        "feature_shape": [375078, 384],
+        "dtype": "float32"
+      },
+      "validation": {
+        "states": 1756,
+        "long_states": 10,
+        "windows": 1766,
+        "feature_rows": 237067,
+        "feature_shape": [237067, 384],
+        "dtype": "float32"
+      }
+    },
+    "unit_test_command": "python -m pytest tests/test_native_language.py tests/test_native_language_cache.py -q",
+    "unit_tests_passed": 31
+  },
+  "limits": [
+    "Full token coverage does not mean full-sequence self-attention for states spanning windows.",
+    "No labels or predictions were loaded; any association between long states and errors remains unknown."
+  ],
+  "artifacts": {
+    "root": "C:/CodexArtifacts/pretrained-reuse-r2/native-language-cache-02",
+    "result.json": {
+      "bytes": 162212,
+      "sha256": "21d427849547541ff3824843b3c2e5e855a6a958fbc88e21ae9e037ffe405278"
+    },
+    "index.json": {
+      "bytes": 56302070,
+      "sha256": "3ab72e851ac1534f0c543bd4d1b7b928cb2d98541343d0cae4ae1231a782ac49"
+    },
+    "segments.json": {
+      "bytes": 544030,
+      "sha256": "6f2fef4923a4844c260656c1ddf3f3a3158ff9fb2508f1939d5738d8ba91be28"
+    },
+    "train-states.npy": {
+      "bytes": 576119936,
+      "sha256": "88a010df86f21ffaa94a40f6e6dedab75e73be0bebe54e17dfa01fb5138f6e99"
+    },
+    "validation-states.npy": {
+      "bytes": 364135040,
+      "sha256": "e641908412b8c7fbab0ba122767cd2c7f396e0e56cbc05842d0f0b1c2a412a11"
+    }
+  },
+  "report": "docs/pretrained_reuse/R2_NATIVE_LONG_TEXT_CACHE_RECHECK_20261208.md"
+}
