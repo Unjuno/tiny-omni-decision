@@ -86,13 +86,16 @@ This is a preflight split, not an untouched sealed audit: the public paper and
 filename conventions are already known. Keep the evaluation labels and media
 out of iterative development if this task is admitted. The TRAIN-only vote
 schema audit found six response codes in all three query modes; `N` is the
-largest category in TRAIN. The paper says raters choose five expressed
-emotions or “No Emotion”, while the pinned tabulator names `N` “Neutral”. We
-therefore provisionally interpret `N` as `no_emotion`, never as the actor's
-intended `NEU`; the source-level naming mismatch remains documented. The
-train-only audit verifies the code values and their support, but cannot by
-itself resolve the semantics; retain this provisional mapping until the
-dataset's original response form/codebook is checked. The paper also reports
+largest category in TRAIN. The primary paper explicitly says raters choose
+anger, disgust, fear, happy, or sad, with “No Emotion” as the alternative;
+the pinned README and vote tabulator instead name response code `N`
+“Neutral”. The paper therefore supports mapping perceived response `N` to
+`no_emotion`, distinct from actor-intended filename code `NEU`. The original
+response form itself was not retrieved, and the upstream naming mismatch must
+remain visible in derived data and documentation. Do not reinterpret `N` as
+an actor-neutral target or train until the conversion from raw response code
+to the paper's response-option semantics is independently checked against the
+source form/codebook. The paper also reports
 three intensity levels only for one sentence; intensity should not be promoted
 to a general target based on this data.
 
@@ -114,11 +117,11 @@ intensity codes. There is a material label-schema mismatch: the paper says
 raters selected one of five target emotions or “No Emotion,” while the pinned
 README and vote-tabulation code label the six response codes `A,D,F,H,N,S` as
 anger, disgust, fear, happy, neutral, and sad. The paper's definition implies
-that `N` is “No Emotion”; the tabulation's “Neutral” naming appears to be a
-semantic labeling error. The TRAIN-only audit confirms that all six codes
-occur in every query mode, and supports provisionally treating `N` as
-`no_emotion`, distinct from actor-intended `NEU`. The original response form
-or codebook still needs checking before target construction. The candidate
+that perceived `N` is “No Emotion”; the tabulation's “Neutral” naming is
+inconsistent with that description. The TRAIN-only audit confirms that all
+six codes occur in every query mode. Because the original response form or
+codebook has not been retrieved, this paper-supported mapping is not yet
+cleared for target construction. The candidate
 output is five perceived emotions plus `no_emotion`, not a neutral-expression
 classifier. A total of 2,443 crowd
 raters each judged 90 clips: 30
@@ -165,9 +168,9 @@ and describe results as a narrow acted-speech task.
 2. Ensure at least the preserved local storage reserve after staging the
    minimum matched audio/video subset; avoid a full multi-format 7.55 GB clone
    if a hash-pinned official AV subset can be justified.
-3. Preserve the train-only audit's provisional map `N=no_emotion`, never
-   actor-intended `NEU`; retain the source naming mismatch in any derived
-   labels and evaluation report.
+3. Preserve the paper-supported map `N=no_emotion`, never actor-intended
+   `NEU`; the conversion from original response form to raw response code is
+   still unverified. Retain the source naming mismatch in derived labels.
 4. Build a metadata-only actor/clip inventory and hash a deterministic
    actor-disjoint train/validation/evaluation split before opening evaluation
    votes. Reconcile the 7,442 publisher count with the TFDS builder's four
@@ -179,11 +182,17 @@ and describe results as a narrow acted-speech task.
 
 If admitted, start with frozen pretrained audio/video features and a small
 readout. A three-head shared-latent test (voice, face, AV perceived vote
-distributions) is a plausible, falsifiable experiment. It should be compared
-with three separate single-task readouts and a simple concatenation baseline;
-add cross-attention or a recurrent state only if the matched data show an
-advantage. This is a diagnostic for task-specific feature reuse, not a product
-quality pass.
+distributions) is a plausible, falsifiable experiment. Different losses may
+provide different gradients, but do not guarantee that branches learn distinct
+functions. Compare the shared representation with three separate single-task
+readouts and simple feature concatenation on identical actor splits. Measure
+per-head calibration and performance, branch-to-branch representation
+similarity, and paired audio/video ablations; add cross-attention or a
+recurrent state only if these matched measurements show a remaining fusion or
+temporal need. Since each modality is independently rated, AV superiority
+would show a benefit for this acted emotion-perception task, not prove that
+both inputs are necessary for a general decision. This is a diagnostic for
+task-specific feature reuse, not a product quality pass.
 
 ## Sources
 
@@ -193,4 +202,4 @@ quality pass.
 - [Pinned license file](https://github.com/CheyneyComputerScience/CREMA-D/blob/1658cd342dff90010aa843eaeebd53610a08b1dc/LICENSE.txt)
 - [Pinned TensorFlow Datasets builder](https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/audio/crema_d.py)
 - [TensorFlow Datasets CREMA-D catalog](https://www.tensorflow.org/datasets/catalog/crema_d)
-- [Original CREMA-D paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4313618/)
+- [Original CREMA-D paper — response instructions and label discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC4313618/)
