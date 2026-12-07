@@ -101,3 +101,4 @@ def test_vote_agreement_metrics_report_clip_level_ambiguity() -> None:
     assert agreement["voice_only"]["mean_normalized_vote_entropy"] == pytest.approx(
         0.5 / 2.584962500721156
     )
+    assert agreement["voice_only"]["nominal_krippendorff_alpha"] == pytest.approx(0.4)

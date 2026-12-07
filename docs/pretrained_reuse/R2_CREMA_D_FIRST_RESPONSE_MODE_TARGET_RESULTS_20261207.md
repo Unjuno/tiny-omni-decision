@@ -64,6 +64,13 @@ audio-visual had 292 ties and 719 unanimous clips. Each clip had 6–12 votes,
 so these summaries retain the varying support rather than treating the vote
 share as equally precise for every item.
 
+Nominal Krippendorff alpha across TRAIN ratings was `0.268` for voice-only,
+`0.447` for face-only, and `0.486` for audio-visual. This is the pooled,
+chance-corrected nominal agreement estimate over ratings within clips; no
+confidence interval was computed for alpha. It reinforces the concern that
+hard audio labels are noisier in this source, while remaining a TRAIN-only
+annotation diagnostic rather than a ceiling estimate for any model.
+
 The labels are less concentrated for voice-only in this TRAIN split, which
 is a material data-quality limitation for any hard-label audio objective. At
 the same time, the between-mode target-distribution differences remain, so
@@ -88,11 +95,11 @@ intended its cleaned file to contain the remaining duplicates.
 - Script: [`audit_crema_d_train_mode_targets_first_response.py`](../../scripts/audit_crema_d_train_mode_targets_first_response.py).
 - Focused tests: [`test_audit_crema_d_train_mode_targets_first_response.py`](../../tests/test_audit_crema_d_train_mode_targets_first_response.py), plus the prior mode-target and repeat-reconciliation tests.
 - Reproduction command: `python -m scripts.audit_crema_d_train_mode_targets_first_response --output <new-empty-output-path>`.
-- Script SHA-256: `69d3ce66e6c84408f2cee940cfb5a356a7db8b02c3699f5c45e9c5309af8a356`.
-- Test SHA-256: `f546b9a9cf2edbc41b284dbabfcebfd3ba9d47804bd86b5c5b1f0885f0c331d6`.
+- Script SHA-256: `9368a27ac65a81981e167f9e15f0f9e2d8a3a62f1a496aa4de3af979ae8f50cf`.
+- Test SHA-256: `d26592ab71016445a1dc0badf6b331442ade522a755a8da05a60be6bee6bf544`.
 - External aggregate receipt:
-  `D:\CodexArtifacts\pretrained-reuse-r2-local\crema-d-train-mode-target-first-response-20261207-attempt-02\result.json`
-  (SHA-256 `C3F535DAAA77F4012DA6C22E4DE75517AB34FD35D962257F906ED72C8D795F91`).
+  `D:\CodexArtifacts\pretrained-reuse-r2-local\crema-d-train-mode-target-first-response-20261207-attempt-03\result.json`
+  (SHA-256 `40AA7AD8F698F5B8D4BB4305404A382E0DC7DE933C1C763681DB5A1101BFB104`).
 - No validation/evaluation target labels, media, model weights, GPU, or sealed
   audit were accessed. No model fitting occurred.
 - No target row was edited in the source; repeat resolution was applied only

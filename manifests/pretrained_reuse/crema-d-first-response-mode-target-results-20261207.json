@@ -36,6 +36,7 @@
   },
   "estimator": {
     "name": "unbiased squared L2 distance of per-clip six-code vote distributions",
+    "nominal_krippendorff_alpha_method": "pooled nominal alpha over ratings within clip; chance disagreement from global TRAIN label marginals; no interval estimated",
     "code_order": ["A", "D", "F", "H", "N", "S"],
     "code_meanings": {
       "A": "Anger",
@@ -90,7 +91,8 @@
         "clips_with_tied_plurality": 463,
         "clips_with_majority_vote_share_at_least_0_70": 2067,
         "unanimous_clips": 207,
-        "mean_normalized_vote_entropy": 0.48335529893084
+        "mean_normalized_vote_entropy": 0.48335529893084,
+        "nominal_krippendorff_alpha": 0.26751221462685215
       },
       "face_only": {
         "mean_majority_vote_share_clip_macro": 0.6942327697771824,
@@ -99,7 +101,8 @@
         "clips_with_tied_plurality": 322,
         "clips_with_majority_vote_share_at_least_0_70": 2840,
         "unanimous_clips": 653,
-        "mean_normalized_vote_entropy": 0.4003615383341446
+        "mean_normalized_vote_entropy": 0.4003615383341446,
+        "nominal_krippendorff_alpha": 0.44678821310533956
       },
       "audio_visual": {
         "mean_majority_vote_share_clip_macro": 0.7200899774108943,
@@ -108,7 +111,8 @@
         "clips_with_tied_plurality": 292,
         "clips_with_majority_vote_share_at_least_0_70": 3151,
         "unanimous_clips": 719,
-        "mean_normalized_vote_entropy": 0.36677580379524244
+        "mean_normalized_vote_entropy": 0.36677580379524244,
+        "nominal_krippendorff_alpha": 0.4859649662895391
       }
     }
   },
@@ -120,8 +124,8 @@
     "training_performed": false,
     "validation_evaluation_performed": false,
     "sealed_audit_accessed": false,
-    "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\crema-d-train-mode-target-first-response-20261207-attempt-02\\result.json",
-    "receipt_sha256": "C3F535DAAA77F4012DA6C22E4DE75517AB34FD35D962257F906ED72C8D795F91"
+    "receipt_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\crema-d-train-mode-target-first-response-20261207-attempt-03\\result.json",
+    "receipt_sha256": "40AA7AD8F698F5B8D4BB4305404A382E0DC7DE933C1C763681DB5A1101BFB104"
   },
   "decision": {
     "supports": "input-mode-specific human target distributions for this narrow emotion-perception task",
@@ -139,9 +143,9 @@
   },
   "reproduction": {
     "script": "scripts/audit_crema_d_train_mode_targets_first_response.py",
-    "script_sha256": "69d3ce66e6c84408f2cee940cfb5a356a7db8b02c3699f5c45e9c5309af8a356",
+    "script_sha256": "9368a27ac65a81981e167f9e15f0f9e2d8a3a62f1a496aa4de3af979ae8f50cf",
     "tests": "tests/test_audit_crema_d_train_mode_targets_first_response.py",
-    "test_sha256": "f546b9a9cf2edbc41b284dbabfcebfd3ba9d47804bd86b5c5b1f0885f0c331d6",
+    "test_sha256": "d26592ab71016445a1dc0badf6b331442ade522a755a8da05a60be6bee6bf544",
     "command_template": "python -m scripts.audit_crema_d_train_mode_targets_first_response --output <new-empty-output-path>"
   },
   "report": "docs/pretrained_reuse/R2_CREMA_D_FIRST_RESPONSE_MODE_TARGET_RESULTS_20261207.md"

@@ -155,6 +155,10 @@ def summarize_modes(
     tied_pluralities: dict[str, int] = {mode: 0 for mode in MODALITIES.values()}
     unanimous_clips: dict[str, int] = {mode: 0 for mode in MODALITIES.values()}
     majority_at_least_70: dict[str, int] = {mode: 0 for mode in MODALITIES.values()}
+    within_clip_disagreements = {mode: 0 for mode in MODALITIES.values()}
+    within_clip_pair_counts = {mode: 0 for mode in MODALITIES.values()}
+    total_votes = {mode: 0 for mode in MODALITIES.values()}
+    global_vote_counts = {mode: Counter() for mode in MODALITIES.values()}
     for clip in clips:
         for mode in MODALITIES.values():
             key = (clip, mode)
@@ -163,6 +167,12 @@ def summarize_modes(
             counts = np.asarray([votes[key].get(label, 0) for label in EMOTIONS], dtype=np.float64)
             count = int(counts.sum())
             shares = counts / count
+            within_clip_pair_counts[mode] += count * (count - 1)
+            within_clip_disagreements[mode] += count * (count - 1) - int(
+                np.sum(counts * (counts - 1))
+            )
+            total_votes[mode] += count
+            global_vote_counts[mode].update(votes[key])
             support[mode].append(count)
             majority_share = float(shares.max())
             majority_shares[mode].append(majority_share)
@@ -206,6 +216,24 @@ def summarize_modes(
             "independent_vote_estimator_valid": shared_raters[pair_name] == 0,
         }
 
+    nominal_alpha: dict[str, float | None] = {}
+    for mode in MODALITIES.values():
+        vote_count = total_votes[mode]
+        expected_disagreement = (
+            1.0
+            - sum(count * (count - 1) for count in global_vote_counts[mode].values())
+            / (vote_count * (vote_count - 1))
+            if vote_count > 1
+            else 0.0
+        )
+        nominal_alpha[mode] = (
+            1.0
+            - (within_clip_disagreements[mode] / within_clip_pair_counts[mode])
+            / expected_disagreement
+            if within_clip_pair_counts[mode] > 0 and expected_disagreement > 0
+            else None
+        )
+
     return {
         "status": "TRAIN_ONLY_FIRST_RESPONSE_RULE_APPLIED",
         "scope": {
@@ -234,6 +262,7 @@ def summarize_modes(
                 "clips_with_majority_vote_share_at_least_0_70": majority_at_least_70[mode],
                 "unanimous_clips": unanimous_clips[mode],
                 "mean_normalized_vote_entropy": float(np.mean(normalized_entropies[mode])),
+                "nominal_krippendorff_alpha": nominal_alpha[mode],
             }
             for mode in MODALITIES.values()
         },
