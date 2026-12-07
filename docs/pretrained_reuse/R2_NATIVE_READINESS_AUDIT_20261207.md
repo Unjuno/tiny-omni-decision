@@ -5,6 +5,13 @@ reconciles the frozen common corpus, feature caches, historical Path A run
 receipts, and prior data interventions. It does not claim a quality pass or
 authorize further tuning on the already-exposed development validation.
 
+> **Accounting correction:** The original coverage interpretation in this
+> report mislabeled a factorial cell and said selected-step consumption was
+> unavailable. The saved receipts contain selected-step accounting. Corrected
+> four-cell results and exact receipt/config hashes are in the
+> [correction record](R2_NATIVE_DATA_ACCOUNTING_CORRECTION_20261207.md) and
+> [machine-readable correction](../../manifests/pretrained_reuse/native-data-accounting-correction-20261207.json).
+
 ## Provenance and scope
 
 - Run: `C:/CodexArtifacts/pretrained-reuse-r2/native-training-readiness-20261207-attempt-01/result.json`
@@ -42,37 +49,53 @@ overstates independent task/content coverage.
 
 ## Measured consumption versus nominal capacity
 
-The completed 32,768-update attention run presented 262,144 examples, but only
-6,656 were unique questions; 255,488 presentations were repeats. It saw 3,114
-unique media assets, or 6.62% of the 100,580-row nominal train corpus in unique
-questions. The selected checkpoint was step 8,192, while the run continued to
-step 32,768. These counts must not be conflated: the available receipt does
-not provide a separate unique-ID count at the selected step. Do not infer it
-from the run-wide total.
+The completed 32,768-update attention run presented 262,144 examples. The
+receipt's `unique_questions` field counts distinct sample IDs, not normalized
+question/candidate content. At the run endpoint it had 6,656 distinct IDs,
+255,488 repeated presentations, and 3,114 unique media assets. Its selected
+checkpoint was step 8,192. The receipt also records the selected-step counts;
+they are shown with all four factorial arms in the correction record.
 
-A separate, already-completed 32,768-update 2x2 coverage/preprocessing study
-used the same 24,346 validation IDs (SHA-256
+The completed 2×2 coverage/preprocessing study used the same 24,346 validation
+IDs (SHA-256
 `db7d0f1d09319a48a7725ed36ccb515cdcc85a409f019400cf0062be38768f30`), seed,
-initial readout, optimizer schedule and selector. The fresh-coverage arm's
-21 configured input pins were rehashed in this audit; its run receipt and
-sampling-plan hashes match the frozen config. Comparing fresh coverage with
-the matched full-extent repeat arm:
+initial readout, optimizer schedule, and hierarchical macro-NLL selector.
+The previous table incorrectly paired the full-extent repeat arm with the
+center-crop fresh arm. Result SHA
+`c93da50addd7e92760cfe1878b126c2fcf8953612d8afd2d106d86d9cec779bf` is
+**center-crop fresh**. The actual full-extent fresh arm is attempt 04, with
+result SHA `dcc2190da3167d5fdaa2f30bb166a999d3ae0104d5a08e55cc1181f855c0df54`.
 
-| Arm | Unique questions / repeated presentations | Unique media assets | Best step | Macro Accuracy | Macro NLL | Macro Brier | Macro ECE |
+| Arm | Best step | Examples at selected step | Distinct train IDs / repeated presentations | Unique media assets at selected step | Macro Accuracy | Macro NLL | Macro Brier | Macro ECE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Full-extent, repeat pool | 6,656 / 255,488 | 3,114 | 12,288 | 38.76% | 1.6735 | 0.7174 | 0.1354 |
-| Full-extent, fresh pool | 12,800 / 249,344 | 5,385 | 8,192 | 36.38% | 1.6591 | 0.7215 | 0.1322 |
+| Center-crop, repeat pool | 8,192 | 65,536 | 6,656 / 58,880 | 3,114 | 37.42% | 1.63025 | 0.70567 | 0.12608 |
+| Center-crop, fresh pool | 8,192 | 65,536 | 12,800 / 52,736 | 5,385 | 36.38% | 1.65908 | 0.72152 | 0.13224 |
+| Full-extent, repeat pool | 12,288 | 98,304 | 6,656 / 91,648 | 3,114 | 38.76% | 1.67351 | 0.71743 | 0.13535 |
+| Full-extent, fresh pool | 4,096 | 32,768 | 12,800 / 19,968 | 5,385 | 33.79% | 1.64253 | 0.72099 | 0.08767 |
 
-The fresh pool nearly doubled unique questions (+6,144; 6.62% to 12.73% of
-nominal train rows) and increased unique assets by 2,271, but selected Accuracy
-fell 2.38 percentage points. NLL improved by 0.0144 and ECE by 0.0031, while
-Brier worsened by 0.0041. This is mixed evidence, not a clean accuracy gain
-from more unique data and not a capacity limit. Both runs select on the same
-exposed validation; selected-step unique consumption is not separately
-available. The fresh arm receipt is `c93da50addd7e92760cfe1878b126c2fcf8953612d8afd2d106d86d9cec779bf`,
-its config is `7a6a026d82a121187ef3f252846c7c1b4101f141ca2790e880147b78445a2cae`,
-and its sampling plan is
-`ce0acd5067d22cc844f8fd16beb67a22bbb4213e9956f3a8158dc888543dba8b`.
+The `unique_questions` receipt field means distinct IDs; do not interpret it
+as unique normalized wording. Corpus-level exact question/candidate
+deduplication is a separate 24,950-pair audit above. At selected checkpoints,
+center-crop fresh was lower on Accuracy and worse on NLL/Brier/ECE than its
+center-crop repeat control. Full-extent fresh was 4.97 percentage points
+lower on Accuracy than full-extent repeat, but better on NLL by 0.03098 and
+ECE by 0.04768, with Brier 0.00356 worse. Both use the same exposed
+validation selector, so this is a selection-exposed development comparison.
+
+At the predeclared fixed endpoint, step 32,768, the corrected 2×2 analysis
+shows a different pattern. Full-extent fresh minus full-extent repeat was
++5.55 percentage points macro Accuracy, +0.20689 macro NLL (worse), −0.08406
+macro Brier, and −0.05767 macro ECE. Video Accuracy changed −0.75 points and
+Video NLL worsened by 2.8411. A 10,000-replicate paired group bootstrap
+estimated +5.35 points macro Accuracy (95% interval +3.17 to +8.76); macro
+NLL uncertainty included zero, while Video NLL worsened by +1.741 to +3.962.
+Center-crop fresh minus center-crop repeat at the same endpoint increased
+macro Accuracy by 3.07 points and improved NLL, Brier, and ECE. Thus fresh IDs
+helped fixed-endpoint Accuracy in this exposed single-seed study, but results
+depend on preprocessing, checkpoint selection, modality, and metric. This
+does not establish that data quantity alone caused a general quality gain.
+All run-wide totals, selected-step accounting, hashes, and bootstrap protocol
+are preserved in the correction record.
 
 On the same exposed validation, the selected attention readout had 30.71%
 macro accuracy / 1.6865 macro NLL at step 1,792; LSTM had 30.19% / 1.6967 at

@@ -17,7 +17,7 @@ FIT_DIRS = {
     "center_repeat": "native-long-budget-fit-01",
     "center_fresh": "native-coverage-long-fresh-fit-01",
     "full_repeat": "native-full-extent-fit-01",
-    "full_fresh": "native-full-extent-fresh-long-fit-01",
+    "full_fresh": "native-full-extent-fresh-long-fit-04",
 }
 
 

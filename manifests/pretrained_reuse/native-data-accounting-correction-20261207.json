@@ -1,0 +1,127 @@
+{
+  "id": "native-data-accounting-correction-20261207",
+  "status": "PASS_RECEIPT_RECONCILIATION_AND_FACTORIAL_CELL_CORRECTION",
+  "source_worktree": "codex/pretrained-reuse-world-representation-20261206",
+  "audit_type": "read-only reconciliation of existing fit receipts and fixed-endpoint analysis",
+  "original_readiness_report": "docs/pretrained_reuse/R2_NATIVE_READINESS_AUDIT_20261207.md",
+  "original_readiness_manifest_preserved": "manifests/pretrained_reuse/native-training-readiness-20261207.json",
+  "original_manifest_field_mismatch": {
+    "field_group": "fresh_coverage_run",
+    "result_sha256": "c93da50addd7e92760cfe1878b126c2fcf8953612d8afd2d106d86d9cec779bf",
+    "config_sha256": "7a6a026d82a121187ef3f252846c7c1b4101f141ca2790e880147b78445a2cae",
+    "tracked_config_sha256": "7758008edcfcedee819a6ed15b1f546f865568b2bfb56cc57a42ac2202138cb5",
+    "correction": "result and config identify center-crop fresh; tracked_config_sha256 belongs to full-extent fresh attempt 04"
+  },
+  "correction_summary": [
+    "The 7a6a config / c93da result is center-crop fresh, not full-extent fresh.",
+    "The full-extent fresh run is native-full-extent-fresh-long-fit-04 with config SHA 7758008edcfcedee819a6ed15b1f546f865568b2bfb56cc57a42ac2202138cb5.",
+    "The four saved result receipts contain selected_accounting; selected and run-wide consumption are reported separately.",
+    "The receipt field unique_questions counts distinct sample IDs; it does not prove unique normalized question/candidate content."
+  ],
+  "shared_validation": {
+    "rows": 24346,
+    "ordered_ids_sha256": "db7d0f1d09319a48a7725ed36ccb515cdcc85a409f019400cf0062be38768f30",
+    "exposure": "Previously observed development validation; not blind or sealed audit"
+  },
+  "shared_fit_conditions": {
+    "seed": 17,
+    "optimizer_updates": 32768,
+    "run_wide_presentations": 262144,
+    "initial_readout": "same frozen seed-17 initialization",
+    "selector": "same hierarchical macro NLL validation selector",
+    "fresh_data_intervention": "sampling pool",
+    "preprocessing_intervention": "center-crop versus full-extent image/video features"
+  },
+  "accounting_semantics": {
+    "receipt_field": "unique_questions",
+    "meaning": "number of distinct training sample IDs seen",
+    "not_proven": "number of unique normalized question/candidate contents among those IDs",
+    "content_pair_audit": "Separate corpus-level audit reports 24,950 exact question/candidate pairs."
+  },
+  "factorial_analysis": {
+    "artifact": "C:/CodexArtifacts/pretrained-reuse-r2/native-coverage-factorial-comparison-03/factorial-comparison.json",
+    "artifact_sha256": "0c61240d3e46aecf0ee41902f0097b281dd8e4a139cf52c38ae8fc15bd59eac2",
+    "step": 32768,
+    "replicates": 10000,
+    "seed": 17,
+    "bootstrap_unit": "paired validation groups within modality",
+    "sealed_audit_loaded": false
+  },
+  "cells": {
+    "center_repeat": {
+      "run_directory": "C:/CodexArtifacts/pretrained-reuse-r2/native-long-budget-fit-01",
+      "preprocessing": "center-crop",
+      "sampling": "repeat pool",
+      "source_commit": "8756a09f582554c0321ed5ece71846d6b19469cd",
+      "config_sha256": "19e4a1f005856684950fb229a12d757768eb7369787ad08b40b3f85de2ba3e45",
+      "result_sha256": "645bedbe73ed508fad68c4f636a41df6c8630cd996641c44ce2a87d31550250b",
+      "best_step": 8192,
+      "selected_accounting": {"presentations": 65536, "distinct_ids": 6656, "repeated_presentations": 58880, "unique_media_assets": 3114},
+      "run_accounting": {"presentations": 262144, "distinct_ids": 6656, "repeated_presentations": 255488, "unique_media_assets": 3114},
+      "selected_metrics": {"macro_accuracy": 0.37417434202153466, "macro_nll": 1.6302494144920978, "macro_brier": 0.7056740208710068, "macro_ece": 0.12608094057054317},
+      "fixed_32768_metrics": {"macro_accuracy": 0.456966879175824, "macro_nll": 4.84811427116595, "macro_brier": 0.815460825078823, "macro_ece": 0.311578763564747, "video_accuracy": 0.3725, "video_nll": 12.8188650274096}
+    },
+    "center_fresh": {
+      "run_directory": "C:/CodexArtifacts/pretrained-reuse-r2/native-coverage-long-fresh-fit-01",
+      "preprocessing": "center-crop",
+      "sampling": "fresh pool",
+      "source_commit": "cb68d786e15d94152960e20db7081de11b94fa24",
+      "config_sha256": "7a6a026d82a121187ef3f252846c7c1b4101f141ca2790e880147b78445a2cae",
+      "result_sha256": "c93da50addd7e92760cfe1878b126c2fcf8953612d8afd2d106d86d9cec779bf",
+      "sampling_sha256": "ce0acd5067d22cc844f8fd16beb67a22bbb4213e9956f3a8158dc888543dba8b",
+      "best_step": 8192,
+      "selected_accounting": {"presentations": 65536, "distinct_ids": 12800, "repeated_presentations": 52736, "unique_media_assets": 5385},
+      "run_accounting": {"presentations": 262144, "distinct_ids": 12800, "repeated_presentations": 249344, "unique_media_assets": 5385},
+      "selected_metrics": {"macro_accuracy": 0.36380113494011956, "macro_nll": 1.6590777315039529, "macro_brier": 0.7215155250019697, "macro_ece": 0.1322430629966344},
+      "fixed_32768_metrics": {"macro_accuracy": 0.487669364095924, "macro_nll": 4.1993614337311, "macro_brier": 0.730961897466433, "macro_ece": 0.245835300179, "video_accuracy": 0.385, "video_nll": 12.1738847027926}
+    },
+    "full_repeat": {
+      "run_directory": "C:/CodexArtifacts/pretrained-reuse-r2/native-full-extent-fit-01",
+      "preprocessing": "full-extent",
+      "sampling": "repeat pool",
+      "source_commit": "ce705f8087692358bf32ca86dfcbe0162b66564a",
+      "config_sha256": "d59429a49b63a4c835fb44630cb84d769935844ceeb19be6dc4fa81fd653cee2",
+      "result_sha256": "f87f4194992a22d6b3bd2095d725725c6debfa35188c1c9b585ee6b0fbaf0a83",
+      "best_step": 12288,
+      "selected_accounting": {"presentations": 98304, "distinct_ids": 6656, "repeated_presentations": 91648, "unique_media_assets": 3114},
+      "run_accounting": {"presentations": 262144, "distinct_ids": 6656, "repeated_presentations": 255488, "unique_media_assets": 3114},
+      "selected_metrics": {"macro_accuracy": 0.3875887425856237, "macro_nll": 1.6735113805050017, "macro_brier": 0.7174324154092143, "macro_ece": 0.13535088621677094},
+      "fixed_32768_metrics": {"macro_accuracy": 0.416812064406451, "macro_nll": 3.20602749328849, "macro_brier": 0.836351036134568, "macro_ece": 0.304786884565157, "video_accuracy": 0.3375, "video_nll": 6.26077653107009}
+    },
+    "full_fresh": {
+      "run_directory": "C:/CodexArtifacts/pretrained-reuse-r2/native-full-extent-fresh-long-fit-04",
+      "preprocessing": "full-extent",
+      "sampling": "fresh pool",
+      "source_commit": "dbdb2a89c39d41d6c351c2b7be471bdb13e2d259",
+      "config_sha256": "7758008edcfcedee819a6ed15b1f546f865568b2bfb56cc57a42ac2202138cb5",
+      "result_sha256": "dcc2190da3167d5fdaa2f30bb166a999d3ae0104d5a08e55cc1181f855c0df54",
+      "best_step": 4096,
+      "selected_accounting": {"presentations": 32768, "distinct_ids": 12800, "repeated_presentations": 19968, "unique_media_assets": 5385},
+      "run_accounting": {"presentations": 262144, "distinct_ids": 12800, "repeated_presentations": 249344, "unique_media_assets": 5385},
+      "selected_metrics": {"macro_accuracy": 0.3378513623734092, "macro_nll": 1.642531198497115, "macro_brier": 0.7209924117158584, "macro_ece": 0.08767341694927547},
+      "fixed_32768_metrics": {"macro_accuracy": 0.472311469090127, "macro_nll": 3.41291575014601, "macro_brier": 0.752286972039737, "macro_ece": 0.247116537930955, "video_accuracy": 0.33, "video_nll": 9.10185149330192}
+    }
+  },
+  "selected_step_effects": {
+    "center_fresh_minus_center_repeat": {"macro_accuracy": -0.0103732070814151, "macro_nll": 0.0288283170118551, "macro_brier": 0.015841504130963, "macro_ece": 0.0061621224260912},
+    "full_fresh_minus_full_repeat": {"macro_accuracy": -0.0497373802122145, "macro_nll": -0.0309801820078867, "macro_brier": 0.0035599963066441, "macro_ece": -0.0476774692674955}
+  },
+  "fixed_endpoint_effects": {
+    "center_fresh_minus_center_repeat": {"macro_accuracy": 0.0307024849201001, "macro_nll": -0.64875283743485, "macro_brier": -0.0844989276123903, "macro_ece": -0.065743463385747},
+    "full_fresh_minus_full_repeat": {"macro_accuracy": 0.0554994046836759, "macro_nll": 0.206888256857521, "macro_brier": -0.0840640640948311, "macro_ece": -0.0576703466342015, "video_accuracy": -0.0075, "video_nll": 2.84107496223183}
+  },
+  "full_extent_fresh_vs_repeat_bootstrap": {
+    "macro_accuracy_estimate": 0.0534520323392508,
+    "macro_accuracy_95_percentile_interval": [0.0316570925773823, 0.0875893093546428],
+    "macro_nll_estimate": 0.180657430693152,
+    "macro_nll_95_percentile_interval": [-0.102338196138419, 0.459234196919628],
+    "video_nll_estimate": 2.84107496223183,
+    "video_nll_95_percentile_interval": [1.74092422722301, 3.96222492480038]
+  },
+  "interpretation": "Fresh sample IDs improve fixed-endpoint macro Accuracy in this single-seed, selection-exposed validation comparison, but macro NLL and Video NLL worsen in the full-extent cell. Best-checkpoint comparisons have a different Accuracy direction because selected steps differ. This does not identify unique data as the sole cause or establish product quality.",
+  "no_new_fit": true,
+  "gpu_used": false,
+  "sealed_audit_loaded": false,
+  "legacy_runs_or_checkpoints_modified": false,
+  "original_readiness_manifest_modified": false
+}

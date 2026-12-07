@@ -34,6 +34,10 @@ def panel_rows():
     return rows
 
 
+def test_default_full_fresh_fit_points_to_completed_pinned_attempt():
+    assert FIT_DIRS["full_fresh"] == "native-full-extent-fresh-long-fit-04"
+
+
 def scores(rows, correct_margin):
     values = np.zeros((len(rows), 2), dtype=np.float64)
     values[:, 0] = correct_margin
