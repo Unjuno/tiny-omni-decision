@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-five-task-target-support-20261208",
+  "status": "RAW_PARQUET_SUPPORT_CONFIRMED_NARROW_ACTION_PILOT_ONLY",
+  "source_commit": "c7f61c0ef2c5133bb636ec0659815f2ece194f48",
+  "dataset_revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+  "license": "CC-BY-4.0",
+  "source_split": {
+    "artifact_sha256": "e058665a2f2065e82c48769d99cb5d7884ff4ba45fefcef86a6e7c6fac375722",
+    "canonical_sha256": "9afcd483248ecf37eb549e4bdbdcd95039163201c30bde0c9b3fda80ad5ba09d",
+    "train_scene_groups": 194,
+    "validation_scene_groups": 49,
+    "overlap": 0
+  },
+  "inputs": {
+    "four_task_collection_audit_sha256": "8fdcbd84d7315b6b119dc2bb17e93fa039373e4c5c0e4086437987774a8f4cd4",
+    "get_toasted_bread_audit_sha256": "c984261cd15de702a2ae488df3b0d42b583c1339cdf55106d36c72a65b16c2ac",
+    "five_task_receipt_sha256": "46ecba65c3e90d4b3d490e4f10e50d22ebefb135ff5b1d15513c9de14e17e3cc"
+  },
+  "result": {
+    "artifact_path_outside_repository": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-five-task-union-20261208-attempt-05/target-support-audit.json",
+    "artifact_sha256": "3f39abbb05634f7a8b0697078f1feeae84530cea90c5d2a18264382586884fec",
+    "source_archive_sha256_verified": true,
+    "all_tasks_have_nonconstant_action_dimensions_in_train_and_validation": true,
+    "state_dimensions": 16,
+    "nonconstant_state_dimensions": 14,
+    "action_dimensions": 12,
+    "nonconstant_action_dimensions_by_task": {
+      "ChooseRipeFruit": 7,
+      "GetToastedBread": 11,
+      "MultistepSteaming": 11,
+      "PortionOnSize": 11,
+      "SizeSorting": 7
+    },
+    "reward_positive_frame_fraction_range": [0.00937, 0.03929],
+    "episodes_with_any_positive_reward": "all selected episodes",
+    "episodes_with_terminal_done": "all selected episodes; terminal-row marker only",
+    "validation_scene_groups_per_task_range": [8, 14],
+    "multistep_steaming_instruction_ids_train": 41,
+    "multistep_steaming_instruction_ids_validation": 9,
+    "multistep_steaming_instruction_ids_shared": 3
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "pyarrow": "25.0.1",
+    "device": "CPU",
+    "package_install_or_upgrade": false,
+    "gpu_used": false,
+    "cloud_used": false
+  },
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_robocasa365_five_task_support.py",
+    "script_sha256": "82178740d1ef3686d4feb616763b2578ad9f435329611b465a186ebb8a435f4a",
+    "tests": "tests/test_audit_robocasa365_five_task_support.py",
+    "tests_sha256": "a40ce46b44304c3f3634091e5d213dc80935e18e2daa033167cad1f4597f7fb7",
+    "focused_tests_passed": 4,
+    "ruff": "passed",
+    "full_pytest": "3197 passed, 11 skipped"
+  },
+  "fit_admitted": false,
+  "limitations": [
+    "Dense action targets do not provide supplied-option probability labels.",
+    "Sparse positive rewards and terminal markers do not establish a balanced outcome-quality target.",
+    "Validation has only 8–14 independent scene groups per task.",
+    "MultistepSteaming has only three instruction IDs shared between train and validation.",
+    "No frozen-feature model was fitted or evaluated in this audit."
+  ]
+}

@@ -12,6 +12,17 @@ pilot, not admitted for fitting. See the
 [split audit](docs/pretrained_reuse/R2_ROBOCASA365_FIVE_TASK_GROUP_SPLIT_20261208.md)
 and [manifest](manifests/pretrained_reuse/robocasa365-five-task-group-split-20261208.json).
 
+**2026-12-08 R2 RoboCasa365 raw target-support follow-up:** Rehashed all five
+source archives and directly read Parquet only for episodes assigned to the
+frozen split. Each task has nonconstant 12D action targets (7–11 varying dims)
+and 16D state (14 varying dims), but rewards are sparse and terminal flags mark
+the last row of every episode. Validation remains 8–14 scenes per task; only 3
+MultistepSteaming instruction IDs are shared across train/validation. This
+supports at most a narrow action-prediction probe with image/state/instruction
+controls, not an option-probability or general multimodal quality claim. No
+fitting was done. See the [support audit](docs/pretrained_reuse/R2_ROBOCASA365_FIVE_TASK_TARGET_SUPPORT_20261208.md)
+and [manifest](manifests/pretrained_reuse/robocasa365-five-task-target-support-20261208.json).
+
 **2026-12-08 R2 Open Images pilot label-support check:** A pinned join of the
 82 TRAIN records whose pages displayed CC BY 2.0 against human-verified TRAIN
 labels found 409 image/class labels, but no class had 10 positive and 10
