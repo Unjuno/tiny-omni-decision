@@ -4527,3 +4527,14 @@ boundaries, and rare classes also limit claims. Metadata only was inspected;
 no dataset payload, model, GPU, training, evaluation, or sealed audit was
 accessed. See the [source/task screen](docs/pretrained_reuse/R2_PULSE_SOURCE_TASK_SCREEN_20261207.md)
 and [pinned manifest](manifests/pretrained_reuse/pulse-source-task-screen-20261207.json).
+
+**2026-12-07 R2 EgoAtlas-100h metadata-only lead:** At pinned Hub revision
+`024aebf5a32d9c05462ef114a511e71b57cc9296`, the publisher reports CC BY 4.0
+commercial-use permission, 422 workers, 109 sites, task annotations, stereo
+video, IMU, and 6-DoF head pose. This is a stronger potential product-data
+lead than NC-only sources, but worker/group independence and task-label quality
+remain unverified; the repository requires a manual request with personal/work
+details, and the full export is 1.41 TB. No request or payload access was made.
+Do not acquire until a user-authorized metadata audit can verify a compact,
+group-disjoint task cohort. See the [metadata-only screen](docs/pretrained_reuse/R2_EGOATLAS_SOURCE_TASK_SCREEN_20261207.md)
+and [manifest](manifests/pretrained_reuse/ego-atlas-source-task-screen-20261207.json).

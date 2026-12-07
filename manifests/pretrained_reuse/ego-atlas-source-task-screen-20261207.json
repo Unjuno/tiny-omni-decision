@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "screen_id": "ego-atlas-source-task-screen-20261207",
+  "screened_at": "2026-12-07",
+  "status": "PROMISING_PRODUCT_DATA_CANDIDATE_METADATA_ONLY_ACCESS_PENDING",
+  "source": {
+    "name": "EgoAtlas-100h",
+    "publisher": "FPV Labs",
+    "repository": "https://huggingface.co/datasets/fpvlabs/ego-atlas-100",
+    "revision": "024aebf5a32d9c05462ef114a511e71b57cc9296",
+    "pinned_readme_sha256": "406802162cf8da7235d38fadcc7e7eef1bfaf007b74180e950db511aa9441884",
+    "license": "CC BY 4.0",
+    "publisher_states_commercial_training_allowed": true,
+    "access_gate": "manual approval; requests full name, work email, affiliation, intended use, and product/research area",
+    "access_request_submitted": false
+  },
+  "publisher_reported_data_shape": {
+    "hours": 100,
+    "episodes": 5439,
+    "workers": 422,
+    "sites": 109,
+    "industries": 21,
+    "scenarios": 55,
+    "scene_types": 275,
+    "canonical_tasks": 330,
+    "job_titles": 106,
+    "countries": 5,
+    "modalities": ["stereo_video", "imu", "visual_inertial_head_pose"],
+    "audio": false,
+    "estimated_export_size_tb": 1.41,
+    "task_contract": "task/skill temporal annotations; supplied-option calibrated Decision task not established"
+  },
+  "quality_gate": {
+    "minimum_examples": 1000,
+    "minimum_independent_groups": 200,
+    "example_count_claimed": 5439,
+    "worker_count_claimed": 422,
+    "independent_group_count_verified": false,
+    "task_label_quality_audited": false,
+    "group_overlap_audited": false,
+    "modality_completeness_audited": false,
+    "blind_expert_adjudication_reported_in_public_card": false,
+    "product_quality_pass_eligible": false
+  },
+  "acquisition": {
+    "pinned_readme_only": true,
+    "metadata_payload_downloaded": false,
+    "labels_opened": false,
+    "media_opened": false,
+    "personal_information_submitted": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_EGOATLAS_SOURCE_TASK_SCREEN_20261207.md"
+}
