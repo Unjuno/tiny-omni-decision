@@ -40,8 +40,11 @@
     "raw_key_matches_including_any_invalid_sentinel": 1827,
     "raw_key_nonmatches": 221,
     "raw_key_membership_rate_including_any_invalid_sentinel": 0.89208984375,
-    "sample_rows_with_invalid_scene_id_minus_one": null,
-    "valid_scene_label_join_rows": null,
+    "sample_rows_with_invalid_scene_id_minus_one": 49,
+    "valid_scene_id_rows": 1999,
+    "valid_scene_label_join_rows": 1778,
+    "valid_scene_label_join_rate": 0.8894447223611806,
+    "valid_scene_label_join_rate_of_all_sample_rows": 0.8681640625,
     "unique_raw_scene_ids_in_sample": 870,
     "persisted_join_keys_or_raw_labels": false,
     "sample_is_a_split": false
@@ -57,5 +60,6 @@
   },
   "external_raw_run_summary_sha256": "0e134769aba0597fd2ddb37fcbf7d3d7030104ebc8bf3e8e385fc35c068f08cc",
   "external_corrected_interpretation_receipt_sha256": "181122dbe8db48d0510e5249311ea4ae48d18ab7047ebfbc6849176305ef6fd2",
-  "report": "docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_AUDIT_20261208.md"
+  "external_pinned_coverage_recheck_sha256": "6cb8ffb4720b749e372c7db6a68ae40da1349b84fcbdde693c0137600cc428eb",
+  "report": "docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_CORRECTION_20261208.md"
 }

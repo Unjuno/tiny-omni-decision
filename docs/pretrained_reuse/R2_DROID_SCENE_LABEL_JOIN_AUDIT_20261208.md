@@ -2,6 +2,13 @@
 
 ## Decision
 
+**Correction:** The initial aggregate omitted the sample count for invalid
+`scene_id = -1` rows. A same-sample, generation-pinned recheck found 49 such
+rows and corrected the valid-ID join to 1,778/1,999 (88.94%). See the
+[correction record](R2_DROID_SCENE_LABEL_JOIN_CORRECTION_20261208.md). The
+initial 89.21% raw equality rate and class counts including the sentinel are
+not valid coverage/class-balance estimates.
+
 The supplemental table provides coarse GPT-4V scene-category annotations for
 collection `scene_id`s. It does **not** provide the paper's manually
 consolidated physical-workspace identity map, so it does not close DROID's

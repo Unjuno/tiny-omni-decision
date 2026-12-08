@@ -5681,6 +5681,16 @@ and [manifest](manifests/pretrained_reuse/cap-collector-split-followup-20261208.
 
 **2026-12-08 R2 DROID supplemental scene-label join:** The pinned CC BY 4.0 supplemental table has 2,079 valid collection scene IDs plus one invalid sentinel and skewed GPT-4V room-category labels. A raw key-membership check matched 1,827/2,048 sampled rows, but mistakenly allowed sentinel `-1`; valid scene-label coverage is UNKNOWN and must not be reported as 89.21%. The labels still do not provide workspace deduplication, task outcomes, or an independent Decision split. No media, trajectories, evaluation data, model, or GPU was accessed. See [join audit](docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_AUDIT_20261208.md) and [manifest](manifests/pretrained_reuse/droid-scene-label-join-audit-20261208.json).
 
+**2026-12-08 R2 DROID sentinel-corrected scene-label coverage:** A re-fetch of
+the exact 2,048 pinned TRAIN metadata objects verified all byte lengths, GCS
+MD5s, and SHA-256 values. It found 49 invalid `scene_id=-1` rows; excluding
+them gives a corrected metadata join of 1,778/1,999 valid-ID rows (88.94%).
+This does not establish physical-workspace independence or authorize fitting;
+the scene labels are coarse GPT-4V categories, and corrected per-class counts
+are unavailable because the earlier receipt preserved aggregates only. No
+media/trajectory, validation/test/audit data, model, or GPU was used. See
+[correction](docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_CORRECTION_20261208.md).
+
 **2026-12-08 R2 shared-loss gradient interpretation:** Recomputing from the existing hash-pinned TRAIN-only gradient audit shows that, although 66/68 groups had negative primary/auxiliary gradient cosine at initialization, the configured λ=1 combined Euclidean descent direction had a positive first-order projection for both losses in all 68 groups. The same held at the validation-selected checkpoint. This does not establish one global minibatch direction, AdamW behavior, or generalization; it gives no evidence that PCGrad is needed for this run. Keep the data gate open: one simulated task family, imbalanced auxiliary target, and 15 exposed validation groups. No refit, validation access, or GPU was used. See [analysis](docs/pretrained_reuse/R2_ROBOCASA_TRAIN_GRADIENT_CONFLICT_AUDIT_20261207.md#does-the-configured-weighted-sum-direction-harm-either-train-loss-locally), [reproducer](scripts/pretrained_reuse/analyze_robocasa_gradient_sum_projection.py), and [receipt](manifests/pretrained_reuse/robocasa-gradient-sum-projection-20261208.json).
 
 **2026-12-08 R2 AVPS-360 fixed probability ensemble:** A no-training CPU audit

@@ -19,7 +19,11 @@ def test_droid_scene_labels_do_not_close_workspace_split_gate():
         + join["raw_key_nonmatches"]
         == join["sample_records"]
     )
-    assert join["valid_scene_label_join_rows"] is None
+    assert join["sample_rows_with_invalid_scene_id_minus_one"] == 49
+    assert join["valid_scene_id_rows"] == 1999
+    assert join["valid_scene_label_join_rows"] == 1778
+    assert join["valid_scene_label_join_rate"] == 1778 / 1999
+    assert join["valid_scene_label_join_rate_of_all_sample_rows"] == 1778 / 2048
     assert join["persisted_join_keys_or_raw_labels"] is False
     assert admission["physical_workspace_deduplication_verified"] is False
     assert admission["group_disjoint_split_verified"] is False
