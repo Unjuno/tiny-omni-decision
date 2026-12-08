@@ -1,3 +1,5 @@
+**2026-12-09 R2 CATER TRAIN data-quality follow-up:** Completed a pinned integrity scan of all 100 TRAIN shards (39,364 examples; 8.82 GB streamed, no raw shards saved). Content-derived 80/10/10 folds have zero exact initial-state/video-hash overlap, but are not a sealed audit or canonical scene split. Mask-to-position mismatch affects 1,274,729 visible entity-frame slots (11.72%), concentrated in channels 5–10; mask channel semantics remain unresolved. Camera matrices changed in all 399 clips in sampled shard 0. The source appears Apache-2.0 under original CATER terms, with mirror payload scope inferred. CATER remains **not admitted for fitting** pending mask/identity semantics and cross-corpus overlap checks. See [full data-quality report](docs/pretrained_reuse/R2_CATER_MASKED_TEMPORAL_DATA_AUDIT_20261209.md) and [audit manifest](manifests/pretrained_reuse/cater-masked-temporal-data-audit-20261209.json).
+
 **2026-12-09 R2 CATER-with-masks multi-output data check:** A bounded,
 generation-pinned sample of 1,197 TRAIN records (three shards, 267 MB streamed)
 found 38,829 visible entity/frame mask slots with non-finite aligned XYZ

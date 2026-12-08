@@ -2,6 +2,11 @@
 
 ## Decision
 
+The initial sample-only decision below is superseded by the complete TRAIN
+follow-up later in this report. CATER is still not admitted for fitting, now
+because mask/slot semantics and overlap gates remain unresolved rather than
+because no license evidence was available.
+
 `DATA_SAMPLE_AUDIT_ONLY_NOT_ADMITTED_FOR_FIT`. This sample shows that the
 DeepMind CATER-with-masks representation has useful dense temporal mask
 targets, but it does not yet establish a license grant covering the data, a
@@ -108,7 +113,8 @@ action/observation sequences support an actual closed-loop evaluation.
 ## Reproduction and checks
 
 - Audit script: `scripts/pretrained_reuse/audit_cater_mask_tfrecord.py`.
-- CPU tests: `tests/test_audit_cater_mask_tfrecord.py` — 6 passed.
+- CPU tests: `tests/test_audit_cater_mask_tfrecord.py` — 10 passed after the
+  follow-up; full suite — 3,319 passed, 11 skipped.
 - Ruff on the audit and its tests — passed.
 - GPU, model, training, validation, sealed audit, and TEST payloads — not used.
 - Legacy worktrees, datasets, runs, and checkpoints — unchanged.
@@ -116,3 +122,71 @@ action/observation sequences support an actual closed-loop evaluation.
 Primary source links: [pinned DeepMind reader](https://github.com/google-deepmind/multi_object_datasets/blob/a32c3bcbb4c75cb7243894d45fb6f226cd906f65/cater_with_masks.py),
 [pinned multi-object dataset README](https://github.com/google-deepmind/multi_object_datasets/blob/a32c3bcbb4c75cb7243894d45fb6f226cd906f65/README.md),
 and [pinned original CATER README](https://github.com/rohitgirdhar/CATER/blob/13a19643f1a2fb24e931df25abd74353e4f2fdcb/README.md).
+
+## Follow-up: complete TRAIN integrity scan and target-quality recheck
+
+The three-shard sample above was extended on 2026-12-09 with all 100 pinned
+TRAIN shards. This supersedes the earlier sample-only counts, but does not
+turn the derived 10% holdout into a blind audit: every TRAIN example was read
+for structural and mask/position consistency. No task labels, model loss,
+validation or TEST payload, GPU, or raw shard file was used.
+
+- Source: the same pinned DeepMind mirror and immutable inventory above.
+- Streamed 8,823,864,571 compressed bytes; all 100 object generations, lengths,
+  GCS MD5 values, and zlib streams passed. TFRecord per-frame CRC was disabled
+  for throughput, so the record CRC itself is not asserted as verified.
+- Parsed 39,364 TRAIN examples. The SHA256 of each complete rendered video and
+  the first RGB+mask state were unique in this corpus. A deterministic seed-17
+  80/10/10 grouping yielded 31,446 train, 4,004 validation, and 3,914
+  `reserved_train_holdout` rows. Cross-fold exact video and initial-state hash
+  overlap is zero. These content hashes do not establish canonical physical
+  scene identity or cross-corpus independence. The reserved partition is not
+  sealed because the full TRAIN source was scanned.
+- Ordered sample-ID hashes: train
+  `6f1ae6e3896d27be27fe1fd57da70d68b49add0773dc584bdba1ec8cd2d5ffdd`,
+  validation
+  `8736a73103e7472cc79a5aaaa4701f6374985c48ed83d332bb017e58d939532c`,
+  reserved
+  `5004d6edacd1763633768814e01bcb30dee71b94474f84661323083f5b3a9f81`.
+- Across TRAIN, 10,883,241 entity/frame mask slots were visible; 1,274,729
+  visible slots aligned with non-finite XYZ (11.72%). This is concentrated in
+  entity slots 5–10. Slots 0–4 had no non-finite positions in this scan; for
+  slots 5–10, visible/non-finite counts were respectively 212,173 / 214,962,
+  213,409 / 431,607, 211,012 / 645,810, 214,147 / 864,006, 211,765 / 1,080,849,
+  and 212,223 / 1,299,012. Non-finite values cannot be silently imputed as
+  trajectory labels. The concentration may reflect padded entities or a
+  channel/identity convention; that interpretation remains unverified.
+- Mask bytes include values 0–255 in every record, and endpoint channels show
+  overlapping nonzero pixels (sample shard 0: mean 604 pixels at frame 0 and
+  415 at frame 32). The large area in slot 0 suggests a background-like
+  channel, but this is only an inference. Confirming exact channel semantics,
+  object identity, and whether masks are binary/soft is a data gate before
+  defining segmentation or tracking loss.
+- Camera matrices are finite and temporally changing in all 399 records of
+  sample shard 0; total unique per-frame poses were 12,369 across those clips.
+  This supports a camera-state prediction target for a narrow diagnostic, but
+  does not establish a useful Decision label or generalization.
+
+The original CATER README explicitly states “CATER is Apache 2.0 licensed” and
+the pinned DeepMind repository presents the CATER dataset and mask reader under
+its Apache-2.0 repository terms. I therefore assess the source as apparently
+Apache-2.0 with attribution/license retention; that the mirror's exact payload
+is covered is an evidence-based inference, not a separate dataset-specific
+license statement. This removes the earlier blanket license-review blocker,
+but it does not clear the label semantics, canonical grouping, or project
+corpus overlap gates.
+
+Full audit outputs remain outside Git:
+
+- normalized receipt: `C:/CodexArtifacts/pretrained-reuse-r2-local/cater-with-masks-gcs-audit-20261209-attempt-04/train-only-audit.json`, SHA-256
+  `d2096e80a576953e96456c14b7f3465d9a89a16561b8d4d58fc7ee245a202726`;
+- preserved original raw receipt: `.../train-only-audit-raw-v1.json`, SHA-256
+  `6389387a9708b733ea323efe3cc5e3db49245e297899a5a1a74141f5b3fe2445`;
+- current sample camera receipt: `C:/CodexArtifacts/pretrained-reuse-r2-local/cater-with-masks-gcs-audit-20261209-attempt-07/camera-shard0.json`, SHA-256
+  `5189a815a908a28c626aa67139a0ccB738ccbab3e5629f0c6d3e0a769ef35591`.
+
+**Updated data decision:** CATER is licensed sufficiently to continue provenance
+work and has substantial unique synthetic temporal data, but it is **not yet
+admitted for fitting**. First resolve mask/slot semantics and check exact media
+and source overlap against existing project corpora. Do not use this synthetic
+benchmark to claim real-world video or Omni quality.

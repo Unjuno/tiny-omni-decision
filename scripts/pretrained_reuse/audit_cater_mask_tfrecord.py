@@ -7,7 +7,9 @@ import base64
 import hashlib
 import json
 import math
+import os
 import struct
+import sys
 import urllib.parse
 import urllib.request
 import zlib
@@ -202,31 +204,128 @@ def _parse_tfrecord_buffer(
     return records, offset
 
 
-def _audit_record(record: bytes) -> tuple[dict[str, int], str, int, dict[str, Any]]:
+def _audit_record(
+    record: bytes,
+) -> tuple[
+    dict[str, int],
+    dict[str, str],
+    int,
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+]:
     example = parse_example(record)
     position_mask_stats = count_position_mask_consistency(
         example["mask"], example["object_positions"]
     )
-    # Hash the first RGB frame, its masks, the initial camera, and initial
-    # object coordinates. This is a duplicate-scene heuristic, not proof of
-    # physical-scene independence.
-    signature = hashlib.sha256()
-    signature.update(example["image"][: 64 * 64 * 3])
-    signature.update(example["mask"][: 11 * 64 * 64])
-    signature.update(struct.pack("<16f", *example["camera_matrix"][:16]))
-    positions = example["object_positions"]
-    first_frame_positions = [
-        positions[entity * SEQUENCE_LENGTH * 3 + axis]
-        for entity in range(11)
-        for axis in range(3)
-    ]
-    signature.update(struct.pack("<33f", *first_frame_positions))
-    return {
+    temporal_mask_stats = audit_temporal_mask_support(example["mask"])
+    camera_stats = audit_camera_temporal_support(example["camera_matrix"])
+    # The initial rendered state is a grouping heuristic, not a publisher scene
+    # ID. Do not include camera or position features: camera variants and
+    # malformed position slots must not split an otherwise identical image.
+    initial_state = hashlib.sha256()
+    initial_state.update(example["image"][: 64 * 64 * 3])
+    initial_state.update(example["mask"][: 11 * 64 * 64])
+    identities = {
+        "sample_id": hashlib.sha256(record).hexdigest(),
+        "initial_state_group_id": initial_state.hexdigest(),
+        "video_asset_id": hashlib.sha256(example["image"]).hexdigest(),
+    }
+    return (
+        {
         "image_bytes": len(example["image"]),
         "mask_bytes": len(example["mask"]),
         "camera_floats": len(example["camera_matrix"]),
         "position_floats": len(example["object_positions"]),
-    }, signature.hexdigest(), example["non_finite_position_values"], position_mask_stats
+        },
+        identities,
+        example["non_finite_position_values"],
+        position_mask_stats,
+        temporal_mask_stats,
+        camera_stats,
+    )
+
+
+def make_grouped_splits(
+    records: list[dict[str, str]], *, seed: int = 17
+) -> dict[str, Any]:
+    """Assign complete initial-state groups to deterministic 80/10/10 folds."""
+    seen_ids: set[str] = set()
+    duplicate_sample_id_rows = 0
+    group_to_split: dict[str, str] = {}
+    split_records: dict[str, list[dict[str, str]]] = {
+        "train": [],
+        "validation": [],
+        "reserved_train_holdout": [],
+    }
+    for record in records:
+        sample_id = record["sample_id"]
+        group_id = record["initial_state_group_id"]
+        if sample_id in seen_ids:
+            duplicate_sample_id_rows += 1
+        seen_ids.add(sample_id)
+        split = group_to_split.get(group_id)
+        if split is None:
+            key = hashlib.sha256(f"cater-split-v1:{seed}:{group_id}".encode()).digest()
+            bucket = int.from_bytes(key[:8], "big") % 10
+            split = (
+                "train"
+                if bucket < 8
+                else "validation"
+                if bucket == 8
+                else "reserved_train_holdout"
+            )
+            group_to_split[group_id] = split
+        split_records[split].append(record)
+
+    split_groups = {
+        split: {record["initial_state_group_id"] for record in items}
+        for split, items in split_records.items()
+    }
+    split_media = {
+        split: {record["video_asset_id"] for record in items}
+        for split, items in split_records.items()
+    }
+    split_ids = {
+        split: [record["sample_id"] for record in items]
+        for split, items in split_records.items()
+    }
+    split_pairs = (
+        ("train", "validation"),
+        ("train", "reserved_train_holdout"),
+        ("validation", "reserved_train_holdout"),
+    )
+    for left, right in split_pairs:
+        if split_groups[left] & split_groups[right]:
+            raise ValueError(f"initial-state groups overlap: {left}/{right}")
+        if split_media[left] & split_media[right]:
+            raise ValueError(f"video asset IDs overlap: {left}/{right}")
+    return {
+        "algorithm": (
+            "SHA256('cater-split-v1:{seed}:' + initial_state_group_id) mod 10; "
+            "0-7 train, 8 validation, 9 reserved_train_holdout"
+        ),
+        "seed": seed,
+        "exact_duplicate_sample_id_rows": duplicate_sample_id_rows,
+        "counts": {
+            split: {
+                "examples": len(items),
+                "unique_initial_state_groups": len(split_groups[split]),
+                "unique_video_assets": len(split_media[split]),
+                "ordered_sample_ids_sha256": hashlib.sha256(
+                    "\n".join(split_ids[split]).encode()
+                ).hexdigest(),
+            }
+            for split, items in split_records.items()
+        },
+        "cross_split_initial_state_group_overlap": 0,
+        "cross_split_exact_video_asset_overlap": 0,
+        "ordered_records": [
+            {**record, "split": split}
+            for split, items in split_records.items()
+            for record in items
+        ],
+    }
 
 
 def count_position_mask_consistency(mask: bytes, positions: list[float]) -> dict[str, Any]:
@@ -260,6 +359,83 @@ def count_position_mask_consistency(mask: bytes, positions: list[float]) -> dict
     return {"totals": totals, "by_entity_slot": by_entity}
 
 
+def audit_temporal_mask_support(mask: bytes) -> dict[str, Any]:
+    """Summarize endpoint mask-slot persistence and pixel coverage."""
+    if len(mask) != MASK_BYTES:
+        raise ValueError("unexpected mask size")
+    pixels_per_frame = 64 * 64
+    visible_by_frame = []
+    for timestep in (0, SEQUENCE_LENGTH - 1):
+        slots = [
+            entity
+            for entity in range(11)
+            if mask.count(
+                0,
+                (timestep * 11 + entity) * pixels_per_frame,
+                (timestep * 11 + entity + 1) * pixels_per_frame,
+            )
+            != pixels_per_frame
+        ]
+        visible_by_frame.append(slots)
+
+    def pixel_coverage(timestep: int) -> dict[str, int]:
+        starts = [
+            (timestep * 11 + entity) * pixels_per_frame for entity in range(11)
+        ]
+        uncovered = 0
+        overlapping = 0
+        for pixel in range(pixels_per_frame):
+            covered = sum(mask[start + pixel] != 0 for start in starts)
+            uncovered += int(covered == 0)
+            overlapping += int(covered > 1)
+        return {"uncovered_pixels": uncovered, "overlapping_pixels": overlapping}
+
+    def nonzero_pixels_by_slot(timestep: int) -> list[int]:
+        return [
+            pixels_per_frame
+            - mask.count(
+                0,
+                (timestep * 11 + entity) * pixels_per_frame,
+                (timestep * 11 + entity + 1) * pixels_per_frame,
+            )
+            for entity in range(11)
+        ]
+
+    return {
+        "first_frame_visible_slots": visible_by_frame[0],
+        "last_frame_visible_slots": visible_by_frame[1],
+        "same_slot_visible_at_both_endpoints": sorted(
+            set(visible_by_frame[0]) & set(visible_by_frame[1])
+        ),
+        "mask_values": sorted(set(mask)),
+        "first_frame_nonzero_pixels_by_slot": nonzero_pixels_by_slot(0),
+        "last_frame_nonzero_pixels_by_slot": nonzero_pixels_by_slot(
+            SEQUENCE_LENGTH - 1
+        ),
+        "first_frame_pixel_coverage": pixel_coverage(0),
+        "last_frame_pixel_coverage": pixel_coverage(SEQUENCE_LENGTH - 1),
+    }
+
+
+def audit_camera_temporal_support(camera: list[float]) -> dict[str, Any]:
+    """Measure finite camera-pose changes over the 33-frame clip."""
+    if len(camera) != CAMERA_FLOATS or not all(math.isfinite(value) for value in camera):
+        raise ValueError("unexpected or non-finite camera_matrix")
+    frames = [camera[index * 16 : (index + 1) * 16] for index in range(SEQUENCE_LENGTH)]
+    changed_frames = sum(
+        frames[index] != frames[index - 1] for index in range(1, SEQUENCE_LENGTH)
+    )
+    return {
+        "unique_pose_count": len({struct.pack("<16f", *frame) for frame in frames}),
+        "records_with_camera_motion": int(changed_frames > 0),
+        "changed_adjacent_frame_pairs": changed_frames,
+        "first_last_mean_abs_difference": sum(
+            abs(first - last) for first, last in zip(frames[0], frames[-1], strict=True)
+        )
+        / 16,
+    }
+
+
 def audit_shard(item: dict[str, str]) -> dict[str, Any]:
     size = int(item["size"])
     if size > MAX_SHARD_BYTES:
@@ -281,7 +457,62 @@ def audit_shard(item: dict[str, str]) -> dict[str, Any]:
     position_mask_by_entity: dict[str, Counter[str]] = {
         str(entity): Counter() for entity in range(11)
     }
+    temporal_mask_totals: dict[str, Any] = {
+        "records": 0,
+        "mask_value_counts": Counter(),
+        "first_frame_visible_slot_counts": Counter(),
+        "last_frame_visible_slot_counts": Counter(),
+        "same_slot_visible_at_both_endpoints_counts": Counter(),
+        "first_frame_visible_by_slot": Counter(),
+        "last_frame_visible_by_slot": Counter(),
+        "same_slot_visible_at_both_endpoints_by_slot": Counter(),
+        "first_frame_nonzero_pixels_by_slot": Counter(),
+        "last_frame_nonzero_pixels_by_slot": Counter(),
+        "first_frame_uncovered_pixels": 0,
+        "first_frame_overlapping_pixels": 0,
+        "last_frame_uncovered_pixels": 0,
+        "last_frame_overlapping_pixels": 0,
+    }
+    camera_temporal_totals: Counter[str] = Counter()
+
+    def accumulate_temporal_mask_stats(stats: dict[str, Any]) -> None:
+        temporal_mask_totals["records"] += 1
+        temporal_mask_totals["mask_value_counts"].update(map(str, stats["mask_values"]))
+        for field, counter_name in (
+            ("first_frame_visible_slots", "first_frame_visible_slot_counts"),
+            ("last_frame_visible_slots", "last_frame_visible_slot_counts"),
+            (
+                "same_slot_visible_at_both_endpoints",
+                "same_slot_visible_at_both_endpoints_counts",
+            ),
+        ):
+            slots = stats[field]
+            temporal_mask_totals[counter_name][str(len(slots))] += 1
+            by_slot_name = {
+                "first_frame_visible_slots": "first_frame_visible_by_slot",
+                "last_frame_visible_slots": "last_frame_visible_by_slot",
+                "same_slot_visible_at_both_endpoints": (
+                    "same_slot_visible_at_both_endpoints_by_slot"
+                ),
+            }[field]
+            temporal_mask_totals[by_slot_name].update(map(str, slots))
+        for frame_key in ("first_frame", "last_frame"):
+            for coverage_key in ("uncovered_pixels", "overlapping_pixels"):
+                key = f"{frame_key}_{coverage_key}"
+                temporal_mask_totals[key] += stats[f"{frame_key}_pixel_coverage"][
+                    coverage_key
+                ]
+            temporal_mask_totals[f"{frame_key}_nonzero_pixels_by_slot"].update(
+                {
+                    str(slot): pixels
+                    for slot, pixels in enumerate(
+                        stats[f"{frame_key}_nonzero_pixels_by_slot"]
+                    )
+                }
+            )
+
     signature_counts: Counter[str] = Counter()
+    record_identities: list[dict[str, str]] = []
     shape_counts: Counter[tuple[tuple[str, int], ...]] = Counter()
     with urllib.request.urlopen(request, timeout=90) as response:
         while True:
@@ -295,13 +526,23 @@ def audit_shard(item: dict[str, str]) -> dict[str, Any]:
             tfrecord_buffer.extend(decoder.decompress(chunk))
             records, consumed = _parse_tfrecord_buffer(tfrecord_buffer, verify_crc=False)
             for record in records:
-                shape, signature, invalid_positions, position_mask_stats = _audit_record(record)
+                (
+                    shape,
+                    identities,
+                    invalid_positions,
+                    position_mask_stats,
+                    temporal_mask_stats,
+                    camera_stats,
+                ) = _audit_record(record)
                 shape_counts[tuple(sorted(shape.items()))] += 1
-                signature_counts[signature] += 1
+                signature_counts[identities["initial_state_group_id"]] += 1
+                record_identities.append(identities)
                 non_finite_position_values += invalid_positions
                 position_mask_totals.update(position_mask_stats["totals"])
                 for entity, entity_stats in position_mask_stats["by_entity_slot"].items():
                     position_mask_by_entity[entity].update(entity_stats)
+                accumulate_temporal_mask_stats(temporal_mask_stats)
+                camera_temporal_totals.update(camera_stats)
                 records_seen += 1
             if consumed:
                 del tfrecord_buffer[:consumed]
@@ -311,13 +552,23 @@ def audit_shard(item: dict[str, str]) -> dict[str, Any]:
         tfrecord_buffer, final=True, verify_crc=False
     )
     for record in records:
-        shape, signature, invalid_positions, position_mask_stats = _audit_record(record)
+        (
+            shape,
+            identities,
+            invalid_positions,
+            position_mask_stats,
+            temporal_mask_stats,
+            camera_stats,
+        ) = _audit_record(record)
         shape_counts[tuple(sorted(shape.items()))] += 1
-        signature_counts[signature] += 1
+        signature_counts[identities["initial_state_group_id"]] += 1
+        record_identities.append(identities)
         non_finite_position_values += invalid_positions
         position_mask_totals.update(position_mask_stats["totals"])
         for entity, entity_stats in position_mask_stats["by_entity_slot"].items():
             position_mask_by_entity[entity].update(entity_stats)
+        accumulate_temporal_mask_stats(temporal_mask_stats)
+        camera_temporal_totals.update(camera_stats)
         records_seen += 1
     del tfrecord_buffer[:consumed]
     if tfrecord_buffer:
@@ -346,16 +597,75 @@ def audit_shard(item: dict[str, str]) -> dict[str, Any]:
                 entity: dict(stats) for entity, stats in position_mask_by_entity.items()
             },
         },
+        "temporal_mask_support": {
+            key: dict(value) if isinstance(value, Counter) else value
+            for key, value in temporal_mask_totals.items()
+        },
+        "camera_temporal_support": {
+            "records": records_seen,
+            "records_with_camera_motion": camera_temporal_totals[
+                "records_with_camera_motion"
+            ],
+            "total_unique_pose_count": camera_temporal_totals["unique_pose_count"],
+            "total_changed_adjacent_frame_pairs": camera_temporal_totals[
+                "changed_adjacent_frame_pairs"
+            ],
+            "mean_first_last_pose_abs_difference": (
+                camera_temporal_totals["first_last_mean_abs_difference"]
+                / records_seen
+                if records_seen
+                else 0.0
+            ),
+        },
         "unique_initial_state_signatures": len(signature_counts),
         "duplicate_initial_state_signature_rows": records_seen - len(signature_counts),
+        "record_identities": record_identities,
         "record_feature_shapes": dict(next(iter(shape_counts))),
     }
+
+
+def _load_or_audit_shard(
+    item: dict[str, str],
+    *,
+    index: int,
+    inventory_sha256: str,
+    audit_code_sha256: str,
+    progress_dir: Path | None,
+) -> dict[str, Any]:
+    progress_path = progress_dir / f"shard-{index:03d}.json" if progress_dir else None
+    if progress_path is not None and progress_path.exists():
+        progress = json.loads(progress_path.read_text(encoding="utf-8"))
+        if (
+            progress.get("schema_version") != 1
+            or progress.get("shard_index") != index
+            or progress.get("inventory_sha256") != inventory_sha256
+            or progress.get("audit_code_sha256") != audit_code_sha256
+            or progress.get("pinned_object") != item
+        ):
+            raise ValueError(f"progress receipt does not match pinned shard {index}")
+        return progress["result"]
+
+    result = audit_shard(item)
+    if progress_path is not None:
+        progress = {
+            "schema_version": 1,
+            "shard_index": index,
+            "inventory_sha256": inventory_sha256,
+            "audit_code_sha256": audit_code_sha256,
+            "pinned_object": item,
+            "result": result,
+        }
+        temporary_path = progress_path.with_suffix(".json.tmp")
+        temporary_path.write_text(json.dumps(progress, separators=(",", ":")), encoding="utf-8")
+        os.replace(temporary_path, progress_path)
+    return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--progress-dir", type=Path)
     parser.add_argument("--shard-indexes", nargs="+", type=int, default=[0, 50, 99])
     args = parser.parse_args()
     inventory = json.loads(args.inventory.read_text(encoding="utf-8"))
@@ -365,24 +675,84 @@ def main() -> None:
         parser.error("every shard index must exist in train_shards")
     if len(indexes) != len(args.shard_indexes):
         parser.error("duplicate shard indexes are not allowed")
-    results = [audit_shard(items[index]) for index in indexes]
+    inventory_sha256 = hashlib.sha256(args.inventory.read_bytes()).hexdigest()
+    audit_code_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if args.progress_dir:
+        args.progress_dir.mkdir(parents=True, exist_ok=True)
+    results = []
+    for completed, index in enumerate(indexes, start=1):
+        try:
+            results.append(
+                _load_or_audit_shard(
+                    items[index],
+                    index=index,
+                    inventory_sha256=inventory_sha256,
+                    audit_code_sha256=audit_code_sha256,
+                    progress_dir=args.progress_dir,
+                )
+            )
+        except Exception as error:
+            raise RuntimeError(
+                f"TRAIN shard {index} failed ({completed}/{len(indexes)}): {error}"
+            ) from error
+        print(
+            f"Audited TRAIN shard {index} ({completed}/{len(indexes)})",
+            file=sys.stderr,
+            flush=True,
+        )
+    all_records = [
+        identity
+        for shard in results
+        for identity in shard["record_identities"]
+    ]
+    split_manifest = make_grouped_splits(all_records)
+    for shard in results:
+        del shard["record_identities"]
     receipt = {
         "schema_version": 1,
         "status": "PASS_PINNED_TRAIN_SHARD_PREFLIGHT",
         "source_revision": inventory["source_revision"],
-        "inventory_sha256": hashlib.sha256(args.inventory.read_bytes()).hexdigest(),
+        "inventory_sha256": inventory_sha256,
+        "audit_code_sha256": audit_code_sha256,
         "shard_indexes": indexes,
         "shards": results,
         "total_records": sum(item["records"] for item in results),
         "total_bytes_streamed": sum(item["bytes"] for item in results),
+        "all_train_initial_state_signature_groups": len(
+            {record["initial_state_group_id"] for record in all_records}
+        ),
+        "cross_shard_duplicate_initial_state_rows": len(all_records)
+        - len({record["initial_state_group_id"] for record in all_records}),
+        "split_manifest": split_manifest,
         "raw_shard_files_persisted": False,
         "gpu_used": False,
-        "validation_test_or_sealed_audit_opened": False,
+        "all_train_data_integrity_scanned": True,
+        "validation_or_test_split_payloads_accessed": False,
+        "sealed_evaluation_labels_or_metrics_read": False,
         "created_utc": datetime.now(UTC).isoformat(),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(receipt, indent=2))
+    print(
+        json.dumps(
+            {
+                "status": receipt["status"],
+                "source_revision": receipt["source_revision"],
+                "audit_code_sha256": receipt["audit_code_sha256"],
+                "total_records": receipt["total_records"],
+                "total_bytes_streamed": receipt["total_bytes_streamed"],
+                "all_train_initial_state_signature_groups": receipt[
+                    "all_train_initial_state_signature_groups"
+                ],
+                "cross_shard_duplicate_initial_state_rows": receipt[
+                    "cross_shard_duplicate_initial_state_rows"
+                ],
+                "split_counts": receipt["split_manifest"]["counts"],
+                "output": str(args.output),
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":
