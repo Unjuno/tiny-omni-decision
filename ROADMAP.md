@@ -1,3 +1,13 @@
+**2026-12-08 R2 IndEgo current-release recheck:** The Hub API still points to
+the previously audited revision `c822468b5e0c9c42ebbf2939d3be936c2b203704`;
+the restructuring warning and passed ETA remain. The public dataset viewer
+reports an Arrow float-to-int casting error while rendering its split. No rows,
+labels, payloads, or media were inspected. IndEgo remains outside fitting until
+the release structure, per-file footprint, participant identities, aligned
+target coverage, and group split are reconciled. See the
+[recheck](docs/pretrained_reuse/R2_INDEGO_CURRENT_RELEASE_RECHECK_20261208.md)
+and [receipt](manifests/pretrained_reuse/indego-current-release-recheck-20261208.json).
+
 **2026-12-08 R2 IndEgo synchronized multi-output source screen:** Pinned Hub
 revision `c822468b5e0c9c42ebbf2939d3be936c2b203704` is public and tagged
 CC BY 4.0, with synchronized video/audio/gaze/hand/motion and potential
