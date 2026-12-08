@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "screen_id": "cuhk-x-source-screen-20261208",
+  "screened_at": "2026-12-08",
+  "status": "NOT_ADMITTED_FOR_PRODUCT_FITTING",
+  "source": {
+    "name": "CUHK-X",
+    "publisher": "The CUHK-X project",
+    "official_repository": "https://github.com/openaiotlab/CUHK-X",
+    "observed_revision": "UNKNOWN_NOT_FETCHED",
+    "reported_samples": 64267,
+    "reported_participants": 30,
+    "reported_environments": 2,
+    "modalities": ["RGB video", "depth", "infrared", "thermal", "IMU", "mmWave radar", "skeleton"],
+    "tasks": ["human action recognition", "human activity understanding", "sequential next-action reasoning"],
+    "data_terms": "NONCOMMERCIAL_RESEARCH_DUA; NOT REDISTRIBUTABLE",
+    "derived_annotation_license": "CC BY 4.0",
+    "underlying_data_product_rights": "NOT_GRANTED_BY_DERIVED_ANNOTATION_LICENSE"
+  },
+  "decision": "NOT_ADMITTED_FOR_PRODUCT_FITTING",
+  "reasons": [
+    "underlying dataset is limited to non-commercial research under a DUA",
+    "30 reported participants are below the provisional 200 independent-group floor",
+    "published tasks are not calibrated supplied-option Decision probabilities"
+  ],
+  "relevance": {
+    "shared_temporal_representation_with_distinct_outputs": "TECHNICALLY_RELEVANT_RESEARCH_TEMPLATE",
+    "quality_evidence_for_this_project": false
+  },
+  "accessed": {
+    "public_project_repository_page": true,
+    "git_revision_fetched": false,
+    "dua_requested_or_accepted": false,
+    "data_payload_or_annotations": false,
+    "media_or_sensor_signals": false,
+    "model_or_gpu": false
+  },
+  "report": "docs/pretrained_reuse/R2_CUHK_X_SOURCE_SCREEN_20261208.md"
+}

@@ -1,3 +1,14 @@
+**2026-12-08 R2 CUHK-X source/license screen:** The official CUHK-X
+repository describes 64,267 samples, seven synchronized modalities, and
+multiple action/sequence tasks, which is a close research fit for a shared
+temporal latent with distinct output heads. However, the underlying dataset is
+distributed under a non-commercial Data Use Agreement and is not
+redistributable; CC BY 4.0 applies only to derived annotations/splits. Its 30
+participants also fall short of the provisional independent-group floor.
+Keep `NOT_ADMITTED_FOR_PRODUCT_FITTING`; no DUA was requested or accepted and
+no dataset payload was accessed. See [source screen](docs/pretrained_reuse/R2_CUHK_X_SOURCE_SCREEN_20261208.md)
+and [receipt](manifests/pretrained_reuse/cuhk-x-source-screen-20261208.json).
+
 **2026-12-08 R2 MMCSG multi-output source screen:** Meta's MMCSG is a close
 audio/video/IMU plus transcript/speaker-label candidate, but the official
 dataset page limits the stated purpose to research, the archived baseline repo
