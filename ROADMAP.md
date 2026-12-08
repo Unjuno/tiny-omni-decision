@@ -1,3 +1,13 @@
+**2026-12-08 R2 RoboCasa365 action-target semantics recheck:** Upstream
+RoboCasa reports distinguish a fixed state-restore success-check bug from
+fragile open-loop action replay (reported 70–96% on five other tasks); PR #225
+for the state-restore fix remains open. The five reported task names do not
+overlap the project's frozen 40-task cohort, so the rates are not transferable.
+They do show that action MAE/reward shape must not substitute for task success.
+No local data, labels, model, or GPU were accessed. See the
+[evidence note](docs/pretrained_reuse/R2_ROBOCASA365_ACTION_TARGET_SEMANTICS_RECHECK_20261208.md)
+and [manifest](manifests/pretrained_reuse/robocasa365-action-target-semantics-recheck-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 reward/done target audit:** Re-read only the
 existing 1,700 hash-verified TRAIN Parquets from the frozen 40-task cohort.
 Across 1,564,992 frames, `next.done` is only the final row in all 1,700

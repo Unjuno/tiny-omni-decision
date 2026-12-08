@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-action-target-semantics-recheck-20261208",
+  "status": "EXTERNAL_ACTION_REPLAY_CAVEAT_NOT_VALIDATED_ON_SELECTED_COHORT",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC-BY-4.0"
+  },
+  "local_cohort": {
+    "frozen_train_episodes": 1700,
+    "selected_tasks": 40,
+    "validation_payloads_or_labels_read": false,
+    "external_report_task_overlap": [],
+    "external_replay_rates_applied_to_local_cohort": false
+  },
+  "external_evidence": [
+    {
+      "url": "https://github.com/robocasa/robocasa/issues/209",
+      "finding": "Open-loop action replay success was reported as 70-96% on five other tasks; a later 900-episode state-replay check reached 900/900 after fixing restored fixture geometry.",
+      "limits": "Not the project's selected tasks; external package versions and sample; state replay is distinct from action replay."
+    },
+    {
+      "url": "https://github.com/robocasa/robocasa/pull/225",
+      "status_checked_2026_12_08": "OPEN",
+      "finding": "State-restore fixture-pose fix; PR author states recorded rewards reflect the source scene and open-loop action replay remains a separate issue."
+    }
+  ],
+  "decision": {
+    "action_mae_is_task_success": false,
+    "reward_head_admitted_from_shape_alone": false,
+    "filter_or_relabel_local_demos": false,
+    "new_fit_admitted": false,
+    "next_gate": "Freeze a task-specific action contract and group-held-out executable success check; report action imitation metrics separately from task success and pin environment/controller versions."
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA365_ACTION_TARGET_SEMANTICS_RECHECK_20261208.md"
+}
