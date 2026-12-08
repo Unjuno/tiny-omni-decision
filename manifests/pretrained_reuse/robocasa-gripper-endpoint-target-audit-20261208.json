@@ -1,0 +1,55 @@
+{
+  "audit_id": "robocasa-gripper-endpoint-target-audit-20261208-attempt-01",
+  "status": "PASS_TRAIN_ONLY_ENDPOINT_TARGET_SEMANTIC_AUDIT",
+  "source_commit": "16a83da01e682e2cea77753eedf3c396216c0032",
+  "audit_code": "scripts/pretrained_reuse/audit_robocasa_gripper_endpoint_targets.py",
+  "audit_code_sha256": "8af906d973df459996b5cae173ca258a6dd1488e134d59075c5f044786a0d236",
+  "audit_date_local": "2026-12-08",
+  "run_started_at": "UNKNOWN; start timestamp was not captured",
+  "run_completed_at": "UNKNOWN; run completion timestamp was not captured",
+  "post_run_observation_at_local": "2026-12-08T19:09:51.8085069+09:00",
+  "invocation": "python scripts/pretrained_reuse/audit_robocasa_gripper_endpoint_targets.py --archive C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-steam-in-microwave-pretrain-20261206-attempt-01\\lerobot.tar --features C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-videoprism-temporal-features-20261206-attempt-02\\frozen-features.npz --output D:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-gripper-endpoint-target-audit-20261208-attempt-01\\result.json",
+  "inputs": {
+    "source_revision": "robocasa/robocasa@e1e5355827e76b937255d252d053017e9a225bbd",
+    "source_archive_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-steam-in-microwave-pretrain-20261206-attempt-01\\lerobot.tar",
+    "source_archive_bytes": 387635200,
+    "source_archive_sha256": "3cd50388e7f37a32806ac25d5b7bff1414033868db47d7bedadcfaf04edbe8f4",
+    "frozen_feature_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-videoprism-temporal-features-20261206-attempt-02\\frozen-features.npz",
+    "frozen_feature_bytes": 87668396,
+    "frozen_feature_sha256": "bcef0a745a5e0047b2f21159d36fa5b9ba0605d942335394a88b2f3b66df9f07",
+    "train_sample_id_order_sha256": "0ba91cae72e6bf8ee5e3fe90a11555f7645a3c9050717fc7b87e6d1618ab498b"
+  },
+  "scope": {
+    "split": "frozen seed-17 TRAIN only",
+    "rows": 3045,
+    "episodes": 68,
+    "layout_style_groups": 68,
+    "query_window": "21 action samples, q through q+20 inclusive",
+    "action_channel": "action[11] gripper_close command",
+    "registered_endpoint_positive_rows": 340,
+    "any_adjacent_sign_change_positive_rows": 340,
+    "windows_with_0_1_2_3plus_changes": [2705, 340, 0, 0],
+    "endpoint_any_event_agreement": 1.0,
+    "action_sign_counts_negative_zero_positive": [26531, 0, 35139]
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pyarrow": "25.0.1",
+    "execution_device": "CPU",
+    "GPU_used": false
+  },
+  "result_path_outside_git": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\robocasa-gripper-endpoint-target-audit-20261208-attempt-01\\result.json",
+  "result_sha256": "74652f50e8dfdf351d9262294cd69a38e5369c43a66d2bf4f6c40de538df8224",
+  "verification": {
+    "focused_cpu_tests": "5 passed",
+    "full_local_test_suite": "3289 passed, 11 skipped",
+    "ruff_check_all": "passed",
+    "json_syntax": "passed for manifest and external result receipt"
+  },
+  "validation_or_sealed_audit_read": false,
+  "media_decoded": false,
+  "model_loaded_or_run": false,
+  "fit_or_checkpoint_selection": false,
+  "interpretation_limit": "Confirms command-sign-change target consistency only for this fixed TRAIN cohort; does not establish physical gripper-state change, task success, visual predictability, or generalization."
+}

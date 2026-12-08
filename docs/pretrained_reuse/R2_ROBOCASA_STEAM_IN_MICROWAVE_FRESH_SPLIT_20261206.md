@@ -196,7 +196,7 @@ weight classes equally, while Accuracy/NLL/Brier are sample-weighted.
 
 | Candidate | Selected epoch | Accuracy | Balanced Acc. | NLL | Macro NLL | Brier | Macro Brier | ECE-15 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Instruction ID + progress | 40 | 79.62% | 77.98% | 0.461 | 0.482 | 0.284 | 0.303 | 0.029 |
+| Instruction ID + progress² | 40 | 79.62% | 77.98% | 0.461 | 0.482 | 0.284 | 0.303 | 0.029 |
 | Proprioception-only LSTM | 12 | 83.31% | 79.01% | 0.411 | 0.505 | 0.237 | 0.301 | 0.040 |
 | VideoPrism-only LSTM | 8 | 82.76% | 73.84% | 0.459 | 0.542 | 0.247 | 0.324 | 0.060 |
 | Feature concatenation + LSTM | 3 | 87.28% | 77.71% | 0.329 | 0.456 | 0.179 | 0.261 | 0.018 |
@@ -209,6 +209,12 @@ weight classes equally, while Accuracy/NLL/Brier are sample-weighted.
 and is not a product-input baseline. The feature models have no such label
 input. Its high sample accuracy shows that stage persistence is a strong
 property of this target and should temper claims about video understanding.
+
+² The progress fraction is calculated as `q / (actual_episode_length - 1)`.
+That denominator is only known after the recorded episode ends, so this row is
+an offline oracle/reference and must not be presented as an online deployable
+baseline. The measured video/state candidates do not consume this progress
+fraction.
 
 The selected multitask cross-attention checkpoint is the best of these
 readouts on validation macro-NLL and balanced Accuracy. Its raw Accuracy is
@@ -321,3 +327,45 @@ The first split-builder attempt correctly failed when it discovered that some
 groups contain multiple instructions. The final builder was changed to select
 whole groups with instruction coverage; the resulting manifest asserts both
 zero group overlap and train/validation support for every instruction.
+
+## 2026-12-08 TRAIN-only auxiliary-target semantics follow-up
+
+The registered binary auxiliary target compares `sign(action[11])` at `q` and
+`q+20`. A concern was that this endpoint comparison might miss an intermediate
+command reversal. A separate CPU audit recomputed the full 21-sample command
+window for every frozen TRAIN query, without reading validation rows, decoding
+media, loading a model, or fitting a checkpoint.
+
+| TRAIN-only check | Result |
+|---|---:|
+| Frozen query windows / episodes / layout:style groups | 3,045 / 68 / 68 |
+| Registered endpoint-positive windows | 340 (11.17%) |
+| Windows with any adjacent sign change, including zero | 340 |
+| Windows with a nonzero sign reversal after removing zeros | 340 |
+| Windows with 0 / 1 / 2 / 3+ adjacent sign changes | 2,705 / 340 / 0 / 0 |
+| Endpoint target agreement with either window-event definition | 100% |
+| `action[11]` signs over the selected TRAIN episodes | negative / zero / positive counts: 26,531 / 0 / 35,139 |
+
+All 340 positive windows contain exactly one sign change and all 2,705
+negative windows contain none. There are no zero-valued `action[11]` samples
+in the selected TRAIN episodes, so the two explicit zero-handling conventions
+also agree here. This supports the current endpoint target as a faithful label
+for **command-sign change in this fixed cohort and 1-second query horizon**.
+It does not prove physical gripper-state change, task success, or visual
+predictability, and it does not remove the one-task-family / 68-group limits.
+
+The audit used the pinned source archive SHA-256
+`3cd50388e7f37a32806ac25d5b7bff1414033868db47d7bedadcfaf04edbe8f4` and
+the frozen feature cache SHA-256
+`bcef0a745a5e0047b2f21159d36fa5b9ba0605d942335394a88b2f3b66df9f07`. The
+TRAIN sample-order hash is
+`0ba91cae72e6bf8ee5e3fe90a11555f7645a3c9050717fc7b87e6d1618ab498b`.
+Reproduction code is
+[`audit_robocasa_gripper_endpoint_targets.py`](../../scripts/pretrained_reuse/audit_robocasa_gripper_endpoint_targets.py);
+five focused CPU tests cover endpoint versus interior changes, zero handling,
+window bounds, and nonfinite rejection. The aggregate receipt is preserved
+outside Git at
+`D:\CodexArtifacts\pretrained-reuse-r2-local\robocasa-gripper-endpoint-target-audit-20261208-attempt-01\result.json`.
+The focused tests pass; the full local suite reports **3,289 passed, 11
+skipped**, and `ruff check .` passes. No media was decoded,
+validation/sealed-audit data were not read, and no GPU was used.

@@ -1,3 +1,14 @@
+**2026-12-08 R2 RoboCasa SteamInMicrowave auxiliary-target audit:** On the
+frozen seed-17 TRAIN cohort, all 340 registered endpoint sign-change labels
+match exactly one adjacent `action[11]` sign change in the full `q..q+20`
+window; the other 2,705 windows have none. The 68-group, one-task-family
+limitations remain, and this does not establish physical gripper-state change
+or product quality. The historical instruction-plus-progress comparator also
+uses the final episode length and is now labeled an offline oracle. No
+validation/sealed-audit data, media decode, model fit, or GPU was used. See
+[`R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md`](docs/pretrained_reuse/R2_ROBOCASA_STEAM_IN_MICROWAVE_FRESH_SPLIT_20261206.md)
+and the [audit manifest](manifests/pretrained_reuse/robocasa-gripper-endpoint-target-audit-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 action-target semantics recheck:** Upstream
 RoboCasa reports distinguish a fixed state-restore success-check bug from
 fragile open-loop action replay (reported 70–96% on five other tasks); PR #225
