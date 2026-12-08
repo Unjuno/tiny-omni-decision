@@ -1,3 +1,13 @@
+**2026-12-08 R2 PULSE source/data-quality screen:** PULSE is a strong
+research-data design for temporal sensorimotor learning: 7,356 human-reviewed
+segments, five synchronized sensor streams, and publisher-provided
+participant-held-out folds. It is not admitted for product fitting because the
+dataset is CC BY-NC 4.0 with an explicit no-commercial-redeployment condition;
+released scene video has no audio and sits outside its T1–T7 benchmark
+protocol. No gated payload or terms were accessed. See the
+[source screen](docs/pretrained_reuse/R2_PULSE_SOURCE_DATA_QUALITY_SCREEN_20261208.md)
+and [manifest](manifests/pretrained_reuse/pulse-source-data-quality-screen-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 action-target semantics recheck:** Upstream
 RoboCasa reports distinguish a fixed state-restore success-check bug from
 fragile open-loop action replay (reported 70–96% on five other tasks); PR #225
