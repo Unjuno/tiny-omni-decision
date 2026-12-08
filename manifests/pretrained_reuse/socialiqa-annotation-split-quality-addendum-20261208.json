@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "audit_id": "socialiqa-annotation-split-quality-addendum-20261208",
+  "status": "SOURCE_QUALITY_INTERPRETATION_RECORDED_NO_NEW_EVAL",
+  "dataset": {
+    "name": "AI2 Social IQa",
+    "pinned_revision": "allenai/social_i_qa@8835ceb9141d7896d9d968634a9b21ae440e3ec5",
+    "license_claim": "CC-BY-4.0 per pinned dataset-card body; retained from source screen"
+  },
+  "primary_paper": {
+    "doi": "10.18653/v1/D19-1454",
+    "acl_url": "https://aclanthology.org/D19-1454/",
+    "arxiv_pdf_url": "https://arxiv.org/pdf/1904.09728",
+    "version": "v3",
+    "source_grouping": "Publisher assigns contexts to the split of their originating ATOMIC event",
+    "label_review": {
+      "train_workers": 3,
+      "dev_test_second_pass_workers": 5,
+      "retention": "Majority-answer items retained; no-majority items discarded",
+      "reported_cohen_kappa": 0.70,
+      "human_accuracy_sample_per_split": 900,
+      "human_accuracy_dev": 0.87,
+      "human_accuracy_test": 0.84
+    }
+  },
+  "existing_project_results": {
+    "internal_context_split_validation": {
+      "count": 6659,
+      "accuracy": 0.5381,
+      "checkpoint_epoch": 8,
+      "grouping": "Exact NFKC-normalized context",
+      "atomic_source_event_disjointness": "UNKNOWN"
+    },
+    "publisher_official_dev_once": {
+      "count": 1954,
+      "accuracy": 0.4340,
+      "already_exposed": true
+    },
+    "official_test_opened": false,
+    "sealed_audit_opened": false
+  },
+  "interpretation": {
+    "suitable_for": "Narrow English social-inference text diagnostic",
+    "not_suitable_for": "95-98% product acceptance gate or further tuning on exposed validation",
+    "gap_is_causal_model_effect": false,
+    "reason": "Internal split lacks source-event IDs; publisher dev/test were adversarially filtered and received a second annotation pass; the two cohorts differ."
+  },
+  "new_dataset_or_model_access": false,
+  "new_evaluation_performed": false,
+  "gpu_used": false,
+  "report": "docs/pretrained_reuse/R2_SOCIAL_IQA_ANNOTATION_SPLIT_QUALITY_ADDENDUM_20261208.md"
+}
