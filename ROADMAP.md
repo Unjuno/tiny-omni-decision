@@ -191,8 +191,9 @@ collection-time scene IDs; paper states CC BY 4.0). A generation-pinned
 TRAIN-only debug sample has the needed synchronized fields, confirmed in four
 episodes with GCS MD5 checks. However, its 100-episode sample is not validation,
 and its RLDS metadata omits scene/building/person IDs; a group-safe split is
-not established. Raw metadata contains grouping fields, but the RLDS-to-raw
-identity join is unverified. The 7D action task is narrower than Omni Decision
+not established. A bounded metadata-only probe matched 3/4 TRAIN episodes to
+raw identity JSON; one was missing, and full-cohort join/workspace dedupe is
+unverified. The 7D action task is narrower than Omni Decision
 and has no audio. Keep it as a candidate pending an identity-only cohort audit; no model
 fit or evaluation was started. See the [screen](docs/pretrained_reuse/R2_DROID_SOURCE_DATA_SCREEN_20261208.md)
 and [receipt](manifests/pretrained_reuse/droid-source-data-screen-20261208.json).

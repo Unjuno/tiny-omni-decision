@@ -39,7 +39,22 @@
       "robot_serial"
     ],
     "group_disjoint_split_verified": false,
-    "admission_blocker": "prove metadata-only join from chosen RLDS cohort to raw identity JSON, then derive and freeze conservative identity groups before model selection"
+    "metadata_only_join_probe": {
+      "status": "PARTIAL_PASS_3_OF_4_TRAIN_EPISODES",
+      "sample_episodes": 4,
+      "generation_pinned_raw_metadata_matches": 3,
+      "raw_metadata_not_found": 1,
+      "matched_metadata_payload_bytes": 5396,
+      "all_gcs_md5_checks_passed": true,
+      "all_hdf5_path_suffixes_matched": true,
+      "all_matched_records_had_scene_robot_building_lab_user_fields": true,
+      "unique_scene_id_keys_among_matches": 3,
+      "unique_lab_robot_building_groups_among_matches": 2,
+      "workspace_deduplication_verified": false,
+      "receipt_path": "C:/CodexArtifacts/pretrained-reuse-r2-local/droid-raw-metadata-join-20261208.json",
+      "receipt_sha256": "1697dfc9958c6840f23987fbaefd3b1d5f1d4f50ac6a07c2b9e6e1f6fde46650"
+    },
+    "admission_blocker": "scale the metadata-only join to a chosen independent TRAIN/validation cohort, document unmatched episodes, and reproduce or conservatively approximate workspace-level duplicate grouping"
   },
   "source_schema": {
     "video_streams": 3,

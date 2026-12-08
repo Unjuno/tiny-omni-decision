@@ -25,7 +25,15 @@ official preprocessing schema extracts `scene_id`, `building`, `user_id`,
 `lab`, `uuid`, and robot serial from raw metadata. Before using a larger RLDS
 cohort, a metadata-only join from episode paths to raw identity metadata must
 be demonstrated and the scene grouping reproduced or conservatively
-approximated. Neither has been verified here. Do not treat the debug subset
+approximated. A bounded join probe now matched 3 of 4 already-downloaded TRAIN
+episodes to generation-pinned raw metadata JSON in the 1.0.1 release; the
+fourth had no metadata object in either checked raw release prefix. For all
+three matches, the HDF5 path suffix agreed and the scene, robot, building,
+lab, and user fields were present. The metadata payloads totaled 5,396 bytes
+and passed GCS MD5 checks. Among the three, there were three collection scene
+ID keys but only two lab/robot/building groups. This validates a small part of
+the join path, not full-cohort coverage or workspace deduplication: repeated
+workspaces can still have different scene IDs. Do not treat the debug subset
 as validation or holdout data.
 
 ## Pinned source evidence
@@ -100,5 +108,8 @@ evaluation, paid compute, or sealed-split access occurred.
   `58646aa75fd054a0d8670edd676620267adb32550dc228545d70a3418abb1834`.
 - GCS feature-schema SHA-256:
   `4c556e2e38e179e41089e07cf54273b1540d67d3c78a420898370329813c9a25`.
+- Bounded raw identity-join receipt (metadata payloads only):
+  `C:/CodexArtifacts/pretrained-reuse-r2-local/droid-raw-metadata-join-20261208.json`
+  (SHA-256 `1697dfc9958c6840f23987fbaefd3b1d5f1d4f50ac6a07c2b9e6e1f6fde46650`).
 - No dataset payload other than the four cited TRAIN episodes was acquired;
   no model, checkpoint, evaluation, or GPU was used.
