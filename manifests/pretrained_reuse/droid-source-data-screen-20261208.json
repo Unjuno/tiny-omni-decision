@@ -12,7 +12,9 @@
   },
   "publisher_scale_claims": {
     "full_demonstrations": 76000,
-    "scenes": 564,
+    "consolidated_workspace_scenes": 564,
+    "collection_time_scene_ids": 2080,
+    "scene_count_note": "The paper says collection-time scene IDs can repeat a workspace; it groups by robot serial, lab, building and timestamp before manually removing duplicate workspace scenes.",
     "buildings": 52,
     "collectors": 50,
     "tasks": 86,
@@ -33,10 +35,11 @@
       "building",
       "user_id",
       "lab",
-      "uuid"
+      "uuid",
+      "robot_serial"
     ],
     "group_disjoint_split_verified": false,
-    "admission_blocker": "derive and freeze identity groups over the selected cohort before model selection"
+    "admission_blocker": "prove metadata-only join from chosen RLDS cohort to raw identity JSON, then derive and freeze conservative identity groups before model selection"
   },
   "source_schema": {
     "video_streams": 3,

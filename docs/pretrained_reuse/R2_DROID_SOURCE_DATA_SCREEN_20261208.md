@@ -6,8 +6,8 @@
 DROID is a stronger next data candidate than adding more RoboCasa task names
 for the user's shared temporal representation idea: one demonstration aligns
 video, robot state, natural-language instructions, and action trajectories.
-The official paper reports 76k demonstrations across 564 scenes, 52 buildings,
-and 50 data collectors, and releases the dataset under CC BY 4.0. The official
+The official paper reports 76k demonstrations across 564 consolidated scenes,
+52 buildings, and 50 data collectors, and releases the dataset under CC BY 4.0. The official
 RLDS schema documents three camera views, state, action, language, reward, and
 terminal fields. It has no audio, and these labels measure robot imitation,
 not general supplied-option Decision quality.
@@ -16,10 +16,17 @@ The data is **not admitted for model selection or a quality claim yet**. The
 public 100-episode subset is TRAIN-only and explicitly intended for debugging.
 Its RLDS metadata exposes source file and recording-folder paths, but not the
 scene, building, or person IDs needed to prove a group-disjoint split. The
-official preprocessing schema extracts `scene_id`, `building`, and `user_id`
-from raw trajectory attributes; establishing those identities over a
-selected cohort remains the next data gate. Do not treat the debug subset as
-validation or holdout data.
+paper distinguishes 564 manually consolidated workspace scenes from 2,080
+collection-time scene IDs. Those IDs can repeat the same workspace; the
+paper's procedure groups by robot serial, lab, and building, orders records
+by timestamp, then merges repeated workspace locations. Scene-ID inequality
+alone is therefore not sufficient evidence of independence. The pinned
+official preprocessing schema extracts `scene_id`, `building`, `user_id`,
+`lab`, `uuid`, and robot serial from raw metadata. Before using a larger RLDS
+cohort, a metadata-only join from episode paths to raw identity metadata must
+be demonstrated and the scene grouping reproduced or conservatively
+approximated. Neither has been verified here. Do not treat the debug subset
+as validation or holdout data.
 
 ## Pinned source evidence
 
@@ -84,6 +91,9 @@ evaluation, paid compute, or sealed-split access occurred.
   <https://droid-dataset.github.io/droid/the-droid-dataset>
 - Official paper and license statement:
   <https://autolab.berkeley.edu/assets/publications/media/2024-RSS-DROID.pdf>
+- Scene-count definitions: the paper reports 564 consolidated scenes in the
+  abstract/main text and documents 2,080 collection-time scene IDs plus its
+  grouping/deduplication procedure in Appendix D.
 - External source metadata, shard files, and receipt:
   `C:/CodexArtifacts/pretrained-reuse-r2-local/droid-100-train-shards-20261208-attempt-01/`
 - GCS dataset-info SHA-256:
