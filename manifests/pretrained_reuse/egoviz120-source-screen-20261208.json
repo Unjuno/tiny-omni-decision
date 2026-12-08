@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-08",
+  "audit_timestamp_local": "2026-12-08T10:03:00+09:00",
+  "dataset": "humaidtech/EgoViz-120",
+  "publisher_card_commit": "9c91b23a66fcaa1fee083b679d5993fdfff9a64e",
+  "hf_card_revision": "7a84ecd3411b9f219b02f273c438f1ea12d74f52",
+  "hf_private": false,
+  "hf_gated": false,
+  "license": "cc-by-4.0",
+  "card_readme": {
+    "bytes": 7303,
+    "sha256": "081d509ca9b3d820265a494fa8beb98d115f281d96632df1af739bb3aef0c426"
+  },
+  "bucket_index": {
+    "uri": "hf://buckets/humaidtech/EgoViz-120/index.parquet",
+    "bytes": 870961,
+    "xet_hash": "b62d08cdfb4932063cbeec6ec56a959b790903661e5ea7c267cae6592aeae088",
+    "listed_mtime": "2026-08-28T13:42:43.341Z",
+    "local_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/egoviz120-source-screen-20261208-attempt-01/index.parquet",
+    "sha256": "c83126637cc24a7ac2b3600724b50cf9c53966b9b098acc57d5534e14ade1074"
+  },
+  "source_card_claims": {
+    "clips": 5392,
+    "hours": 120.4,
+    "categories": 12,
+    "total_bytes": 7250000000000,
+    "mcap_bytes_approx": 6810000000000,
+    "preview_mp4_bytes_approx": 445000000000,
+    "streams": ["stereo_video", "wrist_video", "depth", "three_imus", "hand_pose", "head_odometry", "action_phase"],
+    "audio_present": false,
+    "action_labels_human_verified": false,
+    "single_geography": true
+  },
+  "metadata_audit": {
+    "audit_script": {
+      "path": "scripts/pretrained_reuse/audit_egoviz120_metadata_index.py",
+      "sha256": "d11774c6563708e82bca869abc171c77a5a8b2dc80c3aa251a600734123154c2"
+    },
+    "focused_test": {
+      "path": "tests/test_audit_egoviz120_metadata_index.py",
+      "sha256": "401891da0ccbb3fa5a1a9b2484f8cb1545ff3cacb997737874221c3fef0e5485"
+    },
+    "focused_test_result": "4 passed",
+    "ruff_result": "passed",
+    "columns_read": ["chunk_id", "group_id", "sequence_id", "mcap_bytes"],
+    "rows": 5392,
+    "unique_chunk_ids": 5392,
+    "unique_capture_groups": 180,
+    "unique_sequences": 369,
+    "sequences_spanning_multiple_groups": 0,
+    "labels_loaded": false,
+    "media_loaded": false,
+    "split_seed": 17,
+    "split_rule": "Union capture groups sharing sequence_id; assign by SHA-256 of 'seed17\\0' and sorted component group IDs with thresholds <0.70 train, <0.85 validation, otherwise sealed_audit.",
+    "split_integrity": {
+      "capture_group_overlap": 0,
+      "sequence_overlap": 0
+    },
+    "splits": {
+      "train": {
+        "clips": 3770,
+        "groups": 125,
+        "sequences": 264,
+        "mcap_bytes": 4849047251018,
+        "sorted_clip_ids_sha256": "f97765222fea5caf95a2600a327a36395f7b01f3b84e7f04c1e08feccc1fd291"
+      },
+      "validation": {
+        "clips": 1001,
+        "groups": 32,
+        "sequences": 67,
+        "mcap_bytes": 1194551046816,
+        "sorted_clip_ids_sha256": "f203697f489ffc7fe38f9828928d97bd466349fd7fa929412f39f51d672ff875"
+      },
+      "sealed_audit": {
+        "clips": 621,
+        "groups": 23,
+        "sequences": 38,
+        "mcap_bytes": 761757715200,
+        "sorted_clip_ids_sha256": "c2f6d51b56b3b8b86288d69620c7ceb5d9e9a3668b27b2618b686965126029b1"
+      }
+    },
+    "cross_group_worker_site_identity": "UNKNOWN",
+    "validation_groups_below_provisional_200_group_floor": true
+  },
+  "media_downloaded": false,
+  "model_loaded": false,
+  "gpu_or_training_used": false,
+  "disposition": "PROMISING_VIDEO_SENSOR_MULTI_OUTPUT_PILOT; NOT_ADMITTED_FOR_QUALITY_FIT",
+  "external_split_manifest": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/egoviz120-source-screen-20261208-attempt-02/split-assignments.json",
+    "sha256": "1f09ac58ed9b87f5d76a1f060f26885fa17bd00789745cc4fc6ab307d1cdb1a1",
+    "assignment_receipt_sha256": "24fe0885f3cac33eeaab0fdb8d8e68967f1c0eee421c9d166cbaf851da1a4b88",
+    "split_receipt_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/egoviz120-source-screen-20261208-attempt-02/split-receipt.json",
+    "split_receipt_sha256": "caad1a1210438b2833cb8d7f61978741e5868104cd606cdf5466b40e78814a51"
+  },
+  "report": "docs/pretrained_reuse/R2_EGOVIZ120_MULTI_OUTPUT_SOURCE_SCREEN_20261208.md"
+}

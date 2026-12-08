@@ -1,3 +1,17 @@
+**2026-12-08 R2 EgoViz-120 multi-output data screen:** The publisher's pinned
+CC BY 4.0, ungated source card describes synchronized stereo/wrist video,
+depth, three IMUs, hand/head pose, and action-phase labels. Only the 870,961 B
+public index was acquired. Its 5,392 clips form 180 capture groups / 369
+sequences; a seed-17 group-first split has 125 train, 32 validation, and 23
+unopened audit groups with zero within-session/sequence overlap. The validation
+group count is below the 200-group floor; action labels are model-generated,
+the data are single-geography, and audio is absent. Keep as a narrow
+video/sensor multi-output pilot lead, not admitted for quality fitting. See the
+[source screen](docs/pretrained_reuse/R2_EGOVIZ120_MULTI_OUTPUT_SOURCE_SCREEN_20261208.md)
+and [pinned receipt](manifests/pretrained_reuse/egoviz120-source-screen-20261208.json).
+The committed audit script verifies the source-index SHA and reads only four
+identity/size columns; its focused CPU tests pass (4) and Ruff passes.
+
 **2026-12-08 R2 IndEgo current-release recheck:** The Hub API still points to
 the previously audited revision `c822468b5e0c9c42ebbf2939d3be936c2b203704`;
 the restructuring warning and passed ETA remain. The public dataset viewer
