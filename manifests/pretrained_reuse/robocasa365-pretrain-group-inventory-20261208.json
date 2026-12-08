@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-pretrain-group-inventory-20261208",
+  "status": "METADATA_IDENTITY_COVERAGE_ONLY_QUALITY_GATE_OPEN",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "scope": ["pretrain/composite", "pretrain/atomic"]
+  },
+  "selection": {
+    "seed": 17,
+    "task_count": 40,
+    "task_union_sha256": "d742cfb288ccb6a9307adf882364839b9f08eae1f691275a0c675f94d51a3154",
+    "algorithm": "SHA256(seed:partition:task_name) ascending after fixed prior-use exclusions; ranks 1-40, queried as two non-overlapping batches of 20",
+    "known_exposed_group_reserved": "24:15",
+    "target_paths_used": false
+  },
+  "attempts": [
+    {
+      "path_outside_repository": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-01",
+      "task_count": 20,
+      "episode_identity_files": 2116,
+      "selection_sha256": "ae73925167b7ad4a24f7e74a6f3ffa90992bf332e85b9340e848432feec1c60d",
+      "result_sha256": "793799acbf8971183259d60c6d51f017e5081d570c6edf7518bb0c272a3c1e72",
+      "group_rows_sha256": "50616d73a9f5fb5f5051a6ae21b55692d1c915e0b83b2a392009cb04de4d6b24"
+    },
+    {
+      "path_outside_repository": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-02",
+      "task_count": 20,
+      "episode_identity_files": 2088,
+      "selection_sha256": "b69201d2c4843a7c062131c8abaf498d7c44baffe332161c01294cb583e225e8",
+      "result_sha256": "df73416c1fd45da703b4b0465489a0b8b91ae53b6dba93fab3f8b2ec80eaf585",
+      "group_rows_sha256": "6289bb6b38258948ecfbb33030e262bb7ae23ae2daaef99b5d69b7271469dad3"
+    }
+  ],
+  "combined_result": {
+    "path_outside_repository": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-combined-40tasks.json",
+    "sha256": "c858c096f324e97acf5096a4b374eb87010a9ff0d8148de06943208560d7844a",
+    "bytes": 29713
+  },
+  "reconciliation": {
+    "episode_identity_records": 4204,
+    "candidate_unique_layout_style_pairs": 1973,
+    "previous_archive_count": 14,
+    "previous_unique_layout_style_pairs": 1221,
+    "candidate_pairs_overlapping_previous_archives": 966,
+    "reserved_exposed_pair_overlap": 1,
+    "fresh_candidate_pairs": 1007,
+    "train_pairs": 805,
+    "validation_pairs": 202,
+    "split_algorithm": "SHA256(17:group_id) ascending; first ceil(20%*N) validation; remaining train",
+    "train_validation_overlap": 0,
+    "prior_or_reserved_overlap_with_train_or_validation": 0,
+    "validation_groups_per_task_min_max": [5, 15],
+    "provisional_global_validation_floor": 200,
+    "global_floor_met": true,
+    "task_specific_support_adequate": false
+  },
+  "identity_limitations": {
+    "ep_meta_fields_used": ["layout_id", "style_id"],
+    "explicit_scene_key_observed": false,
+    "identity_interpretation": "layout/style pair proxy; does not establish one unique physical environment setup per group",
+    "labels_or_parquet_read": false,
+    "video_or_sensor_media_read": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false
+  },
+  "decision": {
+    "data_admitted_for_fit": false,
+    "reason": "Global metadata group count barely clears the provisional floor, but task-specific validation support is only 5-15 groups and label quality, temporal coverage, rights, and exact scene identity remain unaudited.",
+    "next_gate": "Choose a task cohort from PRETRAIN only, audit TRAIN label support and temporal/action coverage, establish identity granularity and rights, then freeze a group-disjoint split with predeclared task-specific support."
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA365_PRETRAIN_GROUP_INVENTORY_20261208.md"
+}

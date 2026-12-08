@@ -1,3 +1,14 @@
+**2026-12-08 R2 RoboCasa365 PRETRAIN group inventory:** A fixed seed-17
+sample of 40 previously unstudied PRETRAIN task directories yielded 4,204
+episode identity records and 1,007 layout/style groups not found in 14 prior
+local archives or the reserved exposed group. A global group-first split has
+805 train and 202 validation groups, just over the provisional 200-group
+floor. This is identity metadata only: validation is only 5–15 groups per task,
+and `ep_meta` exposes layout/style but no explicit scene key. Label support,
+task utility, time coverage, rights, and scene identity are not yet verified;
+no new fitting is admitted. See the [group inventory](docs/pretrained_reuse/R2_ROBOCASA365_PRETRAIN_GROUP_INVENTORY_20261208.md)
+and [receipt](manifests/pretrained_reuse/robocasa365-pretrain-group-inventory-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 expanded PRETRAIN task-tree inventory:** At the
 pinned NVIDIA PhysicalAI dataset revision `522e4ffa3bb9d9729f79b241c65fc9e589f2659c`,
 metadata-only Hub directory listings expose 235 composite and 65 atomic
