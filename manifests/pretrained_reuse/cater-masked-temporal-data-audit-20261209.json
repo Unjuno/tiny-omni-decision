@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "cater-masked-temporal-data-audit-20261209",
-  "status": "FULL_TRAIN_ALIGNMENT_PASS_NARROW_TASK_PREFLIGHT_CANDIDATE_NO_FIT",
+  "status": "FULL_TRAIN_ALIGNMENT_PASS_BINARY_MOTION_TASK_REJECTED_NO_FIT",
   "source": {
     "repository": "google-deepmind/multi_object_datasets",
     "revision": "a32c3bcbb4c75cb7243894d45fb6f226cd906f65",
@@ -199,5 +199,25 @@
     "same_index_finite_alignment_fraction": 0.8631081947905822,
     "plus_one_finite_alignment_fraction": 0.7263005142118047
   },
-  "fit_candidate_scope": "narrow synthetic-video temporal Decision preflight only; no fitting has started"
+  "fit_candidate_scope": "the tested binary motion-window target is rejected because support is strongly window-position biased; no fitting has started",
+  "binary_motion_label_support": {
+    "receipt_path": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-motion-label-support-20261209-attempt-03/support.json",
+    "receipt_sha256": "129c39cdaf91090d5593ad6543191f6fed2303518c75c3558cf80786a1379e76",
+    "audit_code_sha256": "2383ddbfdbc4fd21a79c3b1e4d391649a397fc1599c0aa9dcf7da98adafeefe0",
+    "records": 1197,
+    "shard_indexes": [0, 50, 99],
+    "unique_video_hashes": 1197,
+    "cross_shard_video_hash_duplicate_rows": 0,
+    "windows_no_yes": {
+      "0-8": [203, 994],
+      "8-16": [40, 1157],
+      "16-24": [39, 1158],
+      "24-32": [120, 1077]
+    },
+    "decision": "reject this label contract; strong position-dependent positive-rate bias",
+    "raw_data_persisted": false,
+    "gpu_used": false,
+    "validation_or_test_accessed": false,
+    "report": "docs/pretrained_reuse/R2_CATER_MOTION_LABEL_SUPPORT_20261209.md"
+  }
 }

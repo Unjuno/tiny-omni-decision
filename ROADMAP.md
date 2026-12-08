@@ -1,3 +1,13 @@
+**2026-12-09 R2 CATER motion-label support gate:** A generation-pinned audit
+of 1,197 TRAIN clips across shards 0, 50, and 99 found the derived binary
+eight-frame motion label is strongly window-position biased: positive rates
+range from 83.04% (frames 0–8) to 96.74% (frames 16–24). Do not fit this
+label contract; four rows per video would be correlated, so any future split
+must group by video. This rejects the current target, not CATER as a source or
+the model family. Raw data was not persisted and no model/GPU was used. See
+the [label-support audit](docs/pretrained_reuse/R2_CATER_MOTION_LABEL_SUPPORT_20261209.md)
+and its external receipt.
+
 **2026-12-09 R2 CATER mask/position audit correction:** Re-read all 100 pinned TRAIN shards after visualizing the mask channels. Channel 0 is background; foreground mask channels 1–10 map to position rows 0–9. With this corrected offset, all 9,584,229 visible object/frame masks have finite XYZ (zero mismatch); the prior 11.72% mismatch was a faulty same-index comparison and is withdrawn. CATER is a candidate for a narrow synthetic-video Decision preflight, not yet fitted; task-label construction and cross-corpus overlap remain open. The seed-17 content-hash folds are noncanonical and the reserved TRAIN partition is not sealed. See the [correction and full evidence](docs/pretrained_reuse/R2_CATER_MASKED_TEMPORAL_DATA_AUDIT_20261209.md) and [manifest](manifests/pretrained_reuse/cater-masked-temporal-data-audit-20261209.json).
 
 **2026-12-09 R2 CATER-with-masks multi-output data check:** A bounded,

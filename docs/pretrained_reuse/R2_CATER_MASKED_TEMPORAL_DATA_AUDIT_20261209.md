@@ -4,12 +4,13 @@
 
 The initial sample-only decision below is superseded by the complete TRAIN
 follow-up later in this report. The initial same-index mask/position comparison was wrong and is corrected
-below. CATER now passes the full TRAIN mask-to-position validity gate under
-the documented background/object offset. It is a candidate for a narrowly
-scoped synthetic-video Decision preflight; no fit has started, and this does
-not admit it for product-quality claims.
+below. CATER passes the full TRAIN mask-to-position validity gate under the
+documented background/object offset. The tested binary motion-window target
+was later rejected because its positive rate varies sharply with temporal
+position; see the [label support audit](R2_CATER_MOTION_LABEL_SUPPORT_20261209.md).
+No fit has started, and this does not admit CATER for product-quality claims.
 
-`FULL_TRAIN_DATA_QUALITY_AUDIT_COMPLETE; NARROW_TASK_PREFLIGHT_CANDIDATE`.
+`FULL_TRAIN_ALIGNMENT_PASS; TESTED_BINARY_MOTION_TASK_REJECTED; NO_FIT`.
 The initial sample-only data decision is retained below as history and was
 superseded after the full TRAIN scan and corrected channel alignment. No model
 fitting or GPU work has started.
