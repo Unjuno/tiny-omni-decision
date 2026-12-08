@@ -56,7 +56,7 @@
   },
   "implementation": {
     "source_base_commit": "3846ef67c81be1aeb27d0ba604e4507be769b41f",
-    "audit_script_sha256": "55e2a4ca85fabf958905c309bd9b26ba2dcf0ac6a520ee7d8ca454006daafc29",
+    "audit_script_sha256": "411f4fd861f25861df44c63ab7516a093a2811aa0a22f04ec4a28c8f070e30e6",
     "summary_script_sha256": "b5633d359ae50f4585b2fcae66d45e64c34841cfcf6b3adfc281df3e146a081b",
     "test_file_sha256": "2f46844ae919b7078307e874e2d5d76a5d17bcfd6b6d82e30b91379ddc1f74ad"
   },

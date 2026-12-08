@@ -13,7 +13,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import pyarrow.parquet as pq
 
 from scripts.pretrained_reuse.audit_robocasa365_pretrain_groups import (
     REPO_ID,
@@ -115,6 +114,8 @@ def summarize_action_modes(action_rows: list[list[float]]) -> dict[str, Any]:
 
 
 def summarize_retained_action_modes(result_path: Path, output_path: Path) -> dict[str, Any]:
+    import pyarrow.parquet as pq
+
     if output_path.exists():
         raise FileExistsError(f"refusing to overwrite existing summary: {output_path}")
     result = json.loads(result_path.read_text(encoding="utf-8"))
@@ -225,6 +226,8 @@ def _parquet_paths(file_inventory: dict[str, Any], *, task: str) -> dict[int, tu
 
 
 def _action_payload(path: Path, expected_episode: int) -> dict[str, Any]:
+    import pyarrow.parquet as pq
+
     table = pq.read_table(path)
     required = {
         "action",
