@@ -62,5 +62,25 @@
     "cuda_initialized": false,
     "measured_gradient_section_seconds": 2.078057100006845
   },
-  "interpretation": "The TRAIN-only gradients shift from mostly opposing at initialization to modestly aligned at the validation-selected checkpoint. This is not held-out quality evidence and does not justify another fit or architecture promotion; data remain one simulated task family with an imbalanced auxiliary label and only 15 validation groups."
+  "interpretation": "The TRAIN-only gradients shift from mostly negative pairwise cosines at initialization to modestly aligned at the validation-selected checkpoint. Negative cosines alone do not establish harmful conflict: the configured weighted-sum direction had positive first-order projections on both losses for all 68 individual groups at both inspected parameter states. This is not a global-batch or AdamW update result, held-out quality evidence, or a reason for architecture promotion; data remain one simulated task family with an imbalanced auxiliary label and only 15 validation groups.",
+  "weighted_sum_projection_followup": {
+    "receipt": "manifests/pretrained_reuse/robocasa-gradient-sum-projection-20261208.json",
+    "auxiliary_loss_weight": 1.0,
+    "seed17_initialization": {
+      "negative_pairwise_cosine_groups": 66,
+      "groups_with_nonpositive_primary_projection": 0,
+      "groups_with_nonpositive_auxiliary_projection": 0,
+      "minimum_primary_projection_ratio": 0.6458095259141894,
+      "minimum_auxiliary_projection_ratio": 0.8141632679370427,
+      "pooled_auxiliary_over_primary_gradient_norm_ratio": 1.7436810051885605
+    },
+    "validation_selected_checkpoint_train_diagnostic": {
+      "negative_pairwise_cosine_groups": 18,
+      "groups_with_nonpositive_primary_projection": 0,
+      "groups_with_nonpositive_auxiliary_projection": 0,
+      "minimum_primary_projection_ratio": 0.7618475397793892,
+      "minimum_auxiliary_projection_ratio": 0.722444164144284,
+      "pooled_auxiliary_over_primary_gradient_norm_ratio": 0.53780067955709
+    }
+  }
 }

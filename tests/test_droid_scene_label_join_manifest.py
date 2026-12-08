@@ -11,9 +11,15 @@ def test_droid_scene_labels_do_not_close_workspace_split_gate():
     table = manifest["classification_table"]
     join = manifest["raw_metadata_sample_join"]
     admission = manifest["admission"]
-    assert table["rows"] == table["unique_scene_ids"] == 2080
+    assert table["rows"] == table["unique_integer_keys_including_sentinel"] == 2080
+    assert table["valid_scene_ids"] == 2079
     assert table["invalid_sentinel_rows"] == 1
-    assert join["joined_rows"] + join["unjoined_rows"] == join["sample_records"]
+    assert (
+        join["raw_key_matches_including_any_invalid_sentinel"]
+        + join["raw_key_nonmatches"]
+        == join["sample_records"]
+    )
+    assert join["valid_scene_label_join_rows"] is None
     assert join["persisted_join_keys_or_raw_labels"] is False
     assert admission["physical_workspace_deduplication_verified"] is False
     assert admission["group_disjoint_split_verified"] is False

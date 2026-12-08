@@ -12,7 +12,8 @@
   },
   "classification_table": {
     "rows": 2080,
-    "unique_scene_ids": 2080,
+    "unique_integer_keys_including_sentinel": 2080,
+    "valid_scene_ids": 2079,
     "duplicate_rows": 0,
     "conflicting_scene_ids": 0,
     "invalid_sentinel_rows": 1,
@@ -36,9 +37,11 @@
     "sample_records": 2048,
     "sample_seed": 17,
     "payload_hash_and_md5_verified": 2048,
-    "joined_rows": 1827,
-    "unjoined_rows": 221,
-    "join_coverage": 0.89208984375,
+    "raw_key_matches_including_any_invalid_sentinel": 1827,
+    "raw_key_nonmatches": 221,
+    "raw_key_membership_rate_including_any_invalid_sentinel": 0.89208984375,
+    "sample_rows_with_invalid_scene_id_minus_one": null,
+    "valid_scene_label_join_rows": null,
     "unique_raw_scene_ids_in_sample": 870,
     "persisted_join_keys_or_raw_labels": false,
     "sample_is_a_split": false
@@ -52,6 +55,7 @@
     "model_or_gpu_used": false,
     "reason": "The table labels collection scene IDs and does not link IDs that denote the same physical workspace; scene labels are GPT-4V coarse categories with strong class imbalance."
   },
-  "external_receipt_sha256": "0e134769aba0597fd2ddb37fcbf7d3d7030104ebc8bf3e8e385fc35c068f08cc",
+  "external_raw_run_summary_sha256": "0e134769aba0597fd2ddb37fcbf7d3d7030104ebc8bf3e8e385fc35c068f08cc",
+  "external_corrected_interpretation_receipt_sha256": "181122dbe8db48d0510e5249311ea4ae48d18ab7047ebfbc6849176305ef6fd2",
   "report": "docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_AUDIT_20261208.md"
 }

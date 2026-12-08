@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "PASS_TRAIN_ONLY_FIRST_ORDER_PROJECTION_DIAGNOSTIC",
+  "source_gradient_audit_sha256": "5706498a587e509d5d318f9417ad39deb5855bca9228d1f977c9d880576e4ee7",
+  "config_sha256": "37c3398c87ca8dd9c8c39ef24fd46b0cf1a96162e8f8005978571d31d5ce11e3",
+  "derived_result_sha256": "98def86cf05cd6910fd90bf826a752ddb81171af84cfcc30b6716b0e438638f2",
+  "derived_result_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa-gradient-sum-projection-20261208-attempt-01/projection-summary.json",
+  "scope": {
+    "split": "TRAIN only",
+    "groups": 68,
+    "examples": 3045,
+    "optimizer_updates": 0,
+    "validation_data_loaded": false,
+    "sealed_audit_loaded": false,
+    "model_or_media_loaded": false,
+    "gpu_used": false
+  },
+  "auxiliary_loss_weight": 1.0,
+  "formula": {
+    "primary_projection_ratio": "1 + lambda * cosine * ||g_auxiliary|| / ||g_primary||",
+    "auxiliary_projection_ratio": "lambda + cosine * ||g_primary|| / ||g_auxiliary||",
+    "positive_ratio_means": "The combined Euclidean descent direction decreases that group's corresponding loss to first order."
+  },
+  "seed17_initialization": {
+    "negative_pairwise_cosine_groups": 66,
+    "groups_with_nonpositive_primary_projection": 0,
+    "groups_with_nonpositive_auxiliary_projection": 0,
+    "minimum_primary_projection_ratio": 0.6458095259141894,
+    "minimum_auxiliary_projection_ratio": 0.8141632679370427,
+    "pooled_auxiliary_over_primary_gradient_norm_ratio": 1.7436810051885605
+  },
+  "validation_selected_checkpoint_train_diagnostic": {
+    "negative_pairwise_cosine_groups": 18,
+    "groups_with_nonpositive_primary_projection": 0,
+    "groups_with_nonpositive_auxiliary_projection": 0,
+    "minimum_primary_projection_ratio": 0.7618475397793892,
+    "minimum_auxiliary_projection_ratio": 0.722444164144284,
+    "pooled_auxiliary_over_primary_gradient_norm_ratio": 0.53780067955709
+  },
+  "limitations": [
+    "Per-group directions are not one shared direction aggregated across all groups.",
+    "This is a local Euclidean first-order calculation, not an AdamW update or held-out quality result.",
+    "The selected checkpoint was chosen on an exposed 15-group validation split.",
+    "The source is one simulated kitchen task family with an imbalanced auxiliary target."
+  ]
+}

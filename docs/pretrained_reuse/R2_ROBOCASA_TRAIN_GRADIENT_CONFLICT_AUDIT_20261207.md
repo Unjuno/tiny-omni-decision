@@ -50,6 +50,33 @@ attention `+0.1295`, state-to-video attention `+0.1151`, fusion `+0.0988`, and
 LSTM `+0.0498`. These are group-averaged directional similarities; they do not
 show that either loss improved the other's held-out quality.
 
+### Does the configured weighted-sum direction harm either TRAIN loss locally?
+
+Negative pairwise cosine alone does not answer this: gradient magnitudes and
+the configured auxiliary weight also determine the direction. A separate
+CPU-only calculation on the saved per-group norms/cosines used the configured
+weight `lambda=1` and combined gradient descent direction
+`-(g_primary + lambda*g_auxiliary)`. For each group it evaluated normalized
+inner products `1 + lambda*cosine*||g_aux||/||g_primary||` for the primary
+loss and `lambda + cosine*||g_primary||/||g_aux||` for the auxiliary loss. A
+positive value means an infinitesimal Euclidean descent step on that group's
+weighted sum decreases the corresponding loss to first order.
+
+| TRAIN parameter state | Negative pairwise cosine | Pooled auxiliary/primary norm ratio | Groups with nonpositive primary projection | Groups with nonpositive auxiliary projection | Minimum primary / auxiliary projection ratio |
+|---|---:|---:|---:|---:|---:|
+| Seed-17 initialization | 66/68 | 1.7437 | 0/68 | 0/68 | 0.6458 / 0.8142 |
+| Validation-selected checkpoint (TRAIN diagnostic) | 18/68 | 0.5378 | 0/68 | 0/68 | 0.7618 / 0.7224 |
+
+Thus, despite mostly negative pairwise cosine at initialization, the configured
+sum does not point uphill for either loss on any individual group in this
+local first-order diagnostic. This weakens the claim that this run needs
+PCGrad simply because many group cosines are negative. It is not a test of one
+global direction aggregated across groups, an AdamW update, finite learning
+rates, validation/generalization, or quality improvement. The selected
+checkpoint was chosen using an already exposed validation split. Do not use
+this diagnostic to justify another fit or claim that multi-output training
+works generally.
+
 Two separate invocations reproduced every per-group cosine exactly. The audit
 ran on CPU in a measured 2.08 seconds for the gradient computation section
 (excluding interpreter startup and input hashing). The first CLI invocation
@@ -59,11 +86,13 @@ failed invocation was created.
 
 ## Interpretation and data consequence
 
-On this fixed training corpus, the two objectives initially pushed the shared
-weights in mostly opposing directions, while the validation-selected trained
-weights show modest average alignment on those same training groups. That
-argues against assuming that a separate loss necessarily forces permanently
-distinct branches or that PCGrad is already required. It also does not prove
+On this fixed training corpus, the two objectives initially had mostly
+negative pairwise cosines, while the validation-selected trained weights show
+modest average alignment on those same training groups. The projection check
+shows that the configured sum direction still has positive first-order descent
+projections for both losses on all 68 individual groups at both inspected
+parameter states. This argues against treating negative cosine counts alone
+as proof of harmful conflict or that PCGrad is required. It does not prove
 that the two-loss architecture helps: the prior 15-group validation comparison
 was uncertain, and calibration worsened relative to the stage-only model.
 
@@ -105,6 +134,10 @@ C:\CodexArtifacts\venvs\embeddinggemma2-v518\Scripts\python.exe `
 
 The full per-group result is retained outside Git at
 `D:\CodexArtifacts\pretrained-reuse-r2-local\robocasa-train-gradient-conflict-20261207-attempt-02\gradient-audit.json`.
+The hash-bound first-order projection calculation is reproducible with
+[`analyze_robocasa_gradient_sum_projection.py`](../../scripts/pretrained_reuse/analyze_robocasa_gradient_sum_projection.py);
+its aggregate receipt is
+[`robocasa-gradient-sum-projection-20261208.json`](../../manifests/pretrained_reuse/robocasa-gradient-sum-projection-20261208.json).
 Only this small summary and its receipt are committed. The original feature
 cache, model checkpoints, run history, labels, and all prior artifacts remain
 unchanged.
