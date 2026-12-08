@@ -1,0 +1,43 @@
+{
+  "screen_id": "ava-speech-action-multi-output-screen-20261208",
+  "source": "Google AVA Actions / AVA Speech / AVA Active Speaker",
+  "official_project_url": "https://research.google.com/ava/",
+  "official_download_url": "https://sites.research.google/gr/ava/download/",
+  "observed_date": "2026-12-08",
+  "declared_annotation_license": "CC BY 4.0",
+  "reported_data": {
+    "ava_actions_v2_2_videos": 430,
+    "ava_actions_v2_2_train_videos": 235,
+    "ava_actions_v2_2_validation_videos": 64,
+    "ava_actions_v2_2_test_videos": 131,
+    "ava_speech_v1_0_videos": 160,
+    "ava_speech_v1_0_label_classes": [
+      "NO_SPEECH",
+      "CLEAN_SPEECH",
+      "SPEECH_WITH_MUSIC",
+      "SPEECH_WITH_NOISE"
+    ],
+    "ava_visual_atomic_action_classes": 80
+  },
+  "same_video_alignment_across_versions": "UNKNOWN_NOT_AUDITED",
+  "underlying_movie_youtube_media_rights": "UNKNOWN_NOT_ESTABLISHED_BY_REVIEWED_PAGE",
+  "independent_validation_groups": "INSUFFICIENT_OR_UNKNOWN; ACTIONS V2.2 HAS 64 VALIDATION VIDEOS; SPEECH V1.0 HAS 160 VIDEOS TOTAL",
+  "decision": "NOT_ADMITTED_FOR_PRODUCT_FITTING",
+  "reasons": [
+    "underlying source-media rights are not established by the reviewed annotation-license page",
+    "cross-version video ID and timestamp alignment was not verified",
+    "available validation video-group counts are below the provisional 200-group floor",
+    "source does not establish a supplied-option Decision benchmark or output-feedback task"
+  ],
+  "accessed": {
+    "official_project_page": true,
+    "official_download_documentation": true,
+    "paper_abstract": true,
+    "annotation_payload": false,
+    "raw_audio_video": false,
+    "validation_or_test_labels": false,
+    "sealed_audit": false,
+    "model_or_gpu": false
+  },
+  "report": "docs/pretrained_reuse/R2_AVA_SPEECH_ACTION_MULTI_OUTPUT_SCREEN_20261208.md"
+}

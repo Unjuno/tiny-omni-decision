@@ -1,3 +1,13 @@
+**2026-12-08 R2 AVA speech/action multi-output source screen:** Google's AVA
+official release offers distinct video action and audio speech labels, a close
+match to shared temporal representation with separate output losses. However,
+the AVA Speech set has only 160 videos, the AVA Actions v2.2 validation split
+has 64 videos, cross-version video-ID alignment is unverified, and the original
+movie/YouTube media rights are not established by the annotation license page.
+Keep `NOT_ADMITTED_FOR_PRODUCT_FITTING`; no annotations or media were acquired.
+See [screen](docs/pretrained_reuse/R2_AVA_SPEECH_ACTION_MULTI_OUTPUT_SCREEN_20261208.md)
+and [receipt](manifests/pretrained_reuse/ava-speech-action-multi-output-screen-20261208.json).
+
 **2026-12-08 R2 Valor32k-AVQA source screen:** The pinned source reports
 225,495 QA rows across 28,863 videos, but its repository declares CC BY-NC 4.0,
 the Hugging Face card says research-only, and underlying VALOR/AudioSet/YouTube
