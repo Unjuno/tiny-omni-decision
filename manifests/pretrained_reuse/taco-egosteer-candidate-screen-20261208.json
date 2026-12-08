@@ -1,0 +1,69 @@
+{
+  "screen": "taco-egosteer-multi-output-data-candidate-v1",
+  "screen_date": "2026-12-08",
+  "status": "conditional-review-not-admitted-for-fitting",
+  "inspection_scope": "metadata and paper only; no data payload, media, held-out labels, model, or account details",
+  "taco": {
+    "official_github_commit": "fd3b5a6b39565ca6935a91d35d5e91dde03c5142",
+    "official_github_readme_bytes": 10630,
+    "official_github_readme_sha256": "8e78a3dc0edb927bcc753103748f66c20dd6b0cc0059ca583fd29d2e99eb2b1c",
+    "huggingface_revision": "fa8ed8b4cf5d46949b90ef852128811a2854066a",
+    "huggingface_readme_bytes": 1301,
+    "huggingface_readme_sha256": "bc795e1a89264471a5a5a94e66eaf6156541b920ba4a5bbe23897a3864da5176",
+    "declared_license_records": [
+      "Hugging Face dataset metadata: MIT",
+      "Official GitHub README: CC BY 4.0 for 'This work'",
+      "EgoSteer repackaging source/label table: CC BY-SA 4.0"
+    ],
+    "license_scope": "REVIEW; exact media, annotation, consent and derivative scope unresolved",
+    "publisher_sequences": 2317,
+    "publisher_tool_action_object_triplets": 151,
+    "paper_participants": 14,
+    "paper_actions": 15,
+    "paper_object_categories": 20,
+    "paper_fine_grained_object_models": 196,
+    "readme_object_models": 206,
+    "object_identity_reconciliation": "UNKNOWN",
+    "modalities_and_targets": [
+      "egocentric RGB-D video",
+      "third-person RGB video",
+      "hand/object pose and mesh",
+      "action labels",
+      "motion forecasting targets",
+      "cooperative grasp synthesis targets"
+    ],
+    "audio": false,
+    "hub_repository_reported_total_bytes": 1050000000000,
+    "published_test_lists_opened": false,
+    "media_downloaded": false,
+    "fitting": false,
+    "gpu_used": false
+  },
+  "egosteer": {
+    "dataset_revision": "UNPINNED_CARD_CURRENT_AT_SCREEN",
+    "published_episode_count": 3001216,
+    "source_dataset_count": 8,
+    "relevant_subset": "egocentric_100k",
+    "requires_contact_information_agreement": true,
+    "source_reported_total_size_bytes": 24790000000000,
+    "audio": false,
+    "hand_and_camera_labels": "pipeline-estimated",
+    "instructions": "multimodal-LLM-generated",
+    "account_information_submitted": false,
+    "terms_accepted": false,
+    "media_downloaded": false,
+    "fitting": false
+  },
+  "machine_snapshot": {
+    "c_free_bytes_approx": 5095366656,
+    "d_free_bytes_approx": 37569056768,
+    "note": "read-only snapshot; external dataset artifacts left unchanged"
+  },
+  "limitations": [
+    "TACO does not provide audio",
+    "TACO human participant count is 14 and object-model count conflicts across sources",
+    "TACO exact media/annotation license and participant-consent scope are unresolved",
+    "No selected TACO subset size or split identity crosswalk was computed",
+    "EgoSteer relevant source is gated and uses estimated/LLM-generated labels"
+  ]
+}

@@ -1,3 +1,17 @@
+**2026-12-08 R2 TACO/EgoSteer multi-output data candidate screen:** TACO is
+the stronger task-shape lead for video-to-action/motion heads (2,317 sequences,
+14 reported participants, 151 tool-action-object triplets), but its Hugging
+Face repo reports 1.05 TB and its MIT / CC BY / CC BY-SA license records do
+not yet resolve exact media, annotation, and consent scope. The paper/README
+also disagree on object-model count (196 / 206); no media or test-list payload
+was opened. EgoSteer is not a fallback: relevant video files require agreeing
+to share contact information; its 100k source is reported as 24.79 TB, has no
+audio, and includes estimated hand/camera and LLM-written instruction labels.
+No access terms were accepted and no media, model, or GPU was used. Keep both
+out of fitting pending rights and group/size gates. See the
+[candidate screen](docs/pretrained_reuse/R2_TACO_EGOSTEER_DATA_CANDIDATE_SCREEN_20261208.md)
+and [receipt](manifests/pretrained_reuse/taco-egosteer-candidate-screen-20261208.json).
+
 **2026-12-08 R2 EgoViz sealed-split exposure correction:** A later preview-
 sample sizing query materialized `mp4_path` / `json_path` for the single
 Parquet row group before filtering to train IDs; category names are embedded in
