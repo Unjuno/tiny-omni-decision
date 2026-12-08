@@ -67,3 +67,20 @@ visible sampled inputs, enough independent video groups, acceptable label
 support across temporal positions, and a group-disjoint train/validation
 protocol. Check these properties on data before considering a branch, shared
 latent, or additional loss.
+
+### Secondary exact-count target screen
+
+The same pinned TRAIN sample was checked for a more direct target: count the
+visible foreground objects at frame 24 from mask channels 1–10, using the
+eight RGB frames 17–24 as model input. On 1,197 videos, the observed counts
+were `4:22, 5:207, 6:210, 7:194, 8:201, 9:203, 10:160`. This target is
+directly derived from exact masks and includes every class 4–10 in this sample;
+count 4 is still a minority class (22 clips, 1.84%). It is a better-supported
+task candidate than the rejected movement bit, but 1,197 clips are not enough
+for a stable seven-class training/evaluation split. The full 39,364-video TRAIN
+identity audit suggests enough total source records may exist, but exact
+count-label support, external-corpus overlap, and a frozen split must still be
+measured before fitting. No model input was run and no quality result exists.
+
+The per-frame count histogram is in the same external receipt (SHA-256
+`b2d39563437489d0812541c351de4f1b9c646e2a00770d3b4290ac6ac4c3501a`).

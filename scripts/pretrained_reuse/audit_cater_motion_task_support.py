@@ -14,6 +14,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from scripts.pretrained_reuse.audit_cater_mask_tfrecord import (
     GCS_OBJECT_URL,
     MAX_SHARD_BYTES,
@@ -45,6 +47,7 @@ def audit_train_shard(item: dict[str, str]) -> dict[str, Any]:
     records = 0
     label_counts = [Counter() for _ in FRAME_WINDOWS]
     transition_counts = [Counter() for _ in FRAME_WINDOWS]
+    object_count_by_frame = [Counter() for _ in range(33)]
     initial_states: set[str] = set()
     videos: set[str] = set()
 
@@ -52,6 +55,10 @@ def audit_train_shard(item: dict[str, str]) -> dict[str, Any]:
         nonlocal records
         example = parse_example(record)
         labels = build_motion_window_targets(example["mask"], example["object_positions"])
+        masks = np.frombuffer(example["mask"], dtype=np.uint8).reshape(33, 11, 64, 64)
+        visible_objects = np.any(masks[:, 1:] != 0, axis=(-1, -2))
+        for frame, count in enumerate(visible_objects.sum(axis=1).tolist()):
+            object_count_by_frame[frame][str(count)] += 1
         initial = hashlib.sha256()
         initial.update(example["image"][: 64 * 64 * 3])
         initial.update(example["mask"][: 11 * 64 * 64])
@@ -117,6 +124,10 @@ def audit_train_shard(item: dict[str, str]) -> dict[str, Any]:
                 **transition_counts[index],
             }
             for index in range(len(FRAME_WINDOWS))
+        ],
+        "visible_object_count_at_frame_16": dict(sorted(object_count_by_frame[16].items())),
+        "visible_object_count_support_by_frame": [
+            dict(sorted(counts.items())) for counts in object_count_by_frame
         ],
     }
 

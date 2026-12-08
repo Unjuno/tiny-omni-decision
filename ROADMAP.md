@@ -3,8 +3,12 @@ of 1,197 TRAIN clips across shards 0, 50, and 99 found the derived binary
 eight-frame motion label is strongly window-position biased: positive rates
 range from 83.04% (frames 0–8) to 96.74% (frames 16–24). Do not fit this
 label contract; four rows per video would be correlated, so any future split
-must group by video. This rejects the current target, not CATER as a source or
-the model family. Raw data was not persisted and no model/GPU was used. See
+must group by video. A mask-derived count-at-frame-24 task has a more usable
+sampled label distribution (22–210 examples per count class across 1,197
+clips) but remains only a preflight candidate pending a full label-support
+audit and frozen source-group split. This rejects the movement target, not
+CATER as a source or the model family. Raw data was not persisted and no
+model/GPU was used. See
 the [label-support audit](docs/pretrained_reuse/R2_CATER_MOTION_LABEL_SUPPORT_20261209.md)
 and its external receipt.
 

@@ -219,5 +219,26 @@
     "gpu_used": false,
     "validation_or_test_accessed": false,
     "report": "docs/pretrained_reuse/R2_CATER_MOTION_LABEL_SUPPORT_20261209.md"
+  },
+  "secondary_object_count_screen": {
+    "receipt_path": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-motion-label-support-20261209-attempt-04/support.json",
+    "receipt_sha256": "b2d39563437489d0812541c351de4f1b9c646e2a00770d3b4290ac6ac4c3501a",
+    "audit_code_sha256": "d80d17b8e29453f462f8ac873c60652c1f7abcdea4f262b7d75c50fe7400dc09",
+    "records": 1197,
+    "unique_video_hashes": 1197,
+    "target": "visible foreground object count at frame 24; proposed RGB input frames 17-24",
+    "count_support": {
+      "4": 22,
+      "5": 207,
+      "6": 210,
+      "7": 194,
+      "8": 201,
+      "9": 203,
+      "10": 160
+    },
+    "decision": "preflight candidate only; full TRAIN labels and group split still required",
+    "raw_data_persisted": false,
+    "gpu_used": false,
+    "validation_or_test_accessed": false
   }
 }
