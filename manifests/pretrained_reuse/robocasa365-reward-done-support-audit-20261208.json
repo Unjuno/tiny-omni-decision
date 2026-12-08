@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-reward-done-support-audit-20261208",
+  "status": "TRAIN_ONLY_REWARD_DONE_SUPPORT_AUDIT_NOT_MODEL_QUALITY",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC-BY-4.0"
+  },
+  "input": {
+    "action_audit_status": "TRAIN_ONLY_MULTITASK_ACTION_SUPPORT_AUDIT_NOT_MODEL_QUALITY",
+    "action_audit_sha256": "f59bce9e39a91a5c58fd08f6822fe668c0d7e738e0e811829d14f90b091625cb",
+    "train_parquet_count": 1700,
+    "train_parquet_bytes": 240540635,
+    "all_parquet_sha256_matched_prior_receipts": true
+  },
+  "scope": {
+    "train_tasks": 40,
+    "train_episodes": 1700,
+    "train_groups": 805,
+    "train_frames": 1564992,
+    "validation_labels_or_payloads_read": false,
+    "prior_or_reserved_labels_read": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false
+  },
+  "target_support": {
+    "next_reward_value_counts": {
+      "0.0": 1537269,
+      "1.0": 27723
+    },
+    "positive_reward_frame_fraction": 0.017714,
+    "episodes_with_any_positive_reward": 1700,
+    "episodes_with_final_frame_reward_1": 1700,
+    "episodes_with_done_only_on_final_frame": 1700,
+    "first_positive_reward_episode_fraction_min_median_max": [
+      0.6349206349206349,
+      0.9809644670050761,
+      0.9958734525447043
+    ],
+    "reward_semantics_independently_verified": false
+  },
+  "decision": {
+    "data_admitted_for_new_fit": false,
+    "reason": "Reward/done support is measurable but semantic validation and adequate task-specific held-out group support are unresolved; done is exactly an episode-final marker in this sample.",
+    "next_gate": "Define and validate a task-specific target contract and shortcut baselines before adding reward/done heads; preserve the current frozen split and do not treat these labels as independently verified success."
+  },
+  "implementation": {
+    "source_base_commit": "2d09291d",
+    "audit_script": "scripts/pretrained_reuse/audit_robocasa365_multitask_outcome_support.py",
+    "audit_script_sha256": "a206225a0194f0e3981487207937f00a5b28f0abfbd46fbbd7b45bbe255be7c",
+    "test_file": "tests/test_audit_robocasa365_multitask_outcome_support.py",
+    "test_file_sha256": "183ae4b007f24722fc2ef0d29d2f6b7ae17e165012ba702e67f3d1ecd8989bbf",
+    "focused_tests_passed": 6,
+    "ruff_passed": true
+  },
+  "external_result": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-reward-done-support-audit-20261208-attempt-05/report.json",
+    "sha256": "fb8bb26cfdff09ca719c2b48b34b5114c3835d794e5c99bfa2d75328096c907e"
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA365_REWARD_DONE_SUPPORT_AUDIT_20261208.md"
+}

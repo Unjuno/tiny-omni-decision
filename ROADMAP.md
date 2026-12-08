@@ -1,3 +1,15 @@
+**2026-12-08 R2 RoboCasa365 reward/done target audit:** Re-read only the
+existing 1,700 hash-verified TRAIN Parquets from the frozen 40-task cohort.
+Across 1,564,992 frames, `next.done` is only the final row in all 1,700
+episodes; `next.reward` is binary, positive on 27,723 frames (1.77%), and
+positive on the final row of every episode. First positive reward appears late
+(median 98.1% of episode duration). Reward semantics are not independently
+verified, so these signals do not yet justify extra output losses or count as
+success labels. No validation data, model, GPU, or fit was used. See the
+[report](docs/pretrained_reuse/R2_ROBOCASA365_REWARD_DONE_SUPPORT_AUDIT_20261208.md),
+[manifest](manifests/pretrained_reuse/robocasa365-reward-done-support-audit-20261208.json),
+and [auditor](scripts/pretrained_reuse/audit_robocasa365_multitask_outcome_support.py).
+
 **2026-12-08 R2 RoboCasa365 TRAIN media/action sample:** On the pinned
 40-task PRETRAIN cohort, one seed-17 group-split TRAIN episode per task was
 checked against source LFS hashes. All 40 video/Parquet pairs passed; 37,302
