@@ -215,6 +215,17 @@ cross-session speaker overlap exclude it from product fitting; no payload was
 accessed. See the [EasyCom screen](docs/pretrained_reuse/R2_EASYCOM_SOURCE_TASK_SCREEN_20261208.md)
 and [manifest](manifests/pretrained_reuse/easycom-source-screen-20261208.json).
 
+**2026-12-08 R2 AVPS-360 query-conditioned output diagnostic:** Recomputed
+same-window question pairs from hash-pinned saved TRAIN OOF predictions. Of
+759 pairs with disjoint target modes, both queries were top-1 correct for
+68 video-only, 25 additive audio-video, and 7 audio-only pairs. Query
+sensitivity is not enough: the task needs reliable query-conditioned outputs,
+and current additive fusion remains weak. These correlated TRAIN OOF counts
+are development evidence, not blind performance. Do not expand architecture
+without stronger aligned multi-output labels and independent source groups.
+See [diagnostic](docs/pretrained_reuse/R2_AVPS360_QUERY_SWITCH_DIAGNOSTIC_20261208.md)
+and [receipt](manifests/pretrained_reuse/avps360-query-switch-diagnostic-20261208.json).
+
 **2026-12-08 R2 OV-AVEBench source/task screen:** The pinned official CVPR 2025
 paper describes 24,800 YouTube-derived clips with human-checked one-second
 audio-visual event labels; the task directly tests whether synchronized audio

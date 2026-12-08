@@ -1,0 +1,48 @@
+{
+  "experiment": "avps360-query-conditioned-output-switch-diagnostic-v1",
+  "source_commit": "f3adf1b6",
+  "status": "source-train-oof-development-diagnostic",
+  "task": "same five-second audio/video window, distinct sound-class query, eight-sector target",
+  "examples": 2606,
+  "unique_windows": 1679,
+  "windows_with_multiple_queries": 778,
+  "all_within_window_query_pairs": 1081,
+  "pairs_with_disjoint_target_mode_sets": 759,
+  "pairs_with_disjoint_target_support": 667,
+  "arms": {
+    "audio_only": {
+      "changed_top_sector": 622,
+      "both_queries_top1_mode_correct": 7,
+      "both_queries_in_target_support_on_support_disjoint_subset": 6
+    },
+    "video_only": {
+      "changed_top_sector": 548,
+      "both_queries_top1_mode_correct": 68,
+      "both_queries_in_target_support_on_support_disjoint_subset": 57
+    },
+    "audio_video": {
+      "changed_top_sector": 539,
+      "both_queries_top1_mode_correct": 25,
+      "both_queries_in_target_support_on_support_disjoint_subset": 21
+    }
+  },
+  "inputs": {
+    "examples_sha256": "1f6d0dfc6288066d42106a933e57fd0bacef3145fce4b86b932f6531605b69b1",
+    "oof_predictions_sha256": "d432e00ceb1ae8f4393761084cabb8807f50f886ebffd4272be3fdb147f6fb56",
+    "result_json_sha256": "47755f97c9a3eb61f094cdb06243752e427ee1fc15208eed37e1b3c4815ad9bc"
+  },
+  "method": {
+    "seed": 17,
+    "fit_or_calibration": false,
+    "gpu_used": false,
+    "cloud_used": false,
+    "pairs_are_independent": false,
+    "ties_at_target_max_count_as_correct": true
+  },
+  "limitations": [
+    "Source-TRAIN OOF development evidence, not blind evaluation",
+    "Within-window pairs are correlated",
+    "Narrow visible-person source-to-region task; no generic multimodal quality claim",
+    "Does not justify architecture expansion without stronger aligned and independent data"
+  ]
+}
