@@ -4,8 +4,10 @@
 
 This is a data and target diagnostic, **not** a pretrained-representation,
 video, task-success, or product-quality result. It uses the already acquired,
-hash-pinned 40-task PRETRAIN TRAIN Parquets only. The source's official
-validation groups and labels, media, checkpoints, and GPU were not accessed.
+hash-pinned 40-task PRETRAIN Parquets only. The 161-group holdout is an
+internal split inside the selected PRETRAIN TRAIN cohort, not an upstream
+official validation split. No upstream non-PRETRAIN validation partition or
+its labels, media, checkpoints, or GPU were accessed.
 
 The target is the sign of the demonstrated gripper command at frame `q+20`.
 Queries are fixed at `q=0,20,40,...`, so each row predicts a command about one

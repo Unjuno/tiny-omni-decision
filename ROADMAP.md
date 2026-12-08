@@ -8,7 +8,9 @@ feature unless the runtime contract exposes it. This is demonstrated-command
 prediction, not task success, pretrained-transfer, or multimodal quality, and
 does not admit Video/fusion fitting. The finding strengthens the data-target
 gate: define a task/outcome label and matched state/video/joint controls before
-adding a fusion branch. The official validation and media remain unopened.
+adding a fusion branch. The 161-group holdout above is internal to the
+selected PRETRAIN TRAIN cohort, not an upstream official validation split.
+No upstream non-PRETRAIN validation labels or media were accessed.
 See [protocol and results](docs/pretrained_reuse/R2_ROBOCASA365_FUTURE_GRIPPER_BASELINES_20261208.md)
 and [manifest](manifests/pretrained_reuse/robocasa365-future-gripper-baselines-20261208.json).
 

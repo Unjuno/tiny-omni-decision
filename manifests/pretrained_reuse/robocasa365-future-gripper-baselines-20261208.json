@@ -15,6 +15,7 @@
     "train_groups_total": 805,
     "internal_train_groups": 644,
     "internal_holdout_groups": 161,
+    "internal_holdout_is_upstream_official_validation": false,
     "queries_total": 77348,
     "internal_fit_queries": 61884,
     "internal_holdout_queries": 15464,
