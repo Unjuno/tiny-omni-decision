@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-pretrain-task-tree-audit-20261208",
+  "status": "PRETRAIN_DIRECTORY_INVENTORY_ONLY_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "metadata_api": "https://huggingface.co/api/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos/tree/522e4ffa3bb9d9729f79b241c65fc9e589f2659c"
+  },
+  "pretrain_directory_inventory": {
+    "composite": {
+      "count": 235,
+      "response_path_outside_repository": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-task-tree-20261208-attempt-01/composite.json",
+      "response_sha256": "1063c8b54b4a24ef803f79f4992df6cd815a726d68f1a8620be058112dbbd047",
+      "response_bytes": 29106
+    },
+    "atomic": {
+      "count": 65,
+      "response_path_outside_repository": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-task-tree-20261208-attempt-01/atomic.json",
+      "response_sha256": "639d078d793dc0adf98481c6cda2ff46cfd551bbb5de0662a8b96e54c77c7ac5",
+      "response_bytes": 7983
+    },
+    "total_task_directories": 300
+  },
+  "scope": {
+    "pretrain_task_directory_names_read": true,
+    "per_task_metadata_read": true,
+    "episode_metadata_read": true,
+    "bounded_schema_smoke": {
+      "task": "ToastBagel",
+      "files": [
+        {
+          "path": "pretrain/composite/ToastBagel/20250731/lerobot/meta/info.json",
+          "bytes": 4657,
+          "sha256": "04a3d0e7180d297be75ef764e61baf5a2f9b405b0faaed1226278e152429d1ce",
+          "observed": {"total_episodes": 103, "total_frames": 107038, "fps": 20}
+        },
+        {
+          "path": "pretrain/composite/ToastBagel/20250731/lerobot/meta/episodes.jsonl",
+          "bytes": 16015,
+          "sha256": "5ee7a101f4cd0afaf4bc7091bad1018da8fbf3405bf050139471f86c35c5df7c",
+          "rows": 103,
+          "first_row_task_instruction_exposed": true
+        },
+        {
+          "path": "pretrain/composite/ToastBagel/20250731/lerobot/extras/episode_000000/ep_meta.json",
+          "bytes": 12594,
+          "sha256": "f3f47cdd7170abd330e2e73e92086d585c8140f893f9be9dedf6f641e2ba9db7",
+          "identity": {"layout_id": 24, "style_id": 15},
+          "identity_reserved_from_future_validation": true
+        }
+      ],
+      "labels_inspected": false,
+      "parquet_or_media_read": false
+    },
+    "labels_read": false,
+    "parquet_read": false,
+    "media_read": false,
+    "model_or_checkpoint_loaded": false,
+    "fit_or_evaluation": false
+  },
+  "target_directory_exposure_correction": {
+    "names_listed_by_accidental_metadata_request": true,
+    "names_included_in_repository_or_receipt": false,
+    "target_contents_or_labels_read": false,
+    "target_names_used_for_task_selection_or_fitting": false,
+    "future_rule": "Do not query target paths for this source; continue PRETRAIN-only metadata review."
+  },
+  "recursive_inventory_attempt": {
+    "status": "STOPPED_AFTER_STALL",
+    "scope": "PRETRAIN tree metadata only",
+    "duration_seconds_minimum": 240,
+    "https_connection_established": true,
+    "process_io_delta_bytes_at_last_check": 0,
+    "output_artifact_created": false,
+    "agent_started_process_stopped": true,
+    "external_gpu_process_intervened": false
+  },
+  "machine_snapshot": {
+    "observed_at": "2026-12-08T11:32:23+09:00",
+    "gpu": "NVIDIA GeForce RTX 3080 Laptop",
+    "gpu_memory_used_mib": 8259,
+    "gpu_memory_total_mib": 16384,
+    "gpu_utilization_observations_percent": [36, 56],
+    "external_process_pid": 4528,
+    "c_free_gib": 2.85,
+    "d_free_gib": 34.99,
+    "host_available_memory_gib": 4.0,
+    "process_intervened": false,
+    "gpu_job_started": false
+  },
+  "decision": {
+    "fit_allowed": false,
+    "reason": "Directory counts do not establish independent scene groups, unseen examples, label quality, or an adequate global validation split.",
+    "next_gate": "Audit only PRETRAIN group metadata at the same pinned revision and reconcile all prior RoboCasa identities before defining any new cohort."
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA365_PRETRAIN_TASK_TREE_AUDIT_20261208.md"
+}

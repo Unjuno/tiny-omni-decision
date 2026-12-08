@@ -1,3 +1,18 @@
+**2026-12-08 R2 RoboCasa365 expanded PRETRAIN task-tree inventory:** At the
+pinned NVIDIA PhysicalAI dataset revision `522e4ffa3bb9d9729f79b241c65fc9e589f2659c`,
+metadata-only Hub directory listings expose 235 composite and 65 atomic
+PRETRAIN task directories. This establishes a larger candidate task scope than
+the five-task probe, but says nothing yet about independent scene groups,
+label support, or useful sample count. A separate exploratory request
+accidentally surfaced target-task directory names; those names are treated as
+exposed and excluded from future task selection. A bounded PRETRAIN-only
+ToastBagel schema smoke exposed one instruction and one scene identity
+(`24:15`), which is reserved from future validation. A full recursive PRETRAIN
+listing stalled and was stopped; use targeted metadata queries next. No target
+files, labels, media, or model outputs were read or used. The RTX 3080 remained
+occupied by external PID 4528 and was not touched. See the [task-tree audit](docs/pretrained_reuse/R2_ROBOCASA365_PRETRAIN_TASK_TREE_AUDIT_20261208.md)
+and [receipt](manifests/pretrained_reuse/robocasa365-pretrain-task-tree-audit-20261208.json).
+
 **2026-12-08 R2 TACO split/storage metadata follow-up:** On pinned TACO
 metadata only, the official split index contains 953 TRAIN sequence IDs and
 1,364 IDs in four publisher test partitions; all 2,317 IDs are unique. The
