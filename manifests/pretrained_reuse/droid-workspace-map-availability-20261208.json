@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "NO_WORKSPACE_MAP_FOUND_IN_PINNED_PUBLIC_CODE_OR_CITED_SUPPLEMENT",
+  "source": {
+    "repository": "droid-dataset/droid",
+    "commit": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "tree_entries": 293,
+    "path_search_terms": ["scene", "dedup", "workspace", "supplement"],
+    "matching_paths": 0,
+    "schema_path": "droid/postprocessing/schema.py",
+    "schema_blob_sha": "ad7fa20e9245cdf68d7397437866c733a123fd78",
+    "schema_exports_collection_scene_id_only": true
+  },
+  "cited_supplement": {
+    "issue": "https://github.com/droid-dataset/droid/issues/6#issuecomment-2070866470",
+    "described_content": "scene type metadata classification",
+    "physical_workspace_deduplication_map_verified": false,
+    "attachment_downloaded_or_inspected": false
+  },
+  "paper": {
+    "reported_collection_scene_ids": 2080,
+    "reported_consolidated_physical_workspaces": 564,
+    "deduplication_method": "manual within robot serial, lab, and building groups; includes nonsequential duplicate workspace returns"
+  },
+  "admission": {
+    "workspace_identity_resolved": false,
+    "quality_fit_admitted": false,
+    "media_or_trajectory_read": false,
+    "validation_test_or_sealed_audit_accessed": false,
+    "model_or_gpu_used": false
+  },
+  "report": "docs/pretrained_reuse/R2_DROID_WORKSPACE_MAP_AVAILABILITY_20261208.md"
+}

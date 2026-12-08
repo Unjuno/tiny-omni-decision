@@ -5691,6 +5691,16 @@ are unavailable because the earlier receipt preserved aggregates only. No
 media/trajectory, validation/test/audit data, model, or GPU was used. See
 [correction](docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_CORRECTION_20261208.md).
 
+**2026-12-08 R2 DROID workspace-map availability check:** The pinned official
+293-path code tree contains no scene-dedup/workspace map; its schema exports
+collection `scene_id` only. The DROID authors' cited supplemental archive is
+described as scene-type classification, not physical-workspace identity. This
+bounded check does not prove no separately hosted map exists, but the available
+public evidence cannot support a clean scene split. No attachment, media,
+trajectory, evaluation data, model, or GPU was accessed. See
+[source follow-up](docs/pretrained_reuse/R2_DROID_WORKSPACE_MAP_AVAILABILITY_20261208.md)
+and [manifest](manifests/pretrained_reuse/droid-workspace-map-availability-20261208.json).
+
 **2026-12-08 R2 shared-loss gradient interpretation:** Recomputing from the existing hash-pinned TRAIN-only gradient audit shows that, although 66/68 groups had negative primary/auxiliary gradient cosine at initialization, the configured λ=1 combined Euclidean descent direction had a positive first-order projection for both losses in all 68 groups. The same held at the validation-selected checkpoint. This does not establish one global minibatch direction, AdamW behavior, or generalization; it gives no evidence that PCGrad is needed for this run. Keep the data gate open: one simulated task family, imbalanced auxiliary target, and 15 exposed validation groups. No refit, validation access, or GPU was used. See [analysis](docs/pretrained_reuse/R2_ROBOCASA_TRAIN_GRADIENT_CONFLICT_AUDIT_20261207.md#does-the-configured-weighted-sum-direction-harm-either-train-loss-locally), [reproducer](scripts/pretrained_reuse/analyze_robocasa_gradient_sum_projection.py), and [receipt](manifests/pretrained_reuse/robocasa-gradient-sum-projection-20261208.json).
 
 **2026-12-08 R2 AVPS-360 fixed probability ensemble:** A no-training CPU audit
