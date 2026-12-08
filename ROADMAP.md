@@ -41,6 +41,16 @@ next priority; no sealed audit or official TEST data was opened. See the
 [results](docs/pretrained_reuse/R2_CATER_DINOV2_COUNT_READOUT_RESULTS_20261209.md),
 and [manifest](manifests/pretrained_reuse/cater-count-dinov2-readouts-20261209.json).
 
+**2026-12-09 R2 CATER count-change auxiliary-target screen:** A second
+TRAIN-only prefit check on 1,197 already-exposed training videos found that
+count-change labels remain highly imbalanced even at a fixed 7-frame horizon
+(85.4% unchanged, 4.4% increased). Do not fit this target as the next head.
+The full mask/position alignment audit supports a better grounded future
+position-regression candidate, but it still needs a target cache joined by
+exact sample-ID order and an explicit data-quality gate before training. See
+the [support screen](docs/pretrained_reuse/R2_CATER_COUNT_CHANGE_SUPPORT_20261209.md)
+and [manifest](manifests/pretrained_reuse/cater-count-change-support-20261209.json).
+
 **2026-12-08 R2 Ego-Exo4D V2 multi-output candidate:** The official V2
 documentation describes synchronized multi-view video, 7-channel audio, IMU,
 time-indexed participant narration, action descriptions, expert commentary,

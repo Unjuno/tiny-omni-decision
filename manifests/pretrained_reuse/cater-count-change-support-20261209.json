@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "cater-count-change-support-20261209",
+  "status": "COUNT_CHANGE_TARGET_REJECTED_FOR_NEXT_FIT_ON_PREFIT_SUPPORT; POSITION_REGRESSION_CANDIDATE_PENDING",
+  "source": {
+    "repository": "google-deepmind/multi_object_datasets",
+    "revision": "a32c3bcbb4c75cb7243894d45fb6f226cd906f65",
+    "inventory_sha256": "c896696ea24b9a679814b96b36df757789e1794cc4a268aede4d0ad09544673c",
+    "shards": [0, 50, 99],
+    "sample_records": 1197,
+    "streamed_compressed_bytes": 267177054,
+    "unique_exact_video_hashes": 1197,
+    "prior_full_train_unique_video_hashes": 39364,
+    "license_scope": "Apache-2.0 appears applicable from pinned original CATER and mirror README; payload coverage remains evidence-based inference"
+  },
+  "task_screen": {
+    "input_origin_frame": 17,
+    "fixed_target_frames": [18, 19, 21, 24],
+    "labels": {"-1": "decrease", "0": "unchanged", "1": "increase"},
+    "support_by_target_frame": {
+      "18": {"decrease": 27, "unchanged": 1148, "increase": 22},
+      "19": {"decrease": 44, "unchanged": 1118, "increase": 35},
+      "21": {"decrease": 58, "unchanged": 1089, "increase": 50},
+      "24": {"decrease": 122, "unchanged": 1022, "increase": 53}
+    },
+    "unit_for_uncertainty": "video group; multiple transitions from one video are not independent",
+    "fit_started": false,
+    "validation_or_test_loaded": false,
+    "sealed_audit_loaded": false,
+    "raw_media_persisted": false,
+    "gpu_used": false
+  },
+  "receipt": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-count-change-support-20261209-attempt-02/support.json",
+    "sha256": "ae73b7bcfd8457006c0a73ffda3189cfb0ffcfc636e52ba5c433832dd99a5777",
+    "audit_code_sha256": "7c60b27a269309b625b4187277fc0f88d694ff0530fce5dd97517d556d806990",
+    "embedded_run_id_mismatch": "receipt says attempt-01; directory is attempt-02; original retained unchanged"
+  },
+  "next_data_gate": "extract and audit exact XYZ position targets with visibility masks; validate ordered sample-ID hashes before any shared Decision/regression fit",
+  "report": "docs/pretrained_reuse/R2_CATER_COUNT_CHANGE_SUPPORT_20261209.md"
+}
