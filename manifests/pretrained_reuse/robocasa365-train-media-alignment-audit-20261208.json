@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-train-media-alignment-audit-20261208",
+  "status": "TRAIN_SAMPLE_ALIGNMENT_PASS_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license_claim": "CC-BY-4.0",
+    "camera": "observation.images.robot0_agentview_left"
+  },
+  "source_commit": "236cfb2cc9d91bb44b0ba29bc026fd206a8da24a",
+  "code_sha256": "c0fa96ed1f34da04ceda4298520cd9d135a084be060d11b033194d60133b0734",
+  "test_sha256": "e42806aa890faa85d7f1544c122b5790067e012873bf22bd4ace4dec43e628c1",
+  "inputs": {
+    "group_inventory_manifest_sha256": "cbf027a20353e8263c129fe1eb19effd10d3e2d38d5159dc297f47374f61a7b1",
+    "combined_group_result_sha256": "c858c096f324e97acf5096a4b374eb87010a9ff0d8148de06943208560d7844a",
+    "attempt_01_group_rows_sha256": "50616d73a9f5fb5f5051a6ae21b55692d1c915e0b83b2a392009cb04de4d6b24",
+    "attempt_02_group_rows_sha256": "6289bb6b38258948ecfbb33030e262bb7ae23ae2daaef99b5d69b7271469dad3"
+  },
+  "selection": {
+    "tasks": 40,
+    "examples": 40,
+    "one_train_example_per_task": true,
+    "internal_train_groups": 805,
+    "internal_validation_groups": 202,
+    "group_first": true,
+    "validation_or_sealed_labels_read": false,
+    "selection_seed": 17
+  },
+  "measurements": {
+    "report_path_outside_repository": "C:/CodexArtifacts/pretrained-reuse-r2/robocasa365-train-media-alignment-20261208-attempt-07/report.json",
+    "report_sha256": "c312f7da857588007f722d1fbc5ea33c9de8b6e207e48fc68186279c21c09563",
+    "sample_all_passed": true,
+    "sample_pass_count": 40,
+    "sample_failure_count": 0,
+    "source_media_bytes": 29317600,
+    "new_bytes_downloaded_in_report_attempt": 0,
+    "reused_media_attempt": "attempt-03",
+    "synchronized_rows_and_frames": 37302,
+    "frame_count_range": [102, 3636],
+    "fps": 20,
+    "maximum_relative_timestamp_delta_seconds": 0.000006103515630684342,
+    "action_dimensions": 12,
+    "state_dimensions": 16,
+    "all_sampled_action_and_state_values_finite": true,
+    "episodes_with_multiple_control_mode_values": 19,
+    "episodes_with_multiple_gripper_values": 35,
+    "episodes_with_nonzero_base_motion": 19,
+    "gpu_used": false,
+    "fit_or_quality_evaluation": false
+  },
+  "preserved_attempts": {
+    "attempt_01": "partial, one video",
+    "attempt_02": "40 videos, audit-code strict-zip failure",
+    "attempt_03": "40 videos, report serialization failure",
+    "attempt_04": "report replay before target-finiteness fields",
+    "attempt_05": "report replay before byte-accounting correction",
+    "attempt_06": "report replay before source code hash was finalized",
+    "attempt_07": "final SHA-verified report from the recorded code hash"
+  },
+  "remaining_data_gates": [
+    "layout_id:style_id remains a proxy, not a verified explicit scene identity",
+    "cross-split media identity has not been checked for the full cohort",
+    "validation support is only 5-15 groups per task",
+    "40 examples are an integrity sample, not a full-corpus label-quality audit"
+  ],
+  "report": "docs/pretrained_reuse/R2_ROBOCASA365_TRAIN_MEDIA_ALIGNMENT_AUDIT_20261208.md"
+}

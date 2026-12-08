@@ -1,3 +1,16 @@
+**2026-12-08 R2 RoboCasa365 TRAIN media/action sample:** On the pinned
+40-task PRETRAIN cohort, one seed-17 group-split TRAIN episode per task was
+checked against source LFS hashes. All 40 video/Parquet pairs passed; 37,302
+frames matched their action/state rows, with maximum relative timestamp delta
+`6.104e-6` seconds and finite 12D action/16D state values. This strengthens
+the data-integrity case for typed motion/control/gripper heads, but does not
+admit fitting: the sample is not corpus-wide, `layout:style` is not an
+explicit scene key, and validation support remains 5–15 groups per task.
+Continue the split-identity gate before a new multi-output run. See the
+[audit](docs/pretrained_reuse/R2_ROBOCASA365_TRAIN_MEDIA_ALIGNMENT_AUDIT_20261208.md),
+[manifest](manifests/pretrained_reuse/robocasa365-train-media-alignment-audit-20261208.json),
+and [reproduction code](scripts/pretrained_reuse/audit_robocasa365_train_media_alignment.py).
+
 **2026-12-08 R2 AVPS-360 data-target audit:** A new read-only audit joined
 hash-pinned source-TRAIN examples to saved OOF predictions and stratified by
 same-class source-track count. Of 2,606 decisions, 2,067 (79.3%) have only one
