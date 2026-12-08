@@ -52,6 +52,17 @@ No local data, labels, model, or GPU were accessed. See the
 [evidence note](docs/pretrained_reuse/R2_ROBOCASA365_ACTION_TARGET_SEMANTICS_RECHECK_20261208.md)
 and [manifest](manifests/pretrained_reuse/robocasa365-action-target-semantics-recheck-20261208.json).
 
+**2026-12-08 R2 RoboCasa reward provenance follow-up:** An upstream issue
+commenter reports successful reward labels on all 900 episodes in a separate
+official v1.0 `pretrain/atomic` sample after correcting state-restore geometry
+checks. This strengthens the provenance evidence for that sample only; an
+exact row/task match to this project's NVIDIA 40-task revision is not
+established, and action replay remains a separate issue. Keep the NVIDIA
+`next.reward` target unadmitted until its own task/revision-specific success
+check is audited. No local data or labels, model, or GPU were accessed. See the
+[follow-up](docs/pretrained_reuse/R2_ROBOCASA_REWARD_PROVENANCE_FOLLOWUP_20261208.md)
+and [manifest](manifests/pretrained_reuse/robocasa-reward-provenance-followup-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 reward/done target audit:** Re-read only the
 existing 1,700 hash-verified TRAIN Parquets from the frozen 40-task cohort.
 Across 1,564,992 frames, `next.done` is only the final row in all 1,700

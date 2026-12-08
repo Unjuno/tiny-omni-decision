@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "robocasa-reward-provenance-followup-20261208",
+  "status": "EXTERNAL_V1_STATE_REPLAY_EVIDENCE_NOT_TRANSFERABLE_TO_NVIDIA_COHORT",
+  "checked_at": "2026-12-08",
+  "local_source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "local_reward_audit": "robocasa365-reward-done-support-audit-20261208",
+    "local_action_semantics_audit": "robocasa365-action-target-semantics-recheck-20261208"
+  },
+  "external_evidence": {
+    "repository": "robocasa/robocasa",
+    "issue": 209,
+    "pull_request": 225,
+    "pull_request_status_checked": "OPEN",
+    "dataset_release": "RoboCasa365 v1.0 pretrain/atomic",
+    "episodes": 900,
+    "tasks": 18,
+    "selection": "first 50 complete episodes per task, ordered by episode index",
+    "state_replay_original_checker_successes": 843,
+    "state_replay_synchronized_checker_successes": 900,
+    "released_episodes_with_successful_reward_labels": 900,
+    "claim_source_role": "upstream_issue_commenter; role is not asserted here",
+    "recorded_rewards_or_success_thresholds_changed": false,
+    "action_replay_quality_established": false
+  },
+  "scope_limits": {
+    "exact_row_match_to_local_nvidia_revision": false,
+    "coverage_of_local_selected_40_tasks_established": false,
+    "action_replay_success_transfers": false,
+    "local_dataset_payload_or_labels_read": false,
+    "local_validation_or_reserved_data_read": false,
+    "model_or_gpu_used": false
+  },
+  "decision": {
+    "apply_external_success_claim_to_local_nvidia_rewards": false,
+    "filter_relabel_or_reweight_local_data": false,
+    "local_success_target_admitted": false,
+    "next_gate": "Pin exact local dataset/task provenance and run a scene-group-held-out success-check audit; report state replay, action replay, and imitation separately."
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA_REWARD_PROVENANCE_FOLLOWUP_20261208.md",
+  "sources": [
+    "https://github.com/robocasa/robocasa/issues/209",
+    "https://github.com/robocasa/robocasa/pull/225",
+    "https://github.com/robocasa/robocasa/blob/main/docs/datasets/datasets_overview.md"
+  ]
+}
