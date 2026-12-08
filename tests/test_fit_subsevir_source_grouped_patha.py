@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-import torch
-
-from scripts.pretrained_reuse.fit_subsevir_source_grouped_patha import TemporalDecision
+import pytest
 
 
 def test_joint_temporal_readout_cpu_forward_and_gradient_smoke():
+    torch = pytest.importorskip("torch")
+    from scripts.pretrained_reuse.fit_subsevir_source_grouped_patha import TemporalDecision
+
     model = TemporalDecision("joint")
     inputs = torch.zeros((2, 8, 2, 768), dtype=torch.float32)
 
