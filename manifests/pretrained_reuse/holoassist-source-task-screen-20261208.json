@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "audit_id": "holoassist-source-task-screen-20261208",
+  "status": "PRIORITY_CANDIDATE_NOT_ADMITTED_FOR_FITTING",
+  "source": {
+    "dataset": "HoloAssist",
+    "official_release_repository": "Ember-HoloAssist/holoassist-release",
+    "official_release_revision": "f53ad2b5c3889784ef068e11fea10ba4ecf99970",
+    "official_release_commit_date": "2024-07-31T15:06:33Z",
+    "license": "CDLA-Permissive-2.0",
+    "license_text_url": "https://raw.githubusercontent.com/Community-Data-License-Agreements/Releases/main/CDLA-Permissive-2.0.md",
+    "license_text_bytes": 2371,
+    "license_text_sha256": "a951f9708028f03044ed67405797915672bfbd3fb636887f837baea5204de170",
+    "license_terms_reviewed": true,
+    "third_party_privacy_rights_reviewed": false
+  },
+  "publisher_claims": {
+    "project_page_hours": 169,
+    "paper_hours": 166,
+    "instructor_performer_pairs": 350,
+    "object_centric_tasks": 20,
+    "streams": ["rgb", "depth", "head_pose", "hand_pose", "eye_gaze", "audio", "imu", "manual_text_annotations"],
+    "benchmarks": ["mistake_detection", "intervention_type_prediction", "hand_forecasting"],
+    "annotation_method": "third-party manual action and conversation annotation"
+  },
+  "annotation_quality": {
+    "action_correctness_label": true,
+    "intervention_type_label": true,
+    "transcription_confidence_field": true,
+    "independent_annotator_agreement_verified": false,
+    "audio_is_inferable_from_video_label_by_label": false,
+    "class_imbalance_requires_baselines": true
+  },
+  "published_file_sizes_gb": {
+    "compressed_video": 144.62,
+    "video": 184.2,
+    "labels": 0.111,
+    "depth": 560.46,
+    "hand_pose": 219.24,
+    "eye_gaze": 2.45,
+    "head_pose": 4.67,
+    "imu": 4.63,
+    "calibration": 10.07
+  },
+  "split": {
+    "official_train_validation_test_splits_documented": true,
+    "split_payload_opened": false,
+    "participant_pair_disjointness_verified": false,
+    "parent_recording_disjointness_verified": false,
+    "test_labels_opened": false
+  },
+  "project_fit": {
+    "potential_task": "video_audio_sensor conditioned mistake/intervention Decision with modality ablations",
+    "supports_distinct_auxiliary_tasks": ["mistake_detection", "intervention_type_prediction", "hand_state_forecasting"],
+    "admitted_for_feature_extraction_or_fitting": false,
+    "reason": "Group split, duration discrepancy, class balance, transcript quality, rights/privacy, bounded subset size, and task contract remain to be audited."
+  },
+  "access_record": {
+    "label_payload_downloaded": false,
+    "split_payload_opened": false,
+    "media_downloaded": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "paid_compute_used": false,
+    "sealed_audit_read": false,
+    "existing_process_interfered_with": false
+  },
+  "report": "docs/pretrained_reuse/R2_HOLOASSIST_SOURCE_TASK_SCREEN_20261208.md"
+}

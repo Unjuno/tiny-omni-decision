@@ -7,8 +7,12 @@
 Open-AoE is a promising data source for a narrow egocentric video-to-action
 decision task. It offers temporally localized natural-language action
 annotations and a broad collection of real smartphone video. This is a better
-fit for testing a video action branch than the simulated RoboCasa demonstrations,
-but it is not an audio dataset or a general multimodal Decision benchmark.
+fit for testing a real-world video action branch than the simulated RoboCasa
+demonstrations, but the published card does not document an audio target and
+it is not a general multimodal Decision benchmark. HoloAssist is a stronger
+data-first candidate for synchronized video/audio/sensor evaluation because
+its public schema includes eight streams and human-labeled mistakes and
+interventions.
 Its custom license makes access an explicit agreement step. No agreement has
 been accepted; this screen did not fetch any dataset file or annotation
 payload.
@@ -82,8 +86,10 @@ The following gates remain open:
    free space is about 3.08 GB on C: and 37.06 GB on D:; actual data bytes have
    not been downloaded.
 5. Freeze a supplied-option Decision task, group split, and matched baseline
-   controls before fitting. The dataset contains no audio, and multi-output
-   motion losses are not available from action text alone. Do not use
+   controls before fitting. The reviewed card and task schema do not document
+   audio input or targets, and multi-output motion losses are not available
+   from action text alone. HoloAssist has a separate source screen and is the
+   better next candidate for synchronized multimodal task evaluation. Do not use
    MANO-derived targets unless their separate license is resolved.
 
 ## Access and compute record

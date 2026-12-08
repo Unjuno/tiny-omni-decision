@@ -1,3 +1,16 @@
+**2026-12-08 R2 HoloAssist data-first candidate screen:** HoloAssist is a
+stronger fit than Open-AoE for real synchronized multimodal Decision tests:
+the pinned official release documents RGB/audio/depth/IMU/hand/head/gaze streams,
+human action-correctness and intervention labels, and hand forecasting. It is
+only 20 object-centric tasks, and the 166/169-hour count discrepancy, annotation
+agreement, low-confidence transcripts, participant/recording split integrity,
+and feasible subset size remain unverified. Published compressed video is
+144.62 GB, beyond current free space; no media, labels, or split archive were
+read. Keep it outside fitting until a bounded, group-disjoint TRAIN/validation
+subset and rights/privacy checks pass. See the
+[`HoloAssist source screen`](docs/pretrained_reuse/R2_HOLOASSIST_SOURCE_TASK_SCREEN_20261208.md)
+and [receipt](manifests/pretrained_reuse/holoassist-source-task-screen-20261208.json).
+
 **2026-12-08 R2 Open-AoE source/task screen:** The pinned Open-AoE release
 offers egocentric video and temporally localized text action annotations under
 a custom license that explicitly permits commercial training with attribution.

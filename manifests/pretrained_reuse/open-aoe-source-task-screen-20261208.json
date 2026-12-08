@@ -46,7 +46,7 @@
   },
   "project_fit": {
     "potential_task": "video-plus-text action choice with source-grouped hard-negative controls",
-    "audio_available": false,
+    "audio_stream_or_label_documented": false,
     "fixed_option_decision_labels_supplied": false,
     "multi_output_motion_targets_usable_without_mano_license": false,
     "admitted_for_fitting": false,
