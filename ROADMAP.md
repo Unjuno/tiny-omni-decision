@@ -253,6 +253,24 @@ and has no audio. Keep it as a candidate pending an identity-only cohort audit; 
 fit or evaluation was started. See the [screen](docs/pretrained_reuse/R2_DROID_SOURCE_DATA_SCREEN_20261208.md)
 and [receipt](manifests/pretrained_reuse/droid-source-data-screen-20261208.json).
 
+**2026-12-08 R2 DROID raw identity coverage follow-up:** A complete
+metadata-object index found 74,896 generation-addressable episode metadata
+objects (59,740 on success paths; 132.9 MB total payload size). A seed-17
+sample of 2,048 success records passed generation, MD5, identity-field,
+success-path, task-presence, and trajectory-length checks. It contained 88
+`(lab, robot, building)` groups and 877 collection-scene keys, with 1,171 rows
+repeating a scene key; these sample counts are not a split or an estimate of
+564 independent workspaces. The supplemental scene-category table has 2,079
+valid IDs plus one `-1` sentinel; the prior raw-key join included the sentinel,
+so valid join coverage remains UNKNOWN. Neither artifact supplies the manual
+physical-workspace deduplication map. Keep DROID unadmitted for fitting pending
+workspace grouping and task-target validation. No media, trajectories,
+validation/test labels, model, or GPU were accessed. See the [identity
+screen](docs/pretrained_reuse/R2_DROID_RAW_IDENTITY_COVERAGE_20261208.md),
+[scene-label join audit](docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_AUDIT_20261208.md),
+and [receipts](manifests/pretrained_reuse/droid-raw-identity-coverage-20261208.json),
+[scene-label receipt](manifests/pretrained_reuse/droid-scene-label-join-audit-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 expanded PRETRAIN task-tree inventory:** At the
 pinned NVIDIA PhysicalAI dataset revision `522e4ffa3bb9d9729f79b241c65fc9e589f2659c`,
 metadata-only Hub directory listings expose 235 composite and 65 atomic
