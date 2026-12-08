@@ -1,13 +1,14 @@
-**2026-12-08 R2 HoloAssist data-first candidate screen:** HoloAssist is a
-stronger fit than Open-AoE for real synchronized multimodal Decision tests:
-the pinned official release documents RGB/audio/depth/IMU/hand/head/gaze streams,
-human action-correctness and intervention labels, and hand forecasting. It is
-only 20 object-centric tasks, and the 166/169-hour count discrepancy, annotation
-agreement, low-confidence transcripts, participant/recording split integrity,
-and feasible subset size remain unverified. Published compressed video is
-144.62 GB, beyond current free space; no media, labels, or split archive were
-read. Keep it outside fitting until a bounded, group-disjoint TRAIN/validation
-subset and rights/privacy checks pass. See the
+**2026-12-08 R2 HoloAssist history correction:** HoloAssist is not a new
+candidate for this workstream. Prior work already acquired train/validation
+annotations and selected media, exposed the official validation, and trained
+frozen-feature video/audio/joint readouts on a session-held-out subset of
+previously unused official train sessions. The validation-selected joint
+readout scored 74.93% accuracy / 0.5322 NLL on 2,373 windows, versus 75.09% /
+0.5405 audio-only and 71.05% / 0.5771 video-only. On official validation,
+94.76% of correctness labels were positive, so raw accuracy is misleading.
+Participant/pair independence remains unverified and the official validation
+is exposed; do not refit or present these results as blind evidence. The Dec 8
+screen added no dataset payload. See the
 [`HoloAssist source screen`](docs/pretrained_reuse/R2_HOLOASSIST_SOURCE_TASK_SCREEN_20261208.md)
 and [receipt](manifests/pretrained_reuse/holoassist-source-task-screen-20261208.json).
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "audit_id": "holoassist-source-task-screen-20261208",
-  "status": "PRIORITY_CANDIDATE_NOT_ADMITTED_FOR_FITTING",
+  "status": "PREVIOUSLY_USED_NOT_ELIGIBLE_FOR_NEW_FIT_OR_BLIND_EVALUATION",
   "source": {
     "dataset": "HoloAssist",
     "official_release_repository": "Ember-HoloAssist/holoassist-release",
@@ -53,17 +53,21 @@
     "potential_task": "video_audio_sensor conditioned mistake/intervention Decision with modality ablations",
     "supports_distinct_auxiliary_tasks": ["mistake_detection", "intervention_type_prediction", "hand_state_forecasting"],
     "admitted_for_feature_extraction_or_fitting": false,
-    "reason": "Group split, duration discrepancy, class balance, transcript quality, rights/privacy, bounded subset size, and task contract remain to be audited."
+    "reason": "Prior work already acquired annotations/media and exposed validation through frozen-feature readouts. Participant/pair independence is unverified; no new fit or blind evaluation is eligible."
   },
   "access_record": {
-    "label_payload_downloaded": false,
-    "split_payload_opened": false,
-    "media_downloaded": false,
-    "model_loaded": false,
-    "gpu_used": false,
-    "paid_compute_used": false,
-    "sealed_audit_read": false,
-    "existing_process_interfered_with": false
+    "this_2026_12_08_screen": {
+      "dataset_payload_downloaded": false,
+      "labels_or_splits_opened": false,
+      "model_or_gpu_used": false,
+      "paid_compute_used": false,
+      "existing_process_interfered_with": false
+    },
+    "prior_repository_work": {
+      "train_validation_annotations_and_selected_media_downloaded": true,
+      "official_validation_exposed_by_frozen_feature_readouts": true,
+      "sealed_audit_read_in_the_prior_readout_run": false
+    }
   },
   "report": "docs/pretrained_reuse/R2_HOLOASSIST_SOURCE_TASK_SCREEN_20261208.md"
 }

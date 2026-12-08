@@ -2,15 +2,33 @@
 
 ## Disposition
 
-`PRIORITY_CANDIDATE_FOR_BOUNDED_MULTIMODAL_AUDIT_NOT_ADMITTED_FOR_FITTING`.
+`PREVIOUSLY_USED_NOT_ELIGIBLE_FOR_NEW_FIT_OR_BLIND_EVALUATION`.
 
-HoloAssist is a better match than Open-AoE for the next data-quality experiment:
-it documents synchronized RGB, audio, depth, IMU, hand/head pose, gaze, and
-human annotations for actions, mistakes, and verbal interventions. These labels
-can support a fixed-choice Decision diagnostic and distinct auxiliary tasks
-without inventing targets. This is still a narrow set of 20 object-centric
-physical tasks; it cannot establish broad everyday competence or 95–98% quality.
-No HoloAssist dataset payload has been downloaded or inspected.
+This Dec 8 source screen consulted public documentation only. However, prior
+work in this repository already acquired HoloAssist train/validation
+annotations and selected media, exposed the official validation, extracted
+frozen video/audio features, and fitted validation-selected readouts. The
+historical readouts are useful diagnostic evidence, not a new blind result:
+their session split does not establish participant/pair independence, and the
+official validation has already been observed. Do not refit, reselect, or use
+those results as independent confirmation. The public source still documents
+useful synchronized RGB, audio, depth, IMU, hand/head pose, gaze, and human
+labels for a narrow set of 20 object-centric tasks; this alone cannot establish
+broad everyday competence or 95–98% quality.
+
+Existing frozen-feature evidence from
+`C:\\CodexArtifacts\\pretrained-reuse-r2\\holoassist-textfree-unused-train-recovery-02\\readout-v1-attempt-03\\run-metadata.json`
+records 1,042 session groups / 9,763 training windows and 264 session groups /
+2,373 validation windows, with 719 positive and 1,654 negative validation
+windows. On the validation-selected checkpoints: video-only accuracy/NLL/
+balanced accuracy were 0.7105/0.5771/0.5702; audio-only 0.7509/0.5405/0.6594;
+joint 0.7493/0.5322/0.6652. Best steps were 1,024 / 960 / 960 respectively
+after 2,048 optimizer steps. This is a modest joint NLL/balanced-accuracy gain
+over audio-only, with no accuracy gain; validation selection and session-only
+grouping limit inference. Separately, the pinned source train/validation audit
+found correctness-positive rates of 94.97% / 94.76%, respectively, so raw
+accuracy on that different official validation split is especially misleading.
+These corpora/metrics are not interchangeable.
 
 ## Pinned source and license
 
@@ -106,12 +124,17 @@ high raw accuracy is useful without the majority-class baseline.
 
 ## Access and compute record
 
-- Official project site, pinned release README, paper abstract/supplement, and
-  CDLA-Permissive-2.0 text only.
-- No labels, split archive, videos, participant records, checkpoints, or sealed
-  audit were opened or downloaded.
-- No GPU, model, paid compute, or training run was used. Existing Python
-  processes were observed and left untouched.
+- This Dec 8 screen accessed public project documentation, the pinned release
+  README, paper abstract/supplement, and CDLA-Permissive-2.0 text only; it added
+  no data payload and launched no run.
+- Prior repository work did download train/validation annotations, split IDs,
+  and selected media; it accessed official validation and ran frozen-feature
+  readouts. Those artifacts and exposures are summarized above and remain
+  unchanged. Official test labels and sealed audit were not accessed in this
+  screen; this does not claim that every prior workstream preserved the same
+  sealed-audit boundary.
+- No GPU or paid compute was used for this Dec 8 screen. Existing processes
+  were left untouched.
 
 ## Primary sources
 
