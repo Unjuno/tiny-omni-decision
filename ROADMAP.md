@@ -1,3 +1,15 @@
+**2026-12-08 R2 RoboCasa 60-task extended TRAIN label audit:** A pinned,
+TRAIN-only audit covered 880 episodes / 569 groups across the 20 added tasks
+(777,694 frames). Action values were finite throughout; positive reward was
+present on 1.86% of frames, and `done` occurred only at each episode's final
+frame. This supports action as the dense candidate target and cautions against
+using reward/done as the sole dense auxiliary losses. It is robot-control label
+support, not Decision-model quality or evidence that a multi-head architecture
+helps. No validation/prior labels, media payloads, GPU, or fitting were used.
+See [audit](docs/pretrained_reuse/R2_ROBOCASA60_EXTENDED_TRAIN_LABEL_AUDIT_20261208.md),
+[receipt](manifests/pretrained_reuse/robocasa60-extended-train-label-audit-20261208.json),
+and [auditor](scripts/pretrained_reuse/audit_robocasa365_extended_train_targets.py).
+
 **2026-12-08 R2 Ego-Exo4D V2 multi-output candidate:** The official V2
 documentation describes synchronized multi-view video, 7-channel audio, IMU,
 time-indexed participant narration, action descriptions, expert commentary,
