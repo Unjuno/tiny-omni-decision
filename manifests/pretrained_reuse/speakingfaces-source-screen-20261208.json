@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "screen_id": "speakingfaces-source-screen-20261208",
+  "screened_at": "2026-12-08",
+  "status": "EXPLORATORY_CANDIDATE_NOT_ADMITTED_FOR_QUALITY_FIT",
+  "source": {
+    "name": "SpeakingFaces",
+    "publisher": "Institute of Smart Systems and Artificial Intelligence, Nazarbayev University",
+    "project_url": "https://issai.nu.edu.kz/speaking-faces/",
+    "paper_doi": "10.3390/s21103465",
+    "dataset_doi": "10.48333/smgd-yj77",
+    "hub_repository": "issai/Speaking_Faces",
+    "hub_revision": "a0721edd353d5fe630c80a573cfbf23ea001c33d",
+    "dataset_license": "CC BY 4.0 (stated by paper and publisher)",
+    "privacy_publicity_scope": "CONSENT_FOR_SHARING_IDENTIFIABLE_IMAGES_REPORTED; TASK_SPECIFIC_RIGHTS_REVIEW_STILL_REQUIRED",
+    "modalities": ["audio", "visible video", "thermal video", "command text"],
+    "task": "spoken-command recognition / supplied-option command decision",
+    "paper_reported": {
+      "subjects": 142,
+      "utterances": 13711,
+      "train_speakers": 100,
+      "validation_speakers": 20,
+      "test_speakers": 22,
+      "raw_bytes_approx": 7100000000000,
+      "artifact_free_utterance_fraction": 0.86
+    },
+    "publisher_reported": {
+      "subjects": 140,
+      "instances_approx": 14000,
+      "raw_bytes_approx": 7500000000000
+    },
+    "hub_card_reported": {
+      "subjects": 142,
+      "instances_approx": 13000,
+      "raw_bytes_approx": 3800000000000
+    },
+    "pinned_hub_file_index": {
+      "nonempty_files": 286,
+      "total_bytes": 2150077434290,
+      "image_audio_archives": 141,
+      "image_only_archives": 141,
+      "subject_archive_count_reconciled": false
+    }
+  },
+  "quality_gates": {
+    "independent_validation_groups": 20,
+    "provisional_independent_group_floor": 200,
+    "group_floor_pass": false,
+    "speaker_and_command_disjoint_splits_reported": true,
+    "prompt_screen_text_leakage": "UNKNOWN; prompt text was displayed during recording",
+    "small_subset_fits_local_storage": false,
+    "task_scope": "controlled English command reading; not broad Decision quality"
+  },
+  "decision": "EXPLORATORY_CANDIDATE_NOT_ADMITTED_FOR_QUALITY_FIT",
+  "reasons": [
+    "only 20 reported validation speaker groups, below the provisional 200-group floor",
+    "paper, publisher, and current Hub descriptions disagree on counts and data volume",
+    "current Hub media archive count does not match the reported 142 subject count",
+    "2.00 TiB current Hub payload exceeds local D: free space of 34.74 GiB",
+    "prompt text is displayed during recording and visual-frame leakage is unresolved",
+    "released identifiable face/audio data need task-specific privacy/publicity review"
+  ],
+  "accessed": {
+    "paper": true,
+    "publisher_project_page": true,
+    "cc_by_deed": true,
+    "pinned_hub_api_file_metadata_only": true,
+    "dataset_payload_or_annotation_csv": false,
+    "audio_video_thermal": false,
+    "validation_or_test_labels": false,
+    "model_or_gpu": false
+  },
+  "report": "docs/pretrained_reuse/R2_SPEAKINGFACES_SOURCE_DATA_QUALITY_SCREEN_20261208.md"
+}

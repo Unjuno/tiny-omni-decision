@@ -1,3 +1,17 @@
+**2026-12-08 R2 SpeakingFaces source/data-quality screen:** SpeakingFaces is
+the closest new lead found for synchronized audio, visible video, thermal
+video, and command text. The paper declares CC BY 4.0 and describes signed
+consent for identifiable recordings, but privacy/publicity rights still need
+task-specific review. The paper, official project page, and current pinned
+Hugging Face release disagree on subject/sample/storage counts; the pinned
+release has 141 per-subject archives per media family, while the paper lists
+142 people. The validation cohort is only 20 speakers, overall archive size is
+2.15 TB on the current Hub revision, and the commands are shown on screens
+during recording, creating an unresolved video-label leakage risk. Keep as a
+metadata-only research lead, not admitted for fitting or quality claims. No
+dataset payload or labels were acquired. See [screen](docs/pretrained_reuse/R2_SPEAKINGFACES_SOURCE_DATA_QUALITY_SCREEN_20261208.md)
+and [receipt](manifests/pretrained_reuse/speakingfaces-source-screen-20261208.json).
+
 **2026-12-08 R2 CUHK-X source/license screen:** The official CUHK-X
 repository describes 64,267 samples, seven synchronized modalities, and
 multiple action/sequence tasks, which is a close research fit for a shared
