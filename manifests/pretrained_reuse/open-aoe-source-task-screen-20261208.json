@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "audit_id": "open-aoe-source-task-screen-20261208",
+  "status": "PROMISING_CANDIDATE_NOT_ADMITTED_FOR_ACCESS",
+  "source": {
+    "dataset": "inclusionAI/OpenAoE-2000h",
+    "revision": "82dfe37fec2931901a6e4cd1ad2624a9a0b16182",
+    "last_modified": "2026-10-29T04:00:27Z",
+    "declared_license": "open-aoe-dataset-license",
+    "license_file_bytes": 3381,
+    "license_file_sha256": "407ae4f9ef446ac5f398c0559bbd69a4f14bbe50c5ac019e43e1a996bcb901ac",
+    "license_acceptance_required_before_payload_access": true,
+    "commercial_training_permitted_with_attribution": true,
+    "privacy_rights_obligation": true,
+    "mano_derived_files_separately_licensed": true,
+    "official_code_revision": "a99354633af12c1ef152d12289d36493db6c04e7"
+  },
+  "public_source_claims": {
+    "duration_hours_approx": 2000,
+    "contributors_minimum_claimed": 500,
+    "smartphone_models_minimum_claimed": 400,
+    "scenes_minimum_claimed": 400,
+    "tasks_minimum_claimed": 8000,
+    "random_sample_hours": 100,
+    "random_sample_action_descriptions": 32407,
+    "random_sample_action_verbs": 175,
+    "random_sample_object_strings": 8030,
+    "random_sample_scene_labels": 135,
+    "random_sample_temporal_coverage_fraction": 0.9999,
+    "action_annotation_generation": "automatic with human-in-the-loop corrections; random subset human inspection reported",
+    "independent_annotator_agreement": null
+  },
+  "metadata_only_observations": {
+    "hub_reported_total_size": "23 TB",
+    "hub_viewer_splits": ["train"],
+    "viewer_generation": "failed due heterogeneous video_info.json schemas",
+    "sample_path": "aoe_20260131_193028_p000",
+    "sample_raw_video_bytes": 90053164,
+    "sample_video_info_bytes": 511,
+    "sample_action_annotation_bytes": 4663,
+    "sample_file_payload_read": false,
+    "official_group_split_verified": false,
+    "participant_group_ids_verified": false,
+    "zero_group_overlap_verified": false,
+    "representative_subset_size_verified": false
+  },
+  "project_fit": {
+    "potential_task": "video-plus-text action choice with source-grouped hard-negative controls",
+    "audio_available": false,
+    "fixed_option_decision_labels_supplied": false,
+    "multi_output_motion_targets_usable_without_mano_license": false,
+    "admitted_for_fitting": false,
+    "reason": "License acceptance, participant/source group audit, label quality audit, subset storage budget, and fixed Decision contract remain unresolved."
+  },
+  "access_record": {
+    "dataset_payload_downloaded": false,
+    "annotation_content_opened": false,
+    "media_content_opened": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "paid_compute_used": false,
+    "sealed_audit_read": false,
+    "user_account_data_submitted": false
+  },
+  "report": "docs/pretrained_reuse/R2_OPEN_AOE_SOURCE_TASK_SCREEN_20261208.md"
+}
