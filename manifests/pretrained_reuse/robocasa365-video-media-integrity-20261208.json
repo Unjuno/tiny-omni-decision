@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-video-media-integrity-20261208",
+  "status": "PINNED_MEDIA_INTEGRITY_PILOT_NOT_QUALITY_OR_FIT_ADMISSION",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC-BY-4.0",
+    "license_source": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos"
+  },
+  "frozen_split": {
+    "seed": 17,
+    "selected_tasks": 40,
+    "train_groups": 805,
+    "train_episodes": 1700,
+    "validation_groups": 202,
+    "validation_episodes": 431,
+    "validation_labels_or_parquet_read": false
+  },
+  "metadata_integrity": {
+    "task_info_files": 40,
+    "distinct_video_schemas": 1,
+    "video_features": [
+      "observation.images.robot0_agentview_left",
+      "observation.images.robot0_agentview_right",
+      "observation.images.robot0_eye_in_hand"
+    ],
+    "fps": 20,
+    "expected_video_files": 6393,
+    "found_video_files": 6393,
+    "missing_hash_or_size": 0,
+    "train_video_files": 5100,
+    "validation_video_files": 1293,
+    "cross_split_sha256_overlap": 0,
+    "duplicate_sha256_across_distinct_episode_streams": 0,
+    "train_estimated_video_bytes": 4180042374,
+    "validation_estimated_video_bytes": 1080428508,
+    "validation_video_payloads_downloaded": false
+  },
+  "train_decode_sample": {
+    "seed": 17,
+    "sampling_rule": "one episode from a unique frozen TRAIN group per task, deterministic SHA-256 ordering",
+    "tasks": 40,
+    "episodes": 40,
+    "unique_groups": 40,
+    "video_files": 120,
+    "video_bytes": 97993031,
+    "all_downloads_match_pinned_lfs_sha256_and_size": true,
+    "decoded_files": 120,
+    "fps": 20,
+    "decoded_frame_count_equals_action_rows": 120,
+    "sensor_frame_indices_strictly_increasing": 120,
+    "within_one_frame_timestamp_tolerance": 120,
+    "maximum_timestamp_deviation_seconds": 0.000006104,
+    "nonzero_video_start_offsets": 0,
+    "audio_tracks_found": 0,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows 10 10.0.26300",
+    "pyav": "18.1.0",
+    "ffmpeg": {
+      "libavutil": "60.26.102",
+      "libavcodec": "62.28.102",
+      "libavformat": "62.12.102",
+      "libavdevice": "62.3.102",
+      "libavfilter": "11.14.102",
+      "libswscale": "9.5.102",
+      "libswresample": "6.3.102"
+    },
+    "pyarrow": "25.0.1",
+    "gpu_used": false,
+    "c_drive_free_gib_before": 2.99,
+    "c_drive_free_gib_after": 2.89,
+    "preserved_c_drive_reserve_gib": 2.0
+  },
+  "external_artifacts": {
+    "video_identity_result": {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-video-identity-audit-20261208-attempt-02/result.json",
+      "sha256": "c680a079fcb22b49adbc1df87a27099e1b1f1ca4015cf2cc18745a6e7e4cb3be"
+    },
+    "train_decode_sample_result": {
+      "path": "C:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-train-video-sample-qc-20261208-attempt-01/result.json",
+      "sha256": "fa2bf732d26c90a3deac076209fc72069266db109781ecace93a97a83ddb1c28"
+    },
+    "train_sample_file_inventory_sha256": "315df7a048112fe2efdcafccffb16370916afea9d86d0f88f7e09eac9f648b54"
+  },
+  "implementation": {
+    "source_base_commit": "08d1c75dbb79a9b078b9a2e7f3258d8eafe0ef0a",
+    "video_identity_script_sha256": "5b0356306386e8e4d61350c644f0190d0f390e979482fbe04a8e2b38fa1678a5",
+    "train_sample_script_sha256": "e6b69e505b4e175194c52f8ec6eab9516c36c154e3bbcec177b80134bb8e167a",
+    "test_file_sha256": "d1379dd505d24f26d538ae13281e1e143a6dead1ec2d612545a5ac9c08a5e834"
+  },
+  "decision": {
+    "fit_admitted": false,
+    "reason": "This confirms file identity and a bounded TRAIN synchronization sample only; it does not prove task-label validity, video necessity, broad quality, or audio/video capability.",
+    "next_gate": "Freeze task-conditioned instruction/video/state targets and group-level evaluation with unimodal, missing, and shuffled-input controls."
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA_VIDEO_MEDIA_INTEGRITY_AUDIT_20261208.md"
+}

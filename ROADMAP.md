@@ -1,3 +1,14 @@
+**2026-12-08 R2 RoboCasa365 video media integrity:** Metadata-only checks
+found all 6,393 pinned video files for the fixed 40-task TRAIN/validation
+split, with zero exact media-hash overlap across splits. A deterministic
+TRAIN-only sample decoded all 120 camera files from 40 task/group pairs;
+frame counts matched action rows and relative timestamps matched within
+`0.000006104` seconds. No validation media/labels, model, or GPU were used.
+This is a video/sensor data-integrity pilot, not quality or audio/video
+evidence. The full train media estimate is 4.18 GB and was not downloaded.
+See [audit](docs/pretrained_reuse/R2_ROBOCASA_VIDEO_MEDIA_INTEGRITY_AUDIT_20261208.md)
+and [manifest](manifests/pretrained_reuse/robocasa365-video-media-integrity-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 multi-task TRAIN action-support audit:** The
 fixed 40-task PRETRAIN sample has 1,700 selected TRAIN episodes / 805 groups,
 1,564,992 finite ordered frames, and common 12D action schemas. Gripper action
