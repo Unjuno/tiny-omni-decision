@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "PASS_BOUNDED_METADATA_SCREEN_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "uri": "gs://gresearch/robotics/droid_raw/1.0.1/",
+    "object_glob": "**/metadata_*.json",
+    "inventory_rows": 74896,
+    "inventory_sha256": "ea7b6ed83d97c1ece0b330b9337a4cc226aa076a26ac934bbb472d0c25b9079b",
+    "inventory_receipt_sha256": "7898b4c2a2c0a7b3dbc4b8140a957a9515e8ecf94905470599c35a990e444369"
+  },
+  "sampling": {
+    "population_success_path_objects": 59740,
+    "method": "python_random.Random(17).sample",
+    "seed": 17,
+    "sampled_metadata_records": 2048,
+    "generation_pinned_records": 2048,
+    "gcs_md5_match_records": 2048,
+    "identity_field_complete_records": 2048,
+    "success_path_match_records": 2048,
+    "task_present_records": 2048,
+    "positive_trajectory_length_records": 2048,
+    "records_with_errors": 0,
+    "records_sha256": "6ba22d5090b6da1f32b46c888a8d6f9498bdaf5860e07eed799c1c2320079ff6",
+    "sample_receipt_sha256": "91e6cc22f154c4908c6cce5f3481e185b9d4b313d957b5f23f4335392773437"
+  },
+  "coverage_counts_in_sample_only": {
+    "unique_lab_robot_building_groups": 88,
+    "unique_lab_robot_building_scene_keys": 877,
+    "rows_repeating_scene_key": 1171,
+    "unique_exact_task_text_hashes": 204,
+    "oneoff_exact_task_text_rows": 115,
+    "exact_task_texts_seen_at_least_five_times": 30,
+    "max_exact_task_text_frequency": 417,
+    "largest_lab_robot_building_group_rows": 137
+  },
+  "data_safety": {
+    "metadata_json_bodies_fetched": 2048,
+    "metadata_bodies_fetched_for_inventory": 0,
+    "media_or_trajectory_payload_downloaded": false,
+    "validation_test_or_sealed_audit_accessed": false,
+    "model_or_gpu_used": false,
+    "raw_task_text_or_identity_values_persisted": false,
+    "sample_is_a_split": false
+  },
+  "admission": {
+    "fit_admitted": false,
+    "group_disjoint_split_verified": false,
+    "workspace_deduplication_verified": false,
+    "task_semantics_reviewed": false,
+    "reason": "Collection scene IDs do not establish independent physical workspaces; exact task hashes are not semantic task labels; sample is not a split."
+  },
+  "report": "docs/pretrained_reuse/R2_DROID_RAW_IDENTITY_COVERAGE_20261208.md"
+}
