@@ -1,3 +1,19 @@
+**2026-12-08 R2 IndEgo synchronized multi-output source screen:** Pinned Hub
+revision `c822468b5e0c9c42ebbf2939d3be936c2b203704` is public and tagged
+CC BY 4.0, with synchronized video/audio/gaze/hand/motion and potential
+separate mistake/action outputs. However, its pinned README still warns that
+paths are being reorganized even though the stated ETA passed. Metadata-only
+path accounting found 4,155 Mistake Detection media paths across 25 tasks but
+only seven filename-derived participant IDs in that subset; the full paper's
+20 participants cannot be assumed here. Fine-grained action labels have low
+strict agreement (alpha 0.25; 0.54 after synonym grouping), while mistake-label
+agreement and exact aligned multi-output coverage remain UNKNOWN. The full Hub
+tree reports 18.9 TB; no data payloads were downloaded. Keep it as a promising
+multi-loss research lead, not admitted for fitting, until release paths,
+participant identity, group-first split, per-target label coverage, and a
+storage-bounded subset are reconciled. See [source/task screen](docs/pretrained_reuse/R2_INDEGO_SOURCE_TASK_SCREEN_20261208.md)
+and [manifest](manifests/pretrained_reuse/indego-source-task-screen-20261208.json).
+
 **2026-12-08 R2 AVCaps alternate provenance recheck:** The official
 Multimedia Commons search site still describes its search as under development;
 a metadata-free HEAD request timed out at 15 seconds. Official VidOR metadata
