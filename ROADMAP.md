@@ -184,6 +184,17 @@ validity, event-aware sampling, and validation support are resolved. See the
 [manifest](manifests/pretrained_reuse/robocasa365-selected-media-footprint-20261208.json),
 and [auditor](scripts/pretrained_reuse/screen_robocasa365_selected_media_footprint.py).
 
+**2026-12-08 R2 DROID source/data screen:** The official source is a stronger
+aligned video/state/language/action candidate (76k demonstrations, 564
+publisher-reported scenes; paper states CC BY 4.0). A generation-pinned
+TRAIN-only debug sample has the needed synchronized fields, confirmed in four
+episodes with GCS MD5 checks. However, its 100-episode sample is not validation,
+and its RLDS metadata omits scene/building/person IDs; a group-safe split is
+not established. The 7D action task is narrower than Omni Decision and has no
+audio. Keep it as a candidate pending an identity-only cohort audit; no model
+fit or evaluation was started. See the [screen](docs/pretrained_reuse/R2_DROID_SOURCE_DATA_SCREEN_20261208.md)
+and [receipt](manifests/pretrained_reuse/droid-source-data-screen-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 expanded PRETRAIN task-tree inventory:** At the
 pinned NVIDIA PhysicalAI dataset revision `522e4ffa3bb9d9729f79b241c65fc9e589f2659c`,
 metadata-only Hub directory listings expose 235 composite and 65 atomic

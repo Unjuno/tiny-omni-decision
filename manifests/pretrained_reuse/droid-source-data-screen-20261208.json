@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "PROMISING_VIDEO_STATE_LANGUAGE_ACTION_SOURCE_NOT_ADMITTED_FOR_QUALITY_FIT",
+  "source": {
+    "publisher": "DROID Dataset Team",
+    "official_repository_commit": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "dataset_license_claim": "CC BY 4.0",
+    "primary_paper_doi": "10.15607/RSS.2024.XX.120",
+    "official_rlds_sample": "gs://gresearch/robotics/droid_100/1.0.0/",
+    "sample_generation": "1.0.0",
+    "sample_scope": "TRAIN-only debug subset; not a held-out evaluation split"
+  },
+  "publisher_scale_claims": {
+    "full_demonstrations": 76000,
+    "scenes": 564,
+    "buildings": 52,
+    "collectors": 50,
+    "tasks": 86,
+    "official_rlds_bytes_approx": 1700000000000,
+    "official_droid_100_episodes": 100,
+    "official_droid_100_bytes": 2192615094
+  },
+  "identity_gate": {
+    "rlds_episode_metadata_fields": [
+      "episode_metadata/file_path",
+      "episode_metadata/recording_folderpath"
+    ],
+    "rlds_exposes_scene_id": false,
+    "rlds_exposes_building_id": false,
+    "rlds_exposes_user_id": false,
+    "official_preprocessing_schema_has_raw_identity_fields": [
+      "scene_id",
+      "building",
+      "user_id",
+      "lab",
+      "uuid"
+    ],
+    "group_disjoint_split_verified": false,
+    "admission_blocker": "derive and freeze identity groups over the selected cohort before model selection"
+  },
+  "source_schema": {
+    "video_streams": 3,
+    "state_dimensions": [1, 6, 7],
+    "action_dimensions": 7,
+    "language_instruction_variants": 3,
+    "reward_or_terminal_is_independent_success_label": false,
+    "audio": false
+  },
+  "bounded_train_sample": {
+    "shards": [
+      {
+        "index": 6,
+        "generation": "1710528094024804",
+        "bytes": 12745632,
+        "md5_hex": "7a72c58794df99d01bdc72c15d021824",
+        "sha256": "5732b48d47e881ed50b9fefe8e33936507a53fc595b9cfbe55ee2aac306dbd8b",
+        "decoded_episode_count": 1,
+        "download_seconds": 2.3539716999512166,
+        "mb_per_second": 5.414522188293147
+      },
+      {
+        "index": 9,
+        "generation": "1710528094394407",
+        "bytes": 9541347,
+        "md5_hex": "f7a5b4a2b498a101adbef69f8f9a0bb7",
+        "sha256": "645d500e23e7359c21121b12fe1a1395157ba421b1b326eee7df829eb608a03d",
+        "decoded_episode_count": 1,
+        "download_seconds": 1.4534711000160314,
+        "mb_per_second": 6.564524743488028
+      },
+      {
+        "index": 19,
+        "generation": "1710528685542248",
+        "bytes": 14490316,
+        "md5_hex": "1f13e5c736cf6367cae0e3ea5155e9b8",
+        "sha256": "f1d7b239b203b62a86a3b3bb9fe0709b0d8f565d01aed3208db8c0ebd53ba498",
+        "decoded_episode_count": 2,
+        "download_seconds": 1.581487899995409,
+        "mb_per_second": 9.162457708365688
+      }
+    ],
+    "episode_count": 4,
+    "bytes": 36777295,
+    "mean_download_mb_per_second": 7.047168213382288,
+    "receipt_sha256": "039d683d652f01da8b69b09617c108a7055570f77ea85fd4d7d9bb0692238e63",
+    "dataset_info_sha256": "58646aa75fd054a0d8670edd676620267adb32550dc228545d70a3418abb1834",
+    "features_sha256": "4c556e2e38e179e41089e07cf54273b1540d67d3c78a420898370329813c9a25"
+  },
+  "audit_scope": {
+    "source_metadata_loaded": true,
+    "selected_training_records_schema_checked": true,
+    "instruction_text_printed_or_used": false,
+    "media_pixels_or_actions_printed_or_used": false,
+    "evaluation_data_accessed": false,
+    "model_loaded_or_evaluated": false,
+    "gpu_used": false,
+    "training_run_started": false
+  }
+}
