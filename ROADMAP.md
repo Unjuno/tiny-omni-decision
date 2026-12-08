@@ -1,3 +1,12 @@
+**2026-12-08 R2 RoboCasa 60-task extended TRAIN media/action alignment sample:**
+One deterministic TRAIN episode from each of the 20 added tasks was checked
+against its pinned video and Parquet. All 20 had matching frame counts and
+finite action/state values; maximum relative timestamp error was 3.052 μs.
+This is a 20-episode integrity sample, not a semantic label or model-quality
+result. See [audit](docs/pretrained_reuse/R2_ROBOCASA60_EXTENDED_TRAIN_MEDIA_ALIGNMENT_20261208.md),
+[receipt](manifests/pretrained_reuse/robocasa60-extended-train-media-alignment-20261208.json),
+and [auditor](scripts/pretrained_reuse/audit_robocasa60_extended_train_media_alignment.py).
+
 **2026-12-08 R2 RoboCasa 60-task extended TRAIN label audit:** A pinned,
 TRAIN-only audit covered 880 episodes / 569 groups across the 20 added tasks
 (777,694 frames). Action values were finite throughout; positive reward was
