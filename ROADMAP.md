@@ -1,3 +1,13 @@
+**2026-12-08 R2 MMCSG multi-output source screen:** Meta's MMCSG is a close
+audio/video/IMU plus transcript/speaker-label candidate, but the official
+dataset page limits the stated purpose to research, the archived baseline repo
+declares CC BY-NC 4.0, and no product-compatible dataset grant was verified.
+The paper reports only 172 train and 169 development recordings (49/45
+speakers); group independence and Decision-probability targets are not
+established. Keep `NOT_ADMITTED_FOR_PRODUCT_FITTING`; no access or payload.
+See [screen](docs/pretrained_reuse/R2_MMCSG_MULTI_OUTPUT_SOURCE_SCREEN_20261208.md)
+and [receipt](manifests/pretrained_reuse/mmcsg-multi-output-source-screen-20261208.json).
+
 **2026-12-08 R2 AVA speech/action multi-output source screen:** Google's AVA
 official release offers distinct video action and audio speech labels, a close
 match to shared temporal representation with separate output losses. However,

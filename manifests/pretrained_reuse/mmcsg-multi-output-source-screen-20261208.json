@@ -1,0 +1,41 @@
+{
+  "screen_id": "mmcsg-multi-output-source-screen-20261208",
+  "dataset": "Multi-Modal Conversations in Smart Glasses (MMCSG)",
+  "publisher": "Meta AI",
+  "official_dataset_url": "https://ai.meta.com/datasets/mmcsg-dataset/",
+  "paper_url": "https://www.isca-archive.org/chime_2024/zmolikova24_chime.pdf",
+  "baseline_repository": "https://github.com/facebookresearch/MMCSG",
+  "baseline_revision": "6683f9aea58c77dbe9f12eedf0c8e09163102222",
+  "baseline_license_path": "LICENSE",
+  "baseline_license_bytes": 19333,
+  "baseline_license_sha256": "336255dc30193e8e15d689d9481bb05673d89055718f3a96923a7ffb99adbbaf",
+  "baseline_declared_license": "CC BY-NC 4.0",
+  "dataset_governing_license_scope": "UNKNOWN; OFFICIAL PAGE REFERS TO A SEPARATE DATA LICENSE AND STATES RESEARCH PURPOSE",
+  "reported_modalities": ["7-channel audio", "RGB video", "accelerometer", "gyroscope"],
+  "reported_human_targets": ["transcription", "speaker activity", "word timestamps"],
+  "reported_splits": {
+    "train": {"recordings": 172, "hours": 8.5, "speakers": 49},
+    "development": {"recordings": 169, "hours": 8.4, "speakers": 45},
+    "evaluation": {"recordings": 189, "hours": 9.4, "speakers": 44}
+  },
+  "speaker_overlap_between_splits": "UNKNOWN_NOT_AUDITED",
+  "benchmark_decision": "STREAMING_SPEAKER_ATTRIBUTED_ASR_WER_AND_ALGORITHMIC_LATENCY; NOT_SUPPLIED_OPTION_CALIBRATED_DECISION",
+  "decision": "NOT_ADMITTED_FOR_PRODUCT_FITTING",
+  "reasons": [
+    "no explicit product-compatible dataset-use grant was verified; source states research purpose and baseline repository declares CC BY-NC 4.0",
+    "45 reported development speakers are below the provisional 200 independent-group floor",
+    "speaker/recording group disjointness was not verified",
+    "published task is not calibrated supplied-option Decision"
+  ],
+  "accessed": {
+    "official_dataset_page": true,
+    "paper": true,
+    "pinned_baseline_readme_and_license_metadata": true,
+    "download_link_followed": false,
+    "dataset_payload_or_labels": false,
+    "audio_video_imu": false,
+    "development_or_evaluation_targets": false,
+    "model_or_gpu": false
+  },
+  "report": "docs/pretrained_reuse/R2_MMCSG_MULTI_OUTPUT_SOURCE_SCREEN_20261208.md"
+}
