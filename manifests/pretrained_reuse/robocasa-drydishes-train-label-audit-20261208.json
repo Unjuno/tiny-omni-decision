@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "robocasa-drydishes-train-label-audit-20261208",
+  "status": "TRAIN_LABEL_SUPPORT_ONLY_NOT_FIT_ADMITTED",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "task": "pretrain/composite/DryDishes/20250714",
+    "license": "CC-BY-4.0",
+    "license_source": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos"
+  },
+  "frozen_split": {
+    "combined_group_result_sha256": "c858c096f324e97acf5096a4b374eb87010a9ff0d8148de06943208560d7844a",
+    "seed": 17,
+    "selected_task_train_groups": 38,
+    "selected_task_validation_groups": 14,
+    "selected_task_train_episodes": 40,
+    "validation_payloads_or_labels_read": false,
+    "prior_or_reserved_episodes_excluded": 50
+  },
+  "audit": {
+    "train_frames": 30094,
+    "train_parquet_bytes": 4621499,
+    "train_action_values_finite": true,
+    "train_state_values_finite": true,
+    "timestamps_strictly_increasing": true,
+    "frame_indices_strictly_increasing": true,
+    "video_or_image_payloads_read": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false,
+    "action_component_counts": {
+      "base_motion_indices_0_3": "constant zero",
+      "control_mode_index_4": {"-1": 30094},
+      "end_effector_position_and_rotation_indices_5_10": "finite varying continuous values",
+      "gripper_close_index_11": {"-1": 17980, "1": 12114}
+    },
+    "gripper_close_within_episode_transitions": 160,
+    "episodes_with_both_gripper_values": 40,
+    "task_instruction_context_count": 1
+  },
+  "external_artifacts": {
+    "attempt_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa-drydishes-train-label-audit-20261208-attempt-03",
+    "train_result": {
+      "path": "result.json",
+      "sha256": "47d9051384805a64dc4dcf213f68e8a2568a071d2f2abdf5ebbdf79c63d7bf71",
+      "bytes": 43662
+    },
+    "retained_action_mode_summary": {
+      "path": "action-class-summary-repro.json",
+      "sha256": "3fd4cb391325efea937f1e21f8dc31fe13d638aa5ee90724e87f2edb0f1ee3f9",
+      "bytes": 12292
+    },
+    "train_parquet_files": 40,
+    "train_parquet_total_bytes": 4621499,
+    "file_inventory_sha256": "6ed798e5af7ec9f7ab4560b995c89c4eeb1ec32cb67e0dc1ad4a1ab29bd0b265"
+  },
+  "implementation": {
+    "source_base_commit": "3846ef67c81be1aeb27d0ba604e4507be769b41f",
+    "audit_script_sha256": "55e2a4ca85fabf958905c309bd9b26ba2dcf0ac6a520ee7d8ca454006daafc29",
+    "summary_script_sha256": "b5633d359ae50f4585b2fcae66d45e64c34841cfcf6b3adfc281df3e146a081b",
+    "test_file_sha256": "2f46844ae919b7078307e874e2d5d76a5d17bcfd6b6d82e30b91379ddc1f74ad"
+  },
+  "decision": {
+    "data_admitted_for_fit": false,
+    "reason": "The task has useful typed binary/continuous targets but only 14 held-out groups and one instruction context; this is insufficient for a high-confidence Decision quality claim.",
+    "next_gate": "Audit typed gripper action support on the remaining fixed PRETRAIN TRAIN tasks and decide whether a pooled, instruction-conditioned binary command is coherent across tasks before fitting."
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA_DRYDISHES_TRAIN_LABEL_AUDIT_20261208.md"
+}

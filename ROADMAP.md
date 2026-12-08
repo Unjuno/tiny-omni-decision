@@ -1,3 +1,13 @@
+**2026-12-08 R2 RoboCasa365 TRAIN-label audit — DryDishes:** The pinned
+PRETRAIN DryDishes candidate has valid but narrowly supported action labels:
+40 group-safe TRAIN episodes / 38 groups, 30,094 finite ordered frames, and
+14 validation groups (validation labels were not opened). `action[0:4]` and
+`action[4]` are constant for this task; `action[11]` has both command values
+and 160 within-episode transitions. This can support a candidate binary
+gripper-command Decision, but it cannot support a high-confidence task score
+on 14 validation groups. No fit was started. See the [TRAIN-only audit](docs/pretrained_reuse/R2_ROBOCASA_DRYDISHES_TRAIN_LABEL_AUDIT_20261208.md)
+and [receipt](manifests/pretrained_reuse/robocasa-drydishes-train-label-audit-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 PRETRAIN group inventory:** A fixed seed-17
 sample of 40 previously unstudied PRETRAIN task directories yielded 4,204
 episode identity records and 1,007 layout/style groups not found in 14 prior
