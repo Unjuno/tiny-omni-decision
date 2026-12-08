@@ -1,3 +1,12 @@
+**2026-12-08 R2 Wake Egocentric 100h access recheck:** On the pinned
+revision `35923b0fc580096905f7df16ee4359b37008965c`, six unauthenticated,
+redirect-disabled `HEAD` requests to metadata objects returned HTTP 401. This
+resolves the card/API access discrepancy toward an active gate; no response
+bodies, metadata rows, labels, or media were downloaded. Independently, the
+public card reports only 926 episodes, video+IMU, no audio or measured robot
+action/hand targets, and a 491 GiB export. Keep it unadmitted for quality
+fitting. See the [access recheck](docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_100H_ACCESS_RECHECK_20261208.md)
+and [receipt](manifests/pretrained_reuse/wake-egocentric-100h-access-recheck-20261208.json).
 **2026-12-08 R2 EgoViz-120 multi-output data screen:** The publisher's pinned
 CC BY 4.0, ungated source card describes synchronized stereo/wrist video,
 depth, three IMUs, hand/head pose, and action-phase labels. Only the 870,961 B

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "screen_id": "wake-egocentric-100h-access-recheck-20261208",
+  "checked_at_utc": "2026-12-08T01:17:58Z",
+  "status": "ACCESS_GATE_CONFIRMED_NOT_ADMITTED_FOR_QUALITY_FIT",
+  "source": {
+    "repository": "https://huggingface.co/datasets/wake-inc/egocentric-100h",
+    "revision": "35923b0fc580096905f7df16ee4359b37008965c",
+    "license_declared": "Apache-2.0",
+    "readme_claim": "public; no account required",
+    "hub_gated": "auto"
+  },
+  "probe": {
+    "method": "unauthenticated HTTP HEAD, redirects disabled",
+    "status_code_by_path": {
+      "meta/episodes/chunk-000/file-000.parquet": 401,
+      "meta/info.json": 401,
+      "meta/stats.json": 401,
+      "meta/tasks.parquet": 401,
+      "wake-delivery.json": 401,
+      "SHA256SUMS": 401
+    },
+    "response_bodies_read": false,
+    "payload_downloaded": false,
+    "personal_details_submitted": false,
+    "license_terms_accepted": false
+  },
+  "published_task_gates": {
+    "episodes": 926,
+    "minimum_examples": 1000,
+    "episode_floor_pass": false,
+    "contributors_claimed": 448,
+    "contributor_disjoint_split_verified": false,
+    "modalities": ["video", "imu"],
+    "audio": false,
+    "hand_tracking": false,
+    "robot_action_targets": false,
+    "supplied_option_decision_benchmark": false,
+    "full_export_gib": 491
+  },
+  "data_access": {
+    "parquet_rows_read": false,
+    "labels_read": false,
+    "media_or_sensor_values_read": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_or_evaluation_run": false,
+    "sealed_audit_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_WAKE_EGOCENTRIC_100H_ACCESS_RECHECK_20261208.md"
+}
