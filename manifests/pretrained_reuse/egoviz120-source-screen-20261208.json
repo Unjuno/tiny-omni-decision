@@ -39,10 +39,12 @@
     },
     "focused_test": {
       "path": "tests/test_audit_egoviz120_metadata_index.py",
-      "sha256": "401891da0ccbb3fa5a1a9b2484f8cb1545ff3cacb997737874221c3fef0e5485"
+      "sha256": "f12eed345929e5acb5e0b4227c15482ac700b7f6175bc7421355ef091c548850"
     },
     "focused_test_result": "4 passed",
     "ruff_result": "passed",
+    "ci_attempts": [{"run_number": 6323, "result": "failure", "cause": "test imported optional pyarrow during collection"}],
+    "ci_fix": "Mocked pyarrow.parquet.read_table in tests; kept actual parser optional for local metadata audit.",
     "columns_read": ["chunk_id", "group_id", "sequence_id", "mcap_bytes"],
     "rows": 5392,
     "unique_chunk_ids": 5392,

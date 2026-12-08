@@ -39,7 +39,11 @@ pilot candidate, not evidence for the four-modality or 95–98% objective.
   [`audit_egoviz120_metadata_index.py`](../../scripts/pretrained_reuse/audit_egoviz120_metadata_index.py).
   It reads exactly `chunk_id`, `group_id`, `sequence_id`, and `mcap_bytes`,
   verifies the index SHA-256, and fails rather than overwriting existing
-  receipt files. Focused CPU tests: **4 passed**; Ruff: **passed**.
+  receipt files. Focused CPU tests: **4 passed**; Ruff: **passed**. The first
+  CI attempt (#6323) failed at test collection because `pyarrow` is not a
+  development dependency. The test now mocks the Parquet boundary to check
+  the selected columns and hash gate without adding that optional library;
+  the script was separately run against the pinned real Parquet index.
 
 ## Group-first metadata split
 
