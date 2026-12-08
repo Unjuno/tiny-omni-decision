@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "cater-masked-temporal-data-audit-20261209",
-  "status": "FULL_TRAIN_INTEGRITY_AUDIT_COMPLETE_FIT_NOT_ADMITTED",
+  "status": "FULL_TRAIN_ALIGNMENT_PASS_NARROW_TASK_PREFLIGHT_CANDIDATE_NO_FIT",
   "source": {
     "repository": "google-deepmind/multi_object_datasets",
     "revision": "a32c3bcbb4c75cb7243894d45fb6f226cd906f65",
@@ -25,26 +25,24 @@
   "initial_signature_duplicates_within_sampled_shards": 0,
   "cross_shard_duplicate_check": false,
   "position_mask_alignment": {
-    "visible_entity_frame_slots": 10883241,
-  "non_finite_position_entity_frame_slots": 4536246,
-    "visible_slots_with_non_finite_positions": 1274729,
-    "visible_non_finite_fraction": 0.1171,
-    "per_entity_slots_5_to_10_visible_nonfinite": {
-      "5": 212173,
-      "6": 213409,
-      "7": 211012,
-      "8": 214147,
-      "9": 211765,
-      "10": 212223
-    },
-    "interpretation": "slots 5-10 have substantial visible-mask/non-finite-position mismatch; semantics unresolved"
+    "mask_channel_0": "background; excluded from object trajectory labels",
+    "foreground_mask_channels": "1-10",
+    "object_position_rows": "0-9",
+    "foreground_mask_to_position_mapping": "position_row = mask_channel - 1",
+    "unused_position_padding_row": 10,
+    "visible_foreground_mask_frame_slots": 9584229,
+    "visible_foreground_slots_with_finite_xyz": 9584229,
+    "visible_foreground_slots_with_non_finite_xyz": 0,
+    "visible_foreground_xyz_valid_fraction": 1.0,
+    "non_finite_mapped_position_rows_with_empty_mask": 3237234,
+    "prior_same_index_mismatch_claim": "WITHDRAWN; caused by counting background channel 0 as an object and omitting the -1 offset"
   },
   "admission_blockers": [
-    "mask channel semantics and object-ID mapping not confirmed; uint8 masks have overlapping nonzero pixels",
-    "slots 5-10 contain visible masks aligned with non-finite XYZ; do not treat those coordinates as labels",
-    "content-derived grouping is not canonical scene identity",
-    "cross-corpus media/content overlap not checked",
-    "derived reserved TRAIN holdout is not sealed"
+    "freeze a narrow synthetic temporal Decision task and derived-label contract before fitting",
+    "check exact media/content overlap against existing project corpora",
+    "hash-based initial-state grouping is not a canonical publisher scene ID; document this limitation",
+    "derived reserved TRAIN holdout is not sealed and must not be used as a blind audit",
+    "CATER is synthetic video data and does not establish real-world or other-modality quality"
   ],
   "gpu_used": false,
   "model_loaded": false,
@@ -156,8 +154,8 @@
     ],
     "records": 39364,
     "compressed_bytes_streamed": 8823864571,
-    "audit_code_sha256": "d6eb6ae71348269794828cf5c7160e64f4a0a006027b780dfb56abca14b11b8f",
-    "normalized_receipt_sha256": "d2096e80a576953e96456c14b7f3465d9a89a16561b8d4d58fc7ee245a202726",
+    "audit_code_sha256": "b1a5c7c9edbeb7aacc5fd725a1d8063d25f24846bcebbbe4e3145209394c5a4a",
+    "normalized_receipt_sha256": "d34a0850f2d785ce44931c08461cf3ccb080ca700f84fa1164b4ad99e0afd047",
     "preserved_raw_receipt_sha256": "6389387a9708b733ea323efe3cc5e3db49245e297899a5a1a74141f5b3fe2445",
     "unique_initial_state_hashes": 39364,
     "unique_exact_video_hashes": 39364,
@@ -186,5 +184,20 @@
     "records_with_camera_motion": 399,
     "total_unique_frame_poses": 12369,
     "official_test_accessed": false
-  }
+  },
+  "mask_channel_visual_inspection": {
+    "record_id_sha256": "8fb276da5db1d7e6e02634b8453d5f5f2d27a8ed18deaab302b32fddbed9f59e",
+    "derived_montage_sha256": "768470fba4169b71521da0023d25cac5d11df0135fccfdded780b99373350fe6",
+    "conclusion": "channel 0 is background; channels 1-10 are foreground objects",
+    "access_scope": "one checksum-verified TRAIN record; no raw shard persisted"
+  },
+  "sampled_alignment_receipt": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-with-masks-gcs-audit-20261209-attempt-09/mask-position-offset-diagnostic.json",
+    "sha256": "1d234824081dded2750492548d65f9ef5d3d9adb9e10aefa57d47a91adfc0afa",
+    "records": 399,
+    "correct_offset_finite_alignment_fraction": 1.0,
+    "same_index_finite_alignment_fraction": 0.8631081947905822,
+    "plus_one_finite_alignment_fraction": 0.7263005142118047
+  },
+  "fit_candidate_scope": "narrow synthetic-video temporal Decision preflight only; no fitting has started"
 }

@@ -3,15 +3,16 @@
 ## Decision
 
 The initial sample-only decision below is superseded by the complete TRAIN
-follow-up later in this report. CATER is still not admitted for fitting, now
-because mask/slot semantics and overlap gates remain unresolved rather than
-because no license evidence was available.
+follow-up later in this report. The initial same-index mask/position comparison was wrong and is corrected
+below. CATER now passes the full TRAIN mask-to-position validity gate under
+the documented background/object offset. It is a candidate for a narrowly
+scoped synthetic-video Decision preflight; no fit has started, and this does
+not admit it for product-quality claims.
 
-`DATA_SAMPLE_AUDIT_ONLY_NOT_ADMITTED_FOR_FIT`. This sample shows that the
-DeepMind CATER-with-masks representation has useful dense temporal mask
-targets, but it does not yet establish a license grant covering the data, a
-group-disjoint validation split, or reliable position labels for every visible
-mask slot. No model fitting or GPU work is justified by this sample.
+`FULL_TRAIN_DATA_QUALITY_AUDIT_COMPLETE; NARROW_TASK_PREFLIGHT_CANDIDATE`.
+The initial sample-only data decision is retained below as history and was
+superseded after the full TRAIN scan and corrected channel alignment. No model
+fitting or GPU work has started.
 
 This is a synthetic video temporal diagnostic only. It cannot test speech,
 audio/video fusion, drawing, real-world action, or general Omni Decision
@@ -25,10 +26,10 @@ quality.
   64×64 RGB frames, 11 mask channels, per-frame camera matrices, and an
   `[entity, time, xyz]` position tensor.
 - Original CATER source revision: `rohitgirdhar/CATER@13a19643f1a2fb24e931df25abd74353e4f2fdcb`.
-  Its README states Apache-2.0 for CATER. The DeepMind repository and reader
-  also carry Apache-2.0 code terms. The inspected materials do not explicitly
-  settle the license scope for the mirrored data payload, so data rights remain
-  `REVIEW`; do not fit until that scope is resolved.
+  Its README states Apache-2.0 for CATER. The pinned DeepMind README includes
+  CATER with masks among the datasets it provides. Payload coverage appears to
+  follow that grant, but this is an evidence-based inference rather than a
+  separate payload-specific license record.
 - Streamed only pinned TRAIN shards 0, 50, and 99: 1,197 records and
   267,177,054 compressed bytes. Each shard had 399 records, matched its pinned
   GCS generation, size and MD5, and ended with a valid zlib stream. No raw shard
@@ -51,16 +52,14 @@ remain outside Git; the receipt contains no raw image or mask bytes.
 
 | Measure across the 1,197 sampled records | Count |
 |---|---:|
-| Visible entity/frame mask slots | 328,836 |
-| Entity/frame slots with non-finite XYZ | 140,151 |
-| Visible mask slots whose aligned XYZ is non-finite | 38,829 |
+| Visible entity/frame mask slots (old same-index comparison; withdrawn) | 328,836 |
+| Visible mask slots reported with non-finite XYZ (old same-index comparison; withdrawn) | 38,829 |
 | Duplicate initial-state signatures within sampled shards | 0 |
 
-The non-finite position values cluster in later entity slots, including
-visible masks. That blocks treating `object_positions` as a complete,
-mask-aligned trajectory target. The masks themselves are a possible target,
-but a correct object identity mapping and scene grouping must be verified
-before defining a tracking or future-occupancy label.
+The original calculation incorrectly treated mask channel 0 as an object and
+compared mask and position slots with the same index. The visual/data-schema
+review below establishes the foreground/object offset; the withdrawn counts
+above must not be used as evidence of noisy labels.
 
 The mirrored prefix has TRAIN and TEST shards but no validation shard. A
 candidate split must be created from TRAIN only, grouping by an audited scene
@@ -121,6 +120,7 @@ action/observation sequences support an actual closed-loop evaluation.
 
 Primary source links: [pinned DeepMind reader](https://github.com/google-deepmind/multi_object_datasets/blob/a32c3bcbb4c75cb7243894d45fb6f226cd906f65/cater_with_masks.py),
 [pinned multi-object dataset README](https://github.com/google-deepmind/multi_object_datasets/blob/a32c3bcbb4c75cb7243894d45fb6f226cd906f65/README.md),
+the [SIMONe supplementary description of CATER masks](https://proceedings.neurips.cc/paper_files/paper/2021/file/a860a7886d7c7e2a8d3eaac96f76dc0d-Supplemental.pdf),
 and [pinned original CATER README](https://github.com/rohitgirdhar/CATER/blob/13a19643f1a2fb24e931df25abd74353e4f2fdcb/README.md).
 
 ## Follow-up: complete TRAIN integrity scan and target-quality recheck
@@ -148,33 +148,25 @@ validation or TEST payload, GPU, or raw shard file was used.
   `8736a73103e7472cc79a5aaaa4701f6374985c48ed83d332bb017e58d939532c`,
   reserved
   `5004d6edacd1763633768814e01bcb30dee71b94474f84661323083f5b3a9f81`.
-- Across TRAIN, 10,883,241 entity/frame mask slots were visible; 1,274,729
-  visible slots aligned with non-finite XYZ (11.72%). This is concentrated in
-  entity slots 5–10. Slots 0–4 had no non-finite positions in this scan; for
-  slots 5–10, visible/non-finite counts were respectively 212,173 / 214,962,
-  213,409 / 431,607, 211,012 / 645,810, 214,147 / 864,006, 211,765 / 1,080,849,
-  and 212,223 / 1,299,012. Non-finite values cannot be silently imputed as
-  trajectory labels. The concentration may reflect padded entities or a
-  channel/identity convention; that interpretation remains unverified.
-- Mask bytes include values 0–255 in every record, and endpoint channels show
-  overlapping nonzero pixels (sample shard 0: mean 604 pixels at frame 0 and
-  415 at frame 32). The large area in slot 0 suggests a background-like
-  channel, but this is only an inference. Confirming exact channel semantics,
-  object identity, and whether masks are binary/soft is a data gate before
-  defining segmentation or tracking loss.
+- With channel 0 excluded as background and foreground mask channel `m`
+  aligned to object-position row `m-1`, all 9,584,229 visible object/frame
+  masks have finite XYZ (0 mismatches, across 39,364 videos). Another 3,237,234
+  mapped object/frame position rows are non-finite but have no visible mask;
+  do not impute those rows as observed trajectories. Position row 10 is unused
+  padding. The old 11.72% mismatch claim is withdrawn.
+- A checksum-verified first TRAIN example was visualized in memory-derived form.
+  Channel 0 is white for the background and dark at foreground objects; channels
+  1–10 contain individual foreground masks. This agrees with the official
+  multi-object mask description and explains the one-slot offset. The data
+  are uint8 antialiased masks, not binary flags. Foreground mask overlap is
+  retained as a property of independently rasterized object masks; do not
+  force them into a mutually exclusive semantic map.
 - Camera matrices are finite and temporally changing in all 399 records of
   sample shard 0; total unique per-frame poses were 12,369 across those clips.
   This supports a camera-state prediction target for a narrow diagnostic, but
   does not establish a useful Decision label or generalization.
 
-The original CATER README explicitly states “CATER is Apache 2.0 licensed” and
-the pinned DeepMind repository presents the CATER dataset and mask reader under
-its Apache-2.0 repository terms. I therefore assess the source as apparently
-Apache-2.0 with attribution/license retention; that the mirror's exact payload
-is covered is an evidence-based inference, not a separate dataset-specific
-license statement. This removes the earlier blanket license-review blocker,
-but it does not clear the label semantics, canonical grouping, or project
-corpus overlap gates.
+The original CATER README explicitly states “CATER is Apache 2.0 licensed”; the pinned DeepMind README includes CATER-with-masks among its datasets, and the SIMONe supplement describes those augmented masks as ground-truth object masks on the original CATER settings. I assess the source as apparently Apache-2.0 with attribution/license retention. Coverage of the exact mirrored payload is still an evidence-based inference, not a separate payload-specific license record.
 
 Full audit outputs remain outside Git:
 
@@ -185,8 +177,53 @@ Full audit outputs remain outside Git:
 - current sample camera receipt: `C:/CodexArtifacts/pretrained-reuse-r2-local/cater-with-masks-gcs-audit-20261209-attempt-07/camera-shard0.json`, SHA-256
   `5189a815a908a28c626aa67139a0ccB738ccbab3e5629f0c6d3e0a769ef35591`.
 
-**Updated data decision:** CATER is licensed sufficiently to continue provenance
-work and has substantial unique synthetic temporal data, but it is **not yet
-admitted for fitting**. First resolve mask/slot semantics and check exact media
-and source overlap against existing project corpora. Do not use this synthetic
-benchmark to claim real-world video or Omni quality.
+**Updated data decision:** CATER has a documented Apache-2.0 source grant,
+39,364 content-unique synthetic videos, group-disjoint train/validation hashes,
+and complete foreground mask-to-position validity after applying the correct
+background offset. It is admitted only as a candidate for a narrow synthetic
+video temporal Decision preflight. Before fitting, still verify overlap against
+existing project media and freeze an objective derived-label/task contract.
+No learned score from this data can establish real-world video, audio, text,
+image, or broad Omni Decision quality.
+
+## Correction: foreground channels are offset from position rows
+
+A verified TRAIN example montage showed that mask channel 0 is the background
+(white across the floor/background, dark over objects), while channels 1–10
+are foreground-object masks. The official loader declares 11 mask channels and
+11 position rows, but the position rows encode up to ten objects plus an unused
+padding row. The correct relation is foreground mask channel `m` -> position
+row `m-1`; row 10 is padding. This matches the source's `mask for all objects`
+semantics and the CATER-with-masks supplement, which describes ground-truth
+object masks with the original CATER settings.
+
+A three-offset check over all 399 records in pinned TRAIN shard 0 found:
+
+| Alignment rule | Visible foreground slots | With finite mapped XYZ | Fraction |
+|---|---:|---:|---:|
+| Correct: mask channel `m` -> position row `m-1` | 95,097 | 95,097 | 100.00% |
+| Incorrect: same slot number | 95,097 | 82,079 | 86.31% |
+| Incorrect: position row `m+1` | 95,097 | 69,069 | 72.63% |
+
+The entire 100-shard TRAIN scan was then rerun with background excluded and the
+correct mapping. It parsed the same 39,364 records and the split ID hashes were
+unchanged. Across all records, 9,584,229 visible foreground mask/frame slots
+map to finite XYZ; visible/non-finite mismatches are **zero**. The 3,237,234
+non-finite mapped position/frame rows have empty foreground masks. The earlier
+sample's 38,829 and full-scan 1,274,729 “visible mask with non-finite XYZ”
+counts were produced by the wrong same-index comparison and are withdrawn.
+
+The diagnostic mask montage is derived from one checksum-verified TRAIN record
+and lives outside Git at
+`C:/CodexArtifacts/pretrained-reuse-r2-local/cater-with-masks-gcs-audit-20261209-attempt-08/first-train-example-mask-channels.png`
+(SHA-256 `768470fba4169b71521da0023d25cac5d11df0135fccfdded780b99373350fe6`).
+The 399-video offset receipt is at
+`.../cater-with-masks-gcs-audit-20261209-attempt-09/mask-position-offset-diagnostic.json`
+(SHA-256 `1d234824081dded2750492548d65f9ef5d3d9adb9e10aefa57d47a91adfc0afa`).
+Corrected full TRAIN receipt:
+`C:/CodexArtifacts/pretrained-reuse-r2-local/cater-with-masks-gcs-audit-20261209-attempt-10/full-train-audit.json`
+(SHA-256 `d34a0850f2d785ce44931c08461cf3ccb080ca700f84fa1164b4ad99e0afd047`),
+produced with audit code SHA-256
+`b1a5c7c9edbeb7aacc5fd725a1d8063d25f24846bcebbbe4e3145209394c5a4a`.
+No raw shard was persisted; official validation/TEST and any sealed audit remain
+unopened.

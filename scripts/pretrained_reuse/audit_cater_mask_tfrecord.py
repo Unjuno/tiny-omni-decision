@@ -19,6 +19,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 GCS_OBJECT_URL = "https://storage.googleapis.com/storage/v1/b/multi-object-datasets/o/"
 READ_CHUNK_BYTES = 1024 * 1024
 MAX_RECORD_BYTES = 8 * 1024 * 1024
@@ -28,6 +30,7 @@ IMAGE_BYTES = SEQUENCE_LENGTH * 64 * 64 * 3
 MASK_BYTES = SEQUENCE_LENGTH * 11 * 64 * 64
 CAMERA_FLOATS = SEQUENCE_LENGTH * 4 * 4
 POSITION_FLOATS = 11 * SEQUENCE_LENGTH * 3
+BACKGROUND_MASK_SLOT = 0
 
 
 def _read_varint(payload: bytes, offset: int) -> tuple[int, int]:
@@ -329,26 +332,33 @@ def make_grouped_splits(
 
 
 def count_position_mask_consistency(mask: bytes, positions: list[float]) -> dict[str, Any]:
-    """Count visible entity-frame masks and non-finite position alignment."""
+    """Compare foreground masks 1-10 with object position slots 0-9.
+
+    CATER mask channel zero is background, while object_positions contains
+    object rows only. Therefore foreground mask slot ``m`` aligns to position
+    slot ``m - 1``; position slot 10 is padding.
+    """
     if len(mask) != MASK_BYTES or len(positions) != POSITION_FLOATS:
         raise ValueError("unexpected mask or object_positions size")
     by_entity = {
-        str(entity): {
+        str(mask_slot): {
+            "aligned_position_slot": mask_slot - 1,
             "visible_entity_frame_slots": 0,
             "non_finite_position_entity_frame_slots": 0,
             "visible_slots_with_non_finite_positions": 0,
         }
-        for entity in range(11)
+        for mask_slot in range(1, 11)
     }
-    for entity in range(11):
+    for mask_slot in range(1, 11):
+        position_slot = mask_slot - 1
         for timestep in range(SEQUENCE_LENGTH):
-            mask_start = (timestep * 11 + entity) * 64 * 64
+            mask_start = (timestep * 11 + mask_slot) * 64 * 64
             mask_end = mask_start + 64 * 64
             visible = mask.count(0, mask_start, mask_end) != 64 * 64
-            position_start = entity * SEQUENCE_LENGTH * 3 + timestep * 3
+            position_start = position_slot * SEQUENCE_LENGTH * 3 + timestep * 3
             position = positions[position_start : position_start + 3]
             invalid = not all(math.isfinite(value) for value in position)
-            stats = by_entity[str(entity)]
+            stats = by_entity[str(mask_slot)]
             stats["visible_entity_frame_slots"] += int(visible)
             stats["non_finite_position_entity_frame_slots"] += int(invalid)
             stats["visible_slots_with_non_finite_positions"] += int(visible and invalid)
@@ -356,50 +366,37 @@ def count_position_mask_consistency(mask: bytes, positions: list[float]) -> dict
         key: sum(stats[key] for stats in by_entity.values())
         for key in next(iter(by_entity.values()))
     }
-    return {"totals": totals, "by_entity_slot": by_entity}
+    return {
+        "mask_to_position_slot_offset": -1,
+        "background_mask_slot": BACKGROUND_MASK_SLOT,
+        "unused_position_padding_slot": 10,
+        "totals": totals,
+        "by_entity_slot": by_entity,
+    }
 
 
 def audit_temporal_mask_support(mask: bytes) -> dict[str, Any]:
     """Summarize endpoint mask-slot persistence and pixel coverage."""
     if len(mask) != MASK_BYTES:
         raise ValueError("unexpected mask size")
-    pixels_per_frame = 64 * 64
+    mask_frames = np.frombuffer(mask, dtype=np.uint8).reshape(
+        SEQUENCE_LENGTH, 11, 64, 64
+    )
+    visible_masks = mask_frames != 0
     visible_by_frame = []
     for timestep in (0, SEQUENCE_LENGTH - 1):
-        slots = [
-            entity
-            for entity in range(11)
-            if mask.count(
-                0,
-                (timestep * 11 + entity) * pixels_per_frame,
-                (timestep * 11 + entity + 1) * pixels_per_frame,
-            )
-            != pixels_per_frame
-        ]
-        visible_by_frame.append(slots)
+        slot_support = visible_masks[timestep].any(axis=(1, 2))
+        visible_by_frame.append((np.flatnonzero(slot_support[1:]) + 1).tolist())
 
     def pixel_coverage(timestep: int) -> dict[str, int]:
-        starts = [
-            (timestep * 11 + entity) * pixels_per_frame for entity in range(11)
-        ]
-        uncovered = 0
-        overlapping = 0
-        for pixel in range(pixels_per_frame):
-            covered = sum(mask[start + pixel] != 0 for start in starts)
-            uncovered += int(covered == 0)
-            overlapping += int(covered > 1)
-        return {"uncovered_pixels": uncovered, "overlapping_pixels": overlapping}
+        foreground_count = visible_masks[timestep, 1:].sum(axis=0)
+        return {
+            "uncovered_pixels": int(np.count_nonzero(foreground_count == 0)),
+            "overlapping_pixels": int(np.count_nonzero(foreground_count > 1)),
+        }
 
     def nonzero_pixels_by_slot(timestep: int) -> list[int]:
-        return [
-            pixels_per_frame
-            - mask.count(
-                0,
-                (timestep * 11 + entity) * pixels_per_frame,
-                (timestep * 11 + entity + 1) * pixels_per_frame,
-            )
-            for entity in range(11)
-        ]
+        return np.count_nonzero(visible_masks[timestep], axis=(1, 2)).tolist()
 
     return {
         "first_frame_visible_slots": visible_by_frame[0],
@@ -407,7 +404,13 @@ def audit_temporal_mask_support(mask: bytes) -> dict[str, Any]:
         "same_slot_visible_at_both_endpoints": sorted(
             set(visible_by_frame[0]) & set(visible_by_frame[1])
         ),
-        "mask_values": sorted(set(mask)),
+        "mask_values": np.unique(mask_frames).tolist(),
+        "background_mask_nonzero_pixels": {
+            "first_frame": int(np.count_nonzero(visible_masks[0, 0])),
+            "last_frame": int(
+                np.count_nonzero(visible_masks[SEQUENCE_LENGTH - 1, 0])
+            ),
+        },
         "first_frame_nonzero_pixels_by_slot": nonzero_pixels_by_slot(0),
         "last_frame_nonzero_pixels_by_slot": nonzero_pixels_by_slot(
             SEQUENCE_LENGTH - 1
