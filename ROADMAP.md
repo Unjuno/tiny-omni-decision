@@ -1,3 +1,14 @@
+**2026-12-08 R2 AVCaps alternate provenance recheck:** The official
+Multimedia Commons search site still describes its search as under development;
+a metadata-free HEAD request timed out at 15 seconds. Official VidOR metadata
+can identify YFCC video IDs/hashes but its published schema does not provide
+uploader/item-license fields, while the alternate 219 MB YFCC feature table
+does not list those rights fields. No annotations, labels, media, or large
+metadata were fetched, and no Webscope terms were accepted. The seven pilot IDs
+remain unresolved; keep AVCaps out of fitting until a distinct authorized
+provenance route exists. See [recheck](docs/pretrained_reuse/R2_AVCAPS_SOURCE_PROVENANCE_RECHECK_20261208.md)
+and [receipt](manifests/pretrained_reuse/avcaps-source-provenance-recheck-20261208.json).
+
 **2026-12-08 R2 AVCaps rights-route yield estimate:** An exact finite-
 population sensitivity calculation on the existing pre-query hash-selected
 20-ID TRAIN pilot gives a one-sided 95% upper count of 664/1,661 IDs displaying

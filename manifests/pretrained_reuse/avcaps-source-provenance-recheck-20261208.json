@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "avcaps-source-provenance-recheck-20261208",
+  "audit_date": "2026-12-08",
+  "source_commit": "7203447afea102a0a036b96f2cc805c55e164e1e",
+  "status": "NO_ALTERNATE_RIGHTS_ROUTE_VERIFIED",
+  "scope": "Metadata-only recheck for alternate public provenance sources for the seven unresolved rows in the fixed AVCaps Flickr pilot.",
+  "checks": {
+    "official_multimedia_commons_search": {
+      "url": "https://search.mmcommons.org/",
+      "official_getting_started_url": "https://multimediacommons.wordpress.com/getting-started/",
+      "official_page_status": "described_as_still_under_development",
+      "request": "HTTP HEAD, no query parameters, 15-second timeout",
+      "result": "timeout",
+      "elapsed_seconds": 15.004,
+      "curl_exit_code": 28,
+      "body_retrieved": false
+    },
+    "vidor": {
+      "official_url": "https://xdshang.github.io/docs/vidor.html",
+      "schema_fields": ["video_id (YFCC100M ID)", "video_hash (YFCC indexing hash)"],
+      "uploader_or_item_license_in_shown_schema": false,
+      "annotations_fetched_or_parsed": false
+    },
+    "yfcc_video_feature_table": {
+      "url": "https://mcml.yonsei.ac.kr/downloads/yfcc100mvideos",
+      "documented_fields_include_uploader_or_item_license": false,
+      "listed_download_size": "219 MB",
+      "downloaded": false
+    },
+    "full_yfcc_metadata": {
+      "downloaded": false,
+      "agreement_accepted": false,
+      "reason": "Large metadata/index and prior Webscope access gate; not authorized to accept terms for the user."
+    }
+  },
+  "protected_data_access": {
+    "flickr_pages_queried": 0,
+    "captions_read": false,
+    "vidor_annotations_read": false,
+    "media_read_or_downloaded": false,
+    "validation_test_or_sealed_audit_read": false,
+    "model_or_checkpoint_accessed": false,
+    "gpu_or_training_used": false
+  },
+  "decision": "Keep AVCaps out of fitting and media acquisition unless a new authorized provenance route resolves exact media identity, source group, and item-level rights.",
+  "report": "docs/pretrained_reuse/R2_AVCAPS_SOURCE_PROVENANCE_RECHECK_20261208.md",
+  "primary_sources": [
+    "https://multimediacommons.wordpress.com/getting-started/",
+    "https://xdshang.github.io/docs/vidor.html",
+    "https://mcml.yonsei.ac.kr/downloads/yfcc100mvideos"
+  ]
+}
