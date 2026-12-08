@@ -1,3 +1,12 @@
+**2026-12-08 R2 EgoViz sealed-split exposure correction:** A later preview-
+sample sizing query materialized `mp4_path` / `json_path` for the single
+Parquet row group before filtering to train IDs; category names are embedded in
+those paths. This read the coarse category field for all 5,392 rows, including
+the 621 rows / 23 groups assigned to `sealed_audit`. No audit values were
+printed or used and no media or action-phase labels were read, but the split is
+no longer blind and must not be used as a sealed evaluation. No videos were
+downloaded. See the [correction](docs/pretrained_reuse/R2_EGOVIZ120_MULTI_OUTPUT_SOURCE_SCREEN_20261208.md#later-path-metadata-exposure-correction--2026-12-08)
+and updated [receipt](manifests/pretrained_reuse/egoviz120-source-screen-20261208.json).
 **2026-12-08 R2 Wake Egocentric 100h access recheck:** On the pinned
 revision `35923b0fc580096905f7df16ee4359b37008965c`, six unauthenticated,
 redirect-disabled `HEAD` requests to metadata objects returned HTTP 401. This

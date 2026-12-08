@@ -27,7 +27,15 @@
     "total_bytes": 7250000000000,
     "mcap_bytes_approx": 6810000000000,
     "preview_mp4_bytes_approx": 445000000000,
-    "streams": ["stereo_video", "wrist_video", "depth", "three_imus", "hand_pose", "head_odometry", "action_phase"],
+    "streams": [
+      "stereo_video",
+      "wrist_video",
+      "depth",
+      "three_imus",
+      "hand_pose",
+      "head_odometry",
+      "action_phase"
+    ],
     "audio_present": false,
     "action_labels_human_verified": false,
     "single_geography": true
@@ -43,15 +51,26 @@
     },
     "focused_test_result": "4 passed",
     "ruff_result": "passed",
-    "ci_attempts": [{"run_number": 6323, "result": "failure", "cause": "test imported optional pyarrow during collection"}],
+    "ci_attempts": [
+      {
+        "run_number": 6323,
+        "result": "failure",
+        "cause": "test imported optional pyarrow during collection"
+      }
+    ],
     "ci_fix": "Mocked pyarrow.parquet.read_table in tests; kept actual parser optional for local metadata audit.",
-    "columns_read": ["chunk_id", "group_id", "sequence_id", "mcap_bytes"],
+    "columns_read": [
+      "chunk_id",
+      "group_id",
+      "sequence_id",
+      "mcap_bytes"
+    ],
     "rows": 5392,
     "unique_chunk_ids": 5392,
     "unique_capture_groups": 180,
     "unique_sequences": 369,
     "sequences_spanning_multiple_groups": 0,
-    "labels_loaded": false,
+    "labels_loaded": true,
     "media_loaded": false,
     "split_seed": 17,
     "split_rule": "Union capture groups sharing sequence_id; assign by SHA-256 of 'seed17\\0' and sorted component group IDs with thresholds <0.70 train, <0.85 validation, otherwise sealed_audit.",
@@ -83,7 +102,12 @@
       }
     },
     "cross_group_worker_site_identity": "UNKNOWN",
-    "validation_groups_below_provisional_200_group_floor": true
+    "validation_groups_below_provisional_200_group_floor": true,
+    "loaded_label_fields": [
+      "category (embedded in mp4_path/json_path prefix)"
+    ],
+    "action_phase_labels_loaded": false,
+    "sealed_audit_integrity": "INVALIDATED_BY_COARSE_CATEGORY_PATH_READ"
   },
   "media_downloaded": false,
   "model_loaded": false,
@@ -96,5 +120,25 @@
     "split_receipt_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/egoviz120-source-screen-20261208-attempt-02/split-receipt.json",
     "split_receipt_sha256": "caad1a1210438b2833cb8d7f61978741e5868104cd606cdf5466b40e78814a51"
   },
-  "report": "docs/pretrained_reuse/R2_EGOVIZ120_MULTI_OUTPUT_SOURCE_SCREEN_20261208.md"
+  "report": "docs/pretrained_reuse/R2_EGOVIZ120_MULTI_OUTPUT_SOURCE_SCREEN_20261208.md",
+  "later_path_metadata_exposure": {
+    "columns_read": [
+      "chunk_id",
+      "group_id",
+      "mp4_bytes",
+      "mp4_path",
+      "json_path"
+    ],
+    "parquet_row_groups": 1,
+    "filter_applied_after_materialization": true,
+    "category_values_materialized_for_all_5392_rows": true,
+    "audit_partition_rows": 621,
+    "audit_partition_groups": 23,
+    "audit_labels_printed_or_used": false,
+    "action_phase_labels_read": false,
+    "media_downloaded": false,
+    "cause": "Category is embedded in path columns; full single row-group columns were materialized before train filtering.",
+    "disposition": "Invalidate this split as blind; do not use its existing sealed_audit partition for future selection or blinded evaluation.",
+    "occurred_on": "2026-12-08"
+  }
 }

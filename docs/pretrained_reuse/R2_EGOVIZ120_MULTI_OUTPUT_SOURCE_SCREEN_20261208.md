@@ -115,3 +115,24 @@ model weights. No model was fit or evaluated, and no GPU was used.
 - [Pinned Hugging Face dataset card](https://huggingface.co/datasets/humaidtech/EgoViz-120/tree/7a84ecd3411b9f219b02f273c438f1ea12d74f52)
 - [Index audit script](../../scripts/pretrained_reuse/audit_egoviz120_metadata_index.py)
 - [Focused tests](../../tests/test_audit_egoviz120_metadata_index.py)
+
+## Later path-metadata exposure correction — 2026-12-08
+
+A subsequent attempt to size a deterministic 24-clip, train-only preview sample
+read `mp4_path` and `json_path` from the one-row-group Parquet index, then
+filtered rows to the train IDs in memory. Those path columns contain the clip
+category in their directory prefix. Because filtering occurred after the
+Parquet read, category values for the full index—including the 621 clips in
+the 23-group `sealed_audit` partition—were materialized in the process. The
+shell output displayed selected train paths only; no audit labels were printed
+or used. No JSON sidecars, MCAPs, preview videos, action-phase labels, model,
+validation score, or audit score were opened, and no data files were downloaded.
+
+This is still a sealed-audit exposure: the audit partition is **invalidated as
+blind** and must not be used for any future blinded evaluation or model
+selection. Do not silently reassign the existing audit groups or describe the
+split as sealed. The source remains unadmitted for quality fitting for the
+independent reasons above. The 24-clip media sample was not downloaded. The
+public index uses one row group, so future subset-path lookup must use a source
+index that excludes audit records before indexing, or a genuinely separate
+TRAIN-only manifest; post-read in-memory filtering is insufficient.
