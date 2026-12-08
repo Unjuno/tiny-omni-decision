@@ -140,5 +140,26 @@
     "cause": "Category is embedded in path columns; full single row-group columns were materialized before train filtering.",
     "disposition": "Invalidate this split as blind; do not use its existing sealed_audit partition for future selection or blinded evaluation.",
     "occurred_on": "2026-12-08"
+  },
+  "train_only_preview_qc_followup": {
+    "date": "2026-12-08",
+    "report": "docs/pretrained_reuse/R2_EGOVIZ120_TRAIN_PREVIEW_QC_PILOT_20261208.md",
+    "receipt_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/egoviz120-train-preview-qc-20261208-attempt-01/manual-qc-receipt.json",
+    "receipt_sha256": "2a894bb0818db2208784bea337253c86b22e09457fbbd7bdbf9eda42e68d9baa",
+    "source_files_receipt_sha256": "a7945cfff36cc0403e026b17c0c469e108fcee561263757556bcda8037cb568a",
+    "records": 12,
+    "unique_train_groups": 12,
+    "validation_or_audit_records_accessed": false,
+    "downloaded_preview_mp4": 12,
+    "downloaded_small_json_sidecars": 12,
+    "downloaded_mcap": 0,
+    "downloaded_bytes": 1018350810,
+    "all_publisher_listed_sizes_match": true,
+    "local_sha256_recorded_for_every_file": true,
+    "manual_review": "One midpoint dashboard frame per selected clip; not a label-accuracy estimate.",
+    "candidate_issue": "g006 sidecar title says chopping onions; phase overlay says cut white cabbage; human adjudication needed.",
+    "sealed_audit_status": "INVALIDATED_BY_PRIOR_CATEGORY_PATH_MATERIALIZATION",
+    "training_or_gpu_used": false,
+    "disposition": "TRAIN_ONLY_SPOT_CHECK_COMPLETE; DATA_QUALITY_GATE_OPEN"
   }
 }

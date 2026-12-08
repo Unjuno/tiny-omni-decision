@@ -136,3 +136,16 @@ independent reasons above. The 24-clip media sample was not downloaded. The
 public index uses one row group, so future subset-path lookup must use a source
 index that excludes audit records before indexing, or a genuinely separate
 TRAIN-only manifest; post-read in-memory filtering is insufficient.
+
+## Train-only preview QC follow-up — 2026-12-08
+
+After the correction above, a separate deterministic train-only manifest was
+used to acquire the first 12 of 24 selected train clips (12 preview MP4s and
+12 small JSON sidecars; no MCAP). All 24 files matched listed sizes and have
+local SHA-256 values in an external receipt. No validation or audit media,
+sidecars, targets, or scores were accessed. One midpoint review flagged a
+possible title/phase object mismatch in g006 (sidecar: “Chopping onions”;
+phase overlay: “cut the white cabbage”). This is a human-adjudication lead,
+not an estimated error rate. The split remains invalidated as blind and the
+dataset remains unadmitted. See the [train-only QC report](R2_EGOVIZ120_TRAIN_PREVIEW_QC_PILOT_20261208.md)
+and [receipt](../../manifests/pretrained_reuse/egoviz120-train-preview-qc-pilot-20261208.json).

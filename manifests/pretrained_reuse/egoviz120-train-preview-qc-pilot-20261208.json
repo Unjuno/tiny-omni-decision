@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-08",
+  "dataset": "humaidtech/EgoViz-120",
+  "source_index_sha256": "c83126637cc24a7ac2b3600724b50cf9c53966b9b098acc57d5534e14ade1074",
+  "split_assignment_sha256": "1f09ac58ed9b87f5d76a1f060f26885fa17bd00789745cc4fc6ab307d1cdb1a1",
+  "external_attempt_dir": "D:/CodexArtifacts/pretrained-reuse-r2-local/egoviz120-train-preview-qc-20261208-attempt-01",
+  "manual_qc_receipt_sha256": "2a894bb0818db2208784bea337253c86b22e09457fbbd7bdbf9eda42e68d9baa",
+  "source_files_receipt_sha256": "a7945cfff36cc0403e026b17c0c469e108fcee561263757556bcda8037cb568a",
+  "selection": "first 12 clips from frozen deterministic 24-group train-only list",
+  "records": 12,
+  "unique_train_groups": 12,
+  "validation_or_audit_records_accessed": false,
+  "files_downloaded": {
+    "preview_mp4": 12,
+    "small_json_sidecar": 12,
+    "mcap": 0,
+    "total_bytes": 1018350810,
+    "all_listed_sizes_match": true,
+    "all_files_have_local_sha256": true
+  },
+  "manual_review": {
+    "frames_per_clip": 1,
+    "sampling_point": "near clip midpoint",
+    "review_scope": "visual plausibility against sidecar title and visible action-phase overlay",
+    "candidate_discrepancies": [
+      {
+        "group_id": "g006",
+        "sidecar_title": "Chopping onions",
+        "midpoint_phase": "cut the white cabbage",
+        "disposition": "needs human adjudication; possible coarse-title/object-label mismatch"
+      }
+    ],
+    "not_a_label_accuracy_estimate": true
+  },
+  "model_loaded": false,
+  "training_or_gpu_used": false,
+  "sealed_audit_status": "INVALIDATED_BY_PRIOR_CATEGORY_PATH_MATERIALIZATION",
+  "disposition": "TRAIN_ONLY_SPOT_CHECK_COMPLETE; DATA_QUALITY_GATE_OPEN",
+  "report": "docs/pretrained_reuse/R2_EGOVIZ120_TRAIN_PREVIEW_QC_PILOT_20261208.md"
+}

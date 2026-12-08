@@ -7,6 +7,16 @@ printed or used and no media or action-phase labels were read, but the split is
 no longer blind and must not be used as a sealed evaluation. No videos were
 downloaded. See the [correction](docs/pretrained_reuse/R2_EGOVIZ120_MULTI_OUTPUT_SOURCE_SCREEN_20261208.md#later-path-metadata-exposure-correction--2026-12-08)
 and updated [receipt](manifests/pretrained_reuse/egoviz120-source-screen-20261208.json).
+**2026-12-08 R2 EgoViz train-only preview QC:** A bounded follow-up acquired
+12 preview clips and 12 small sidecars from 12 fixed train groups only
+(1,018,350,810 bytes; all listed sizes and local SHA-256 values recorded).
+One midpoint review found a possible object-label mismatch: the g006 sidecar
+title says chopping onions while its phase overlay says cut white cabbage.
+This 12-clip spot check is not an accuracy estimate; labels remain unverified,
+the exposed split is not eligible for blind evaluation, and EgoViz remains
+unadmitted for quality fitting. No MCAP, validation/audit media, model, or GPU
+was accessed. See the [QC report](docs/pretrained_reuse/R2_EGOVIZ120_TRAIN_PREVIEW_QC_PILOT_20261208.md)
+and [receipt](manifests/pretrained_reuse/egoviz120-train-preview-qc-pilot-20261208.json).
 **2026-12-08 R2 Wake Egocentric 100h access recheck:** On the pinned
 revision `35923b0fc580096905f7df16ee4359b37008965c`, six unauthenticated,
 redirect-disabled `HEAD` requests to metadata objects returned HTTP 401. This
