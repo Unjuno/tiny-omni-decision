@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "cater-masked-temporal-data-audit-20261209",
+  "status": "DATA_SAMPLE_AUDIT_ONLY_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "repository": "google-deepmind/multi_object_datasets",
+    "revision": "a32c3bcbb4c75cb7243894d45fb6f226cd906f65",
+    "reader": "cater_with_masks.py",
+    "original_cater_revision": "rohitgirdhar/CATER@13a19643f1a2fb24e931df25abd74353e4f2fdcb",
+    "data_license_scope": "REVIEW"
+  },
+  "inventory_sha256": "c896696ea24b9a679814b96b36df757789e1794cc4a268aede4d0ad09544673c",
+  "sample_receipt_sha256": "a147844b2039eb8c57d823066c9fd5aaafc85c025823986224c0d959354e51d6",
+  "sampled_train_shard_indexes": [
+    0,
+    50,
+    99
+  ],
+  "sampled_records": 1197,
+  "streamed_compressed_bytes": 267177054,
+  "raw_files_persisted": false,
+  "test_prefix_accessed": false,
+  "tfrecord_frame_crc_verified": false,
+  "gcs_generation_size_md5_and_zlib_verified": true,
+  "initial_signature_duplicates_within_sampled_shards": 0,
+  "cross_shard_duplicate_check": false,
+  "position_mask_alignment": {
+    "visible_entity_frame_slots": 328836,
+    "non_finite_position_entity_frame_slots": 140151,
+    "visible_slots_with_non_finite_positions": 38829
+  },
+  "admission_blockers": [
+    "mirrored dataset payload license scope not explicit",
+    "no source validation shard; group-disjoint train-only validation not established",
+    "no canonical scene identity verified for the sampled records",
+    "position targets do not align reliably with visible mask slots",
+    "cross-shard and project-corpus overlap not checked"
+  ],
+  "gpu_used": false,
+  "model_loaded": false,
+  "training_started": false,
+  "validation_test_or_sealed_audit_opened": false,
+  "report": "docs/pretrained_reuse/R2_CATER_MASKED_TEMPORAL_DATA_AUDIT_20261209.md"
+}

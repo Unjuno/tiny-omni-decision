@@ -1,3 +1,18 @@
+**2026-12-09 R2 CATER-with-masks multi-output data check:** A bounded,
+generation-pinned sample of 1,197 TRAIN records (three shards, 267 MB streamed)
+found 38,829 visible entity/frame mask slots with non-finite aligned XYZ
+positions. The mirror reader offers dense masks that could support a video-only
+future-mask auxiliary target, but the payload license scope, canonical scene
+identity, train-only grouped validation split, cross-shard deduplication, and
+project-corpus overlap remain unresolved. No fitting, test payload, model, or
+GPU was used. Keep `DATA_SAMPLE_AUDIT_ONLY_NOT_ADMITTED_FOR_FIT`. This does not
+support speech/audio branches. The existing RoboCasa shared-temporal, separate
+loss experiment is the closest measured test of the user's proposal; its
+auxiliary head improved one subtask metric but did not improve the matched
+primary action error. See
+[`R2_CATER_MASKED_TEMPORAL_DATA_AUDIT_20261209.md`](docs/pretrained_reuse/R2_CATER_MASKED_TEMPORAL_DATA_AUDIT_20261209.md)
+and the machine-readable manifest.
+
 **2026-12-08 R2 Ego-Exo4D V2 multi-output candidate:** The official V2
 documentation describes synchronized multi-view video, 7-channel audio, IMU,
 time-indexed participant narration, action descriptions, expert commentary,
