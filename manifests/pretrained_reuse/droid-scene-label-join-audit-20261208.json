@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "PASS_METADATA_JOIN; WORKSPACE_SPLIT_GATE_OPEN",
+  "source": {
+    "dataset": "Eventual-Inc/droid-scene-classifications",
+    "revision": "ba0e975ee98d799ef2dcb6e04e5551f1188fa716",
+    "license": "CC-BY-4.0",
+    "file": "scene_classifications.parquet/85a0e4f8-19ea-4db2-880f-286ac10a9502-0.parquet",
+    "bytes": 18239,
+    "sha256": "7eb5877d450df1680bf966b9419c3bd50c82e3a84e500acab726a81c6e0d6a55",
+    "authoritative_source": "DROID authors supplemental release linked from issue #6"
+  },
+  "classification_table": {
+    "rows": 2080,
+    "unique_scene_ids": 2080,
+    "duplicate_rows": 0,
+    "conflicting_scene_ids": 0,
+    "invalid_sentinel_rows": 1,
+    "label_counts": {
+      "Bathroom": 24,
+      "Bedroom": 50,
+      "Hallway / closet / doorway": 30,
+      "Home dining room": 34,
+      "Home kitchen": 432,
+      "Home office": 102,
+      "Industrial dining room": 54,
+      "Industrial kitchen": 375,
+      "Industrial office": 890,
+      "Laundry": 11,
+      "Living room": 74,
+      "Unknown": 4
+    }
+  },
+  "raw_metadata_sample_join": {
+    "source_inventory_sha256": "ea7b6ed83d97c1ece0b330b9337a4cc226aa076a26ac934bbb472d0c25b9079b",
+    "sample_records": 2048,
+    "sample_seed": 17,
+    "payload_hash_and_md5_verified": 2048,
+    "joined_rows": 1827,
+    "unjoined_rows": 221,
+    "join_coverage": 0.89208984375,
+    "unique_raw_scene_ids_in_sample": 870,
+    "persisted_join_keys_or_raw_labels": false,
+    "sample_is_a_split": false
+  },
+  "admission": {
+    "physical_workspace_deduplication_verified": false,
+    "group_disjoint_split_verified": false,
+    "fit_admitted": false,
+    "validation_test_or_sealed_audit_accessed": false,
+    "media_or_trajectory_payload_read": false,
+    "model_or_gpu_used": false,
+    "reason": "The table labels collection scene IDs and does not link IDs that denote the same physical workspace; scene labels are GPT-4V coarse categories with strong class imbalance."
+  },
+  "external_receipt_sha256": "0e134769aba0597fd2ddb37fcbf7d3d7030104ebc8bf3e8e385fc35c068f08cc",
+  "report": "docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_AUDIT_20261208.md"
+}
