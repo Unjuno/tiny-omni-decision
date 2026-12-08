@@ -46,6 +46,19 @@ Four atomic tasks have only one gripper-command class in this TRAIN cohort,
 which the pooled score obscures; per-task metrics and denominators are
 preserved in the external result JSON.
 
+For full-state plus task-ID logistic, pooled Accuracy is 84.93%, while
+task-macro Accuracy is 82.13%, task-macro NLL is 0.424, task-macro binary
+Brier is 0.134, and group-macro Accuracy is 83.84%. The worst task Accuracy
+is 49.25% for `atomic/OpenDishwasher` (67 query windows), followed by 54.69%
+for `atomic/PickPlaceCounterToSink` (64) and 60.42% for
+`atomic/OpenToasterOvenDoor` (48). Four other tasks have 100% Accuracy because
+their held-out labels are all negative (`CloseDrawer`, `StartCoffeeMachine`,
+`TurnOffSinkFaucet`, `TurnOnBlender`; 28–67 windows each). Those single-class
+scores do not demonstrate discrimination. This per-task view further
+disqualifies the pooled number as evidence of a reliable general decision
+target; the 5–15 group counts per task in the broader candidate inventory
+also remain too small for task-level confidence claims.
+
 ## Interpretation for data design
 
 This makes the demonstration-command target too easy to treat as a general

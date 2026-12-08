@@ -11,6 +11,8 @@ gate: define a task/outcome label and matched state/video/joint controls before
 adding a fusion branch. The 161-group holdout above is internal to the
 selected PRETRAIN TRAIN cohort, not an upstream official validation split.
 No upstream non-PRETRAIN validation labels or media were accessed.
+On the full-state readout, pooled Accuracy masks weaker tasks: task-macro is
+82.13%; `OpenDishwasher` is 49.25%, and four tasks have all-negative holdouts.
 See [protocol and results](docs/pretrained_reuse/R2_ROBOCASA365_FUTURE_GRIPPER_BASELINES_20261208.md)
 and [manifest](manifests/pretrained_reuse/robocasa365-future-gripper-baselines-20261208.json).
 

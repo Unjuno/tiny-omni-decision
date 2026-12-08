@@ -57,7 +57,7 @@
     "task_prior": {"accuracy": 0.5833548887739265, "balanced_accuracy": 0.5467316836769072, "nll": 0.6644397961350064, "brier_binary": 0.23684017192365517, "ece_15": 0.012584696502531745},
     "previous_command_privileged": {"accuracy": 0.923305742369374, "balanced_accuracy": 0.9214081467471853, "nll": 0.5834073397802629, "brier_binary": 0.07661781337299535, "ece_15": 0.07619425763062586},
     "qpos_plus_task_logistic": {"accuracy": 0.8491981376099328, "balanced_accuracy": 0.844346273992132, "nll": 0.40637473388652634, "brier_binary": 0.12295916586688178, "ece_15": 0.07682125126663639},
-    "full_state_plus_task_logistic": {"accuracy": 0.849327470253492, "balanced_accuracy": 0.844804640708966, "nll": 0.4036007004718912, "brier_binary": 0.12183898437236115, "ece_15": 0.07353512277596382}
+    "full_state_plus_task_logistic": {"accuracy": 0.849327470253492, "task_macro_accuracy": 0.8212965821097897, "task_macro_nll": 0.4238778307154778, "task_macro_brier_binary": 0.13427602844852216, "group_macro_accuracy": 0.8383705007986315, "balanced_accuracy": 0.844804640708966, "nll": 0.4036007004718912, "brier_binary": 0.12183898437236115, "ece_15": 0.07353512277596382}
   },
   "external_result": {
     "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-future-gripper-baselines-20261208-attempt-04/result.json",
