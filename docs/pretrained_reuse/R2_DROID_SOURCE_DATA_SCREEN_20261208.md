@@ -85,7 +85,7 @@ evaluation, paid compute, or sealed-split access occurred.
 - Official paper and license statement:
   <https://autolab.berkeley.edu/assets/publications/media/2024-RSS-DROID.pdf>
 - External source metadata, shard files, and receipt:
-  `D:/CodexArtifacts/pretrained-reuse-r2-local/droid-100-train-shards-20261208-attempt-01/`
+  `C:/CodexArtifacts/pretrained-reuse-r2-local/droid-100-train-shards-20261208-attempt-01/`
 - GCS dataset-info SHA-256:
   `58646aa75fd054a0d8670edd676620267adb32550dc228545d70a3418abb1834`.
 - GCS feature-schema SHA-256:

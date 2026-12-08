@@ -82,7 +82,8 @@
     "episode_count": 4,
     "bytes": 36777295,
     "mean_download_mb_per_second": 7.047168213382288,
-    "receipt_sha256": "039d683d652f01da8b69b09617c108a7055570f77ea85fd4d7d9bb0692238e63",
+    "receipt_path": "C:/CodexArtifacts/pretrained-reuse-r2-local/droid-100-train-shards-20261208-attempt-01/receipt.json",
+    "receipt_sha256": "cb1723fdce96f9f4d00701fc2ff9f44167c34d05723cf232b523e065a1078ca0",
     "dataset_info_sha256": "58646aa75fd054a0d8670edd676620267adb32550dc228545d70a3418abb1834",
     "features_sha256": "4c556e2e38e179e41089e07cf54273b1540d67d3c78a420898370329813c9a25"
   },
