@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "PASS_PINNED_METADATA_FOOTPRINT_ONLY_NO_MEDIA_DOWNLOADED",
+  "source": {
+    "dataset_id": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "partition_scope": "PRETRAIN only"
+  },
+  "split": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-03/global-split-60-v2.json",
+    "sha256": "54b6ee45ccb4376cf88d68a4a42125b31c62b08aecaa6e739dead300e92c198e",
+    "seed": 17,
+    "train_global_groups": 928,
+    "validation_global_groups": 233,
+    "task_count": 60,
+    "validation_groups_per_task_min": 5,
+    "validation_groups_per_task_max": 18
+  },
+  "group_row_inputs": [
+    {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-01/group-rows.jsonl",
+      "sha256": "50616d73a9f5fb5f5051a6ae21b55692d1c915e0b83b2a392009cb04de4d6b24"
+    },
+    {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-02/group-rows.jsonl",
+      "sha256": "6289bb6b38258948ecfbb33030e262bb7ae23ae2daaef99b5d69b7271469dad3"
+    },
+    {
+      "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-03/group-rows.jsonl",
+      "sha256": "80e7662876e2160251159b5a7badba53c61d274f50ac4feeb667543536d8883e"
+    }
+  ],
+  "selected_inputs": {
+    "train_episodes": 2580,
+    "validation_episodes": 662,
+    "excluded_prior_or_reserved_episodes": 3032,
+    "camera": "robot0_agentview_left",
+    "atomic_tasks": 15,
+    "composite_tasks": 45,
+    "train_parquet_bytes": 360241846,
+    "validation_parquet_bytes": 92594738,
+    "train_video_bytes": 1935831287,
+    "validation_video_bytes": 505297136,
+    "combined_selected_bytes": 2893965007
+  },
+  "result": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-selected-media-footprint-20261208-attempt-01/footprint.json",
+    "sha256": "F1D5E47453AA15DC73BC3EAC4E36AB770232DF9892E398DB892C01BA93BD4F96"
+  },
+  "audit_scope": {
+    "file_tree_metadata_only": true,
+    "labels_or_parquet_contents_read": false,
+    "media_downloaded": false,
+    "model_or_checkpoint_loaded": false,
+    "gpu_used": false,
+    "training_or_evaluation_run": false
+  }
+}

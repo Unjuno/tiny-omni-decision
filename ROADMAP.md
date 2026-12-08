@@ -170,6 +170,20 @@ prioritize a source/task with more independent groups and verified decision
 targets. See the [extension report](docs/pretrained_reuse/R2_ROBOCASA365_PRETRAIN_GROUP_EXTENSION_20261208.md)
 and [receipt](manifests/pretrained_reuse/robocasa365-pretrain-group-extension-20261208.json).
 
+**2026-12-08 R2 RoboCasa365 selected-input footprint:** Exact pinned Hub
+metadata for the frozen 60-task split identifies 2,580 TRAIN and 662 validation
+episodes. Their Parquet plus the Path A `robot0_agentview_left` videos total
+2,893,965,007 bytes. C: lacked a safe margin for that payload plus decoded
+frames/features, so no download or fit was started; D: could hold the raw
+payload, but remains unused for this audit. The new check reads file-tree
+metadata only. Prior five-task evidence found the future-state auxiliary loss
+worsened action error, and this cohort still has only 233 global validation
+groups, 5–18 per task. Do not add output branches or train until target
+validity, event-aware sampling, and validation support are resolved. See the
+[footprint report](docs/pretrained_reuse/R2_ROBOCASA365_SELECTED_MEDIA_FOOTPRINT_20261208.md),
+[manifest](manifests/pretrained_reuse/robocasa365-selected-media-footprint-20261208.json),
+and [auditor](scripts/pretrained_reuse/screen_robocasa365_selected_media_footprint.py).
+
 **2026-12-08 R2 RoboCasa365 expanded PRETRAIN task-tree inventory:** At the
 pinned NVIDIA PhysicalAI dataset revision `522e4ffa3bb9d9729f79b241c65fc9e589f2659c`,
 metadata-only Hub directory listings expose 235 composite and 65 atomic
