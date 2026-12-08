@@ -14,20 +14,32 @@ and its external receipt.
 
 **2026-12-09 R2 CATER mask/position audit correction:** Re-read all 100 pinned TRAIN shards after visualizing the mask channels. Channel 0 is background; foreground mask channels 1–10 map to position rows 0–9. With this corrected offset, all 9,584,229 visible object/frame masks have finite XYZ (zero mismatch); the prior 11.72% mismatch was a faulty same-index comparison and is withdrawn. CATER is a candidate for a narrow synthetic-video Decision preflight, not yet fitted; task-label construction and cross-corpus overlap remain open. The seed-17 content-hash folds are noncanonical and the reserved TRAIN partition is not sealed. See the [correction and full evidence](docs/pretrained_reuse/R2_CATER_MASKED_TEMPORAL_DATA_AUDIT_20261209.md) and [manifest](manifests/pretrained_reuse/cater-masked-temporal-data-audit-20261209.json).
 
-**2026-12-09 R2 CATER-with-masks multi-output data check:** A bounded,
-generation-pinned sample of 1,197 TRAIN records (three shards, 267 MB streamed)
-found 38,829 visible entity/frame mask slots with non-finite aligned XYZ
-positions. The mirror reader offers dense masks that could support a video-only
-future-mask auxiliary target, but the payload license scope, canonical scene
-identity, train-only grouped validation split, cross-shard deduplication, and
-project-corpus overlap remain unresolved. No fitting, test payload, model, or
-GPU was used. Keep `DATA_SAMPLE_AUDIT_ONLY_NOT_ADMITTED_FOR_FIT`. This does not
-support speech/audio branches. The existing RoboCasa shared-temporal, separate
-loss experiment is the closest measured test of the user's proposal; its
-auxiliary head improved one subtask metric but did not improve the matched
-primary action error. See
+**2026-12-09 R2 CATER-with-masks multi-output data correction:** The earlier
+1,197-record sample's reported 38,829 non-finite visible-mask/position pairs
+used the wrong channel alignment and is withdrawn. The corrected full-TRAIN
+scan maps foreground mask channel `m` to position row `m-1`; all 9,584,229
+visible foreground mask/frame slots have finite aligned XYZ. CATER can support
+a narrow video-only future-state auxiliary target, subject to a fixed target
+contract and project-corpus overlap check. It cannot support speech/audio
+branches. The existing RoboCasa shared-temporal, separate-loss experiment is
+the closest measured test of the user's proposal; its auxiliary head improved
+one subtask metric but did not improve the matched primary action error. See
 [`R2_CATER_MASKED_TEMPORAL_DATA_AUDIT_20261209.md`](docs/pretrained_reuse/R2_CATER_MASKED_TEMPORAL_DATA_AUDIT_20261209.md)
 and the machine-readable manifest.
+
+**2026-12-09 R2 frozen-feature temporal Decision readout:** A DINOv2-S frozen
+feature sequence plus a 264,587-parameter LSTM reached 67.88% accuracy on a
+single CATER frame-24 object-count validation task (7,612 examples); static
+last/mean readouts reached 52.72%/55.53%. This is narrow synthetic-video
+evidence, not multimodal or product quality. Extending from 200 to 1,000
+epochs moved the selected LSTM checkpoint from epoch 64 to 128, but recurrent
+final checkpoints overfit sharply; a future-feature auxiliary loss showed no
+clear paired Decision gain. Options 0–2 had no train support and option 3 had
+one train example. Keep data coverage and source-grouped task validation as the
+next priority; no sealed audit or official TEST data was opened. See the
+[protocol](docs/pretrained_reuse/R2_CATER_DINOV2_COUNT_READOUT_PROTOCOL_20261209.md),
+[results](docs/pretrained_reuse/R2_CATER_DINOV2_COUNT_READOUT_RESULTS_20261209.md),
+and [manifest](manifests/pretrained_reuse/cater-count-dinov2-readouts-20261209.json).
 
 **2026-12-08 R2 Ego-Exo4D V2 multi-output candidate:** The official V2
 documentation describes synchronized multi-view video, 7-channel audio, IMU,

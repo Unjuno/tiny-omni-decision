@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "cater-count-dinov2-readouts-20261209",
+  "status": "DEVELOPMENT_VALIDATION_TEMPORAL_READOUT_GAIN_OVER_STATIC_AUXILIARY_UNCERTAIN",
+  "source": {
+    "repository": "google-deepmind/multi_object_datasets",
+    "revision": "a32c3bcbb4c75cb7243894d45fb6f226cd906f65",
+    "license_scope": "Apache-2.0 inferred from pinned source README and original CATER README; payload-specific stamp unavailable",
+    "train_videos": 31752,
+    "validation_videos": 7612,
+    "train_validation_exact_video_hash_overlap": 0,
+    "validation_label_counts": {"4": 113, "5": 1316, "6": 1261, "7": 1238, "8": 1263, "9": 1308, "10": 1113},
+    "train_label_counts": {"3": 1, "4": 486, "5": 5247, "6": 5319, "7": 5363, "8": 5396, "9": 5339, "10": 4601},
+    "train_unsupported_options": [0, 1, 2],
+    "train_options_without_validation_support": [3],
+    "external_legacy_corpus_pixel_overlap_fully_verified": false
+  },
+  "task": {
+    "question": "How many distinct foreground objects will be visible at frame 24?",
+    "choices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "target": "count CATER visible foreground mask channels 1-10 at frame 24",
+    "input": "frozen DINOv2-S CLS features for frames 17-23",
+    "auxiliary_target": "frozen DINOv2-S CLS feature for frame 24; not included in Decision input",
+    "sealed_audit_loaded": false,
+    "official_test_payload_accessed": false
+  },
+  "encoder": {
+    "model": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "parameters": 22056576,
+    "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "frozen": true
+  },
+  "attempts": [
+    {
+      "id": "attempt-01",
+      "seed": 17,
+      "max_epochs": 200,
+      "patience_epochs": 20,
+      "run_seconds": 120.13358,
+      "peak_cuda_allocated_bytes": 128764928,
+      "results_sha256": "10bb6349aa1a69d270ad30566dd0f0e006530dc5659083d72502a934e787b123",
+      "selected": {
+        "last": {"epoch": 200, "parameters": 4235, "accuracy": 0.459012, "macro_accuracy": 0.400210, "nll": 1.285287, "brier": 0.662268, "ece15": 0.098740},
+        "mean": {"epoch": 200, "parameters": 4235, "accuracy": 0.473730, "macro_accuracy": 0.412840, "nll": 1.260830, "brier": 0.650700, "ece15": 0.107140},
+        "lstm": {"epoch": 64, "parameters": 264587, "accuracy": 0.663160, "macro_accuracy": 0.603980, "nll": 0.786030, "brier": 0.455770, "ece15": 0.026600},
+        "lstm_future": {"epoch": 64, "parameters": 314123, "accuracy": 0.665530, "macro_accuracy": 0.626520, "nll": 0.782470, "brier": 0.453040, "ece15": 0.025860}
+      }
+    },
+    {
+      "id": "attempt-02",
+      "seed": 17,
+      "max_epochs": 1000,
+      "patience_epochs": 1000,
+      "run_seconds": 889.619267,
+      "peak_cuda_allocated_bytes": 128764928,
+      "effective_config_sha256": "5135c4782a1e66bca89edbfcd6a8a6c55944a5560dd1b684a9075e7d79c0451a",
+      "code_sha256": "b6a72d08a4f95d5c0c0cf220ae4fd87dbed3c1cadce80c88f6f20b57fa3de857",
+      "results_sha256": "47384b287907a64be0b50a6ef304a26f27d68dba5da7206eac0645b902c7663c",
+      "validation_predictions_sha256": "3ebead1cb18d87251a9927042816f840504b0cadb29f4af72a540a7db3856402",
+      "selected": {
+        "last": {"epoch": 999, "parameters": 4235, "accuracy": 0.527190, "macro_accuracy": 0.475230, "nll": 1.092950, "brier": 0.594950, "ece15": 0.080500},
+        "mean": {"epoch": 1000, "parameters": 4235, "accuracy": 0.555310, "macro_accuracy": 0.486400, "nll": 1.058910, "brier": 0.576220, "ece15": 0.097860},
+        "lstm": {"epoch": 128, "parameters": 264587, "accuracy": 0.678800, "macro_accuracy": 0.647410, "nll": 0.754850, "brier": 0.437560, "ece15": 0.041380},
+        "lstm_future": {"epoch": 107, "parameters": 314123, "accuracy": 0.673020, "macro_accuracy": 0.642910, "nll": 0.751330, "brier": 0.437790, "ece15": 0.020380},
+        "ensemble": {"accuracy": 0.682212, "macro_accuracy": 0.650886, "nll": 0.742113, "brier": 0.432369, "ece15": 0.023832}
+      },
+      "final_lstm": {"epoch": 1000, "accuracy": 0.611670, "nll": 4.029120, "brier": 0.724990, "ece15": 0.346610},
+      "final_lstm_future": {"epoch": 1000, "accuracy": 0.621520, "nll": 3.528280, "brier": 0.696960, "ece15": 0.333650}
+    }
+  ],
+  "interpretation": {
+    "temporal_readout_vs_static": "positive task-specific validation evidence",
+    "extended_budget": "selected recurrent checkpoint improved modestly after epoch 200, but the epoch-1000 final checkpoints overfit severely",
+    "future_feature_auxiliary_gain": "uncertain; paired validation difference compatible with no gain",
+    "generalization": "not established; same development validation used for checkpoint selection and paired comparisons",
+    "multimodal_or_product_quality_claim": false
+  },
+  "artifact_root": "C:/CodexArtifacts/pretrained-reuse-r2-local",
+  "report": "docs/pretrained_reuse/R2_CATER_DINOV2_COUNT_READOUT_RESULTS_20261209.md"
+}
