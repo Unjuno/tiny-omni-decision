@@ -60,9 +60,11 @@ looking broadly plausible does not establish label accuracy.
 Keep EgoViz-120 as a narrow video-plus-sensor research lead, **not admitted
 for quality-bearing fitting**. Before fitting, the data gate still requires:
 
-- independent validation groups above the provisional 200-group floor (the
-  current exposed split has only 32 validation groups and is not eligible for
-  blind evaluation);
+- independent validation groups above the provisional 200-group floor. The
+  entire source has only 180 capture groups (125 train + 32 validation + 23
+  audit in the prior assignment), so this source cannot meet a 200-group
+  validation floor under any split. Its 32-group validation partition is also
+  not eligible for blind evaluation;
 - evidence of worker/site disjointness across groups;
 - human adjudication of a train-only sample with explicit object/action
   criteria and temporal-boundary checks;
@@ -71,8 +73,9 @@ for quality-bearing fitting**. Before fitting, the data gate still requires:
 
 This source has no audio, is single-geography, and its full media footprint is
 large. It cannot by itself support the project's four-modality target. The
-appropriate next action is to improve source/label evidence and task coverage,
-not to add model branches or losses based on this pilot.
+appropriate next action is to prioritize a different rights-cleared source
+with adequate independent groups and auditable labels, rather than spend more
+on expanding EgoViz previews or add model branches/losses based on this pilot.
 
 ## Reproduction and integrity
 

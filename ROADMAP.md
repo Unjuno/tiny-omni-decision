@@ -15,7 +15,8 @@ title says chopping onions while its phase overlay says cut white cabbage.
 This 12-clip spot check is not an accuracy estimate; labels remain unverified,
 the exposed split is not eligible for blind evaluation, and EgoViz remains
 unadmitted for quality fitting. No MCAP, validation/audit media, model, or GPU
-was accessed. See the [QC report](docs/pretrained_reuse/R2_EGOVIZ120_TRAIN_PREVIEW_QC_PILOT_20261208.md)
+was accessed. The source has only 180 total capture groups, so it cannot meet
+the provisional 200 independent-validation-group floor. See the [QC report](docs/pretrained_reuse/R2_EGOVIZ120_TRAIN_PREVIEW_QC_PILOT_20261208.md)
 and [receipt](manifests/pretrained_reuse/egoviz120-train-preview-qc-pilot-20261208.json).
 **2026-12-08 R2 Wake Egocentric 100h access recheck:** On the pinned
 revision `35923b0fc580096905f7df16ee4359b37008965c`, six unauthenticated,

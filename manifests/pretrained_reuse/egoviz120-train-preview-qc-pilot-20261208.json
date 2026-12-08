@@ -10,6 +10,9 @@
   "selection": "first 12 clips from frozen deterministic 24-group train-only list",
   "records": 12,
   "unique_train_groups": 12,
+  "total_source_capture_groups": 180,
+  "provisional_validation_group_floor": 200,
+  "source_can_meet_validation_group_floor": false,
   "validation_or_audit_records_accessed": false,
   "files_downloaded": {
     "preview_mp4": 12,
