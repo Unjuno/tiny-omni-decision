@@ -1,3 +1,11 @@
+**2026-12-08 R2 RoboCasa 60-task extended TRAIN instruction support:** All 880
+added-task TRAIN episodes have one task-description ID, and all IDs resolve to
+pinned official text. Of 195 task-scoped instruction forms, 113 occur in one
+episode/group. The text channel exists, but compositional support remains
+limited; this is not Decision quality or product evidence. See [audit](docs/pretrained_reuse/R2_ROBOCASA60_EXTENDED_TRAIN_INSTRUCTION_SUPPORT_20261208.md),
+[receipt](manifests/pretrained_reuse/robocasa60-extended-train-instruction-support-20261208.json),
+and [auditor](scripts/pretrained_reuse/audit_robocasa60_extended_train_instructions.py).
+
 **2026-12-08 R2 RoboCasa 60-task extended TRAIN media/action alignment sample:**
 One deterministic TRAIN episode from each of the 20 added tasks was checked
 against its pinned video and Parquet. All 20 had matching frame counts and
