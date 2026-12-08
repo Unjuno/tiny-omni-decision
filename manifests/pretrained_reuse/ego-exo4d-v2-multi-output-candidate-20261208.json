@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "ego-exo4d-v2-multi-output-candidate-20261208",
+  "status": "PROMISING_CANDIDATE_NOT_ADMITTED_LICENSE_APPROVAL_REQUIRED",
+  "source": {
+    "name": "Ego-Exo4D",
+    "release": "V2",
+    "publisher_version_flag": "v2",
+    "public_docs_reviewed_date": "2026-12-08",
+    "license": "Publisher agreement required before data or annotation access; public docs state research and commercial use subject to restrictions",
+    "access_approved_by_user": false,
+    "agreement_accepted": false,
+    "data_or_annotations_accessed": false,
+    "public_urls": {
+      "overview": "https://docs.ego-exo4d-data.org/",
+      "changelog": "https://docs.ego-exo4d-data.org/changelog/",
+      "schema_overview": "https://docs.ego-exo4d-data.org/overview/",
+      "license_access": "https://docs.ego-exo4d-data.org/getting-started/",
+      "downloader": "https://docs.ego-exo4d-data.org/download/",
+      "paper": "https://openaccess.thecvf.com/content/CVPR2024/html/Grauman_Ego-Exo4D_Understanding_Skilled_Human_Activity_from_First-_and_Third-Person_Perspectives_CVPR_2024_paper.html"
+    }
+  },
+  "publicly_documented_support": {
+    "takes": 5035,
+    "video_hours": 1286.30,
+    "train_takes": 3072,
+    "validation_takes": 842,
+    "test_takes": 1121,
+    "participants": "official overview says more than 800; older paper reports 740 camera wearers; reconcile against V2 metadata before counting independent groups",
+    "modalities": ["video", "audio", "imu", "gaze", "language", "body_pose", "hand_pose", "object_masks", "point_clouds"],
+    "potential_targets": ["task_or_keystep_decision", "action_description", "body_hand_pose", "expert_commentary"],
+    "quality_caveat": "target provenance and quality differ; human and automatic pose labels must be analyzed separately"
+  },
+  "storage": {
+    "official_default_parts_gb": 12112.778,
+    "official_all_parts_gb": 38449.753,
+    "full_release_download_planned": false,
+    "bounded_subset_size": "UNKNOWN until license approval and metadata audit"
+  },
+  "unresolved_gates": [
+    "user or authorized institutional signatory accepts current agreement",
+    "pin exact V2 metadata, annotations, and downloader revisions/hashes",
+    "reconcile participant counts and audit independent participant/capture/site groups",
+    "verify no cross-split participant, capture, source recording, or normalized-content overlap",
+    "measure task-specific support, missingness, provenance, and annotator disagreement",
+    "freeze a narrow Decision contract and unimodal/fused/missing/shuffled controls",
+    "size an affordable exact media subset before acquisition"
+  ],
+  "model_fit_started": false,
+  "gpu_used": false,
+  "sealed_audit_opened": false,
+  "report": "docs/pretrained_reuse/R2_EGO_EXO4D_V2_MULTI_OUTPUT_CANDIDATE_20261208.md"
+}

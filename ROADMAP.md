@@ -1,3 +1,18 @@
+**2026-12-08 R2 Ego-Exo4D V2 multi-output candidate:** The official V2
+documentation describes synchronized multi-view video, 7-channel audio, IMU,
+time-indexed participant narration, action descriptions, expert commentary,
+keysteps, and human/automatic pose targets. This is the strongest aligned
+multi-output candidate found so far for testing shared temporal features with
+separate decision, language, and motion outputs. It is not admitted: accessing
+data or annotations requires accepting the publisher's license agreement;
+no agreement has been accepted, and no gated metadata/data was opened. The
+default release is about 12.1 TB. Actual participant-group counts, split
+overlap, task-specific support, label quality, and an affordable bounded
+subset remain unverified. Do not begin fitting until the user confirms their
+own license approval and metadata-only gates pass. See
+[`R2_EGO_EXO4D_V2_MULTI_OUTPUT_CANDIDATE_20261208.md`](docs/pretrained_reuse/R2_EGO_EXO4D_V2_MULTI_OUTPUT_CANDIDATE_20261208.md)
+and its [candidate receipt](manifests/pretrained_reuse/ego-exo4d-v2-multi-output-candidate-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 future-command data-quality probe:** On a
 deterministic 644/161 layout:style-group split inside the frozen 40-task TRAIN
 cohort, a CPU readout using current gripper qpos plus task ID predicted the
