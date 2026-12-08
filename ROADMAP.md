@@ -1,3 +1,17 @@
+**2026-12-08 R2 RoboCasa365 future-command data-quality probe:** On a
+deterministic 644/161 layout:style-group split inside the frozen 40-task TRAIN
+cohort, a CPU readout using current gripper qpos plus task ID predicted the
+next one-second gripper command at 84.92% accuracy / 0.406 NLL over 15,464
+held-out query windows; full state changed accuracy by only 0.01 pp. A previous-
+command persistence baseline reached 92.33%, but is a privileged history
+feature unless the runtime contract exposes it. This is demonstrated-command
+prediction, not task success, pretrained-transfer, or multimodal quality, and
+does not admit Video/fusion fitting. The finding strengthens the data-target
+gate: define a task/outcome label and matched state/video/joint controls before
+adding a fusion branch. The official validation and media remain unopened.
+See [protocol and results](docs/pretrained_reuse/R2_ROBOCASA365_FUTURE_GRIPPER_BASELINES_20261208.md)
+and [manifest](manifests/pretrained_reuse/robocasa365-future-gripper-baselines-20261208.json).
+
 **2026-12-08 R2 RoboCasa SteamInMicrowave auxiliary-target audit:** On the
 frozen seed-17 TRAIN cohort, all 340 registered endpoint sign-change labels
 match exactly one adjacent `action[11]` sign change in the full `q..q+20`

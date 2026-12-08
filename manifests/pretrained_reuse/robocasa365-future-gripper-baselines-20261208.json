@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-future-gripper-baselines-20261208",
+  "status": "TRAIN_GROUP_HOLDOUT_TASK_DIAGNOSTIC_NOT_PRODUCT_QUALITY",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC-BY-4.0",
+    "license_source": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos"
+  },
+  "scope": {
+    "train_receipt_sha256": "f59bce9e39a91a5c58fd08f6822fe668c0d7e738e0e811829d14f90b091625cb",
+    "train_episodes": 1700,
+    "tasks": 40,
+    "train_groups_total": 805,
+    "internal_train_groups": 644,
+    "internal_holdout_groups": 161,
+    "queries_total": 77348,
+    "internal_fit_queries": 61884,
+    "internal_holdout_queries": 15464,
+    "internal_fit_positive": 26595,
+    "internal_fit_negative": 35289,
+    "internal_holdout_positive": 6668,
+    "internal_holdout_negative": 8796,
+    "duplicate_query_ids": 0,
+    "internal_fit_group_ids_sha256": "681ad973edcc3da5c8d50c847198f657fa5288674fa8c444403e9b49efb592f8",
+    "internal_holdout_group_ids_sha256": "4aaaa6541580837a41481ec2b99bee1078b58a223ed804b3b1464b6c2376debe",
+    "internal_holdout_sample_id_order_sha256": "05e133523b42e774c0109bad306530b5b4affb1f9f82c6089a476072df1b7807",
+    "official_validation_opened": false,
+    "media_decoded": false,
+    "checkpoint_loaded": false,
+    "gpu_used": false
+  },
+  "protocol": {
+    "target": "sign(action[q+20, 11])",
+    "observation": "observation.state at q; source modality.json defines state[14:16] as gripper_qpos and action[11] as gripper_close",
+    "query_stride_frames": 20,
+    "group_split_seed": 17,
+    "holdout_fraction": 0.2,
+    "group_identity": "layout:style from the existing frozen TRAIN receipt; not independently verified physical scene identity",
+    "logistic_readout": {
+      "optimizer": "Adam",
+      "updates": 600,
+      "batch_size": 2048,
+      "learning_rate": 0.02,
+      "l2": 0.0001,
+      "seed": 17
+    },
+    "official_modality_metadata_files_checked": 40,
+    "unique_modality_schema_count": 1,
+    "modality_json_sha256_each": "59589093ca5f946ed06328319cb43d0609492dbd6c583b1c2617803ae3e473fb",
+    "modality_json_path_list_sha256": "44bbbf320d47f392648ceb1f978820954a4905a7e28cfd92f57d65ccb1a15cdc"
+  },
+  "heldout_train_metrics": {
+    "train_prevalence": {"accuracy": 0.5688049663735126, "balanced_accuracy": 0.5, "nll": 0.6836530483225927, "brier_binary": 0.245267948364513, "ece_15": 0.0014393617242184908},
+    "task_prior": {"accuracy": 0.5833548887739265, "balanced_accuracy": 0.5467316836769072, "nll": 0.6644397961350064, "brier_binary": 0.23684017192365517, "ece_15": 0.012584696502531745},
+    "previous_command_privileged": {"accuracy": 0.923305742369374, "balanced_accuracy": 0.9214081467471853, "nll": 0.5834073397802629, "brier_binary": 0.07661781337299535, "ece_15": 0.07619425763062586},
+    "qpos_plus_task_logistic": {"accuracy": 0.8491981376099328, "balanced_accuracy": 0.844346273992132, "nll": 0.40637473388652634, "brier_binary": 0.12295916586688178, "ece_15": 0.07682125126663639},
+    "full_state_plus_task_logistic": {"accuracy": 0.849327470253492, "balanced_accuracy": 0.844804640708966, "nll": 0.4036007004718912, "brier_binary": 0.12183898437236115, "ece_15": 0.07353512277596382}
+  },
+  "external_result": {
+    "path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-future-gripper-baselines-20261208-attempt-04/result.json",
+    "bytes": 72639,
+    "sha256": "0270706a0400d4105206818d1c0812cd720895370c199ae3b5862e34ba828869"
+  },
+  "attempt_history": [
+    {
+      "attempt": "01",
+      "sha256": "09c777b4af5c2247511fef6b13696cd5d2ce9b20a1559384a71ab653dc27203a",
+      "disposition": "Preserved preliminary result; same data, split and metrics, before modality metadata receipt and class-count fields were added."
+    },
+    {
+      "attempt": "02",
+      "sha256": "0270706a0400d4105206818d1c0812cd720895370c199ae3b5862e34ba828869",
+      "disposition": "Preserved receipt; same protocol, deterministic split, modality metadata path verification, and class counts."
+    },
+    {
+      "attempt": "03",
+      "sha256": "18dc7e0f29a0d6a31e24c814778f0e132c641bfa5a5bde667ba08be0db748524",
+      "disposition": "Final auditable receipt using the same data and split, with fail-closed TRAIN-only receipt and source-path checks."
+    },
+    {
+      "attempt": "04",
+      "sha256": "0270706a0400d4105206818d1c0812cd720895370c199ae3b5862e34ba828869",
+      "disposition": "Final receipt reproduced with the final executable and TRAIN-only attestation regression tests; output bytes match attempt-02."
+    }
+  ],
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_robocasa365_future_gripper_baselines.py",
+    "script_sha256": "aee3b4d911b82d8e8455d2936a5a10e6202c3c714b3c71c779bd18bd39f25b97",
+    "test": "tests/test_audit_robocasa365_future_gripper_baselines.py",
+    "test_sha256": "d652e5e11a1cea202aeef2c9d0520b9ced63303731059f6fb6e0c04ade0e14d9",
+    "focused_tests": "11 passed",
+    "full_cpu_tests": "3298 passed, 11 skipped",
+    "ruff_check_all": "passed",
+    "manifest_json_parse": "passed"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pyarrow": "25.0.1",
+    "device": "CPU",
+    "gpu_used": false,
+    "compute_cost": 0
+  },
+  "interpretation_limit": "A single group-held-out split inside source TRAIN on demonstrated commands; not task success, option-probability Decision quality, pretrained-representation transfer, or multimodal quality. Previous-command baseline is a privileged history proxy unless deployment exposes that input."
+}
