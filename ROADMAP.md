@@ -5653,3 +5653,17 @@ and [manifest](manifests/pretrained_reuse/cap-collector-split-followup-20261208.
 **2026-12-08 R2 DROID supplemental scene-label join:** The pinned CC BY 4.0 supplemental table has 2,079 valid collection scene IDs plus one invalid sentinel and skewed GPT-4V room-category labels. A raw key-membership check matched 1,827/2,048 sampled rows, but mistakenly allowed sentinel `-1`; valid scene-label coverage is UNKNOWN and must not be reported as 89.21%. The labels still do not provide workspace deduplication, task outcomes, or an independent Decision split. No media, trajectories, evaluation data, model, or GPU was accessed. See [join audit](docs/pretrained_reuse/R2_DROID_SCENE_LABEL_JOIN_AUDIT_20261208.md) and [manifest](manifests/pretrained_reuse/droid-scene-label-join-audit-20261208.json).
 
 **2026-12-08 R2 shared-loss gradient interpretation:** Recomputing from the existing hash-pinned TRAIN-only gradient audit shows that, although 66/68 groups had negative primary/auxiliary gradient cosine at initialization, the configured λ=1 combined Euclidean descent direction had a positive first-order projection for both losses in all 68 groups. The same held at the validation-selected checkpoint. This does not establish one global minibatch direction, AdamW behavior, or generalization; it gives no evidence that PCGrad is needed for this run. Keep the data gate open: one simulated task family, imbalanced auxiliary target, and 15 exposed validation groups. No refit, validation access, or GPU was used. See [analysis](docs/pretrained_reuse/R2_ROBOCASA_TRAIN_GRADIENT_CONFLICT_AUDIT_20261207.md#does-the-configured-weighted-sum-direction-harm-either-train-loss-locally), [reproducer](scripts/pretrained_reuse/analyze_robocasa_gradient_sum_projection.py), and [receipt](manifests/pretrained_reuse/robocasa-gradient-sum-projection-20261208.json).
+
+**2026-12-08 R2 AVPS-360 fixed probability ensemble:** A no-training CPU audit
+averaged the saved audio-only and video-only OOF probabilities at a fixed 50:50
+ratio on all 2,606 same-ID source-TRAIN decisions. Top-1 fell from 39.26% for
+video-only to 27.71%; Brier/ECE improved, but a fixed 50% video + 50% uniform
+comparator preserved Top-1 and improved NLL/Brier/ECE further. A room/task-
+stratified cross-recording audio-prediction shuffle (2,594 eligible rows) did
+not support a correct-pair benefit. This six-room, post-hoc OOF diagnostic is
+not a blind or product result; it gives no reason to add cross-attention or
+modality-specific losses for this task. The target is usually not both-input-
+necessary: 79.3% of queried class examples have a single visible source track.
+Require a new group-disjoint source and a verified paired target before further
+fusion architecture work. See [report](docs/pretrained_reuse/R2_AVPS360_FIXED_PROBABILITY_ENSEMBLE_20261208.md)
+and [manifest](manifests/pretrained_reuse/avps360-fixed-probability-ensemble-20261208.json).

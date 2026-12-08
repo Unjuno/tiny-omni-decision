@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "experiment": "avps360-fixed-probability-ensemble-v1",
+  "status": "EXPLORATORY_SOURCE_TRAIN_OOF_DIAGNOSTIC_NOT_FOR_MODEL_SELECTION",
+  "task": "AVPS-360 visible sound-source region prediction over eight azimuth sectors",
+  "source_split": "official source TRAIN only; leave-one-room-out OOF; six rooms; non-blind development",
+  "input": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2/avps360-sector-path-a-v1-attempt-03/oof-predictions.jsonl",
+    "sha256": "d432e00ceb1ae8f4393761084cabb8807f50f886ebffd4272be3fdb147f6fb56",
+    "arms": [
+      "audio_only",
+      "video_only",
+      "audio_video",
+      "audio_video_audio_shuffled",
+      "audio_video_video_shuffled"
+    ],
+    "examples_per_arm": 2606,
+    "rows_total": 13030,
+    "id_room_recording_target_alignment": "exact across arms",
+    "probability_checks": "eight finite nonnegative elements; vectors sum to one"
+  },
+  "method": {
+    "probability_mean_weights": {
+      "audio_only": 0.5,
+      "video_only": 0.5
+    },
+    "fixed_comparator": "0.5 * video_only + 0.5 * uniform_over_eight_sectors",
+    "no_weight_search": true,
+    "no_training_or_model_inference": true,
+    "no_validation_or_sealed_audit_access": true,
+    "gpu_used": false,
+    "cloud_used": false
+  },
+  "metrics": {
+    "video_only": {
+      "n": 2606,
+      "top1_mode_accuracy": 0.39255564082885647,
+      "expected_sector_occupancy": 0.3838753863600371,
+      "nll_soft_target": 2.6570701864857815,
+      "brier_soft_target": 0.85807034461593,
+      "ece_10bin_soft_target": 0.35221338658626056
+    },
+    "probability_average_50_50": {
+      "n": 2606,
+      "top1_mode_accuracy": 0.27705295471987723,
+      "expected_sector_occupancy": 0.268110249518538,
+      "nll_soft_target": 2.696203380565498,
+      "brier_soft_target": 0.826895659238474,
+      "ece_10bin_soft_target": 0.25726925795850275
+    },
+    "video_plus_uniform_50_50": {
+      "n": 2606,
+      "top1_mode_accuracy": 0.39255564082885647,
+      "expected_sector_occupancy": 0.3838753863600371,
+      "nll_soft_target": 1.7857892848181494,
+      "brier_soft_target": 0.6882766964123614,
+      "ece_10bin_soft_target": 0.07771491661556518
+    },
+    "probability_average_minus_video_room_bootstrap": {
+      "seed": 1700,
+      "replicates": 5000,
+      "groups": 6,
+      "interval": "percentile 2.5/97.5 over resampled room clusters",
+      "top1_mode_accuracy_mean": -0.11752817594293508,
+      "top1_mode_accuracy_ci95": [-0.17096117976619413, -0.074614282224429],
+      "expected_sector_occupancy_mean": -0.11784829897861962,
+      "expected_sector_occupancy_ci95": [-0.16441898960802553, -0.07640951336675023],
+      "nll_soft_target_mean": 0.04892663065386139,
+      "nll_soft_target_ci95": [-0.09287963637748695, 0.22421047101041314],
+      "brier_soft_target_mean": -0.025716632279522696,
+      "brier_soft_target_ci95": [-0.11773772585714926, 0.07480716404603549],
+      "ece_10bin_soft_target_mean": -0.09313041434647784,
+      "ece_10bin_soft_target_ci95": [-0.168516105899563, -0.004561064125945646]
+    }
+  },
+  "cross_recording_audio_shuffle": {
+    "room_and_task_stratified": true,
+    "rows_used": 2594,
+    "rows_omitted": 12,
+    "omitted_sparse_strata": [
+      {"room": "tau:room13", "class_id": 2, "n": 2},
+      {"room": "tau:room4", "class_id": 4, "n": 7},
+      {"room": "tau:room7", "class_id": 2, "n": 3}
+    ],
+    "replicates": 1000,
+    "seed": 1700,
+    "unshuffled_same_id_subset": {
+      "top1_mode_accuracy": 0.2779491133384734,
+      "expected_sector_occupancy": 0.26896503864506943,
+      "nll_soft_target": 2.698428442992274,
+      "brier_soft_target": 0.8259281490732621,
+      "ece_10bin_soft_target": 0.2560870885387216
+    },
+    "shuffled_ensemble_distribution_mean": {
+      "top1_mode_accuracy": 0.2801156515034695,
+      "expected_sector_occupancy": 0.27567224742190044,
+      "nll_soft_target": 2.6958668089725917,
+      "brier_soft_target": 0.8226801408401236,
+      "ece_10bin_soft_target": 0.24794484754967946
+    },
+    "interpretation": "No measured improvement from correct audio pairing; permutation range is not a population confidence interval"
+  },
+  "reproducer": {
+    "script": "scripts/analyze_avps360_probability_ensemble.py",
+    "script_sha256": "96fa3b907e32bebd99cc4779c0714a5ff8b9cb497190146d983a02323e84e070",
+    "test": "tests/test_avps360_probability_ensemble.py",
+    "test_sha256": "ddb620e66d282a370686370d0c5e3368d5f428b7bc6a1ce29f00497b0dc11fe7",
+    "metric_implementation": "scripts/evaluate_avps360_sector_path_a.py",
+    "metric_implementation_sha256": "4337840316d686ed447c520a07ec53607dcd2ffe8a1b7bbbae4e949f37771871",
+    "metric_implementation_commit": "80d6db2f833466ea00bdc79c251db69aba7265f8",
+    "focused_tests": 3,
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "duration_seconds_approx": 21,
+    "output_dir": "C:/CodexArtifacts/pretrained-reuse-r2/avps360-probability-ensemble-20261208-attempt-01",
+    "ensemble_predictions_sha256": "d88ac6e19ad18cd7a8a11ce5d05f9ab3fca6765da2498bc2c2bb6276587158dd",
+    "result_json_sha256": "b36061d2bfdf0f2b620a59db4fa54e75f8d79e04c5bdac0ca948628317efea1a"
+  },
+  "report": {
+    "path": "docs/pretrained_reuse/R2_AVPS360_FIXED_PROBABILITY_ENSEMBLE_20261208.md",
+    "sha256": "97f2c6621b0cbdee30f95f37332a3465874c4a0e37211c6f33879d4ead3a1eca"
+  },
+  "limitations": [
+    "Only six source rooms; post-hoc development diagnostic, not blind evaluation or product quality",
+    "2,067 of 2,606 examples have one visible source track for the queried class; the task usually does not identify a unique paired audio event",
+    "Clapping has only nine examples overall",
+    "The fixed probability mean is one descriptive comparison and cannot be used to choose an ensemble weight",
+    "A new group-disjoint dataset with independently valid both-input-required targets is still needed before cross-attention or modality-specific multi-output losses"
+  ]
+}
