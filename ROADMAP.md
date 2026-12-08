@@ -1,3 +1,14 @@
+**2026-12-08 R2 TACO split/storage metadata follow-up:** On pinned TACO
+metadata only, the official split index contains 953 TRAIN sequence IDs and
+1,364 IDs in four publisher test partitions; all 2,317 IDs are unique. The
+test IDs are now treated as exposed; no target, label, or media was read. The
+pinned 35-file Hub tree totals 1,047,289,886,556 bytes (975.36 GiB), and its
+split index gives no participant/archive crosswalk. With 14 paper-reported
+participants, uncertain media/annotation rights, and no group-safe subset
+size, TACO remains unadmitted. No payload, model, GPU, or training was used.
+See [split/storage audit](docs/pretrained_reuse/R2_TACO_PUBLISHED_SPLIT_AND_STORAGE_AUDIT_20261208.md)
+and [receipt](manifests/pretrained_reuse/taco-published-split-storage-audit-20261208.json).
+
 **2026-12-08 R2 TACO/EgoSteer multi-output data candidate screen:** TACO is
 the stronger task-shape lead for video-to-action/motion heads (2,317 sequences,
 14 reported participants, 151 tool-action-object triplets), but its Hugging

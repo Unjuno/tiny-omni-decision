@@ -1,0 +1,74 @@
+{
+  "audit": "taco-published-split-storage-metadata-v1",
+  "status": "not_admitted_for_fitting",
+  "inspection_scope": "pinned split IDs and Hugging Face file-tree metadata only; no targets, labels, media, predictions, or metrics",
+  "source": {
+    "huggingface_dataset": "leolyliu/TACO",
+    "huggingface_revision": "fa8ed8b4cf5d46949b90ef852128811a2854066a",
+    "official_github": "leolyliu/TACO-Instructions",
+    "official_github_commit": "fd3b5a6b39565ca6935a91d35d5e91dde03c5142",
+    "split_index_path": "data_lists/v1_overall_data_train_test_split.txt",
+    "split_index_git_blob_sha1": "e250f71a7037af48a2380de5fc328cdb9a5bda04",
+    "split_index_bytes": 45387,
+    "split_index_sha256": "1d108dbe170a75afaf41e3743e8e23625eca106edd8401acb479fa6c6e5aeca3",
+    "hub_file_count": 35,
+    "hub_tree_total_bytes": 1047289886556,
+    "hub_tree_total_gib": 975.36,
+    "individual_file_contents_accessed": false,
+    "media_or_zip_downloaded": false,
+    "range_request_made": false
+  },
+  "published_split_counts": {
+    "train": 953,
+    "test_1": 225,
+    "test_2": 234,
+    "test_3": 354,
+    "test_4": 551,
+    "total": 2317,
+    "unique_ids": 2317,
+    "duplicate_ids": 0,
+    "test_ids_exposed_as_metadata": true,
+    "first_12_split_rows_printed_for_format_check": true,
+    "test_ids_checked_against_model_artifacts": false,
+    "test_targets_or_labels_read": false
+  },
+  "storage_groups": {
+    "Allocentric_RGB_Videos": {
+      "files": 12,
+      "bytes": 483830091670
+    },
+    "Marker_Removed_Allocentric_RGB_Videos": {
+      "files": 12,
+      "bytes": 429088884443
+    },
+    "other_files": {
+      "files": 11,
+      "bytes": 134370910443
+    }
+  },
+  "selected_files": {
+    "Egocentric_Depth_Videos.zip": 91396872846,
+    "Egocentric_RGB_Videos.zip": 24666017548,
+    "Hand_Poses.zip": 15231790511
+  },
+  "available_disk_snapshot_bytes": {
+    "D_free_approx": 37569056768
+  },
+  "independence": {
+    "paper_reported_participants": 14,
+    "participant_id_in_split_index": false,
+    "participant_disjointness_verified": false,
+    "object_model_count_conflict_unresolved": true
+  },
+  "compute": {
+    "training": false,
+    "gpu_used": false,
+    "cloud_used": false
+  },
+  "limitations": [
+    "Published split membership is exposed metadata; never use as a blind test claim",
+    "Official split index does not identify participant, scene, object, or archive groups",
+    "TACO media and annotation rights/consent scope remain under review",
+    "No group-safe compact TRAIN subset can be sized from current evidence"
+  ]
+}
