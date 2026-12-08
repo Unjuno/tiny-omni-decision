@@ -1,3 +1,15 @@
+**2026-12-08 R2 RoboCasa365 multi-task TRAIN action-support audit:** The
+fixed 40-task PRETRAIN sample has 1,700 selected TRAIN episodes / 805 groups,
+1,564,992 finite ordered frames, and common 12D action schemas. Gripper action
+has both signs in 36/40 tasks, but four atomic tasks are negative-only; frame
+counts are temporally correlated and the global validation allocation is only
+5–15 groups per task. Treat the readout as task-conditioned, and do not admit
+this source for fitting or claim video quality yet. Validation labels and
+media were not read; no model/GPU was used. A path audit correction established
+the pinned export's 1,000-episode chunk size; all 1,700 expected files exist.
+See [report](docs/pretrained_reuse/R2_ROBOCASA365_MULTITASK_TRAIN_ACTION_SUPPORT_20261208.md)
+and [manifest](manifests/pretrained_reuse/robocasa365-multitask-train-action-support-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 TRAIN-label audit — DryDishes:** The pinned
 PRETRAIN DryDishes candidate has valid but narrowly supported action labels:
 40 group-safe TRAIN episodes / 38 groups, 30,094 finite ordered frames, and

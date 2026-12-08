@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-multitask-train-action-support-20261208",
+  "status": "TRAIN_LABEL_SUPPORT_ONLY_NOT_FIT_ADMITTED",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC-BY-4.0",
+    "license_source": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos"
+  },
+  "frozen_split": {
+    "combined_group_result_sha256": "c858c096f324e97acf5096a4b374eb87010a9ff0d8148de06943208560d7844a",
+    "group_rows_sha256": [
+      "50616d73a9f5fb5f5051a6ae21b55692d1c915e0b83b2a392009cb04de4d6b24",
+      "6289bb6b38258948ecfbb33030e262bb7ae23ae2daaef99b5d69b7271469dad3"
+    ],
+    "action_schema_result_sha256": "dc12b24415c3b9c532f138afbca0c774a2e794541c007be3630b9e4709f541ab",
+    "seed": 17,
+    "selected_tasks": 40,
+    "train_groups": 805,
+    "validation_groups": 202,
+    "train_episodes": 1700,
+    "validation_payloads_or_labels_read": false,
+    "prior_or_reserved_episode_labels_read": false
+  },
+  "audit": {
+    "train_frames": 1564992,
+    "train_parquet_bytes": 240540635,
+    "finite_action_values": 18779904,
+    "action_value_count": 18779904,
+    "timestamps_and_frame_indices_strictly_increasing_episodes": 1700,
+    "base_motion_active_frames": 716855,
+    "control_mode_values": {
+      "-1": 1259306,
+      "1": 305686
+    },
+    "gripper_close_values": {
+      "-1": 899778,
+      "1": 665214,
+      "0": 0
+    },
+    "episodes_with_both_gripper_values": 1489,
+    "within_episode_gripper_transitions": 6127,
+    "tasks_with_both_gripper_values": 36,
+    "negative_only_tasks": [
+      "CloseDrawer",
+      "StartCoffeeMachine",
+      "TurnOffSinkFaucet",
+      "TurnOnBlender"
+    ],
+    "video_or_image_payloads_read": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false
+  },
+  "external_artifacts": {
+    "attempt_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-multitask-train-action-audit-20261208-attempt-02",
+    "train_result": {
+      "path": "result.json",
+      "sha256": "f59bce9e39a91a5c58fd08f6822fe668c0d7e738e0e811829d14f90b091625cb",
+      "bytes": 1684986
+    },
+    "train_parquet_files": 1700,
+    "train_parquet_total_bytes": 240540635,
+    "file_inventory_sha256": "9f936e634cdba03a458f203e1addc165a221d00cadb7c28edac24052b641b35c"
+  },
+  "implementation": {
+    "source_base_commit": "17c927609f2a8ddebbad0570b4f53e75bac4d811",
+    "audit_script_sha256": "afb8279b5829ba98550fc7a0932a5284eff25ace9e094938eef393dfdfb5a9ac",
+    "test_file_sha256": "a1ed400330598dcdce0d3ca85f7bc5b738122d64a48ccad8be2eb93c7b607a7a",
+    "training_data_chunk_size_episodes": 1000
+  },
+  "path_integrity": {
+    "corrected_expected_remote_paths_verified": 1700,
+    "missing_expected_remote_paths": 0,
+    "reused_partial_attempt_files": 33,
+    "reused_files_matching_pinned_lfs_sha256_and_size": 33
+  },
+  "decision": {
+    "data_admitted_for_fit": false,
+    "reason": "Pooled action support is task-conditioned and frame-correlated; the frozen validation has only 5-15 groups per task. Video/image payload quality was not audited.",
+    "next_gate": "Freeze a task-conditioned observation/state-to-12D-action Path A data contract; validate TRAIN-only media synchronization and task/group-balanced sampling before fitting."
+  },
+  "report": "docs/pretrained_reuse/R2_ROBOCASA365_MULTITASK_TRAIN_ACTION_SUPPORT_20261208.md"
+}
