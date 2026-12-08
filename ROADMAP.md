@@ -1,3 +1,33 @@
+**2026-12-08 R2 HoloAssist history correction:** HoloAssist is not a new
+candidate for this workstream. Prior work already acquired train/validation
+annotations and selected media, exposed the official validation, and trained
+frozen-feature video/audio/joint readouts on a session-held-out subset of
+previously unused official train sessions. The validation-selected joint
+readout scored 74.93% accuracy / 0.5322 NLL on 2,373 windows, versus 75.09% /
+0.5405 audio-only and 71.05% / 0.5771 video-only. On official validation,
+94.76% of correctness labels were positive, so raw accuracy is misleading.
+Participant/pair independence remains unverified and the official validation
+is exposed; do not refit or present these results as blind evidence. The Dec 8
+screen added no dataset payload. See the
+[`HoloAssist source screen`](docs/pretrained_reuse/R2_HOLOASSIST_SOURCE_TASK_SCREEN_20261208.md)
+and [receipt](manifests/pretrained_reuse/holoassist-source-task-screen-20261208.json).
+
+**2026-12-08 R2 Open-AoE source/task screen:** The pinned Open-AoE release
+offers egocentric video and temporally localized text action annotations under
+a custom license that explicitly permits commercial training with attribution.
+The publisher reports 2,000 hours / 500+ contributors; its paper describes
+automatic action annotation with human-in-the-loop corrections and inspection
+of a sampled subset. The release is 23 TB, exposes only a `train` viewer split,
+and its dataset viewer fails on inconsistent `video_info.json` schemas. No
+contributor-group split, annotation agreement, or bounded subset has been
+verified. MANO-derived hand/camera data have separate terms and are excluded.
+No agreement was accepted and no data files were fetched. Keep
+`PROMISING_CANDIDATE_NOT_ADMITTED_FOR_ACCESS`; continue only after the user
+personally accepts the dataset license, then audit contributor/source groups
+and a small video-plus-action subset before fitting. See
+[`R2_OPEN_AOE_SOURCE_TASK_SCREEN_20261208.md`](docs/pretrained_reuse/R2_OPEN_AOE_SOURCE_TASK_SCREEN_20261208.md)
+and its [pinned receipt](manifests/pretrained_reuse/open-aoe-source-task-screen-20261208.json).
+
 **2026-12-08 R2 Ego-Exo4D V2 multi-output candidate:** The official V2
 documentation describes synchronized multi-view video, 7-channel audio, IMU,
 time-indexed participant narration, action descriptions, expert commentary,
