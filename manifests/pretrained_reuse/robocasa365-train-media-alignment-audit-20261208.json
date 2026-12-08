@@ -9,7 +9,7 @@
     "camera": "observation.images.robot0_agentview_left"
   },
   "source_commit": "236cfb2cc9d91bb44b0ba29bc026fd206a8da24a",
-  "code_sha256": "c0fa96ed1f34da04ceda4298520cd9d135a084be060d11b033194d60133b0734",
+  "code_sha256": "08a4fbbc37f880c9ba51c0445f2b8fddad8e98e96b441081a575667d23d22db2",
   "test_sha256": "e42806aa890faa85d7f1544c122b5790067e012873bf22bd4ace4dec43e628c1",
   "inputs": {
     "group_inventory_manifest_sha256": "cbf027a20353e8263c129fe1eb19effd10d3e2d38d5159dc297f47374f61a7b1",
@@ -28,8 +28,8 @@
     "selection_seed": 17
   },
   "measurements": {
-    "report_path_outside_repository": "C:/CodexArtifacts/pretrained-reuse-r2/robocasa365-train-media-alignment-20261208-attempt-07/report.json",
-    "report_sha256": "c312f7da857588007f722d1fbc5ea33c9de8b6e207e48fc68186279c21c09563",
+    "report_path_outside_repository": "C:/CodexArtifacts/pretrained-reuse-r2/robocasa365-train-media-alignment-20261208-attempt-08/report.json",
+    "report_sha256": "e7398d10821cbe5ac24b25c647e0092c20b6132b59325c302c7dffa9559de84f",
     "sample_all_passed": true,
     "sample_pass_count": 40,
     "sample_failure_count": 0,
@@ -56,7 +56,8 @@
     "attempt_04": "report replay before target-finiteness fields",
     "attempt_05": "report replay before byte-accounting correction",
     "attempt_06": "report replay before source code hash was finalized",
-    "attempt_07": "final SHA-verified report from the recorded code hash"
+    "attempt_07": "verified report before optional-import CI correction",
+    "attempt_08": "final SHA-verified report from the final code hash"
   },
   "remaining_data_gates": [
     "layout_id:style_id remains a proxy, not a verified explicit scene identity",

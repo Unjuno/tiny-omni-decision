@@ -12,9 +12,6 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-import av
-import numpy as np
-import pyarrow.parquet as pq
 import requests
 
 DATASET_ID = "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos"
@@ -163,6 +160,8 @@ def _download_verified(
 
 
 def _decode_video(path: Path) -> tuple[list[float], float]:
+    import av
+
     with av.open(str(path)) as container:
         streams = [stream for stream in container.streams if stream.type == "video"]
         if len(streams) != 1:
@@ -179,6 +178,9 @@ def _decode_video(path: Path) -> tuple[list[float], float]:
 
 
 def _audit_pair(example: dict[str, Any], video_path: Path) -> dict[str, Any]:
+    import numpy as np
+    import pyarrow.parquet as pq
+
     table = pq.read_table(
         example["parquet_path"],
         columns=["timestamp", "frame_index", "action", "observation.state"],

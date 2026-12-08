@@ -47,14 +47,15 @@ multi-output comparison should not be generalized to the wider task set.
 - Code: [`audit_robocasa365_train_media_alignment.py`](../../scripts/pretrained_reuse/audit_robocasa365_train_media_alignment.py)
 - Tests: [`test_audit_robocasa365_train_media_alignment.py`](../../tests/test_audit_robocasa365_train_media_alignment.py)
 - Source commit before this change: `236cfb2cc9d91bb44b0ba29bc026fd206a8da24a`.
-- Final report: `C:/CodexArtifacts/pretrained-reuse-r2/robocasa365-train-media-alignment-20261208-attempt-07/report.json`, SHA-256 `c312f7da857588007f722d1fbc5ea33c9de8b6e207e48fc68186279c21c09563`.
+- Final report: `C:/CodexArtifacts/pretrained-reuse-r2/robocasa365-train-media-alignment-20261208-attempt-08/report.json`, SHA-256 `e7398d10821cbe5ac24b25c647e0092c20b6132b59325c302c7dffa9559de84f`.
 - Final run reused SHA-verified media from attempt 03; it downloaded 0 bytes.
   Attempt 01 is preserved as a partial single-video attempt, attempt 02 as a
   40-item run stopped by an audit-code `zip(strict=True)` bug, attempt 03 as
   the complete 40-video acquisition whose report serialization hit a NumPy
-  boolean issue, and attempts 04–06 as intermediate replays. Attempt 07 is
-  the final report using the recorded code hash. No attempt was overwritten or
-  deleted.
+  boolean issue, and attempts 04–07 as intermediate replays. Attempt 08 is
+  the final report using the recorded code hash after optional ML imports
+  were moved into the media-audit functions for CI compatibility. No attempt
+  was overwritten or deleted.
 - The final report records exact source and local hashes for each sampled
   MP4/Parquet, row counts, frame counts, FPS, timestamps, and target support.
 - Ruff passed; focused CPU tests: 3 passed. No checkpoint/model was loaded,
