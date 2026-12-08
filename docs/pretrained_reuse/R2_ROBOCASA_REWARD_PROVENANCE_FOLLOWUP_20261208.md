@@ -7,8 +7,8 @@ The current local TRAIN audit did not establish the semantics of
 report from the RoboCasa repository provides stronger but narrowly scoped
 evidence: for the first 50 complete episodes in each of 18 official RoboCasa365
 v1.0 `pretrain/atomic` atomic-seen tasks (900 demonstrations total), an upstream
-issue commenter reports that all 900 released demonstrations had successful reward
-labels. State-based replay with the original checker passed 843/900; after
+issue commenter reports that all 900 released demonstrations had successful
+reward labels. State-based replay with the original checker passed 843/900; after
 synchronizing restored fixture geometry, it passed 900/900 without changing
 recorded states, actions, reward labels, or success thresholds.
 
@@ -24,7 +24,8 @@ measurements of this project's cohort.
 ## Evidence and scope
 
 - Primary source: [RoboCasa issue #209](https://github.com/robocasa/robocasa/issues/209),
-  especially the maintainer's September 15, 2026 update and later comments.
+  especially the September 15, 2026 report and later comments. The author's
+  organizational role is not asserted here.
 - The state-restore correction is proposed in [PR #225](https://github.com/robocasa/robocasa/pull/225),
   which was still open when checked on 2026-12-08. Its correction addresses
   fixture-pose / task-target synchronization during state restoration; it does
