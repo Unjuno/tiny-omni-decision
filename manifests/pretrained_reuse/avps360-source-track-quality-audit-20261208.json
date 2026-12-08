@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "audit_id": "avps360-source-track-quality-audit-20261208",
+  "status": "DATA_TASK_MISMATCH_SUPPORTED_FOR_THIS_PROBE_NOT_A_GENERAL_AUDIO_CONCLUSION",
+  "code": "scripts/audit_avps360_source_track_quality.py",
+  "input_artifacts": {
+    "examples_path": "C:/CodexArtifacts/pretrained-reuse-r2/avps360-sector-decision-corpus-v1-attempt-03/examples.jsonl",
+    "examples_sha256": "1f6d0dfc6288066d42106a933e57fd0bacef3145fce4b86b932f6531605b69b1",
+    "predictions_path": "C:/CodexArtifacts/pretrained-reuse-r2/avps360-sector-path-a-v1-attempt-03/oof-predictions.jsonl",
+    "predictions_sha256": "d432e00ceb1ae8f4393761084cabb8807f50f886ebffd4272be3fdb147f6fb56"
+  },
+  "result_artifact": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2/avps360-source-track-quality-audit-20261208-attempt-02/report.json",
+    "sha256": "543f7aa135d0d5790105c2a5dfff56b4c70708bbd863b214303b634a0133b0d9"
+  },
+  "scope": {
+    "examples": 2606,
+    "unique_windows": 1679,
+    "recordings": 49,
+    "rooms": 6,
+    "source_split": "train",
+    "sealed_audit_read": false,
+    "validation_or_test_labels_read": false,
+    "model_fitted": false,
+    "gpu_used": false
+  },
+  "target_quality_counts": {
+    "single_source_track": 2067,
+    "multiple_source_tracks": 539,
+    "single_source_track_fraction": 0.7931696085955487,
+    "one_hot_target": 2014,
+    "one_hot_target_fraction": 0.7728319263238679,
+    "examples_with_unlocalized_active_frames": 6,
+    "unlocalized_active_frames": 14
+  },
+  "multiple_track_oof_metrics": {
+    "n": 539,
+    "video_expected_target_occupancy": 0.42698687109633343,
+    "fusion_expected_target_occupancy": 0.35952615205861954,
+    "audio_shuffled_fusion_expected_target_occupancy": 0.352868065762314,
+    "fusion_minus_video_room_bootstrap": {
+      "replicates": 5000,
+      "seed": 1700,
+      "groups": 6,
+      "interval_95": [-0.0953089182993814, -0.0132965074141542]
+    },
+    "fusion_minus_audio_shuffled_room_bootstrap": {
+      "replicates": 5000,
+      "seed": 1700,
+      "groups": 6,
+      "interval_95": [-0.0262350567228616, 0.029561859037168]
+    }
+  },
+  "interpretation": "The corpus target aggregates visible masks for all same-class tracks and often has only one source track; this task construction does not require identifying one audio event. This supports a data/task mismatch hypothesis for this probe only.",
+  "limitations": [
+    "post-hoc descriptive stratification after the original OOF result",
+    "only six development rooms and correlated examples",
+    "saved OOF predictions are not blind evaluation",
+    "does not prove audio is unnecessary for other tasks"
+  ],
+  "report": "docs/pretrained_reuse/R2_AVPS360_SOURCE_TRACK_TARGET_QUALITY_AUDIT_20261208.md"
+}

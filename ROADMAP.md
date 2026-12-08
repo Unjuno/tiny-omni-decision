@@ -1,3 +1,18 @@
+**2026-12-08 R2 AVPS-360 data-target audit:** A new read-only audit joined
+hash-pinned source-TRAIN examples to saved OOF predictions and stratified by
+same-class source-track count. Of 2,606 decisions, 2,067 (79.3%) have only one
+visible source track for the queried class; the target is a distribution over
+the aggregated visible masks of all matching tracks, so it does not identify a
+particular acoustic event. In the 539 multi-track cases, video-only expected
+occupancy is 0.427 versus 0.360 for audio+video; a 5,000-replicate paired
+bootstrap over six rooms gives the fusion-minus-video interval [-0.095,
+-0.013]. Fusion versus same-weight audio-shuffled is not separated from zero
+[-0.026,+0.030]. This strengthens the data/task-construction explanation for
+the failed fusion result, but remains a post-hoc six-room development
+diagnostic, not a general modality claim. See [audit](docs/pretrained_reuse/R2_AVPS360_SOURCE_TRACK_TARGET_QUALITY_AUDIT_20261208.md),
+[reproduction script](scripts/audit_avps360_source_track_quality.py), and
+[receipt](manifests/pretrained_reuse/avps360-source-track-quality-audit-20261208.json).
+
 **2026-12-08 R2 SpeakingFaces source/data-quality screen:** SpeakingFaces is
 the closest new lead found for synchronized audio, visible video, thermal
 video, and command text. The paper declares CC BY 4.0 and describes signed
