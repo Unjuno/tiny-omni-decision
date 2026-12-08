@@ -1,0 +1,61 @@
+{
+  "source": "inesriahi/valor32k-avqa-2",
+  "source_revision": "a1eeb58e16fbe84f43a3886fd72fe61fd208b7b2",
+  "source_revision_observed": "2026-12-08",
+  "readme_path": "readme.md",
+  "readme_bytes": 9197,
+  "readme_sha256": "36ad9003cacef39cc4beb0f7b82ccbbdb021864f4dfb26fcd153613c36385a33",
+  "license_path": "LICENSE",
+  "license_bytes": 19346,
+  "license_sha256": "3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19",
+  "declared_license": "CC-BY-NC-4.0",
+  "huggingface_dataset": "inesriahi/valor32k-avqa-v2",
+  "huggingface_revision": "1b916bd15c19302f319ee6dd1206c7555bb19d76",
+  "huggingface_card_license": "other",
+  "huggingface_card_use_note": "Research use only",
+  "huggingface_card_readme_bytes": 6574,
+  "huggingface_card_readme_sha256": "8cfdcff040b06617405a6b81ce8d9234939463631f5a12b0facfece9e490d107",
+  "reported_video_count": 28863,
+  "huggingface_reported_video_count": 28861,
+  "reported_question_count": 225495,
+  "huggingface_reported_question_count": 225487,
+  "reported_question_splits": {
+    "train": 177132,
+    "validation": 22267,
+    "test": 26088
+  },
+  "reported_unique_videos_by_split": {
+    "train": 22456,
+    "validation": 2942,
+    "test": 3465
+  },
+  "annotation_process": "GPT-4o automated prompting with GPT-3.5 listed for some rows; representative-sample human validation, sample size/method UNKNOWN",
+  "reported_format_repairs": {
+    "fewer_than_four_options": 100,
+    "duplicate_options": 12,
+    "rephrasing_count_deviations": 2169,
+    "invalid_modality_values": 22,
+    "invalid_category_values": 39
+  },
+  "group_split_integrity": "UNKNOWN; summary counts inspected, row-level parent-video overlap audit not performed",
+  "underlying_media_rights": "UNKNOWN_NOT_ESTABLISHED_BY_INSPECTED_TERMS",
+  "decision": "NOT_ADMITTED_FOR_PRODUCT_FITTING",
+  "reasons": [
+    "publisher repository declares CC BY-NC 4.0 and Hugging Face card says research use only",
+    "rights in the underlying VALOR/AudioSet/YouTube source media are not established by inspected terms",
+    "automated labels are only described as human-validated on an unspecified representative subset",
+    "reported split summaries do not prove parent-video disjointness"
+  ],
+  "accessed": {
+    "official_repository_metadata": true,
+    "pinned_readme": true,
+    "pinned_license": true,
+    "huggingface_card_and_revision_metadata": true,
+    "project_page": true,
+    "dataset_payload": false,
+    "train_validation_test_rows": false,
+    "raw_audio_video": false,
+    "sealed_audit": false,
+    "model_or_gpu": false
+  }
+}

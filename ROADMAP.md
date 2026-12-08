@@ -1,3 +1,13 @@
+**2026-12-08 R2 Valor32k-AVQA source screen:** The pinned source reports
+225,495 QA rows across 28,863 videos, but its repository declares CC BY-NC 4.0,
+the Hugging Face card says research-only, and underlying VALOR/AudioSet/YouTube
+media rights are not established by inspected terms. Labels are primarily
+automatically generated, with human-review sample size unspecified; published
+counts do not prove parent-video split isolation. It is not admitted for
+product-directed fitting. No dataset rows, raw media, models, or GPU were
+accessed. See [screen](docs/pretrained_reuse/R2_VALOR32K_AVQA_SOURCE_SCREEN_20261208.md)
+and [pinned receipt](manifests/pretrained_reuse/valor32k-avqa-source-screen-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 TRAIN instruction support:** All task-name and
 task-description annotation IDs in 1,700 TRAIN episodes resolve to the 40
 pinned task lists. The corpus contains 463 distinct instruction strings;
