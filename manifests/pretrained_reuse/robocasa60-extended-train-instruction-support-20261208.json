@@ -1,0 +1,43 @@
+{
+  "audit_id": "robocasa60-extended-train-instruction-support-20261208",
+  "status": "TRAIN_ONLY_EXTENDED_TASK_INSTRUCTION_SUPPORT_NOT_MODEL_QUALITY",
+  "source": {
+    "repo_id": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC BY 4.0"
+  },
+  "scope": {
+    "tasks": 20,
+    "train_episodes": 880,
+    "train_groups_observed": 569,
+    "train_frames": 777694,
+    "episodes_with_one_description_id": 880,
+    "episodes_with_multiple_description_ids": 0,
+    "task_scoped_instruction_forms": 195,
+    "forms_in_one_episode_and_one_group": 113,
+    "forms_in_multiple_episodes_but_one_group": 1,
+    "forms_in_multiple_groups": 81,
+    "unresolved_instruction_ids": 0,
+    "validation_or_prior_labels_read": false,
+    "video_payloads_read": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false,
+    "paid_compute_used": false
+  },
+  "input_sha256": {
+    "group_result": "856cf60d707ad682357361b1d31a96aa0c7d3f725918154a99a0260840d03d90",
+    "group_rows": "80e7662876e2160251159b5a7badba53c61d274f50ac4feeb667543536d8883e",
+    "combined_60_task_split": "54b6ee45ccb4376cf88d68a4a42125b31c62b08aecaa6e739dead300e92c198e",
+    "train_parquet_source_file_listing": "e207882e6fef1d0d474c64e97fc74913ce075f8f06a039aed8fd5f8f04a60027",
+    "full_external_result_json": "f3c413a2b9db99d399c33ba59b22f399b740b586a29ed918ba1f48c0e414b18b"
+  },
+  "task_metadata_verification": {
+    "metadata_file_count": 20,
+    "revision_pinned": true,
+    "verification": "size plus Git blob SHA-1 from pinned Hub tree; content SHA-256 recorded in full external result"
+  },
+  "artifact_paths": {
+    "full_result": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa60-extended-train-instruction-audit-20261208-attempt-01/result.json"
+  },
+  "interpretation": "Text instructions are available and resolve for every inspected TRAIN episode, but many task-scoped instruction forms are singletons. This supports a narrow exploratory language-conditioned action task, not supplied-option Decision quality or product claims."
+}

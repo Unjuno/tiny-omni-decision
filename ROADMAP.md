@@ -1,3 +1,32 @@
+**2026-12-08 R2 RoboCasa 60-task extended TRAIN instruction support:** All 880
+added-task TRAIN episodes have one task-description ID, and all IDs resolve to
+pinned official text. Of 195 task-scoped instruction forms, 113 occur in one
+episode/group. The text channel exists, but compositional support remains
+limited; this is not Decision quality or product evidence. See [audit](docs/pretrained_reuse/R2_ROBOCASA60_EXTENDED_TRAIN_INSTRUCTION_SUPPORT_20261208.md),
+[receipt](manifests/pretrained_reuse/robocasa60-extended-train-instruction-support-20261208.json),
+and [auditor](scripts/pretrained_reuse/audit_robocasa60_extended_train_instructions.py).
+
+**2026-12-08 R2 RoboCasa 60-task extended TRAIN media/action alignment sample:**
+One deterministic TRAIN episode from each of the 20 added tasks was checked
+against its pinned video and Parquet. All 20 had matching frame counts and
+finite action/state values; maximum relative timestamp error was 3.052 μs.
+This is a 20-episode integrity sample, not a semantic label or model-quality
+result. See [audit](docs/pretrained_reuse/R2_ROBOCASA60_EXTENDED_TRAIN_MEDIA_ALIGNMENT_20261208.md),
+[receipt](manifests/pretrained_reuse/robocasa60-extended-train-media-alignment-20261208.json),
+and [auditor](scripts/pretrained_reuse/audit_robocasa60_extended_train_media_alignment.py).
+
+**2026-12-08 R2 RoboCasa 60-task extended TRAIN label audit:** A pinned,
+TRAIN-only audit covered 880 episodes / 569 groups across the 20 added tasks
+(777,694 frames). Action values were finite throughout; positive reward was
+present on 1.86% of frames, and `done` occurred only at each episode's final
+frame. This supports action as the dense candidate target and cautions against
+using reward/done as the sole dense auxiliary losses. It is robot-control label
+support, not Decision-model quality or evidence that a multi-head architecture
+helps. No validation/prior labels, media payloads, GPU, or fitting were used.
+See [audit](docs/pretrained_reuse/R2_ROBOCASA60_EXTENDED_TRAIN_LABEL_AUDIT_20261208.md),
+[receipt](manifests/pretrained_reuse/robocasa60-extended-train-label-audit-20261208.json),
+and [auditor](scripts/pretrained_reuse/audit_robocasa365_extended_train_targets.py).
+
 **2026-12-08 R2 Ego-Exo4D V2 multi-output candidate:** The official V2
 documentation describes synchronized multi-view video, 7-channel audio, IMU,
 time-indexed participant narration, action descriptions, expert commentary,

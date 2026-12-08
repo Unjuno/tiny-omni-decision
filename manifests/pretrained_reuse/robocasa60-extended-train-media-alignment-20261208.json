@@ -1,0 +1,45 @@
+{
+  "audit_id": "robocasa60-extended-train-media-alignment-20261208",
+  "status": "TRAIN_ONLY_EXTENDED_MEDIA_ACTION_ALIGNMENT",
+  "source": {
+    "repo_id": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC BY 4.0",
+    "camera": "observation.images.robot0_agentview_left"
+  },
+  "scope": {
+    "sample_tasks": 20,
+    "selection": "one deterministic episode per added task from fixed 60-task TRAIN groups",
+    "selection_seed": 17,
+    "sample_video_bytes": 14721508,
+    "decoded_video_bytes": 14721508,
+    "pass_count": 20,
+    "max_relative_frame_timestamp_delta_seconds": 0.000003051757815342171,
+    "parquet_rows_min": 56,
+    "parquet_rows_max": 2516,
+    "all_action_and_state_values_finite": true,
+    "episodes_with_active_base_motion": 9,
+    "episodes_with_both_control_mode_values": 9,
+    "episodes_with_both_gripper_values": 18,
+    "validation_or_prior_labels_read": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false,
+    "paid_compute_used": false
+  },
+  "input_sha256": {
+    "group_result": "856cf60d707ad682357361b1d31a96aa0c7d3f725918154a99a0260840d03d90",
+    "group_rows": "80e7662876e2160251159b5a7badba53c61d274f50ac4feeb667543536d8883e",
+    "combined_60_task_split": "54b6ee45ccb4376cf88d68a4a42125b31c62b08aecaa6e739dead300e92c198e",
+    "train_parquet_listing": "e207882e6fef1d0d474c64e97fc74913ce075f8f06a039aed8fd5f8f04a60027",
+    "preflight_plan": "7d524b2a1b20a997c10e14da5e7f5d1b38b37997eaec003c0c4104867a2000c7"
+  },
+  "artifact_sha256": {
+    "full_external_result_json": "2ad902911dc7f315a8bb3064db6bcbb5d4cd696dda6007c378d5b31d4c0c9fe2"
+  },
+  "artifact_paths": {
+    "external_attempt": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa60-extended-train-media-alignment-20261208-attempt-01",
+    "full_result": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa60-extended-train-media-alignment-20261208-attempt-01/result.json",
+    "preflight_plan": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa60-extended-train-media-alignment-20261208-attempt-01/preflight.json"
+  },
+  "interpretation": "Sampled TRAIN videos are frame/time aligned to their Parquet action/state targets. This does not establish semantic label correctness, task success, corpus-wide integrity, or Decision-model quality."
+}

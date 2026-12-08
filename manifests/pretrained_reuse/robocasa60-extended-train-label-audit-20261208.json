@@ -1,0 +1,47 @@
+{
+  "audit_id": "robocasa60-extended-train-label-audit-20261208",
+  "status": "TRAIN_ONLY_EXTENDED_ACTION_OUTCOME_SUPPORT_NOT_MODEL_QUALITY",
+  "source": {
+    "repo_id": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license": "CC BY 4.0"
+  },
+  "scope": {
+    "added_tasks": 20,
+    "train_episodes": 880,
+    "train_groups_observed": 569,
+    "frames": 777694,
+    "parquet_files": 880,
+    "parquet_bytes": 119701211,
+    "validation_payloads_or_labels_read": false,
+    "prior_or_reserved_episode_labels_read": false,
+    "video_or_image_payloads_read": false,
+    "model_fit_or_evaluation": false,
+    "gpu_used": false,
+    "paid_compute_used": false
+  },
+  "targets": {
+    "action_value_count": 9332328,
+    "finite_action_values": 9332328,
+    "base_motion_active_frames": 342606,
+    "reward_positive_frames": 14454,
+    "reward_positive_frame_fraction": 0.018586,
+    "done_true_frames": 880,
+    "episodes_done_only_at_final_frame": 880,
+    "tasks_with_gripper_transitions": 19,
+    "episodes_with_both_gripper_signs": 797
+  },
+  "input_sha256": {
+    "added_task_group_result": "856cf60d707ad682357361b1d31a96aa0c7d3f725918154a99a0260840d03d90",
+    "added_task_group_rows": "80e7662876e2160251159b5a7badba53c61d274f50ac4feeb667543536d8883e",
+    "combined_60_task_split": "54b6ee45ccb4376cf88d68a4a42125b31c62b08aecaa6e739dead300e92c198e",
+    "pinned_source_file_listing": "e207882e6fef1d0d474c64e97fc74913ce075f8f06a039aed8fd5f8f04a60027",
+    "full_local_result_json": "3be5b64e1eae558027bf26467cfcad28621cff6a9aa2b9de9397ccbf36beb396"
+  },
+  "artifacts": {
+    "full_result_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-extended-train-target-audit-20261208-attempt-01/run/result.json",
+    "full_source_listing_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-extended-train-target-audit-20261208-attempt-01/source-files.json",
+    "training_parquets_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-extended-train-target-audit-20261208-attempt-01/run/train-parquet"
+  },
+  "interpretation": "Dense action target support was observed; sparse reward and terminal-only done are not established as useful auxiliary losses. This audit does not establish Decision-model quality or multi-head benefit."
+}
