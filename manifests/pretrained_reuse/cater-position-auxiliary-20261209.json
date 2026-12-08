@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "cater-position-auxiliary-20261209",
+  "status": "COMPLETED_VALIDATION_NLL_GAIN_MODEST_ACCURACY_UNCERTAIN_STRONG_OVERFIT",
+  "source": {
+    "repository": "google-deepmind/multi_object_datasets",
+    "revision": "a32c3bcbb4c75cb7243894d45fb6f226cd906f65",
+    "inventory_sha256": "c896696ea24b9a679814b96b36df757789e1794cc4a268aede4d0ad09544673c",
+    "shard_count": 100,
+    "compressed_bytes_streamed": 8823864571,
+    "reference_crc32c_verified_shards": 100,
+    "exact_source_generation_size_md5_sha256_and_record_match": true,
+    "records": 39364,
+    "unique_exact_video_hashes": 39364,
+    "train_examples": 31752,
+    "validation_examples": 7612,
+    "train_validation_exact_video_overlap": 0,
+    "train_id_order_sha256": "ed586519274c48ab7bf8f3224ea356bc73720798143bf06c727163c20b797ce1",
+    "validation_id_order_sha256": "b6457aa7bb0b6c787b701340b180a368d40a1b499a9943660c63661df4a8cdae",
+    "visible_position_slots": {"train": 234866, "validation": 56270},
+    "visible_nonfinite_position_slots": 0,
+    "frame24_count_labels_match_frozen_feature_cache": true,
+    "raw_media_persisted": false,
+    "official_test_payload_accessed": false,
+    "sealed_audit_loaded": false
+  },
+  "task": {
+    "decision": "predict visible foreground object count at frame 24 from frozen DINOv2 features for frames 17-23",
+    "options": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "decision_loss": "cross_entropy weight 1.0",
+    "auxiliary": "masked visible-object XYZ prediction at frame 24",
+    "auxiliary_loss": "visible-slot mean train-normalized SmoothL1 weight 1.0",
+    "foreground_mask_channel_to_position_row": "channel m maps to row m-1 for channels 1-10",
+    "unsupported_or_rare_options": {"train_support": {"0": 0, "1": 0, "2": 0, "3": 1}, "validation_support": {"0": 0, "1": 0, "2": 0, "3": 0}},
+    "validation_is_selection_exposed": true
+  },
+  "encoder": {
+    "model": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "parameters": 22056576,
+    "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "frozen": true
+  },
+  "experiment": {
+    "seed": 17,
+    "initialization": "fresh; Decision/LSTM initialization matches seed-17 count-only initialization; no warm start or optimizer resume",
+    "max_epochs": 1000,
+    "epochs_completed": 1000,
+    "updates_per_epoch": 63,
+    "run_updates": 63000,
+    "examples_consumed_run": 31752000,
+    "selected_epoch": 128,
+    "selected_checkpoint_examples_consumed": 4064256,
+    "selected_checkpoint_updates": 8064,
+    "selection_metric": "validation Decision NLL",
+    "min_delta": 0.00001,
+    "trainable_parameters": 268457,
+    "inference_parameters_including_frozen_encoder": 22325033,
+    "optimizer": {"name": "AdamW", "learning_rate": 0.001, "weight_decay": 0.0001, "batch_size": 512},
+    "device": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "fit_seconds": 355.3622742999578,
+    "wall_seconds": 358.5330023000133,
+    "peak_cuda_allocated_bytes": 136858624,
+    "paid_compute": false
+  },
+  "comparison": {
+    "baseline": {"accuracy": 0.6787966368891224, "macro_recall_present_classes": 0.6474114741597857, "nll": 0.7548465132713318, "brier": 0.43755945563316345, "ece15": 0.04137927047121356},
+    "candidate_best": {"accuracy": 0.6851024697845507, "macro_recall_present_classes": 0.6556365149361747, "nll": 0.7460709810256958, "brier": 0.4321275055408478, "ece15": 0.03849686723333626},
+    "candidate_final": {"accuracy": 0.6283499737256962, "macro_recall_present_classes": 0.6045033718858447, "nll": 1.83860445022583, "brier": 0.6277039647102356, "ece15": 0.2696456041537456},
+    "paired_video_bootstrap": {
+      "replicates": 10000,
+      "seed": 17001,
+      "accuracy_difference_candidate_minus_baseline": {"point": 0.006305832895428298, "ci95_percentile": [-0.00013137151865472152, 0.012743037309511318]},
+      "nll_difference_candidate_minus_baseline": {"point": -0.008775591850280762, "ci95_percentile": [-0.014664267003536225, -0.0029193341732025213]}
+    },
+    "validation_generalization_claim": false,
+    "architecture_adopted": false
+  },
+  "artifacts": {
+    "target_cache_path": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-count-dinov2-position-targets-20261209-attempt-04",
+    "target_cache_metadata_sha256": "6e64329f60ee36af707f2ad772c3d80820690575845f11265df064a9b180211c",
+    "target_extractor_source_sha256": "fc17e0195bad422ed030c84e4ae17de747679816995dd66dcd0a6a1e853bac0e",
+    "failed_attempt_03_receipt_sha256": "ec4fce35254b78b03607b413784d15e1548248083bbfcd5376b506510a031e21",
+    "run_path": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-count-position-aux-dinov2-small-20261209-attempt-01",
+    "training_results_sha256": "c9bb22209586ff14646edf3a4f3a23dbef88233eb6c0139c5db76d91ff9af203",
+    "effective_config_sha256": "b1ed99a5d85eb8f57e36447df0c9af51111a70ebe63273b64d5221754d11cba2",
+    "best_checkpoint_sha256": "723d6762813682828304a47388676d25152cd821fdb26fc3712ea48507b59ca8",
+    "final_checkpoint_sha256": "1b4221a9c55cdd716fb784bdb3535b67ce55a9a23f4278e5918493c3fb9dbf29",
+    "training_history_sha256": "bda54c54e11fc9652bfb7196284a58783acc3fa8b3e10b309417f487f4f0c8a4",
+    "validation_predictions_sha256": "6e3a3e68ffd87f4de5825328b59aaf7548010158e16dd2ad9ddd7def7a8f8090"
+  },
+  "report": "docs/pretrained_reuse/R2_CATER_POSITION_AUXILIARY_RESULTS_20261209.md"
+}

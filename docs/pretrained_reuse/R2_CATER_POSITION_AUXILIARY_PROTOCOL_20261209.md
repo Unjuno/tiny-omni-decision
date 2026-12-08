@@ -16,12 +16,18 @@ Before fitting, extract only position targets from the same pinned TRAIN
 revision used by the existing frozen DINOv2-S cache. Keep the existing feature
 cache read-only. Use the same exact-video-hash split policy and require:
 
-1. Every pinned TRAIN shard passes GCS generation/size/MD5, zlib, and TFRecord
-   CRC checks.
+1. Every pinned TRAIN shard is reopened at its immutable GCS generation and
+   passes size/MD5/SHA and zlib checks. Per-record CRC32C was already verified
+   for all 100 exact compressed shards by the frozen-feature extraction; the
+   target-only reread must match those recorded generation/size/MD5/SHA values
+   exactly before inheriting that CRC evidence. If any prior CRC result or hash
+   match is missing, stop and recheck CRC32C directly.
 2. Every visible target at frame 24 has finite XYZ after aligning mask channel
    `m` to object-position row `m-1`; absent objects are masked out, never
    treated as coordinates at zero.
-3. Train and validation sample-ID order hashes match the feature cache exactly.
+3. Train and validation sample-ID row order matches the feature cache exactly,
+   independent of host-specific CRLF/LF line endings. On success, preserve the
+   reference ID-file bytes so both caches have identical file hashes.
 4. Frame-24 count labels recomputed from masks match the existing count cache
    row-for-row.
 5. Train/validation video identities are disjoint; raw media is not retained;
@@ -68,3 +74,13 @@ auxiliary-task signal requires improvement in the primary Decision metrics
 without a material calibration regression, and uncertainty must be stated.
 The current task is synthetic video object counting and does not close any
 audio, text, image, synchronized multimodal, product, or 95% quality gate.
+
+## Execution status
+
+The fixed seed-17 experiment completed 1,000 epochs. The selected epoch-128
+checkpoint improved validation NLL modestly over the same-data count-only
+baseline, but paired accuracy uncertainty included zero and the final
+checkpoint overfit severely. See
+[`R2_CATER_POSITION_AUXILIARY_RESULTS_20261209.md`](R2_CATER_POSITION_AUXILIARY_RESULTS_20261209.md)
+and the corresponding machine-readable manifest. This is insufficient to
+adopt the auxiliary head or claim branch specialization.

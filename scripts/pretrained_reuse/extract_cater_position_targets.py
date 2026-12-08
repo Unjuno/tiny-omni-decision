@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import concurrent.futures
 import hashlib
 import json
 import urllib.parse
@@ -51,6 +52,15 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _ordered_ids_match(ids: list[str], reference_bytes: bytes) -> bool:
+    """Compare ID order independently of the host platform's newline encoding."""
+    try:
+        reference_ids = [line.decode("ascii") for line in reference_bytes.splitlines()]
+    except UnicodeDecodeError:
+        return False
+    return ids == reference_ids
+
+
 def _coordinate_stats(values: np.ndarray, visible: np.ndarray) -> dict[str, list[float]]:
     selected = values[visible].astype(np.float64)
     if selected.size == 0 or not np.isfinite(selected).all():
@@ -66,13 +76,29 @@ def _coordinate_stats(values: np.ndarray, visible: np.ndarray) -> dict[str, list
     }
 
 
+def verify_shard_matches_crc_verified_reference(
+    current: dict[str, Any], prior: dict[str, Any]
+) -> None:
+    if prior.get("tfrecord_crc32c_verified") is not True:
+        raise ValueError("reference shard lacks a successful TFRecord CRC32C check")
+    for field in (
+        "generation",
+        "compressed_bytes",
+        "compressed_md5_base64",
+        "compressed_sha256",
+        "records",
+    ):
+        if current[field] != prior[field]:
+            raise ValueError(f"{field} differs from the prior CRC-verified shard")
+
+
 def extract_shard(
     item: dict[str, str],
     *,
     shard_index: int,
     all_video_ids: set[str],
     split_rows: dict[str, dict[str, list[Any]]],
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, dict[str, list[Any]]], list[str]]:
     size = int(item["size"])
     if size > MAX_SHARD_BYTES:
         raise ValueError("pinned shard exceeds bounded access limit")
@@ -131,13 +157,13 @@ def extract_shard(
             response_md5.update(chunk)
             response_sha.update(chunk)
             buffer.extend(decoder.decompress(chunk))
-            records, consumed = _parse_tfrecord_buffer(buffer, verify_crc=True)
+            records, consumed = _parse_tfrecord_buffer(buffer, verify_crc=False)
             for record in records:
                 consume(record)
             if consumed:
                 del buffer[:consumed]
     buffer.extend(decoder.flush())
-    records, consumed = _parse_tfrecord_buffer(buffer, final=True, verify_crc=True)
+    records, consumed = _parse_tfrecord_buffer(buffer, final=True, verify_crc=False)
     for record in records:
         consume(record)
     if buffer[consumed:]:
@@ -150,7 +176,7 @@ def extract_shard(
     for split in split_counts:
         for key in shard_rows[split]:
             split_rows[split][key].extend(shard_rows[split][key])
-    return {
+    result = {
         "shard_index": shard_index,
         "generation": item["generation"],
         "compressed_bytes": response_bytes,
@@ -160,11 +186,12 @@ def extract_shard(
         "split_counts": split_counts,
         "visible_position_targets": visible_slots,
         "visible_nonfinite_position_targets": visible_nonfinite,
-        "tfrecord_crc32c_verified": True,
+        "tfrecord_crc32c_rechecked": False,
         "ordered_video_ids_sha256": hashlib.sha256(
             "\n".join(ids_in_order).encode("ascii")
         ).hexdigest(),
     }
+    return result, split_rows, ids_in_order
 
 
 def main() -> None:
@@ -172,6 +199,8 @@ def main() -> None:
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--reference-cache-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--attempt-id", required=True)
+    parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--shard-indexes", nargs="+", type=int, default=list(range(100)))
     args = parser.parse_args()
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
@@ -184,28 +213,70 @@ def main() -> None:
     inventory = json.loads(inventory_bytes)
     if inventory["source_revision"] != SOURCE_REVISION:
         parser.error("inventory source revision differs from pinned source")
+    inventory_sha256 = hashlib.sha256(inventory_bytes).hexdigest()
+    if inventory_sha256 != reference_metadata["source_inventory_sha256"]:
+        parser.error("feature cache was not extracted from this exact shard inventory")
+    reference_shards = {shard["shard_index"]: shard for shard in reference_metadata["shards"]}
+    if set(reference_shards) != set(range(100)) or not all(
+        shard.get("tfrecord_crc32c_verified") is True
+        for shard in reference_shards.values()
+    ):
+        parser.error("reference feature cache lacks full TRAIN TFRecord CRC verification")
     shard_indexes = sorted(set(args.shard_indexes))
     if len(shard_indexes) != len(args.shard_indexes):
         parser.error("duplicate TRAIN shard indexes are not allowed")
     if shard_indexes != list(range(100)):
         parser.error("full target cache requires all 100 pinned TRAIN shards")
+    if args.workers < 1 or args.workers > 8:
+        parser.error("workers must be between 1 and 8")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     split_rows = {
         split: {"positions": [], "visibility": [], "labels": [], "ids": []}
         for split in ("train", "validation")
     }
+    completed: dict[
+        int, tuple[dict[str, Any], dict[str, dict[str, list[Any]]], list[str]]
+    ] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
+        futures = {
+            executor.submit(
+                extract_shard,
+                inventory["train_shards"][index],
+                shard_index=index,
+                all_video_ids=set(),
+                split_rows={
+                    split: {
+                        "positions": [],
+                        "visibility": [],
+                        "labels": [],
+                        "ids": [],
+                    }
+                    for split in ("train", "validation")
+                },
+            ): index
+            for index in shard_indexes
+        }
+        for future in concurrent.futures.as_completed(futures):
+            index = futures[future]
+            completed[index] = future.result()
+            print(f"Extracted position targets from pinned TRAIN shard {index}", flush=True)
+
     all_video_ids: set[str] = set()
     shard_results = []
     for index in shard_indexes:
-        shard_results.append(
-            extract_shard(
-                inventory["train_shards"][index],
-                shard_index=index,
-                all_video_ids=all_video_ids,
-                split_rows=split_rows,
-            )
-        )
-        print(f"Extracted position targets from pinned TRAIN shard {index}", flush=True)
+        shard_result, shard_rows, shard_video_ids = completed[index]
+        if len(set(shard_video_ids)) != len(shard_video_ids):
+            raise ValueError(f"duplicate exact video hash within shard {index}")
+        if all_video_ids.intersection(shard_video_ids):
+            raise ValueError("duplicate exact video hash across pinned TRAIN shards")
+        prior = reference_shards[index]
+        verify_shard_matches_crc_verified_reference(shard_result, prior)
+        shard_result["matches_prior_crc_verified_shard_bytes"] = True
+        all_video_ids.update(shard_video_ids)
+        shard_results.append(shard_result)
+        for split in ("train", "validation"):
+            for key in split_rows[split]:
+                split_rows[split][key].extend(shard_rows[split][key])
 
     result_splits = {}
     for split, rows in split_rows.items():
@@ -218,8 +289,11 @@ def main() -> None:
         reference_labels = np.load(
             args.reference_cache_dir / f"{split}-labels.npy", allow_pickle=False
         )
-        if ids_bytes != reference_ids:
+        if not _ordered_ids_match(rows["ids"], reference_ids):
             raise ValueError(f"{split} target sample ID order differs from feature cache")
+        # Preserve the existing cache's exact ID-file bytes and hash (including
+        # its Windows CRLF convention) once the semantic row order matches.
+        ids_bytes = reference_ids
         if not np.array_equal(labels, reference_labels):
             raise ValueError(f"{split} frame-24 count labels differ from feature cache")
         if len(rows["ids"]) != expected["examples"]:
@@ -257,7 +331,7 @@ def main() -> None:
         raise ValueError("train/validation exact video hash overlap")
     metadata = {
         "schema_version": 1,
-        "id": "cater-count-frame24-position-targets-20261209-attempt-01",
+        "id": args.attempt_id,
         "status": "PASS_TARGET_CACHE_ALIGNED_TO_FROZEN_FEATURE_IDS",
         "created_utc": datetime.now(UTC).isoformat(),
         "source_revision": SOURCE_REVISION,
@@ -266,6 +340,12 @@ def main() -> None:
         "source_unique_video_hashes": len(all_video_ids),
         "source_compressed_bytes": sum(shard["compressed_bytes"] for shard in shard_results),
         "shards": shard_results,
+        "workers": args.workers,
+        "tfrecord_crc32c_policy": (
+            "not recomputed during this target-only reread; each exact compressed "
+            "byte stream is pinned by generation/size/MD5/SHA and must match the "
+            "same reference extraction shard that passed TFRecord CRC32C"
+        ),
         "split": reference_metadata["split"],
         "target": {
             "frame": TARGET_FRAME,

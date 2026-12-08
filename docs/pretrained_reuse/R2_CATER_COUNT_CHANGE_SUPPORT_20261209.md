@@ -70,3 +70,15 @@ not test multimodal fusion or closed-loop feedback.
 - The receipt's `id` field says `attempt-01` despite being written to the `attempt-02` directory; preserve that raw file and identify this run by its path and hash. No result values were altered.
 - GPU, fit, validation, official TEST and sealed audit: not used.
 - This three-shard screen cannot substitute for an all-training split support audit or an untouched final evaluation.
+
+## Follow-up: position auxiliary experiment
+
+The full-TRAIN position target extraction and fixed seed-17 shared-LSTM
+experiment were subsequently completed. The position cache passed exact
+reference-shard hash, ID-order, frame-24 count-label, finite-coordinate, and
+train/validation video-disjointness gates. The selected multitask checkpoint
+improved development-validation NLL modestly, while accuracy uncertainty
+included zero and the final checkpoint overfit severely. This does not admit
+the head as an improvement; see
+[`R2_CATER_POSITION_AUXILIARY_RESULTS_20261209.md`](R2_CATER_POSITION_AUXILIARY_RESULTS_20261209.md)
+for the fixed comparison, data support, curves, and limitations.

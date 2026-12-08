@@ -1,3 +1,18 @@
+**2026-12-09 R2 CATER Decision-plus-position experiment:** The fixed seed-17
+1,000-epoch shared-LSTM experiment completed on the same 31,752 train and 7,612
+development-validation videos as the count-only baseline. A train-only,
+mask-aligned XYZ target cache passed immutable-shard, exact-ID-order, label,
+finite-coordinate, and cross-split identity gates. The selected candidate
+improved validation NLL by 0.0088; accuracy rose 0.63 points, but its paired
+95% video-bootstrap interval included zero. The final checkpoint overfit
+severely (NLL 1.84 / ECE 0.270); do not adopt the extra head or treat the
+small selected-checkpoint gain as established. Unsupported options 0–3 and
+synthetic-only source coverage remain data bottlenecks. Prioritize broader,
+well-supported tasks and independent group splits before more branches,
+capacity, or temporal architecture changes. See the [protocol](docs/pretrained_reuse/R2_CATER_POSITION_AUXILIARY_PROTOCOL_20261209.md),
+[results](docs/pretrained_reuse/R2_CATER_POSITION_AUXILIARY_RESULTS_20261209.md),
+and [manifest](manifests/pretrained_reuse/cater-position-auxiliary-20261209.json).
+
 **2026-12-09 R2 CATER motion-label support gate:** A generation-pinned audit
 of 1,197 TRAIN clips across shards 0, 50, and 99 found the derived binary
 eight-frame motion label is strongly window-position biased: positive rates
