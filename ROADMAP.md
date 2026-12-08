@@ -159,6 +159,17 @@ task utility, time coverage, rights, and scene identity are not yet verified;
 no new fitting is admitted. See the [group inventory](docs/pretrained_reuse/R2_ROBOCASA365_PRETRAIN_GROUP_INVENTORY_20261208.md)
 and [receipt](manifests/pretrained_reuse/robocasa365-pretrain-group-inventory-20261208.json).
 
+**2026-12-08 R2 RoboCasa365 PRETRAIN group extension:** A further fixed
+seed-17 sample of task ranks 41–60 added 2,070 episode-identity records, but
+only 154 new global layout/style group IDs after cross-cohort reconciliation.
+The extension preserves the original 40-task assignments and creates a
+leakage-safe 60-task split with 928 TRAIN / 233 validation groups; per-task
+validation support remains 5–18 groups. This is metadata-only and does not
+admit fitting. Adding task names alone yields little independent scene coverage;
+prioritize a source/task with more independent groups and verified decision
+targets. See the [extension report](docs/pretrained_reuse/R2_ROBOCASA365_PRETRAIN_GROUP_EXTENSION_20261208.md)
+and [receipt](manifests/pretrained_reuse/robocasa365-pretrain-group-extension-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 expanded PRETRAIN task-tree inventory:** At the
 pinned NVIDIA PhysicalAI dataset revision `522e4ffa3bb9d9729f79b241c65fc9e589f2659c`,
 metadata-only Hub directory listings expose 235 composite and 65 atomic

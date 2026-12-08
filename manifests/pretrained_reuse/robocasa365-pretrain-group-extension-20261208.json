@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "robocasa365-pretrain-group-extension-20261208",
+  "status": "METADATA_GROUP_COVERAGE_ONLY_NOT_ADMITTED_FOR_FIT",
+  "source_commit_before_change": "79b020b223b2c46a177b269cfae5a4ce8e3dc38d",
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Robotics-Manipulation-Kitchen-Demos",
+    "revision": "522e4ffa3bb9d9729f79b241c65fc9e589f2659c",
+    "license_scope": "CC BY 4.0 as stated by the pinned publisher; attribution retained",
+    "partition": "PRETRAIN only",
+    "target_paths_used": false
+  },
+  "selection": {
+    "seed": 17,
+    "task_count": 20,
+    "task_offset_zero_based": 40,
+    "task_selection_rule": "SHA256(seed:partition:task_name) after fixed used-task exclusions; ranks 41-60; selection frozen before group metadata fetch",
+    "selection_sha256": "f1c3e5270bd419d772c1336685e51cf05480898774885c55b7b3eb6dab73d4ca"
+  },
+  "scope": {
+    "episode_identity_records": 2070,
+    "candidate_layout_style_group_memberships": 1384,
+    "groups_unseen_in_14_prior_archives": 721,
+    "groups_overlapping_existing_40_task_candidate_split": 567,
+    "new_global_group_ids": 154,
+    "labels_or_parquet_read": false,
+    "video_image_sensor_media_read": false,
+    "model_or_checkpoint_loaded": false,
+    "training_or_evaluation": false,
+    "gpu_used": false,
+    "paid_compute_used": false,
+    "sealed_audit_read": false
+  },
+  "combined_group_split": {
+    "task_count": 60,
+    "fresh_group_ids": 1161,
+    "train_group_ids": 928,
+    "validation_group_ids": 233,
+    "existing_assignments_preserved": true,
+    "new_group_ids_assigned_to_train": 123,
+    "new_group_ids_assigned_to_validation": 31,
+    "per_task_validation_group_min": 5,
+    "per_task_validation_group_max": 18,
+    "train_validation_group_overlap": 0,
+    "validation_fraction": 0.2,
+    "identity_key": "layout_id:style_id proxy; explicit physical scene key unavailable"
+  },
+  "inputs": {
+    "existing_40_task_split_sha256": "c858c096f324e97acf5096a4b374eb87010a9ff0d8148de06943208560d7844a",
+    "existing_group_rows_sha256": [
+      "50616d73a9f5fb5f5051a6ae21b55692d1c915e0b83b2a392009cb04de4d6b24",
+      "6289bb6b38258948ecfbb33030e262bb7ae23ae2daaef99b5d69b7271469dad3"
+    ],
+    "added_audit_result_sha256": "856cf60d707ad682357361b1d31a96aa0c7d3f725918154a99a0260840d03d90",
+    "added_selection_sha256": "f1c3e5270bd419d772c1336685e51cf05480898774885c55b7b3eb6dab73d4ca",
+    "added_group_rows_sha256": "80e7662876e2160251159b5a7badba53c61d274f50ac4feeb667543536d8883e"
+  },
+  "artifacts": {
+    "attempt_directory": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-03",
+    "combined_split_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-03/global-split-60-v2.json",
+    "combined_split_sha256": "54b6ee45ccb4376cf88d68a4a42125b31c62b08aecaa6e739dead300e92c198e",
+    "added_audit_result_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/robocasa365-pretrain-group-inventory-20261208-attempt-03/result.json"
+  },
+  "implementation": {
+    "group_extension_script": "scripts/pretrained_reuse/extend_robocasa365_pretrain_group_split.py",
+    "group_extension_script_sha256": "c054c1977ce58ead809b59615d6459feeda853da13a78270d11525ad2d5a6f66",
+    "tests": "tests/test_extend_robocasa365_pretrain_group_split.py",
+    "test_command": "uv run pytest tests/test_extend_robocasa365_pretrain_group_split.py tests/test_audit_robocasa365_pretrain_groups.py -q",
+    "focused_cpu_tests": "11 passed across group extension and pinned PRETRAIN inventory tests",
+    "ruff_command": "uv run ruff check scripts/pretrained_reuse/extend_robocasa365_pretrain_group_split.py tests/test_extend_robocasa365_pretrain_group_split.py"
+  },
+  "decision": {
+    "data_admitted_for_fit": false,
+    "reason": "Only 154 new global group IDs were gained; per-task validation remains 5-18 groups, labels in the added 20 tasks were not audited, and layout/style is only a scene proxy.",
+    "next_gate": "Select a task-aligned source with more independently verifiable validation groups and audit its target labels before extending Path A training."
+  }
+}
