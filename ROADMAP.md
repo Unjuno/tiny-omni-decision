@@ -1,3 +1,13 @@
+**2026-12-08 R2 RoboCasa365 TRAIN instruction support:** All task-name and
+task-description annotation IDs in 1,700 TRAIN episodes resolve to the 40
+pinned task lists. The corpus contains 463 distinct instruction strings;
+321 occur in only one episode/group, and 18 tasks have multiple observed
+object-specific prompts. This supports a text-conditioned video/state action
+pilot but flags weak instruction-combination coverage. Validation text/targets
+remain unopened; no model/GPU was used. Do not treat this as text or Omni
+quality evidence. See [audit](docs/pretrained_reuse/R2_ROBOCASA_TRAIN_INSTRUCTION_SUPPORT_20261208.md)
+and [receipt](manifests/pretrained_reuse/robocasa365-train-instruction-support-20261208.json).
+
 **2026-12-08 R2 RoboCasa365 video media integrity:** Metadata-only checks
 found all 6,393 pinned video files for the fixed 40-task TRAIN/validation
 split, with zero exact media-hash overlap across splits. A deterministic
