@@ -61,9 +61,12 @@
   },
   "remaining_data_gates": [
     "layout_id:style_id remains a proxy, not a verified explicit scene identity",
-    "cross-split media identity has not been checked for the full cohort",
     "validation support is only 5-15 groups per task",
     "40 examples are an integrity sample, not a full-corpus label-quality audit"
   ],
+  "reused_prior_evidence": {
+    "report": "docs/pretrained_reuse/R2_ROBOCASA_VIDEO_MEDIA_INTEGRITY_AUDIT_20261208.md",
+    "finding": "The full selected cohort has 6393 expected MP4s and zero exact TRAIN/validation video-hash overlap; do not repeat this check."
+  },
   "report": "docs/pretrained_reuse/R2_ROBOCASA365_TRAIN_MEDIA_ALIGNMENT_AUDIT_20261208.md"
 }

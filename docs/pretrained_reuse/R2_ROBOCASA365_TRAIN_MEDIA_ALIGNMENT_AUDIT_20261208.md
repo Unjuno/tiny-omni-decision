@@ -67,9 +67,11 @@ The sample supports proceeding with broader TRAIN media preparation if a
 cohort is frozen. It does **not** close the data-admission gate: `layout_id`
 and `style_id` are still only a group proxy, no explicit scene key has been
 verified, and the 202 global validation groups provide only 5–15 groups per
-task. Those limits are too weak for task-specific model selection claims.
-Before fitting the proposed shared-latent/multiple-head candidate, verify
-cross-split media identity for the complete frozen cohort and define whether
-the pooled 40-task result is only exploratory or whether a narrower cohort
-with adequate task-specific support is available. Do not use the existing
-five-task exposed validation split again.
+task. Those limits are too weak for task-specific model-selection claims.
+The separate [full-cohort video metadata audit](R2_ROBOCASA_VIDEO_MEDIA_INTEGRITY_AUDIT_20261208.md)
+already verified 6,393 expected MP4 paths and zero exact TRAIN/validation
+video-hash overlap; that check should be reused, not repeated. Before fitting
+the proposed shared-latent/multiple-head candidate, define whether a pooled
+40-task result is only exploratory or whether a narrower cohort with adequate
+task-specific support is available. Do not use the existing five-task exposed
+validation split again.

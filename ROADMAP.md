@@ -6,7 +6,9 @@ frames matched their action/state rows, with maximum relative timestamp delta
 the data-integrity case for typed motion/control/gripper heads, but does not
 admit fitting: the sample is not corpus-wide, `layout:style` is not an
 explicit scene key, and validation support remains 5–15 groups per task.
-Continue the split-identity gate before a new multi-output run. See the
+The separate full-cohort audit already found zero exact TRAIN/validation
+video-hash overlaps. Resolve task-specific support and scene identity before
+a new multi-output run. See the
 [audit](docs/pretrained_reuse/R2_ROBOCASA365_TRAIN_MEDIA_ALIGNMENT_AUDIT_20261208.md),
 [manifest](manifests/pretrained_reuse/robocasa365-train-media-alignment-audit-20261208.json),
 and [reproduction code](scripts/pretrained_reuse/audit_robocasa365_train_media_alignment.py).
