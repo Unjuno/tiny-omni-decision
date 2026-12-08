@@ -427,6 +427,17 @@ without stronger aligned multi-output labels and independent source groups.
 See [diagnostic](docs/pretrained_reuse/R2_AVPS360_QUERY_SWITCH_DIAGNOSTIC_20261208.md)
 and [receipt](manifests/pretrained_reuse/avps360-query-switch-diagnostic-20261208.json).
 
+**2026-12-08 R2 AVPS-360 simultaneous-class TRAIN audit:** A guarded
+label-only scan found 887 frames / 492 five-second windows where distinct,
+visibly masked person tracks carry different simultaneous sound classes, across
+49 recordings but only six rooms. Female/male speech, male speech/laughter,
+and female speech/laughter dominate; clapping pairs are rare. This supports
+the existence of a better event-association target to investigate, but the
+six-room grouping and label semantics are insufficient for a quality fit. No
+media, model, GPU, validation/test, or sealed-audit data was used. See
+[audit](docs/pretrained_reuse/R2_AVPS360_SIMULTANEOUS_CLASS_GROUP_AUDIT_20261208.md)
+and [receipt](manifests/pretrained_reuse/avps360-simultaneous-cross-class-audit-20261208.json).
+
 **2026-12-08 R2 OV-AVEBench source/task screen:** The pinned official CVPR 2025
 paper describes 24,800 YouTube-derived clips with human-checked one-second
 audio-visual event labels; the task directly tests whether synchronized audio

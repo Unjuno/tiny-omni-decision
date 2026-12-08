@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "audit_id": "avps360-simultaneous-cross-class-audit-20261208",
+  "status": "TRAIN_LABEL_STRUCTURE_AUDITED; NOT_ADMITTED_FOR_QUALITY_FIT",
+  "source": "AVPS-360 v2.0 annotations joined to frozen STARSS23 TRAIN allowlist",
+  "scope": "49 exact source-TRAIN recordings only",
+  "inputs": {
+    "avps360_annotation_sha256": "d2e983115998e8258fe9697387f641bdb97beaec99853fd4babf942ea282c8d9",
+    "starss23_train_allowlist_sha256": "571c2b537a809b2f92c9289fd932c20e0169ca1c0e38f4dc0f4c6ad6ef2ac978"
+  },
+  "audit_script": "scripts/audit_avps360_simultaneous_class_groups.py",
+  "audit_script_sha256": "6abe4ad4c4abda33d3332408b1d9f22fe70a526e5935d419d6660acecdd6f260",
+  "focused_tests": "tests/test_audit_avps360_simultaneous_class_groups.py",
+  "observations": {
+    "recordings": 49,
+    "independent_room_groups": 6,
+    "nontrain_annotation_objects_raw_scanned": 217,
+    "nontrain_annotation_objects_decoded": 0,
+    "visible_cross_class_frames": 887,
+    "five_second_windows": 492,
+    "pair_counts": [
+      {"classes": ["female_speech", "male_speech"], "frames": 587, "windows": 356, "recordings": 33, "rooms": 4},
+      {"classes": ["female_speech", "clapping"], "frames": 5, "windows": 3, "recordings": 2, "rooms": 2},
+      {"classes": ["female_speech", "laughter"], "frames": 112, "windows": 81, "recordings": 20, "rooms": 4},
+      {"classes": ["female_speech", "footsteps"], "frames": 37, "windows": 20, "recordings": 11, "rooms": 3},
+      {"classes": ["male_speech", "clapping"], "frames": 3, "windows": 2, "recordings": 1, "rooms": 1},
+      {"classes": ["male_speech", "laughter"], "frames": 159, "windows": 100, "recordings": 29, "rooms": 6},
+      {"classes": ["male_speech", "footsteps"], "frames": 31, "windows": 16, "recordings": 11, "rooms": 5},
+      {"classes": ["clapping", "laughter"], "frames": 1, "windows": 1, "recordings": 1, "rooms": 1},
+      {"classes": ["laughter", "footsteps"], "frames": 5, "windows": 3, "recordings": 3, "rooms": 2}
+    ]
+  },
+  "limitations": [
+    "Six room groups are not sufficient for a product-quality generalization claim.",
+    "Cross-class co-occurrence does not prove that audio is necessary for a target.",
+    "The cohort is highly imbalanced; clapping pairs have sparse support.",
+    "This is TRAIN-only label structure, not model quality or independent validation."
+  ],
+  "media_read": false,
+  "model_loaded": false,
+  "training_run": false,
+  "sealed_audit_loaded": false,
+  "external_result_path": "D:/CodexArtifacts/pretrained-reuse-r2-local/avps360-simultaneous-cross-class-audit-20261208-attempt-02/report.json",
+  "external_result_sha256": "9724a85c9ef2db15684aae5d10aeb910d39dac4f27b33f0258d3a27ef2df707e",
+  "report": "docs/pretrained_reuse/R2_AVPS360_SIMULTANEOUS_CLASS_GROUP_AUDIT_20261208.md"
+}
