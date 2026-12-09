@@ -1,3 +1,13 @@
+**2026-12-09 R2 LibriSpeech choice-bank source connectivity:** A CPU-only
+metadata audit of the hash-pinned 352-question hard/random development cohort
+found all questions in one connected component when target and distractor
+speaker/chapter identities are included. Existing scores are unchanged, but
+their speaker bootstrap is conditional on the fixed choice banks and is not an
+independent resample of source construction. Future comparison data must be
+split by source group before distractors are generated. No inference, training,
+transcript/audio, or sealed audit was used. See [report](docs/pretrained_reuse/R2_LIBRISPEECH_CHOICE_GROUP_CONNECTIVITY_20261209.md)
+and [manifest](manifests/pretrained_reuse/librispeech-choice-group-connectivity-20261209.json).
+
 **2026-12-09 R2 CUHK-X license-v2 follow-up:** The current pinned official
 repository head (`515953dea50593cfee620ec8084c3f17a5c3df60`) now carries
 License v2.0, which explicitly replaces prior terms and reserves commercial

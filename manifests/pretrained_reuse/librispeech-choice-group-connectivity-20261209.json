@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "librispeech-other500-choice-group-connectivity-20261209",
+  "status": "complete_cpu_metadata_only_audit",
+  "source": {
+    "dataset": "OpenSLR SLR12 LibriSpeech train-other-500",
+    "license": "CC BY 4.0",
+    "evaluation_examples_sha256": "d5e8825b420658d90d00a4ec57b177d4590c6dde9fe36df3c0c7823b47c990f7",
+    "question_count": 352,
+    "prior_cohort_status": "exposed_development_diagnostic"
+  },
+  "method": {
+    "unit": "question nodes connected by shared target/distractor source speaker or chapter",
+    "source_ids_only": true,
+    "no_model_inference": true,
+    "no_transcript_or_audio_read": true,
+    "no_sealed_audit_access": true,
+    "book_identity": "not separately joined"
+  },
+  "results": {
+    "hard_distractors": {
+      "speaker": {"unique_groups": 353, "components": 1, "largest_component": 352, "max_questions_per_group": 19},
+      "chapter": {"unique_groups": 353, "components": 1, "largest_component": 352, "max_questions_per_group": 19}
+    },
+    "random_distractors": {
+      "speaker": {"unique_groups": 358, "components": 1, "largest_component": 352, "max_questions_per_group": 15},
+      "chapter": {"unique_groups": 358, "components": 1, "largest_component": 352, "max_questions_per_group": 15}
+    },
+    "both_choice_banks": {
+      "speaker": {"unique_groups": 358, "components": 1, "largest_component": 352, "max_questions_per_group": 30},
+      "chapter": {"unique_groups": 358, "components": 1, "largest_component": 352, "max_questions_per_group": 30}
+    }
+  },
+  "interpretation": {
+    "independent_question_folds_possible_after_pairing": false,
+    "existing_bootstrap_scope": "conditional on the fixed choice banks",
+    "existing_model_scores_recomputed": false,
+    "recommendation": "allocate speakers/chapters to partitions before generating candidates"
+  },
+  "artifacts": {
+    "external_result_path": "C:/CodexArtifacts/librispeech-other500-choice-group-connectivity-20261209-attempt-02/audit.json",
+    "external_result_sha256": "94acde02911cfe349499d5058b0b88419f4fc4e31bfb9b31b351b757b084d5cc",
+    "implementation_sha256": "b0ee07b4a3fa54e873b8b86b1e957e11f43dd594f95639a422a549ae3260f4cc",
+    "test_sha256": "8f15528c1025288d55bb31392636ee886d3cedb4330c48d69b5ab74cf21cd7ac"
+  },
+  "report": "docs/pretrained_reuse/R2_LIBRISPEECH_CHOICE_GROUP_CONNECTIVITY_20261209.md"
+}
