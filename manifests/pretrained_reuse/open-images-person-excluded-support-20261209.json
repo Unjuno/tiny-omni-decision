@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "open-images-person-excluded-support-20261209",
+  "status": "PERSON_NEGATIVE_SUPPORT_COLLAPSE_SCREEN_ONLY",
+  "source_commit": "deb5cd3ec7d5aefb56da974e08ebc6e392554d71",
+  "inputs_sha256": {
+    "sample": "aca63feb72037d361b9a33605bac0c2a0f779fc3725168351cdffb8c108344bd",
+    "rights": "0e6f317c32c085bdbfcbf0d38ff857149517065eb041b4a4ba8ee997471350b2",
+    "train_human_labels": "f9bec2d40b4e12d67c9f726292b5db88285713267fc3dc6496ae72839b2fd9de",
+    "class_descriptions": "2fa47fb1b87e71c90b9fbee2dc1184eb8c59601bb811ea4424b200653cedff8e"
+  },
+  "result_sha256": "57a316dc47694b9766ea66a2850d951e6e820453626023f46c7015eb0095a8fa",
+  "external_result_path": "C:/CodexArtifacts/pretrained-reuse-r2/open-images-person-excluded-support-20261209-attempt-01/result.json",
+  "scope": {
+    "pixels_accessed": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "fitting": false,
+    "privacy_or_legal_clearance": false
+  },
+  "decision": "NOT_ADMITTED_FOR_FITTING; explicit Person-negative cohort is too small",
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_open_images_person_excluded_support.py",
+    "script_sha256": "418f7068bf8645dc6b7f154b4ca6b27ffd5d610036c4c76e46ff3a12f594b3b8",
+    "tests": "tests/test_audit_open_images_person_excluded_support.py",
+    "tests_sha256": "a06856acf929812c686f48af9eca21915c928bdb5a65e4665c2b23bc8b659007",
+    "focused_tests_passed": 3,
+    "full_tests": "3376 passed, 11 skipped",
+    "ruff": "passed"
+  }
+}

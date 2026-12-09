@@ -5868,3 +5868,13 @@ the authors' README requires source-video-specific licenses, which remain
 unresolved. Keep `REVIEW_NOT_ADMITTED`; no audio/video, evaluation split,
 model, or GPU was accessed. See [audit](docs/pretrained_reuse/R2_AVSET10M_METADATA_SHARD_AUDIT_20261209.md)
 and [manifest](manifests/pretrained_reuse/avset10m-metadata-shard-audit-20261209.json).
+**2026-12-09 R2 Open Images person-excluded support check:** A CPU metadata-only
+follow-up on the pinned 809-image rights-screen subset found only 15 train and
+5 validation images with an explicit verified-negative Person label. Filtering
+to those rows leaves at most 4 train positives and 4 train negatives for any
+tested object class, and zero images with complete labels for all seven
+targets. This is not sufficient for fitting or a meaningful benchmark. The
+filter is not visual privacy or legal clearance; Open Images stays unadmitted.
+No pixels/model/GPU were used. See the
+[support report](docs/pretrained_reuse/R2_OPEN_IMAGES_PERSON_EXCLUDED_SUPPORT_20261209.md)
+and [manifest](manifests/pretrained_reuse/open-images-person-excluded-support-20261209.json).
