@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "a2d2-source-task-screen-20261209",
+  "status": "REVIEW_NOT_ADMITTED_FOR_QUALITY_FIT",
+  "source": {
+    "dataset": "Audi A2D2",
+    "official_project": "https://a2d2-dataset.github.io/",
+    "aws_registry": "https://registry.opendata.aws/aev-a2d2/",
+    "paper": "https://arxiv.org/abs/2004.06320",
+    "dataset_revision": "UNKNOWN",
+    "full_checksum_inventory_accessed": false,
+    "license": "CC BY-ND 4.0",
+    "publisher_states_commercial_use_permitted_subject_to_terms": true,
+    "derivative_model_weight_distribution_interpretation": "UNKNOWN"
+  },
+  "publisher_reported_data": {
+    "cameras": 6,
+    "lidar_units": 5,
+    "semantic_instance_labeled_images": 41277,
+    "images_with_3d_boxes": 12497,
+    "paper_segmentation_split": {
+      "images": 40030,
+      "train": 28015,
+      "validation": 4118,
+      "test": 7897,
+      "sequential_bus_decision_join_verified": false
+    },
+    "sequential_camera_lidar_bus": {
+      "frames": 392556,
+      "drive_groups": 3,
+      "cities": ["Gaimersheim", "Munich", "Ingolstadt"],
+      "publisher_labeled": false,
+      "official_grouped_train_validation_test_split_found": false
+    },
+    "bus_signals_reported": [
+      "steering angle",
+      "throttle",
+      "brake",
+      "translational/rotational speed",
+      "acceleration",
+      "GPS",
+      "pitch",
+      "roll"
+    ]
+  },
+  "admission": {
+    "quality_fit_admitted": false,
+    "product_quality_claim_supported": false,
+    "reason": "Paired sequential video/bus data are unlabelled with only three drive groups; supervised image split is not verified as joined to the bus sequences; exact release revision and ND model-weight implications remain unknown"
+  },
+  "access": {
+    "s3_listing_accessed": false,
+    "dataset_payload_accessed": false,
+    "license_accepted": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "sealed_data_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_A2D2_SOURCE_TASK_SCREEN_20261209.md"
+}

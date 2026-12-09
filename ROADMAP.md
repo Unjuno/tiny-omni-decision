@@ -17,6 +17,14 @@ over question-video/audio baselines, not that both inputs are necessary. Keep
 `REVIEW_NOT_ADMITTED`; no data, media, labels, or GPU was accessed. See the
 [pinned screen](docs/pretrained_reuse/R2_PACS_SOURCE_DATA_SCREEN_20261209.md).
 
+**2026-12-09 R2 A2D2 camera/LiDAR/bus data screen:** Audi states CC BY-ND 4.0
+permits commercial use subject to its terms. However, the 40,030-image
+segmentation train/validation/test split is non-sequential, while the
+392,556-frame camera/LiDAR/bus sequences are unlabeled and comprise only
+three city drives. These do not form a verified paired Decision train/validation
+source or independent group split. Keep `REVIEW_NOT_ADMITTED`; no data, model,
+or GPU was accessed. See the [screen](docs/pretrained_reuse/R2_A2D2_SOURCE_TASK_SCREEN_20261209.md).
+
 **2026-12-09 R2 MEVA GPS linkage follow-up:** The pinned MEVA metadata confirms
 10-second GPS logs aligned by five-minute wall-clock video slots, but only
 clip-local activity track IDs are exposed; an authoritative GPS-logger-to-person
