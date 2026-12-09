@@ -1,3 +1,15 @@
+**2026-12-09 R2 LibriSpeech materialized-choice content audit:** A new
+CPU-only audit verified all 352 paired items against the extracted official
+chapter transcripts: 1,056 unique distractors per condition, zero normalized
+duplicate choices, zero transcript mismatches, and zero target/distractor
+speaker or chapter reuse. This supports the structural integrity of the
+hard-negative CE+CTC comparison, but does not establish acoustic ambiguity or
+Whisper's pretraining exposure (UNKNOWN). The random-condition length-filter
+mismatch remains (13 items over the training limit; none for hard negatives).
+The development cohort is already exposed and is not a blind estimate. See
+[`R2_LIBRISPEECH_OTHER500_CHOICE_CONTENT_AUDIT_20261209.md`](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_CHOICE_CONTENT_AUDIT_20261209.md)
+and [manifest](manifests/pretrained_reuse/librispeech-other500-choice-content-audit-20261209.json).
+
 **2026-12-09 R2 LibriSpeech CE+CTC transfer check:** On the fixed 352-item
 train-other-500 hard-negative cohort, the preselected seed-17 shared
 cross-attention arm trained with phoneme CTC auxiliary loss scored 94.03%

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "librispeech-other500-choice-content-audit-20261209",
+  "status": "complete_cpu_only_development_data_integrity_audit",
+  "dataset": "OpenSLR SLR12 LibriSpeech train-other-500",
+  "license": "CC BY 4.0",
+  "inputs": {
+    "evaluation_examples_sha256": "d5e8825b420658d90d00a4ec57b177d4590c6dde9fe36df3c0c7823b47c990f7",
+    "source_transcript_file_count": 359,
+    "source_transcript_inventory_sha256": "2c43466a25e38dd8d6c968deabc348a4102a40a2843ef3251cc18c77b86225ec"
+  },
+  "audit": {
+    "count": 352,
+    "unique_target_speakers": 352,
+    "unique_target_chapters": 352,
+    "unique_normalized_target_transcripts": 352,
+    "hard_distractors": {
+      "rows": 1056,
+      "unique_ids": 1056,
+      "unique_normalized_transcripts": 1056,
+      "normalized_duplicate_option_rows": 0,
+      "source_transcript_mismatches": 0,
+      "same_target_speaker_or_chapter_donors": 0
+    },
+    "random_distractors": {
+      "rows": 1056,
+      "unique_ids": 1056,
+      "unique_normalized_transcripts": 1056,
+      "normalized_duplicate_option_rows": 0,
+      "source_transcript_mismatches": 0,
+      "same_target_speaker_or_chapter_donors": 0
+    },
+    "hard_random_target_position_mismatches": 0,
+    "hard_random_donor_id_overlap": 0,
+    "hard_random_donor_text_overlap": 0
+  },
+  "limitations": {
+    "acoustic_ambiguity_reviewed": false,
+    "whisper_librispeech_pretraining_exposure": "UNKNOWN",
+    "development_cohort_previously_observed": true,
+    "random_condition_over64_token_items": 13,
+    "hard_condition_over64_token_items": 0
+  },
+  "scope": {
+    "audio_loaded": false,
+    "model_loaded": false,
+    "training_performed": false,
+    "inference_performed": false,
+    "sealed_audit_loaded": false,
+    "legacy_results_modified": false
+  },
+  "artifact": {
+    "path": "C:/CodexArtifacts/librispeech-other500-audio-hardneg-20261209-attempt-01/materialized-choice-integrity-recheck-02.json",
+    "sha256": "b2879708a4d5b861f6a5e18f242ff3ac84d4cbc89fbe63b024c9e7239ec427d9"
+  }
+}
