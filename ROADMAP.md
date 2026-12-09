@@ -1,3 +1,13 @@
+**2026-12-09 R2 LibriSpeech train-other-500 data gate:** A pinned
+metadata-only hard-negative preflight produced 352 four-choice transcript
+items across independent chapters, with no repeated distractor transcript.
+This validates label construction support, not model quality. The audio mirror
+is a 30.6 GB Parquet shard without an audio-column page index; these targets
+span all 38 row groups, so bounded audio retrieval is not established. Whisper
+LibriSpeech exposure is UNKNOWN. Do not claim clean source generalization until
+media is hash-checked and the frozen model is evaluated. See
+[`R2_LIBRISPEECH_OTHER500_CHOICE_SUPPORT_20261209.md`](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_CHOICE_SUPPORT_20261209.md).
+
 **2026-12-09 R2 CATER auxiliary-target data diagnostic:** Corrected the
 artifact lookup: the pinned DINOv2 features, aligned frame-24 positions, and
 selected checkpoint exist under `C:/CodexArtifacts/pretrained-reuse-r2-local/`;

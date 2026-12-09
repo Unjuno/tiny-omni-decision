@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "librispeech-other500-choice-support-20261209",
+  "status": "METADATA_SUPPORT_PASS_AUDIO_MATERIALIZATION_PENDING",
+  "created_utc": "2026-12-09",
+  "source": {
+    "official_source": "OpenSLR SLR12 LibriSpeech train-other-500",
+    "official_url": "https://www.openslr.org/12/",
+    "official_license": "CC BY 4.0",
+    "official_archive_expected_md5": "d1a0fd59409feb2c614ce4d30c387708",
+    "metadata_mirror": "meetween/mumospee_librispeech",
+    "metadata_revision": "8bc197e7c4ec1e080d7055addc67ae715387e271",
+    "metadata_sha256": "fed5e27a884bd218834e02d4bd646a63f6fe998842203b1429676f6b18abe42a",
+    "metadata_bytes": 11147838,
+    "whisper_librispeech_pretraining_exposure": "UNKNOWN",
+    "distilhubert_librispeech_pretraining_exposure": "KNOWN_ASR_PRETRAINING"
+  },
+  "grouping": {
+    "identity_source": "CHAPTERS.TXT",
+    "chapters_sha256": "2e9db25c250a143b031ca003180acfce84b364e31fbc79250e306303e6f25306",
+    "selected_groups_sha256": "c7ceed9f7214ddd3711abe73f01f9088812f9b1d4fbaae29c699cb3999295371",
+    "selected_candidate_chapters": 359,
+    "prior_subsets_quarantined": [
+      "train-clean-100",
+      "train-clean-360",
+      "dev-clean",
+      "dev-other"
+    ],
+    "identity_keys": [
+      "reader_id",
+      "project_id",
+      "book_id",
+      "normalized_project_title"
+    ]
+  },
+  "construction": {
+    "seed": 17,
+    "task": "audio utterance transcript among four text options",
+    "target_words_min": 4,
+    "target_words_max": 25,
+    "targets_per_chapter": 1,
+    "hard_distractors_per_target": 3,
+    "distractor_constraints": {
+      "different_speaker": true,
+      "different_chapter": true,
+      "max_word_count_difference": 1,
+      "minimum_shared_vocabulary_words": 1,
+      "minimum_character_length_ratio": 0.65,
+      "ranked_by": [
+        "CMUdict phoneme similarity",
+        "vocabulary Jaccard",
+        "word-count difference",
+        "character-length ratio"
+      ]
+    },
+    "no_reused_distractor_transcripts": true,
+    "target_texts_excluded_from_distractors": true,
+    "cmudict_revision": "cmusphinx/cmudict@74790861f652b15e4ac49015a90074ad62a27690",
+    "cmudict_sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "cmudict_license_sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a"
+  },
+  "results": {
+    "source_train_rows": 148688,
+    "selected_chapter_utterance_rows": 18396,
+    "selected_audio_duration_hours_all_selected_groups": 61.474295,
+    "phonemizable_unique_transcript_records": 11618,
+    "normalized_duplicate_transcript_rows": 0,
+    "eligible_target_chapters": 353,
+    "hard_four_choice_sets": 352,
+    "independent_target_speakers": 352,
+    "independent_target_chapters": 352,
+    "target_audio_duration_seconds": 2191.16025,
+    "target_audio_duration_hours": 0.608655625,
+    "maximum_target_clip_seconds": 16.3,
+    "unique_distractor_transcripts": 1056,
+    "mean_phoneme_similarity": 0.4170996620018856,
+    "mean_vocabulary_jaccard": 0.09590141149203561
+  },
+  "media_access": {
+    "audio_downloaded": false,
+    "audio_loaded": false,
+    "sealed_audit_accessed": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "mirror_audio_file_bytes": 30577558093,
+    "mirror_audio_row_groups": 38,
+    "target_row_groups_occupied": 38,
+    "audio_bytes_column_has_offset_index": false,
+    "sum_compressed_audio_bytes_for_target_row_groups_approx": 30565000000
+  },
+  "external_artifacts": {
+    "support_summary_path": "D:/CodexArtifacts/librispeech-other500-choice-support-20261209-attempt-01/support-summary.json",
+    "support_summary_sha256": "ed3a1b930f364b6670df47f0dd1a80db5c711a09f3044ada69b0ccb5a47f50b1",
+    "query_ids_path": "D:/CodexArtifacts/librispeech-other500-choice-support-20261209-attempt-01/choice-query-ids.json",
+    "query_ids_sha256": "c54ac4e89fb69d89860b418437b031da4109a204840ba9206ab93d63ea636abd",
+    "preflight_script_path": "scripts/pretrained_reuse/preflight_librispeech_other500_choice_support.py",
+    "preflight_script_sha256": "11b5bce396d52323ee618e0b1f3288927db8d766c32a9ad411d56524e2ffb054"
+  },
+  "limitations": [
+    "This is a metadata construction preflight, not model evaluation or an admitted benchmark.",
+    "The derivative mirror's transcript equivalence to the official archive has not been independently validated.",
+    "Audio materialization through the mirror would require reading approximately 30.565 GB because all targets occupy all row groups and the audio bytes column has no page index.",
+    "Whisper training exposure to LibriSpeech is UNKNOWN; do not claim a novel-audio test.",
+    "DistilHuBERT was pretrained on LibriSpeech ASR and is unsuitable for an independent-source claim here."
+  ]
+}

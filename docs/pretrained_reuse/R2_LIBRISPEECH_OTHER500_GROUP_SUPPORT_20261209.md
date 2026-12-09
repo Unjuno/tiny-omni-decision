@@ -45,18 +45,24 @@ model was run.
 ## Important limits and next data gate
 
 The prior LibriSpeech task-adapted readout uses frozen Whisper Tiny and MiniLM
-features. The repository's pinned Whisper inventory identifies LibriSpeech ASR
-pretraining, so this source may have been represented in the foundation
-encoder's pretraining. A task-adaptation transfer result on these rows would
-not be a clean, never-seen-audio test; it must be labeled accordingly or use a
-different encoder with audited pretraining exposure.
+features. The pinned model card reports 680,000 hours of web-collected speech,
+but does not enumerate the component corpora. Whisper's LibriSpeech exposure
+is therefore UNKNOWN; do not describe this as known pretraining overlap or as a
+never-seen-audio test. The separate DistilHuBERT candidate is explicitly
+reported as LibriSpeech-ASR-pretrained and is not suitable for a novel-source
+claim on this corpus.
 
-Before acquiring any audio, verify that selected chapters have enough unique
-transcript utterances to create four-choice sets with all distractors drawn
-within the same selected group, no text repeated across groups, and balanced
-phonetic/lexical/length difficulty. Also confirm a bounded extraction can be
-performed without storing the full approximately 30 GB archive. Only after
-that gate should a fixed feature-only/audio-text transfer probe be considered.
+The follow-up metadata-only hard-choice support audit now finds 352 usable
+target chapters with one target utterance each and three globally unique,
+cross-speaker/cross-chapter transcript distractors. See
+[`R2_LIBRISPEECH_OTHER500_CHOICE_SUPPORT_20261209.md`](R2_LIBRISPEECH_OTHER500_CHOICE_SUPPORT_20261209.md).
+Audio has not been acquired or evaluated. The pinned Hugging Face derivative
+stores the 30.6 GB audio shard as one Parquet file in 38 row groups, with no
+page index for the audio byte column; all 352 selected utterances are spread
+across all 38 groups. A bounded single-clip read therefore is not currently
+established. Any next media step must preserve the official CC BY attribution
+and verify selected audio against the pinned source; do not treat the metadata
+mirror alone as proof of byte-level equivalence.
 
 ## Reproduction artifacts
 
