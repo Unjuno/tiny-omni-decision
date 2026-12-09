@@ -1,3 +1,5 @@
+**2026-12-09 R2 FLUID situated-guidance data screen:** FLUID is a strong task-shape match for a Decision model that must decide when to speak, whether intervention is necessary, what evidence supports it, and which response type applies. The current FLUID annotations are not admitted for product fitting: the project page labels the annotations CC BY-NC 4.0, explicitly excludes source audio/video, and still marks Code and Dataset links as coming soon/disabled. The annotated WTaG/HoloAssist material consists of 43 and 72 source test sessions, not a training corpus; WTaG also requires a separate signed agreement for audio-video. WTaG annotation review is unusually detailed, but the group/sample and license gates remain decisive. No media, annotations, model, or GPU were accessed. See the [screen](docs/pretrained_reuse/R2_FLUID_GUIDANCE_SOURCE_SCREEN_20261209.md) and [manifest](manifests/pretrained_reuse/fluid-guidance-source-screen-20261209.json).
+
 **2026-12-09 R2 LibriSpeech train-other-500 data gate:** A pinned
 metadata-only hard-negative preflight produced 352 four-choice transcript
 items across independent chapters, with no repeated distractor transcript.

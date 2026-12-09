@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "screen_date": "2026-12-09",
+  "candidate": "FLUID situated task guidance",
+  "status": "PROMISING_TASK_SHAPE_NOT_ADMITTED_FOR_PRODUCT_FIT_OR_EVALUATION",
+  "sources": {
+    "paper": {
+      "arxiv_id": "2611.26491v1",
+      "submitted": "2026-11-19",
+      "url": "https://arxiv.org/abs/2611.26491",
+      "paper_license": "CC-BY-4.0; paper only"
+    },
+    "project_page": {
+      "repository": "fluid-guidance/fluid-guidance.github.io",
+      "revision": "cca79416b828475c08b1f818ff8c7e87eae0c644",
+      "page_url": "https://fluid-guidance.github.io/",
+      "page_text_utf8_bytes": 43142,
+      "page_text_sha256": "b5e6eec8bffb964d23032f3722a65b2d636d65f3b1b205c10f06d45624c29f3b",
+      "code_link_enabled": false,
+      "dataset_link_enabled": false,
+      "annotation_license": "CC-BY-NC-4.0",
+      "source_media_included": false
+    },
+    "wtag": {
+      "repository": "sled-group/Watch-Talk-and-Guide",
+      "revision": "526b22ca6de8c23e91f0a9c57b84d263387dac50",
+      "code_license": "MIT",
+      "audio_video_requires_separate_signed_agreement": true,
+      "source_total_videos": 56,
+      "source_user_participants": 17,
+      "source_instructors": 3,
+      "fluid_annotated_test_sessions": 43,
+      "fluid_video_hours": 7.57,
+      "fluid_user_utterance_units": 2324,
+      "fluid_instructor_utterance_units": 1482
+    },
+    "holoassist": {
+      "source_license": "CDLA-Permissive-2.0",
+      "fluid_annotated_test_sessions": 72,
+      "fluid_video_hours": 6.29,
+      "fluid_user_utterance_units": 1358,
+      "fluid_instructor_utterance_units": 2736,
+      "audited_sessions": 8,
+      "audited_utterances": 399,
+      "audited_trigger_links": 301
+    }
+  },
+  "data_quality": {
+    "all_wtag_test_session_layers_manually_reviewed": true,
+    "wtag_evidence_start_anchor_review_change_rate": 0.681,
+    "wtag_evidence_onset_anchor_review_change_rate": 0.786,
+    "wtag_latest_useful_anchor_review_change_rate": 0.561,
+    "holoassist_annotation_release_frozen_before_audit": true,
+    "silent_unobserved_intervention_opportunities_fully_labeled": false,
+    "train_split_available_in_fluid_release": false,
+    "source_group_independence_verified_for_fluid_subset": false
+  },
+  "admission": {
+    "product_fit_admitted": false,
+    "evaluation_admitted": false,
+    "reasons": [
+      "FLUID annotations are CC BY-NC 4.0",
+      "FLUID site does not distribute source audio/video",
+      "Code and Dataset links are disabled/coming soon",
+      "annotated sessions are source test sessions, not a training split",
+      "WTaG audio-video requires a separate signed agreement",
+      "independent source-group split for the FLUID subset is not established",
+      "unobserved silent intervention opportunities are not fully labeled"
+    ]
+  },
+  "access_boundary": {
+    "paper_and_public_metadata_only": true,
+    "annotation_payload_downloaded": false,
+    "source_media_downloaded": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  },
+  "report": "docs/pretrained_reuse/R2_FLUID_GUIDANCE_SOURCE_SCREEN_20261209.md"
+}
