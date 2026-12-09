@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "id": "librispeech-other500-audio-hardneg-eval-20261209",
+  "status": "complete_frozen_development_diagnostic",
+  "source": {
+    "dataset": "OpenSLR SLR12 LibriSpeech train-other-500",
+    "license": "CC BY 4.0",
+    "archive_bytes": 30593501606,
+    "archive_acquisition_seconds": 1634.156,
+    "archive_md5": "d1a0fd59409feb2c614ce4d30c387708",
+    "archive_sha256": "ddb22f27f96ec163645d53215559df6aa36515f26e01dd70798188350adcb6d2",
+    "selected_chapters": 359,
+    "selected_transcript_rows": 18396,
+    "normalized_mirror_transcripts_equal_official": true,
+    "target_examples": 352,
+    "unique_target_speakers": 352,
+    "unique_target_chapters": 352,
+    "unique_target_audio_sha256": 352,
+    "audio_duration_hours": 0.608656,
+    "selected_groups_sha256": "c7ceed9f7214ddd3711abe73f01f9088812f9b1d4fbaae29c699cb3999295371",
+    "query_preflight_sha256": "c54ac4e89fb69d89860b418437b031da4109a204840ba9206ab93d63ea636abd",
+    "materialization_manifest_sha256": "a7a3702e6120a5d46a0bef0b723add1c8ebfc63a26aca364fb626d0a482ece15",
+    "evaluation_examples_sha256": "d5e8825b420658d90d00a4ec57b177d4590c6dde9fe36df3c0c7823b47c990f7",
+    "whisper_librispeech_pretraining_exposure": "UNKNOWN"
+  },
+  "model": {
+    "bundle_id": "path-a-audio-multiquery-runtime-v0",
+    "parameter_count": 55494785,
+    "bundle_manifest_sha256": "574640d88d6ddbbdb2d12f2466a248ce13c8d9eb3ac542d099b2f08981b690f4",
+    "readout_sha256": "4efa7939a686ad97b38f9eec0b8171e6e62d125ba4eb373e5d83e33ac4df42c7",
+    "training_or_calibration_performed": false,
+    "sealed_audit_loaded": false
+  },
+  "evaluation": {
+    "source_commit": "d12ff924b7f386a306906a856d739f19ffed2340",
+    "executed_runner_sha256": "3459becd57cb1cde5dc1ef7c3450a88e41e55fc5369daa2a459cb63c93c691c6",
+    "device": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "started_utc": "2026-12-09T04:56:51.605609+00:00",
+    "finished_utc": "2026-12-09T04:57:14.850833+00:00",
+    "audio_encoder_calls": 352,
+    "peak_cuda_memory_bytes": 251823104,
+    "evaluation_cost_usd": 0,
+    "random_distractors": {
+      "count": 352,
+      "accuracy": 0.20738636363636365,
+      "nll": 2.941868449182414,
+      "brier": 1.143972447676046,
+      "ece_15_bins": 0.4706327464770187
+    },
+    "hard_distractors": {
+      "count": 352,
+      "accuracy": 0.21875,
+      "nll": 2.7610778061057553,
+      "brier": 1.1287572405354949,
+      "ece_15_bins": 0.49551329380747944
+    },
+    "paired_bootstrap": {
+      "unit": "speaker",
+      "seed": 17,
+      "replicates": 10000,
+      "difference_direction": "hard minus random",
+      "accuracy_mean_difference": 0.011544034090908943,
+      "accuracy_95_percentile_ci": [-0.03409090909090909, 0.05681818181818182],
+      "nll_mean_difference": -0.18191387957356786,
+      "nll_95_percentile_ci": [-0.379380733499989, 0.02271118550587259],
+      "brier_mean_difference": -0.015477826966322465,
+      "brier_95_percentile_ci": [-0.07207215011670787, 0.04199663612004545],
+      "ece_mean_difference": 0.024907562164953795,
+      "ece_95_percentile_ci": [-0.025008573789488175, 0.07523175540634164]
+    },
+    "paired_outcomes": {
+      "both_correct": 41,
+      "random_only_correct": 32,
+      "hard_only_correct": 36,
+      "both_wrong": 243,
+      "same_predicted_index": 121
+    },
+    "runtime_truncation": {
+      "limit_tokens": 64,
+      "maximum_candidate_tokens_before_truncation": 73,
+      "unique_candidate_texts_over_limit": 13,
+      "random_examples_with_truncated_candidate": 13,
+      "hard_examples_with_truncated_candidate": 0,
+      "all_examples_retained": true
+    },
+    "report_sha256": "f11b17dc98d1a6d727e2cf633ac154f5627f2ce97c58dc0c766d8df92f76d640",
+    "random_predictions_sha256": "acbbdc3fab2397b02b708d19a8848d9f7743b9195397fbb0f57fe1965e67422e",
+    "hard_predictions_sha256": "1b5c1e0e6426857fe71f17194de9e59a82f964832fdce667af1d7180dd4d32b6"
+  },
+  "legacy_reference": {
+    "dataset": "LibriSpeech SLR12 dev-clean",
+    "report_sha256": "087988dcfc2373a8cb38f339dd26e8badd2d7e69bf76ea13ac91edcc9f56c791",
+    "count_per_condition": 1938,
+    "random_accuracy": 0.26522187822497423,
+    "random_nll": 2.6084631682851747,
+    "random_brier": 1.088012793804373,
+    "random_ece_15_bins": 0.44865848702235367,
+    "hard_accuracy": 0.26367389060887514,
+    "hard_nll": 2.5360679800130304,
+    "hard_brier": 1.0840705107355597,
+    "hard_ece_15_bins": 0.44251137627413645,
+    "transformers_version": "5.19.0",
+    "direct_comparison_claimed": false
+  },
+  "artifact_paths": {
+    "dataset": "C:/CodexArtifacts/librispeech-other500-audio-hardneg-20261209-attempt-01",
+    "evaluation": "C:/CodexArtifacts/librispeech-other500-audio-hardneg-eval-20261209-attempt-01",
+    "full_archive_retained": "C:/CodexArtifacts/librispeech-train-other-500-official-20261209-attempt-01/train-other-500.tar.gz"
+  }
+}

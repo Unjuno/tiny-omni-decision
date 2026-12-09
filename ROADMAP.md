@@ -5899,3 +5899,14 @@ frozen Whisper Tiny encoder was pretrained on LibriSpeech, so this cannot be a
 never-seen-audio test. No transcripts/audio were read or downloaded and no
 model/GPU was used. See [report](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_GROUP_SUPPORT_20261209.md)
 and [receipt](manifests/pretrained_reuse/librispeech-other500-group-support-20261209.json).
+
+**2026-12-09 R2 LibriSpeech train-other-500 paired hard-negative follow-up:**
+The official CC BY 4.0 archive was hash-verified and only 352 source-group-
+disjoint target clips were materialized. The unchanged 55.5M Path A checkpoint
+scored 20.7% on random and 21.9% on hard four-choice transcript selections;
+all paired-bootstrap intervals include zero, and 13 random distractors are
+truncated by the runtime token cap (none in the hard condition). Treat this as
+an uncertain, below-chance OOD diagnostic, not a broad speech-quality result.
+Whisper's LibriSpeech exposure remains UNKNOWN, and no sealed audit was loaded.
+See [evaluation report](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_HARD_NEGATIVES_20261209.md)
+and [machine receipt](manifests/pretrained_reuse/librispeech-other500-audio-hard-negative-eval-20261209.json).
