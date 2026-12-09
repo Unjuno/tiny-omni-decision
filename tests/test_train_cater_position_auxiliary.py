@@ -4,7 +4,11 @@ import json
 from pathlib import Path
 
 import pytest
-import torch
+
+try:
+    import torch
+except ImportError:
+    pytest.skip("requires the optional ML dependency", allow_module_level=True)
 
 from scripts.pretrained_reuse.extract_cater_position_targets import (
     _ordered_ids_match,
