@@ -8,10 +8,14 @@ from pathlib import Path
 
 import pytest
 
-from scripts.pretrained_reuse.evaluate_librispeech_other500_audio_hard_negatives import (
-    _load_examples,
-    _metric_summary,
-    _sha256,
+from tiny_omni_decision.frozen_audio_evaluation import (
+    four_choice_metric_summary as _metric_summary,
+)
+from tiny_omni_decision.frozen_audio_evaluation import (
+    load_librispeech_other500_examples,
+)
+from tiny_omni_decision.frozen_audio_evaluation import (
+    sha256_file as _sha256,
 )
 
 
@@ -46,7 +50,7 @@ def _write_fixture(root: Path) -> None:
 def test_load_examples_requires_hashed_paired_four_choice_inputs(tmp_path: Path) -> None:
     _write_fixture(tmp_path)
 
-    manifest, examples = _load_examples(tmp_path)
+    manifest, examples = load_librispeech_other500_examples(tmp_path)
 
     assert manifest["scope"]["model_loaded"] is False
     assert len(examples) == 352
@@ -67,13 +71,13 @@ def test_load_examples_rejects_mutated_hash_or_target_position(tmp_path: Path) -
     )
 
     with pytest.raises(ValueError, match="hash mismatch"):
-        _load_examples(tmp_path)
+        load_librispeech_other500_examples(tmp_path)
 
     manifest = json.loads((tmp_path / "materialization-manifest.json").read_text())
     manifest["evaluation_examples"]["sha256"] = _sha256(examples_path)
     (tmp_path / "materialization-manifest.json").write_text(json.dumps(manifest))
     with pytest.raises(ValueError, match="target position"):
-        _load_examples(tmp_path)
+        load_librispeech_other500_examples(tmp_path)
 
 
 def test_four_choice_metric_summary_uses_saved_probabilities() -> None:
