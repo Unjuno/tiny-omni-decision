@@ -1,3 +1,12 @@
+**2026-12-09 R2 ANCHOR audio-visual source screen:** The pinned annotation
+release has 2,319 video records and 8,272 QA entries, but is CC BY-NC-ND,
+defers video rights to upstream sources, and declares no grouped train/validation
+split. Paper ablations show video dominates accuracy and audio is complementary,
+not proof that both are required for a product Decision. Keep
+`REVIEW_NOT_ADMITTED`; no annotation payload, media, model, or GPU was accessed.
+See [screen](docs/pretrained_reuse/R2_ANCHOR_SOURCE_TASK_SCREEN_20261209.md)
+and [manifest](manifests/pretrained_reuse/anchor-source-task-screen-20261209.json).
+
 **2026-12-09 R2 EgoEMS multi-output source screen:** The official project
 reports synchronized video/audio/IMU and several possible output tasks across
 233 simulated scenarios and 62 participants. The hosted dataset license is

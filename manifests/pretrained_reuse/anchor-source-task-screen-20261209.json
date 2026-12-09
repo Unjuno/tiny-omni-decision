@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "anchor-source-task-screen-20261209",
+  "status": "review_not_admitted",
+  "source": {
+    "dataset": "AnchorBenchmark/ANCHORDataset",
+    "revision": "09dd505db4d620bca4b5e1a404330dd0ebf6094c",
+    "paper": "arXiv:2610.22964",
+    "annotation_license": "CC BY-NC-ND 4.0",
+    "media_rights": "Upstream rights/access remain separate and unresolved"
+  },
+  "reported": {
+    "video_records": 2319,
+    "qa_entries": 8272,
+    "unknown_source_records": 10,
+    "human_refined_test_videos": 224,
+    "human_refined_test_qa": 975,
+    "audio_removal_accuracy_drop_percentage_points": [4.2, 5.6],
+    "video_removal_accuracy_drop_percentage_points": [38.4, 41.8]
+  },
+  "gates": {
+    "product_compatible_annotation_license": false,
+    "upstream_media_rights_confirmed": false,
+    "grouped_train_validation_split_declared": false,
+    "supplied_option_decision_contract_confirmed": false,
+    "both_input_necessity_for_predeclared_task_confirmed": false,
+    "published_test_unobserved": false
+  },
+  "scope": {
+    "hub_revision_pinned": true,
+    "tree_and_readme_metadata_inspected": true,
+    "annotation_payload_downloaded": false,
+    "video_metadata_payload_downloaded": false,
+    "media_downloaded": false,
+    "account_or_access_agreement_used": false,
+    "model_or_gpu_used": false,
+    "training_or_evaluation_performed": false
+  },
+  "disposition": "Do not use for product-directed fitting or blind evaluation."
+}
