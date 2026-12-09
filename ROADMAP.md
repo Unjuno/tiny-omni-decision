@@ -1,3 +1,18 @@
+**2026-12-09 R2 CATER auxiliary-target data diagnostic:** Corrected the
+artifact lookup: the pinned DINOv2 features, aligned frame-24 positions, and
+selected checkpoint exist under `C:/CodexArtifacts/pretrained-reuse-r2-local/`;
+the earlier D:-only lookup did not find them. A CPU-only TRAIN diagnostic on
+31,752 unique videos found the matched position head's visible-XYZ MAE was
+1.1334, compared with 1.2497 after swapping predictions between videos with
+the exact same object visibility mask, and 1.2211 for a leave-one-video-out
+slot mean. This is input-dependent fit evidence only: the checkpoint trained
+on these same videos, so it does not establish generalization or real-world
+task quality. The count task still has no train support for options 0–2 and
+only one example for option 3. No weights were trained or changed and no
+validation/sealed-audit data was loaded. See the
+[diagnostic](docs/pretrained_reuse/R2_CATER_POSITION_INPUT_DEPENDENCE_20261209.md)
+and [manifest](manifests/pretrained_reuse/cater-position-input-dependence-20261209.json).
+
 **2026-12-09 R2 AV-SyncBench source/data screen:** AV-SyncBench is a
 promising narrow audio-video synchronization *evaluation* lead: the paper
 reports 3,269 clips, 38,390 controlled perturbation pairs, and review of each

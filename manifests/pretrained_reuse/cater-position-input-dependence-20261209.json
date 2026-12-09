@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "cater-position-input-dependence-20261209",
+  "status": "COMPLETED_TRAIN_ONLY_INPUT_DEPENDENCE_DIAGNOSTIC",
+  "source": {
+    "repository": "google-deepmind/multi_object_datasets",
+    "revision": "a32c3bcbb4c75cb7243894d45fb6f226cd906f65",
+    "license_scope": "Apache-2.0 inferred from pinned source README and original CATER README; payload-specific stamp unavailable",
+    "feature_metadata_sha256": "0557350b773cf62d24a224cfc485e0cdea0318075410c718adc7af4d66351ffa",
+    "position_target_metadata_sha256": "6e64329f60ee36af707f2ad772c3d80820690575845f11265df064a9b180211c",
+    "feature_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "selected_checkpoint_sha256": "723d6762813682828304a47388676d25152cd821fdb26fc3712ea48507b59ca8"
+  },
+  "scope": {
+    "split": "existing TRAIN cache only",
+    "train_videos": 31752,
+    "unique_train_video_ids": 31752,
+    "count_support": {
+      "3": 1,
+      "4": 486,
+      "5": 5247,
+      "6": 5319,
+      "7": 5363,
+      "8": 5396,
+      "9": 5339,
+      "10": 4601
+    },
+    "official_validation_arrays_loaded": false,
+    "sealed_audit_loaded": false,
+    "training_performed": false,
+    "device": "cpu"
+  },
+  "method": {
+    "input_features": "DINOv2 CLS indices 0-6 only, frames 17-23; target frame 24 excluded from input",
+    "matched_condition": "selected existing position-auxiliary checkpoint predicts the same video's visible frame-24 XYZ",
+    "donor_condition": "derange predictions within exact frame-24 visibility-mask groups",
+    "donor_examples": 31720,
+    "excluded_singleton_examples": 32,
+    "slot_baseline": "leave-one-video-out per-slot TRAIN mean",
+    "bootstrap_unit": "video identity",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seeds": [17018, 17019],
+    "interpretation": "TRAIN-only input-dependence diagnostic; same examples were used to fit the checkpoint"
+  },
+  "results": {
+    "matched_video_macro_xyz_mae": 1.1333664691951808,
+    "same_visibility_donor_video_macro_xyz_mae": 1.2496592679416847,
+    "leave_one_video_out_slot_mean_video_macro_xyz_mae": 1.2210854601211951,
+    "donor_minus_matched": {
+      "point": 0.11629279874650407,
+      "ci95_percentile": [0.11468658115263806, 0.11788976027283814]
+    },
+    "slot_mean_minus_matched": {
+      "point": 0.08771899092601448,
+      "ci95_percentile": [0.0866346130964653, 0.08883041831911068]
+    }
+  },
+  "artifacts": {
+    "script": "scripts/pretrained_reuse/audit_cater_position_input_dependence.py",
+    "script_sha256": "05a300ecb40dc3cc5ca47d7a5cbcf0cf046db72bb081060f52cd001b38de35d9",
+    "external_output": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-position-input-dependence-20261209-attempt-02",
+    "result_sha256": "31edab16ef1f4ba4f173b9465f506269b75dfdc170e10e8fd14f66db10121a07",
+    "predictions_sha256": "e5cabb0e0a163a00003691cfe08105ca502810c31146393a4c343ac9535cdc1c"
+  },
+  "report": "docs/pretrained_reuse/R2_CATER_POSITION_INPUT_DEPENDENCE_20261209.md"
+}
