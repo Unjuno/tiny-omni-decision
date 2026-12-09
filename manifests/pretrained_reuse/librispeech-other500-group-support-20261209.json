@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "librispeech-other500-group-support-20261209",
+  "status": "METADATA_CANDIDATE_ONLY_TASK_SUPPORT_AND_PRETRAIN_EXPOSURE_OPEN",
+  "source_revision": "OpenSLR SLR12 LibriSpeech",
+  "source_url": "https://www.openslr.org/12/",
+  "license": "CC BY 4.0 as stated by OpenSLR and local LICENSE.TXT; source license does not resolve every model-pretraining exposure question",
+  "pinned_inputs": {
+    "chapters_sha256": "2e9db25c250a143b031ca003180acfce84b364e31fbc79250e306303e6f25306",
+    "license_sha256": "908b0b565ae9bf61b7b41447cb0b83564f320375723bcc884ec30e5537a0d5dc"
+  },
+  "method": {
+    "seed": 17,
+    "candidate_subset": "train-other-500",
+    "quarantined_subsets": ["dev-clean", "dev-other", "train-clean-100", "train-clean-360"],
+    "identity_keys": ["reader_id", "project_id", "book_id", "normalized_project_title"],
+    "selected_chapter_order_sha256": "d1be6afc9b3b6eaa9f111ca48b898d89c8cc4b0581550aa2e5c30d4ccb0df199"
+  },
+  "counts": {
+    "quarantined_chapters": 2870,
+    "target_chapters": 2784,
+    "target_chapters_disjoint_on_all_keys": 962,
+    "greedy_selected_independent_groups": 359,
+    "unique_candidate_readers": 480,
+    "unique_candidate_projects": 434,
+    "unique_candidate_books": 424,
+    "unique_candidate_normalized_titles": 434
+  },
+  "external_artifacts": {
+    "aggregate_path": "D:/CodexArtifacts/librispeech-other500-group-support-20261209-attempt-02/group-support.json",
+    "aggregate_sha256": "5d9f3f590bb6f02b0d3ae81a76d9955b3c4b5914bfa31a949eaed85af35bd2f4",
+    "selected_rows_path": "D:/CodexArtifacts/librispeech-other500-group-support-20261209-attempt-02/selected-candidate-rows.json",
+    "selected_rows_sha256": "c7ceed9f7214ddd3711abe73f01f9088812f9b1d4fbaae29c699cb3999295371"
+  },
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_librispeech_other500_group_support.py",
+    "script_sha256": "c6c09f53a9ef8ce6aaa3a85a4cbd16c58fc26847852b46bb3c7f1ed0a923146d",
+    "tests": "tests/test_audit_librispeech_other500_group_support.py",
+    "tests_sha256": "c7af4b60afdcf1ed8212654b4a80d2e66f00e7c569e89da480972ce665873e41",
+    "focused_tests_passed": 3
+  },
+  "scope": {
+    "audio_read": false,
+    "transcripts_read": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "download_performed": false,
+    "sealed_audit_accessed": false
+  },
+  "open_gates": [
+    "utterance count and within-chapter choice construction",
+    "distractor quality and cross-group transcript overlap",
+    "foundation encoder exposure to LibriSpeech",
+    "bounded extraction without full archive storage",
+    "task quality and calibration"
+  ]
+}

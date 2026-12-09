@@ -5878,3 +5878,14 @@ filter is not visual privacy or legal clearance; Open Images stays unadmitted.
 No pixels/model/GPU were used. See the
 [support report](docs/pretrained_reuse/R2_OPEN_IMAGES_PERSON_EXCLUDED_SUPPORT_20261209.md)
 and [manifest](manifests/pretrained_reuse/open-images-person-excluded-support-20261209.json).
+
+**2026-12-09 R2 LibriSpeech train-other-500 group-support preflight:** Using
+only hash-pinned `CHAPTERS.TXT`/`LICENSE.TXT`, a seed-17 greedy selection found
+359 candidate chapters after excluding reader, project, Gutenberg-book and
+normalized-title overlap with train-clean-100/360 and previously exposed
+dev-clean/dev-other. This clears the provisional 200-group metadata screen,
+not the task-admission gate: utterance/distractor support is unknown, and the
+frozen Whisper Tiny encoder was pretrained on LibriSpeech, so this cannot be a
+never-seen-audio test. No transcripts/audio were read or downloaded and no
+model/GPU was used. See [report](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_GROUP_SUPPORT_20261209.md)
+and [receipt](manifests/pretrained_reuse/librispeech-other500-group-support-20261209.json).
