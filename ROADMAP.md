@@ -1,11 +1,25 @@
+**2026-12-09 R2 LibriSpeech CE+CTC transfer check:** On the fixed 352-item
+train-other-500 hard-negative cohort, the preselected seed-17 shared
+cross-attention arm trained with phoneme CTC auxiliary loss scored 94.03%
+accuracy / 0.1915 NLL; its matched CE-only arm scored 90.34% / 0.3387. The
+speaker-paired bootstrap favored CE+CTC on accuracy, NLL, and Brier. Train and
+evaluation speakers, media hashes, sample IDs, and normalized candidate text
+were disjoint. This is a narrow development transfer result, not a blind audit
+or a general multimodal claim; Whisper's LibriSpeech pretraining exposure is
+UNKNOWN, and 13 overlength random-condition examples differ from the training
+filter. Treat it as evidence that task-matched data and auxiliary supervision
+can help this one task. See the [report](docs/pretrained_reuse/R2_LIBRISPEECH_MULTI_LOSS_TRANSFER_20261209.md)
+and [manifest](manifests/pretrained_reuse/librispeech-other500-multitask-auxiliary-loss-eval-20261209.json).
+
 **2026-12-09 R2 LibriSpeech train-other-500 data gate:** A pinned
 metadata-only hard-negative preflight produced 352 four-choice transcript
 items across independent chapters, with no repeated distractor transcript.
 This validates label construction support, not model quality. The audio mirror
 is a 30.6 GB Parquet shard without an audio-column page index; these targets
 span all 38 row groups, so bounded audio retrieval is not established. Whisper
-LibriSpeech exposure is UNKNOWN. Do not claim clean source generalization until
-media is hash-checked and the frozen model is evaluated. See
+LibriSpeech exposure is UNKNOWN. A later follow-up hash-checked the selected
+media and evaluated two preselected heads on this development cohort; it does
+not turn the cohort into a blind audit. See
 [`R2_LIBRISPEECH_OTHER500_CHOICE_SUPPORT_20261209.md`](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_CHOICE_SUPPORT_20261209.md).
 
 **2026-12-09 R2 CATER auxiliary-target data diagnostic:** Corrected the

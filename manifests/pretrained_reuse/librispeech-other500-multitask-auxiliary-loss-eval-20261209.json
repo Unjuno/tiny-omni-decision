@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "id": "librispeech-other500-multitask-auxiliary-loss-eval-20261209",
+  "status": "complete_frozen_checkpoint_development_diagnostic",
+  "objective": "Compare matched seed-17 CE-only and CE+phoneme-CTC shared audio/text heads on the same fixed 352-item paired transcript-choice cohort.",
+  "scope": {
+    "training_performed": false,
+    "calibration_performed": false,
+    "checkpoint_selection_performed": false,
+    "sealed_audit_loaded": false,
+    "all_examples_retained": true,
+    "products_promoted": false
+  },
+  "training_source": {
+    "dataset": "OpenSLR SLR12 LibriSpeech train-clean-360",
+    "license": "CC BY 4.0",
+    "dataset_manifest_sha256": "98c24bb38a9c60f0a16642d28101a2cd91b6dc9f804c0da86330e8f4faf9f59e",
+    "train_jsonl_sha256": "e6b60a9e690d04b6764d5a370cd1aeb26cb4abf5943b806e59b676f8875c8ace",
+    "validation_jsonl_sha256": "e68bad11b70ec3f0f07ac982abfa3f4bf817730e4af076b4d77d373b8a7505f5",
+    "effective_config_sha256": "f123995f2df744f995a417d4b9d4f005f5b6fba5cc3f1e86e17fac857c1107c1",
+    "run_report_sha256": "f17771b8f036707454bae96ed9a9779e4a5d9d4dc55e8f2d762e5b539f911b75",
+    "source_commit": "66092569554b3b045e2e3afd0446e5e4e2c33cd7",
+    "seed": 17,
+    "steps_per_arm": {
+      "pooled_ce": 2048,
+      "shared_crossattn_ce": 2048,
+      "shared_crossattn_ctc": 2048
+    },
+    "train_examples_unique_consumed": 15063,
+    "train_occurrences": 65500,
+    "repeats": 50437,
+    "max_repeats": 5,
+    "ctc_weight": 0.003316425532102585,
+    "arms": {
+      "shared_crossattn_ce": {
+        "selected_step": 2048,
+        "selected_validation_hard": {
+          "count": 3899,
+          "accuracy": 0.9661451654270325,
+          "nll": 0.09005865777636164,
+          "brier": 0.049215907995259545,
+          "ece_15_bins": 0.013603412695835718
+        },
+        "best_checkpoint_sha256": "7b64588ecdf40d10329feab99ef24cccf0ace3d211e177e4c633ba30b3b7bd01"
+      },
+      "shared_crossattn_ctc": {
+        "selected_step": 1536,
+        "selected_validation_hard": {
+          "count": 3899,
+          "accuracy": 0.9828161066940241,
+          "nll": 0.04777824003177893,
+          "brier": 0.026036974625470482,
+          "ece_15_bins": 0.0068715432074213986
+        },
+        "best_checkpoint_sha256": "ab7cf8ffd534c73ac5149d43669968fe27539cadcc88d0270575868bd2e54541"
+      }
+    }
+  },
+  "evaluation_source": {
+    "dataset": "OpenSLR SLR12 LibriSpeech train-other-500",
+    "license": "CC BY 4.0",
+    "materialization_manifest_sha256": "a7a3702e6120a5d46a0bef0b723add1c8ebfc63a26aca364fb626d0a482ece15",
+    "evaluation_examples_sha256": "d5e8825b420658d90d00a4ec57b177d4590c6dde9fe36df3c0c7823b47c990f7",
+    "ordered_sample_id_sha256": "bba13b34f0e061c38c135dc7f3f97d2ee4ca39bae7c6d45a23e88ec3fea1437e",
+    "ordered_audio_sha256": "367ff58703ddcac090f2e50a2dd4198ca6dcaa3fe8c58f05657255d658ed882b",
+    "count": 352,
+    "unique_speakers": 352,
+    "unique_chapters": 352,
+    "actual_audio_hash_matches": 352,
+    "train_validation_test_overlap": {
+      "speaker_ids": 0,
+      "sample_ids": 0,
+      "media_sha256": 0,
+      "normalized_option_transcripts": 0
+    },
+    "whisper_librispeech_pretraining_exposure": "UNKNOWN",
+    "prior_baseline_evaluation_on_this_cohort": true,
+    "blind_or_sealed": false
+  },
+  "model": {
+    "audio_model": "openai/whisper-tiny@169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+    "audio_weights_sha256": "7ebd0e69e78190ffe1438491fa05cc1f5c1aa3a4c4db3bc1723adbb551ea2395",
+    "text_model": "sentence-transformers/paraphrase-MiniLM-L3-v2@4ca70771034acceecb2e72475f72050fcdde4ddc",
+    "text_weights_sha256": "cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433",
+    "bundle_manifest_sha256": "574640d88d6ddbbdb2d12f2466a248ce13c8d9eb3ac542d099b2f08981b690f4",
+    "trainable_head_parameters": 220205,
+    "total_parameters": 55370669,
+    "checkpoints": {
+      "ce": {
+        "sha256": "7b64588ecdf40d10329feab99ef24cccf0ace3d211e177e4c633ba30b3b7bd01"
+      },
+      "multitask": {
+        "sha256": "ab7cf8ffd534c73ac5149d43669968fe27539cadcc88d0270575868bd2e54541"
+      }
+    }
+  },
+  "results": {
+    "random_distractors": {
+      "ce": {
+        "count": 352,
+        "accuracy": 0.9289772727272727,
+        "nll": 0.2470982548344427,
+        "brier": 0.1019768915183799,
+        "ece_15_bins": 0.04424193061210889
+      },
+      "multitask": {
+        "count": 352,
+        "accuracy": 0.9545454545454546,
+        "nll": 0.15635337759988305,
+        "brier": 0.06910267533884604,
+        "ece_15_bins": 0.027237934145060403
+      }
+    },
+    "hard_distractors": {
+      "ce": {
+        "count": 352,
+        "accuracy": 0.9034090909090909,
+        "nll": 0.3386928424060925,
+        "brier": 0.15425601349711954,
+        "ece_15_bins": 0.05526958304372702
+      },
+      "multitask": {
+        "count": 352,
+        "accuracy": 0.9403409090909091,
+        "nll": 0.19152363053186655,
+        "brier": 0.09208141674833646,
+        "ece_15_bins": 0.033247184939682504
+      }
+    }
+  },
+  "paired_speaker_bootstrap_hard": {
+    "unit": "speaker",
+    "groups": 352,
+    "replicates": 10000,
+    "seed": 17,
+    "comparisons": {
+      "multitask_minus_ce": {
+        "accuracy": {
+          "mean_difference": 0.03696590909090909,
+          "percentile_95_ci": [
+            0.011363636363636354,
+            0.06534090909090906
+          ]
+        },
+        "nll": {
+          "mean_difference": -0.14737769919826296,
+          "percentile_95_ci": [
+            -0.24585329150603438,
+            -0.05467922329987816
+          ]
+        },
+        "brier": {
+          "mean_difference": -0.06216117680585878,
+          "percentile_95_ci": [
+            -0.10122721341958485,
+            -0.024325586323494797
+          ]
+        }
+      }
+    }
+  },
+  "path_a_baseline_reference": {
+    "report_sha256": "833258cbc584cbe5f2583c7cc9a5a6f115deb9a46b232e81b3eb7c7489fc081b",
+    "random": {
+      "count": 352,
+      "accuracy": 0.20738636363636365,
+      "nll": 2.941868449182414,
+      "brier": 1.143972447676046,
+      "ece_15_bins": 0.4706327464770187,
+      "ece_bin_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        33,
+        42,
+        46,
+        43,
+        41,
+        36,
+        28,
+        37,
+        33
+      ],
+      "query_count": 352
+    },
+    "hard": {
+      "count": 352,
+      "accuracy": 0.21875,
+      "nll": 2.7610778061057553,
+      "brier": 1.1287572405354949,
+      "ece_15_bins": 0.49551329380747944,
+      "ece_bin_counts": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        9,
+        28,
+        31,
+        28,
+        44,
+        37,
+        44,
+        32,
+        44,
+        51
+      ],
+      "query_count": 352
+    },
+    "interpretation": "Different task-trained head; contextual data/task-fit reference, not a matched architecture comparison."
+  },
+  "preprocessing_caveat": {
+    "training_filter": "drop examples with any option >64 tokens",
+    "evaluation": "all items retained and tokenized without truncation",
+    "random_over64_examples": 13,
+    "hard_over64_examples": 0,
+    "max_tokens": 73
+  },
+  "evaluation_runtime": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "peak_cuda_memory_bytes": 259868672,
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.6.2",
+    "pyav": "18.1.0",
+    "numpy": "2.4.6",
+    "feature_extraction_seconds": 9.928958400036208,
+    "cloud_cost_usd": 0
+  },
+  "artifacts": {
+    "successful_output_directory": "C:\\CodexArtifacts\\librispeech-other500-multitask-heads-eval-20261209-attempt-02",
+    "report_sha256": "3f5705a45723a9afbbac4a7d96975adc2557668ede172d67aff2beb74438780f",
+    "prediction_files": {
+      "ce-hard_distractors-predictions.jsonl": {
+        "sha256": "e9e644fc75d0d5c9d5d219b3eca8b565c4c15a0200fd7bab8f3a72950b6d46bc",
+        "bytes": 99116
+      },
+      "ce-random_distractors-predictions.jsonl": {
+        "sha256": "3943e85aa571649aac852d767e9618bb06c63541b22333b446eed11510fbfd02",
+        "bytes": 98783
+      },
+      "multitask-hard_distractors-predictions.jsonl": {
+        "sha256": "a646d73dfbbcd3c7924c9366153949d2c4bf4a0793f6fd61d752236553e32957",
+        "bytes": 99009
+      },
+      "multitask-random_distractors-predictions.jsonl": {
+        "sha256": "2faed02b3b8c07c6830bc8c4fa808607112a190a5ec11bb01a4b001a017083e7",
+        "bytes": 98643
+      }
+    },
+    "runner_sha256": "fcf2ecd44b42888daf15fe89ee5bac0a9e284ad26e5ac7e83e7f8eeba38a65ea",
+    "model_source_sha256": "a429d8bc672befc96c4708a423b0cf9323bab956c60e23428ffe24b905acd7d5",
+    "cpu_test_path": "tests/test_multitask_audio.py",
+    "failed_attempt": "C:/CodexArtifacts/librispeech-other500-multitask-heads-eval-20261209-attempt-01; strict checkpoint-shape validation stopped before inference",
+    "output_provenance_copy": "provenance.json"
+  },
+  "limitations": [
+    "352 items from one related speech corpus; not a general multimodal benchmark.",
+    "Whisper pretraining exposure to LibriSpeech is unknown.",
+    "Cohort was previously seen by another baseline model and is development-only.",
+    "13 random-condition items contain over-64-token distractors; hard condition has none.",
+    "One training seed and one selected checkpoint per arm.",
+    "No visual, video, sensor, action, or closed-loop output branch was tested."
+  ]
+}
