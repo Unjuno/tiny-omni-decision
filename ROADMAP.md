@@ -8,6 +8,15 @@ is not admitted for this product-directed work absent a separate written
 commercial grant. No access request, DUA, or data access was made. See the
 [pinned follow-up](docs/pretrained_reuse/R2_CUHK_X_LICENSE_V2_FOLLOWUP_20261209.md).
 
+**2026-12-09 R2 PACS physical-AV source screen:** PACS is highly relevant to
+physical audio-visual reasoning, but the pinned release's MIT file is for
+repository software and grants no clear license to underlying YouTube videos;
+its downloader retrieves source videos from YouTube. The paper reports 13,400
+QA pairs across 1,526 videos, and its public README shows only a small AV gain
+over question-video/audio baselines, not that both inputs are necessary. Keep
+`REVIEW_NOT_ADMITTED`; no data, media, labels, or GPU was accessed. See the
+[pinned screen](docs/pretrained_reuse/R2_PACS_SOURCE_DATA_SCREEN_20261209.md).
+
 **2026-12-09 R2 MEVA GPS linkage follow-up:** The pinned MEVA metadata confirms
 10-second GPS logs aligned by five-minute wall-clock video slots, but only
 clip-local activity track IDs are exposed; an authoritative GPS-logger-to-person

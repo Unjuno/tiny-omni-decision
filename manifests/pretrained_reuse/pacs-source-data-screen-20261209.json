@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "pacs-source-data-screen-20261209",
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "repository": "samuelyu2002/PACS",
+    "revision": "cca89114f8121f69130c71b2926225a3e9f6d36b",
+    "revision_observation": "git ls-remote refs/heads/main on 2026-12-09",
+    "readme_sha256": "bff63b7651f85d2bc05ca877bb1da6a19cd66fcdec20805866074409ad8c1f6a",
+    "license_sha256": "151002c4275673b8f4b7ab35b31424d43d852b516d1ed3fb3298e7aca369ae54",
+    "download_script_sha256": "828181e012217afb89908de2637c18f4f0db0638d7b5fe2daf7691837e8c4c98"
+  },
+  "publisher_reported_data": {
+    "qa_pairs": 13400,
+    "unique_physical_questions": 1377,
+    "videos": 1526,
+    "license_for_repository_software": "MIT",
+    "underlying_video_asset_license": "UNKNOWN"
+  },
+  "published_readme_metrics": {
+    "majority_accuracy": 0.504,
+    "late_fusion_with_audio_accuracy": 0.55,
+    "late_fusion_without_audio_accuracy": 0.525,
+    "clip_audioclip_with_audio_accuracy": 0.6,
+    "clip_audioclip_without_audio_accuracy": 0.563,
+    "source": "pinned repository README"
+  },
+  "admission": {
+    "product_fit_admitted": false,
+    "both_inputs_necessary_established": false,
+    "source_disjoint_split_verified": false,
+    "annotation_quality_audited": false,
+    "reason": "MIT software license does not establish rights to underlying YouTube source media; source-group and label-quality audits not performed"
+  },
+  "access": {
+    "annotations_accessed": false,
+    "video_or_audio_accessed": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "sealed_data_accessed": false
+  },
+  "report": "docs/pretrained_reuse/R2_PACS_SOURCE_DATA_SCREEN_20261209.md"
+}
