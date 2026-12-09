@@ -35,5 +35,5 @@
     "model_or_gpu_used": false,
     "paid_compute": false
   },
-  "decision": "promising_task_specific_candidate_for_video_audio_multitask_path_a; not admitted for fitting until media/license details, group-disjoint split provenance, and modality-necessity controls are operationally gated"
+  "decision": "historical_train_annotation_integrity_audit_only; does_not_reopen_fitting_or_validation_guided_tuning_for_this_source_per_2026-10-29_disposition"
 }

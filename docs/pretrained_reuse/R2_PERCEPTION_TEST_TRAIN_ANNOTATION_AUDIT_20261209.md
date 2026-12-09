@@ -34,11 +34,15 @@ valid target, nonempty question/reasoning, and no duplicated normalized
 options. Answer positions are close to balanced (2,503 / 2,495 / 2,394).
 Temporal frame/timestamp checks found no structural ordering warnings.
 
-This is an unusually rich task-aligned source for a **narrow video+audio
-multi-task decision experiment**: a single clip can supply tracking, action,
-sound, and question supervision. It does not establish a general multimodal
-Decision model or 95–98% quality. Task rows are correlated within videos and
-must be split/grouped by video and publisher-defined performance identity.
+This is a structurally rich historical source, but it is **not a candidate to
+reopen for another fit**. The controlling
+[`2026-10-29 source-task disposition`](R2_PERCEPTION_SOURCE_TASK_DISPOSITION_20261029.md)
+already forbids further validation-guided tuning on the current
+Perception-Test task because its constructed labels and audio interventions
+did not establish reliable joint audio/video necessity. This TRAIN-only audit
+does not reverse that decision and does not establish general multimodal
+Decision quality or 95–98% performance. Task rows are correlated within
+videos and grouped performance identity remains unavailable in this archive.
 
 ### Data-quality cautions
 
@@ -62,21 +66,16 @@ must be split/grouped by video and publisher-defined performance identity.
   multi-rater plus ambiguity review for QA. Those are source-process claims,
   not an independent audit here.
 
-## Admission decision
+## Disposition
 
-**Promising, not yet admitted for model fitting.** Before Path A training,
-implement the publisher's group split provenance (or obtain a verifiable
-mapping), choose task families with adequate support, manually inspect a
-small permitted TRAIN-only sample against media, and define audio-only,
-video-only, and paired-input controls on the same group-disjoint development
-split. Keep challenge test sealed. Use loss masks and per-task metrics so
-task-specific objectives do not silently turn into a single aggregate score.
-
-Do not infer a need for cross-attention or a shared Lens from the number of
-annotation heads. The next architectural question is whether a frozen pretrained
-representation exposes useful signal to a small Decision layer under the
-paired-input controls. Only R1/R2 evidence should justify a shared Lens or
-merge experiment.
+This is an additive **TRAIN annotation integrity receipt only**. It does not
+admit Perception Test for fitting, select a task, or permit more use of its
+already-exposed validation. The group's audit found invalid time-boundary
+records and a strong sound-class-only prior for the proposed visibility target;
+the later 2026-10-29 disposition is controlling. Keep the dataset and prior
+artifacts unchanged. Continue searching for a fresh, rights-cleared,
+group-disjoint task source. Only fresh R1/R2 evidence may justify a new fit,
+shared Lens, or merge experiment.
 
 ## Reproduction
 

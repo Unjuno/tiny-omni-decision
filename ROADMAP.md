@@ -5800,12 +5800,11 @@ No media, trajectory, validation/test/sealed-audit data, model, or GPU was
 accessed. See [full census](docs/pretrained_reuse/R2_DROID_FULL_METADATA_GROUP_CENSUS_20261209.md)
 and [manifest](manifests/pretrained_reuse/droid-full-metadata-group-census-20261209.json).
 
-**2026-12-09 R2 Perception Test TRAIN annotation audit:** The pinned TRAIN-only
-archive contains 2,184 videos and six aligned annotation families, including
-7,392 valid three-option questions. Structural checks passed; exact-question
-text-only majority is 39.85%, and publisher split-group keys are absent from
-per-video metadata. Treat this as a promising video+audio multi-task source,
-not yet admitted for fitting; group provenance, media-grounded review, and
-paired-input necessity controls remain gates. No media, validation/test,
+**2026-12-09 R2 Perception Test TRAIN annotation integrity receipt:** The
+pinned TRAIN-only archive has 2,184 videos and 7,392 structurally valid
+three-option QA rows; exact-question text-only majority is 39.85%. This is
+historical source evidence only. The 2026-10-29 disposition against further
+validation-guided tuning on this task remains controlling; this receipt does
+not reopen fitting or reuse of exposed validation. No media, validation/test,
 model, or GPU was used. See [audit](docs/pretrained_reuse/R2_PERCEPTION_TEST_TRAIN_ANNOTATION_AUDIT_20261209.md)
 and [manifest](manifests/pretrained_reuse/perception-test-train-annotation-audit-20261209.json).
