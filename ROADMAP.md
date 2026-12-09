@@ -5784,3 +5784,18 @@ necessary: 79.3% of queried class examples have a single visible source track.
 Require a new group-disjoint source and a verified paired target before further
 fusion architecture work. See [report](docs/pretrained_reuse/R2_AVPS360_FIXED_PROBABILITY_ENSEMBLE_20261208.md)
 and [manifest](manifests/pretrained_reuse/avps360-fixed-probability-ensemble-20261208.json).
+
+**2026-12-09 R2 DROID full success-metadata census:** All 59,740 success-path
+metadata objects in the pinned raw 1.0.1 inventory were fetched with generation
+pinning and passed listed-size/GCS-MD5 checks. The census found 1,945 collection
+scene keys, 985 exact normalized task strings (the largest accounts for 19.84%
+of rows), and only 12 connected components under a conservative union of site,
+robot, scene, and user identities; the largest contains 45.48% of records. The
+12 components are not true workspace counts, but the contrast with 1,945 scene
+keys shows that the available identity fields do not support an independently
+grouped split without authoritatively reconciling physical workspaces. Three
+success-path records have `success != true`; trajectory quality and
+instruction/action consistency remain unaudited. Keep DROID out of fitting.
+No media, trajectory, validation/test/sealed-audit data, model, or GPU was
+accessed. See [full census](docs/pretrained_reuse/R2_DROID_FULL_METADATA_GROUP_CENSUS_20261209.md)
+and [manifest](manifests/pretrained_reuse/droid-full-metadata-group-census-20261209.json).

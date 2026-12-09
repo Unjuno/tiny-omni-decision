@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "PASS_FULL_GENERATION_PINNED_METADATA_CENSUS_NOT_ADMITTED_FOR_FIT",
+  "source": {
+    "uri": "gs://gresearch/robotics/droid_raw/1.0.1/",
+    "object_glob": "**/metadata_*.json",
+    "inventory_rows": 74896,
+    "inventory_sha256": "ea7b6ed83d97c1ece0b330b9337a4cc226aa076a26ac934bbb472d0c25b9079b",
+    "inventory_receipt_sha256": "7898b4c2a2c0a7b3dbc4b8140a957a9515e8ecf94905470599c35a990e444369"
+  },
+  "census": {
+    "success_path_objects": 59740,
+    "metadata_payloads_fetched": 59740,
+    "generation_pinned_records": 59740,
+    "listed_size_matches": 59740,
+    "gcs_md5_matches": 59740,
+    "failed_records": 0,
+    "metadata_bytes_streamed": 105973165,
+    "started_utc": "2026-12-08T22:19:10.288748+00:00",
+    "finished_utc": "2026-12-09T00:32:09.222091+00:00",
+    "elapsed_seconds": 7978.851114500023,
+    "records_per_second": 7.487293489088181,
+    "per_object_payload_digest_sha256": "c1661712b8ce319d2cf1444ca439caf95dcc7c273e316344cc4c26fddb31de5a"
+  },
+  "quality_support": {
+    "identity_complete_records": 59740,
+    "positive_trajectory_length_records": 59740,
+    "metadata_success_true_records": 59737,
+    "path_lab_matches_metadata_records": 59740,
+    "unique_lab_building_groups": 80,
+    "unique_lab_robot_building_groups": 100,
+    "unique_scene_keys": 1945,
+    "unique_user_keys": 77,
+    "unique_lab_robot_keys": 35,
+    "unique_normalized_exact_task_hashes": 985,
+    "most_frequent_task_records": 11851,
+    "singleton_task_records": 443,
+    "trajectory_length_median": 226,
+    "trajectory_length_p95": 792,
+    "trajectory_length_max": 34377,
+    "conservative_linked_components": 12,
+    "largest_component_records": 27172,
+    "largest_component_share": 0.4548376297288249
+  },
+  "external_artifacts": {
+    "run_directory": "C:/CodexArtifacts/pretrained-reuse-r2-local/droid-raw-full-metadata-group-coverage-20261209-attempt-01",
+    "result_sha256": "a12ec40a6f003816643675dc85182f7082fb05feb1b4a8461e261ad168d6f6e9",
+    "hashed_records_sha256": "d998147aaa19fdc313335378fe281d0e7488a8438a032f885c935c44c6512f07",
+    "artifact_hashes_sha256": "fba07cc6b53aada35658a9ddffa80d1812d5f460969bc1d5362225de913f9be2"
+  },
+  "implementation": {
+    "base_commit": "cc39c4d4b12b8aabc968e6eaf69e494c781f45d8",
+    "script": "scripts/pretrained_reuse/audit_droid_full_metadata_group_coverage.py",
+    "script_sha256": "75f93c8f5104909f5a7b5c0dadc380d36bac5293d0f0594d215ae43972493c07",
+    "test": "tests/test_audit_droid_full_metadata_group_coverage.py",
+    "test_sha256": "2d155eff20d14d2df414ff7f322b2ed9ece0b1cc26cd2e2f9ddb741a8a3bb0d6"
+  },
+  "hashing_policy": {
+    "algorithm": "SHA-256 with public domain-separated namespace",
+    "secret_salt_used": false,
+    "privacy_note": "Pseudonymization only; hashes can be dictionary-matched. Detailed row artifact remains local and is not published."
+  },
+  "data_safety": {
+    "raw_metadata_persisted": false,
+    "media_or_trajectory_payload_downloaded": false,
+    "validation_test_or_sealed_audit_accessed": false,
+    "gpu_used": false,
+    "paid_compute": false
+  },
+  "admission": {
+    "fit_admitted": false,
+    "physical_workspace_mapping_verified": false,
+    "group_disjoint_train_validation_split_verified": false,
+    "task_semantics_reviewed": false,
+    "reason": "Counts are source metadata only; physical-workspace mapping and instruction/action validity remain unverified. Conservative linked groups collapse broad identity relations and are not true workspace estimates."
+  },
+  "report": "docs/pretrained_reuse/R2_DROID_FULL_METADATA_GROUP_CENSUS_20261209.md"
+}
