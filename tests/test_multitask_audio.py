@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import pytest
-import torch
 
-from tiny_omni_decision.multitask_audio import SharedAudioTextDecision, multitask_audio_loss
+torch = pytest.importorskip("torch")
+
+from tiny_omni_decision.multitask_audio import (  # noqa: E402
+    SharedAudioTextDecision,
+    multitask_audio_loss,
+)
 
 
 def test_shared_audio_text_decision_emits_option_and_phone_logits() -> None:
