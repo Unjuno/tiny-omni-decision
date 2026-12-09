@@ -1,3 +1,13 @@
+**2026-12-09 R2 CUHK-X license-v2 follow-up:** The current pinned official
+repository head (`515953dea50593cfee620ec8084c3f17a5c3df60`) now carries
+License v2.0, which explicitly replaces prior terms and reserves commercial
+rights; dataset access requires prior written permission and a DUA. The older
+2026-12-08 screen's reference to MIT code / CC BY derived data is superseded
+for this revision. CUHK-X remains useful as a research design reference, but
+is not admitted for this product-directed work absent a separate written
+commercial grant. No access request, DUA, or data access was made. See the
+[pinned follow-up](docs/pretrained_reuse/R2_CUHK_X_LICENSE_V2_FOLLOWUP_20261209.md).
+
 **2026-12-09 R2 MEVA GPS linkage follow-up:** The pinned MEVA metadata confirms
 10-second GPS logs aligned by five-minute wall-clock video slots, but only
 clip-local activity track IDs are exposed; an authoritative GPS-logger-to-person
