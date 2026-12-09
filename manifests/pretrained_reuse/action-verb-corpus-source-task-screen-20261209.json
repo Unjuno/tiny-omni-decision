@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "action-verb-corpus-source-task-screen-20261209",
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "name": "Action Verb Corpus",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.5140014",
+    "ofai_page": "https://www.ofai.at/resources/avc",
+    "zenodo_record": "https://zenodo.org/records/5140014",
+    "zenodo_api": "https://zenodo.org/api/records/5140014",
+    "zenodo_api_bytes": 11438,
+    "zenodo_api_sha256": "708dcf7e5bdb4afab3b5f9c809b95a3408dcc0953f8bfa89ccf656c830e619d8",
+    "zenodo_api_updated": "2024-07-18T21:25:37.134345+00:00",
+    "license_conflict": {
+      "ofai_page": "CC BY 4.0",
+      "zenodo_api_metadata": "CC BY 4.0",
+      "zenodo_landing_page_summary": "CC BY-NC-SA 4.0",
+      "resolution": "UNKNOWN; written rights-holder clarification required"
+    },
+    "paper": "Gross et al., LREC 2018, https://aclanthology.org/L18-1338/"
+  },
+  "data_shape": {
+    "episodes": 46,
+    "participants": 12,
+    "actions": 390,
+    "class_counts": {
+      "TAKE": 140,
+      "PUT": 140,
+      "PUSH": 110
+    },
+    "modalities": ["speech/audio", "video", "hand-arm motion", "object tracks", "text annotations"],
+    "manual_annotations": ["orthographic transcription", "moved object/destination", "hand-object contact"],
+    "automated_then_corrected_annotations": ["POS tags", "lemmata", "object-table contact"],
+    "participant_disjoint_split": "not established"
+  },
+  "task_quality": {
+    "collection_prompt_exposes_action_class": true,
+    "participants_instructed_to_verbalize_action": true,
+    "audio_or_text_shortcut_risk": "high; task instructions explicitly requested corresponding action verbs",
+    "both_audio_and_video_necessity": "not established",
+    "provisional_independent_group_screen": 200,
+    "observed_independent_participants": 12
+  },
+  "access_boundary": {
+    "metadata_only": true,
+    "metadata_endpoint_sha256": "708dcf7e5bdb4afab3b5f9c809b95a3408dcc0953f8bfa89ccf656c830e619d8",
+    "dataset_files_accessed": false,
+    "media_or_annotations_accessed": false,
+    "provider_contacted": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  },
+  "reason_not_admitted": [
+    "OFAI page and Zenodo API license differ from the Zenodo landing-page license summary",
+    "only 12 participant groups are documented, below the provisional product-quality screen",
+    "participants were asked to verbalize the performed action, creating direct audio/text label cues",
+    "participant-disjoint evaluation split is not established",
+    "genuine both-input necessity is not established"
+  ],
+  "report": "docs/pretrained_reuse/R2_ACTION_VERB_CORPUS_SOURCE_TASK_SCREEN_20261209.md"
+}

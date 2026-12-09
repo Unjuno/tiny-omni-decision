@@ -6012,3 +6012,14 @@ both audio and video are necessary. No access request or agreement was made;
 no dataset payload was obtained. Keep it `REVIEW_NOT_ADMITTED`. See the
 [source/task screen](docs/pretrained_reuse/R2_AV_ACTIONS_SOURCE_TASK_SCREEN_20261209.md)
 and [pinned receipt](manifests/pretrained_reuse/av_actions-source-task-screen-20261209.json).
+
+**2026-12-09 R2 Action Verb Corpus source/task screen:** AVC appears to offer
+aligned speech, video, hand/object motion, and manually reviewed action labels,
+but its license is contradictory: the OFAI page and Zenodo API say CC BY 4.0,
+while the Zenodo landing-page summary says CC BY-NC-SA 4.0. The corpus has only
+12 participants (46 episodes, 390 actions), and participants were instructed to
+verbalize the actions, exposing direct audio/text label cues. No dataset files
+or media were accessed; keep it `REVIEW_NOT_ADMITTED` pending rights-holder
+clarification and do not treat this small corpus as multimodal product-quality
+evidence. See the [source/task screen](docs/pretrained_reuse/R2_ACTION_VERB_CORPUS_SOURCE_TASK_SCREEN_20261209.md)
+and [pinned metadata receipt](manifests/pretrained_reuse/action-verb-corpus-source-task-screen-20261209.json).
