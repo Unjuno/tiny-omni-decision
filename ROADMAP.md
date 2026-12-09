@@ -6000,3 +6000,15 @@ an uncertain, below-chance OOD diagnostic, not a broad speech-quality result.
 Whisper's LibriSpeech exposure remains UNKNOWN, and no sealed audit was loaded.
 See [evaluation report](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_HARD_NEGATIVES_20261209.md)
 and [machine receipt](manifests/pretrained_reuse/librispeech-other500-audio-hard-negative-eval-20261209.json).
+
+**2026-12-09 R2 IIT Audio-Visually Indicated Actions source/task screen:** The
+official page describes 378 synchronized sequences from nine participants in
+three scenarios, with 14 actions deliberately selected for distinctive,
+indicative sounds. Its request form restricts use to the named user's
+non-commercial research project and limits sharing, so the code repository's
+MIT license does not admit the dataset for this product-directed path. A
+participant-disjoint split is not established, and action labels do not prove
+both audio and video are necessary. No access request or agreement was made;
+no dataset payload was obtained. Keep it `REVIEW_NOT_ADMITTED`. See the
+[source/task screen](docs/pretrained_reuse/R2_AV_ACTIONS_SOURCE_TASK_SCREEN_20261209.md)
+and [pinned receipt](manifests/pretrained_reuse/av_actions-source-task-screen-20261209.json).

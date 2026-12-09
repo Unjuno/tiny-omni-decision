@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "av-actions-source-task-screen-20261209",
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "official_project": "IIT PAVIS Audio-Visually Indicated Actions Dataset",
+    "project_page": "https://pavis.iit.it/audio-visually-indicated-actions-dataset",
+    "page_observed_date": "2026-12-09",
+    "code_repository": "afperezm/acoustic-images-distillation",
+    "code_revision": "c0152dc26587f814d5b891a4a813b8cd15626993",
+    "readme_git_blob_sha1": "63343efca1da1ca1b8e1a7a12838b8a6ca94f344",
+    "paper": "https://arxiv.org/abs/1904.07933",
+    "request_form_url": "https://www.iit.it/documents/1452990/1488719/Request-Form-AV-Actions-Dataset.pdf/e593a105-5823-cf39-7f5b-a06e41f7cbba?t=1655891886633",
+    "request_form_bytes": 51023,
+    "request_form_sha256": "b88f7c65fd19795cd55ce28d71dc3887b75fccb68d39fefdda2f475256d26bc6",
+    "code_license": "MIT; code only, not dataset rights",
+    "dataset_access": "controlled access for non-commercial research/education; signed request form required"
+  },
+  "data_shape": {
+    "synchronized_sequences": 378,
+    "sequence_duration_seconds": [30, 60],
+    "participants": 9,
+    "scenarios": 3,
+    "action_classes": 14,
+    "modalities": ["RGB video", "128-channel raw audio", "acoustic images"],
+    "label_shortcut_risk": "actions selected so their sounds are distinct and indicative; audio-only sufficiency is plausible",
+    "independent_split": "participant-disjoint split not established"
+  },
+  "agreement_constraints": [
+    "non-commercial research/education only",
+    "named user's research project only",
+    "confidential storage and use on user's owned or leased computers",
+    "access limited to authorized employees",
+    "no third-party sharing of data or derived annotations without written consent",
+    "copies must be destroyed or returned if agreement terminates"
+  ],
+  "access_boundary": {
+    "request_submitted": false,
+    "agreement_signed": false,
+    "dataset_payload_accessed": false,
+    "media_or_labels_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  },
+  "reason_not_admitted": [
+    "controlled non-commercial research agreement does not satisfy the current product-directed data admission gate",
+    "only nine participants are available as independent human groups",
+    "source design makes sound intentionally indicative of action, so both-input necessity is unproven",
+    "participant-disjoint evaluation split is not established"
+  ],
+  "report": "docs/pretrained_reuse/R2_AV_ACTIONS_SOURCE_TASK_SCREEN_20261209.md"
+}
