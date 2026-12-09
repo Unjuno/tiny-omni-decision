@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "google-deepmind/perception_test",
+    "revision": "3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf",
+    "archive_url": "https://storage.googleapis.com/dm-perception-test/zip_data/train_annotations.zip",
+    "archive_sha256": "9eaa6aad3fabdf4cde4955f333cfddf3b9e6839c5abcb271afa410870f640d78",
+    "license": "CC-BY-4.0 dataset materials; repository software Apache-2.0",
+    "license_source": "https://github.com/google-deepmind/perception_test/tree/3938d2f1ba3a6b502025741cea4cd73c7b3bdfaf"
+  },
+  "result": {
+    "status": "PASS_PINNED_TRAIN_ANNOTATION_STRUCTURE_AUDIT",
+    "external_receipt": "C:/CodexArtifacts/pretrained-reuse-r2-local/perception-test-train-annotation-audit-20261209-attempt-01/aggregate.json",
+    "external_receipt_sha256": "c9e9f8db498b1a01592de35f08c2439620c22f98c40eab09ff686fa1b024cdb5",
+    "video_records": 2184,
+    "mc_questions": 7392,
+    "task_annotation_counts": {
+      "object_tracking": 35373,
+      "action_localisation": 13644,
+      "sound_localisation": 25757,
+      "mc_question": 7392,
+      "point_tracking": 1758,
+      "grounded_question": 1176
+    },
+    "question_text_only_majority_accuracy": 0.398538961038961,
+    "global_answer_position_majority_accuracy": 0.33860930735930733,
+    "invalid_mc_targets": 0,
+    "duplicate_mc_option_rows": 0,
+    "temporal_annotation_integrity_warnings": 0
+  },
+  "access": {
+    "train_annotations_only": true,
+    "media_accessed": false,
+    "validation_or_test_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  },
+  "decision": "promising_task_specific_candidate_for_video_audio_multitask_path_a; not admitted for fitting until media/license details, group-disjoint split provenance, and modality-necessity controls are operationally gated"
+}
