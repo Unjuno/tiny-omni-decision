@@ -5808,3 +5808,13 @@ validation-guided tuning on this task remains controlling; this receipt does
 not reopen fitting or reuse of exposed validation. No media, validation/test,
 model, or GPU was used. See [audit](docs/pretrained_reuse/R2_PERCEPTION_TEST_TRAIN_ANNOTATION_AUDIT_20261209.md)
 and [manifest](manifests/pretrained_reuse/perception-test-train-annotation-audit-20261209.json).
+
+**2026-12-09 R2 AVSET-10M metadata shard audit:** At pinned Hub revision
+`6de69fe`, the available AudioSet-derived shard has 25,247 rows/unique source
+video IDs, while the Panda-derived shard has 30,325 rows from only 4,910 IDs
+(maximum 174 rows per ID), free-text captions, and PANNs pseudo-labels with a
+68.9% majority class. The Hub exposes one shard for each advertised subset;
+the authors' README requires source-video-specific licenses, which remain
+unresolved. Keep `REVIEW_NOT_ADMITTED`; no audio/video, evaluation split,
+model, or GPU was accessed. See [audit](docs/pretrained_reuse/R2_AVSET10M_METADATA_SHARD_AUDIT_20261209.md)
+and [manifest](manifests/pretrained_reuse/avset10m-metadata-shard-audit-20261209.json).

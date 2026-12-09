@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "repository": "AVSET-10M/avset-10m",
+    "repository_revision": "d9b3db810ab273328eb8c1819cb39bd8561845fd",
+    "hub_repository": "avset10m/avset10m",
+    "hub_revision": "6de69fe95580d859ce467b7bccd04ea7345bb9e2",
+    "metadata_license_claim": "CC BY 4.0",
+    "media_rights": "unresolved; source README requires following each underlying video license",
+    "files": {
+      "avset700k-part00.json": {
+        "bytes": 5709546,
+        "git_blob_sha1": "8e40ff6944b0d435a6ec7b7457a66d71758d8ab5",
+        "sha256": "a8b0d13a42f24d43a0ed4e3fe971268828a6778cac0b6b56c861160e361d41a2",
+        "rows": 25247,
+        "unique_video_ids": 25247,
+        "ontology_label_rows": 25232,
+        "free_text_label_rows": 15,
+        "label_assignments": 52972,
+        "unique_label_ids": 495,
+        "label_support_median": 14,
+        "label_support_max": 12730
+      },
+      "avset10m-split000.json": {
+        "bytes": 12579080,
+        "lfs_sha256": "c609e0d0b4e3a6ad8ef91d9c128f1c73b7fcd3e34fb402311ee7961c6e2baf52",
+        "rows": 30325,
+        "unique_video_ids": 4910,
+        "reused_video_id_count": 3772,
+        "max_rows_per_video_id": 174,
+        "unique_normalized_caption_hashes": 27060,
+        "pseudo_label_predictions": 32616,
+        "pseudo_label_classes": 228,
+        "most_frequent_pseudo_label_predictions": 22482,
+        "pseudo_label_confidence_median": 0.7887374758720398,
+        "avc_median": 0.3296787440776825,
+        "text_video_confidence_median": 0.456298828125
+      },
+      "ontology.json": {
+        "bytes": 342780,
+        "git_blob_sha1": "cee2c5055a4778833dd165cae4010086e6d4bdc5",
+        "sha256": "9c685f4403eecc3ca9be37fd7285cf212feaaea6ff7229d3e7ca89e0d1f2d15d",
+        "classes": 632
+      }
+    },
+    "cross_shard_shared_video_ids": 0,
+    "external_aggregate_path": "C:/CodexArtifacts/pretrained-reuse-r2-local/avset10m-metadata-audit-20261209-attempt-02/aggregate.json",
+    "external_aggregate_sha256": "3e612b8e8b5d7877d3a50635cee97e6a154b24cad462d3bca880c9485a160e3f",
+    "superseded_preliminary_receipt_sha256": "ad6691fa6bce85e512dfc06e1e746c8fd5d2f1ff6c1fea25f0a4e51e98d2840a",
+    "superseded_receipt_used_for_decision": false
+  },
+  "access": {
+    "pinned_metadata_only": true,
+    "underlying_audio_video_accessed": false,
+    "evaluation_split_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  },
+  "reason_not_admitted": [
+    "Hub snapshot contains only one shard per advertised subset.",
+    "Underlying third-party media rights are unresolved.",
+    "The observed Panda-derived shard has repeated source videos and heavily skewed pseudo-labels.",
+    "No publisher-held evaluation split or source-level validation protocol is established by the available files.",
+    "The available targets do not demonstrate that a Decision task requires both audio and video."
+  ]
+}
