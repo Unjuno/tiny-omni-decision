@@ -13,12 +13,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import torch
-from torch.nn import functional as F
-
-from scripts.pretrained_reuse.train_cater_position_auxiliary import (
-    PositionAuxiliaryReadout,
-)
 
 FEATURE_METADATA_SHA256 = "0557350b773cf62d24a224cfc485e0cdea0318075410c718adc7af4d66351ffa"
 POSITION_METADATA_SHA256 = "6e64329f60ee36af707f2ad772c3d80820690575845f11265df064a9b180211c"
@@ -197,6 +191,13 @@ def run_audit(
     batch_size: int = 1024,
     bootstrap_replicates: int = 2000,
 ) -> dict[str, Any]:
+    import torch
+    from torch.nn import functional as F
+
+    from scripts.pretrained_reuse.train_cater_position_auxiliary import (
+        PositionAuxiliaryReadout,
+    )
+
     if output_dir.exists():
         raise FileExistsError(
             "output directory must be new; existing artifacts are never overwritten"

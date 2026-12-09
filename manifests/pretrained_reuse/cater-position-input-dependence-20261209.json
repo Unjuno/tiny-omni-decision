@@ -57,9 +57,9 @@
   },
   "artifacts": {
     "script": "scripts/pretrained_reuse/audit_cater_position_input_dependence.py",
-    "script_sha256": "05a300ecb40dc3cc5ca47d7a5cbcf0cf046db72bb081060f52cd001b38de35d9",
-    "external_output": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-position-input-dependence-20261209-attempt-02",
-    "result_sha256": "31edab16ef1f4ba4f173b9465f506269b75dfdc170e10e8fd14f66db10121a07",
+    "script_sha256": "222e179b8cb57577b791a3ff52ad98cf0fd1e8954671eb2ee252f7762786a351",
+    "external_output": "C:/CodexArtifacts/pretrained-reuse-r2-local/cater-position-input-dependence-20261209-attempt-03",
+    "result_sha256": "46a89d8b2c9721240d261c438e43225c3e39e1c9b88684a961885bc37d18eda5",
     "predictions_sha256": "e5cabb0e0a163a00003691cfe08105ca502810c31146393a4c343ac9535cdc1c"
   },
   "report": "docs/pretrained_reuse/R2_CATER_POSITION_INPUT_DEPENDENCE_20261209.md"

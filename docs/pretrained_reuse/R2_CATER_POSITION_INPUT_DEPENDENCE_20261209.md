@@ -75,14 +75,18 @@ remain substantial on the reported target scale.
 - Encoder revision: `facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056`.
 - Checkpoint SHA-256: `723d6762813682828304a47388676d25152cd821fdb26fc3712ea48507b59ca8`.
 - Script: `scripts/pretrained_reuse/audit_cater_position_input_dependence.py`.
-- Output: `C:\CodexArtifacts\pretrained-reuse-r2-local\cater-position-input-dependence-20261209-attempt-02\`.
-- Device: CPU; Python 3.11.9; PyTorch 2.6.0+cu124; elapsed 2.18 seconds; no training or GPU use.
-- `result.json` SHA-256: `31edab16ef1f4ba4f173b9465f506269b75dfdc170e10e8fd14f66db10121a07`.
+- Output: `C:\CodexArtifacts\pretrained-reuse-r2-local\cater-position-input-dependence-20261209-attempt-03\`.
+- Device: CPU; Python 3.11.9; PyTorch 2.6.0+cu124; elapsed 2.30 seconds; no training or GPU use.
+- `result.json` SHA-256: `46a89d8b2c9721240d261c438e43225c3e39e1c9b88684a961885bc37d18eda5`.
 - `predictions.npz` SHA-256: `e5cabb0e0a163a00003691cfe08105ca502810c31146393a4c343ac9535cdc1c`.
 
-Attempt 01 is preserved as an initial exploratory run. Attempt 02 is canonical:
-it additionally compared the feature and target TRAIN ID files byte-for-byte
-within the run before scoring. The primary estimates were unchanged. Existing
+Attempt 01 is preserved as an initial exploratory run. Attempt 02 added an
+explicit byte-for-byte comparison of the feature and target TRAIN ID files.
+The first CI run then found that importing PyTorch at test-collection time
+made this CPU-only utility test require a GPU-training dependency; PyTorch was
+moved inside the execution function. Attempt 03 repeated the audit after that
+fix and is the canonical result. All three runs have the same point estimates;
+attempts 02 and 03 have identical prediction-array hashes. Existing
 feature/target caches, best/final checkpoints, and prior reports remain
 read-only.
 
