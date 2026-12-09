@@ -48,9 +48,11 @@ and test. The indices contain only audio paths with numeric clip IDs; they
 contain no volunteer, performer, session, or scene-group ID. Thus clip-level
 non-overlap is verified, while performer/session independence is **UNKNOWN**.
 The paper/repository split description does not establish a participant-held-
-out split. A separate PseudoBinaural repository describes five splits with
-no/less scene overlap, but those are not the official split files and were not
-audited or used here.
+out split. At the time of this initial screen, the separate PseudoBinaural
+five-split metadata had not yet been audited. A follow-up now verifies its
+clip-level partition integrity and records the paper's scene-grouping method;
+it still does not establish participant-held-out splits. See the
+[follow-up audit](R2_FAIRPLAY_PSEUDOBINAURAL_GROUP_SPLIT_AUDIT_20261209.md).
 
 ## Task fit and data-quality assessment
 

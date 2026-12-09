@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "SPLIT_METADATA_VERIFIED_SCENE_GROUPING_AUTHOR_REPORTED",
+  "fairplay_revision": "2666d6caf2d126ae43a84841e94e0c9ae24b3e2d",
+  "pseudobinaural_revision": "87f7be08d41748995c561ad1dc7bda453d4ee553",
+  "paper_scene_grouping_method": "authors report clustering clips by scene, reconstructing original clip order, then forming five splits whose validation/test scenes are absent from other videos",
+  "independent_scene_group_recomputation": "not possible from published split lists: only clip IDs are present",
+  "official_fairplay_split1_id_crosscheck": {
+    "official_unique_clip_ids": 1871,
+    "all_15_files_ids_present_in_official_index": true,
+    "extra_or_missing_ids": 0
+  },
+  "partitions": {
+    "per_split_counts": {"train": 1497, "validation": 187, "test": 187},
+    "within_partition_duplicate_rows": 0,
+    "cross_partition_clip_id_overlap_per_split": 0,
+    "union_per_split": 1871,
+    "splits": [
+      {
+        "split": 1,
+        "train": {"bytes": 16466, "sha256": "b47a45af24cab9657d4096a9f960c2e5c8afc38af15f93862ee871f4f98b3997"},
+        "validation": {"bytes": 2056, "sha256": "d615ffea53d8c2f1b257e980d3c292af13c163f9830031164e052e8590eb1910"},
+        "test": {"bytes": 2056, "sha256": "afe2704c2b91e2f355078333ece12bf684d435ece7990086555bd048b21b4581"}
+      },
+      {
+        "split": 2,
+        "train": {"bytes": 16466, "sha256": "04c2dc88364370c8e42cf360b88d5bba133cd350b4a44ff806ae44366f12615b"},
+        "validation": {"bytes": 2056, "sha256": "2a129fed3b969daf1c0bd069d904fc82fc576c92f8baee5cba4e549f71172b37"},
+        "test": {"bytes": 2056, "sha256": "1cf4d3e2e258c93c7b0512365ce054c89c036a8afac2b38fd5216408af1dbafe"}
+      },
+      {
+        "split": 3,
+        "train": {"bytes": 16466, "sha256": "20f7b27ae5b004a45f408fdc0032150e8492b0ca0e14db8a2ebd3412b49d5148"},
+        "validation": {"bytes": 2056, "sha256": "b9486ab845a9ac02abebfb9f50c65ef8515e74058a585b83a33ca7e3f6e41266"},
+        "test": {"bytes": 2056, "sha256": "aee494d72bf2335bdf0837e79daa19d489aa5eb4bbfd9b86422f4ba92aea13e0"}
+      },
+      {
+        "split": 4,
+        "train": {"bytes": 16466, "sha256": "29c580c4c198f45315f5b240664041e7f13e54b77c96598546cd4a0008169903"},
+        "validation": {"bytes": 2056, "sha256": "05dac3247fe40cb0bca78b68550bb12215327640efed716ed368938df66b91f3"},
+        "test": {"bytes": 2056, "sha256": "6b5d89d745231c0fe7caf67db1751afde6f424abc1e408d302259dee64c6bb51"}
+      },
+      {
+        "split": 5,
+        "train": {"bytes": 16466, "sha256": "175e81ba26eaf279f8d5787871141c6a383a6a59116d8d6718148c0f79645ceb"},
+        "validation": {"bytes": 2056, "sha256": "99f3e86c8ba6c70a52d7663a7db5a659ed285eb3933c266ddedeabdaa0c8f0c1"},
+        "test": {"bytes": 2056, "sha256": "529733500019a0e288029b3746d8f72673ace599b7e02b8d131f8d322056279a"}
+      }
+    ]
+  },
+  "remaining_data_gates": {
+    "performer_or_session_disjointness": "UNKNOWN",
+    "native_typed_decision_labels": "absent",
+    "derived_target_and_ambiguity_rule": "not frozen",
+    "audio_video_necessity_for_decision": "not measured",
+    "broad_domain_coverage": "single music room"
+  },
+  "access": {
+    "split_text_metadata_downloaded": true,
+    "audio_video_media_downloaded": false,
+    "labels_or_sealed_audit_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false,
+    "artifact_directory": "C:/CodexArtifacts/fairplay-metadata-screen-20261209-attempt-01/pseudobinaural-new-splits"
+  },
+  "report": "docs/pretrained_reuse/R2_FAIRPLAY_PSEUDOBINAURAL_GROUP_SPLIT_AUDIT_20261209.md"
+}

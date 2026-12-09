@@ -6045,3 +6045,15 @@ typed Decision labels and group-independent splits are still missing. No media
 or model was used; keep `REVIEW_NOT_ADMITTED` for fitting pending a valid group
 split and a frozen Decision-target rule. See the [source/task screen](docs/pretrained_reuse/R2_FAIRPLAY_SOURCE_TASK_SCREEN_20261209.md)
 and [machine receipt](manifests/pretrained_reuse/fairplay-source-task-screen-20261209.json).
+
+**2026-12-09 R2 FAIR-Play split-quality follow-up:** The pinned PseudoBinaural
+CVPR 2021 five-fold metadata was checked against all 1,871 official FAIR-Play
+clip IDs. Every fold has 1,497/187/187 train/validation/test rows, exact full
+coverage, and zero clip overlap; the paper reports its folds were created to
+remove reconstructed-scene overlap. Scene grouping is author-reported rather
+than independently recomputable from the ID-only split lists, and participant
+independence is still UNKNOWN. This improves the candidate split protocol but
+does not admit FAIR-Play for Decision fitting: labels, ambiguity rules, and
+both-input necessity remain unverified. No media or GPU was used. See the
+[split audit](docs/pretrained_reuse/R2_FAIRPLAY_PSEUDOBINAURAL_GROUP_SPLIT_AUDIT_20261209.md)
+and [manifest](manifests/pretrained_reuse/fairplay-pseudobinaural-group-split-audit-20261209.json).
