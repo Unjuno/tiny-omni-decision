@@ -12,6 +12,12 @@ with no reused value for any of those four keys across selected rows. This
 exceeds the provisional 200-independent-group screening floor at the chapter
 metadata level.
 
+The selected chapters total 3,688.49 publisher-reported minutes (61.47 hours;
+median 9.65 minutes). Pro-rating OpenSLR's approximately 30 GB archive by
+duration gives about 3.69 GB for this subset, but that is only a rough
+planning estimate; compressed size and extraction overhead have not been
+measured.
+
 The selected IDs and row metadata are stored outside the repository. This is
 not yet an admitted evaluation cohort: it does not establish that the chapters
 contain enough usable utterances for four-choice construction, that distractor
