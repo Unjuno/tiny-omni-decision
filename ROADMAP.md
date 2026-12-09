@@ -1,3 +1,13 @@
+**2026-12-09 R2 EgoEMS multi-output source screen:** The official project
+reports synchronized video/audio/IMU and several possible output tasks across
+233 simulated scenarios and 62 participants. The hosted dataset license is
+not established by the CC0 code license; participant-disjointness is
+unverified, the full participant pool is below the provisional 200-group
+validation screen, and the paper already reports its test split. Keep
+`REVIEW_NOT_ADMITTED`; no account, guestbook, labels, payload, model, or GPU
+were used. See [screen](docs/pretrained_reuse/R2_EGOEMS_SOURCE_TASK_SCREEN_20261209.md)
+and [manifest](manifests/pretrained_reuse/egoems-source-task-screen-20261209.json).
+
 **2026-12-09 R2 LibriSpeech materialized-choice content audit:** A new
 CPU-only audit verified all 352 paired items against the extracted official
 chapter transcripts: 1,056 unique distractors per condition, zero normalized

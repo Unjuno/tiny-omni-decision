@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "egoems-source-task-screen-20261209",
+  "status": "review_not_admitted",
+  "source": {
+    "project_page": "https://uva-dsa.github.io/EgoEMS/",
+    "paper": "https://arxiv.org/html/2511.09894v2",
+    "paper_revision": "2511.09894v2",
+    "repository": "https://github.com/UVA-DSA/EgoEMS",
+    "repository_commit": "843738e4487e5178c6f44407f42f34a7f64e2ced",
+    "repository_license": "CC0 for repository contents; hosted dataset license not established"
+  },
+  "reported_dataset": {
+    "hours_lower_bound": 20,
+    "simulated_scenarios": 233,
+    "participants": 62,
+    "ems_professionals": 46,
+    "modalities": ["egocentric_video", "audio", "smartwatch_imu"],
+    "targets": ["keysteps", "transcripts", "cpr_rate_depth", "boxes_masks"]
+  },
+  "gates": {
+    "dataset_license_confirmed": false,
+    "participant_disjoint_split_confirmed": false,
+    "at_least_200_independent_validation_groups": false,
+    "publisher_test_unobserved": false,
+    "label_quality_audit_sufficient": false,
+    "bounded_subset_storage_plan": false
+  },
+  "scope": {
+    "account_used": false,
+    "guestbook_or_license_accepted": false,
+    "gated_metadata_accessed": false,
+    "dataset_payload_downloaded": false,
+    "labels_or_media_opened": false,
+    "model_or_gpu_used": false,
+    "training_performed": false,
+    "evaluation_performed": false
+  },
+  "disposition": "Do not download, train, or evaluate until rights, identity, and task-quality gates are independently resolved."
+}
