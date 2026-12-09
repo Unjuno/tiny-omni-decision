@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "librispeech-other500-hardneg-length-sensitivity-20261209",
+  "status": "complete_posthoc_saved_prediction_sensitivity",
+  "analysis": {
+    "script": "scripts/pretrained_reuse/analyze_librispeech_hard_negative_length_sensitivity.py",
+    "script_sha256": "09bee56f662712ec2b6ec378befa68dcd3699c035f416ae71629c7d563e3f64",
+    "result_path_outside_git": "C:/CodexArtifacts/librispeech-other500-hardneg-length-sensitivity-20261209-attempt-01/result.json",
+    "result_sha256": "05cfe595dffe777db4004e55c36a24e57c91a821c32c09833f68877e513a51ef",
+    "seed": 17,
+    "bootstrap_replicates": 10000,
+    "inference_performed": false,
+    "training_or_calibration_performed": false,
+    "sealed_audit_accessed": false
+  },
+  "inputs": {
+    "dataset": "C:/CodexArtifacts/librispeech-other500-audio-hardneg-20261209-attempt-01",
+    "materialization_manifest_sha256": "a7a3702e6120a5d46a0bef0b723add1c8ebfc63a26aca364fb626d0a482ece15",
+    "evaluation_examples_sha256": "d5e8825b420658d90d00a4ec57b177d4590c6dde9fe36df3c0c7823b47c990f7",
+    "original_evaluation_dir": "C:/CodexArtifacts/librispeech-other500-audio-hardneg-eval-20261209-attempt-01",
+    "original_report_sha256": "f11b17dc98d1a6d727e2cf633ac154f5627f2ce97c58dc0c766d8df92f76d640",
+    "random_predictions_sha256": "acbbdc3fab2397b02b708d19a8848d9f7743b9195397fbb0f57fe1965e67422e",
+    "hard_predictions_sha256": "1b5c1e0e6426857fe71f17194de9e59a82f964832fdce667af1d7180dd4d32b6",
+    "runtime_bundle_manifest_sha256": "574640d88d6ddbbdb2d12f2466a248ce13c8d9eb3ac542d099b2f08981b690f4",
+    "tokenizer": "sentence-transformers/paraphrase-MiniLM-L3-v2@4ca70771034acceecb2e72475f72050fcdde4ddc"
+  },
+  "selection": {
+    "full_examples": 352,
+    "retained_paired_examples": 339,
+    "excluded_examples": 13,
+    "candidate_template": "Candidate answer: {option}.",
+    "max_candidate_tokens": 64,
+    "all_eight_options_must_fit": true,
+    "excluded_rows_have_overlength_random_option": true,
+    "retained_id_set_sha256": "b0b0d08ffed0a2c580fe0f83a6f943125c986d27b03d2e7f7b3462d98418014d",
+    "excluded_id_set_sha256": "9c61c9ccd1cf0844af2dea62ca8dfeeb016c6928ef463c28b2e70b2d68d287fd"
+  },
+  "matched_metrics": {
+    "random_distractors": {
+      "count": 339,
+      "accuracy": 0.20943952802359883,
+      "nll": 2.9433465787273825,
+      "brier": 1.141299665027924,
+      "ece_15_bins": 0.46900184386599375
+    },
+    "hard_distractors": {
+      "count": 339,
+      "accuracy": 0.22418879056047197,
+      "nll": 2.725991534773181,
+      "brier": 1.1175524686219551,
+      "ece_15_bins": 0.4876612299135653
+    }
+  },
+  "paired_bootstrap_hard_minus_random": {
+    "unit": "query speaker, conditional on fixed materialized choice banks",
+    "groups": 339,
+    "seed": 17,
+    "replicates": 10000,
+    "accuracy_mean_difference": 0.014969911504424902,
+    "accuracy_ci95": [-0.03244837758112096, 0.06194690265486724],
+    "nll_mean_difference": -0.21798939197222575,
+    "nll_ci95": [-0.42242209824005883, -0.014065763033773493],
+    "brier_mean_difference": -0.024121983083049536,
+    "brier_ci95": [-0.08268843667244674, 0.03558594093213219],
+    "ece_mean_difference": 0.01833000823865952,
+    "ece_ci95": [-0.034078207954896245, 0.07187767577382315],
+    "donor_graph_connected": true,
+    "generalization_to_new_choice_banks": false
+  },
+  "runtime": {
+    "mode": "CPU-only saved-prediction analysis and local tokenizer counting",
+    "python": "3.11",
+    "transformers": "5.6.2",
+    "tokenizers": "0.22.2",
+    "numpy": "2.4.6",
+    "gpu_inference": false,
+    "paid_compute_usd": 0
+  },
+  "source_commit": "7fe72092694ba122d0bb57a134ecfbd84e787bc0",
+  "limitations": [
+    "development-set post-hoc sensitivity, not a new blind evaluation",
+    "the original all-352-item evaluation remains unchanged",
+    "speaker bootstrap conditions on a connected, fixed donor-choice graph",
+    "Whisper pretraining exposure to LibriSpeech is unknown",
+    "results do not establish broad audio decision quality"
+  ]
+}

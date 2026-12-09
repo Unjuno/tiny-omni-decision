@@ -6023,3 +6023,14 @@ or media were accessed; keep it `REVIEW_NOT_ADMITTED` pending rights-holder
 clarification and do not treat this small corpus as multimodal product-quality
 evidence. See the [source/task screen](docs/pretrained_reuse/R2_ACTION_VERB_CORPUS_SOURCE_TASK_SCREEN_20261209.md)
 and [pinned metadata receipt](manifests/pretrained_reuse/action-verb-corpus-source-task-screen-20261209.json).
+
+**2026-12-09 R2 LibriSpeech hard-negative length-matched sensitivity:** Using
+only frozen predictions and the exact local Path A tokenizer, 339 of the 352
+paired questions had all eight choices within the 64-token cap. Hard-minus-
+random Accuracy remained inconclusive (+1.5 pp; paired-speaker 95% interval
+[-3.2, +6.2 pp]); NLL favored hard choices (-0.218; interval [-0.422, -0.014])
+conditional on the fixed, connected donor-choice bank. This does not remove
+the original truncation imbalance or establish generalization to new choice
+banks. The original evaluation remains unchanged; no model inference, training,
+or sealed audit was used. See the [sensitivity report](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_LENGTH_MATCHED_SENSITIVITY_20261209.md)
+and [receipt](manifests/pretrained_reuse/librispeech-other500-hardneg-length-sensitivity-20261209.json).
