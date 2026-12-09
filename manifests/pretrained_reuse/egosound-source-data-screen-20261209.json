@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "hub_repository": "grooLegend/EgoSound",
+    "hub_revision": "06a8a9e493376a5ea0c0eb99da179f248fdb78bd",
+    "hub_license_claim": "MIT",
+    "hub_split_count": 1,
+    "hub_split_names": ["train"],
+    "reported_size_reported_by_hub": "38.5 GB",
+    "official_repository": "groolegend/EgoSound",
+    "official_repository_revision": "c2a928c3eaee42470b27badf96127505ed7bbb48",
+    "reported_total_qa": 7315,
+    "reported_total_clips": 900,
+    "reported_sources": {
+      "EgoBlind": {"clips": 640, "qa_pairs": 4969},
+      "Ego4D": {"clips": 260, "qa_pairs": 2346}
+    },
+    "task_format": "open-ended audio/video question answering",
+    "reported_quality_process": {
+      "qa_generation_models": ["Qwen2.5-VL", "Gemini 2.5", "GPT-4o"],
+      "human_evaluation_sample_size": 350,
+      "automatic_answer_judge": "GPT-5"
+    }
+  },
+  "gates": {
+    "upstream_media_license_scope": "unresolved",
+    "video_or_source_grouped_split": "not established",
+    "normalized_content_overlap": "not checked",
+    "row_level_target_correctness": "not checked",
+    "supplied_option_probability_target": "not provided",
+    "both_audio_and_video_necessity": "not established",
+    "viewer_schema_parse": "failed in hosted viewer; payload not independently inspected"
+  },
+  "access": {
+    "metadata_only": true,
+    "dataset_rows_accessed": false,
+    "media_accessed": false,
+    "sealed_evaluation_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  },
+  "reason_not_admitted": [
+    "The release provides open-ended QA, not a calibrated supplied-option Decision target.",
+    "The inspected HF snapshot reports only one train split; source-group and content-overlap gates remain unknown.",
+    "Annotation quality is partly model-generated and the reported human assessment samples only 350 QA pairs; full-row correctness is unverified.",
+    "The MIT code/data tag does not establish upstream rights for processed Ego4D and EgoBlind media.",
+    "The task descriptions do not establish that both audio and video are necessary for answers."
+  ],
+  "report": "docs/pretrained_reuse/R2_EGOSOUND_SOURCE_DATA_SCREEN_20261209.md"
+}

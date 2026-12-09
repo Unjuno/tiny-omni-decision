@@ -1,3 +1,13 @@
+**2026-12-09 R2 EgoSound source/data-quality screen:** EgoSound is relevant
+to audio-video reasoning, but remains `REVIEW_NOT_ADMITTED`: the pinned public
+release exposes one `train` split and open-ended QA evaluated with a GPT-5
+judge; the paper reports human review on 350 sampled QA pairs, not a full-row
+correctness audit. The MIT repository/HF tag does not resolve upstream rights
+for Ego4D/EgoBlind media, and supplied-option calibration targets plus
+both-input necessity are not established. No payload/media was accessed. See
+the [pinned source and data-quality screen](docs/pretrained_reuse/R2_EGOSOUND_SOURCE_DATA_SCREEN_20261209.md)
+and [manifest](manifests/pretrained_reuse/egosound-source-data-screen-20261209.json).
+
 **2026-12-09 R2 CATER Decision-plus-position experiment:** The fixed seed-17
 1,000-epoch shared-LSTM experiment completed on the same 31,752 train and 7,612
 development-validation videos as the count-only baseline. A train-only,
