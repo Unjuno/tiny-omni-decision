@@ -1,3 +1,14 @@
+**2026-12-09 R2 AV-SyncBench source/data screen:** AV-SyncBench is a
+promising narrow audio-video synchronization *evaluation* lead: the paper
+reports 3,269 clips, 38,390 controlled perturbation pairs, and review of each
+clip by at least three people. It remains `REVIEW_NOT_ADMITTED`: the linked
+ModelScope snapshot/revision and dataset license were not verified, rights in
+underlying creator media are unresolved, and parent-source identity/encoder
+overlap are unknown. The official reproduction is 68.19 GB, and the authors
+state no training/fine-tuning. No dataset files or media were accessed. See the
+[source/data screen](docs/pretrained_reuse/R2_AV_SYNCBENCH_SOURCE_DATA_SCREEN_20261209.md)
+and [manifest](manifests/pretrained_reuse/av-syncbench-source-data-screen-20261209.json).
+
 **2026-12-09 R2 EgoSound source/data-quality screen:** EgoSound is relevant
 to audio-video reasoning, but remains `REVIEW_NOT_ADMITTED`: the pinned public
 release exposes one `train` split and open-ended QA evaluated with a GPT-5

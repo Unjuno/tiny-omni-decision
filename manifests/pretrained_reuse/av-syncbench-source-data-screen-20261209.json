@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "name": "AV-SyncBench",
+    "paper": "arXiv:2607.00726",
+    "doi": "10.21437/Interspeech.2026-2177",
+    "official_repository": "Duck-Boss/AV-SyncBench",
+    "official_repository_revision": "82e13536074377b71a51d81b2f5559a43cf4a122",
+    "official_modelscope_id": "coming245/AVSyncBench",
+    "modelscope_revision": "UNKNOWN",
+    "modelscope_license": "UNKNOWN",
+    "reported_clip_count": 3269,
+    "reported_challenge_sample_count": 38390,
+    "reported_scenarios": 10,
+    "reported_full_reproduction_size": "68.19 GB across seven parts",
+    "reported_tasks": [
+      "global offset",
+      "local jitter",
+      "global speed change",
+      "voice timbre replacement",
+      "instrument timbre replacement"
+    ],
+    "human_review_claim": "five annotators; each retained clip independently reviewed by at least three",
+    "project_scope_claim": "evaluation only; no training/fine-tuning"
+  },
+  "gates": {
+    "dataset_file_revision_and_hashes": "unknown",
+    "authoritative_dataset_license": "unknown",
+    "underlying_media_rights": "unresolved",
+    "parent_source_identity": "not established",
+    "project_pretraining_overlap": "not checked",
+    "inter_annotator_agreement": "not reported in inspected public documentation",
+    "controlled_pair_target": "defined by original-versus-perturbed construction",
+    "product_both_input_necessity": "not established"
+  },
+  "access": {
+    "public_documentation_only": true,
+    "dataset_metadata_or_file_inventory_accessed": false,
+    "dataset_rows_accessed": false,
+    "media_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  },
+  "reason_not_admitted": [
+    "The official source does not establish licensing for the underlying creator media or derived evaluation results.",
+    "An immutable ModelScope revision, file inventory, and hashes were not verified.",
+    "Original-source grouping and overlap with project data or encoder pretraining remain unknown.",
+    "The benchmark is a narrow evaluation set and explicitly does not support training/fine-tuning.",
+    "It does not alone establish product-level necessity of both audio and video."
+  ],
+  "report": "docs/pretrained_reuse/R2_AV_SYNCBENCH_SOURCE_DATA_SCREEN_20261209.md"
+}
