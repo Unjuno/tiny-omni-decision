@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "name": "FAIR-Play",
+    "official_repository": "facebookresearch/FAIR-Play",
+    "official_repository_revision": "2666d6caf2d126ae43a84841e94e0c9ae24b3e2d",
+    "commit_date_utc": "2021-09-21T18:17:37Z",
+    "repository_archived": true,
+    "readme_git_blob": "c9a8b95dd87954e759928183b1356902b1092206",
+    "license_git_blob": "a6d7fd364bcc113164fb923e4eb53ae6fd75cae4",
+    "dataset_license_claim": "CC-BY-4.0",
+    "reported_clip_count": 1871,
+    "reported_total_hours": 5.2,
+    "reported_clip_duration_seconds": 10,
+    "reported_room_count": 1,
+    "reported_volunteer_count": 20,
+    "reported_performance_types": ["solo", "duet", "multiplayer"],
+    "official_split_count": 10,
+    "reported_repository_payload": "approximately 100 GB",
+    "authoritative_source_task": "monaural audio plus video to binaural audio generation"
+  },
+  "metadata_audit": {
+    "tree_entry_count": 3790,
+    "tree_truncated": false,
+    "video_lfs_pointer_count": 1871,
+    "audio_lfs_pointer_count": 1871,
+    "split_index_source": "official split1 HDF5 LFS objects",
+    "split_index_total_bytes": 138985,
+    "split1_counts": {
+      "train": 1497,
+      "validation": 187,
+      "test": 187
+    },
+    "split1_unique_clip_ids": 1871,
+    "split1_pairwise_clip_id_overlap": 0,
+    "split_ids_have_video_counterpart": 1871,
+    "split_ids_have_audio_counterpart": 1871,
+    "participant_or_session_ids_in_index": false,
+    "performer_group_disjointness": "UNKNOWN"
+  },
+  "split_index_objects": [
+    {
+      "path": "splits/split1/train.h5",
+      "git_blob": "e01c1cb59afed9872a7122431fbf16f7c7cbe3ce",
+      "bytes": 108335,
+      "sha256": "25aab3aaf2f262db26b1e241f3f71828868e6a1b98e63abd09df888898c9a8a1"
+    },
+    {
+      "path": "splits/split1/val.h5",
+      "git_blob": "f1a46e3beff296c53d35885b66cdc4f46cf2a0f1",
+      "bytes": 15325,
+      "sha256": "1e47693d94f59d1fca5c898e76ad84e32bdb34b9c8b2660d2f3bba701b36dd9d"
+    },
+    {
+      "path": "splits/split1/test.h5",
+      "git_blob": "957abeb71c4c35c4dac9f48ed72b177322d418a7",
+      "bytes": 15325,
+      "sha256": "328796e0b4b6de0583497c28135f744b9f699b87046ff53c78eae8d1e5e44bd5"
+    }
+  ],
+  "gates": {
+    "dataset_license": "explicit_cc_by_4.0_claim",
+    "performer_or_composition_release_detail": "not_itemized_in_inspected_files",
+    "native_typed_decision_labels": "absent",
+    "derived_decision_label_rule": "not_defined",
+    "audio_video_complementarity_for_original_task": "supported_by_original_task_design",
+    "audio_video_complementarity_for_decision_adaptation": "not_measured",
+    "source_grouped_split": "not_established",
+    "broad_domain_coverage": "single_music_room_only"
+  },
+  "access": {
+    "repository_readme_license_and_tree_metadata": true,
+    "split_index_objects_downloaded": true,
+    "media_payload_downloaded": false,
+    "media_opened": false,
+    "model_or_gpu_used": false,
+    "sealed_audit_accessed": false,
+    "paid_compute": false,
+    "artifact_directory": "C:/CodexArtifacts/fairplay-metadata-screen-20261209-attempt-01"
+  },
+  "reason_not_admitted": [
+    "The official clip split contains no participant/session identity and does not establish performer-disjoint validation or test groups.",
+    "FAIR-Play provides no native typed Decision labels; a derived spatial-choice task and ambiguity rule are not yet frozen.",
+    "The original complementarity evidence is for mono-to-binaural generation and cannot be reported as Decision-model quality.",
+    "One music room and a music-only domain are too narrow to support general Omni Decision claims."
+  ],
+  "report": "docs/pretrained_reuse/R2_FAIRPLAY_SOURCE_TASK_SCREEN_20261209.md"
+}

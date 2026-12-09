@@ -6034,3 +6034,14 @@ the original truncation imbalance or establish generalization to new choice
 banks. The original evaluation remains unchanged; no model inference, training,
 or sealed audit was used. See the [sensitivity report](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_LENGTH_MATCHED_SENSITIVITY_20261209.md)
 and [receipt](manifests/pretrained_reuse/librispeech-other500-hardneg-length-sensitivity-20261209.json).
+
+**2026-12-09 R2 FAIR-Play AV source/task screen:** At pinned official revision
+`2666d6c`, the authors' CC BY 4.0 dataset includes 1,871 paired clips from 20
+volunteers in one music room. Official split 1 has 1,497/187/187 clip IDs with
+zero clip overlap and complete audio/video path pairing, but its indices have
+no participant/session identity; performer-held-out separation is UNKNOWN.
+The original mono-to-binaural task supports cross-modal complementarity, but
+typed Decision labels and group-independent splits are still missing. No media
+or model was used; keep `REVIEW_NOT_ADMITTED` for fitting pending a valid group
+split and a frozen Decision-target rule. See the [source/task screen](docs/pretrained_reuse/R2_FAIRPLAY_SOURCE_TASK_SCREEN_20261209.md)
+and [machine receipt](manifests/pretrained_reuse/fairplay-source-task-screen-20261209.json).
