@@ -41,7 +41,7 @@
     "external_result_path": "C:/CodexArtifacts/librispeech-other500-choice-group-connectivity-20261209-attempt-02/audit.json",
     "external_result_sha256": "94acde02911cfe349499d5058b0b88419f4fc4e31bfb9b31b351b757b084d5cc",
     "implementation_sha256": "b0ee07b4a3fa54e873b8b86b1e957e11f43dd594f95639a422a549ae3260f4cc",
-    "test_sha256": "8f15528c1025288d55bb31392636ee886d3cedb4330c48d69b5ab74cf21cd7ac"
+    "test_sha256": "f226276f693b72cc7505a3fb5677918125f8f76e292b14f6968f7e298da284f7"
   },
   "report": "docs/pretrained_reuse/R2_LIBRISPEECH_CHOICE_GROUP_CONNECTIVITY_20261209.md"
 }

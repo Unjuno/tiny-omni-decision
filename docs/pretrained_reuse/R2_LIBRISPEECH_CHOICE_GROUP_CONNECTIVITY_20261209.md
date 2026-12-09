@@ -36,10 +36,9 @@ sealed-audit access occurred.
 - Audit implementation SHA-256:
   `b0ee07b4a3fa54e873b8b86b1e957e11f43dd594f95639a422a549ae3260f4cc`.
 - Test file SHA-256:
+  `f226276f693b72cc7505a3fb5677918125f8f76e292b14f6968f7e298da284f7`.
 - Final immutable audit output:
   `C:/CodexArtifacts/librispeech-other500-choice-group-connectivity-20261209-attempt-02/audit.json`.
-- External result:
-  `C:/CodexArtifacts/librispeech-other500-choice-group-connectivity-20261209-attempt-01/audit.json`.
 
 Reproduction:
 
