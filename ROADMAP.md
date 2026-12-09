@@ -1,3 +1,11 @@
+**2026-12-09 R2 MEVA GPS linkage follow-up:** The pinned MEVA metadata confirms
+10-second GPS logs aligned by five-minute wall-clock video slots, but only
+clip-local activity track IDs are exposed; an authoritative GPS-logger-to-person
+track mapping was not found. Timing alone cannot establish a both-input-required
+task. Keep MEVA out of multimodal fitting until identity linkage and an
+independent grouped split are available. No GPS archive, video, model, or GPU
+was used. See the [follow-up](docs/pretrained_reuse/R2_MEVA_GPS_ACTOR_LINKAGE_FOLLOWUP_20261209.md).
+
 **2026-12-09 R2 ANCHOR audio-visual source screen:** The pinned annotation
 release has 2,319 video records and 8,272 QA entries, but is CC BY-NC-ND,
 defers video rights to upstream sources, and declares no grouped train/validation
