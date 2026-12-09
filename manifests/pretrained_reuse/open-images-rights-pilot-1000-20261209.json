@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "open-images-train-rights-pilot-1000-20261209",
+  "status": "RIGHTS_REVIEW_OPEN_NOT_ADMITTED_FOR_FITTING",
+  "source_commit_before_audit": "4e6bb48cf0e5fbc17e694ff1a9a9769ed9e848cc",
+  "selection": {
+    "seed": 17,
+    "sample_size": 1000,
+    "unique_image_ids": 1000,
+    "unique_uploader_groups": 1000,
+    "sample_sha256": "aca63feb72037d361b9a33605bac0c2a0f779fc3725168351cdffb8c108344bd",
+    "incremental_sample_sha256": "4f1aca8b9944f0b2056e2e9f9d2de84893fbcdce2c502a0efe5c9555dff16f94"
+  },
+  "pinned_inputs": {
+    "train_metadata_sha256": "05f3d68dbbb03728d1a37e51479f4f35c062b871e1a6cae8c4cefbe0e0c80ed0",
+    "train_metadata_generation": "1526567626302755",
+    "human_verified_train_labels_sha256": "f9bec2d40b4e12d67c9f726292b5db88285713267fc3dc6496ae72839b2fd9de",
+    "boxable_class_descriptions_sha256": "2fa47fb1b87e71c90b9fbee2dc1184eb8c59601bb811ea4424b200653cedff8e",
+    "prior_100_summary_sha256": "dd23146cfac88015a0d447a077ebecdcbac48547a3e286c8e1872958a19ac58d",
+    "incremental_900_results_sha256": "8866db3cab508bacf376fb627c98147e06d22074483b761dcf971da804947120"
+  },
+  "page_results": {
+    "page_shows_cc_by_2": 809,
+    "page_shows_different_cc_license": 8,
+    "no_machine_readable_cc_license_found": 21,
+    "unavailable_landing_page": 162
+  },
+  "label_support": {
+    "candidate_images_with_verified_labels": 809,
+    "verified_image_class_rows": 4109,
+    "classes_with_positive_and_negative_in_both_splits": 38,
+    "classes_with_at_least_5_positive_and_5_negative_in_both_splits": 10,
+    "classes_with_at_least_10_positive_and_10_negative_in_both_splits": 0,
+    "split": "validation iff int(SHA256('17:' + AuthorProfileURL)[:8],16) mod 5 == 0; uploader-disjoint"
+  },
+  "result_artifacts": {
+    "rights_summary_path_outside_repository": "C:/CodexArtifacts/pretrained-reuse-r2/open-images-rights-pilot-20261209-attempt-03/rights-pilot-1000-summary-v3.json",
+    "rights_summary_sha256": "ec2ef65a088df563e5741602cb97b73afbb10406a603e87a93984aa2c5ffaa8a",
+    "label_support_path_outside_repository": "C:/CodexArtifacts/pretrained-reuse-r2/open-images-rights-pilot-20261209-attempt-03/label-support-1000-v3.json",
+    "label_support_sha256": "a1f65db65ead6280b1b6cd62a4bba892687d87247ad3778b6c0ed95b452e7393"
+  },
+  "implementation": {
+    "script": "scripts/pretrained_reuse/audit_open_images_rights_pilot_1000.py",
+    "script_sha256": "383ee583fdbfc44f4e48c448ee57813b841adbacbb9d363ee050cb1c836df7b5",
+    "tests": "tests/test_audit_open_images_rights_pilot_1000.py",
+    "tests_sha256": "8ca9285f1960e5fafe7791f915ffa045e70a084d0d45138b601aeaaac1912e29",
+    "focused_tests_passed": 3,
+    "focused_ruff": "passed"
+  },
+  "scope": {
+    "media_downloaded": false,
+    "validation_or_test_labels_accessed": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "fitting_or_model_evaluation": false,
+    "fit_admitted": false,
+    "row_level_urls_or_image_ids_committed": false
+  },
+  "limitations": [
+    "A page-displayed license does not establish uploader ownership, privacy/publicity clearance, or model-training permission.",
+    "The deterministic uploader-group screen is not a representative population estimate or a model validation benchmark.",
+    "Missing verification rows are unknown rather than negative labels.",
+    "This is an image-only candidate and provides no evidence for multimodal fusion quality."
+  ]
+}

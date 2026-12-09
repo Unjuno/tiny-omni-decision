@@ -678,6 +678,20 @@ no image media, labels, model, GPU, or evaluation data was used. See
 [rights pilot](docs/pretrained_reuse/R2_OPEN_IMAGES_TRAIN_RIGHTS_PILOT_20261208.md)
 and [manifest](manifests/pretrained_reuse/open-images-train-rights-pilot-20261208.json).
 
+**2026-12-09 R2 Open Images TRAIN rights and label-support expansion:** The
+same seed-17 uploader-group selection was expanded to 1,000 unique images and
+1,000 unique uploaders. Flickr pages displayed CC BY 2.0 for 809; 162 pages
+were unavailable, 21 had no machine-readable license, and eight displayed a
+different CC license. Human-verified TRAIN labels provide at least five
+positives and negatives per side in a deterministic uploader-disjoint split
+for ten classes. This is a promising narrow-task candidate screen, not legal
+clearance, a representative estimate, or model validation. Open Images remains
+not admitted for fitting pending item-level rights, attribution and
+privacy/publicity review. No pixels, evaluation labels, model, GPU, or fitting
+were used. See [the 1,000-uploader report](docs/pretrained_reuse/R2_OPEN_IMAGES_TRAIN_RIGHTS_PILOT_1000_20261209.md),
+[manifest](manifests/pretrained_reuse/open-images-rights-pilot-1000-20261209.json),
+and focused CPU audit script/tests.
+
 **2026-12-08 R2 Open Images TRAIN negative-label consistency follow-up:** A
 hash-pinned CPU audit joined explicit in-house negative image/class labels to
 human-drawn or human-verified TRAIN boxes. It found 0 box overlaps among
