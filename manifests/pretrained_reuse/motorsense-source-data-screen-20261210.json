@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "name": "MotorSense",
+    "hub_id": "edessa/motorsense",
+    "hub_revision": "3fec7844694f692a11d2818735aec535a001b7f7",
+    "hub_card_license_tag": "other",
+    "github_repository": "edess442/MotorSense",
+    "github_revision": "536180c611834ae81a8dea14716896284057da77",
+    "reported_recordings": 370,
+    "reported_action_segments": 5209,
+    "reported_contact_intervals": 4700,
+    "action_annotated_recordings": 85,
+    "contact_annotated_recordings": 57
+  },
+  "pinned_metadata": {
+    "hub_api_sha256": "be70dd6f2dd5524f389a162d4d62d63a96bf9994855d4ef0b56abe40cd2f3c16",
+    "dataset_card_sha256": "c91d2cd304d6861576bb688f567c84820951857fd278fa3d8df005e099425f2e",
+    "tree_page_sha256": [
+      "69ce7fa9a512eb59d97298b32ac27d1de97ce35863fb8ef7733126a80042e63f",
+      "aa38614d2b5c1049630f286802f4c321d8c2d5303ae9806e6af482da1bf185c9",
+      "4f7afb209639c235fe5c605c2b8bc836c4e2be515aee40e3382999f70109d7b0"
+    ],
+    "tree_entries": 2240,
+    "files": 1864,
+    "total_bytes": 885215118517,
+    "recording_directories": 370,
+    "recording_frame_archives": 370,
+    "recording_files": 1850,
+    "annotation_bytes": 29136132,
+    "checkpoint_bytes": 328998282,
+    "metadata_bytes": 18012,
+    "explicit_license_document_count": 0
+  },
+  "external_result": {
+    "path": "C:/CodexArtifacts/pretrained-reuse-r2-local/motorsense-release-metadata-screen-20261210-attempt-01/result.json",
+    "sha256": "bef00709e7610c31e9e82a5dfbb317176822a1e193432c23188c899145d550c"
+  },
+  "gates": {
+    "dataset_terms_for_product_training": "unresolved; paper describes research-use terms",
+    "participant_disjoint_downstream_validation": "not established",
+    "smartphone_participant_identity": "not attributed in dataset card",
+    "annotation_agreement_or_human_review": "not established in inspected public materials",
+    "sampled_window_signal_quality": "paper reports about 4% candidate training windows dropped for EMG gaps, saturation, or artifacts",
+    "audio_payload": "not present in pinned Hub recording file inventory",
+    "supplied_option_decision_contract": "not supplied; action/contact tasks need a predeclared conversion",
+    "product_relevant_claim": "narrow video plus EMG/IMU sensorimotor tasks only"
+  },
+  "access": {
+    "public_repository_metadata_accessed": true,
+    "dataset_card_accessed": true,
+    "file_inventory_accessed": true,
+    "annotation_file_contents_accessed": false,
+    "media_or_sensor_payload_accessed": false,
+    "model_or_gpu_used": false,
+    "training_or_evaluation_performed": false,
+    "paid_compute": false
+  },
+  "reason_not_admitted": [
+    "Hub terms are underspecified for product training and the pinned tree has no explicit license/terms document.",
+    "Smartphone recordings are not attributed to participants, so a complete participant-held-out split is not established.",
+    "The public documents inspected do not establish labeler review or agreement for action/contact annotations.",
+    "The source does not supply calibrated option probabilities and the pinned recording tree exposes no audio payload."
+  ],
+  "report": "docs/pretrained_reuse/R2_MOTORSENSE_SOURCE_DATA_SCREEN_20261210.md"
+}

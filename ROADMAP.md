@@ -1,3 +1,14 @@
+**2026-12-10 R2 MotorSense source screen:** The pinned Hub tree contains 370
+recordings (the inventory is paginated), 5,209 action segments on 85
+recordings, and 4,700 contact intervals on 57 recordings; the project page's
+per-hand-expanded totals are double these counts. It is a promising narrow
+video+EMG/IMU multi-output lead, not an admitted product source: the Hub license
+tag is `other`, exact training terms are unresolved, smartphone participant
+IDs are absent, and the public materials disagree on face blurring. No
+annotations, media, or signals were opened. See the
+[screen](docs/pretrained_reuse/R2_MOTORSENSE_SOURCE_DATA_SCREEN_20261210.md)
+and [manifest](manifests/pretrained_reuse/motorsense-source-data-screen-20261210.json).
+
 **2026-12-10 R2 Open Images 2,000-row verified-label support:** Among the
 1,624 images whose current Flickr page displayed CC BY 2.0, 1,623 had human-
 verified TRAIN labels (8,135 image/class rows). Under a fixed author-profile
