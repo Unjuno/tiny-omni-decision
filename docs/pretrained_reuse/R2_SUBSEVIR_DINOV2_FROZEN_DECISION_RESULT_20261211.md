@@ -5,9 +5,12 @@
 A follow-up coordinate-only audit found that the Zarr `n_samples` CF absolute
 timestamps mostly fall outside the original catalog event windows: 2,563 / 60,000
 TRAIN rows (4.27%) and 499 / 11,527 validation rows (4.33%) match a catalog
-offset within 60 seconds. Only 173 / 5,000 TRAIN events and 31 / 1,000
-validation events have all rows matching. Relative 5-minute coordinate steps
-are present for most events, but the absolute-time provenance is unexplained.
+offset within 60 seconds. Using the pinned upstream reader's canonical
+-120-to-+120-minute frame offsets instead yields 2,780 TRAIN rows (4.63%) and
+477 validation rows (4.14%). Only 173 / 5,000 TRAIN events and 31 / 1,000
+validation events have all rows matching the event-specific catalog offsets.
+Relative 5-minute coordinate steps are present for most events, but the
+absolute-time provenance is unexplained.
 No feature or label array, prediction, checkpoint, or source dataset was
 modified during this audit. See the
 [coordinate provenance recheck](R2_SUBSEVIR_CF_TIME_PROVENANCE_RECHECK_20261211.md).
@@ -87,15 +90,15 @@ estimated.
   GLM lightning events ([paper](https://papers.neurips.cc/paper_files/paper/2020/file/fa78a16157fed00d7a80515818432169-Paper.pdf)).
   The publisher's [reader code](https://github.com/MIT-AI-Accelerator/neurips-2020-sevir/blob/master/src/data/utils.py)
   defines each lightning frame as flashes from the preceding five-minute
-  interval, with a special first-frame duplication. We have not verified
-  that sub-SEVIR's frame coordinates and 12-row selection preserve that exact
-  convention for every row. A coordinate-only follow-up found that the
-  declared CF timestamps mostly fall outside the catalog event windows.
+  interval, with a special first-frame duplication. A coordinate-only follow-up
+  found that the declared CF timestamps mostly fall outside both the catalog
+  event windows and the pinned upstream reader's canonical frame offsets.
   Absolute time is unusable until the publisher transform is explained. Treat
   this result as a per-row classification probe, not verified contemporaneous
-  detection; do not design a forecast target from these timestamps.
-  The reader URL currently points to the repository's mutable `master` branch;
-  it is a warning about upstream convention, not a pinned sub-SEVIR transform.
+  detection; do not design a forecast target from these timestamps. The reader
+  implementation is pinned at
+  [`eie-sevir/generator.py@eb061805`](https://github.com/MIT-AI-Accelerator/eie-sevir/blob/eb061805d61daba07572da4753a165b0ad64d5c3/sevir/generator.py); this still
+  does not establish how sub-SEVIR was transformed.
 - Validation positive prevalence is 55.83%, versus 50.41% in TRAIN. This
   shift is reported, not corrected by validation tuning. No records were
   dropped to simplify the evaluation.

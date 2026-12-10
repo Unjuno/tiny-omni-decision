@@ -28,13 +28,16 @@
       "report": "docs/pretrained_reuse/R2_SUBSEVIR_CF_TIME_PROVENANCE_RECHECK_20261211.md",
       "train_rows_matching_catalog_window": 2563,
       "train_rows_total": 60000,
+      "train_rows_matching_pinned_reader_frame_offsets": 2780,
       "validation_rows_matching_catalog_window": 499,
       "validation_rows_total": 11527,
+      "validation_rows_matching_pinned_reader_frame_offsets": 477,
       "tolerance_seconds": 60,
       "features_or_labels_loaded": false
     },
-    "upstream_reader_reference": "https://github.com/MIT-AI-Accelerator/neurips-2020-sevir/blob/master/src/data/utils.py",
-    "upstream_reader_revision_pinned": false,
+    "upstream_reader_reference": "https://github.com/MIT-AI-Accelerator/eie-sevir/blob/eb061805d61daba07572da4753a165b0ad64d5c3/sevir/generator.py",
+    "upstream_reader_revision": "eb061805d61daba07572da4753a165b0ad64d5c3",
+    "upstream_reader_revision_pinned": true,
     "train": {
       "rows": 60000,
       "events": 5000,

@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 _CF_MINUTES_RE = re.compile(r"^minutes since (.+)$")
+_UPSTREAM_READER_REVISION = "eb061805d61daba07572da4753a165b0ad64d5c3"
 
 
 def parse_cf_minutes_origin(units: str) -> datetime:
@@ -60,8 +61,10 @@ def audit_time_alignment(
         raise ValueError(f"Catalog is missing event IDs: {sorted(missing_catalog_ids)[:10]}")
 
     matches = 0
+    canonical_reader_matches = 0
     row_errors: list[float] = []
     all_event_rows_match = 0
+    all_event_rows_canonical_match = 0
     event_spacing_5min = 0
     event_monotonic = 0
     events_with_at_least_two_rows = 0
@@ -76,6 +79,14 @@ def audit_time_alignment(
         row_errors.extend(errors)
         row_matches = [error * 60 <= tolerance_seconds for error in errors]
         matches += sum(row_matches)
+        canonical_offsets = list(range(-120, 121, 5))
+        canonical_matches = [
+            closest_catalog_offset_error_minutes(time, center, canonical_offsets) * 60
+            <= tolerance_seconds
+            for time in times
+        ]
+        canonical_reader_matches += sum(canonical_matches)
+        all_event_rows_canonical_match += all(canonical_matches)
         all_event_rows_match += all(row_matches)
         deltas = [
             (times[i] - center).total_seconds() / 60.0 for i in range(len(times))
@@ -112,9 +123,19 @@ def audit_time_alignment(
         "row_count": len(event_ids),
         "event_count": len(rows_by_id),
         "n_samples_units": units,
+        "upstream_reader_revision": _UPSTREAM_READER_REVISION,
+        "upstream_reader_reference": (
+            "https://github.com/MIT-AI-Accelerator/eie-sevir/blob/"
+            f"{_UPSTREAM_READER_REVISION}/sevir/generator.py"
+        ),
         "catalog_match_tolerance_seconds": tolerance_seconds,
         "rows_with_cf_time_inside_catalog_minute_offsets": matches,
         "row_match_fraction": matches / len(event_ids),
+        "rows_with_cf_time_inside_upstream_reader_frame_offsets": canonical_reader_matches,
+        "upstream_reader_frame_offset_rule": (
+            "-120 to +120 minutes inclusive in 5-minute increments"
+        ),
+        "events_with_all_rows_inside_upstream_reader_frame_offsets": all_event_rows_canonical_match,
         "events_with_all_rows_inside_catalog_offsets": all_event_rows_match,
         "events_with_all_rows_inside_catalog_offsets_fraction": (
             all_event_rows_match / len(rows_by_id)

@@ -5,11 +5,13 @@ views. Combined satellite+radar reached 89.49% validation Accuracy (NLL 0.2531,
 Brier 0.0774, ECE 0.0256); source-group paired bootstrap supports an Accuracy
 gain over both single views, while combined ECE is slightly worse. A follow-up
 coordinate-only audit found only 4.27% of TRAIN and 4.33% of validation
-`n_samples` timestamps match their catalog event window. Preserve these metrics
-as per-row publisher-label classification only; feature-to-label source-time
-alignment and the publisher timestamp transform are unknown. Do not treat this
-as verified contemporaneous detection, temporal reasoning, forecasting, or
-Omni quality. See the [result](docs/pretrained_reuse/R2_SUBSEVIR_DINOV2_FROZEN_DECISION_RESULT_20261211.md)
+`n_samples` timestamps match their event-specific catalog offsets. Against the
+pinned upstream reader's canonical frame windows, only 4.63% of TRAIN and
+4.14% of validation timestamps match. Preserve these metrics as per-row
+publisher-label classification only; feature-to-label source-time alignment
+and the publisher timestamp transform are unknown. Do not treat this as
+verified contemporaneous detection, temporal reasoning, forecasting, or Omni
+quality. See the [result](docs/pretrained_reuse/R2_SUBSEVIR_DINOV2_FROZEN_DECISION_RESULT_20261211.md)
 and [timestamp audit](docs/pretrained_reuse/R2_SUBSEVIR_CF_TIME_PROVENANCE_RECHECK_20261211.md).
 
 **2026-12-10 R2 sub-SEVIR TRAIN receipt:** The official sub-SEVIR v0.1 archive
