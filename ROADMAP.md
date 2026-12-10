@@ -1,16 +1,16 @@
-**2026-12-11 R2 sub-SEVIR frozen Path A result:** the pinned frozen DINOv2-S
-features and fixed 385-parameter readouts ran on 60,000 publisher TRAIN frames
-and 11,527 publisher-validation frames across three source views. Combined
-satellite+radar reached 89.49% validation Accuracy (NLL 0.2531, Brier 0.0774,
-ECE 0.0256); source-group paired bootstrap supports an Accuracy gain over both
-single views, while the combined ECE is slightly worse. This is inspected,
-non-blind frame-level lightning-label classification; exact label-to-frame
-timing is unresolved, so this is not forecasting or Omni quality.
-Target labels have internal mask consistency but no independent human
-adjudication, and upstream lightning-bin timing still needs verification for
-the sub-SEVIR row selection. Retain the data-quality and temporal-task gates
-before expanding.
-See [results and limitations](docs/pretrained_reuse/R2_SUBSEVIR_DINOV2_FROZEN_DECISION_RESULT_20261211.md).
+**2026-12-11 R2 sub-SEVIR frozen Path A result and data qualification:** the
+pinned frozen DINOv2-S features and fixed 385-parameter readouts ran on 60,000
+publisher TRAIN rows and 11,527 publisher-validation rows across three source
+views. Combined satellite+radar reached 89.49% validation Accuracy (NLL 0.2531,
+Brier 0.0774, ECE 0.0256); source-group paired bootstrap supports an Accuracy
+gain over both single views, while combined ECE is slightly worse. A follow-up
+coordinate-only audit found only 4.27% of TRAIN and 4.33% of validation
+`n_samples` timestamps match their catalog event window. Preserve these metrics
+as per-row publisher-label classification only; feature-to-label source-time
+alignment and the publisher timestamp transform are unknown. Do not treat this
+as verified contemporaneous detection, temporal reasoning, forecasting, or
+Omni quality. See the [result](docs/pretrained_reuse/R2_SUBSEVIR_DINOV2_FROZEN_DECISION_RESULT_20261211.md)
+and [timestamp audit](docs/pretrained_reuse/R2_SUBSEVIR_CF_TIME_PROVENANCE_RECHECK_20261211.md).
 
 **2026-12-10 R2 sub-SEVIR TRAIN receipt:** The official sub-SEVIR v0.1 archive
 and extracted TRAIN Zarr are byte-verified against the publisher archive; a

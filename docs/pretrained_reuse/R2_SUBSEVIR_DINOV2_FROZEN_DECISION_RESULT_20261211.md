@@ -1,11 +1,29 @@
 # sub-SEVIR frozen DINOv2 Decision result — 2026-12-11
 
+## Data-provenance qualification added 2026-12-11
+
+A follow-up coordinate-only audit found that the Zarr `n_samples` CF absolute
+timestamps mostly fall outside the original catalog event windows: 2,563 / 60,000
+TRAIN rows (4.27%) and 499 / 11,527 validation rows (4.33%) match a catalog
+offset within 60 seconds. Only 173 / 5,000 TRAIN events and 31 / 1,000
+validation events have all rows matching. Relative 5-minute coordinate steps
+are present for most events, but the absolute-time provenance is unexplained.
+No feature or label array, prediction, checkpoint, or source dataset was
+modified during this audit. See the
+[coordinate provenance recheck](R2_SUBSEVIR_CF_TIME_PROVENANCE_RECHECK_20261211.md).
+
+The metrics below remain the observed result on publisher Zarr rows. Read them
+as **per-row classification of publisher lightning-labels**; verified
+same-time meteorological detection, sequence modeling, and forecasting are
+not established. The audit also does not independently verify feature-to-label
+alignment against original source timestamps.
+
 ## Result
 
 A frozen-feature Path A experiment completed on the publisher TRAIN and
 publisher validation partitions. A fixed 385-parameter logistic readout was
 fitted separately on each of three input views from the same pinned DINOv2-S
-encoder. This is a **frame-level binary lightning-label classification** probe;
+encoder. This is a **per-row binary lightning-label classification** probe;
 it is not a verified forecast task or a general multimodal Decision benchmark.
 
 The combined satellite-plus-radar view was best on validation Accuracy, NLL
@@ -69,10 +87,13 @@ estimated.
   GLM lightning events ([paper](https://papers.neurips.cc/paper_files/paper/2020/file/fa78a16157fed00d7a80515818432169-Paper.pdf)).
   The publisher's [reader code](https://github.com/MIT-AI-Accelerator/neurips-2020-sevir/blob/master/src/data/utils.py)
   defines each lightning frame as flashes from the preceding five-minute
-  interval, with a special first-frame duplication. We have not yet verified
+  interval, with a special first-frame duplication. We have not verified
   that sub-SEVIR's frame coordinates and 12-row selection preserve that exact
-  convention for every row. Treat this result as a contemporaneous detection
-  probe, and verify source-time alignment before designing any forecast target.
+  convention for every row. A coordinate-only follow-up found that the
+  declared CF timestamps mostly fall outside the catalog event windows.
+  Absolute time is unusable until the publisher transform is explained. Treat
+  this result as a per-row classification probe, not verified contemporaneous
+  detection; do not design a forecast target from these timestamps.
   The reader URL currently points to the repository's mutable `master` branch;
   it is a warning about upstream convention, not a pinned sub-SEVIR transform.
 - Validation positive prevalence is 55.83%, versus 50.41% in TRAIN. This

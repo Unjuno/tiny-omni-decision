@@ -1,12 +1,15 @@
 {
   "schema_version": 1,
   "experiment_id": "subsevir-dinov2-frozen-decision-path-a-20261211-attempt-01",
-  "status": "PASS_NARROW_DEVELOPMENT_RESULT",
+  "status": "QUALIFIED_ROW_LEVEL_DEVELOPMENT_RESULT",
   "source_commit": "c5cd373879494f517bfac2a9bd282d9b381a8aaf",
   "task": {
-    "name": "frame-level binary lightning-label classification",
+    "name": "per-row binary publisher lightning-label classification",
     "forecasting": false,
     "exact_label_to_frame_timing_verified": false,
+    "declared_cf_time_matches_catalog_window": false,
+    "absolute_timestamps_usable_for_temporal_tasks": false,
+    "time_provenance_status": "mismatch_observed_for_most_rows; publisher_transform_unknown",
     "general_omni_quality_claim": false,
     "publisher_test_partition_received": false,
     "validation_is_blind": false,
@@ -20,7 +23,16 @@
     "catalog_revision": "eb061805d61daba07572da4753a165b0ad64d5c3",
     "catalog_sha256": "3209386cde96ffa80ccec3c1919090ffc601333cc651116f9fc48f224a5c2f57",
     "target": "publisher label_1d_class; internally matches any positive spatial label pixel",
-    "upstream_lightning_bin_note": "Original SEVIR reader describes lightning frames as preceding 5-minute bins, with a special first-frame duplication; whether the sub-SEVIR row selection preserves this exact timing is not verified.",
+    "upstream_lightning_bin_note": "Original SEVIR reader describes lightning frames as preceding 5-minute bins, with a special first-frame duplication; a coordinate-only audit found that most declared sub-SEVIR CF timestamps fall outside the corresponding catalog event windows. The publisher transform and feature-label source-time alignment remain unknown.",
+    "timestamp_provenance_audit": {
+      "report": "docs/pretrained_reuse/R2_SUBSEVIR_CF_TIME_PROVENANCE_RECHECK_20261211.md",
+      "train_rows_matching_catalog_window": 2563,
+      "train_rows_total": 60000,
+      "validation_rows_matching_catalog_window": 499,
+      "validation_rows_total": 11527,
+      "tolerance_seconds": 60,
+      "features_or_labels_loaded": false
+    },
     "upstream_reader_reference": "https://github.com/MIT-AI-Accelerator/neurips-2020-sevir/blob/master/src/data/utils.py",
     "upstream_reader_revision_pinned": false,
     "train": {
