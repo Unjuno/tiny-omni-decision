@@ -1,7 +1,8 @@
 import pytest
-import torch
 
-from tiny_omni_decision.fairplay_spatial_model import (
+torch = pytest.importorskip("torch")
+
+from tiny_omni_decision.fairplay_spatial_model import (  # noqa: E402
     FairPlaySharedLatentReadout,
     fairplay_parity_loss,
 )
