@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "vizwiz-train-vote-panel-reproducibility-20261210",
+  "status": "TRAIN_ONLY_ANNOTATION_STABILITY_DIAGNOSTIC",
+  "source_commit": "91626ce7e9630762042c7ef7f9f0d7a5fbeb4593",
+  "inputs": {
+    "train_jsonl_sha256": "7526cfeec4dd6c35ffec18816a421ea1ecb1fb12a6ca364c5b97834fc6230738",
+    "split_manifest_sha256": "86d065c347e0d1db4f6c093f118d90205c41a05806b192e1a7ff5fc6b8a7964f",
+    "vote_summary_path": "D:\\CodexArtifacts\\pretrained-reuse-r2-local\\vizwiz-train-vote-distribution-20261207-attempt-01\\summary.json",
+    "vote_summary_sha256": "804552f2a86a8bd13762935e68bf82e7d3c234cbbcaa9ac0fe310cc3f754c64d"
+  },
+  "method": {
+    "votes_per_row": 10,
+    "votes_per_panel": 5,
+    "allocations_per_row": 252,
+    "majority_rule": "strict majority over normalized literal unanswerable versus all other responses",
+    "enumeration": "exact from aggregate unanswerable-vote histograms"
+  },
+  "results": {
+    "rows": 15392,
+    "all_rows": {
+      "disagreeing_panel_assignments": 459234,
+      "all_panel_assignments": 3878784,
+      "disagreement_rate": 0.11839638402138403
+    },
+    "unanswerable": {
+      "rows": 4149,
+      "disagreeing_panel_assignments": 248454,
+      "all_panel_assignments": 1045548,
+      "disagreement_rate": 0.23763041008160313
+    },
+    "other": {
+      "rows": 10152,
+      "disagreeing_panel_assignments": 189828,
+      "all_panel_assignments": 2558304,
+      "disagreement_rate": 0.07420072047731623
+    },
+    "yes_no": {
+      "rows": 823,
+      "disagreeing_panel_assignments": 17940,
+      "all_panel_assignments": 207396,
+      "disagreement_rate": 0.08650118613666609
+    },
+    "number": {
+      "rows": 268,
+      "disagreeing_panel_assignments": 3012,
+      "all_panel_assignments": 67536,
+      "disagreement_rate": 0.04459843638948117
+    }
+  },
+  "scope": {
+    "train_only": true,
+    "validation_test_or_sealed_audit_accessed": false,
+    "media_or_model_accessed": false,
+    "training_or_checkpoint_selection": false,
+    "labels_or_rows_changed": false,
+    "gpu_or_paid_compute_used": false
+  },
+  "artifacts": {
+    "script_sha256": "7f29e127285059af01d15e118c99a5eccfa1fa89fa02e166c6d9166500e17b5b",
+    "test_sha256": "c1f415eab9a8f86b4e7c814ae17708a3feec2a340a076c403718f74c10f7cc35",
+    "result_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\vizwiz-train-vote-panel-reproducibility-20261210-attempt-01\\result.json",
+    "result_sha256": "ec3a1b08d503635ca7117b6cf754cda73b09d13faf80c5e6bb6d3e02ab37021e"
+  },
+  "interpretation_limit": "This is a conditional stability diagnostic over the same recorded ten votes, not independent adjudication, a model accuracy ceiling, a label-error rate, or a source-admission decision."
+}

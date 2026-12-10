@@ -1,3 +1,13 @@
+**2026-12-10 R2 VizWiz train-label stability:** An exact CPU-only enumeration
+of all 252 ways to divide each existing ten-vote TRAIN response into two
+five-vote panels found an 11.84% majority disagreement rate overall and
+23.76% for the publisher's `unanswerable` type. This supports prioritizing
+label/observability quality before model changes, but is not adjudication or an
+accuracy ceiling. No examples were changed, and no validation/test/sealed
+audit, model, or GPU was used. No new source is admitted. See the
+[analysis](docs/pretrained_reuse/R2_VIZWIZ_TRAIN_VOTE_PANEL_REPRODUCIBILITY_20261210.md)
+and [manifest](manifests/pretrained_reuse/vizwiz-train-vote-panel-reproducibility-20261210.json).
+
 **2026-12-09 R2 LibriSpeech choice-bank source connectivity:** A CPU-only
 metadata audit of the hash-pinned 352-question hard/random development cohort
 found all questions in one connected component when target and distractor
