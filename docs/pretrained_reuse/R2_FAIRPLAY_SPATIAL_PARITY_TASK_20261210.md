@@ -109,4 +109,3 @@ AV reasoning or 95–98% Omni Decision quality.
 - Audit existing train media:
   `python scripts/audit_fairplay_spatial_samples.py --media-dir C:\CodexArtifacts\pretrained-reuse-r2\fair-play-runtime-samples-20261031 --train-split <split1/train.txt> --download-receipt C:\CodexArtifacts\pretrained-reuse-r2\fair-play-runtime-samples-20261031\download-timing.json --output <new-output.json>`.
 - Effective corpus rows SHA-256: train `272036b16983f7255a817a45e931a9d0e7a09c6445dfce8776018c131f658c28`; validation `60e24573e64b5af8e04a14c00de8e83fed37780232a7dcfd8b3f5181f65f07b8`.
-
