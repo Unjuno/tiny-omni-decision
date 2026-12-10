@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "open-images-current-page-rights-pilot-2000-20261210",
+  "status": "RIGHTS_REVIEW_OPEN_NOT_ADMITTED_FOR_FITTING",
+  "analysis": {
+    "script": "scripts/pretrained_reuse/aggregate_open_images_rights_pilot_2000.py",
+    "script_sha256": "37ae3e8ba4ec19bf4fc8bfd0c8b045da78c21e4ad98084f6d520afc7e878515f",
+    "test": "tests/test_aggregate_open_images_rights_pilot_2000.py",
+    "test_sha256": "fafcbbaddea0de15cb00a671c8984b7e195f98e62215824dd16c393d5cf47a88",
+    "result_path_outside_git": "C:/CodexArtifacts/open-images-rights-pilot-2000-aggregate-20261210-attempt-01/result.json",
+    "result_sha256": "483b3e771a76345bd99144116fdec4995c8c6fa87f58649a8b119166aa54ba0f",
+    "seed": 17,
+    "training_or_model_selection": false,
+    "gpu_used": false,
+    "media_downloaded": false,
+    "sealed_audit_accessed": false
+  },
+  "inputs": {
+    "source_metadata_sha256": "05f3d68dbbb03728d1a37e51479f4f35c062b871e1a6cae8c4cefbe0e0c80ed0",
+    "ordered_full_sample_sha256": "a592fdeda44d59be947fa2df4f9c791c6920f4e99913a47f95b7bd4de1099ff1",
+    "first_sample_sha256": "aca63feb72037d361b9a33605bac0c2a0f779fc3725168351cdffb8c108344bd",
+    "first_results_sha256": "0e6f317c32c085bdbfcbf0d38ff857149517065eb041b4a4ba8ee997471350b2",
+    "second_sample_sha256": "57ccdfd7b1f27de722dd1a7c5dec1aa465a929823a47b9257eb9354cef70582b",
+    "second_results_sha256": "683a76035d6bf0f7c0f6eb206338cc192015c62cb7761af5f00dfe97f4e00835"
+  },
+  "selection": {
+    "train_rows": 2000,
+    "unique_image_ids": 2000,
+    "unique_author_profiles": 2000,
+    "first_and_second_sample_image_overlap": 0,
+    "first_and_second_sample_author_profile_overlap": 0
+  },
+  "current_page_results": {
+    "page_shows_cc_by_2": 1624,
+    "page_shows_different_cc_license": 19,
+    "unavailable_landing_page": 318,
+    "no_machine_readable_cc_license_found": 36,
+    "unverified_fetch_error": 3,
+    "current_page_cc_by_2_fraction": 0.812,
+    "different_current_license_ids": {
+      "by-nc-sa/2.0": 9,
+      "by-nc/2.0": 3,
+      "by-nd/2.0": 1,
+      "by-sa/2.0": 3,
+      "by/3.0": 1,
+      "by/4.0": 3
+    }
+  },
+  "limitations": [
+    "fixed hash-ranked pilot, not a population-rate estimate",
+    "current page license does not establish collection-time license, uploader authority, privacy/publicity rights, or intended model-training permission",
+    "unavailable, unparseable, and timed-out pages remain unknown",
+    "page-level rights visibility does not resolve verified-label support or group-independent task quality",
+    "Open Images remains unadmitted for fitting"
+  ]
+}

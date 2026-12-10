@@ -1,3 +1,13 @@
+**2026-12-10 R2 Open Images 2,000-page rights pilot:** On a fixed, disjoint
+seed-17 sample of 2,000 TRAIN images, 1,624 Flickr pages currently displayed
+CC BY 2.0; 19 displayed a different CC license, 318 were unavailable, 36 had
+no machine-readable license, and 3 timed out. A visible current page license
+does not establish collection-time rights, uploader authority, or permission
+for intended model use. `fit_admitted=false` remains; verified-label support
+is independently weak. No pixels, model, or GPU were used. See the
+[report](docs/pretrained_reuse/R2_OPEN_IMAGES_CURRENT_PAGE_RIGHTS_PILOT_2000_20261210.md)
+and [manifest](manifests/pretrained_reuse/open-images-current-page-rights-pilot-2000-20261210.json).
+
 **2026-12-10 R2 LibriSpeech residual-group audit:** The pinned `train-other-500`
 chapter inventory has zero remaining groups disjoint from the source-clean
 cohorts and previously selected 359 chapters across reader, project, book, and
