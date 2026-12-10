@@ -1,3 +1,13 @@
+**2026-12-10 R2 Open Images 2,000-row verified-label support:** Among the
+1,624 images whose current Flickr page displayed CC BY 2.0, 1,623 had human-
+verified TRAIN labels (8,135 image/class rows). Under a fixed author-profile
+support split, only 17 classes had at least five positives and explicit
+negatives in both partitions, 10 met a floor of 10, one met 25, and none met
+50. Missing labels remain unknown. This is a TRAIN support screen, not model
+validation; current page licenses do not admit the source for fitting. No
+pixels, model, or GPU were used. See the [report](docs/pretrained_reuse/R2_OPEN_IMAGES_2000_VERIFIED_LABEL_SUPPORT_20261210.md)
+and [manifest](manifests/pretrained_reuse/open-images-rights-pilot-2000-label-support-20261210.json).
+
 **2026-12-10 R2 Open Images 2,000-page rights pilot:** On a fixed, disjoint
 seed-17 sample of 2,000 TRAIN images, 1,624 Flickr pages currently displayed
 CC BY 2.0; 19 displayed a different CC license, 318 were unavailable, 36 had

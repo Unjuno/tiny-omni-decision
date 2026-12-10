@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "open-images-rights-pilot-2000-label-support-20261210",
+  "status": "TRAIN_LABEL_SUPPORT_SCREEN_ONLY_RIGHTS_NOT_CLEARED",
+  "analysis": {
+    "script": "scripts/pretrained_reuse/audit_open_images_rights_pilot_2000_label_support.py",
+    "script_sha256": "9724e506545ab854e782f86ee4d5eb47a8ebd17ef4e704703e49ad4aa951d022",
+    "test": "tests/test_audit_open_images_rights_pilot_2000_label_support.py",
+    "test_sha256": "9f032d386593446b0924573e1ef612fec51744bd2d27af76191bb84d24778245",
+    "result_path_outside_git": "C:/CodexArtifacts/open-images-rights-label-support-2000-20261210-attempt-01/result.json",
+    "result_sha256": "d2beb65cb667c1850941fdd1ceb6d7b9b9801225e884598a78c75c1b56c82a73",
+    "independent_rerun_result_sha256": "d2beb65cb667c1850941fdd1ceb6d7b9b9801225e884598a78c75c1b56c82a73",
+    "media_downloaded": false,
+    "pixels_accessed": false,
+    "model_loaded": false,
+    "gpu_used": false,
+    "training_or_model_evaluation": false,
+    "sealed_audit_accessed": false
+  },
+  "inputs": {
+    "sample_sha256": "a592fdeda44d59be947fa2df4f9c791c6920f4e99913a47f95b7bd4de1099ff1",
+    "first_sample_sha256": "aca63feb72037d361b9a33605bac0c2a0f779fc3725168351cdffb8c108344bd",
+    "first_page_results_sha256": "0e6f317c32c085bdbfcbf0d38ff857149517065eb041b4a4ba8ee997471350b2",
+    "second_sample_sha256": "57ccdfd7b1f27de722dd1a7c5dec1aa465a929823a47b9257eb9354cef70582b",
+    "second_page_results_sha256": "683a76035d6bf0f7c0f6eb206338cc192015c62cb7761af5f00dfe97f4e00835",
+    "rights_aggregate_sha256": "483b3e771a76345bd99144116fdec4995c8c6fa87f58649a8b119166aa54ba0f",
+    "train_verified_labels_sha256": "f9bec2d40b4e12d67c9f726292b5db88285713267fc3dc6496ae72839b2fd9de",
+    "display_name_reference_sha256": "2fa47fb1b87e71c90b9fbee2dc1184eb8c59601bb811ea4424b200653cedff8e"
+  },
+  "support": {
+    "sample_train_images": 2000,
+    "unique_author_profiles": 2000,
+    "current_page_cc_by_2_candidates": 1624,
+    "internal_group_split_train_images": 1342,
+    "internal_group_split_validation_images": 282,
+    "images_with_verified_labels": 1623,
+    "verified_image_class_rows": 8135,
+    "classes_with_both_polarities_in_each_split": 62,
+    "classes_meeting_per_split_positive_negative_floor": {
+      "5": 17,
+      "10": 10,
+      "25": 1,
+      "50": 0
+    },
+    "plant_counts": {
+      "train_positive": 197,
+      "train_explicit_negative": 135,
+      "validation_positive": 40,
+      "validation_explicit_negative": 25
+    }
+  },
+  "limitations": [
+    "hash-ranked fixed TRAIN sample, not a population-rate estimate",
+    "current page CC BY 2.0 display is not collection-time legal clearance or proof of model-training permission",
+    "missing verified labels were treated as unknown, not negative",
+    "internal author-profile split is a support diagnostic, not model validation",
+    "no task admission or model quality claim"
+  ]
+}
