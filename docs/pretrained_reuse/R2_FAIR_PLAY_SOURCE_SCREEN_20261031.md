@@ -67,3 +67,11 @@ independently verifiable scene/recording-group split with at least the
 provisional validation-group floor and a predeclared task not duplicating the
 existing correspondence evaluation becomes available. Keep this source screen
 separate from the Perception Test correspondence artifacts.
+
+## Follow-up: spatial transform-parity task (2026-12-10)
+
+The earlier statement concerns recording retrieval only. A distinct left/right
+spatial transform-parity task has now been preflighted using the same pinned
+source. It remains unadmitted for quality claims pending stereo-preserving
+runtime support, independent group verification, participant-use scope, and
+more validation groups. See the [task report](R2_FAIRPLAY_SPATIAL_PARITY_TASK_20261210.md).

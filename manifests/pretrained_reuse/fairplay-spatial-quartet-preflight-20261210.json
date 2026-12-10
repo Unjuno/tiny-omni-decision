@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "PREFLIGHT_ONLY_NOT_ADMITTED_FOR_QUALITY_CLAIMS",
+  "task_id": "fairplay_lr_transform_parity_v1",
+  "source": {
+    "repository": "facebookresearch/FAIR-Play",
+    "revision": "2666d6caf2d126ae43a84841e94e0c9ae24b3e2d",
+    "split_repository": "SheldonTsui/PseudoBinaural_CVPR2021",
+    "split_revision": "87f7be08d41748995c561ad1dc7bda453d4ee553",
+    "split_name": "split1"
+  },
+  "target": {
+    "options": [
+      "different",
+      "same"
+    ],
+    "rule": "same iff the applied audio-channel-swap and video-horizontal-reflection bits are equal",
+    "claim_limit": "relative transform parity only; original physical AV orientation is not independently verified",
+    "unimodal_accuracy_ceiling_by_construction": 0.5
+  },
+  "split_integrity": {
+    "train_ids_sha256": "b47a45af24cab9657d4096a9f960c2e5c8afc38af15f93862ee871f4f98b3997",
+    "validation_ids_sha256": "d615ffea53d8c2f1b257e980d3c292af13c163f9830031164e052e8590eb1910",
+    "train_validation_clip_overlap": 0,
+    "test_ids_loaded": false,
+    "scene_grouping": "reported by split authors; not independently recomputable from ID-only lists",
+    "performer_or_session_disjointness": "UNKNOWN"
+  },
+  "train": {
+    "groups": 1497,
+    "rows": 5988,
+    "unique_audio_assets": 1497,
+    "unique_video_assets": 1497,
+    "class_counts": {
+      "0": 2994,
+      "1": 2994
+    },
+    "each_unimodal_input_has_both_labels": true,
+    "jsonl_sha256": "272036b16983f7255a817a45e931a9d0e7a09c6445dfce8776018c131f658c28"
+  },
+  "validation": {
+    "groups": 187,
+    "rows": 748,
+    "unique_audio_assets": 187,
+    "unique_video_assets": 187,
+    "class_counts": {
+      "0": 374,
+      "1": 374
+    },
+    "each_unimodal_input_has_both_labels": true,
+    "jsonl_sha256": "60e24573e64b5af8e04a14c00de8e83fed37780232a7dcfd8b3f5181f65f07b8"
+  },
+  "remaining_gates": {
+    "participant_use_scope": "UNKNOWN",
+    "validation_group_count_below_provisional_200": true,
+    "physical_orientation_truth": "not independently verified",
+    "stereo_preserving_audio_runtime": "not implemented or evaluated",
+    "spatial_video_features": "not evaluated",
+    "model_quality": "not evaluated"
+  },
+  "media_diagnostic": {
+    "artifact_path": "C:/CodexArtifacts/fairplay-spatial-quartet-v0-20261210-attempt-01/media-transform-diagnostic.json",
+    "artifact_sha256": "c281cc745b9d61295684390b210603cc7f068cb929bb1b8555275bd0cb2b13c1",
+    "clip_ids": ["000383", "001032", "001289"],
+    "all_existing_audio_mean_downmixes_equal_after_lr_swap": true,
+    "maximum_mono_waveform_delta": 0.0,
+    "all_sampled_video_double_reflections_exact": true
+  },
+  "generated_corpus_artifacts": {
+    "directory": "C:/CodexArtifacts/fairplay-spatial-quartet-v0-20261210-attempt-01",
+    "train_jsonl_sha256": "272036b16983f7255a817a45e931a9d0e7a09c6445dfce8776018c131f658c28",
+    "validation_jsonl_sha256": "60e24573e64b5af8e04a14c00de8e83fed37780232a7dcfd8b3f5181f65f07b8",
+    "media_copied_to_git": false
+  },
+  "access": {
+    "train_media_reused_from_existing_artifact": true,
+    "new_media_downloaded": false,
+    "validation_media_opened": false,
+    "test_media_or_labels_accessed": false,
+    "model_or_gpu_used": false,
+    "paid_compute": false
+  }
+}

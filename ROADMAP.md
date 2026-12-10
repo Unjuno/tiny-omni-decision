@@ -6057,3 +6057,15 @@ does not admit FAIR-Play for Decision fitting: labels, ambiguity rules, and
 both-input necessity remain unverified. No media or GPU was used. See the
 [split audit](docs/pretrained_reuse/R2_FAIRPLAY_PSEUDOBINAURAL_GROUP_SPLIT_AUDIT_20261209.md)
 and [manifest](manifests/pretrained_reuse/fairplay-pseudobinaural-group-split-audit-20261209.json).
+**2026-12-10 R2 FAIR-Play spatial transform-parity preflight:** A pinned,
+balanced 2×2 audio-channel-swap × video-reflection task gives each exact
+unimodal input both labels, so unimodal accuracy is 50% by construction. A
+hash-pinned split1 train/validation cohort builder generates 5,988/748 rows
+from 1,497/187 source clips; validation remains below the provisional 200
+groups, scene grouping is author-reported, and performer/session independence
+is unknown. A CPU-only check on the three existing TRAIN pairs found that the
+old audio mean-downmix makes swapped and original stereo exactly identical,
+discarding the task cue. No new media or GPU/model was used; do not reuse the
+old mono feature cache. This is a candidate for a narrow stereo-preserving
+Path A pilot, not a product-quality task yet. See [protocol and results](docs/pretrained_reuse/R2_FAIRPLAY_SPATIAL_PARITY_TASK_20261210.md)
+and [cohort manifest](manifests/pretrained_reuse/fairplay-spatial-quartet-preflight-20261210.json).
