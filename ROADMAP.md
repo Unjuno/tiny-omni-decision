@@ -1,3 +1,14 @@
+**2026-12-10 R2 sub-SEVIR TRAIN receipt:** The official sub-SEVIR v0.1 archive
+and extracted TRAIN Zarr are byte-verified against the publisher archive; a
+seed-17 metadata-only event/near-time/spatial group split is frozen, and a
+192-frame TRAIN-only smoke found finite features and binary masks. Label
+validity and physical-storm independence are not established. The received
+outer archive lacks the documented test archive, has timestamp anomalies, and
+uses shared Zarr chunks across partitions; split-specific caches are a hard
+pre-training gate. No model, validation labels, sealed-audit values, or GPU
+were used. See [audit](docs/pretrained_reuse/R2_SUB_SEVIR_TRAIN_DATA_AUDIT_20261210.md)
+and [manifest](manifests/pretrained_reuse/subsevir-train-data-audit-20261210.json).
+
 **2026-12-10 R2 SEVIR image+sensor source screen:** At pinned MIT repository
 revision `eb061805d61daba07572da4753a165b0ad64d5c3`, the catalog metadata reports
 2,412 zero-missing VIL+GLM windows across 2,231 NOAA episode IDs. A conservative

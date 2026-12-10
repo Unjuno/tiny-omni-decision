@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "audit_id": "subsevir-train-data-audit-20261210",
+  "status": "DATA_RECEIVED_SPLIT_FROZEN_TRAIN_SMOKE_ONLY",
+  "source": {
+    "dataset": "sub-SEVIR v0.1",
+    "record": "https://zenodo.org/records/7011372",
+    "license": "CC BY 4.0",
+    "outer_archive_bytes": 1974264123,
+    "outer_archive_publisher_md5": "94ae916d24224500c2f531bb61440dab",
+    "outer_archive_sha256": "3c8f89da9f28485dfa0b47f6f3394abe92cbf9be02f5c7bb6ca2deb2d6d05856",
+    "train_archive_bytes": 1432778924,
+    "train_archive_sha256": "490c61a0afb3f38e63209d1cbdb89152d53d8fcd314abdf05622cff1c1c487f9",
+    "extracted_train_files": 1434,
+    "extracted_train_bytes": 1548169173,
+    "all_extracted_files_match_archive_member": true,
+    "catalog_repository": "MIT-AI-Accelerator/eie-sevir",
+    "catalog_revision": "eb061805d61daba07572da4753a165b0ad64d5c3",
+    "catalog_bytes": 33838047,
+    "catalog_sha256": "3209386cde96ffa80ccec3c1919090ffc601333cc651116f9fc48f224a5c2f57"
+  },
+  "task_scope": {
+    "input_channels": ["ir069", "ir107", "vil", "vis"],
+    "frames_per_event": 12,
+    "minutes_per_frame": 5,
+    "spatial_size": [48, 48],
+    "target": "binary lightning-present derived from spatial class mask",
+    "scope": "narrow synchronized image/sensor temporal task"
+  },
+  "split": {
+    "seed": 17,
+    "group_rule": "same NOAA episode plus connected overlapping spatiotemporal windows; 4-hour max temporal gap and zero spatial bbox gap",
+    "candidate_groups": 2399,
+    "physical_storm_independence_verified": false,
+    "membership_directory": "C:\\CodexArtifacts\\pretrained-reuse-r2\\subsevir-group-split-20261210-attempt-01",
+    "development_membership_sha256": "b8105cc10bc4b776a733647c4d6df5aa07c479a9a1f75172a44b995653c9d266",
+    "sealed_audit_membership_sha256": "81674a7c0833189d89c4f313c25cbda5b52b9fadb32b67e93f7d17d92a2ac2d2",
+    "split_report_sha256": "03316d520b948b7a4e32c1f2e84cc2353d665f42fdd781a79fd3c77ef458e9f0",
+    "counts": {
+      "train": {"frame_samples": 42108, "event_ids": 3509, "candidate_groups": 1678},
+      "validation": {"frame_samples": 8520, "event_ids": 710, "candidate_groups": 359},
+      "sealed_audit": {"frame_samples": 9372, "event_ids": 781, "candidate_groups": 362}
+    }
+  },
+  "train_smoke": {
+    "receipt_sha256": "b5cc338e25ffc7bfd6d47771493968c08bccbbf45b9df8f31e4da2b2f1d0b356",
+    "selected_events": 16,
+    "returned_frames": 192,
+    "all_feature_values_finite": true,
+    "spatial_labels_binary": true,
+    "derived_frame_targets": {"lightning_present": 84, "no_lightning": 108},
+    "positive_pixel_fraction": 0.011214644820601851,
+    "validation_labels_requested": false,
+    "sealed_audit_labels_requested": false
+  },
+  "known_limitations": {
+    "source_archive_contains_test_archive": false,
+    "validation_archive_extracted_or_inspected": false,
+    "timestamp_duplicate_events": 51,
+    "events_with_non_five_minute_step": 60,
+    "zarr_shared_chunks_cross_partitions": true,
+    "split_specific_caches_required_before_training": true,
+    "label_quality_verified": false,
+    "both_input_necessity_verified": false,
+    "model_training_started": false,
+    "evaluation_started": false,
+    "gpu_used": false
+  },
+  "report": "docs/pretrained_reuse/R2_SUB_SEVIR_TRAIN_DATA_AUDIT_20261210.md"
+}
