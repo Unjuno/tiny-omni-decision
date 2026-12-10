@@ -1,3 +1,15 @@
+**2026-12-10 R2 VizWiz crossed image/question support:** A CPU-only exact
+identity audit of the frozen internal TRAIN split found zero fully observed
+2-image × 2-question checkerboards at publisher-label support thresholds
+0/10, 6/10, or 8/10. At 8/10, 172 repeated-question groups still have both
+labels across images, but only 15 exact images have both labels across
+questions. The task is image-conditioned, but this split cannot cleanly
+measure a balanced both-input interaction. Do not fabricate missing pairs or
+expand architecture on this evidence. No pixels, validation/test/sealed-audit
+labels, model, predictions, or GPU were used. See the
+[data gate](docs/pretrained_reuse/R2_VIZWIZ_CROSSED_IMAGE_QUESTION_SUPPORT_20261210.md)
+and [manifest](manifests/pretrained_reuse/vizwiz-crossed-image-question-support-20261210.json).
+
 **2026-12-10 R2 VizWiz train-label stability:** An exact CPU-only enumeration
 of all 252 ways to divide each existing ten-vote TRAIN response into two
 five-vote panels found an 11.84% majority disagreement rate overall and

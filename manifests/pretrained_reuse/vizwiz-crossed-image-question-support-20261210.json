@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "vizwiz-train-crossed-image-question-support-20261210",
+  "status": "TRAIN_ONLY_TASK_SUPPORT_DIAGNOSTIC",
+  "source_commit": "b78bdb0f067fc456728989edf02b00dcc4c4920e",
+  "inputs": {
+    "internal_train_jsonl_sha256": "7526cfeec4dd6c35ffec18816a421ea1ecb1fb12a6ca364c5b97834fc6230738",
+    "exact_image_identity_map_sha256": "feda6851aae8fd061803ec1f32476d3a5c58bb9cc96b6e2a295061208b993dba",
+    "publisher_train_annotations_sha256": "f0725d0dfa790c48ee27fc3884a2a5d39dd79594da7b40a3a02e0612614ab351"
+  },
+  "method": {
+    "question_normalization": "NFKC, casefold, whitespace collapse, trim",
+    "image_identity": "exact JPEG byte SHA-256",
+    "crowd_support_thresholds": [0, 6, 8],
+    "checkerboard": "two questions × two exact images; four unambiguous observed cells; opposite labels in every row and column"
+  },
+  "results": {
+    "rows": 15392,
+    "unique_normalized_questions": 8843,
+    "unique_exact_media_hashes": 15081,
+    "threshold_0": {
+      "eligible_rows": 15392,
+      "stable_cells": 15322,
+      "conflicting_publisher_label_cells": 6,
+      "question_groups_with_both_labels_across_images": 360,
+      "exact_images_with_both_labels_across_questions": 54,
+      "crossed_checkerboards": 0
+    },
+    "threshold_6": {
+      "eligible_rows": 14595,
+      "stable_cells": 14540,
+      "conflicting_publisher_label_cells": 1,
+      "question_groups_with_both_labels_across_images": 315,
+      "exact_images_with_both_labels_across_questions": 45,
+      "crossed_checkerboards": 0
+    },
+    "threshold_8": {
+      "eligible_rows": 11395,
+      "stable_cells": 11356,
+      "conflicting_publisher_label_cells": 0,
+      "question_groups_with_both_labels_across_images": 172,
+      "exact_images_with_both_labels_across_questions": 15,
+      "crossed_checkerboards": 0
+    }
+  },
+  "scope": {
+    "internal_train_only": true,
+    "publisher_validation_test_or_sealed_audit_labels_loaded": false,
+    "image_pixels_or_model_predictions_loaded": false,
+    "training_or_model_selection": false,
+    "labels_or_rows_changed": false,
+    "gpu_or_paid_compute_used": false
+  },
+  "artifacts": {
+    "script_sha256": "0d16590cf8f3596c2214ddefc78d67d42bb41fab09c19586e7d23bf06a44b5b5",
+    "test_sha256": "d9c5da8d6a3f975be59af5e9836ad37f756ace788bf704988f96a7f90b9369ed",
+    "result_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\vizwiz-crossed-image-question-support-20261210-attempt-01\\result.json",
+    "result_sha256": "1b8279199fda2971e5320a5160ad451dae88c41d7ec3bf2779431783def4cf53"
+  },
+  "interpretation_limit": "Zero observed checkerboards means this exact crossed design is unsupported by this frozen TRAIN split. It does not establish that image information is irrelevant or that other tasks lack multimodal support."
+}
