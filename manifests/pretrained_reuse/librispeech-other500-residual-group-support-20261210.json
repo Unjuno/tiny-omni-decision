@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "librispeech-other500-residual-group-support-20261210",
+  "status": "complete_metadata_only_no_remaining_official_groups",
+  "analysis": {
+    "script": "scripts/pretrained_reuse/audit_librispeech_other500_residual_group_support.py",
+    "script_sha256": "c2f9b6d06d9017bb7b66468e84e1ecdb1e4560cc77bbeeca7834032f79856f51",
+    "result_path_outside_git": "C:/CodexArtifacts/librispeech-other500-residual-group-support-20261210-attempt-01/result.json",
+    "result_sha256": "04a91cdd09c0cce7de52db7351b5ed23ba6a7313ac453446c77a943922a24fae",
+    "training_or_model_selection": false,
+    "sealed_audit_accessed": false,
+    "gpu_used": false,
+    "paid_compute_usd": 0
+  },
+  "inputs": {
+    "chapters_sha256": "2e9db25c250a143b031ca003180acfce84b364e31fbc79250e306303e6f25306",
+    "selected_candidate_rows_sha256": "c7ceed9f7214ddd3711abe73f01f9088812f9b1d4fbaae29c699cb3999295371",
+    "group_support_receipt_sha256": "5d9f3f590bb6f02b0d3ae81a76d9955b3c4b5914bfa31a949eaed85af35bd2f4"
+  },
+  "official_baseline_plus_previous_selection": {
+    "excluded_subsets": ["dev-clean", "dev-other", "train-clean-100", "train-clean-360"],
+    "previously_selected_chapters": 359,
+    "remaining_chapters": 0,
+    "remaining_independent_groups": 0,
+    "sorted_chapter_ids_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "sensitivity_omitting_exposed_dev_subsets": {
+    "excluded_subsets": ["train-clean-100", "train-clean-360"],
+    "remaining_chapters": 35,
+    "remaining_independent_groups": 14,
+    "unique_readers": 14,
+    "unique_projects": 14,
+    "unique_books": 14,
+    "unique_normalized_titles": 14,
+    "sorted_chapter_ids_sha256": "2c8e9f4e9ae85cba9505f05fca359018a2b205a09fa133644c2d1de90ae7e676"
+  },
+  "scope": {
+    "chapter_metadata_only": true,
+    "transcripts_or_audio_read": false,
+    "evaluation_examples_reopened": false,
+    "model_or_predictions_loaded": false,
+    "sealed_audit_accessed": false
+  },
+  "limitations": [
+    "the 35-chapter sensitivity includes previously exposed dev subsets and is not a clean fresh holdout",
+    "the result establishes insufficient residual source groups under the selected identity gate, not an audio model ceiling",
+    "Whisper pretraining exposure to LibriSpeech remains unknown",
+    "no source is admitted and no accuracy claim is made"
+  ]
+}

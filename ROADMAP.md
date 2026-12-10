@@ -1,3 +1,12 @@
+**2026-12-10 R2 LibriSpeech residual-group audit:** The pinned `train-other-500`
+chapter inventory has zero remaining groups disjoint from the source-clean
+cohorts and previously selected 359 chapters across reader, project, book, and
+normalized-title identities. A weaker sensitivity that permits exposed dev
+subsets has 35 raw chapters / 14 independent groups and is not a clean holdout.
+This is a data-availability limit, not an audio model ceiling; no transcripts,
+audio, model, or GPU were used. See the [audit](docs/pretrained_reuse/R2_LIBRISPEECH_OTHER500_RESIDUAL_GROUP_SUPPORT_20261210.md)
+and [manifest](manifests/pretrained_reuse/librispeech-other500-residual-group-support-20261210.json).
+
 **2026-12-10 R2 VizWiz crossed image/question support:** A CPU-only exact
 identity audit of the frozen internal TRAIN split found zero fully observed
 2-image × 2-question checkerboards at publisher-label support thresholds
