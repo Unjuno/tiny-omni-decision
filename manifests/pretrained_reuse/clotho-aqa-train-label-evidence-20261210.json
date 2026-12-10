@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "scope": "reconciliation of existing TRAIN-only label audit and uploader-group CV receipts; no new fitting or held-out evaluation",
+  "source": "Clotho-AQA original TRAIN only",
+  "label_audit": {
+    "artifact": "C:/CodexArtifacts/pretrained-reuse-r2/clotho-aqa-train-label-quality-20261130-attempt-01/result.json",
+    "sha256": "37afb4dd31a35e8f91135f25412a06932dfd1e8ebb151233827eb2ffcc6f8e62",
+    "rows": 3422,
+    "audio_assets": 856,
+    "uploader_groups": 564,
+    "rows_with_vote_disagreement": 1429,
+    "disagreement_rate": 0.41759205143191114,
+    "normalized_question_templates": 2824,
+    "templates_reused_across_multiple_clips": 273
+  },
+  "fixed_epoch_uploader_group_cv": {
+    "artifact": "C:/CodexArtifacts/pretrained-reuse-r2/clotho-softvote-fixed-epoch-traincv-20261130-attempt-01/result.json",
+    "sha256": "15be1bbd97d13f26638a6e412a3fc020c75d19f445e2805087fa988550ecf2dc",
+    "protocol_sha256": "b3ced2ab5b1dd78bdaf6ee9329f10c3f2a1c5a6afcac38be74e12bd99f9bad5e",
+    "rows": 2312,
+    "audio_sources": 578,
+    "uploader_groups": 387,
+    "seed": 17,
+    "folds": 5,
+    "fixed_epoch": 24,
+    "training_performed_during_reconciliation": false,
+    "publisher_validation_or_test_used": false,
+    "sealed_audit_used": false,
+    "metrics": {
+      "hard_majority": {
+        "accuracy": 0.6794982698961938,
+        "nll": 0.7753695164556781,
+        "brier": 0.4749611321634094,
+        "ece": 0.16448165169090453
+      },
+      "soft_vote_fraction": {
+        "accuracy": 0.6829584775086506,
+        "nll": 0.6375533806695349,
+        "brier": 0.42688460935904027,
+        "ece": 0.09826056584699733
+      },
+      "paired_bootstrap_soft_minus_hard": {
+        "groups": 387,
+        "replicates": 10000,
+        "seed": 17,
+        "method": "paired nonparametric bootstrap resampling uploader groups with replacement",
+        "delta": {
+          "accuracy": 0.0034602076124568004,
+          "nll": -0.13781613578614316,
+          "brier": -0.04807652280436914,
+          "ece": -0.06622108584390721
+        },
+        "percentile_95": {
+          "accuracy": [-0.009369676320272524, 0.016605207456921962],
+          "nll": [-0.16120742958484013, -0.11444852798192387],
+          "brier": [-0.06020313018558443, -0.035978426130153944],
+          "ece": [-0.07938959558850799, -0.05306784650275833]
+        }
+      }
+    }
+  },
+  "interpretation": "vote fractions improved NLL, Brier and ECE in internal TRAIN-only grouped CV; Accuracy uncertainty includes zero; not a blind or product-quality result",
+  "quality_gate": "NOT_CLOSED"
+}

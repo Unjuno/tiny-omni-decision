@@ -1,3 +1,5 @@
+**2026-12-10 R2 Clotho-AQA train-label evidence reconciliation:** Existing, hash-pinned TRAIN-only receipts show 42% disagreement among the three human votes. In a fixed-epoch, five-fold uploader-group CV inside TRAIN (2,312 rows / 387 groups), soft vote-fraction targets improved NLL by 0.138 and Brier by 0.048 versus majority targets; paired uploader-bootstrap intervals excluded zero for both. Accuracy changed by only +0.35 pp and its interval included zero. This is label-target evidence on one audio+question task, not independent quality or a product claim; publisher validation, test, and sealed audit were not used. No new fit or evaluation was run for this reconciliation. See [report](docs/pretrained_reuse/R2_CLOTHO_AQA_TRAIN_LABEL_EVIDENCE_20261210.md) and [manifest](manifests/pretrained_reuse/clotho-aqa-train-label-evidence-20261210.json).
+
 **2026-12-10 R2 MotorSense source screen:** The pinned Hub tree contains 370
 recordings (the inventory is paginated), 5,209 action segments on 85
 recordings, and 4,700 contact intervals on 57 recordings; the project page's
