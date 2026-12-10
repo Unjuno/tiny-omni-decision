@@ -3,14 +3,14 @@
 ## Decision
 
 `REVIEW_NOT_ADMITTED`; this is a promising, data-first image+sensor candidate,
-not an approved training or product-quality corpus. MIT's dataset metadata
-explicitly states that use of the data has no restrictions, and the catalog
-provides synchronized satellite, radar, and lightning observations with NOAA
-storm-event links. Before fitting, resolve the scope of a repository-level
-government distribution statement, verify that a task has enough clean
-independent storm groups, and validate the derived labels and both-input
-necessity. No imagery, HDF5 arrays, GLM flash records, model, or evaluation set
-was accessed.
+not an approved training or product-quality corpus. Both the MIT dataset
+metadata and the AWS Open Data Registry explicitly state that this dataset has
+no use restrictions. The repository's separate `DISTRIBUTION_STATEMENT` refers
+to “this material” and U.S. Government rights but does not specifically identify
+the S3 dataset; it is tracked separately and is not treated as overriding the
+dataset-specific listing. The remaining gates are source-group validity,
+label validity, and both-input necessity. No imagery, HDF5 arrays, GLM flash
+records, model, or evaluation set was accessed.
 
 ## Pinned source and metadata evidence
 
@@ -21,11 +21,11 @@ was accessed.
 - MIT's pinned `sevir.yaml` describes spatially and temporally aligned GOES-16
   ABI satellite imagery, NEXRAD radar mosaics, and GOES-16 GLM lightning
   detections, and states: “There are no restrictions on the use of this data.”
-- The same repository includes a `DISTRIBUTION_STATEMENT` with MIT copyright
-  and U.S. Government unlimited-rights language. Its scope relative to the
-  dataset is not explicit in the file; reconcile it with the dataset-specific
-  license statement before admission. Do not infer a restriction or a grant
-  beyond the stated scope of either notice.
+- The same pinned repository includes a `DISTRIBUTION_STATEMENT` with MIT
+  copyright and U.S. Government unlimited-rights language. It is attached to
+  the repository material, and does not name the S3 corpus; keep it distinct
+  from the dataset-specific no-restrictions statement. Do not treat the code
+  repository as the source of the data grant.
 - The SEVIR paper says the storm catalog includes `EVENT_ID`, `EPISODE_ID`,
   storm type, and links to NOAA Storm Events records. Random SEVIR events are
   distinct from storm-linked events and must not be mixed into a severe-storm
@@ -81,8 +81,8 @@ windows as a group across train/validation/audit.
 
 ## Data quality and acquisition gates
 
-1. Resolve the dataset-specific license and the scope of the repository
-   distribution statement; retain the exact source revision and catalog hash.
+1. Retain the exact source revision, catalog hash, and AWS registry license
+   record alongside any later subset manifest.
 2. Verify each catalog row's HDF5 source index, physical timestamps, projection,
    missingness, instrument QC, storm association, and actual GLM/radar alignment
    on a small authorized TRAIN-only sample before broad acquisition.
@@ -104,6 +104,7 @@ label, or sealed audit was opened. No data was downloaded to the project
 worktree and no model, training run, or GPU was used.
 
 - [Pinned MIT dataset-license metadata](https://github.com/MIT-AI-Accelerator/eie-sevir/blob/eb061805d61daba07572da4753a165b0ad64d5c3/sevir.yaml)
+- [AWS Open Data Registry SEVIR listing](https://registry.opendata.aws/sevir/)
 - [Pinned repository distribution statement](https://github.com/MIT-AI-Accelerator/eie-sevir/blob/eb061805d61daba07572da4753a165b0ad64d5c3/DISTRIBUTION_STATEMENT)
 - [Pinned SEVIR catalog](https://github.com/MIT-AI-Accelerator/eie-sevir/blob/eb061805d61daba07572da4753a165b0ad64d5c3/CATALOG.csv)
 - [SEVIR paper](https://proceedings.neurips.cc/paper/2020/file/fa78a16157fed00d7a80515818432169-Paper.pdf)
