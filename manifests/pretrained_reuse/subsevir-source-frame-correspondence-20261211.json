@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "audit_id": "subsevir-source-frame-correspondence-20261211",
+  "status": "LIMITED_SINGLE_TRAIN_EVENT_IMAGE_FRAME_MAPPING_CONFIRMED",
+  "source": {
+    "dataset": "sub-SEVIR v0.1 TRAIN",
+    "event_id": "R18082521517266",
+    "event_selection": "first event in the frozen publisher TRAIN Zarr; not random or representative",
+    "publisher_outer_archive_sha256": "3c8f89da9f28485dfa0b47f6f3394abe92cbf9be02f5c7bb6ca2deb2d6d05856",
+    "sevir_repository": "MIT-AI-Accelerator/eie-sevir",
+    "sevir_revision": "eb061805d61daba07572da4753a165b0ad64d5c3",
+    "catalog_sha256": "3209386cde96ffa80ccec3c1919090ffc601333cc651116f9fc48f224a5c2f57",
+    "publisher_train_rows_checked": 12,
+    "source_event_frame_count": 49,
+    "source_frame_indices_matched": [27, 38]
+  },
+  "method": {
+    "access": "single event block by HTTP Range after confirming source HDF5 array is contiguous and uncompressed",
+    "range_response_required": "HTTP 206 and exact Content-Range match",
+    "comparison": "simple spatial block-mean downsample to 48x48; Pearson correlation per publisher row against all 49 original frames; select maximum-correlation frame",
+    "correlation_is_pixel_equivalence": false,
+    "total_selected_payload_bytes": 72253440,
+    "aggregate_metadata_network_bytes": "UNKNOWN",
+    "runtime": {
+      "python": "3.11.16",
+      "numpy": "2.4.6",
+      "h5py": "3.16.0",
+      "fsspec": "2026.2.0",
+      "zarr": "2.18.7"
+    }
+  },
+  "channels": {
+    "ir069": {
+      "catalog_file": "ir069/2018/SEVIR_IR069_RANDOMEVENTS_2018_0501_0831.h5",
+      "catalog_file_index": 846,
+      "dataset_key": "ir069",
+      "range_start": 3056322560,
+      "range_end_inclusive": 3059935231,
+      "event_bytes": 3612672,
+      "event_sha256": "bd221e93000da7fd9b30d6719fa3574da9803cfcb4a22ccd3ed1780665f05bc0",
+      "source_shape": [192, 192, 49],
+      "block_mean_factor": [4, 4],
+      "publisher_row_source_frames": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38],
+      "pearson_min": 0.99829,
+      "pearson_max": 0.99857
+    },
+    "ir107": {
+      "catalog_file": "ir107/2018/SEVIR_IR107_RANDOMEVENTS_2018_0501_0831.h5",
+      "catalog_file_index": 846,
+      "dataset_key": "ir107",
+      "range_start": 3056322560,
+      "range_end_inclusive": 3059935231,
+      "event_bytes": 3612672,
+      "event_sha256": "8ebf40c80571897ad83ed42c336018f1ad982ebfc9775917bdef768d1bdf42e5",
+      "source_shape": [192, 192, 49],
+      "block_mean_factor": [4, 4],
+      "publisher_row_source_frames": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38],
+      "pearson_min": 0.99752,
+      "pearson_max": 0.99806
+    },
+    "vil": {
+      "catalog_file": "vil/2018/SEVIR_VIL_RANDOMEVENTS_2018_0501_0831.h5",
+      "catalog_file_index": 894,
+      "dataset_key": "vil",
+      "range_start": 6459459584,
+      "range_end_inclusive": 6466684927,
+      "event_bytes": 7225344,
+      "event_sha256": "fa8923217d06d5e0c89bc69b183c6456207fdcb0bb1de1857e559f45c1595faf",
+      "source_shape": [384, 384, 49],
+      "block_mean_factor": [8, 8],
+      "publisher_row_source_frames": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38],
+      "pearson_min": 0.66308,
+      "pearson_max": 0.77669
+    },
+    "vis": {
+      "catalog_file": "vis/2018/SEVIR_VIS_RANDOMEVENTS_2018_0821_0831.h5",
+      "catalog_file_index": 106,
+      "dataset_key": "vis",
+      "range_start": 6127093760,
+      "range_end_inclusive": 6184896511,
+      "event_bytes": 57802752,
+      "event_sha256": "3583acdb68256b21917cc51754a3b36d78caa4462863fff66bbc20a735c709f5",
+      "source_shape": [768, 768, 49],
+      "block_mean_factor": [16, 16],
+      "publisher_row_source_frames": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38],
+      "pearson_min": 0.96595,
+      "pearson_max": 0.98214
+    }
+  },
+  "time_coordinate": {
+    "upstream_schedule": "frames at -120 through +120 minutes inclusive in 5-minute increments",
+    "matched_source_frame_offset_minutes": [15, 70],
+    "catalog_center_utc_satellite": "2018-08-25T21:50:00Z",
+    "catalog_center_utc_vil": "2018-08-25T21:51:15Z",
+    "declared_subsevir_cf_row_interval_utc": ["2018-08-25T00:15:00Z", "2018-08-25T01:10:00Z"],
+    "absolute_timestamp_transform_explained": false
+  },
+  "label_quality": {
+    "publisher_binary_label_matches_any_positive_pixel_in_publisher_mask": true,
+    "publisher_mask_independently_reconstructed_from_original_glm": false,
+    "label_to_source_time_alignment_verified": false
+  },
+  "scope_limits": {
+    "event_count": 1,
+    "all_train_events_verified": false,
+    "validation_data_accessed": false,
+    "sealed_audit_accessed": false,
+    "both_input_necessity_verified": false,
+    "forecasting_claim_supported": false,
+    "temporal_model_fit_admitted": false,
+    "gpu_used": false,
+    "full_hdf5_files_downloaded": false,
+    "source_event_bytes_saved_to_disk": false
+  },
+  "external_receipt": {
+    "path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-source-alignment-20261211-attempt-01\\channel-alignment.json",
+    "sha256": "7eec9d258b912c3644616e6c108c21b1501bb0ca7c2706db43606fa40eca715a",
+    "scripts": {
+      "audit_event_channels.py": "62e442748a3080a607e533a5233b9ec1a458d37084bc455250aa994349bb5679",
+      "audit_remaining_channels.py": "f52cb6613745a71dba799bc2c83e69d313857aa1a48ae287cdcfc046ac6a3791",
+      "audit_vil_channel.py": "e2fd686345f7fc1771785751262780e706aa52b0cc6dc486e1e7f0204f54edf3"
+    }
+  },
+  "report": "docs/pretrained_reuse/R2_SUBSEVIR_SOURCE_FRAME_CORRESPONDENCE_20261211.md"
+}

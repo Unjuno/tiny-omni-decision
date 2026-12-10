@@ -13,6 +13,12 @@ and the publisher timestamp transform are unknown. Do not treat this as
 verified contemporaneous detection, temporal reasoning, forecasting, or Omni
 quality. See the [result](docs/pretrained_reuse/R2_SUBSEVIR_DINOV2_FROZEN_DECISION_RESULT_20261211.md)
 and [timestamp audit](docs/pretrained_reuse/R2_SUBSEVIR_CF_TIME_PROVENANCE_RECHECK_20261211.md).
+A new bounded source-range audit found that all four Zarr channels for one TRAIN
+event map in order to the same original SEVIR frames 27–38, but the audit covers
+only one event and does not verify the publisher lightning mask against raw GLM.
+Thus the absolute timestamp and source-label gates remain open. See the
+[source-frame correspondence audit](docs/pretrained_reuse/R2_SUBSEVIR_SOURCE_FRAME_CORRESPONDENCE_20261211.md)
+and [manifest](manifests/pretrained_reuse/subsevir-source-frame-correspondence-20261211.json).
 
 **2026-12-10 R2 sub-SEVIR TRAIN receipt:** The official sub-SEVIR v0.1 archive
 and extracted TRAIN Zarr are byte-verified against the publisher archive; a
