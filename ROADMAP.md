@@ -1,3 +1,15 @@
+**2026-12-10 R2 FOSDEM slide+AV source screen:** The official FOSDEM 2025
+schedule XML (SHA-256 `958c70712f080ba4e55a35f9eb6bbec9e00c7e4482f7e2724d894ccc3cb45d94`)
+has 1,105 events; 452 single-speaker events link both MP4 and PDF slides across
+424 credited speaker IDs. This is a promising metadata-level candidate for a
+speech-to-slide-region task, not 424 independent groups or labeled examples.
+FOSDEM's call, speaker manual, and archived-site footer state differing license
+terms; the XML has no per-item license. Keep `REVIEW_NOT_ADMITTED`; no media or
+slides were downloaded, and no labels, model, or GPU were used. Resolve item
+rights and run a blinded AV/audio-only/image-only annotation-yield pilot before
+any acquisition or fit. See [screen](docs/pretrained_reuse/R2_FOSDEM_SLIDE_AV_SOURCE_SCREEN_20261210.md)
+and [manifest](manifests/pretrained_reuse/fosdem-slide-av-source-screen-20261210.json).
+
 **2026-12-10 R2 VISTA depth+IMU source screen:** The public VISTA release is CC-BY and pairs anonymized depth/skeleton streams with wrist/finger IMUs for 10 deliberately similar action classes; the paper reports 7,682 single-action and 3,361 scene-phase instances. This is a promising narrow both-input research probe, but it is not RGB video, has only 20 participants, and the publisher's train/test phases include the same participant IDs. It cannot meet the provisional 200-independent-group PASS gate; no payload or repository files were accessed (SHURDA requires login even for the README). Keep `LOW_POWER_RESEARCH_CANDIDATE`, not a product-quality source. See [screen](docs/pretrained_reuse/R2_VISTA_DEPTH_IMU_SOURCE_SCREEN_20261210.md) and [manifest](manifests/pretrained_reuse/vista-depth-imu-source-screen-20261210.json).
 
 **2026-12-10 R2 EgoInertia-MI rights recheck:** The author-controlled Hub dataset now exposes pinned revision `3f8c970bf85aca8ba8162ff931da48163c8f047f`, `gated=manual`, and `cc-by-nc-sa-4.0`; its card restricts access/use to approved academic, educational, and non-commercial research. The synchronized video+IMU task and subject-disjoint 12/2/3-person folds are useful research shape, but this source is not admitted to the product-directed fit. No request, user data submission, file, media, or payload access occurred. See [follow-up](docs/pretrained_reuse/R2_EGOINERTIA_MI_RIGHTS_RECHECK_20261210.md) and [manifest](manifests/pretrained_reuse/egoinertia-mi-rights-recheck-20261210.json).

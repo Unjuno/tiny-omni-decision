@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "screen_id": "fosdem-slide-av-source-screen-20261210",
+  "screened_at": "2026-12-10",
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "name": "FOSDEM 2025 schedule",
+    "official_schedule_xml": "https://archive.fosdem.org/2025/schedule/xml",
+    "schedule_bytes": 3439712,
+    "schedule_sha256": "958c70712f080ba4e55a35f9eb6bbec9e00c7e4482f7e2724d894ccc3cb45d94",
+    "rights_status": "UNRESOLVED_ITEM_LEVEL",
+    "official_materials_conflict": [
+      "presentation call: recordings, slides and other submitted content under CC-BY",
+      "speaker manual: speaker grants FOSDEM right to publish video under CC BY-SA",
+      "event-site footer: CC BY 2.0 Belgium; not explicitly identified as media license",
+      "one devroom CFP: explicit CC BY 4.0 wording; cannot be generalized to all events"
+    ]
+  },
+  "metadata_counts": {
+    "event_records": 1105,
+    "events_with_exactly_one_credited_person": 864,
+    "single_person_events_with_mp4_and_pdf_slides": 452,
+    "distinct_credited_person_ids_in_mp4_pdf_subset": 424,
+    "schedule_contains_item_level_license_field": false
+  },
+  "proposed_task": {
+    "description": "Choose which of two plausible slide regions synchronized speech describes",
+    "both_inputs_required": "UNVERIFIED",
+    "ground_truth": "requires blinded independent human annotation",
+    "controls": ["audio_only", "image_only", "audio_video", "missing", "shuffled", "stale_or_cross_talk"],
+    "exclude_cues": ["explicit_left_right_or_region_name", "visible_pointer_or_highlight", "metadata_or_talk_memorization_shortcut"]
+  },
+  "admission": {
+    "fit_admitted": false,
+    "independent_groups_verified": false,
+    "rights_cleared": false,
+    "labels_verified": false,
+    "media_downloaded": false,
+    "media_opened": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false
+  },
+  "next_gates": [
+    "resolve rights for each recording and slide, including training and derived-feature retention",
+    "verify independent groups using speaker, deck/content, affiliation, and source identities",
+    "run a fixed blinded annotation pilot with AV, audio-only and image-only views and abstain option",
+    "measure inter-annotator agreement and usable both-input-required yield before acquisition or fitting",
+    "freeze group-disjoint train, validation, and sealed-audit partitions before fitting"
+  ],
+  "sources": [
+    "https://archive.fosdem.org/2025/schedule/xml",
+    "https://archive.fosdem.org/2025/news/2024-11-03-call-for-presentations/",
+    "https://archive.fosdem.org/2025/manuals/program/speaker/",
+    "https://archive.fosdem.org/2025/",
+    "https://lists.fosdem.org/hyperkitty/list/fosdem@lists.fosdem.org/thread/4UFMZZMBB43ZKCDWVMSGM2VPFTRUWIRP/"
+  ]
+}
