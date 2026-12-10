@@ -1,3 +1,15 @@
+**2026-12-10 R2 SEVIR image+sensor source screen:** At pinned MIT repository
+revision `eb061805d61daba07572da4753a165b0ad64d5c3`, the catalog metadata reports
+2,412 zero-missing VIL+GLM windows across 2,231 NOAA episode IDs. A conservative
+24-hour/2-degree connected-window sensitivity gives 495 candidate components,
+but physical storm independence and derived-label quality remain unverified.
+MIT's `sevir.yaml` says data use has no restrictions; reconcile the repository
+distribution-statement scope before admission. A GLM-centroid versus radar-core
+co-location task is a hypothesis, not a validated both-input Decision. No
+HDF5/media, model, or GPU was accessed. Keep `REVIEW_NOT_ADMITTED` pending
+rights-scope, data-quality, and split gates. See [screen](docs/pretrained_reuse/R2_SEVIR_IMAGE_SENSOR_SOURCE_SCREEN_20261210.md)
+and [manifest](manifests/pretrained_reuse/sevir-image-sensor-source-screen-20261210.json).
+
 **2026-12-10 R2 FOSDEM slide+AV source screen:** The official FOSDEM 2025
 schedule XML (SHA-256 `958c70712f080ba4e55a35f9eb6bbec9e00c7e4482f7e2724d894ccc3cb45d94`)
 has 1,105 events; 452 single-speaker events link both MP4 and PDF slides across

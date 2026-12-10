@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "screen_id": "sevir-image-sensor-source-screen-20261210",
+  "screened_at": "2026-12-10",
+  "status": "REVIEW_NOT_ADMITTED",
+  "source": {
+    "repository": "MIT-AI-Accelerator/eie-sevir",
+    "revision": "eb061805d61daba07572da4753a165b0ad64d5c3",
+    "catalog": "CATALOG.csv",
+    "catalog_bytes": 33838047,
+    "catalog_sha256": "3209386cde96ffa80ccec3c1919090ffc601333cc651116f9fc48f224a5c2f57",
+    "modalities": ["GOES-16 ABI imagery", "NEXRAD VIL radar", "GOES-16 GLM lightning detections"],
+    "dataset_license_claim": "MIT sevir.yaml: There are no restrictions on the use of this data.",
+    "license_scope_status": "REVIEW_REQUIRED_DISTRIBUTION_STATEMENT_SCOPE"
+  },
+  "metadata_counts": {
+    "sevir_event_ids": 20838,
+    "paired_vil_lightning_windows_with_one_nonmissing_noaa_episode": 2735,
+    "distinct_noaa_episodes_in_paired_windows": 2533,
+    "strict_zero_missing_paired_windows": 2412,
+    "distinct_noaa_episodes_in_strict_windows": 2231,
+    "paired_windows_including_ir107_before_strict_missingness": 2574,
+    "episodes_including_ir107_before_strict_missingness": 2388
+  },
+  "group_sensitivity": {
+    "method": "same NOAA episode IDs plus connected windows with overlapping latitude/longitude bounds under explicit maximum time and coordinate gaps",
+    "strict_zero_missing_windows": 2412,
+    "components_at_4h_zero_gap": 1684,
+    "components_at_12h_1deg_gap": 1130,
+    "components_at_24h_2deg_gap": 495,
+    "largest_component_windows_at_24h_2deg": 224,
+    "singleton_components_at_24h_2deg": 307,
+    "physical_independence_verified": false
+  },
+  "candidate_task": {
+    "description": "Decision whether a GLM flash centroid is clearly inside or outside a radar-defined VIL storm core",
+    "task_type": "narrow image-sensor co-location; not lightning-ground-strike prediction",
+    "both_input_necessity": "UNVERIFIED",
+    "labels": "derived candidate; core threshold, uncertainty margin, and label validity require preregistered verification"
+  },
+  "admission": {
+    "fit_admitted": false,
+    "independent_groups_verified": false,
+    "label_quality_verified": false,
+    "media_or_hdf5_downloaded": false,
+    "media_or_hdf5_opened": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false
+  },
+  "next_gates": [
+    "resolve the dataset-specific grant and scope of the repository distribution statement",
+    "verify HDF5 indices, timestamps, projection, missingness, instrument quality, and alignment on bounded TRAIN-only samples",
+    "validate storm-core labels and uncertainty margins without validation outcome tuning",
+    "freeze connected storm groups and train/validation/sealed-audit split",
+    "estimate bounded shard sizes and fetch only TRAIN media after gates pass",
+    "compare radar-only, lightning-only, fused, missing, shuffled, and time-offset controls"
+  ],
+  "sources": [
+    "https://github.com/MIT-AI-Accelerator/eie-sevir/blob/eb061805d61daba07572da4753a165b0ad64d5c3/sevir.yaml",
+    "https://github.com/MIT-AI-Accelerator/eie-sevir/blob/eb061805d61daba07572da4753a165b0ad64d5c3/DISTRIBUTION_STATEMENT",
+    "https://github.com/MIT-AI-Accelerator/eie-sevir/blob/eb061805d61daba07572da4753a165b0ad64d5c3/CATALOG.csv",
+    "https://proceedings.neurips.cc/paper/2020/file/fa78a16157fed00d7a80515818432169-Paper.pdf",
+    "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC01527/html"
+  ]
+}
