@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "experiment_id": "subsevir-dinov2-frozen-decision-path-a-20261211-attempt-01",
+  "status": "PASS_NARROW_DEVELOPMENT_RESULT",
+  "source_commit": "c5cd373879494f517bfac2a9bd282d9b381a8aaf",
+  "task": {
+    "name": "same-time binary lightning frame decision",
+    "forecasting": false,
+    "general_omni_quality_claim": false,
+    "publisher_test_partition_received": false,
+    "validation_is_blind": false,
+    "labels_independently_human_adjudicated": false
+  },
+  "data": {
+    "source": "sub-SEVIR v0.1",
+    "license": "CC BY 4.0",
+    "outer_archive_sha256": "3c8f89da9f28485dfa0b47f6f3394abe92cbf9be02f5c7bb6ca2deb2d6d05856",
+    "nested_validation_archive_sha256": "55fd330d58f13eefbdc6c14113faa2746691c4597219138931d6aef177fe53fe",
+    "catalog_revision": "eb061805d61daba07572da4753a165b0ad64d5c3",
+    "catalog_sha256": "3209386cde96ffa80ccec3c1919090ffc601333cc651116f9fc48f224a5c2f57",
+    "target": "publisher label_1d_class; internally matches any positive spatial label pixel",
+    "train": {
+      "rows": 60000,
+      "events": 5000,
+      "positive_rate": 0.5040666460990906,
+      "ordered_event_ids_sha256": "fe0353fcbe500fb1e170db2246d4f7c990b7388aacbd6d068cf0c9403d135255",
+      "labels_sha256": "be764ff8e08df1884c3c19d1a7c8a7510ff9d444f56bedeb06f72cf37355e652",
+      "feature_manifest_sha256": "76b027b1fccf627d8c51f1047935327f9df6bb2f4d0c3bf0011ab607c55bbe85",
+      "features_sha256": {
+        "satellite_only": "35bd4c162aa42bd531aba8290679c6f5fd83ae491d238e424eaf265ad30ec8cd",
+        "radar_only": "814f346b4af0b4281b49cc65c0226b7281052722269d6c1560c81b62058987ad",
+        "combined": "f85664294c09652e4eb2d2820cc5642ecf6b7ac12e0db82d25b627c68f99ba3b"
+      }
+    },
+    "validation": {
+      "rows": 11527,
+      "events": 1000,
+      "positive_rate": 0.5582545399665833,
+      "incomplete_events_retained": 87,
+      "duplicate_timestamp_events_retained": 4,
+      "ordered_event_ids_sha256": "b95c288d5b9a9d85f8b4e020075cd5f2b84ac8939e6571eaba961c13cdb08e64",
+      "labels_sha256": "363e6ac15c37ed963219e681d53eae449ca0619b389395fcd709d2be86e4121b",
+      "feature_manifest_sha256": "e0174b682c782155d959ecc1257e16aa7acb5bcc5fcb33bcc20d967e7d672a4e",
+      "features_sha256": {
+        "satellite_only": "7dbb059e370ca872aa7b50288d7567f8ed493e912f5b79ba83801ececd7eaa28",
+        "radar_only": "c414c5f4bf67a10648f3c66ccc6e78ccec43b32ebea82e8537c7a294b99ba442",
+        "combined": "7d8687c4552e265c54209040e709bd571d41a627e63f3003ae7aaeb399da14df"
+      }
+    },
+    "cross_partition_candidate_source_groups": 0,
+    "candidate_group_rule": "same NOAA episode or overlapping event windows within 4h and zero bbox gap",
+    "validation_candidate_source_groups": 512,
+    "validation_group_ids_sha256": "0f2f128d4c9d51e6334548ff986151f86e51ffe3b0ca85a2a2fe59760162b108"
+  },
+  "encoder": {
+    "id": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "license": "Apache-2.0",
+    "parameters": 22056576,
+    "weights_bytes": 88249960,
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "input_map_sha256": "c1f856569a7f707a6fb1f5751470e16bdf66247d435a34757c46fd4b24b8308c",
+    "trainable": false,
+    "feature_width": 384
+  },
+  "readout": {
+    "type": "standardized binary logistic regression",
+    "seed": 17,
+    "l2_coefficient_on_half_squared_weight_norm": 0.0001,
+    "max_lbfgs_iterations": 100,
+    "validation_used_for_tuning": false,
+    "calibration_fitted": false,
+    "trainable_parameters_per_view": 385
+  },
+  "validation_metrics": {
+    "satellite_only": {
+      "accuracy": 0.8814956189815216,
+      "nll": 0.2831569279347341,
+      "brier": 0.08637988358953022,
+      "ece_15_equal_width": 0.02412114138761136
+    },
+    "radar_only": {
+      "accuracy": 0.881061854775744,
+      "nll": 0.276696992668109,
+      "brier": 0.08523913097446542,
+      "ece_15_equal_width": 0.02522085020520225
+    },
+    "combined": {
+      "accuracy": 0.8949423093606316,
+      "nll": 0.25311264383540283,
+      "brier": 0.07744241572969095,
+      "ece_15_equal_width": 0.02560221721937991
+    },
+    "train_prevalence_baseline": {
+      "accuracy": 0.5582545328359504,
+      "nll": 0.6922326337045084,
+      "brier": 0.2495427364730719,
+      "ece_15_equal_width": 0.054187886736859814
+    }
+  },
+  "primary_uncertainty": {
+    "unit": "NOAA episode / connected near-time-spatial source group",
+    "method": "paired percentile bootstrap of validation groups with replacement",
+    "repetitions": 2000,
+    "seed": 17,
+    "combined_minus_satellite_accuracy": {
+      "mean": 0.013327830789968338,
+      "ci95": [0.003115506693967088, 0.02332628624621994]
+    },
+    "combined_minus_satellite_nll": {
+      "mean": -0.029980580297608358,
+      "ci95": [-0.04823225138796515, -0.011711389161658108]
+    },
+    "combined_minus_radar_accuracy": {
+      "mean": 0.013952435370303124,
+      "ci95": [0.0016871872160466983, 0.026267538690950692]
+    },
+    "combined_minus_radar_nll": {
+      "mean": -0.02376729751181282,
+      "ci95": [-0.04829211482343907, 0.0002997838159560526]
+    }
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.6.2",
+    "numpy": "2.4.6",
+    "zarr": "2.18.7",
+    "device": "RTX 3080 Laptop CUDA",
+    "train_feature_extraction_seconds": 672.5699568999698,
+    "validation_feature_extraction_seconds": 130.70176350005204,
+    "readout_fit_seconds_sum": 7.107883599936,
+    "peak_cuda_bytes_features": 514243072,
+    "peak_cuda_bytes_readout": 294000128,
+    "paid_compute_cost_usd": 0,
+    "electricity_cost": "not measured"
+  },
+  "reproduction_commands": {
+    "extract_train_features": "python scripts/pretrained_reuse/extract_subsevir_dinov2_features.py --zarr C:\\CodexArtifacts\\pretrained-reuse-r2\\sub-sevir-source-screen-20261126-attempt-02-parallel\\train-source-container-only\\train-data-only\\sub-sevir-train.zarr --input-map C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01\\input-map.json --model-dir C:\\CodexArtifacts\\pretrained-reuse-r2\\perception-av-event-dino-runtime-01 --output-dir C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01\\train-features-full --partition train --device cuda --batch-size 64 --zarr-site-packages C:\\CodexArtifacts\\pretrained-reuse-r2\\sub-sevir-source-screen-20261126-attempt-02-parallel\\zarr-reader-py311-v1\\Lib\\site-packages",
+    "extract_validation_features": "python scripts/pretrained_reuse/extract_subsevir_dinov2_features.py --zarr C:\\CodexArtifacts\\pretrained-reuse-r2\\subsevir-publisher-validation-20261211-attempt-01\\development-view-clean\\sub-sevir-val.zarr --input-map C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01\\input-map.json --model-dir C:\\CodexArtifacts\\pretrained-reuse-r2\\perception-av-event-dino-runtime-01 --output-dir C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01\\validation-features-full --partition validation --device cuda --batch-size 64 --zarr-site-packages C:\\CodexArtifacts\\pretrained-reuse-r2\\sub-sevir-source-screen-20261126-attempt-02-parallel\\zarr-reader-py311-v1\\Lib\\site-packages",
+    "fit_readouts": "python scripts/pretrained_reuse/evaluate_subsevir_dinov2_readouts.py --train-features C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01\\train-features-full --validation-features C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01\\validation-features-full --output-dir C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01\\readout-evaluation-20261211-attempt-01 --device cuda --seed 17 --l2 0.0001 --max-iter 100 --bootstrap-repetitions 2000"
+  },
+  "artifacts_external_to_git": {
+    "root": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01",
+    "evaluation_json_sha256": "b5d99db6f51afa6a721a34c236400845f28fd03835bbae821afb74414e35dca5",
+    "execution_receipt_sha256": "5e6b8bab031951c0fab26ee92a5d6ae37b425cbb417dacb7186e096bd33bd621",
+    "reload_parity_sha256": "a2b83987d53637ce7a234055941a3b5d676814fcc70ea3b31be650c9701e92a6",
+    "source_group_bootstrap_sha256": "3e7b0bdfbaab9040716468dcd8aa0790bdc69bcd286c910d495bfbbee540e69e",
+    "source_group_report_sha256": "24b2aecad64633eee685293300aff43bc7c490d9a0626df583351a200d1deed6",
+    "validation_predictions_sha256": "e3b82f0853ba34df0465dc6f79229d862a7939a316944bb8793931a501ba7ba9",
+    "readout_artifacts_sha256": {
+      "combined": "d0d34fa7f14f09702d9a0bedba9cdf3f8ef39dbacb237b249382b1b1c9186412",
+      "radar_only": "c2b64c4d1b144b10c579ccb997aab4556afd83dd3733ac8dd67dfadcc69f8cfa",
+      "satellite_only": "be287cc3925cdb36e5bb03acfcaeec9e354a8ef71ed16d210584803a3814235e"
+    }
+  },
+  "code_sha256": {
+    "readout_evaluator_executed": "3c678e95a4729b7a3963b5f5d97111b9af2dc82652a2af16c34ca119ed7d56d4",
+    "readout_evaluator_committed_source": "b8310936e827a9f13407cc361a86b5ab0539d4f712d7afcb6a1a38e71f4d3071",
+    "validation_group_deriver": "d3ec3c632a8c6068cbec36c34212e5268fb1b0d6eb84075b3213c9f9e7d6b4c4",
+    "saved_prediction_bootstrap": "2673e97f479ba0725960943de48b1abd270477fca2cc462af3975ec774104eef"
+  },
+  "sealed_audit_used": false
+}

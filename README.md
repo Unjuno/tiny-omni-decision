@@ -1,5 +1,13 @@
 # Tiny Omni Decision
 
+**2026-12-11 R2 sub-SEVIR Path A:** A frozen DINOv2-S plus a 385-parameter
+linear readout reached 89.49% on the inspected publisher-validation split for
+same-time lightning-frame detection. Combined satellite/radar inputs improved
+Accuracy over either source family in a metadata-source-group paired
+bootstrap, with slightly worse ECE; labels have not been independently
+adjudicated and this is not a temporal or blind-test result. [Full metrics,
+data-quality limits and hashes](docs/pretrained_reuse/R2_SUBSEVIR_DINOV2_FROZEN_DECISION_RESULT_20261211.md).
+
 **2026-12-08 R0 live refresh:** PR #15 remains draft/open at `583853d6`;
 `main` is `09246d7b`, and this research branch is clean and current with its
 remote. The RTX 3080 is in use by Orbitune A2 (8,259 MiB / 16 GiB at 24% GPU
