@@ -77,9 +77,11 @@ quality.
 ## Implementation and compute limits
 
 A dependency-light quartet builder and a hash-pinned cohort preflight now
-produce the fixed train/validation IDs, options and labels. Eleven CPU unit tests
+produce the fixed train/validation IDs, options and labels. Eleven CPU tests
 verify quartet balance, one-group assignment, split isolation, and the exact
-single-modality balancing property. The data preflight ran on CPU; no model was
+single-modality balancing property. Six more CPU tests cover the shared-latent
+readout's output shapes, stereo ordering, finite-value guard, and gradient flow.
+The data preflight ran on CPU; no model was
 loaded, no inference or fitting was run, no new media was downloaded, no GPU
 was used, and paid compute was `$0`. The RTX 3080 was occupied by a separate
 workload during this audit.
@@ -89,7 +91,18 @@ design is a shared frozen audio encoder applied to L and R separately, with
 their ordered features preserved for a small readout; do not collapse to a
 mean or an order-invariant feature. The video path must also preserve horizontal
 position information rather than only a global, flip-invariant embedding.
-These are implementation gates, not measured improvements. A future pilot
+The first architecture probe is implemented in
+`src/tiny_omni_decision/fairplay_spatial_model.py`: ordered left/right audio
+tokens and spatially positioned video tokens enter
+separate projections, a shared latent array cross-attends to both streams, and
+self-attention connects the output slots. The three heads predict (1) parity,
+(2) applied audio-channel swap, and (3) applied video reflection. Each loss was
+unit-tested to send nonzero gradients to the shared latent parameters. The
+auxiliary labels are synthetic transform bits, not speech, object, motion, or
+physical-orientation truth. This CPU shape/gradient test does not establish
+specialization, useful representations, or task accuracy; modality ablations
+and a matched CE-only model remain required.
+Stereo preservation and spatial coordinate retention are implementation gates, not measured improvements. A future pilot
 must compare audio-only, video-only, joint and swapped/shuffled inputs on the
 same quartets, report clip-group intervals, and keep the 187-clip validation
 result explicitly low-power. Do not use the five overlapping folds as five
