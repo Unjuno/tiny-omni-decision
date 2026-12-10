@@ -5,8 +5,8 @@
 A frozen-feature Path A experiment completed on the publisher TRAIN and
 publisher validation partitions. A fixed 385-parameter logistic readout was
 fitted separately on each of three input views from the same pinned DINOv2-S
-encoder. The task is **same-time binary lightning-frame detection**; it does
-not forecast future frames and is not a general multimodal Decision benchmark.
+encoder. This is a **frame-level binary lightning-label classification** probe;
+it is not a verified forecast task or a general multimodal Decision benchmark.
 
 The combined satellite-plus-radar view was best on validation Accuracy, NLL
 and Brier, while its ECE was slightly worse than both single-family views. The
@@ -65,13 +65,23 @@ estimated.
   publisher's spatial label mask exactly on the 60,000 TRAIN rows and 11,527
   validation rows. This verifies internal label consistency only; it is not
   independent human adjudication of lightning truth.
+- The original SEVIR paper describes aligned GOES-16 imagery, NEXRAD VIL and
+  GLM lightning events ([paper](https://papers.neurips.cc/paper_files/paper/2020/file/fa78a16157fed00d7a80515818432169-Paper.pdf)).
+  The publisher's [reader code](https://github.com/MIT-AI-Accelerator/neurips-2020-sevir/blob/master/src/data/utils.py)
+  defines each lightning frame as flashes from the preceding five-minute
+  interval, with a special first-frame duplication. We have not yet verified
+  that sub-SEVIR's frame coordinates and 12-row selection preserve that exact
+  convention for every row. Treat this result as a contemporaneous detection
+  probe, and verify source-time alignment before designing any forecast target.
+  The reader URL currently points to the repository's mutable `master` branch;
+  it is a warning about upstream convention, not a pinned sub-SEVIR transform.
 - Validation positive prevalence is 55.83%, versus 50.41% in TRAIN. This
   shift is reported, not corrected by validation tuning. No records were
   dropped to simplify the evaluation.
-- The comparison is same-time detection. Because the target is derived from a
-  spatial mask and the radar VIL field is an input, future work should include
-  target provenance review and a separately frozen past-to-future task before
-  making claims about temporal world representations.
+- Because the target is derived from a spatial mask and the radar VIL field is
+  an input, future work should include target provenance review and a
+  separately frozen past-to-future task before making claims about temporal
+  world representations.
 - The received release has no publisher test partition. The validation labels
   have been inspected; this split cannot be called sealed or blind.
 
@@ -123,7 +133,7 @@ the external artifact directory below.
 
 Repository verification on this research worktree: Ruff passed for the new
 scripts/tests; the full CPU suite passed with 3,467 passed and 11 skipped in
-64.89 seconds. The two focused readout-metric/bootstrap tests also passed.
+56.17 seconds. The two focused readout-metric/bootstrap tests also passed.
 
 External artifacts (kept out of Git):
 

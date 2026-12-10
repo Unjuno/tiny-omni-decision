@@ -56,7 +56,10 @@ def bootstrap_saved_predictions(
 
     result = {
         "status": "PASS_SAVED_PREDICTIONS_SOURCE_GROUP_BOOTSTRAP",
-        "task": "same-time binary lightning frame decision; not forecasting",
+        "task": (
+            "frame-level binary lightning-label classification; exact label-to-frame "
+            "timing not independently verified"
+        ),
         "predictions_sha256": sha256_file(predictions_path),
         "validation_features_manifest_sha256": sha256_file(
             validation_features_dir / "run-metadata.json"

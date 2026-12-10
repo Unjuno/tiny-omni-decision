@@ -4,8 +4,9 @@
   "status": "PASS_NARROW_DEVELOPMENT_RESULT",
   "source_commit": "c5cd373879494f517bfac2a9bd282d9b381a8aaf",
   "task": {
-    "name": "same-time binary lightning frame decision",
+    "name": "frame-level binary lightning-label classification",
     "forecasting": false,
+    "exact_label_to_frame_timing_verified": false,
     "general_omni_quality_claim": false,
     "publisher_test_partition_received": false,
     "validation_is_blind": false,
@@ -19,6 +20,9 @@
     "catalog_revision": "eb061805d61daba07572da4753a165b0ad64d5c3",
     "catalog_sha256": "3209386cde96ffa80ccec3c1919090ffc601333cc651116f9fc48f224a5c2f57",
     "target": "publisher label_1d_class; internally matches any positive spatial label pixel",
+    "upstream_lightning_bin_note": "Original SEVIR reader describes lightning frames as preceding 5-minute bins, with a special first-frame duplication; whether the sub-SEVIR row selection preserves this exact timing is not verified.",
+    "upstream_reader_reference": "https://github.com/MIT-AI-Accelerator/neurips-2020-sevir/blob/master/src/data/utils.py",
+    "upstream_reader_revision_pinned": false,
     "train": {
       "rows": 60000,
       "events": 5000,
@@ -142,10 +146,10 @@
   },
   "artifacts_external_to_git": {
     "root": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01",
-    "evaluation_json_sha256": "b5d99db6f51afa6a721a34c236400845f28fd03835bbae821afb74414e35dca5",
-    "execution_receipt_sha256": "5e6b8bab031951c0fab26ee92a5d6ae37b425cbb417dacb7186e096bd33bd621",
+    "evaluation_json_sha256": "3f48b382d9fabde9ab5f476de440e4afeb54b31077c6c8685174b5ac0d610c6b",
+    "execution_receipt_sha256": "fedb3caedb808f2d632cd6f77d83079bbb1622cdbf792c61786caadd10ac0d1d",
     "reload_parity_sha256": "a2b83987d53637ce7a234055941a3b5d676814fcc70ea3b31be650c9701e92a6",
-    "source_group_bootstrap_sha256": "3e7b0bdfbaab9040716468dcd8aa0790bdc69bcd286c910d495bfbbee540e69e",
+    "source_group_bootstrap_sha256": "2ee901aba73467e6b280d438c70f5e4a3374d65e1443fc734d8049c9bc2e59ce",
     "source_group_report_sha256": "24b2aecad64633eee685293300aff43bc7c490d9a0626df583351a200d1deed6",
     "validation_predictions_sha256": "e3b82f0853ba34df0465dc6f79229d862a7939a316944bb8793931a501ba7ba9",
     "readout_artifacts_sha256": {
@@ -156,9 +160,10 @@
   },
   "code_sha256": {
     "readout_evaluator_executed": "3c678e95a4729b7a3963b5f5d97111b9af2dc82652a2af16c34ca119ed7d56d4",
-    "readout_evaluator_committed_source": "b8310936e827a9f13407cc361a86b5ab0539d4f712d7afcb6a1a38e71f4d3071",
+    "readout_evaluator_committed_source": "aed45f3d778756801caec5a3db3ae181fd830b33cc7aa5d147673e9035c1d074",
     "validation_group_deriver": "d3ec3c632a8c6068cbec36c34212e5268fb1b0d6eb84075b3213c9f9e7d6b4c4",
-    "saved_prediction_bootstrap": "2673e97f479ba0725960943de48b1abd270477fca2cc462af3975ec774104eef"
+    "saved_prediction_bootstrap_executed": "2673e97f479ba0725960943de48b1abd270477fca2cc462af3975ec774104eef",
+    "saved_prediction_bootstrap_committed_source": "34f0299a1945c87717779219b9453e53f18f30c086823035a27659e6cde821fa"
   },
   "sealed_audit_used": false
 }

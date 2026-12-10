@@ -304,7 +304,10 @@ def evaluate(
         peak_memory_bytes = None
     result = {
         "status": "PASS_FROZEN_FEATURE_DECISION_READOUTS_EVALUATED",
-        "task": "same-time binary lightning frame decision; not forecasting",
+        "task": (
+            "frame-level binary lightning-label classification; exact label-to-frame "
+            "timing not independently verified"
+        ),
         "split": {
             "train_rows": int(len(y_train)),
             "train_events": int(len(np.unique(train_ids))),
