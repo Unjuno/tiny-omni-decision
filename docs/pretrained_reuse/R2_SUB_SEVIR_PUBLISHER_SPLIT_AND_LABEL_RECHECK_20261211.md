@@ -5,9 +5,14 @@
 This recheck moves the candidate from a random internal split to the
 publisher-provided partition. The internal split saved on 2026-12-10 is not
 used for fitting or model selection: all eight 7,500-row TRAIN Zarr chunks
-contain rows assigned to that internal split's sealed-audit partition, so
+contain rows assigned to that internal split's pseudo-sealed partition, so
 there are zero physical feature chunks that can be read while excluding those
-rows. No features or labels from that internal partition were read.
+rows. No feature values from that partition were read. After abandoning that
+internal split, the source-label integrity audit read publisher TRAIN labels
+for all 60,000 rows, including its 9,372 pseudo-sealed frame rows. Those labels
+were used only for whole-source label consistency checks, not model fitting,
+selection, or evaluation; that internal partition is no longer considered
+sealed.
 
 The publisher's separate train and validation partitions have zero overlapping
 candidate source groups under the stated metadata rule. The full publisher
@@ -23,8 +28,8 @@ The outer archive was reverified against SHA-256
 extracting the nested validation archive. The nested archive is 270,860,595
 bytes with SHA-256
 `55fd330d58f13eefbdc6c14113faa2746691c4597219138931d6aef177fe53fe`.
-Only `.zmetadata`, `.zgroup`, and the `id` and `n_samples` coordinate
-metadata/chunks were extracted. Validation features and labels were not
+Initially, only `.zmetadata`, `.zgroup`, and the `id` and `n_samples`
+coordinate metadata/chunks were extracted. Validation feature chunks were not
 extracted or read.
 
 | Publisher partition | Events | Frame rows | Notes |
@@ -54,8 +59,8 @@ The ordered coordinate hashes are recorded in that JSON receipt.
 
 ## Publisher TRAIN target integrity
 
-Only publisher TRAIN labels and coordinates were read; feature arrays and
-validation labels were not. Across 60,000 frame rows:
+Only publisher TRAIN labels and coordinates were read for this section;
+feature arrays were not. Across 60,000 frame rows:
 
 - `label_1d_class` values are binary, with 29,756 negative and 30,244 positive
   frames.
@@ -72,6 +77,22 @@ has SHA-256
 `262c6f856a9f52ca5e895f6b8ffdebfbdf445bb94f0846df2bf3158c8b111b8e` and
 includes raw label and timestamp hashes.
 
+## Publisher validation label-only follow-up
+
+After the metadata source-group gate passed, the two validation label arrays
+were extracted into a labels-only view. Validation feature chunks were not
+extracted or read, and no model or predictions were loaded. Across all 11,527
+available frame rows, the publisher's binary label and the `label_2d_class`
+“any positive pixel” derivation agree exactly (zero mismatches). The label
+counts are 5,092 negative and 6,435 positive frames. The view retains all
+1,000 events: 87 have fewer than 12 frames, and four have duplicate timestamp
+coordinates. These source defects remain visible in the validation cohort; no
+events were dropped. The validation-label receipt SHA-256 is
+`daeaea2a168daf8e060073b434a86f6b5a405d03ebb7b0621f4620a98d5acb5c`.
+
+This quality check has now exposed validation labels to development and
+selection. They are not a blind or sealed evaluation set.
+
 ## Candidate task and next gate
 
 The most direct first Decision task is frame-level, same-time lightning
@@ -85,8 +106,7 @@ separate preregistered target.
 
 Before feature extraction or fitting, freeze the exact pretrained encoder,
 license/revision, input-channel rendering, resize/normalization and comparison
-conditions. Then inspect validation labels and features as the development
-partition, retaining all 1,000 events and reporting incomplete-sequence
-coverage. No test/sealed evaluation is possible with the currently received
-archive. No model fitting or GPU work has occurred. No validation feature or
-label values have been inspected.
+conditions. Validation labels are already inspected for source integrity;
+validation features remain unopened. Retain all 1,000 events and report
+incomplete-sequence coverage. No test/sealed evaluation is possible with the
+currently received archive. No model fitting or GPU work has occurred.

@@ -13,12 +13,20 @@ and [manifest](manifests/pretrained_reuse/subsevir-train-data-audit-20261210.jso
 5,000-event TRAIN and 1,000-event validation partitions have zero cross-split
 candidate groups under the pinned episode/time/space rule. All 60,000 TRAIN
 frame labels exactly match the binary spatial masks. The validation partition
-has 87 incomplete sequences, which must remain reported; validation values
-remain unopened. The earlier internal split is abandoned because all eight
+has 87 incomplete sequences, which must remain reported; labels were checked
+for internal mask consistency, while validation features remain unopened.
+The earlier internal split is abandoned because all eight
 physical Zarr chunks contain its internal sealed IDs. Use the publisher files
 for the candidate Path A experiment, with no blind test claim because test was
 not received. See [recheck](docs/pretrained_reuse/R2_SUB_SEVIR_PUBLISHER_SPLIT_AND_LABEL_RECHECK_20261211.md)
 and [manifest](manifests/pretrained_reuse/subsevir-publisher-split-integrity-20261211.json).
+
+**2026-12-11 R1 DINOv2-S candidate check:** the exact cached checkpoint
+`facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056` matches its
+recorded SHA-256 and Apache-2.0 source, and loads on CPU to finite
+`[1,257,384]` features. This is runtime evidence only; sub-SEVIR quality and
+the 4-channel-to-3-channel mapping remain untested. See [audit](docs/pretrained_reuse/R1_DINOV2_SMALL_AUDIT_20261211.md)
+and [manifest](manifests/pretrained_reuse/dinov2-small-checkpoint-audit-20261211.json).
 
 **2026-12-10 R2 SEVIR image+sensor source screen:** At pinned MIT repository
 revision `eb061805d61daba07572da4753a165b0ad64d5c3`, the catalog metadata reports
