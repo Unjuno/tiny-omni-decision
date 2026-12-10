@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "subsevir-dinov2-input-map-20261211",
+  "status": "TRAIN_ONLY_FIXED_RGB_MAP_CALIBRATION",
+  "seed": 17,
+  "sampled_events": 512,
+  "sampled_frames": 512,
+  "sampled_event_ids_sha256": "f873fd95ede1d77694d281ece7532422bdcfd91310c0b40e351737177ffc7a72",
+  "receipt_path": "C:\\CodexArtifacts\\pretrained-reuse-r2-local\\sevir-dinov2-path-a-20261211-attempt-01\\input-map.json",
+  "receipt_sha256": "c1f856569a7f707a6fb1f5751470e16bdf66247d435a34757c46fd4b24b8308c",
+  "source_channels": ["ir069", "ir107", "vil", "vis"],
+  "quantile_bounds": {
+    "ir069": {"lower_0_5": -2.68027925491333, "upper_99_5": 1.8440757989883423},
+    "ir107": {"lower_0_5": -2.0315423011779785, "upper_99_5": 1.8145740032196045},
+    "vil": {"lower_0_5": -0.2063957005739212, "upper_99_5": 5.36900520324707},
+    "vis": {"lower_0_5": -0.698086678981781, "upper_99_5": 3.495856761932373}
+  },
+  "views": {
+    "satellite_only": ["vis", "ir069", "ir107"],
+    "radar_only": ["vil", "vil", "vil"],
+    "combined": ["vil", "vis", "mean(ir069,ir107)"]
+  },
+  "scale": "clip each raw channel to train p0.5/p99.5, then scale to [0,1]",
+  "dino_processor": "pinned AutoImageProcessor, bicubic shortest-edge 256, center crop 224, ImageNet mean/std",
+  "labels_read": false,
+  "validation_or_audit_values_read": false,
+  "task_quality_evaluated": false,
+  "report": "docs/pretrained_reuse/R2_SUB_SEVIR_DINOV2_INPUT_MAP_20261211.md"
+}

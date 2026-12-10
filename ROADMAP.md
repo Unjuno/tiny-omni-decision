@@ -28,6 +28,13 @@ recorded SHA-256 and Apache-2.0 source, and loads on CPU to finite
 the 4-channel-to-3-channel mapping remain untested. See [audit](docs/pretrained_reuse/R1_DINOV2_SMALL_AUDIT_20261211.md)
 and [manifest](manifests/pretrained_reuse/dinov2-small-checkpoint-audit-20261211.json).
 
+**2026-12-11 R2 sub-SEVIR fixed input map:** calibrated only on 512 deterministically
+sampled publisher TRAIN events, then froze satellite-only, radar-only, and
+combined false-color mappings to the already-audited three-channel DINOv2-S.
+This is preprocessing, not task-performance evidence; validation features are
+still unopened. See [protocol](docs/pretrained_reuse/R2_SUB_SEVIR_DINOV2_INPUT_MAP_20261211.md)
+and [manifest](manifests/pretrained_reuse/subsevir-dinov2-input-map-20261211.json).
+
 **2026-12-10 R2 SEVIR image+sensor source screen:** At pinned MIT repository
 revision `eb061805d61daba07572da4753a165b0ad64d5c3`, the catalog metadata reports
 2,412 zero-missing VIL+GLM windows across 2,231 NOAA episode IDs. A conservative
