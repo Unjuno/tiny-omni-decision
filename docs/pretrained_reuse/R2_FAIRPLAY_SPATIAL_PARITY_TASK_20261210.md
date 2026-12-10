@@ -44,6 +44,7 @@ recording is correctly oriented.
 - Validation ID-list SHA-256: `d615ffea53d8c2f1b257e980d3c292af13c163f9830031164e052e8590eb1910`.
 - Train: 1,497 source clips / 5,988 transformed decisions. Validation: 187 source clips / 748 decisions. Each quartet contributes 2 targets of each class.
 - Train/validation clip-ID overlap is zero. The split authors report scene separation, but the lists contain clip IDs only; scene grouping is not independently recomputable. Performer/session disjointness remains **UNKNOWN**. The clip count is an upper bound on independent validation groups, and it is below the provisional 200-group screen.
+- The pinned FAIR-Play README describes each audio/video pair as only roughly aligned. The PseudoBinaural README describes its harder splits as having “no or less scene overlap”; the split lists expose no auditable group keys. Thus transform labels are deterministic, but exact cross-stream physical alignment and strict scene disjointness remain unverified. See the [pinned FAIR-Play README](https://github.com/facebookresearch/FAIR-Play/blob/2666d6caf2d126ae43a84841e94e0c9ae24b3e2d/README.md) and [pinned PseudoBinaural README](https://github.com/SheldonTsui/PseudoBinaural_CVPR2021/blob/87f7be08d41748995c561ad1dc7bda453d4ee553/README.md).
 - The official test IDs and media were not read. No validation media was opened.
 
 The machine-readable cohort plan and generated JSONL hashes are retained in

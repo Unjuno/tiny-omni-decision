@@ -24,7 +24,8 @@
     "train_validation_clip_overlap": 0,
     "test_ids_loaded": false,
     "scene_grouping": "reported by split authors; not independently recomputable from ID-only lists",
-    "performer_or_session_disjointness": "UNKNOWN"
+    "performer_or_session_disjointness": "UNKNOWN",
+    "audio_video_alignment": "publisher describes pairs as roughly aligned; exact temporal alignment is unverified"
   },
   "train": {
     "groups": 1497,

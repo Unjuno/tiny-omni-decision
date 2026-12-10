@@ -78,6 +78,10 @@ def test_preflight_manifest_keeps_small_validation_and_unknown_groups_explicit()
     assert manifest["validation"]["rows"] == 748
     assert manifest["validation"]["class_counts"] == {"0": 374, "1": 374}
     assert manifest["split_integrity"]["performer_or_session_disjointness"] == "UNKNOWN"
+    assert (
+        manifest["split_integrity"]["audio_video_alignment"]
+        == "publisher describes pairs as roughly aligned; exact temporal alignment is unverified"
+    )
     assert manifest["remaining_gates"]["validation_group_count_below_provisional_200"] is True
     assert (
         manifest["remaining_gates"]["stereo_preserving_audio_runtime"]
