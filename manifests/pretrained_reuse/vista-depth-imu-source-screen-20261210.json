@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "screen_id": "vista-depth-imu-source-screen-20261210",
+  "screened_at": "2026-12-10",
+  "status": "LOW_POWER_RESEARCH_CANDIDATE",
+  "source": {
+    "name": "VISTA public dataset",
+    "paper_doi": "10.1038/s41597-022-01324-3",
+    "repository_id": "10.17032/shu-180021.16",
+    "repository": "https://shura.shu.ac.uk/30248/",
+    "public_data_license": "CC-BY (as stated by paper for public dataset)",
+    "access_gate": "SHURA login required for every repository file, including README"
+  },
+  "public_scope": {
+    "modalities": ["depth_video_two_views", "skeleton_from_rgb", "wrist_imu", "finger_imu"],
+    "raw_rgb_in_public_scope": false,
+    "raw_rgb_scope": "separate Dataset on request under DPA; excluded",
+    "participants": 20,
+    "participant_ids_reported": "s_user1 through s_user20",
+    "single_actions": 10,
+    "combined_scenes": 5,
+    "publisher_train_phase_instances": 7682,
+    "publisher_test_phase_instances": 3361,
+    "actions_designed_as_similar_pairs": 5,
+    "participant_disjoint_publisher_train_test": false,
+    "overlapping_window_counts_are_independent_examples": false
+  },
+  "admission": {
+    "product_quality_pass_eligible": false,
+    "reason": "only 20 participant groups, below provisional 200 independent-group threshold; no task-quality evaluation",
+    "research_probe_possible_after_access_and_split_audit": true,
+    "repository_login_performed": false,
+    "personal_information_submitted": false,
+    "data_files_accessed": false,
+    "labels_or_media_opened": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "gpu_used": false,
+    "sealed_audit_accessed": false
+  },
+  "next_gates": [
+    "authorized read access to public dataset files",
+    "pin release revision and file hashes",
+    "verify payload license and schema",
+    "verify label and synchronization integrity",
+    "freeze participant-disjoint split before validation-label inspection",
+    "pre-register video-only, IMU-only, joint, missing, shuffled, and time-offset controls"
+  ],
+  "sources": [
+    "https://shura.shu.ac.uk/30248/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117293/",
+    "https://doi.org/10.17032/shu-180021.16"
+  ]
+}
