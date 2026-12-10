@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "dataset_id": "EgoInertia-MI",
+  "status": "REVIEW_NOT_ADMITTED",
+  "scope": "public metadata only; no gate acceptance, access request, or payload access",
+  "hub": {
+    "repository": "fatemah-alh/EgoInertia-MI",
+    "revision": "3f8c970bf85aca8ba8162ff931da48163c8f047f",
+    "private": false,
+    "gated": "manual",
+    "license_tag": "cc-by-nc-sa-4.0",
+    "public_file_listing": [".gitattributes", "README.md"],
+    "metadata_url": "https://huggingface.co/api/datasets/fatemah-alh/EgoInertia-MI?revision=3f8c970bf85aca8ba8162ff931da48163c8f047f"
+  },
+  "zenodo": {
+    "record_id": 21128233,
+    "doi": "10.5281/zenodo.21128233",
+    "created": "2026-07-04T02:26:35.445014+09:00",
+    "updated": "2026-07-08T16:39:39.643557+09:00",
+    "public_api_file_count": 0,
+    "interpretation": "restricted record returned no public files; this does not prove the dataset is absent"
+  },
+  "reported_task_shape": {
+    "activities": 19,
+    "modalities": ["egocentric_video", "wrist_imu", "leg_imu", "chest_imu"],
+    "video_fps": 30,
+    "imu_sampling_hz": 25.5,
+    "evaluation": "subject-disjoint 5-fold; 12 train, 2 validation, 3 test subjects per fold",
+    "target_limitation": "healthy volunteers simulate impairment levels; not clinical diagnosis"
+  },
+  "admission": {
+    "product_fit_admitted": false,
+    "reason": "manual access gate and non-commercial-only dataset terms; no separate product-use grant verified",
+    "access_request_sent": false,
+    "personal_information_submitted": false,
+    "gated_files_accessed": false,
+    "payload_or_media_accessed": false,
+    "sealed_audit_accessed": false
+  },
+  "sources": [
+    "https://fatemah-alh.github.io/EgoInertia-MI-Page/",
+    "https://huggingface.co/datasets/fatemah-alh/EgoInertia-MI/tree/3f8c970bf85aca8ba8162ff931da48163c8f047f",
+    "https://huggingface.co/api/datasets/fatemah-alh/EgoInertia-MI?revision=3f8c970bf85aca8ba8162ff931da48163c8f047f",
+    "https://doi.org/10.5281/zenodo.21128233"
+  ]
+}
