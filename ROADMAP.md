@@ -6079,3 +6079,13 @@ This supports retaining stereo order and spatial tokens in a narrow parity
 readout; it is not a task-quality result. No validation/test media, GPU,
 training, or paid compute was used. See [report](docs/pretrained_reuse/R2_FAIRPLAY_SPATIAL_PARITY_TASK_20261210.md)
 and [manifest](manifests/pretrained_reuse/fairplay-spatial-encoder-sensitivity-20261210.json).
+
+**2026-12-10 R2 FAIR-Play participant-group correction:** The source author's
+dissertation reports that 1,871 clips were recorded from 20 volunteers in one
+room, while the published clip splits expose no participant IDs. Thus 187
+validation clip IDs are not 187 known independent groups; participant
+allocation is UNKNOWN and the source has at most 20 participant clusters.
+Keep the spatial transform-parity task exploratory and low-power, not a
+quality anchor or product model-selection set. The existing audio/video
+pairing is only roughly aligned. See the participant-independence follow-up
+in the [FAIR-Play report](docs/pretrained_reuse/R2_FAIRPLAY_SPATIAL_PARITY_TASK_20261210.md#participant-group-independence-follow-up-2026-12-10).

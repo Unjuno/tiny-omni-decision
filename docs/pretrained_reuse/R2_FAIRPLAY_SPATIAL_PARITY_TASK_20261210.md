@@ -151,3 +151,30 @@ AV reasoning or 95–98% Omni Decision quality.
 - Audit existing train media:
   `python scripts/audit_fairplay_spatial_samples.py --media-dir C:\CodexArtifacts\pretrained-reuse-r2\fair-play-runtime-samples-20261031 --train-split <split1/train.txt> --download-receipt C:\CodexArtifacts\pretrained-reuse-r2\fair-play-runtime-samples-20261031\download-timing.json --output <new-output.json>`.
 - Effective corpus rows SHA-256: train `272036b16983f7255a817a45e931a9d0e7a09c6445dfce8776018c131f658c28`; validation `60e24573e64b5af8e04a14c00de8e83fed37780232a7dcfd8b3f5181f65f07b8`.
+
+## Participant-group independence follow-up (2026-12-10)
+
+The original paper author's dissertation states that FAIR-Play was recorded
+from 20 volunteers in one music room and then segmented into 1,871 clips. The
+official dataset split and the inspected PseudoBinaural split lists contain
+clip IDs, not volunteer/session IDs. Therefore 187 validation clip IDs must
+not be described as 187 independent participant groups. The maximum number of
+independent participant clusters in the source is 20, and the actual
+participant allocation across the frozen splits is **UNKNOWN**. The reported
+zero clip overlap and author-reported scene separation remain useful
+integrity checks, but do not establish participant-held-out validation.
+
+This is a stronger data limitation than the provisional 200-clip screen: a
+participant-disjoint quality evaluation cannot be reconstructed from the
+available split keys. Keep this corpus limited to an exploratory, low-power
+transform-parity implementation diagnostic; do not use its validation score
+to select a product model or make a general AV quality claim. The source paper
+also says the audio/video streams were recorded simultaneously but are only
+roughly aligned, so the task measures transform parity on paired clips rather
+than verified frame-level audiovisual correspondence.
+
+Source for the participant count and source construction: Ruohan Gao's
+[author dissertation, FAIR-Play data collection section](https://ai.stanford.edu/~rhgao/Ruohan_Gao_dissertation.pdf#page=157),
+especially pp. 133–134. The pinned [official FAIR-Play README](https://github.com/facebookresearch/FAIR-Play/blob/2666d6caf2d126ae43a84841e94e0c9ae24b3e2d/README.md)
+and [PseudoBinaural split README](https://github.com/SheldonTsui/PseudoBinaural_CVPR2021/blob/87f7be08d41748995c561ad1dc7bda453d4ee553/README.md)
+do not expose participant IDs in their split files.
