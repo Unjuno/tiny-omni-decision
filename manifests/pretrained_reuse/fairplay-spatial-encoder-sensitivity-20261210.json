@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "TRAIN_ONLY_FEATURE_SENSITIVITY_PREFLIGHT_NOT_QUALITY_EVIDENCE",
+  "task_id": "fairplay_lr_transform_parity_v1",
+  "dataset_revision": "facebookresearch/FAIR-Play@2666d6caf2d126ae43a84841e94e0c9ae24b3e2d",
+  "split_source": "SheldonTsui/PseudoBinaural_CVPR2021@87f7be08d41748995c561ad1dc7bda453d4ee553",
+  "split": "train",
+  "sample_ids": ["000383", "001032", "001289"],
+  "audio_encoder": {
+    "source_commit": "a425fdce92572e602a1d5634799bd9f1f2efa806",
+    "checkpoint_sha256": "49b0e63577021994257b3de2ac5f1686d71554b93c8149f9d2568ad5760b904e",
+    "output_per_clip": "ordered left/right 384-dimensional embeddings",
+    "ordered_swap_delta_l2": [0.4888173342, 0.5945680737, 0.7253904939],
+    "mean_pooled_features_equal_after_swap": [true, true, true],
+    "result_json_sha256": "08e9fe135b12a3bd3d40e772127172ce63e91f3f90a5ba447b9ba1abcc874182",
+    "feature_npz_sha256": "71407e21ba1af1b5b24f4f35482ec52e1a0c72800b6cd439820fe3576094a64f"
+  },
+  "video_encoder": {
+    "model_id": "google/videoprism-base-f16r288",
+    "model_revision": "be719a406d563b66f0ac969e7c94bab8e997c81a",
+    "source_commit": "c6eba0ece3dd49a24ffc44582966997a4a59f1d8",
+    "checkpoint_sha256": "61fa62eedbe4f8d4ba76a99a8b79abd0137426a4931c48204ab70446b6411f29",
+    "spatial_tokens_per_clip": [8, 16, 16, 768],
+    "global_mean_cosine_original_vs_reflected": [0.9994249981, 0.9994652733, 0.9997346635],
+    "spatial_token_cosine_same_coordinates": [0.8107326254, 0.8013085699, 0.8016469978],
+    "spatial_token_cosine_after_horizontal_unflip": [0.9438337495, 0.9498949971, 0.9442954571],
+    "result_json_sha256": "10c36324576cf3160e34b6019fbc3f37cb73366cc43f2d44f31d7db4583d399b",
+    "feature_npz_sha256": "2cacdadcc2b7c0558dff54ab7d33b756936f51e2ba9dcf78b7e7969dbf3ecb68"
+  },
+  "access": {
+    "train_media_only": true,
+    "validation_or_test_media_opened": false,
+    "sealed_audit_opened": false,
+    "model_inference": true,
+    "device": "cpu",
+    "training": false,
+    "gpu_used": false,
+    "paid_compute": false,
+    "quality_metrics_computed": false
+  },
+  "interpretation": {
+    "supports_preserving_stereo_order": true,
+    "supports_preserving_video_spatial_tokens": true,
+    "supports_branch_specialization_claim": false,
+    "supports_accuracy_or_calibration_claim": false,
+    "sample_size": 3
+  }
+}

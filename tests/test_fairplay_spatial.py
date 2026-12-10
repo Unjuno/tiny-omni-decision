@@ -86,3 +86,22 @@ def test_preflight_manifest_keeps_small_validation_and_unknown_groups_explicit()
     assert manifest["remaining_gates"]["model_quality"] == "not evaluated"
     assert manifest["access"]["test_media_or_labels_accessed"] is False
     assert manifest["access"]["model_or_gpu_used"] is False
+
+def test_encoder_sensitivity_manifest_is_train_only_and_avoids_quality_claims():
+    path = ROOT / "manifests/pretrained_reuse/fairplay-spatial-encoder-sensitivity-20261210.json"
+    manifest = json.loads(path.read_text(encoding="utf-8-sig"))
+
+    assert manifest["status"] == "TRAIN_ONLY_FEATURE_SENSITIVITY_PREFLIGHT_NOT_QUALITY_EVIDENCE"
+    assert manifest["sample_ids"] == ["000383", "001032", "001289"]
+    assert manifest["access"]["validation_or_test_media_opened"] is False
+    assert manifest["access"]["sealed_audit_opened"] is False
+    assert manifest["access"]["training"] is False
+    assert manifest["access"]["gpu_used"] is False
+    assert manifest["interpretation"]["supports_preserving_stereo_order"] is True
+    assert manifest["interpretation"]["supports_preserving_video_spatial_tokens"] is True
+    assert manifest["interpretation"]["supports_branch_specialization_claim"] is False
+    assert manifest["interpretation"]["supports_accuracy_or_calibration_claim"] is False
+    assert all(manifest["audio_encoder"]["ordered_swap_delta_l2"])
+    assert all(manifest["audio_encoder"]["mean_pooled_features_equal_after_swap"])
+    assert min(manifest["video_encoder"]["spatial_token_cosine_same_coordinates"]) < 0.82
+    assert max(manifest["video_encoder"]["global_mean_cosine_original_vs_reflected"]) > 0.999

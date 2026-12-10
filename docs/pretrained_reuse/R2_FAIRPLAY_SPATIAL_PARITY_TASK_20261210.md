@@ -74,17 +74,45 @@ returned the exact original pixels. This confirms the two elementary data
 transforms on a tiny train-only sample, not correct physical alignment or model
 quality.
 
+## Frozen encoder transform-sensitivity follow-up (2026-12-10)
+
+The same three pre-existing TRAIN media pairs were passed through pinned frozen
+encoders on CPU to check whether a usable feature path retains the synthetic
+transform cues. No labels were used to train a model, and no validation or test
+media was opened.
+
+- EfficientAT `dymn04_as.pt` (source `a425fdce92572e602a1d5634799bd9f1f2efa806`,
+  checkpoint SHA-256 `49b0e63577021994257b3de2ac5f1686d71554b93c8149f9d2568ad5760b904e`)
+  processed left and right audio channels separately, producing ordered
+  `[2,384]` features per clip. Swapping channel order changed the flattened
+  feature by L2 distances `0.489`, `0.595`, and `0.725`. Averaging the two
+  channel embeddings was exactly invariant to the swap in all three clips.
+- VideoPrism-B (`google/videoprism-base-f16r288@be719a406d563b66f0ac969e7c94bab8e997c81a`,
+  checkpoint SHA-256 `61fa62eedbe4f8d4ba76a99a8b79abd0137426a4931c48204ab70446b6411f29`)
+  produced `[8,16,16,768]` spatial tokens per clip for original and reflected
+  video. Mean-pooled feature cosine was `0.99942–0.99973`, while same-coordinate
+  spatial-token cosine was `0.801–0.811`; reversing the reflected spatial grid
+  before comparison raised cosine to `0.944–0.950`.
+
+This small probe supports an implementation choice: preserve the stereo channel
+order and video spatial tokens instead of reducing both streams to mean-pooled
+global vectors. It does not show that either encoder predicts the transform
+bits, that the branches specialize, or that the fused Decision works. The
+CPU receipts are `C:\CodexArtifacts\fairplay-encoder-sensitivity-v0-20261210-attempt-02\result.json`
+and `C:\CodexArtifacts\fairplay-videoprism-reflection-v0-20261210-attempt-01\result.json`;
+their feature archive hashes and per-clip values are in the companion machine
+manifest.
 ## Implementation and compute limits
 
 A dependency-light quartet builder and a hash-pinned cohort preflight now
-produce the fixed train/validation IDs, options and labels. Eleven CPU tests
+produce the fixed train/validation IDs, options and labels. Twelve CPU tests
 verify quartet balance, one-group assignment, split isolation, and the exact
 single-modality balancing property. Six more CPU tests cover the shared-latent
 readout's output shapes, stereo ordering, finite-value guard, and gradient flow.
-The data preflight ran on CPU; no model was
-loaded, no inference or fitting was run, no new media was downloaded, no GPU
-was used, and paid compute was `$0`. The RTX 3080 was occupied by a separate
-workload during this audit.
+The cohort-builder preflight and readout tests ran on CPU. No model was trained,
+no validation/test media was opened, no new media was downloaded, no GPU or paid
+compute was used, and the RTX 3080 was occupied by a separate workload. Frozen
+encoder inference on three pre-existing TRAIN clips is described below.
 
 Before a measured fit, the Path A runtime must retain stereo cues. A candidate
 design is a shared frozen audio encoder applied to L and R separately, with

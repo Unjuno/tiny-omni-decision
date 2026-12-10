@@ -6069,3 +6069,13 @@ discarding the task cue. No new media or GPU/model was used; do not reuse the
 old mono feature cache. This is a candidate for a narrow stereo-preserving
 Path A pilot, not a product-quality task yet. See [protocol and results](docs/pretrained_reuse/R2_FAIRPLAY_SPATIAL_PARITY_TASK_20261210.md)
 and [cohort manifest](manifests/pretrained_reuse/fairplay-spatial-quartet-preflight-20261210.json).
+
+**2026-12-10 R2 FAIR-Play frozen-encoder transform sensitivity:** On three
+pre-existing TRAIN clips, CPU EfficientAT L/R-separated features changed under
+channel swap while their mean-pooled features were identical. Pinned VideoPrism
+spatial tokens changed under reflection (same-coordinate cosine 0.801–0.811),
+while global mean features remained nearly unchanged (cosine 0.99942–0.99973).
+This supports retaining stereo order and spatial tokens in a narrow parity
+readout; it is not a task-quality result. No validation/test media, GPU,
+training, or paid compute was used. See [report](docs/pretrained_reuse/R2_FAIRPLAY_SPATIAL_PARITY_TASK_20261210.md)
+and [manifest](manifests/pretrained_reuse/fairplay-spatial-encoder-sensitivity-20261210.json).
