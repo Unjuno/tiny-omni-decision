@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "audit_id": "subsevir-publisher-split-integrity-20261211",
+  "status": "TRAIN_LABELS_CONSISTENT_PUBLISHER_GROUP_SPLIT_DISJOINT_BY_METADATA",
+  "source_archive": {
+    "outer_sha256": "3c8f89da9f28485dfa0b47f6f3394abe92cbf9be02f5c7bb6ca2deb2d6d05856",
+    "validation_member": "./sub-sevir/sub-sevir-val.tar.gz",
+    "validation_member_bytes": 270860595,
+    "validation_member_sha256": "55fd330d58f13eefbdc6c14113faa2746691c4597219138931d6aef177fe53fe",
+    "catalog_revision": "eb061805d61daba07572da4753a165b0ad64d5c3",
+    "catalog_sha256": "3209386cde96ffa80ccec3c1919090ffc601333cc651116f9fc48f224a5c2f57"
+  },
+  "publisher_partitions": {
+    "train": {
+      "event_ids": 5000,
+      "frame_rows": 60000,
+      "events_not_exactly_12_rows": 0,
+      "id_coordinate_sha256": "fe0353fcbe500fb1e170db2246f4d7c990b7388aacbd6d068cf0c9403d135255"
+    },
+    "validation": {
+      "event_ids": 1000,
+      "frame_rows": 11527,
+      "complete_12_frame_events": 913,
+      "incomplete_events": 87,
+      "row_count_histogram": {
+        "1": 9,
+        "2": 9,
+        "3": 7,
+        "4": 2,
+        "5": 7,
+        "6": 5,
+        "7": 6,
+        "8": 8,
+        "9": 10,
+        "10": 10,
+        "11": 14,
+        "12": 913
+      },
+      "id_coordinate_sha256": "b95c288d5b9a9d85f8b4e020075cd5f2b84ac8939e6571eaba961c13cdb08e64"
+    },
+    "grouping": {
+      "rule": "same NOAA episode or source event windows overlapping within 4 hours and zero spatial bbox gap",
+      "connected_groups": 2911,
+      "cross_partition_groups": 0,
+      "physical_storm_independence_verified": false
+    }
+  },
+  "publisher_train_label_integrity": {
+    "receipt_sha256": "262c6f856a9f52ca5e895f6b8ffdebfbdf445bb94f0846df2bf3158c8b111b8e",
+    "features_loaded": false,
+    "validation_labels_loaded": false,
+    "frame_label_counts": {"0": 29756, "1": 30244},
+    "frame_mask_label_mismatches": 0,
+    "labels_exactly_consistent": true,
+    "positive_pixel_fraction": 0.00914148582175926,
+    "event_positive_frame_histogram": {
+      "0": 2088,
+      "1": 114,
+      "2": 76,
+      "3": 61,
+      "4": 80,
+      "5": 48,
+      "6": 48,
+      "7": 53,
+      "8": 49,
+      "9": 57,
+      "10": 62,
+      "11": 117,
+      "12": 2147
+    },
+    "interpretation": "source-internal label consistency only; no adjudication or meteorological validity claim"
+  },
+  "abandoned_internal_split": {
+    "split_report_sha256": "03316d520b948b7a4e32c1f2e84cc2353d665f42fdd781a79fd3c77ef458e9f0",
+    "chunks_total": 8,
+    "chunks_containing_internal_sealed_audit_ids": 8,
+    "chunks_without_internal_sealed_audit_ids": 0,
+    "feature_or_label_values_from_internal_sealed_partition_read": false,
+    "reason_not_used": "Every physical feature chunk mixes internal partitions; do not read these internal sealed IDs. Use the independent publisher train/validation files instead."
+  },
+  "validation_values_loaded": false,
+  "model_training_started": false,
+  "model_evaluation_started": false,
+  "test_partition_received": false,
+  "report": "docs/pretrained_reuse/R2_SUB_SEVIR_PUBLISHER_SPLIT_AND_LABEL_RECHECK_20261211.md"
+}

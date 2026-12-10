@@ -9,6 +9,17 @@ pre-training gate. No model, validation labels, sealed-audit values, or GPU
 were used. See [audit](docs/pretrained_reuse/R2_SUB_SEVIR_TRAIN_DATA_AUDIT_20261210.md)
 and [manifest](manifests/pretrained_reuse/subsevir-train-data-audit-20261210.json).
 
+**2026-12-11 R2 sub-SEVIR publisher split and label recheck:** the publisher's
+5,000-event TRAIN and 1,000-event validation partitions have zero cross-split
+candidate groups under the pinned episode/time/space rule. All 60,000 TRAIN
+frame labels exactly match the binary spatial masks. The validation partition
+has 87 incomplete sequences, which must remain reported; validation values
+remain unopened. The earlier internal split is abandoned because all eight
+physical Zarr chunks contain its internal sealed IDs. Use the publisher files
+for the candidate Path A experiment, with no blind test claim because test was
+not received. See [recheck](docs/pretrained_reuse/R2_SUB_SEVIR_PUBLISHER_SPLIT_AND_LABEL_RECHECK_20261211.md)
+and [manifest](manifests/pretrained_reuse/subsevir-publisher-split-integrity-20261211.json).
+
 **2026-12-10 R2 SEVIR image+sensor source screen:** At pinned MIT repository
 revision `eb061805d61daba07572da4753a165b0ad64d5c3`, the catalog metadata reports
 2,412 zero-missing VIL+GLM windows across 2,231 NOAA episode IDs. A conservative
